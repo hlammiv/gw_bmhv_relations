@@ -1,0 +1,6 @@
+SC4 keys ['f0', 'f1']
+eta^0 vs trackL7 : IDENTICAL (poles, L, z3, ep^0)
+eta^0 vs SC4     : IDENTICAL (poles, L, z3, ep^0)
+eta^1 vs trackL7 : IDENTICAL (poles, L, z3, ep^0)
+eta^1 vs SC4     : IDENTICAL (poles, L, z3, ep^0)
+differences: 0

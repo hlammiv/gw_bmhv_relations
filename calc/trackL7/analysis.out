@@ -1,0 +1,220 @@
+=== (a) validation at eta^0 against independent codes
+  [PASS] pure gauge S1BP one S0(eta^0) = trackL6 S (full function, all colours)
+  [PASS] pure gauge S1BP two S0(eta^0) = trackL6 S (full function, all colours)
+  [PASS] pure gauge V1BP one A0(eta^0) = trackL6 A (full function, all colours)
+  [PASS] pure gauge V1BP one B0(eta^0) = trackL6 B (full function, all colours)
+  [PASS] pure gauge V1BP two A0(eta^0) = trackL6 A (full function, all colours)
+  [PASS] pure gauge V1BP two B0(eta^0) = trackL6 B (full function, all colours)
+  [PASS] pure gauge V2BP one A0(eta^0) = trackL6 A (full function, all colours)
+  [PASS] pure gauge V2BP one B0(eta^0) = trackL6 B (full function, all colours)
+  [PASS] pure gauge V2BP two A0(eta^0) = trackL6 A (full function, all colours)
+  [PASS] pure gauge V2BP two B0(eta^0) = trackL6 B (full function, all colours)
+  [PASS] pure gauge R1BP one S0(eta^0) = trackL6 S (full function, all colours)
+  [PASS] pure gauge R1BP two S0(eta^0) = trackL6 S (full function, all colours)
+  [PASS] pure gauge R2BP one S0(eta^0) = trackL6 S (full function, all colours)
+  [PASS] pure gauge R2BP two S0(eta^0) = trackL6 S (full function, all colours)
+  [PASS] S2 vertex kin 1 N C2S2: A, B (eta^0) = refL5 vertex_1.pkl
+  [PASS] S2 vertex kin 1 N CAS2: A, B (eta^0) = refL5 vertex_1.pkl
+  [PASS] S2 vertex kin 1 B C2S2: A, B (eta^0) = refL5 vertex_1.pkl
+  [PASS] S2 vertex kin 1 B CAS2: A, B (eta^0) = refL5 vertex_1.pkl
+  [PASS] S2 vertex kin 2 N C2S2: A, B (eta^0) = refL5 vertex_2.pkl
+  [PASS] S2 vertex kin 2 N CAS2: A, B (eta^0) = refL5 vertex_2.pkl
+  [PASS] S2 vertex kin 2 B C2S2: A, B (eta^0) = refL5 vertex_2.pkl
+  [PASS] S2 vertex kin 2 B CAS2: A, B (eta^0) = refL5 vertex_2.pkl
+  [PASS] S2 self-energy N C2S2 (eta^0) = refL5 se2.pkl (sign convention: refL5 = -ours? False)
+  [PASS] S2 self-energy B C2S2 (eta^0) = refL5 se2.pkl (sign convention: refL5 = -ours? False)
+  KS 2504.06080 Sec. 4.1 divergent counterterms at xi = 1 (C_A = 2; function poles = KS coefficients):
+  [PASS] fermion self-energy pole C2**2 at xi=1 = KS: -7/(12*ep) - 1/(2*ep**2)
+  [PASS] fermion self-energy pole C2*CA at xi=1 = KS: 107/(36*ep) - 1/ep**2
+  [PASS] fermion self-energy pole C2*S2 at xi=1 = KS: -1/(9*ep)
+  [PASS] vertex kin 1 pole C2**2 at xi=1 = KS: -17/(12*ep) - 1/(2*ep**2)
+  [PASS] vertex kin 1 pole C2*CA at xi=1 = KS: 10/(9*ep) - 2/ep**2
+  [PASS] vertex kin 1 pole CA**2 at xi=1 = KS: 67/(48*ep) - 17/(8*ep**2)
+  [PASS] vertex kin 1 pole C2*S2 at xi=1 = KS: 1/(9*ep)
+  [PASS] vertex kin 1 pole CA*S2 at xi=1 = KS: -8/(9*ep) + 1/(4*ep**2)
+  [PASS] vertex kin 2 pole C2**2 at xi=1 = KS: -17/(12*ep) - 1/(2*ep**2)
+  [PASS] vertex kin 2 pole C2*CA at xi=1 = KS: 10/(9*ep) - 2/ep**2
+  [PASS] vertex kin 2 pole CA**2 at xi=1 = KS: 67/(48*ep) - 17/(8*ep**2)
+  [PASS] vertex kin 2 pole C2*S2 at xi=1 = KS: 1/(9*ep)
+  [PASS] vertex kin 2 pole CA*S2 at xi=1 = KS: -8/(9*ep) + 1/(4*ep**2)
+    Rbar c psi kin 1 pole CA**2 at xi=1: -5/(8*ep**2) (KS -5/(8*ep**2))
+    Rbar c psi kin 1 pole C2*CA at xi=1: -1/(6*ep) (KS -1/(6*ep))
+    Rbar c psi kin 1 pole CA*S2 at xi=1: 1/(18*ep) (KS 1/(18*ep))
+    Rbar c psi kin 1 pole C2**2 at xi=1: 0 (KS 0)
+    Rbar c psi kin 1 pole C2*S2 at xi=1: 0 (KS 0)
+  [PASS] Rbar c psi kin 1 poles at xi=1 = KS up to the overall sign of the source normalization (sign +)
+    Rbar c psi kin 2 pole CA**2 at xi=1: -5/(8*ep**2) (KS -5/(8*ep**2))
+    Rbar c psi kin 2 pole C2*CA at xi=1: -1/(6*ep) (KS -1/(6*ep))
+    Rbar c psi kin 2 pole CA*S2 at xi=1: 1/(18*ep) (KS 1/(18*ep))
+    Rbar c psi kin 2 pole C2**2 at xi=1: 0 (KS 0)
+    Rbar c psi kin 2 pole C2*S2 at xi=1: 0 (KS 0)
+  [PASS] Rbar c psi kin 2 poles at xi=1 = KS up to the overall sign of the source normalization (sign +)
+  BMHV ghost S2 pole (eta^0, coefficient of pbar^2): (9*xi**2 + 175)/(288*ep) - 1/(4*ep**2)
+  [PASS] ghost C_A S2 pole at xi=1 = E8 (-1/(4ep^2) + 23/(36ep), up to sign)
+=== (b) locality of the O(eta) parts of the BMHV fermion functions (eta = phat^2/p^2)
+  [PASS] S1BP two loops S1 [C2^2]: no pole
+  [PASS] S1BP two loops S1 [C2CA]: no pole
+  [PASS] S1BP two loops S1 [CA^2]: no pole
+  [PASS] S1BP one loop S1 [C2]: no pole
+  [PASS] S1BP one loop S1 [CA]: no pole
+  [PASS] S1BS two loops S1 [C2S2]: no pole
+  [PASS] S1BS two loops S1 [CAS2]: no pole
+  [PASS] R1BP two loops S1 [C2^2]: no pole
+  [PASS] R1BP two loops S1 [C2CA]: no pole
+  [PASS] R1BP two loops S1 [CA^2]: no pole
+  [PASS] R1BP one loop S1 [C2]: no pole
+  [PASS] R1BP one loop S1 [CA]: no pole
+  [PASS] R2BP two loops S1 [C2^2]: no pole
+  [PASS] R2BP two loops S1 [C2CA]: no pole
+  [PASS] R2BP two loops S1 [CA^2]: no pole
+  [PASS] R2BP one loop S1 [C2]: no pole
+  [PASS] R2BP one loop S1 [CA]: no pole
+  [PASS] R1BS two loops S1 [C2S2]: no pole
+  [PASS] R1BS two loops S1 [CAS2]: no pole
+  [PASS] R2BS two loops S1 [C2S2]: no pole
+  [PASS] R2BS two loops S1 [CAS2]: no pole
+  [PASS] V1BP two loops A1 [C2^2]: no pole
+  [PASS] V1BP two loops A1 [C2CA]: no pole
+  [PASS] V1BP two loops A1 [CA^2]: no pole
+  [PASS] V1BP two loops B1 [C2^2]: no pole
+  [PASS] V1BP two loops B1 [C2CA]: no pole
+  [PASS] V1BP two loops B1 [CA^2]: no pole
+  [PASS] V1BP two loops C0 [C2^2]: no pole
+  [PASS] V1BP two loops C0 [C2CA]: no pole
+  [PASS] V1BP two loops C0 [CA^2]: no pole
+  [PASS] V1BP one loop A1 [C2]: no pole
+  [PASS] V1BP one loop A1 [CA]: no pole
+  [PASS] V1BP one loop B1 [C2]: no pole
+  [PASS] V1BP one loop B1 [CA]: no pole
+  [PASS] V1BP one loop C0 [C2]: no pole
+  [PASS] V1BP one loop C0 [CA]: no pole
+  [PASS] V2BP two loops A1 [C2^2]: no pole
+  [PASS] V2BP two loops A1 [C2CA]: no pole
+  [PASS] V2BP two loops A1 [CA^2]: no pole
+  [PASS] V2BP two loops B1 [C2^2]: no pole
+  [PASS] V2BP two loops B1 [C2CA]: no pole
+  [PASS] V2BP two loops B1 [CA^2]: no pole
+  [PASS] V2BP two loops C0 [C2^2]: no pole
+  [PASS] V2BP two loops C0 [C2CA]: no pole
+  [PASS] V2BP two loops C0 [CA^2]: no pole
+  [PASS] V2BP one loop A1 [C2]: no pole
+  [PASS] V2BP one loop A1 [CA]: no pole
+  [PASS] V2BP one loop B1 [C2]: no pole
+  [PASS] V2BP one loop B1 [CA]: no pole
+  [PASS] V2BP one loop C0 [C2]: no pole
+  [PASS] V2BP one loop C0 [CA]: no pole
+  [PASS] V1BS two loops A1 [C2S2]: no pole
+  [PASS] V1BS two loops A1 [CAS2]: no pole
+  [PASS] V1BS two loops B1 [C2S2]: no pole
+  [PASS] V1BS two loops B1 [CAS2]: no pole
+  [PASS] V1BS two loops C0 [C2S2]: no pole
+  [PASS] V1BS two loops C0 [CAS2]: no pole
+  [PASS] V2BS two loops A1 [C2S2]: no pole
+  [PASS] V2BS two loops A1 [CAS2]: no pole
+  [PASS] V2BS two loops B1 [C2S2]: no pole
+  [PASS] V2BS two loops B1 [CAS2]: no pole
+  [PASS] V2BS two loops C0 [C2S2]: no pole
+  [PASS] V2BS two loops C0 [CAS2]: no pole
+  non-triviality: graphs with an O(eta) pole (individual graphs, two-loop order):
+    S1BP: 9 of 9 graphs have O(eta) poles
+    S1BS: 2 of 2 graphs have O(eta) poles
+    R1BP: 14 of 16 graphs have O(eta) poles
+    R2BP: 15 of 16 graphs have O(eta) poles
+    R1BS: 2 of 2 graphs have O(eta) poles
+    R2BS: 2 of 2 graphs have O(eta) poles
+    V1BP: 36 of 40 graphs have O(eta) poles
+    V2BP: 37 of 40 graphs have O(eta) poles
+    V1BS: 9 of 9 graphs have O(eta) poles
+    V2BS: 9 of 9 graphs have O(eta) poles
+  [PASS] V1BP B0 [C2^2] (pbar^mu pbar-slash at eta^0): no pole
+  [PASS] V1BP B0 [C2CA] (pbar^mu pbar-slash at eta^0): no pole
+  [PASS] V1BP B0 [CA^2] (pbar^mu pbar-slash at eta^0): no pole
+  [PASS] V2BP B0 [C2^2] (pbar^mu pbar-slash at eta^0): no pole
+  [PASS] V2BP B0 [C2CA] (pbar^mu pbar-slash at eta^0): no pole
+  [PASS] V2BP B0 [CA^2] (pbar^mu pbar-slash at eta^0): no pole
+  [PASS] V1BS B0 [C2S2] (pbar^mu pbar-slash at eta^0): no pole
+  [PASS] V1BS B0 [CAS2] (pbar^mu pbar-slash at eta^0): no pole
+  [PASS] V2BS B0 [C2S2] (pbar^mu pbar-slash at eta^0): no pole
+  [PASS] V2BS B0 [CAS2] (pbar^mu pbar-slash at eta^0): no pole
+  [PASS] S1NS: NDR has no eta dependence (keys ['S0'])
+  [PASS] V1NS: NDR has no eta dependence (keys ['A0', 'B0'])
+  [PASS] V2NS: NDR has no eta dependence (keys ['A0', 'B0'])
+  [PASS] R1NS: NDR has no eta dependence (keys ['S0'])
+  [PASS] R2NS: NDR has no eta dependence (keys ['S0'])
+  [PASS] G1NS: NDR has no eta dependence (keys ['S0'])
+=== (c) ghost self-energy at O(eta), S2 colours: Pi/(i p^2) = X (1-eta) + Y eta
+  X (pbar^2) pole = (9*xi**2 + 175)/(288*ep) - 1/(4*ep**2)
+  Y (phat^2) pole = 17*(xi - 1)*(xi + 1)/(1728*ep) + (xi - 1)*(xi + 1)/(144*ep**2)
+  Y finite = -L**2*(xi - 1)*(xi + 1)/144 + L*(7*xi**2 + 8*xi - 31)/288 - (311*xi**2 + 1536*xi - 4727)/20736
+  [PASS] ghost: X and Y poles free of L (local)
+  [PASS] ghost: Y pole at xi = 1 vanishes (KS: S2 part is cbar boxbar c only)
+  Y pole at general xi: 17*(xi - 1)*(xi + 1)/(1728*ep) + (xi - 1)*(xi + 1)/(144*ep**2)
+  NDR ghost S2 pole: 5/(24*ep) - 1/(4*ep**2)
+  [PASS] ghost X: BMHV - NDR pole = (9xi^2+115)/(288 ep) (trackL2/refL2, trackL_vertices.tex Table, general xi)
+=== (d) Slavnov-Taylor identity in the S2 colours at psibar(p)G(p)psi(0), c(p)psi(0), eta^0
+  [PASS] NDR C2S2: (1+Pi_c)(A+B) = (1+Sigma)(1+R) exactly (finite parts incl. L, zeta3)
+  [PASS] NDR CAS2: (1+Pi_c)(A+B) = (1+Sigma)(1+R) exactly (finite parts incl. L, zeta3)
+  BMHV C2S2 violation (= K + B + n_cc if local): -(471*xi**2 - 92*xi - 16779)/43200
+  [PASS] BMHV C2S2 violation is local
+  [PASS] BMHV C2S2 violation = K + B of E11/E14
+  BMHV CAS2 violation (= K + B + n_cc if local): (444*xi**2 - 6213*xi - 16231)/86400
+  [PASS] BMHV CAS2 violation is local
+  [PASS] BMHV CAS2 violation = K + B of E11/E14
+=== (e) finite O(eta) parts (BMHV; two loops incl. one-loop counterterm graphs; one loop)
+  S1BP one loop S1 [C2] = -ep*(3*L - 5)*(xi - 1)/18 + (xi - 1)/6
+  S1BP two loops S1 [C2^2] = -2*L*xi**2/3 - (360*xi**2*z3 - 311*xi**2 + 1296*xi*z3 + 265*xi - 1656*z3 + 1166)/2520
+  S1BP two loops S1 [C2CA] = -L*(3*xi**2 + 9*xi - 22)/36 + (360*xi**2*z3 + 2307*xi**2 - 2232*xi*z3 + 8140*xi + 1872*z3 - 8067)/5040
+  S1BP two loops S1 [CA^2] = 0
+  S1BS two loops S1 [C2S2] = L*(7*xi**2 + 6*xi - 53)/180 - (347*xi**2 + 281*xi - 4078)/5400
+  S1BS two loops S1 [CAS2] = 0
+  R1BP one loop S1 [CA] = -ep*xi*(L - 2)/4 + xi/4
+  R1BP two loops S1 [C2^2] = 0
+  R1BP two loops S1 [C2CA] = -L*xi**2/6 - xi*(3312*xi*z3 - 239*xi + 720*z3 + 855)/10080
+  R1BP two loops S1 [CA^2] = -L*xi*(2*xi + 3)/8 + xi*(3312*xi*z3 + 10261*xi + 22392*z3 + 281)/20160
+  R2BP one loop S1 [CA] = -ep*(2*L - xi - 3)/8 + 1/4
+  R2BP two loops S1 [C2^2] = 0
+  R2BP two loops S1 [C2CA] = -L*xi/24 - (15*xi**2 - 19*xi + 1)/216
+  R2BP two loops S1 [CA^2] = -L*(3*xi + 22)/24 - (4968*xi**2*z3 - 8091*xi**2 - 11060*xi - 11016*z3 - 65113)/34560
+  R1BS two loops S1 [C2S2] = 0
+  R1BS two loops S1 [CAS2] = L*xi*(2*xi + 1)/216 - xi*(25*xi + 11)/2592
+  R2BS two loops S1 [C2S2] = 0
+  R2BS two loops S1 [CAS2] = L*(2*xi + 1)/216 + (39*xi**2 - 43*xi - 32)/2592
+  V1BP one loop A1 [C2] = ep*(3*L*xi + 6*L - 11*xi - 7)/9 - (xi + 2)/3
+  V1BP one loop A1 [CA] = -ep*(33*L*xi + 39*L - 85*xi - 59)/72 + (11*xi + 13)/24
+  V1BP two loops A1 [C2^2] = -L*xi*(xi - 1)/3 + (7344*xi**2*z3 - 9332*xi**2 + 23616*xi*z3 - 31519*xi - 720*z3 + 3471)/2520
+  V1BP two loops A1 [C2CA] = -L*(3*xi**2 - 3*xi - 53)/18 - (253152*xi**2*z3 - 336137*xi**2 + 717120*xi*z3 - 881284*xi - 99360*z3 + 594477)/60480
+  V1BP two loops A1 [CA^2] = -L*(99*xi**2 + 336*xi + 689)/288 + (44226*xi**2*z3 - 26390*xi**2 + 119124*xi*z3 - 43237*xi + 67986*z3 + 152325)/30240
+  V1BP one loop B1 [CA] = ep*(3*L - 8)*(xi - 1)/36 - (xi - 1)/12
+  V1BP two loops B1 [C2^2] = L*xi*(3*xi + 1)/3 - (6336*xi**2*z3 - 3417*xi**2 + 2016*xi*z3 - 5082*xi - 288*z3 + 1891)/2520
+  V1BP two loops B1 [C2CA] = -L*xi*(xi - 1)/6 + (100224*xi**2*z3 - 143659*xi**2 - 23328*xi*z3 - 52412*xi - 40608*z3 + 57975)/30240
+  V1BP two loops B1 [CA^2] = L*(9*xi**2 + 24*xi - 53)/144 - (14904*xi**2*z3 - 21295*xi**2 - 14364*xi*z3 + 17752*xi - 6588*z3 - 1581)/15120
+  V1BP one loop C0 [CA] = ep*(15*L*xi + 21*L - 25*xi - 47)/36 - (5*xi + 7)/12
+  V1BP two loops C0 [C2^2] = 0
+  V1BP two loops C0 [C2CA] = L*xi*(xi + 1)/6 - (4752*xi**2*z3 + 22905*xi**2 + 25920*xi*z3 + 47972*xi - 296784*z3 + 303427)/30240
+  V1BP two loops C0 [CA^2] = L*(45*xi**2 + 156*xi + 371)/144 - (9072*xi**2*z3 + 10689*xi**2 + 34128*xi*z3 + 98158*xi + 241056*z3 + 321401)/60480
+  V2BP one loop A1 [C2] = -ep*(15*L*xi + 21*L - 40*xi - 32)/36 + (5*xi + 7)/12
+  V2BP one loop A1 [CA] = -ep*(9*L*xi**2 - 33*L*xi - 48*L - 27*xi**2 + 139*xi + 32)/144 + (3*xi**2 - 11*xi - 16)/48
+  V2BP two loops A1 [C2^2] = -L*xi*(8*xi + 1)/9 - (22032*xi**2*z3 - 39217*xi**2 + 101088*xi*z3 - 81460*xi - 231984*z3 + 466925)/45360
+  V2BP two loops A1 [C2CA] = -L*(2*xi**3 - 19*xi**2 + 188*xi + 371)/144 + (27216*xi**3*z3 - 48167*xi**3 + 79056*xi**2*z3 - 44448*xi**2 + 1375056*xi*z3 - 724665*xi - 1263600*z3 + 2914424)/181440
+  V2BP two loops A1 [CA^2] = -L*(45*xi**3 - 96*xi**2 - 345*xi - 848)/576 - (11340*xi**4 + 54432*xi**3*z3 - 171199*xi**3 + 88776*xi**2*z3 - 47630*xi**2 + 1601856*xi*z3 - 688916*xi - 4230792*z3 + 4827101)/725760
+  V2BP one loop B1 [CA] = -ep*(xi - 1)*(9*L*xi + 15*L - 27*xi - 43)/144 + (xi - 1)*(3*xi + 5)/48
+  V2BP two loops B1 [C2^2] = -5*L*xi/3 + (216*xi**2*z3 - 237*xi**2 + 15336*xi*z3 - 1252*xi - 27648*z3 + 35341)/3780
+  V2BP two loops B1 [C2CA] = -L*xi*(xi**2 + 8*xi - 27)/24 - (5184*xi**3*z3 - 9818*xi**3 + 39312*xi**2*z3 - 99267*xi**2 + 463968*xi*z3 - 193320*xi - 726192*z3 + 747941)/60480
+  V2BP two loops B1 [CA^2] = -L*(45*xi**3 + 21*xi**2 + 39*xi - 265)/576 + (-3780*xi**4 + 10368*xi**3*z3 + 5249*xi**3 + 72792*xi**2*z3 - 29672*xi**2 + 676512*xi*z3 - 355303*xi - 965304*z3 + 420130)/241920
+  V2BP one loop C0 [CA] = -ep*(xi - 1)*(18*L*xi + 174*L - 27*xi - 329)/144 + (xi - 1)*(3*xi + 29)/24
+  V2BP two loops C0 [C2^2] = 0
+  V2BP two loops C0 [C2CA] = -L*xi*(7*xi**2 + 37*xi - 38)/36 - (11664*xi**3*z3 - 101873*xi**3 - 34992*xi**2*z3 - 291502*xi**2 + 114048*xi*z3 + 59531*xi + 54432*z3 - 147980)/181440
+  V2BP two loops C0 [CA^2] = -L*(45*xi**3 + 237*xi**2 + 615*xi - 1537)/288 + (-11340*xi**4 + 11664*xi**3*z3 - 70793*xi**3 + 648*xi**2*z3 + 388181*xi**2 + 182088*xi*z3 + 1345865*xi - 1128816*z3 - 3513941)/362880
+  V1BS two loops A1 [C2S2] = L*(23*xi**2 + 14*xi - 247)/270 - (5797*xi**2 + 3256*xi - 106253)/32400
+  V1BS two loops A1 [CAS2] = -L*(51*xi**2 - 22*xi - 1049)/2160 + (8637*xi**2 - 1924*xi - 256013)/129600
+  V1BS two loops B1 [C2S2] = -L*(7*xi**2 + 4*xi - 23)/54 + 4*(7*xi**2 + 4*xi - 29)/81
+  V1BS two loops B1 [CAS2] = L*(59*xi**2 + 2*xi - 1)/1080 - (9233*xi**2 - 316*xi + 4583)/64800
+  V1BS two loops C0 [C2S2] = 0
+  V1BS two loops C0 [CAS2] = -L*(13*xi**2 + 14*xi + 173)/360 + (217*xi**2 + 241*xi + 6067)/2700
+  V2BS two loops A1 [C2S2] = L*(29*xi**2 + 22*xi + 789)/2160 - (467*xi**2 + 316*xi + 40167)/32400
+  V2BS two loops A1 [CAS2] = -L*(305*xi**3 + 1994*xi**2 + 3337*xi + 5404)/8640 - (-173425*xi**3 + 311040*xi**2*z3 - 1553953*xi**2 - 1114560*xi*z3 - 23759*xi - 3006720*z3 - 2075483)/1814400
+  V2BS two loops B1 [C2S2] = 7/18 - L/9
+  V2BS two loops B1 [CAS2] = L*(415*xi**3 + 647*xi**2 - 3019*xi + 1717)/8640 + (-212975*xi**3 + 388800*xi**2*z3 - 929389*xi**2 - 2825280*xi*z3 + 5298863*xi + 259200*z3 - 1036739)/1814400
+  V2BS two loops C0 [C2S2] = 0
+  V2BS two loops C0 [CAS2] = -L*(55*xi**3 + xi**2 - 4047*xi + 3511)/4320 + (2825*xi**3 - 1399*xi**2 - 362277*xi + 377051)/129600
+summary: 128 checks, 0 failed

@@ -1,0 +1,2 @@
+trace fit (coefficients of kbar.p, kbar^2, (kbar.p)^2/p^2) x i: [[-12, 12, 0], [0, 4, -4]]
+two-loop Y^2 TrY^3 vertex: x = -7/2 - 1/e   y = -4/3

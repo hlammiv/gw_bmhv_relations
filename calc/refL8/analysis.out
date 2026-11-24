@@ -1,0 +1,104 @@
+=== refL8: C2 S2 part of two-loop BMHV/NDR GG and GGG(p,-p,0), general xi
+ one-loop fermion subgraphs B: ctS = xi/6 + 5/6 - xi/ep, ctV = -xi/ep
+   [A - X]_fin (vertex - self-energy, gamma-bar coefficient) = I*(xi + 5)/6
+ one-loop fermion subgraphs N: ctS = -xi/ep, ctV = -xi/ep
+   [A - X]_fin (vertex - self-energy, gamma-bar coefficient) = 0
+  [PASS] NDR one-loop Ward identity A = X (all orders computed)
+  [PASS] BMHV one-loop: -i[A-X]_fin = (5+xi)/6 = BM finite fermion counterterm
+
+=== one loop (S2 units)
+  GG B T: poles 2/(3*ep) | fin 13/9 - 2*L/3
+  GG B N: poles 0 | fin -1/3
+  GG N T: poles 2/(3*ep) | fin 10/9 - 2*L/3
+  GG N N: poles 0 | fin 0
+  GGG B FA: poles 2/(3*ep) | fin 10/9 - 2*L/3
+  GGG B FB1: poles 2/(3*ep) | fin 16/9 - 2*L/3
+  GGG B FB2: poles 2/(3*ep) | fin 16/9 - 2*L/3
+  GGG B FC: poles 0 | fin 4/3
+  GGG N FA: poles 2/(3*ep) | fin 4/9 - 2*L/3
+  GGG N FB1: poles 2/(3*ep) | fin 10/9 - 2*L/3
+  GGG N FB2: poles 2/(3*ep) | fin 10/9 - 2*L/3
+  GGG N FC: poles 0 | fin 4/3
+  [PASS] one-loop NDR GG transverse (N = 0 through ep^1)
+  [PASS] one-loop NDR GG T = 2/3 (1/ep - L) + 10/9 (Weyl fermion, textbook)
+  [PASS] one-loop BMHV-NDR GG: T diff = 1/3, N_B = -1/3 (BM fct then gives 5/6, 0)
+  [PASS] one-loop NDR GGG S2 poles 2/3/ep in FA, FB1, FB2 (Z1 = Z3 for S2)
+  [PASS] one-loop GGG BMHV - NDR = 2/3 tree in FA, FB1, FB2 and 0 in FC (loop only; +1/6 BM fct gives 5/6 = E9)
+  NDR one-loop GGG S2 finite: {'FA': 4/9 - 2*L/3, 'FB1': 10/9 - 2*L/3, 'FB2': 10/9 - 2*L/3, 'FC': 4/3}
+
+=== two loop, C2 S2 colour (a^2 units, ratio to tree)
+  GG B T: poles 2*(xi + 2)/(9*ep) | fin -2*L - 167*xi/432 - 8*z3 + 4205/432
+  GG B N: poles 0 | fin 5*xi/48 + 17/48
+  GG N T: poles 1/ep | fin -2*L - 8*z3 + 55/6
+  GG N N: poles 0 | fin 0
+  GGG B FA: poles (xi + 1)/(6*ep) | fin -2*L - 53*xi/144 - 8*z3 + 377/48
+  GGG B FB1: poles (xi + 1)/(6*ep) | fin -2*L - 53*xi/144 - 8*z3 + 473/48
+  GGG B FB2: poles (xi + 1)/(6*ep) | fin -2*L - 53*xi/144 - 8*z3 + 473/48
+  GGG B FC: poles 0 | fin 4
+  GGG N FA: poles 1/ep | fin -2*L - 8*z3 + 43/6
+  GGG N FB1: poles 1/ep | fin -2*L - 8*z3 + 55/6
+  GGG N FB2: poles 1/ep | fin -2*L - 8*z3 + 55/6
+  GGG N FC: poles 0 | fin 4
+  [PASS] NDR GG C2S2 transverse N = 0
+  [PASS] NDR GG C2S2 T xi-independent
+  [PASS] NDR GG C2S2 T pole = 1/ep (QED beta_1, Weyl)
+  NDR GG C2S2 T = -2*L - 8*z3 + 55/6 + 1/ep
+  [PASS] GG B T poles local (no L)
+  [PASS] GG B N poles local (no L)
+  [PASS] GGG B FA poles local (no L)
+  [PASS] GGG B FB1 poles local (no L)
+  [PASS] GGG B FB2 poles local (no L)
+  [PASS] GGG B FC poles local (no L)
+  [PASS] GG N T poles local (no L)
+  [PASS] GG N N poles local (no L)
+  [PASS] GGG N FA poles local (no L)
+  [PASS] GGG N FB1 poles local (no L)
+  [PASS] GGG N FB2 poles local (no L)
+  [PASS] GGG N FC poles local (no L)
+  Delta_T[C2S2] = -(167*xi - 245)/432   N_fin[C2S2] = N_B fin = (5*xi + 17)/48   N_B pole = 0
+  [PASS] Delta_T local (no L, z3)
+  [PASS] Delta_T[C2S2] = (245-167xi)/432 (worker / E12)
+  [PASS] N_fin[C2S2] = (17+5xi)/48 (worker / E10)
+  [PASS] BMHV GG C2S2 T pole = 2(2+xi)/(9ep) (worker; KS 1/3 x2 at xi=1)
+  [PASS] BMHV GG C2S2 N pole = 0
+  GGG BMHV - NDR finite remainders (C2S2): {'FA': -(53*xi - 99)/144, 'FB1': -(53*xi - 99)/144, 'FB2': -(53*xi - 99)/144, 'FC': 0}
+  [PASS] GGG NDR C2S2 poles = 1/ep in FA,FB1,FB2, FC pole-free (Z1 = Z3 in C2S2)
+  [PASS] GGG NDR C2S2 xi-independent
+  [PASS] GGG BMHV C2S2 poles = (xi+1)/(6ep) in tree structure, FC pole-free
+  [PASS] GGG remainder local: FA = FB1 = FB2, FC = 0, no L/z3
+  [PASS] Delta_GGG[C2S2] = (99-53xi)/144 (worker)
+  n3_long[C2S2] = Delta_T - Delta_GGG = -(2*xi + 13)/108    n3_KS = n3_long + N_fin = (37*xi + 101)/432   (xi=1: 23/72 )
+  [PASS] n3_long[C2S2] = -(2xi+13)/108 (worker)
+  [PASS] n3_KS[C2S2] = (37xi+101)/432 (worker)
+  [PASS] n3_KS[C2S2](xi=1) = 23/72 = KS 2504.06080 Eq.(4.19)
+  [PASS] KS (4.15) GG: N_fin/2 (xi=1) = 11/48 C2S2
+  [PASS] KS (4.2) GG transverse C2S2 at xi=1: pole/2 = 1/(3ep)
+  [PASS] KS (4.10) GGG C2S2 at xi=1: pole = 1/(3ep)
+
+=== direct (non-circular) Slavnov-Taylor check in the C2S2 colour
+  In C2S2 the ghost dressing functions have no two-loop part, so the ST identity for
+  p_mu Gamma^{mu nu rho}(p,-p,0) is linear: F_B2 = T and 2F_A - F_B1 + F_C = T + N (ratio units).
+  N: [T - F_B2]_fin = 0,  [T + N - (2FA - FB1 + FC)]_fin = 0
+  B: [T - F_B2]_fin = -(2*xi + 13)/108,  [T + N - (2FA - FB1 + FC)]_fin = (37*xi + 101)/432
+  [PASS] NDR C2S2: linear ST identity holds exactly (poles, L, z3, all xi)
+  [PASS] BMHV C2S2: ST identity component F_B2 fixes n3 = [T - F_B2]_fin = -(2xi+13)/108 (= worker n3_long, no E12 input)
+  [PASS] BMHV C2S2: second component 2FA - FB1 + FC + n3 = T + N - N_fin holds with the same n3
+  [PASS] one loop BMHV + BM fct (1/6 S_GGG; 5/6 S_GG - 1/6 G d^2 G): F_B2 + 1/6 = T + 1/2
+
+=== GG at phat != 0, O(eta), C2S2 (run_eta.py)
+  a1: poles 2*(xi + 2)/(9*ep) | fin -2*L - 167*xi/432 - 8*z3 + 4205/432
+  a3: poles (26*ep*xi - 43*ep + 12*xi)/(72*ep**2) | fin -L**2*xi/6 + L*(13/36 - xi/3) + 20297*xi/7560 + z3*(2/7 - 66*xi/35) - 3527/6048
+  a2: poles 2*(xi + 2)/(9*ep) | fin -2*L - 61*xi/216 - 8*z3 + 2179/216
+  nl_pp1: poles 0 | fin -2*L*xi/3 + 1157*xi/630 + z3*(32/35 - 32*xi/35) - 4/35
+  [PASS] one loop S2: a3 pole = 1/(3ep) (BM evanescent ct (S2/3ep) Gbar dhat^2 Gbar)
+  [PASS] one loop S2: a3 = (2/d) a1 exactly (analytic tensor reduction): fin 8/9 - L/3
+  [PASS] two loop: a1(eta run) = T(phat = 0 run)
+  [PASS] two loop: a2(eta run) = T + N (phat = 0 run)
+  [PASS] C2S2 a3 pole = xi/(6ep^2) + (26xi-43)/(72ep) (worker)
+  [PASS] C2S2 a3 poles local (no L)
+  [PASS] C2S2 non-local probe (eta part of pbar pbar coefficient) pole-free
+  [PASS] C2S2 a3 finite = worker analysis.out value
+  note: worker TeX (trackL_gauge_sector.tex l.113) prints the constant with the opposite sign; TeX value equals ours: False
+  [PASS] KS (4.2) C2S2 Gbar boxhat Gbar at xi=1: a3/2 = 1/(12ep^2) - 17/(144ep)
+
+51 checks, 51 pass, 0 FAIL

@@ -1,0 +1,34 @@
+[1] open Q2 one loop, A coefficient: HV -I*pi**2*ep/18 + 56*I*ep/27 + 10*I/9 + 2*I/(3*ep) | NDR -I*pi**2*ep/18 + 26*I*ep/27 + 4*I/9 + 2*I/(3*ep)
+    F_P: HV 5/3  NDR 2/3  NDR/HV = 1 - ep + O(ep**3)
+    closed one loop of G_A(x)G_B: -I*pi**2*ep/18 + 56*I*ep/27 + 10*I/9 + 2*I/(3*ep)  minus open (sA=1): 0  transverse A+B: 0
+    p1 = 2*I/3  unit = -3 p1 = -2*I  r_HV(Q2) = -5/9  r_NDR(Q2) = -2/9  Delta r = -1/3
+[2] Gram: [[8, 2, 2, 0, 2], [2, 8, 2, 0, 2], [2, 2, 8, 0, 2], [0, 0, 0, -48, 0], [2, 2, 2, 0, 2]]
+   ('d', 'A') bare A (eta=0,sA=1): {-2: 11*I/18, -1: 365*I/108, 0: I*(7895 - 66*pi**2)/648}
+      bare O(p) c_j poles (eta=0,sA=1): [301*I/108, 25*I/108, -47*I/108, -7*I/8, 4*I/9]
+      CT A: {-2: 2*I*(eta - 1)/3, -1: I*(10*eta - 7)/9, 0: I*(-3*pi**2*eta + 112*eta - 82 + 3*pi**2)/54}
+   ('d', 'B') bare A (eta=0,sA=1): {-2: -29*I/18, -1: -707*I/108, 0: I*(-13349 + 174*pi**2)/648}
+      bare O(p) c_j poles (eta=0,sA=1): [-193*I/108, -25*I/108, -61*I/108, 11*I/8, -4*I/9]
+      CT A: {-2: 2*I*(4 - eta)/3, -1: I*(37 - 10*eta)/9, 0: I*(-112*eta + 3*pi**2*eta - 12*pi**2 + 418)/54}
+   ('s', 'A') bare A (eta=0,sA=1): {-2: -4*I/3, -1: -35*I/6, 0: I*(-753 + 8*pi**2)/36}
+      bare O(p) c_j poles (eta=0,sA=1): [-11*I/12, 5*I/12, I/12, -I/8, 4*I/3]
+      CT A: {-2: 2*I*(4 - eta)/3, -1: I*(37 - 10*eta)/9, 0: I*(-112*eta + 3*pi**2*eta - 12*pi**2 + 418)/54}
+   ('s', 'B') bare A (eta=0,sA=1): {-2: I/3, -1: 5*I/3, 0: I*(120 - pi**2)/18}
+      bare O(p) c_j poles (eta=0,sA=1): [-I/12, -5*I/12, 11*I/12, 5*I/8, -4*I/3]
+      CT A: {-2: 2*I*(eta - 1)/3, -1: I*(10*eta - 7)/9, 0: I*(-3*pi**2*eta + 112*eta - 82 + 3*pi**2)/54}
+[3] vector part (Furry): {-2: 0, -1: 0, 0: 0}
+    eta dependence of axial part: {-2: 0, -1: 0, 0: 0}
+    renormalized axial class, d-dim CT: {-2: I, -1: I/6, 0: I*(-54*zeta(3) - 29)/18}  finite = -5.21728182058989*I
+    double pole / p1 = 3/2
+    bare/CT double pole: -1/2
+    summed transversality (bare, p=0): {-2: 0, -1: 0, 0: 0}
+    summed O(p) c_j poles: [0, 0, 0, I*sA/2, 0]  double: [0, 0, 0, 0, 0]
+    summed O(p) c_j finite (eta=0,sA=1): [I*(-11 + 24*zeta(3))/6, 0, -I/2, I*(31/12 - zeta(3)), I*(7 - 12*zeta(3))/3]
+    bare p=0 A summed finite (eta=0, sA=1): {-2: -I, -1: -11*I/3, 0: I*(-68 + pi**2)/6}
+    ('d', 'A') pole(pen full)/(c pole(pen Q)) = 1
+    ('d', 'B') pole(pen full)/(c pole(pen Q)) = 1
+    ('s', 'A') pole(pen full)/(c pole(pen Q)) = 1
+    ('s', 'B') pole(pen full)/(c pole(pen Q)) = 1
+[4] gamma1(Qt1->P)/P-unit (b16, b4): -8*b16/3 + 2*b4/3 + 1/3  ; HV(tau): 2*tau/3 - 1/3  tau=2: 1
+    without E bookkeeping (d-dim CT only): 1/3
+[5] r2_HV(tau)(Qt1)|_P = -5*tau/9 + 49/36 + 3*zeta(3)/2  tau=2: 1/4 + 3*zeta(3)/2 = 2.05308535473939
+    variant: p_s=0 A only (no on-shell projection): poles {-2: I, -1: -I/3, 0: -46*I/9}  gamma1 = 2*tau/3 - 4/3  r2 = 28/9 - 5*tau/9

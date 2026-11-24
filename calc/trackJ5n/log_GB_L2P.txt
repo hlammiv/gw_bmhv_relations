@@ -1,0 +1,5 @@
+   FORM GB_L2P_d0t0P1 0.5s
+   FORM GB_L2P_d1t0P1 0.5s
+[2] {Cx2} w=1  c:C#0>co[p] c:ci>C#1[p] c:C#1>C#0[k1] g:C#0>C#1[k1+-p] dress={3: ('b',)} ct3s=[]
+[2] {Cx2} w=1  c:C#0>co[p] c:ci>C#1[p] c:C#1>C#0[k1] g:C#0>C#1[k1+-p] dress={3: ('s',)} ct3s=[]
+configs 2, total 1s

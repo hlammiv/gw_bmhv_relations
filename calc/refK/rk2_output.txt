@@ -1,0 +1,60 @@
+1. NDR maps  class[B_j] = sum_k m_kj(n) B_k   (n = d - 4)
+   a  [B_1] = {1: (n + 2)**2}
+   b  [B_1] = {1: 3*n + 10, 3: 6}
+   b' [B_1] = {1: 3*n + 10, 3: 6}
+   c1 [B_1] = {1: 3*n + 10, 3: -6}
+   c2 [B_1] = {1: 3*n + 10, 3: -6}
+   gamma^3 (x) gamma^3 = L^3 B_0 = {3: 6, 1: 3*n + 10}   (= 6 B_3 + (3d-2) B_1)
+   sum rule X_b + X_c = (6d - 4) V  [ok];  b' = b and c2 = c1 on B_1: True
+   BMU: 16 - 4 eps for the b structure  <=>  B_3 -> (1 + 1/3 eps) V (LL);  then c structure = 4 + (-8) eps   [Greek: 4 - 8 eps]
+   a structure on V: (n + 2)**2 -> (4, -8)  [Greek: 4 - 8 eps]
+   poles (xi = 1, vertex diagrams): <O> = {'O': N + 2/N, 'Ot': -3}   [2411.19861 app:olc: (2C_F + 3/N) O - 3 Ot = (2C_F - 3(1-1/N)) Q - 3 E_F]
+   r^NDR(BMU), VLL: {'O': {'O': -2*N + 3/N, 'Ot': -1}, 'Ot': {'O': -1, 'Ot': -2*N + 3/N}}
+
+2. HV structures of V_LL = gbar^mu P_L (x) gbar_mu P_L   [hat rank 0 | 1 | 2 ; polynomials in n]
+   a  : rank0 {'VLL': n**2 + 4, 'VRL': 4*n} | rank1 {} (residual outside S,V,T basis 0.0) | rank2 {}
+   b  : rank0 {'VLL': n + 16} | rank1 {'SLL': 8, 'TLL': -2} (residual outside S,V,T basis 0.0) | rank2 {'VLL': 2}
+   b' : rank0 {'VLL': n + 16} | rank1 {'SRR': 8, 'TRR': -2} (residual outside S,V,T basis 0.0) | rank2 {'VLL': 2}
+   c1 : rank0 {'VLL': n + 4} | rank1 {'SLR': 8} (residual outside S,V,T basis 0.0) | rank2 {'VLL': -2}
+   c2 : rank0 {'VLL': n + 4} | rank1 {'SRL': 8} (residual outside S,V,T basis 0.0) | rank2 {'VLL': -2}
+   reading: rank 2 multiplies Bhat_2 = sum_{a<b} ghat^a ghat^b (x) ghat_a ghat_b;  sum_{ab} ghat^a ghat^b (x) ghat_a ghat_b = n + 2 Bhat_2,
+            so 'sum_ab = tau n + E_tau'  <=>  Bhat_2 -> (tau - 1) n / 2.   Naterop-Stoffer eq. (EvanescentFourFermionStructures): tau = 0.
+   eps-coefficients on V_LL (tau general): {'a': 0, 'b': -2*tau, "b'": -2*tau, 'c1': 2*tau - 4, 'c2': 2*tau - 4}    [author: a 0, b -2 tau, c -2(2 - tau)]
+   same-line flip: V_LL -> V_RL with structure 4*n -> finite -2 C_F per current  [author -2 C_F]
+   r^HV(tau), VLL chirality-conserving: {'O': {'O': (1 - tau)/N, 'Ot': tau - 1}, 'Ot': {'O': tau/2, 'Ot': (-tau + (N**2 - 1)*(tau - 2))/(2*N)}}
+
+3. Delta r = r^HV(tau) - r^NDR(BMU), VLL: {'O': {'O': (2*N**2 - tau - 2)/N, 'Ot': tau}, 'Ot': {'O': (tau + 2)/2, 'Ot': (N**2 - 2)*(tau + 2)/(2*N)}}
+   tau = 0: author's matrix reproduced: True
+   tau = 1: author's matrix reproduced: True
+   SAME-LINE part only, NDR - HV:  <Q2=O>: {'O': -2*(N - 1)*(N + 1)/N, 'Ot': 0}  <Q1=Ot>: {'O': -2, 'Ot': 2/N}
+      = -4 C_F Q2  and  -2 (Q2 - Q1/N): Track D's numbers, as SAME-LINE parts.
+   FULL NDR(BMU) - HV(tau):  <Q2>: {'O': -(2*N**2 - tau - 2)/N, 'Ot': -tau}   <Q1>: {'O': -(tau + 2)/2, 'Ot': -(N**2 - 2)*(tau + 2)/(2*N)}
+   B_K (Delta F = 2, Ot = O by Fierz, E_F renormalised to zero): Delta r = (N - 1)*(2*N + tau + 2)/N  ; author (N-1)(2N+2+tau)/N : True
+      N = 3: tau = 0, 1, 2 -> [16/3, 6, 20/3]
+      decomposition at general tau:  same-line 4 C_F  +  cross-line tau*(N - 1)/N  = tau (N-1)/N
+      individual cross-line diagrams (coefficient of (Ot - O/N)/2, HV - BMU): {'b': (tau - 2)/2, "b'": (tau - 2)/2, 'c1': (tau + 2)/2, 'c2': (tau + 2)/2}  -> they cancel at tau = 0 only in the sum
+
+4. Fierz breaking:  (r_+-, r_-+):  HV(tau) (-(N + 1)*(tau - 2)/4, -(N - 1)*(tau - 2)/4)  ; NDR(BMU) (0, 0)
+      HV tau=0: [N/2 + 1/2, N/2 - 1/2]  tau=1: [(N + 1)/4, (N - 1)/4]  tau=2: [0, 0]
+   Flavour test, Delta S = 1 current-current sector.  A = (sbar u)(ubar d), B = (sbar d)(ubar u), singlet currents;
+   At, Bt colour crossed.  4D: At = B, Bt = A.  u <-> d exchange of the quark fields maps A <-> B exactly in any flavour-blind scheme.
+     flavour-projected '27-like' A + B:  <A+B> = (r_OO + r_OOt)(A+B)                    antisymmetric admixture: 0 (every tau)
+     colour-mixed form  A + At (= A + B in 4D, the form used when Fierz identities reduce the basis):
+        <A + At> has an (A - B) [pure (8,1)] component with finite coefficient -(N + 1)*(tau - 2)/4 a_s ;  tau=0: (N + 1)/2 , N=3: 2
+        <A - At> (= A - B in 4D, 'pure (8,1)') has an (A + B) [contains (27,1)] component -(N - 1)*(tau - 2)/4 a_s ; tau=0: (N - 1)/2 , N=3: 1
+     NDR(BMU): both vanish: (0, 0)
+
+5. BMHV with 4D gluon vertex (Di Noi et al): same-line structure {'VLL': 4, 'VRL': 2*n} -> diagonal eps-coeff 0 , flip -1 C_F per current (half of HV)
+   cross-line, 4D vertex: b {(0, 'VLL'): 16, (1, 'SLL'): 4, (1, 'TLL'): -1}  c {(0, 'VLL'): 4, (1, 'SLR'): 4}
+
+6. 2411.19861
+   Pi_mu-evanescence of g^3(x)g^3 + c Q requires c = +((D-10)D+8): then B_3 -> -(n - 2)*(n + 3)/6  =  -2*epsilon**2/3 + epsilon/3 + 1
+   with the printed sign, E_1 = g^3(x)g^3 - ((D-10)D+8) Q -> (16 + 16) Q = 32 Q at D = 4.  4D value of g^3(x)g^3 on LL: 16
+   [ok] Pi_mu[g^3(x)g^3]/Pi_mu[Q] = -((D-10)D+8) at D = 4, 6, 8 (explicit traces): sign misprint in eq. (eq:E1) confirmed;
+        the paper's own G_3^s (same gamma^3 structure, '+ (D(D-10)+8) p1.p2 Q^s') has the consistent sign.
+   eq. (eq:E3): g^5(x)g^5 -> (D-2)(D((D-26)D+152)-128) Q = 256 - 224*epsilon + O(epsilon**2)  => B_5 -> 3*epsilon/10 - 7*epsilon**2/10 + O(epsilon**3)
+   [ok] Pi_mu[g^5(x)g^5]/Pi_mu[Q] = (D-2)(D((D-26)D+152)-128) at D = 6, 8: eq. (eq:E3) as printed is right
+   E_1^s inserted in the five classes: O(eps^0) vanishes in each; eps-coefficients {'a': 96, 'b': -96, "b'": -96, 'c1': 0, 'c2': 0}
+   finite <E_1> on Q (O + Ot -> Q): 24*(N - 1)*(N + 2)/N   target 24(2C_F + 1 - 1/N) = 24*(N - 1)*(N + 2)/N
+   finite <E_2> on Q             : 48*(N - 1)/N   target 48(1 - 1/N)        = 48*(N - 1)/N
+   [ok] both finite constants of app:olc reproduced (sign as in the printed matrix elements)

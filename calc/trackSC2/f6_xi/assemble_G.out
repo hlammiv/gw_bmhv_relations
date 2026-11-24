@@ -1,0 +1,23 @@
+C (one loop) = -1/2
+== one-loop triangle (own pipeline)
+   H0   ep^0: 4/3
+   H0   ep^1: 26/9
+   H1   ep^1: -4*a/3
+   H2   ep^0: 2*(a**2 + b**2)/3
+   H2   ep^1: (13*a**2 + 5*b**2)/9
+   S1   ep^0: -2*(a**2 + b**2)/3
+   S1   ep^1: 2*(3*Lq - 8)*(a**2 + b**2)/9
+   tot  ep^0: 4/3
+   tot  ep^1: (6*Lq*a**2 + 6*Lq*b**2 - 3*a**2 - 12*a - 11*b**2 + 26)/9
+== two-loop graphs, part G (own normalization C from one loop)
+   H0   ep^0: -2/3
+   H2   ep^0: -13*(a**2 + b**2)/24
+   S1   ep^0: -(a**2 + b**2)/9
+   S2   ep^0: 47*(a**2 + b**2)/72
+   tot  ep^0: -2/3
+== coefficient of (1-xi) = -G  (Track M5 table: H0 2/3, H2 -13/24 qq, S1 -1/9 qq, S2 47/72 qq; qq = -s^2)
+   H0   ep^0: 2/3
+   H2   ep^0: 13*(a**2 + b**2)/24
+   S1   ep^0: (a**2 + b**2)/9
+   S2   ep^0: -47*(a**2 + b**2)/72
+   tot  ep^0: 2/3

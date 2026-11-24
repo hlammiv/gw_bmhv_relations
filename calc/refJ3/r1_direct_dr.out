@@ -1,0 +1,23 @@
+== two-point, direct DR
+[PASS] 2-pt: K*_{mu nu} = (1/3)(yR-yL)^2 p^2 delta_{mu nu} exactly (no p_mu p_nu, no odd, DR j_F)
+   (0s)
+== three-point, direct DR
+   mu=0 done (8s)
+   mu=1 done (15s)
+   mu=2 done (21s)
+   mu=3 done (27s)
+[PASS] 3-pt: K*_{mu nu rho} = -(4/3)(yR^3-yL^3) eps_{mu nu rho s}(p-q)_s exactly (no even part, no mixed charges)
+== four-point, zero external momentum (only UV poles of hat terms; Delta-independent)
+  K4 (0, 0, 0, 0) 2*(yL - yR)**4
+  K4 (0, 0, 1, 1) 2*(yL - yR)**4/3
+  K4 (0, 1, 0, 1) 2*(yL - yR)**4/3
+  K4 (0, 1, 1, 0) 2*(yL - yR)**4/3
+  K4 (0, 1, 2, 3) 0
+  K4 (0, 0, 0, 1) 0
+  K4 (2, 3, 2, 3) 2*(yL - yR)**4/3
+[PASS] 4-pt: K* = (2/3)(yR-yL)^4 (dd+dd+dd)
+== controls
+  control (P_chi on leg 1, ordered): -2*(p3 - q3)*(yL - yR)*(yL**2 + yL*yR + yR**2)/3
+  true   : 4*(p3 - q3)*(yL - yR)*(yL**2 + yL*yR + yR**2)/3
+[PASS] control: gamma5 slot matters (kernel changes)
+ALL PASS (29s)

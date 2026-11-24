@@ -1,0 +1,5 @@
+pi_amp/i = eps*(54*xi**2 + 27*xi*z2 + 108*xi - 117*z2 + 590)/108 + (9*xi**2 + 18*xi + 97)/36 - (3*xi - 13)/(6*eps)
+c0 = -5*(3*xi - 13)/(36*eps)    c1 = -(45*xi**2 + 219*xi - 74)/216 + 5*(3*xi - 13)/(36*eps)
+pole(c0+c1) = 0
+rule x_G = (45*xi**2 + 219*xi - 74)/432 + 5*(3*xi - 13)/(72*eps)
+worker G group - rule (mine) = 0

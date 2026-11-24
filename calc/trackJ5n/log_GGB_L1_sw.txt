@@ -1,0 +1,7 @@
+   FORM GGB_L1_sw_d0t0PT 0.7s
+   FORM GGB_L1_sw_d1t0PT 0.6s
+   FORM GGB_L1_sw_d2t0PT 0.5s
+[1] {Cx2} w=1  g:eg>C#0[p] g:eg2>C#1[-p] c:C#0>C#1[k1] c:C#1>C#0[k1+-p] dress={} ct3s=[]
+[1] {3x2} w=1/2  g:eg>3#0[p] g:eg2>3#1[-p] g:3#0>3#1[k1] g:3#0>3#1[-k1+p] dress={} ct3s=[]
+[1] {Fx2} w=1  g:eg>F#0[p] g:eg2>F#1[-p] f:F#0>F#1[k1] f:F#1>F#0[k1+-p] dress={} ct3s=[]
+configs 3, total 2s

@@ -1,0 +1,32 @@
+=== harmonic hedgehog, w=1 (exact in the basis) ===
+n=1: mult R (m^2=0,2,4,..) [1, 1, 1, 1, 1]  expected [1, 1, 1, 1, 1];  L [0, 1, 1, 1, 1] expected [0, 1, 1, 1, 1];  index=1  OK
+n=2: mult R (m^2=0,2,4,..) [1, 2, 4, 6, 8]  expected [1, 2, 4, 6, 8];  L [0, 2, 4, 6, 8] expected [0, 2, 4, 6, 8];  index=1  OK
+n=3: mult R (m^2=0,2,4,..) [1, 3, 9, 19, 33]  expected [1, 3, 9, 19, 33];  L [0, 3, 9, 19, 33] expected [0, 3, 9, 19, 33];  index=1  OK
+n=4: mult R (m^2=0,2,4,..) [1, 4, 16, 44, 96]  expected [1, 4, 16, 44, 96];  L [0, 4, 16, 44, 96] expected [0, 4, 16, 44, 96];  index=1  OK
+
+=== forms vs gamma-matrix hedgehog, anharmonic w=1, lam=0.15, b=1.4 ===
+n=1: gamma-matrix orientation +1 = form version (diff 5.1e-13); reflected defect has R<->L (diff 8.1e-13)
+n=1 K=30: lowest T+^dag T+ : [6.531808e-13 2.341939e+00 5.257173e+00 8.593112e+00 1.228255e+01]
+           lowest T+ T+^dag : [ 2.341939  5.257173  8.593112 12.282547 16.283041]
+     zero-mode eigenvalue (truncation) 6.53e-13; gap m^2=2.34194; pairing max|R_(j+1)-L_j|=6.5e-06  OK
+n=2: gamma-matrix orientation -1 = form version (diff 1.1e-13); reflected defect has R<->L (diff 1.3e-13)
+n=2 K=14: lowest T+^dag T+ : [3.648590e-07 2.441703e+00 2.441703e+00 4.859886e+00 5.223593e+00]
+           lowest T+ T+^dag : [2.4417   2.4417   4.859888 5.223589 5.223589]
+     zero-mode eigenvalue (truncation) 3.65e-07; gap m^2=2.44170; pairing max|R_(j+1)-L_j|=8.8e-06  OK
+n=3: gamma-matrix orientation -1 = form version (diff 1.4e-13); reflected defect has R<->L (diff 2.1e-13)
+n=3 K=9: lowest T+^dag T+ : [1.377392e-04 2.536484e+00 2.536484e+00 2.536484e+00 5.046126e+00]
+           lowest T+ T+^dag : [2.536181 2.536181 2.536181 5.046334 5.046334]
+     zero-mode eigenvalue (truncation) 1.38e-04; gap m^2=2.53648; pairing max|R_(j+1)-L_j|=8.9e-04  OK
+n=4: gamma-matrix orientation +1 = form version (diff 3.2e-13); reflected defect has R<->L (diff 2.6e-13)
+n=4 K=7: lowest T+^dag T+ : [8.739369e-04 2.626401e+00 2.626401e+00 2.626401e+00 2.626401e+00]
+           lowest T+ T+^dag : [2.626202 2.626202 2.626202 2.626202 5.224117]
+     zero-mode eigenvalue (truncation) 8.74e-04; gap m^2=2.62640; pairing max|R_(j+1)-L_j|=2.8e-04  OK
+
+=== zero mode eigenvalue vs cutoff (anharmonic, n=2,3): must decrease towards 0, L stays gapped ===
+n=2 K=8: min R 4.846e-05   min L 2.441735
+n=2 K=12: min R 2.351e-06   min L 2.441701
+n=2 K=16: min R 2.272e-08   min L 2.441700
+n=3 K=6: min R 6.185e-04   min L 2.536337
+n=3 K=8: min R 1.377e-04   min L 2.536181
+
+ALL OK

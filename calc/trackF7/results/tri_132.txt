@@ -1,0 +1,33 @@
+
+Time =       0.00 sec    Generated terms =          8
+               F         Terms in output =          8
+                         Bytes used      =        392
+
+Time =       0.00 sec    Generated terms =         31
+               F         Terms in output =         31
+                         Bytes used      =       1820
+
+Time =       0.00 sec    Generated terms =         12
+               F         Terms in output =          9
+                         Bytes used      =        576
+
+Time =       0.00 sec    Generated terms =          9
+               F         Terms in output =          9
+                         Bytes used      =        620
+
+   F =
+
+       + h * (
+          - 8*e_(s1,ep1,ep2,ep3)*i_
+          - 8*e_(s2,ep1,ep2,ep3)*i_
+          - 8*e_(s3,ep1,ep2,ep3)*i_
+          )
+
+       + 4*e_(s1,s2,s3,ep1)*ep2.ep3*i_
+          - 4*e_(s1,s2,ep2,ep3)*s3.ep1*i_
+          - 4*e_(s1,s3,ep1,ep2)*s2.ep3*i_
+          - 4*e_(s1,s3,ep1,ep3)*s2.ep2*i_
+          + 4*e_(s2,s3,ep2,ep3)*s1.ep1*i_
+          - 4*e_(s2,ep1,ep2,ep3)*s1.s3*i_
+         ;
+

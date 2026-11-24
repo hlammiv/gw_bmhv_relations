@@ -1,0 +1,37 @@
+point: M_b^2 = 3, xi_b = 2/5, M_c^2 = 7/2, xi_c = 3
+   NDR self-energy  sn = 2*gamma_E/5 - 2*log(5)/5 + 2*log(6)/5 + 11/10 - 2/(5*ep)
+   NDR vertex       vn = -2*gamma_E/5 - 11/10 - 2*log(6)/5 + 2*log(5)/5 + 2/(5*ep)
+   NDR conv triangle tcN = -81*gamma_E/20 - 252*log(7)/23 - 63*log(21)/20 - 18*log(5)/115 + 18*log(6)/115 + 27/8 + 6489*log(2)/460 + 99*log(3)/10 + 81/(20*ep)
+   dSL   massive BMHV-NDR = common-IR-mass block: True   (has eps pole or log: False)
+   dSR   massive BMHV-NDR = common-IR-mass block: True   (has eps pole or log: False)
+   dVL   massive BMHV-NDR = common-IR-mass block: True   (has eps pole or log: False)
+   dVR   massive BMHV-NDR = common-IR-mass block: True   (has eps pole or log: False)
+   dTcL  massive BMHV-NDR = common-IR-mass block: True   (has eps pole or log: False)
+   dTcR  massive BMHV-NDR = common-IR-mass block: True   (has eps pole or log: False)
+   dTfL  massive BMHV-NDR = common-IR-mass block: True   (has eps pole or log: False)
+   dTfR  massive BMHV-NDR = common-IR-mass block: True   (has eps pole or log: False)
+point: M_b^2 = 1, xi_b = 1, M_c^2 = 5, xi_c = 1/3
+   NDR self-energy  sn = gamma_E + 1/2 - 1/ep
+   NDR vertex       vn = -gamma_E - 1/2 + 1/ep
+   NDR conv triangle tcN = -5*gamma_E/2 - 55*log(5)/16 + 5*log(3)/8 + 25/12 + 5/(2*ep)
+   dSL   massive BMHV-NDR = common-IR-mass block: True   (has eps pole or log: False)
+   dSR   massive BMHV-NDR = common-IR-mass block: True   (has eps pole or log: False)
+   dVL   massive BMHV-NDR = common-IR-mass block: True   (has eps pole or log: False)
+   dVR   massive BMHV-NDR = common-IR-mass block: True   (has eps pole or log: False)
+   dTcL  massive BMHV-NDR = common-IR-mass block: True   (has eps pole or log: False)
+   dTcR  massive BMHV-NDR = common-IR-mass block: True   (has eps pole or log: False)
+   dTfL  massive BMHV-NDR = common-IR-mass block: True   (has eps pole or log: False)
+   dTfR  massive BMHV-NDR = common-IR-mass block: True   (has eps pole or log: False)
+point: M_b^2 = 9/4, xi_b = 2, M_c^2 = 1/7, xi_c = 1
+   NDR self-energy  sn = 2*gamma_E - 2*log(2) - 1/2 + 4*log(3) - 2/ep
+   NDR vertex       vn = -2*gamma_E - 4*log(3) + 1/2 + 2*log(2) + 2/ep
+   NDR conv triangle tcN = -15*gamma_E/4 - 56889*log(3)/7198 - 726*log(7)/3599 + 25/8 + 22869*log(2)/3599 + 15/(4*ep)
+   dSL   massive BMHV-NDR = common-IR-mass block: True   (has eps pole or log: False)
+   dSR   massive BMHV-NDR = common-IR-mass block: True   (has eps pole or log: False)
+   dVL   massive BMHV-NDR = common-IR-mass block: True   (has eps pole or log: False)
+   dVR   massive BMHV-NDR = common-IR-mass block: True   (has eps pole or log: False)
+   dTcL  massive BMHV-NDR = common-IR-mass block: True   (has eps pole or log: False)
+   dTcR  massive BMHV-NDR = common-IR-mass block: True   (has eps pole or log: False)
+   dTfL  massive BMHV-NDR = common-IR-mass block: True   (has eps pole or log: False)
+   dTfR  massive BMHV-NDR = common-IR-mass block: True   (has eps pole or log: False)
+all blocks mass independent: True

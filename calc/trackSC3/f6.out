@@ -1,0 +1,30 @@
+orderings: 12 ; with an S2 region (E1, E3 adjacent): 6
+normalization N fixed by H q^0 Feynman part = 8/3 :  N = -1/4
+
+Euclidean, p^2 = 1, q = c p + s e1 (c = p.q, q^2 = c^2 + s^2), x counts powers of q beyond the leading P ~ G
+== Feynman part
+   H poles (1/ep^2, 1/ep), all orders in x: [0, 0]
+   H q^0 : 8/3
+   H q^1 : 0
+   H q^2 : -19*(c**2 + s**2)/12   -> coefficient of q^2 = c^2+s^2: -19/12 ; (p.q)^2 term beyond q^2: 0
+   S2 poles (1/ep^2, 1/ep): [0, 0]
+   S2 (leading power, units q^2/p^2 with 1/p^2 = iP2): iP2/4  -> coefficient: 1/4
+== (1-xi) coefficient, DIRECT
+   H poles (1/ep^2, 1/ep), all orders in x: [0, 0]
+   H q^0 : 2/3
+   H q^1 : 0
+   H q^2 : 13*(c**2 + s**2)/24   -> coefficient of q^2 = c^2+s^2: 13/24 ; (p.q)^2 term beyond q^2: 0
+   S2 poles (1/ep^2, 1/ep): [0, 0]
+   S2 (leading power, units q^2/p^2 with 1/p^2 = iP2): -47*iP2/72  -> coefficient: -47/72
+== (1-xi) coefficient, WI-REDUCED
+   H poles (1/ep^2, 1/ep), all orders in x: [0, 0]
+   H q^0 : 2/3
+   H q^1 : 0
+   H q^2 : 13*(c**2 + s**2)/24   -> coefficient of q^2 = c^2+s^2: 13/24 ; (p.q)^2 term beyond q^2: 0
+   S2 poles (1/ep^2, 1/ep): [0, 0]
+   S2 (leading power, units q^2/p^2 with 1/p^2 = iP2): -47*iP2/72  -> coefficient: -47/72
+
+DIRECT - WI-REDUCED (sum over orderings; x^0..x^2, poles and ep^0):  H: 0   S2: 0
+
+targets (Track M5 / SC2, Euclidean s^2 = q_E^2):  Feynman 8/3, -19/12, S2 +1/4 ;  (1-xi): 2/3, +13/24, S2 -47/72
+with S1 (two-code: F 4/3, (1-xi) 1/9):  Feynman  -19/12 + 4/3 + 1/4 = 0 ;  (1-xi)  13/24 + 1/9 - 47/72 = 0

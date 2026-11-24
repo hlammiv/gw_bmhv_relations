@@ -1,0 +1,14 @@
+n=2: cA=+0.0000 cB=-2.0000 cC=+2.0000 cD=-16.0000 (vector: +16.0000)
+n=4: cA=+8.0000 cB=-4.0000 cC=+4.0000 cD=-32.0000 (vector: +36.0000)
+n=6: cA=+24.0000 cB=-6.0000 cC=+6.0000 cD=-48.0000 (vector: +64.0000)
+n=8: cA=+48.0000 cB=-8.0000 cC=+8.0000 cD=-64.0000 (vector: +100.0000)
+fitted (checked at n=8):  cA = n*(n - 2)   cB = -n   cC = n   cD = -8*n   cV = (n + 2)**2
+Route A:  A = I*e**2/(8*pi**2) * g5 q ;  B = -I*e**2/(8*pi**2) * g5 p ;  C = I*e**2/(8*pi**2) * g5 p'
+   A + B + C = ( 1 ) * (alpha/pi) * i g5 qslash      [tree d.j5 vertex = i g5 qslash]
+   share of the fermion-bilinear vertex (diagram A): 1/2 ; of the psibar-A-psi vertices (B+C): 1/2
+Route B:  Lambda_A^mu - Lambda_V^mu g5 = ( 1 ) * (alpha/pi) * gbar^mu g5   =>  Z5 = 1 - 1 * alpha/pi
+   Larin hep-ph/9302240 eq.(z5): Z5^ns = 1 + a(-4 C_F), a = alpha_s/(4pi);  QED (C_F=1): 1 - alpha/pi.   AGREES (both routes).
+Route C:  32 pi^2 * s I3(s) at s = 1e-4, 1, 1e2, 1e4, 1e6: 0.000158, 0.573392, 0.992202, 0.999921, 0.999999
+   => diagram A = -(decoupling limit of a 4D triangle with heavy fermion AND heavy photon, 2m g5 insertion): reproduces A exactly.
+   B, C are n x (log-divergent 4D integral): no fixed-mass 4D meaning; they carry the other half of Z5 - 1.
+ALL REFEREE Z5 CHECKS PASSED

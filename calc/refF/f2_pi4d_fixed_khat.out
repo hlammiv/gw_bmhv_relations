@@ -1,0 +1,19 @@
+(1),(2): ghost decomposition 2B_m - B_M1 - B_M2 at fixed m, 4D symmetric integration
+   m     rho    Q     B'11 (longitudinal)   1/(8pi^2 rho^2 m^2)    B'22-B'11            -(Q^2/12pi^2)[2P-P-P]
+   0.7   1.0   0.9   +0.025847239        +0.025847241         -0.003831875        -0.003831875
+   0.7   1.0   2.3   +0.025847239        +0.025847241         -0.028412737        -0.028412739
+   1.5   0.6   0.9   +0.015635983        +0.015635985         -0.000228905        -0.000228905
+   0.4   2.0   1.4   +0.019789293        +0.019789294         -0.018130111        -0.018130111
+   0.25  1.0   1.0   +0.202642355        +0.202642367         -0.032565089        -0.032565090
+   worst relative deviation: 5.32e-07
+   => at fixed khat the two-point function is NOT transverse:  q_mu B'^{mu nu} = q^nu /(8 pi^2 rho^2 m^2),
+      a q-independent photon mass term ~ M2^2 (the heavy ghost), because sum c_i M_i^2 = -1/(rho^2 m^2) != 0.
+      Control: a single Dirac loop (weights (1,) and (1,-1) with the SAME surface rule):
+      one massive loop, R0 fixed (quadratically divergent; value is the cutoff term): B11 = +849943.6846 (not meaningful)
+      PV pair m=0.7, M=1.9: B11 = +0.039515   prediction -(sum c M^2)/(8pi^2) = +0.039515
+(3): direct Feynman rules of D' (2T' - U'), 4D, finite ball of radius Rmax (symmetric routing)
+   m=0.7 rho=1.0 Q=0.9:   Rmax    direct B11    direct B22    | ghost B11     ghost B22   (same ball)
+                           20.0   +0.025591    +0.021794    | +0.025591    +0.021794
+                           40.0   +0.025783    +0.021960    | +0.025783    +0.021960
+                           80.0   +0.025831    +0.022001    | +0.025831    +0.022001
+                           160.0  +0.025843    +0.022012    | +0.025843    +0.022012

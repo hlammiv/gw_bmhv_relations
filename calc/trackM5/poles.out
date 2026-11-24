@@ -1,0 +1,26 @@
+BMHV (Ktil units, N1 = -1/4):
+  T F H0 0
+  T F H1 0
+  T F H2 0
+  T F S1 0
+  KIN F H0 0
+  KIN F H1 0
+  KIN F H2 0
+  KIN F S1 0
+  D F H0 0
+  D F H1 0
+  D F H2 0
+  D F S1 0
+  D F S2 0
+  D G H0 0
+  D G H1 0
+  D G H2 0
+  D G S1 0
+  D G S2 0
+Kreimer, reading E2 (Ktil units, before the (1-ep)(1-2ep) division):
+  F H -2*qq/3
+  F S1 4*qq/3
+  F S2 -2*qq/3
+  G H 2*qq/3
+  G S1 -4*qq/3
+  G S2 2*qq/3

@@ -1,0 +1,37 @@
+one loop: 0 graphs (0s)
+   FORM V1NS_l2_0 2.2s
+two loops: 5 graphs (5s)
+   FORM V1NS_ct_0 1.4s
+one loop x counterterm: 4 graphs (7s)
+  [2] {3,Fx4} w=1  f:F#0>eo[p] f:ei>F#1[p] g:eg>3#0[0] g:3#0>F#1[-k1] g:3#0>F#2[k1] f:F#1>F#0[-k1+p] g:F#0>F#3[-k1] f:F#2>F#3[k2] f:F#3>F#2[-k1+k2]
+        A0 = CA*(-L**2*S2*xi/4 - L**2*S2/2 + 17*L*S2*xi/24 + 17*L*S2/12 + L*S2*xi/(4*ep) + L*S2/(2*ep) + S2*xi*z2/8 - 365*S2*xi/288 + S2*z2/4 - 389*S2/144 - 17*S2*xi/(48*ep) - 17*S2/(24*ep) - S2*xi/(8*ep**2) - S2/(4*ep**2))
+        B0 = CA*(-L*S2*xi/3 - 2*L*S2/3 + 13*S2*xi/36 + 25*S2/18 + S2*xi/(6*ep) + S2/(3*ep))
+  [2] {3,Fx4} w=1  f:F#0>eo[p] f:ei>F#1[p] g:eg>3#0[0] g:3#0>F#0[k1] g:3#0>F#2[-k1] f:F#1>F#0[-k1+p] g:F#1>F#3[k1] f:F#2>F#3[-k2] f:F#3>F#2[k1+-k2]
+        A0 = CA*(-L**2*S2*xi/4 - L**2*S2/2 + 17*L*S2*xi/24 + 17*L*S2/12 + L*S2*xi/(4*ep) + L*S2/(2*ep) + S2*xi*z2/8 - 365*S2*xi/288 + S2*z2/4 - 389*S2/144 - 17*S2*xi/(48*ep) - 17*S2/(24*ep) - S2*xi/(8*ep**2) - S2/(4*ep**2))
+        B0 = CA*(-L*S2*xi/3 - 2*L*S2/3 + 13*S2*xi/36 + 25*S2/18 + S2*xi/(6*ep) + S2/(3*ep))
+  [2] {Fx5} w=1  f:F#0>eo[p] f:ei>F#1[p] g:eg>F#2[0] f:F#2>F#0[k1] g:F#0>F#3[k1+-p] f:F#1>F#2[k1] g:F#1>F#4[-k1+p] f:F#3>F#4[k1+-k2] f:F#4>F#3[-k2+p]
+        A0 = C2*(L*S2 - 7*S2/4 - S2/(2*ep)) + CA*(-L*S2/2 + 7*S2/8 + S2/(4*ep))
+        B0 = 2*C2*S2 - CA*S2
+  [2] {Fx5} w=1  f:F#0>eo[p] f:ei>F#1[p] g:eg>F#2[0] f:F#1>F#0[k1] g:F#0>F#3[k1+-p] g:F#1>F#4[-k1+p] f:F#2>F#4[k1+-k2] f:F#3>F#2[k1+-k2] f:F#4>F#3[-k2+p]
+        A0 = C2*(-2*L**2*S2*xi - 2*L**2*S2 + 17*L*S2*xi/3 + 11*L*S2/3 + 2*L*S2*xi/ep + 2*L*S2/ep + S2*xi*z2 - 365*S2*xi/36 + S2*z2 - 287*S2/36 - 17*S2*xi/(6*ep) - 11*S2/(6*ep) - S2*xi/ep**2 - S2/ep**2) + CA*(L**2*S2*xi + L**2*S2 - 17*L*S2*xi/6 - 11*L*S2/6 - L*S2*xi/ep - L*S2/ep - S2*xi*z2/2 + 365*S2*xi/72 - S2*z2/2 + 287*S2/72 + 17*S2*xi/(12*ep) + 11*S2/(12*ep) + S2*xi/(2*ep**2) + S2/(2*ep**2))
+        B0 = C2*(-8*L*S2*xi/3 - 8*L*S2/3 + 26*S2*xi/9 + 38*S2/9 + 4*S2*xi/(3*ep) + 4*S2/(3*ep)) + CA*(4*L*S2*xi/3 + 4*L*S2/3 - 13*S2*xi/9 - 19*S2/9 - 2*S2*xi/(3*ep) - 2*S2/(3*ep))
+  [2] {Fx5} w=1  f:F#0>eo[p] f:ei>F#1[p] g:eg>F#2[0] f:F#1>F#0[k1] g:F#0>F#3[k1+-p] g:F#1>F#4[-k1+p] f:F#2>F#3[-k2+p] f:F#4>F#2[-k2+p] f:F#3>F#4[k1+-k2]
+        A0 = C2*(2*L**2*S2*xi + 2*L**2*S2 - 17*L*S2*xi/3 - 11*L*S2/3 - 2*L*S2*xi/ep - 2*L*S2/ep - S2*xi*z2 + 365*S2*xi/36 - S2*z2 + 287*S2/36 + 17*S2*xi/(6*ep) + 11*S2/(6*ep) + S2*xi/ep**2 + S2/ep**2) + CA*(-L**2*S2*xi/2 - L**2*S2/2 + 17*L*S2*xi/12 + 11*L*S2/12 + L*S2*xi/(2*ep) + L*S2/(2*ep) + S2*xi*z2/4 - 365*S2*xi/144 + S2*z2/4 - 287*S2/144 - 17*S2*xi/(24*ep) - 11*S2/(24*ep) - S2*xi/(4*ep**2) - S2/(4*ep**2))
+        B0 = C2*(8*L*S2*xi/3 + 8*L*S2/3 - 26*S2*xi/9 - 38*S2/9 - 4*S2*xi/(3*ep) - 4*S2/(3*ep)) + CA*(-2*L*S2*xi/3 - 2*L*S2/3 + 13*S2*xi/18 + 19*S2/18 + S2*xi/(3*ep) + S2/(3*ep))
+  [2] {3s,Fx2} w=1  f:F#0>eo[p] f:ei>F#1[p] g:eg>3s#0[0] g:3s#0>F#0[k1] g:3s#0>F#1[-k1] f:F#1>F#0[-k1+p]
+        A0 = CA*(-L**2*S2*xi/4 - L**2*S2/4 + L*S2*xi/2 + L*S2/2 + L*S2*xi/(2*ep) + L*S2/(2*ep) + S2*xi*z2/4 - S2*xi + S2*z2/4 - S2 - S2*xi/(2*ep) - S2/(2*ep) - S2*xi/(2*ep**2) - S2/(2*ep**2))
+        B0 = CA*(-L*S2*xi/3 - L*S2/3 + S2*xi/3 + S2/3 + S2*xi/(3*ep) + S2/(3*ep))
+  [2] {3,Fx2,Gs} w=1  f:F#0>eo[p] f:ei>F#1[p] g:eg>3#0[0] g:3#0>F#1[-k1] g:3#0>Gs#0[k1] f:F#1>F#0[-k1+p] g:F#0>Gs#0[-k1]
+        A0 = CA*(L**2*S2*xi/8 + L**2*S2/4 - L*S2*xi/4 - L*S2/2 - L*S2*xi/(4*ep) - L*S2/(2*ep) - S2*xi*z2/8 + S2*xi/2 - S2*z2/4 + S2 + S2*xi/(4*ep) + S2/(2*ep) + S2*xi/(4*ep**2) + S2/(2*ep**2))
+        B0 = CA*(L*S2*xi/6 + L*S2/3 - S2*xi/6 - S2/3 - S2*xi/(6*ep) - S2/(3*ep))
+  [2] {3,Fx2,Gs} w=1  f:F#0>eo[p] f:ei>F#1[p] g:eg>3#0[0] g:3#0>F#0[k1] g:3#0>Gs#0[-k1] f:F#1>F#0[-k1+p] g:F#1>Gs#0[k1]
+        A0 = CA*(L**2*S2*xi/8 + L**2*S2/4 - L*S2*xi/4 - L*S2/2 - L*S2*xi/(4*ep) - L*S2/(2*ep) - S2*xi*z2/8 + S2*xi/2 - S2*z2/4 + S2 + S2*xi/(4*ep) + S2/(2*ep) + S2*xi/(4*ep**2) + S2/(2*ep**2))
+        B0 = CA*(L*S2*xi/6 + L*S2/3 - S2*xi/6 - S2/3 - S2*xi/(6*ep) - S2/(3*ep))
+  [2] {Fx3,Gs} w=1  f:F#0>eo[p] f:ei>F#1[p] g:eg>F#2[0] f:F#2>F#0[k1] g:F#0>Gs#0[k1+-p] f:F#1>F#2[k1] g:F#1>Gs#0[-k1+p]
+        A0 = 0
+        B0 = 0
+TOTAL V1NS two A0 [C2*S2] = L - 7/4 - 1/(2*ep)
+TOTAL V1NS two A0 [CA*S2] = -L**2/4 + 11*L/12 - 221/144 - 5/(24*ep) + 1/(4*ep**2)
+TOTAL V1NS two B0 [C2*S2] = 2
+TOTAL V1NS two B0 [CA*S2] = 7/18 - L/3
+total 8s

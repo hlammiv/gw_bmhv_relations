@@ -1,0 +1,5 @@
+P1: a^1 pole 0 ; a^2 double pole 0
+P1: Z_5^ns = 1 + (-4*cF) a + (-107*cA*cF/9 + 22*cF**2) a^2 ;  Z_MS^ns pole = (22*cA*cF/3) a^2/ep
+P2: a^1 pole 0 ; a^2 double pole 0
+P2: Z_5^ns = 1 + (-4*cF) a + (-107*cA*cF/9 + 22*cF**2) a^2 ;  Z_MS^ns pole = (22*cA*cF/3) a^2/ep
+Larin (n_f = 0): Z_5^ns = 1 - 4 C_F a + (22 C_F^2 - 107/9 C_F C_A) a^2 ; Z_MS^ns = 1 + (22/3) C_F C_A a^2/ep

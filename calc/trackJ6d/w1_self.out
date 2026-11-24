@@ -1,0 +1,52 @@
+FORM 4.3.1 (Apr 11 2023, v4.3.1) 64-bits         Run: Sat Nov 21 18:31:02 2026
+    #-
+
+   PiB0 =
+
+       + d1*e2*kb2 * (
+          - d_(mu,nu)
+          );
+
+   PiN0 =
+
+       + d1*e2*kh2 * (
+          - 2*d_(mu,nu)
+          )
+
+       + d1*e2*kb2 * (
+          - d_(mu,nu)
+          );
+
+   PiB2 =
+
+       + d1*e2^2*kb2 * (
+          - 2*p(mu)*p(nu)
+          + 2*d_(mu,nu)*p.p
+          )
+
+       + d1*e2^3*kb2^2 * (
+          + 4/3*p(mu)*p(nu)
+          - 4/3*d_(mu,nu)*p.p
+          );
+
+   PiN2 =
+
+       + d1*e2^2*kh2 * (
+          + 2*d_(mu,nu)*p.p
+          )
+
+       + d1*e2^2*kb2 * (
+          - 2*p(mu)*p(nu)
+          + 2*d_(mu,nu)*p.p
+          )
+
+       + d1*e2^3*kb2*kh2 * (
+          - 2*d_(mu,nu)*p.p
+          )
+
+       + d1*e2^3*kb2^2 * (
+          + 4/3*p(mu)*p(nu)
+          - 4/3*d_(mu,nu)*p.p
+          );
+
+  0.00 sec out of 0.00 sec

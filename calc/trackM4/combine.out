@@ -1,0 +1,35 @@
+calibration (two-loop vertex, triangle read at leg 3): raw x pole = i_/2  -> C = -i_/6
+
+TWO-LOOP vertex Y^2 TrY^3 (outer loop over the one-loop triangle), Chen D-dim variant:
+  sym3                               x: 1/e^3 0, 1/e^2 0, 1/e -3, L 6, const -19/2 ;  y: poles [0, 0], const -4
+  sym1                               x: 1/e^3 0, 1/e^2 0, 1/e 0, L 0, const 0 ;  y: poles [0, 0], const 0
+  sym2                               x: 1/e^3 0, 1/e^2 0, 1/e 0, L 0, const 0 ;  y: poles [0, 0], const 0
+  bose_sym                           x: 1/e^3 0, 1/e^2 0, 1/e -1, L 2, const -19/6 ;  y: poles [0, 0], const -4/3
+  [4D-eps reference (item2 kernel I_0(1) x K_1 = 4 + 8e): sym3 x = -3/e - 19/2, y = -4]
+
+THREE-LOOP vertex Y^2 TrY^5, Chen D-dim variant (48 graph files):
+  sym3                               x: 1/e^3 0, 1/e^2 0, 1/e -8, L 24, const -58 + 24*zeta(3) ;  y: poles [0, 0, 0], const -16
+  sym1                               x: 1/e^3 0, 1/e^2 0, 1/e 0, L 0, const 0 ;  y: poles [0, 0, 0], const 0
+  sym2                               x: 1/e^3 0, 1/e^2 0, 1/e 0, L 0, const 0 ;  y: poles [0, 0, 0], const 0
+  bose_sym                           x: 1/e^3 0, 1/e^2 0, 1/e -8/3, L 8, const -58/3 + 8*zeta(3) ;  y: poles [0, 0, 0], const -16/3
+  kre3                               x: 1/e^3 0, 1/e^2 0, 1/e -2, L 6, const 2*xi - 25 + 24*zeta(3) ;  y: poles [0, 0, 0], const -4
+  kre1                               x: 1/e^3 0, 1/e^2 0, 1/e 1, L -3, const -xi - 4*zeta(3) + 41/6 ;  y: poles [0, 0, 0], const 2
+  kre2                               x: 1/e^3 0, 1/e^2 0, 1/e 1, L -3, const -xi - 4*zeta(3) + 41/6 ;  y: poles [0, 0, 0], const 2
+  bose_kre                           x: 1/e^3 0, 1/e^2 0, 1/e 0, L 0, const -34/9 + 16*zeta(3)/3 ;  y: poles [0, 0, 0], const 0
+  kplus3                             x: 1/e^3 0, 1/e^2 0, 1/e -2, L 6, const 2*xi - 25 + 24*zeta(3) ;  y: poles [0, 0, 0], const -4
+  kplus1                             x: 1/e^3 0, 1/e^2 0, 1/e 1, L -3, const -xi - 4*zeta(3) + 41/6 ;  y: poles [0, 0, 0], const 2
+  kplus2                             x: 1/e^3 0, 1/e^2 0, 1/e 1, L -3, const -xi - 4*zeta(3) + 41/6 ;  y: poles [0, 0, 0], const 2
+  bose_kplus                         x: 1/e^3 0, 1/e^2 0, 1/e 0, L 0, const -34/9 + 16*zeta(3)/3 ;  y: poles [0, 0, 0], const 0
+  kI3                                x: 1/e^3 0, 1/e^2 0, 1/e -2, L 6, const 2*xi - 25 + 24*zeta(3) ;  y: poles [0, 0, 0], const -4
+  kI1                                x: 1/e^3 0, 1/e^2 0, 1/e 1, L -3, const -xi - 4*zeta(3) + 41/6 ;  y: poles [0, 0, 0], const 2
+  kI2                                x: 1/e^3 0, 1/e^2 0, 1/e 1, L -3, const -xi - 4*zeta(3) + 41/6 ;  y: poles [0, 0, 0], const 2
+  bose_kI                            x: 1/e^3 0, 1/e^2 0, 1/e 0, L 0, const -34/9 + 16*zeta(3)/3 ;  y: poles [0, 0, 0], const 0
+  int                                x: 1/e^3 0, 1/e^2 0, 1/e 0, L 0, const 0 ;  y: poles [0, 0, 0], const 0
+  kintA                              x: 1/e^3 0, 1/e^2 0, 1/e 0, L 0, const -2*xi - 2 ;  y: poles [0, 0, 0], const 0
+  kintB                              x: 1/e^3 0, 1/e^2 0, 1/e 0, L 0, const -2*xi - 2 ;  y: poles [0, 0, 0], const 0
+  all5                               x: 1/e^3 0, 1/e^2 0, 1/e 0, L 0, const -4*xi/5 - 46/15 + 16*zeta(3)/5 ;  y: poles [0, 0, 0], const 0
+  chiral78plain                      x: 1/e^3 0, 1/e^2 0, 1/e 0, L 0, const -119/36 + 14*zeta(3)/3 ;  y: poles [0, 0, 0], const 0
+  chiral78forest                     x: 1/e^3 0, 1/e^2 0, 1/e 0, L 0, const -xi/4 - 32/9 + 14*zeta(3)/3 ;  y: poles [0, 0, 0], const 0
+
+4D-eps reference (calc/trackM3/item2_reading.out): external vertex -8/e, 24 L, 24z3-58, y -16; Bose vertex -8/(3e), 8L, 8z3-58/3, y -16/3; Kreimer leg 3 -2/e, 6L, 24z3-25+2xi, y -4; Kreimer Bose 0, 0, 16z3/3-34/9, y 0; internal 0
+Kreimer Bose-averaged x_const - (16 z3/3 - 34/9) = 0

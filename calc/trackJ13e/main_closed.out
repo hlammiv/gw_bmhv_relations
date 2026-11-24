@@ -1,0 +1,32 @@
+== closed-loop insertion into s -> d g*, two loops (sA = 1: Qt1, J13b class; sA = -1: Q5 type) ==
+   type ('d', 'A'): bare p_s=0 A = {-2: I*(12*eta - 9*sA - 20)/18, -1: I*(222*eta - 171*sA - 536)/108, 0: I*(-72*pi**2*eta + 3822*eta - 2727*sA + 54*pi**2*sA - 10622 + 120*pi**2)/648}
+        O(p_s) poles S1..S5: [I*(-21*eta + 108*sA - 494)/216, I*(-63*eta - 50)/216, I*(-27*eta - 108*sA - 14)/216, I*(-7*eta + 4*sA + 18)/16, 4*I*(3*eta - 1)/9]
+   type ('d', 'B'): bare p_s=0 A = {-2: I*(-12*eta - 9*sA + 20)/18, -1: I*(-222*eta - 171*sA + 536)/108, 0: I*(-3822*eta + 72*pi**2*eta - 2727*sA + 54*pi**2*sA - 120*pi**2 + 10622)/648}
+        O(p_s) poles S1..S5: [I*(21*eta + 108*sA + 494)/216, I*(63*eta + 50)/216, I*(27*eta - 108*sA + 14)/216, I*(7*eta + 4*sA - 18)/16, 4*I*(1 - 3*eta)/9]
+   type ('s', 'A'): bare p_s=0 A = {-2: I*(-2*eta - 3*sA + 5)/6, -1: I*(-16*eta - 25*sA + 45)/12, 0: I*(-336*eta + 4*pi**2*eta - 513*sA + 6*pi**2*sA - 10*pi**2 + 993)/72}
+        O(p_s) poles S1..S5: [I*(-15*eta - 12*sA + 10)/24, I*(19*eta - 10)/24, I*(15*eta + 12*sA + 10)/24, I*(-5*eta + 4*sA + 6)/16, -4*I/3]
+   type ('s', 'B'): bare p_s=0 A = {-2: I*(2*eta - 3*sA - 5)/6, -1: I*(16*eta - 25*sA - 45)/12, 0: I*(-4*pi**2*eta + 336*eta - 513*sA + 6*pi**2*sA - 993 + 10*pi**2)/72}
+        O(p_s) poles S1..S5: [I*(15*eta - 12*sA - 10)/24, I*(10 - 19*eta)/24, I*(-15*eta + 12*sA - 10)/24, I*(5*eta + 4*sA - 6)/16, 4*I/3]
+   V-A loop (Qt1) type ('d', 'A'): c = 16, Pen[full] pole/(c Pen[Q] pole) = 1
+   V-A loop (Qt1) type ('d', 'B'): c = 4, Pen[full] pole/(c Pen[Q] pole) = 1
+   V-A loop (Qt1) type ('s', 'A'): c = 4, Pen[full] pole/(c Pen[Q] pole) = 1
+   V-A loop (Qt1) type ('s', 'B'): c = 16, Pen[full] pole/(c Pen[Q] pole) = 1
+-- V-A loop (Qt1):
+   gauge dependence: {-2: 0, -1: 0, 0: 0}
+   summed O(p_s) poles: [0, 0, 0, I/2, 0]  double: [0, 0, 0, 0, 0]
+   double pole / p1 = 3/2 ; renormalized class: {-2: I, -1: I*(4*tau - 3)/6, 0: I*(20*tau - 54*zeta(3) - 49)/18}
+   x(tau) = 2*tau/3 - 1/3 (tau = 2: 1) ; x0(tau) = 2*tau/3 - 4/3
+   r2(tau) = -5*tau/9 + 49/36 + 3*zeta(3)/2 (tau = 2: 1/4 + 3*zeta(3)/2 = 2.05308535473939) ; r20(tau) = 28/9 - 5*tau/9
+   V+A loop (Q5 type) type ('d', 'A'): c = 4, Pen[full] pole/(c Pen[Q] pole) = 1
+   V+A loop (Q5 type) type ('d', 'B'): c = 16, Pen[full] pole/(c Pen[Q] pole) = 1
+   V+A loop (Q5 type) type ('s', 'A'): c = 16, Pen[full] pole/(c Pen[Q] pole) = 1
+   V+A loop (Q5 type) type ('s', 'B'): c = 4, Pen[full] pole/(c Pen[Q] pole) = 1
+-- V+A loop (Q5 type):
+   gauge dependence: {-2: 0, -1: 0, 0: 0}
+   summed O(p_s) poles: [0, 0, 0, -I/2, 0]  double: [0, 0, 0, 0, 0]
+   double pole / p1 = -3/2 ; renormalized class: {-2: -I, -1: I*(4*tau - 5)/6, 0: I*(20*tau + 9 + 54*zeta(3))/18}
+   x(tau) = 2*tau/3 - 1 (tau = 2: 1/3) ; x0(tau) = 2*tau/3
+   r2(tau) = -5*tau/9 - 3*zeta(3)/2 - 1/4 (tau = 2: -3*zeta(3)/2 - 49/36 = -3.16419646585050) ; r20(tau) = -5*tau/9 - 2
+   Furry: sA^0 part of bare + full-string CT: {-2: 0, -1: 0, 0: 0}
+   J13b (calc/trackJ13b/penguin2l.out) V-A: x(tau) = (2 tau - 1)/3, r2 = 49/36 + 3 zeta3/2 - 5 tau/9, r20 = 28/9 - 5 tau/9
+   BJLW Table 5 HV f-part of the Q5 row: x = 1/3 (tau = 2), y = -6 C_F

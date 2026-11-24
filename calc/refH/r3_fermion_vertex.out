@@ -1,0 +1,26 @@
+one loop: s = 2 + eps^(-1) - Lp   {xV,yV} = {3 + eps^(-1) - Lp, -2}   X^(1) = {1, 0}   (expect x=(5+xi)/6=1)
+---- Y^4: direct vertex minus derivative of self-energy ----
+rainbow :  x = 1/12 - 1/(6*eps) + Lp/3    y = -2
+crossed :  x = 3/2 + eps^(-1) - 2*Lp    y = 0
+all one-loop CT diagrams:  x = -46/9 - 5/(3*eps) + (5*Lp)/3    y = 2
+TOTAL Y^4:  x = -127/36 - 5/(6*eps)   y = 0      paper eq:DivWard3/FiniteWard3: -5/(6 eps) - 127/36
+   vertex alone (paper: -(17/(12 eps)+1/(2 eps^2)) div; fin -145/72 - 3/2 Lp):  xV = -145/72 - 1/(2*eps^2) - 17/(12*eps) - (3*Lp)/2 + Lp^2/2
+   self-energy alone (paper: -(7/(12 eps)+1/(2 eps^2)) div; fin 109/72 - 3/2 Lp):  s_B = 109/72 - 1/(2*eps^2) - 7/(12*eps) - (3*Lp)/2 + Lp^2/2
+---- Y^2 Tr Y^2 ----
+vac.pol. insertion:  x = -28/27 - 2/(9*eps) + (4*Lp)/9    y = -4/9
+photon CTs (sing 4d, sing evan, fin):  x = 29/27 + 4/(9*eps) - (4*Lp)/9    y = 4/9
+TOTAL Y^2 TrY^2:  x = 1/27 + 2/(9*eps)   y = 0      paper: +2/(9 eps) + 1/27
+   self-energy alone (paper: -1/(9 eps); fin -62/27 + Lp):  s_B = -62/27 - 1/(9*eps) + Lp
+   vertex alone (paper: +1/(9 eps); fin -61/27 + Lp):  xV = -61/27 + 1/(9*eps) + Lp
+---- z_psi ----
+one loop renormalised: s_B^R = 3 - Lp   s_N^R = 1 - Lp,   z1 = 2
+Y^4: s_B - s_N = 77/36 + 1/(6*eps) - 2*Lp    s_B - s_N - z1 s_N^R(1) = 5/36 + 1/(6*eps)
+Y^2TrY^2: s_B - s_N(chiral loop = 1/2 Dirac) = -59/108 + 7/(18*eps)
+---- item 2 ----
+one-loop Ward violation to O(eps): x = 1 + eps*(2 - Lp)
+finite kinetic CT (5+xi)/6=1 inserted in one-loop diagrams: {x,y} = {-13/3 - eps^(-1) + Lp, 2}
+---- convention test: {x(Y^4), x(Y^2TrY^2), s_B(Y^4)} ----
+MS-bar (default):                 {-127/36 - 5/(6*eps), 1/27 + 2/(9*eps), 109/72 - 1/(2*eps^2) - 7/(12*eps) - (3*Lp)/2 + Lp^2/2}
+MS (factor (4 pi)^eps e^(-gamma eps) per loop, c=Log[4Pi]-EulerGamma kept symbolic as cc0): {-127/36 - 5/(6*eps), 1/27 + 2/(9*eps), 109/72 + (3*cc0)/2 + cc0^2/2 - 1/(2*eps^2) - 7/(12*eps) + (-3/2 - cc0)*Lp + Lp^2/2}
+Gamma(1+eps) normalisation:       {-127/36 - 5/(6*eps), 1/27 + 2/(9*eps), 109/72 - 1/(2*eps^2) - 7/(12*eps) - (3*Lp)/2 + Lp^2/2}
+1/Gamma(1-eps) normalisation:     {-127/36 - 5/(6*eps), 1/27 + 2/(9*eps), 109/72 - 1/(2*eps^2) - 7/(12*eps) - 3*EulerGamma + 2*EulerGamma^2 + (-3/2 + 2*EulerGamma)*Lp + Lp^2/2}

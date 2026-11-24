@@ -1,0 +1,100 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,slashed,geometry,hyperref}
+\geometry{margin=1in}
+\newcommand{\gf}{\gamma_5}
+\newcommand{\ghf}{\hat\gamma_5}
+\newcommand{\pb}{\bar p}
+\newcommand{\ph}{\hat p}
+\newcommand{\sla}[1]{\slashed{#1}}
+\title{A Ginsparg--Wilson relation for the BMHV scheme: working notes}
+\date{\today}
+\begin{document}
+\maketitle
+
+\section{Setup and conventions}
+We work in Euclidean signature with $d=4-2\epsilon$. Following Breitenlohner--Maison and 't~Hooft--Veltman (BMHV), the $d$-dimensional space splits into a 4-dimensional part and a $(d-4)$-dimensional part, $p^\mu=\pb^\mu+\ph^\mu$ and $\gamma^\mu=\bar\gamma^\mu+\hat\gamma^\mu$, with
+\begin{equation}
+\{\gf,\bar\gamma^\mu\}=0,\qquad [\gf,\hat\gamma^\mu]=0,\qquad \gf^2=1 .
+\end{equation}
+The free massless kinetic operator and its propagator are
+\begin{equation}
+D=i\sla p,\qquad S\equiv D^{-1}=-\frac{i\sla p}{p^2},\qquad p^2=\pb^2+\ph^2 .
+\end{equation}
+We write the Ginsparg--Wilson (GW) relation as
+\begin{equation}
+\{\gf,D\}=D\,\gf R\,D,\qquad\text{equivalently}\qquad \{\gf,S\}=\gf R\quad(\text{for }[R,\gf]=0),
+\label{eq:GW}
+\end{equation}
+so the lattice case is $R=a$ (or $a/\rho$ for overlap normalizations).
+
+\section{Step 1: the free BMHV operator satisfies an exact GW relation}
+\paragraph{BMHV is a Wilson-type regulator.}
+Split $D=D_\chi+W$ with $D_\chi=i\bar{\sla p}$ and $W=i\hat{\sla p}$. Then $\{\gf,D_\chi\}=0$ and $[\gf,W]=0$. The evanescent kinetic term $W$ plays the same role as the lattice Wilson term: it commutes with $\gf$, it removes the regulator-scale degeneracy (here it makes the $d$-dimensional propagator well defined), and it vanishes as the regulator is removed ($\hat p\to0$ as $d\to4$, against $a\to0$).
+
+\paragraph{GW relation.}
+Since $\gf\sla p+\sla p\gf=2\gf\hat{\sla p}$,
+\begin{equation}
+\{\gf,S\}=-\frac{2i\,\gf\hat{\sla p}}{p^2}
+\quad\Longrightarrow\quad
+\boxed{\{\gf,D\}=D\gf R D,\qquad R=-\frac{2i\,\hat{\sla p}}{p^2},\qquad [R,\gf]=0.}
+\label{eq:R}
+\end{equation}
+The propagator therefore splits as
+\begin{equation}
+S=S_\chi+\tfrac12 R,\qquad S_\chi=-\frac{i\bar{\sla p}}{p^2},\qquad \{\gf,S_\chi\}=0,
+\end{equation}
+which matches the lattice statement that $D^{-1}-a/2$ is chirally symmetric. Note that $S_\chi$ is still regulated, because its denominator is the full $d$-dimensional $p^2$.
+
+\paragraph{Lüscher's projectors exist in BMHV.}
+Define $\ghf\equiv\gf(1-RD)$. With $RD=2(\hat{\sla p}\bar{\sla p}+\ph^2)/p^2$, $(\hat{\sla p}\bar{\sla p})^2=-\ph^2\pb^2$ and $\gf\hat{\sla p}\bar{\sla p}=-\hat{\sla p}\bar{\sla p}\gf$, we get
+\begin{equation}
+\ghf=\gf\,\frac{\pb^2-\ph^2-2\hat{\sla p}\bar{\sla p}}{p^2},\qquad
+\ghf^{\,2}=\frac{(\pb^2-\ph^2)^2+4\pb^2\ph^2}{p^4}=1,\qquad \ghf^\dagger=\ghf ,
+\end{equation}
+and, directly from \eqref{eq:GW},
+\begin{equation}
+D\,\ghf=-\gf D,\qquad\text{i.e.}\qquad D\,\hat P_\pm=P_\mp D,\quad \hat P_\pm=\tfrac12(1\pm\ghf),\ P_\pm=\tfrac12(1\pm\gf).
+\end{equation}
+On the physical subspace $\ph=0$ we have $\ghf\to\gf$. The free BMHV theory therefore has exactly the algebraic structure Lüscher used to define lattice Weyl fermions:
+$\psi=\hat P_-\psi$, $\bar\psi=\bar\psi P_+$, and $\bar\psi D\psi=\bar\psi P_+D\hat P_-\psi$, with no leftover breaking term.
+
+\emph{Numerical check:} \texttt{calc/check\_step1.py} realizes the BMHV algebra with integer $\hat d=2,4$ and verifies every identity in this section to $10^{-15}$.
+
+\section{What makes this nontrivial: locality is replaced by evanescence}
+Any invertible $D$ satisfies \eqref{eq:GW} with $R\equiv\gf\{\gf,D^{-1}\}$, so a GW relation carries no content until $R$ is restricted. On the lattice the restriction is \emph{locality} ($R$ is a contact term). That restriction is what forces the anomaly into the Jacobian and gives the index theorem. Here $R=-2i\hat{\sla p}/p^2$ is \emph{nonlocal} but \emph{evanescent}.
+
+\paragraph{Conjecture A (evanescence $\Rightarrow$ effective locality).}
+Inside any loop, an insertion of $R$ contributes only through its overlap with a UV pole, $\hat p^2\times\frac1\epsilon\to$ finite. The pole part is polynomial in external momenta, so the net effect of $R$ is a \emph{local} finite term. This is the content of Bonneau's identities and the regularized quantum action principle in DR. If Conjecture A holds, ``$R$ evanescent'' is the DR replacement for ``$R$ local'', and the BMHV GW relation carries content in the same way the lattice one does. A cross-check: NDR has $R=0$ (no regulator for the anomaly, which is the source of the trace ambiguity), while Pauli--Villars has $R=2/M$ for the ratio operator obtained by integrating out the regulator field (a contact term at every $M$) and a Wilson-like $2M/(p^2+M^2)$ for the ghost field's own kinetic operator.
+
+\section{Step 2 (next): deformed chiral symmetry and Jacobian}
+Lüscher's transformation $\delta\psi=\gf(1-RD)\psi=\ghf\psi$, $\delta\bar\psi=\bar\psi\gf$ leaves $\bar\psi D\psi$ exactly invariant by \eqref{eq:GW}. Caution: with the $R$ of \eqref{eq:R}, $1-RD=-\gf S\gf D$, so $\delta\psi=-S\gf D\psi$. That is the ``trivial'' nonlocal symmetry every invertible $D$ has, and its Jacobian vanishes in DR by cyclicity. The anomaly then has to be found in the difference between the Noether current of this deformed symmetry and the local current $j_5^\mu$. Under Conjecture A that difference should be a local evanescent operator, and the anomaly should match the standard BMHV result $\langle 2\bar\psi\gf\hat{\sla D}\psi\rangle$.
+
+\textbf{To do:} (i) Derive the local (gauged-parameter) Ward identity of the deformed symmetry. (ii) Show that $j_5^{\rm def}-j_5$ is evanescent and that its one-loop matrix element gives the ABJ coefficient. First do this in 2D (chiral Schwinger), then in 4D.
+
+\section{Step 3 (next): gauging --- field-independent $R$}
+The lattice lesson is to keep $R$ \emph{fixed} when the gauge field is turned on (the overlap satisfies GW with the same $a$ for every $A$). The DR analog is a gauged propagator
+\begin{equation}
+S_A=S_\chi[A]+\tfrac12 R,\qquad \{\gf,S_\chi[A]\}=0,\qquad R=-\frac{2i\hat{\sla\partial}}{\partial^2}\ \text{(field independent)},
+\end{equation}
+with the gauge field entering only the chirally symmetric part. Standard BMHV chiral gauge theory (e.g.\ 2004.14398) instead couples $A$ to $\bar\psi\bar\gamma^\mu P_L\psi$ with a full $d$-dimensional kinetic term. As a result its $\gf$-even propagator piece depends on $A$, and that mismatch is the BRST-breaking insertion $\Delta$.
+
+\paragraph{Conjecture B.}
+The finite symmetry-restoring counterterms of the BMHV scheme are exactly the counterterms that map BMHV's $A$-dependent $\gf$-even propagator onto the GW form with field-independent $R$. In other words, they are the DR counterpart of Lüscher's measure term / $j^\star$ current. If true, they follow from $R$ and the anomaly-cancellation condition alone.
+
+\textbf{Test:} Reproduce the one-loop abelian counterterms of 2004.14398 (photon mass term $\propto\bar A^2$, $\bar A^4$, fermion--gauge vertex pieces) from Conjecture B, then compare with 2109.11042 at two loops.
+
+\section{Step 5 (later): evanescent operators}
+With $\hat P_\pm$ in hand, define four-fermion chiral operators using $\hat P_\pm$ rather than $P_\pm$, e.g.\ $(\bar\psi\gamma^\mu P_+\hat P_-\psi)^2$-type structures. Check whether this fixes a canonical evanescent basis that reproduces (or improves on) the Herrlich--Nierste/Buras--Weisz prescription for $(V-A)\otimes(V-A)$ at one loop.
+
+
+\section{Status after refereed tracks (2026-11-17)}
+The steps and conjectures above were worked out in five tracks, each attacked by an independent referee; see \texttt{notes/results\_summary.md}, \texttt{derivation/track?/} and \texttt{derivation/final\_referee\_report.md}. In short:
+\begin{itemize}
+\item Step 1 is correct, but it is satisfied by every invertible $D$ (Wilson and massive fermions included), so it has no content by itself.
+\item Step 2 as written above is wrong in one respect: the split between ``Jacobian'' and ``current difference'' depends on how the transformation is localised. With the gauge field on, $\ghf=-S_A\gf D_A$, the Ward identity is a Schwinger--Dyson equation, and the Jacobian is identically $\langle 2\bar\psi\gf\hat{\sla D}\psi\rangle$.
+\item Conjecture A holds only as the known one-loop statement for finite single-fermion-loop amplitudes; it fails on open lines ($Z_5=1-4C_Fa_s$) and for log-divergent amplitudes.
+\item Conjecture B is false in every form tested. $R=0$ gives a nonlocal doubled theory; a local $R=c\,\hat{\sla\partial}/\mu^2$ gives a Pauli--Villars-like operator that is itself nonlocal and neither generates nor removes a counterterm.
+\item What survives is the mode picture (BMHV at one loop is ``massless mode minus infinitely heavy mode'', the $\mu^2$-integral/FDF picture) and a shortcut that reproduces the one-loop counterterms of 2109.11042 as rational terms. Neither is a Ginsparg--Wilson result.
+\end{itemize}
+
+\end{document}

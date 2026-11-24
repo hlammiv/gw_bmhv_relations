@@ -1,0 +1,33 @@
+PASS cyclicity of the colour-ordered box (rotated frame = transposed tensor)  1.3e-15
+order 6: 4D defect Delta_j = c1 eps k_j + c2 eps k_(j+1) + c3 eps k_(j+2), (48 pi^2)(c1, c2, c3) on legs 1..4:  (+1.000000, -2.0e-06, -1.1e-06) res 4e-06; (+1.000003, +2.1e-06, +5.7e-07) res 4e-06; (+1.000000, +1.6e-06, +1.9e-06) res 4e-06; (+0.999999, -1.2e-06, +3.1e-07) res 4e-06   [15s]
+order 8: 4D defect Delta_j = c1 eps k_j + c2 eps k_(j+1) + c3 eps k_(j+2), (48 pi^2)(c1, c2, c3) on legs 1..4:  (+1.000000, -3.9e-08, -1.7e-08) res 8e-08; (+1.000000, +3.9e-08, +1.3e-08) res 7e-08; (+1.000000, +2.6e-08, +3.4e-08) res 7e-08; (+1.000000, -1.7e-08, +1.2e-08) res 7e-08   [12s]
+order 10: 4D defect Delta_j = c1 eps k_j + c2 eps k_(j+1) + c3 eps k_(j+2), (48 pi^2)(c1, c2, c3) on legs 1..4:  (+1.000000, -7.0e-10, -2.7e-10) res 1e-09; (+1.000000, +7.0e-10, +2.6e-10) res 1e-09; (+1.000000, +4.2e-10, +6.0e-10) res 1e-09; (+1.000000, -2.7e-10, +2.7e-10) res 1e-09   [25s]
+PASS 4D proper-time defect = +-(1/48 pi^2) eps k_j on every leg (F6 Locality)  signs [1, 1, 1, 1]
+
+rows: dev_j = |Delta_j - Delta_j(4D)| / |Delta_j(4D)| per leg (orders 6, 8, 10);  |k.A - k.A(4D)|, |khat.U| in units of |Delta(4D)|;  |A - A_4D|/|A_4D|
+
+Z1 two adjacent bulk legs (1,2): (q, -q, 0, 0)
+  w = 1.0, q = 1.0: [o6] dev = 7.3e-05, 8.6e-05, 2.4e-05, 1.7e-05 [16s]  [o8] dev = 8.3e-06, 9.7e-06, 2.0e-06, 1.4e-06 [35s]  [o10] dev = 1.1e-06, 1.2e-06, 2.1e-07, 1.4e-07;  |dk.A| = 0.802, |khat.U| = 0.695;  |A - A4D|/|A4D| = 0.265 [70s]  
+  w = 0.5, q = 1.0: [o6] dev = 4.5e-05, 5.3e-05, 1.9e-05, 1.3e-05 [17s]  [o8] dev = 3.7e-06, 4.3e-06, 1.1e-06, 7.4e-07 [36s]  [o10] dev = 3.4e-07, 3.9e-07, 8.5e-08, 5.8e-08;  |dk.A| = 1.162, |khat.U| = 0.908;  |A - A4D|/|A4D| = 0.360 [67s]  
+  w = 2.0, q = 1.0: [o6] dev = 1.1e-04, 1.4e-04, 2.8e-05, 2.0e-05 [16s]  [o8] dev = 1.9e-05, 2.2e-05, 3.6e-06, 2.5e-06 [36s]  [o10] dev = 3.3e-06, 3.8e-06, 5.1e-07, 3.5e-07;  |dk.A| = 0.487, |khat.U| = 0.462;  |A - A4D|/|A4D| = 0.171 [58s]  
+  w = 1.0, q = 0.4: [o6] dev = 7.9e-06, 9.2e-06, 3.4e-06, 2.3e-06 [15s]  [o8] dev = 5.6e-07, 6.5e-07, 1.9e-07, 1.2e-07 [34s]  [o10] dev = 4.3e-08, 5.0e-08, 1.2e-08, 8.3e-09;  |dk.A| = 0.154, |khat.U| = 0.130;  |A - A4D|/|A4D| = 0.050 [67s]  
+  w = 1.0, q = 2.0: [o6] dev = 4.5e-04, 5.3e-04, 9.9e-05, 6.9e-05 [16s]  [o8] dev = 9.5e-05, 1.1e-04, 1.5e-05, 1.1e-05 [40s]  [o10] dev = 2.0e-05, 2.4e-05, 2.7e-06, 1.9e-06;  |dk.A| = 1.873, |khat.U| = 1.734;  |A - A4D|/|A4D| = 0.648 [71s]  
+PASS Z1: Delta_j = Delta_j(4D) on all legs, all omega, q (falls with order)  order 6: max dev 5.3e-04, order 8: max dev 1.1e-04, order 10: max dev 2.4e-05;  max |dk.A|/|Delta| = 1.87
+
+Z2 two opposite bulk legs (1,3): (q, 0, -q, 0)
+  w = 1.0, q = 1.0: [o6] dev = 2.1e-04, 2.7e-04, 2.0e-04, 2.6e-04 [17s]  [o8] dev = 2.7e-05, 3.2e-05, 2.3e-05, 3.1e-05 [35s]  [o10] dev = 3.9e-06, 4.4e-06, 3.1e-06, 4.3e-06;  |dk.A| = 1.342, |khat.U| = 0.836;  |A - A4D|/|A4D| = 0.456 [74s]  
+  w = 0.5, q = 1.0: [o6] dev = 1.3e-04, 1.6e-04, 1.2e-04, 1.5e-04 [19s]  [o8] dev = 1.3e-05, 1.4e-05, 9.9e-06, 1.4e-05 [38s]  [o10] dev = 1.3e-06, 1.4e-06, 1.0e-06, 1.4e-06;  |dk.A| = 1.739, |khat.U| = 1.085;  |A - A4D|/|A4D| = 0.577 [71s]  
+  w = 2.0, q = 1.0: [o6] dev = 3.3e-04, 4.7e-04, 3.6e-04, 4.4e-04 [17s]  [o8] dev = 6.0e-05, 7.7e-05, 5.6e-05, 7.3e-05 [38s]  [o10] dev = 1.1e-05, 1.3e-05, 9.7e-06, 1.3e-05;  |dk.A| = 0.900, |khat.U| = 0.560;  |A - A4D|/|A4D| = 0.313 [67s]  
+  w = 1.0, q = 0.4: [o6] dev = 2.3e-05, 2.8e-05, 2.0e-05, 2.7e-05 [17s]  [o8] dev = 1.9e-06, 2.1e-06, 1.5e-06, 2.0e-06 [36s]  [o10] dev = 1.7e-07, 1.8e-07, 1.4e-07, 1.8e-07;  |dk.A| = 0.251, |khat.U| = 0.156;  |A - A4D|/|A4D| = 0.085 [65s]  
+  w = 1.0, q = 2.0: [o6] dev = 1.3e-03, 2.0e-03, 1.6e-03, 1.9e-03 [16s]  [o8] dev = 3.0e-04, 4.0e-04, 3.0e-04, 3.8e-04 [34s]  [o10] dev = 6.7e-05, 8.4e-05, 6.1e-05, 8.1e-05;  |dk.A| = 3.381, |khat.U| = 2.103;  |A - A4D|/|A4D| = 1.173 [64s]  
+PASS Z2: Delta_j = Delta_j(4D) on all legs, all omega, q (falls with order)  order 6: max dev 2.0e-03, order 8: max dev 4.0e-04, order 10: max dev 8.4e-05;  max |dk.A|/|Delta| = 3.38
+
+transversely polarized other legs (no 4D counterpart): defect in units of |Delta(4D)|
+  Z1 leg 3 contracted, leg 1 transverse: o6: |Delta| = 5.8e-05 (|k.A| 0.363, |khat.U| 0.000, |contact| 0.363) [3s]; o8: |Delta| = 6.3e-06 (|k.A| 0.363, |khat.U| 0.000, |contact| 0.363) [7s]; o10: |Delta| = 7.8e-07 (|k.A| 0.363, |khat.U| 0.000, |contact| 0.363) [14s]
+PASS Z1 leg 3 contracted, leg 1 transverse: defect vanishes (falls with order)  o6: 5.8e-05, o8: 6.3e-06, o10: 7.8e-07
+  Z1 leg 4 contracted, leg 1 transverse: o6: |Delta| = 3.4e-05 (|k.A| 0.470, |khat.U| 0.000, |contact| 0.470) [3s]; o8: |Delta| = 3.6e-06 (|k.A| 0.470, |khat.U| 0.000, |contact| 0.470) [7s]; o10: |Delta| = 4.3e-07 (|k.A| 0.470, |khat.U| 0.000, |contact| 0.470) [13s]
+PASS Z1 leg 4 contracted, leg 1 transverse: defect vanishes (falls with order)  o6: 3.4e-05, o8: 3.6e-06, o10: 4.3e-07
+  Z2 leg 2 contracted, leg 1 transverse: o6: |Delta| = 1.0e-04 (|k.A| 0.520, |khat.U| 0.000, |contact| 0.519) [3s]; o8: |Delta| = 1.1e-05 (|k.A| 0.519, |khat.U| 0.000, |contact| 0.519) [7s]; o10: |Delta| = 1.4e-06 (|k.A| 0.519, |khat.U| 0.000, |contact| 0.519) [14s]
+PASS Z2 leg 2 contracted, leg 1 transverse: defect vanishes (falls with order)  o6: 1.0e-04, o8: 1.1e-05, o10: 1.4e-06
+
+FAILURES: none

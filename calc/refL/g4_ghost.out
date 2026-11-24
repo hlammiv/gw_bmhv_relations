@@ -1,0 +1,18 @@
+one loop: gt1 = -1 - 1/(2*eps) + Lp/2    d/dxi gt1 = 1/(4*eps) - Lp/4    [Ztilde_3 = 1 + a C_A (3-xi)/(4 eps)]
+=========== scheme N ===========
+   fermion-loop insertion: 1/(4*eps^2) + (7/8 - Lp/2)/eps - (7*Lp)/4 + Lp^2/2 + (159 - 2*Pi^2)/48
+   ct sing: -1/2*1/eps^2 + (-2/3 + Lp/2)/eps + (2*Lp)/3 - Lp^2/4 + (-32 + Pi^2)/24
+   ct evan: 0
+   ct fin: 0
+gt2 [C_A S_2] = 95/48 - 1/(4*eps^2) + 5/(24*eps) - (13*Lp)/12 + Lp^2/4
+=========== scheme B ===========
+   fermion-loop insertion: 1/(4*eps^2) + (77/72 - Lp/2)/eps - (77*Lp)/36 + Lp^2/2 + (1841 - 18*Pi^2)/432
+   ct sing: -2 - 1/(2*eps^2) + (-1 + Lp/2)/eps + Lp - Lp^2/4 + Pi^2/24
+   ct evan: 13/54 + 1/(9*eps) - Lp/9
+   ct fin: 29/36 + 11/(24*eps) - (11*Lp)/24
+gt2 [C_A S_2] = 1429/432 - 1/(4*eps^2) + 23/(36*eps) - (41*Lp)/24 + Lp^2/4
+=========== comparison ===========
+2504.06080 ghost counterterm (S_2 part, C_A = 2): g^4 S_2 (1/(2 eps^2) - 23/(18 eps)) cbar boxbar c  =>  pole of gt2_B per C_A S_2 = -1/(4 eps^2) + 23/(36 eps)
+gt2_B - gt2_N = 287/216 + 31/(72*eps) - (5*Lp)/8
+prediction of the conversion, (5/6)(-gt1^R + d/dxi gt1^R) = 5/6 - (5*Lp)/8;   difference minus prediction = 107/216 + 31/(72*eps)   (must be free of Lp)
+without the gauge-parameter shift (coupling shift only), 2 z_g gt1^R = 5/6 - (5*Lp)/12;   difference minus that = 107/216 + 31/(72*eps) - (5*Lp)/24

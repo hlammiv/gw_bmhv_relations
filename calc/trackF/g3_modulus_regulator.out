@@ -1,0 +1,14 @@
+1. Abel sums from explicit weights (kmax = 4e5)
+   n=-0.5: (S0,S1) at 1-q=1e-2: (+7.089e-02,-3.527e+00);  1e-3: (+2.237e-02,-1.118e+01)
+   n=-1.0: (S0,S1) at 1-q=1e-2: (+5.025e-03,-5.000e-01);  1e-3: (+5.003e-04,-5.000e-01)
+        n=-1: g_k = 2(-1)^k and S1 -> -1/2: OK
+   n=-1.5: (S0,S1) at 1-q=1e-2: (+3.562e-04,-5.316e-02);  1e-3: (+1.119e-05,-1.677e-02)
+   n=-2.0: (S0,S1) at 1-q=1e-2: (+2.525e-05,-5.025e-03);  1e-3: (+2.502e-07,-5.002e-04)
+   recurrence check g_3(n) = (4n^3+2n)/3 at n=0.7: True
+
+2. transverse part:  -6J - 1/n  vs  gamma_E + ln(p^2/w) - 5/3
+   p^2/w=0.3: n=-0.02: -2.28993  n=-0.01: -2.29168  extrapolated -2.29342  target -2.29342;  O(n) slope -0.174  OK
+   p^2/w=1.0: n=-0.02: -1.08917  n=-0.01: -1.08932  extrapolated -1.08947  target -1.08945;  O(n) slope -0.015  OK
+   p^2/w=5.0: n=-0.02: +0.50483  n=-0.01: +0.51232  extrapolated +0.51982  target +0.51999;  O(n) slope +0.749  OK
+
+ALL OK

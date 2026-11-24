@@ -1,0 +1,8 @@
+one loop: k1 = 4/3 + eps*(26/9 - (4*Lp)/3)   kinetic-insertion sum (unit coefficient): -4 + eps*(-10 + 4*Lp)
+two-loop diagrams, Feynman part, full Laurent series: 8/3
+two-loop diagrams, (1-xi) coefficient, full Laurent series: 2/3
+singular CT: 3 vertex insertions (-26*xi)/3 - (4*xi)/eps + 4*Lp*xi;  kinetic insertions 10*xi + (4*xi)/eps - 4*Lp*xi;  sum (4*xi)/3
+finite CT (5+xi)/6 on the three lines: (-2*(5 + xi))/3
+k2 total = 0;   without finite CT = (2*(5 + xi))/3
+kinetic CT with free coefficient c: k2 = (-2*(-5 + 6*c - xi))/3  => k2 = 0 iff c = (5 + xi)/6
+time 11 s

@@ -1,0 +1,9 @@
+GG CT1 taylor: 7 graphs (scaleless dropped); running 0..6
+     3.1s g00 w=1/2 V3,V3s | g02[1p] g13[-1p] g23[1k1] g23[-1k1+1p]
+     2.1s g01 w=1/2 V3,V3s | g12[-1p] g03[1p] g23[1k1+-1p] g23[-1k1]
+    31.5s g02 w=1 V3,V3,Gs | g02[1p] g13[-1p] g23[1k1] g34[1k1+-1p] g24[-1k1+1p]
+     1.5s g03 w=1 F,Fv | g02[1p] g13[-1p] f23[1k1] f32[1k1+-1p]
+     1.2s g04 w=1 F,Fv | g12[-1p] g03[1p] f23[1k1+-1p] f32[1k1]
+     1.6s g05 w=1 F,F,Fk | g02[1p] g13[-1p] f23[1k1] f34[1k1+-1p] f42[1k1+-1p]
+     2.1s g06 w=1 F,F,Fk | g12[-1p] g03[1p] f23[1k1+-1p] f34[1k1] f42[1k1]
+complete

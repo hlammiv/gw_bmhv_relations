@@ -1,0 +1,23 @@
+A. free Wilson R kernel
+   2D: R(0) = 0.7698,  sum_n R(n) = 1.000000
+   2D axis n=  8: n^4 R = 0.77983   (3/2pi = 0.47746);  diag (n,n): |n|^4 R = -0.42116 (pred cos(pi) -> -0.47746)
+   2D axis n= 16: n^4 R = 0.52179   (3/2pi = 0.47746);  diag (n,n): |n|^4 R = -0.46035 (pred cos(pi) -> -0.47746)
+   2D axis n= 32: n^4 R = 0.48713   (3/2pi = 0.47746);  diag (n,n): |n|^4 R = -0.47290 (pred cos(pi) -> -0.47746)
+   2D axis n= 64: n^4 R = 0.47984   (3/2pi = 0.47746);  diag (n,n): |n|^4 R = -0.47621 (pred cos(pi) -> -0.47746)
+   4D L=48: R(0) = 0.4694, sum = 1.000000
+   4D axis n= 4: n^6 R = 3.6614 (12/pi^2 = 1.2159);  (n,n,0,0): |n|^6 R = +0.9481 (pred 12(2*1/2-1)/pi^2 = 0)
+   4D axis n= 6: n^6 R = 4.2343 (12/pi^2 = 1.2159);  (n,n,0,0): |n|^6 R = +0.5289 (pred 12(2*1/2-1)/pi^2 = 0)
+   4D axis n= 8: n^6 R = 3.2616 (12/pi^2 = 1.2159);  (n,n,0,0): |n|^6 R = +0.2576 (pred 12(2*1/2-1)/pi^2 = 0)
+   4D axis n=12: n^6 R = 1.8999 (12/pi^2 = 1.2159);  (n,n,0,0): |n|^6 R = +0.1146 (pred 12(2*1/2-1)/pi^2 = 0)
+   4D axis n=16: n^6 R = 1.5381 (12/pi^2 = 1.2159);  (n,n,0,0): |n|^6 R = +0.1210 (pred 12(2*1/2-1)/pi^2 = 0)
+B. BMHV per-mode kernel, mode sum at d = 5
+   rbar=1.0, xhat=0.5: mode sum 2.1749861202e-02  d=5 kernel 2.1749861202e-02  rel 5.9e-13
+   rbar=1.0, xhat=2.0: mode sum 2.7187326502e-03  d=5 kernel 2.7187326502e-03  rel 1.9e-11
+   rbar=0.3, xhat=1.0: mode sum 6.1262578660e-02  d=5 kernel 6.1262578661e-02  rel 1.6e-11
+   mu=0.5: int d^4x muK1/(4pi^2 r) = 4.00000000  vs 1/mu^2 = 4.00000000
+   mu=2.0: int d^4x muK1/(4pi^2 r) = 0.25000000  vs 1/mu^2 = 0.25000000
+C. Chiu family free continuum limit
+   C3u 1+1/(2sqrt s)   : |D'-Dov|/|p| at t=1e-2,1e-3,1e-4: 0.2422  0.2425  0.2425
+   C5' 1+1/(4s)        : |D'-Dov|/|p| at t=1e-2,1e-3,1e-4: 0.9951  1.0000  1.0000
+   C3s 1+sqrt(s)/2     : |D'-Dov|/|p| at t=1e-2,1e-3,1e-4: 0.0000  0.0000  0.0000
+   analytic C3u limit (X = 1/(4|p|)): |(-i nslash + 4)/17| = 0.24253562503633297

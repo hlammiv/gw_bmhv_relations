@@ -1,0 +1,78 @@
+control: this code vs refF9 at theta = 0, lam = 8, EE (same rule orders)
+PASS control theta=0 lam=8: agreement with refF9 to 1e-8  max dev 1.0e-08
+
+(P1) cross-polytope averages at fixed theta
+  theta=   0 EE lam=   4: -1.09621e-02 +2.44565e-03 +1.37191e-03 +6.96773e-03  avg=-4.420e-05 mean|.|=5.437e-03 ratio=0.00813
+  theta=   0 EE lam=   8: -1.16887e-02 +3.07876e-03 +1.08607e-03 +7.47451e-03  avg=-1.234e-05 mean|.|=5.832e-03 ratio=0.00212  fall per doubling 3.58
+  theta=   0 EE lam=  16: -1.18759e-02 +3.24551e-03 +1.01174e-03 +7.60588e-03  avg=-3.193e-06 mean|.|=5.935e-03 ratio=0.00054  fall per doubling 3.86
+PASS (P1) theta=0 EE: average falls by >= 3 per doubling at lam=16 (at least lam^-2), ratio to mean < 1e-3  3.86; ratio 5.4e-04
+  theta=   0 EE lam=  32: -1.19230e-02 +3.28777e-03 +9.92907e-04 +7.63908e-03  avg=-8.107e-07 mean|.|=5.961e-03 ratio=0.00014  fall per doubling 3.94
+PASS (P1) theta=0 EE: average falls by >= 3 per doubling at lam=32 (at least lam^-2), ratio to mean < 1e-3  3.94; ratio 1.4e-04
+  theta=   0 cc lam=   8: -5.60832e-03 +1.54329e-03 +4.69184e-04 +3.57417e-03  avg=-5.419e-06 mean|.|=2.799e-03 ratio=0.00194
+  theta=   0 cc lam=  16: -5.87635e-03 +1.62313e-03 +4.87109e-04 +3.75995e-03  avg=-1.541e-06 mean|.|=2.937e-03 ratio=0.00052  fall per doubling 3.52
+PASS (P1) theta=0 cc: average falls by >= 3 per doubling at lam=16 (at least lam^-2), ratio to mean < 1e-3  3.52; ratio 5.2e-04
+  theta=  45 EE lam=   4: -6.38503e-03 +1.36302e-03 +8.71452e-04 +4.09140e-03  avg=-1.479e-05 mean|.|=3.178e-03 ratio=0.00465
+  theta=  45 EE lam=   8: -6.07807e-03 +1.59793e-03 +5.72848e-04 +3.89732e-03  avg=-2.493e-06 mean|.|=3.037e-03 ratio=0.00082  fall per doubling 5.93
+  theta=  45 EE lam=  16: -5.99664e-03 +1.63867e-03 +5.12410e-04 +3.84333e-03  avg=-5.577e-07 mean|.|=2.998e-03 ratio=0.00019  fall per doubling 4.47
+PASS (P1) theta=45 EE: average falls by >= 3 per doubling at lam=16 (at least lam^-2), ratio to mean < 1e-3  4.47; ratio 1.9e-04
+  theta=  45 EE lam=  32: -5.97621e-03 +1.64805e-03 +4.98125e-04 +3.82967e-03  avg=-9.060e-08 mean|.|=2.988e-03 ratio=0.00003  fall per doubling 6.16
+PASS (P1) theta=45 EE: average falls by >= 3 per doubling at lam=32 (at least lam^-2), ratio to mean < 1e-3  6.16; ratio 3.0e-05
+  theta=  45 cc lam=   4: -2.65677e-03 +7.20164e-04 +2.37991e-04 +1.68102e-03  avg=-4.397e-06 mean|.|=1.324e-03 ratio=0.00332
+  theta=  45 cc lam=   8: -2.91195e-03 +8.01143e-04 +2.45627e-04 +1.85995e-03  avg=-1.308e-06 mean|.|=1.455e-03 ratio=0.00090  fall per doubling 3.36
+  theta=  45 cc lam=  16: -2.96702e-03 +8.19498e-04 +2.46518e-04 +1.89967e-03  avg=-3.347e-07 mean|.|=1.483e-03 ratio=0.00023  fall per doubling 3.91
+PASS (P1) theta=45 cc: average falls by >= 3 per doubling at lam=16 (at least lam^-2), ratio to mean < 1e-3  3.91; ratio 2.3e-04
+  theta=  45 cc lam=  32: -2.98033e-03 +8.24055e-04 +2.46665e-04 +1.90937e-03  avg=-6.150e-08 mean|.|=1.490e-03 ratio=0.00004  fall per doubling 5.44
+PASS (P1) theta=45 cc: average falls by >= 3 per doubling at lam=32 (at least lam^-2), ratio to mean < 1e-3  5.44; ratio 4.1e-05
+  theta=  60 EE lam=   4: -3.54668e-03 +7.23266e-04 +5.26678e-04 +2.29185e-03  avg=-1.220e-06 mean|.|=1.772e-03 ratio=0.00069
+  theta=  60 EE lam=   8: -3.10319e-03 +8.15847e-04 +2.95473e-04 +1.99402e-03  avg=+5.352e-07 mean|.|=1.552e-03 ratio=0.00034  fall per doubling 2.28
+  theta=  60 EE lam=  16: -3.01319e-03 +8.23602e-04 +2.58067e-04 +1.93222e-03  avg=+1.755e-07 mean|.|=1.507e-03 ratio=0.00012  fall per doubling 3.05
+PASS (P1) theta=60 EE: average falls by >= 3 per doubling at lam=16 (at least lam^-2), ratio to mean < 1e-3  3.05; ratio 1.2e-04
+  theta=  60 cc lam=   4: -1.44171e-03 +3.90961e-04 +1.31767e-04 +9.16235e-04  avg=-6.868e-07 mean|.|=7.202e-04 ratio=0.00095
+  theta=  60 cc lam=   8: -1.48560e-03 +4.08839e-04 +1.25997e-04 +9.50314e-04  avg=-1.132e-07 mean|.|=7.427e-04 ratio=0.00015  fall per doubling 6.07
+  theta=  60 cc lam=  16: -1.49086e-03 +4.11820e-04 +1.24058e-04 +9.54925e-04  avg=-1.455e-08 mean|.|=7.454e-04 ratio=0.00002  fall per doubling 7.78
+PASS (P1) theta=60 cc: average falls by >= 3 per doubling at lam=16 (at least lam^-2), ratio to mean < 1e-3  7.78; ratio 2.0e-05
+
+(P2) c_cc / c_EE per direction (prediction n/2 = 0.5)
+  theta=   0 lam=   8: 0.4798 0.5013 0.4320 0.4782
+  theta=   0 lam=  16: 0.4948 0.5001 0.4815 0.4943
+PASS (P2) theta=0 lam=16: cc/EE = 0.5 within 6%  max dev 0.0185
+  theta=  45 lam=   4: 0.4161 0.5284 0.2731 0.4109
+  theta=  45 lam=   8: 0.4791 0.5014 0.4288 0.4772
+  theta=  45 lam=  16: 0.4948 0.5001 0.4811 0.4943
+PASS (P2) theta=45 lam=16: cc/EE = 0.5 within 6%  max dev 0.0189
+  theta=  45 lam=  32: 0.4987 0.5000 0.4952 0.4986
+PASS (P2) theta=45 lam=32: cc/EE = 0.5 within 6%  max dev 0.0048
+  theta=  60 lam=   4: 0.4065 0.5405 0.2502 0.3998
+  theta=  60 lam=   8: 0.4787 0.5011 0.4264 0.4766
+  theta=  60 lam=  16: 0.4948 0.5000 0.4807 0.4942
+PASS (P2) theta=60 lam=16: cc/EE = 0.5 within 6%  max dev 0.0193
+
+(P3) c(e, theta) / c(e, 0) per direction, EE (prediction cos^2(theta))
+  theta=  45 lam=   4: 0.5825 0.5573 0.6352 0.5872   (cos^2 = 0.5000)
+  theta=  45 lam=   8: 0.5200 0.5190 0.5275 0.5214   (cos^2 = 0.5000)
+  theta=  45 lam=  16: 0.5049 0.5049 0.5065 0.5053   (cos^2 = 0.5000)
+PASS (P3) theta=45 lam=16: within 6% of cos^2  max dev 0.0129
+  theta=  45 lam=  32: 0.5012 0.5013 0.5017 0.5013   (cos^2 = 0.5000)
+PASS (P3) theta=45 lam=32: within 6% of cos^2  max dev 0.0034
+  theta=  60 lam=   4: 0.3235 0.2957 0.3839 0.3289   (cos^2 = 0.2500)
+  theta=  60 lam=   8: 0.2655 0.2650 0.2721 0.2668   (cos^2 = 0.2500)
+  theta=  60 lam=  16: 0.2537 0.2538 0.2551 0.2540   (cos^2 = 0.2500)
+PASS (P3) theta=60 lam=16: within 6% of cos^2  max dev 0.0203
+
+24-cell (5-design of S^3) at theta = 45
+  EE lam=8: averages cp=-2.493e-06 h1=+7.382e-06 h2=-1.434e-06; 24-cell average = +1.151e-06, mean|.| = 5.925e-03, ratio = 0.00019
+      h1: -2.30781e-03 -1.68352e-03 +1.22569e-03 +2.79516e-03
+      h2: +1.01522e-02 +1.52325e-02 -2.54728e-02 +8.24340e-05
+PASS 24-cell EE lam=8: each cross-polytope and the 24-cell average are < 1% of the mean modulus
+  cc lam=8: averages cp=-1.308e-06 h1=+2.982e-06 h2=-8.025e-07; 24-cell average = +2.906e-07, mean|.| = 2.816e-03, ratio = 0.00010
+      h1: -1.06427e-03 -8.16351e-04 +5.69427e-04 +1.32312e-03
+      h2: +4.82683e-03 +7.26194e-03 -1.20996e-02 +7.57286e-06
+PASS 24-cell cc lam=8: each cross-polytope and the 24-cell average are < 1% of the mean modulus
+
+quadrature convergence (theta = 45, lam = 8, cc)
+  (6, 96, 96): -2.912216e-03 +8.012382e-04 +2.455238e-04 +1.860088e-03  avg=-1.3415e-06   (5,64,64): avg=-1.3078e-06; max entry change 2.6e-07
+PASS convergence (6, 96, 96): average changes by < 15%
+  (5, 64, 96): -2.911955e-03 +8.011434e-04 +2.456272e-04 +1.859953e-03  avg=-1.3078e-06   (5,64,64): avg=-1.3078e-06; max entry change 0.0e+00
+PASS convergence (5, 64, 96): average changes by < 15%
+
+all passed

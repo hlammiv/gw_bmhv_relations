@@ -1,0 +1,30 @@
+=========== scheme N ===========
+one loop (C_2): s = 1 + eps^(-1) - Lp    renormalised 1 - Lp
+    crossed x(-1/2): -1/2*1/eps^2 + (-3/4 + Lp)/eps + (3*Lp)/2 - Lp^2 + (-63 + 2*Pi^2)/24
+    gluon loop in gluon line: -1/8*1/eps^2 + (13/16 + Lp/4)/eps - (13*Lp)/8 - Lp^2/4 + (309 + 2*Pi^2)/96
+    ghost loop in gluon line: 1/(8*eps^2) + (7/16 - Lp/4)/eps - (7*Lp)/8 + Lp^2/4 + (159 - 2*Pi^2)/96
+    three-gluon diagram: 3/(2*eps^2) + (23/4 - 3*Lp)/eps - (23*Lp)/2 + 3*Lp^2 + (157 - 2*Pi^2)/8 - 6*z3
+    vertex ct (C_A) x 2: -4 - 2/eps^2 + 2*Lp - Lp^2 + (-2 + 2*Lp)/eps + Pi^2/6
+    YM gluon ct 5/(3 eps): 0
+C_2^2:   s = -5/8 - 1/(2*eps^2) - 3/(4*eps) + Lp/2 + Lp^2/2
+C_2 S_2: s = -7/4 - 1/(2*eps) + Lp
+C_2 C_A: s = 143/8 - eps^(-2) + 17/(4*eps) - (21*Lp)/2 + Lp^2 - 6*z3
+=========== scheme B ===========
+one loop (C_2): s = 2 + eps^(-1) - Lp    renormalised 3 - Lp
+    crossed x(-1/2): -63/8 - 1/(2*eps^2) + (-9/4 + Lp)/eps + (9*Lp)/2 - Lp^2 + Pi^2/12
+    gluon loop in gluon line: -1/8*1/eps^2 + (143/144 + Lp/4)/eps - (143*Lp)/72 - Lp^2/4 + (4307 + 18*Pi^2)/864
+    ghost loop in gluon line: 1/(8*eps^2) + (77/144 - Lp/4)/eps - (77*Lp)/72 + Lp^2/4 + (1841 - 18*Pi^2)/864
+    three-gluon diagram: 3/(2*eps^2) + (33/4 - 3*Lp)/eps - (33*Lp)/2 + 3*Lp^2 + (259 - 2*Pi^2)/8 - 6*z3
+    vertex ct (C_A) x 2: -8 - 2/eps^2 + 4*Lp - Lp^2 + (-4 + 2*Lp)/eps + Pi^2/6
+    YM gluon ct 5/(3 eps): -65/54 - 5/(9*eps) + (5*Lp)/9
+C_2^2:   s = 109/72 - 1/(2*eps^2) - 7/(12*eps) - (3*Lp)/2 + Lp^2/2
+C_2 S_2: s = -169/54 - 1/(9*eps) + Lp
+C_2 C_A: s = 4841/216 - eps^(-2) + 107/(36*eps) - (21*Lp)/2 + Lp^2 - 6*z3
+=========== comparison ===========
+z1 = 2
+C_2^2:   s_B - s_N - z1 s_N^R(1) = 5/36 + 1/(6*eps)     [author 1/(6 eps) + 5/36]
+C_2 S_2: s_B - s_N = -149/108 + 7/(18*eps)     [author 7/(18 eps) - 149/108]
+C_2 C_A: s_B - s_N = 245/54 - 23/(18*eps)     [author -23/(18 eps) + 245/54]
+author BMHV poles: (-1/(2 eps^2) - 7/(12 eps)) C_2^2 + (-1/eps^2 + 107/(36 eps)) C_A C_2 - 1/(9 eps) C_2 S_2;  NDR C_A C_2 pole -1/eps^2 + 17/(4 eps)
+NDR: coefficient of Lp in s^(2): C_2^2 1/2,  C_2 S_2 1,  C_2 C_A -21/2
+RG check (NDR): gamma_2[C_2 C_A] = 17/2,  gamma_2[C_2 S_2] = -1,  gamma_2[C_2^2] = -3/2    [Larin-Vermaseren hep-ph/9302208 Eq.(7), Feynman gauge: -3/2 C_F^2 + 17/2 C_F C_A - C_F n_f (n_f = S_2);  Chetyrkin-Retey hep-ph/9910332 Eq.(C.14): 25/4 + 2 xi + xi^2/4]

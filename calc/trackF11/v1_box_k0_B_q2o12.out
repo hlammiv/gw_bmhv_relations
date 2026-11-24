@@ -1,0 +1,17 @@
+PASS cyclicity of the colour-ordered box (rotated frame = transposed tensor)  9.6e-16
+order 12: 4D defect Delta_j = c1 eps k_j + c2 eps k_(j+1) + c3 eps k_(j+2), (48 pi^2)(c1, c2, c3) on legs 1..4:  (+1.000000, -1.2e-11, -4.3e-12) res 2e-11; (+1.000000, +1.2e-11, +4.9e-12) res 2e-11; (+1.000000, +7.1e-12, +1.0e-11) res 2e-11; (+1.000000, -4.5e-12, +5.3e-12) res 2e-11   [156s]
+PASS 4D proper-time defect = +-(1/48 pi^2) eps k_j on every leg (F6 Locality)  signs [1, 1, 1, 1]
+
+rows: dev_j = |Delta_j - Delta_j(4D)| / |Delta_j(4D)| per leg (orders 12);  |k.A - k.A(4D)|, |khat.U| in units of |Delta(4D)|;  |A - A_4D|/|A_4D|
+
+Z3 three bulk legs (1,2,4), planar
+  w = 1.0, q = 2.0: [o12] dev = 3.1e-05, 2.6e-05, 3.3e-05, 2.8e-05;  |dk.A| = 3.193, |khat.U| = 2.243;  |A - A4D|/|A4D| = 1.231 [790s]  
+PASS Z3: Delta_j = Delta_j(4D) on all legs, all omega, q (falls with order)  order 12: max dev 3.3e-05;  max |dk.A|/|Delta| = 3.19
+
+transversely polarized other legs (no 4D counterpart): defect in units of |Delta(4D)|
+  Z3 leg 3 (4D) contracted, leg 1 transverse dir 0: o12: |Delta| = 2.9e-07 (|k.A| 0.317, |khat.U| 0.000, |contact| 0.317) [88s]
+PASS Z3 leg 3 (4D) contracted, leg 1 transverse dir 0: defect vanishes (falls with order)  o12: 2.9e-07
+  Z3 leg 2 (bulk) contracted, leg 1 transverse dir 1: o12: |Delta| = 2.1e-07 (|k.A| 0.298, |khat.U| 0.142, |contact| 0.379) [134s]
+PASS Z3 leg 2 (bulk) contracted, leg 1 transverse dir 1: defect vanishes (falls with order)  o12: 2.1e-07
+
+FAILURES: none

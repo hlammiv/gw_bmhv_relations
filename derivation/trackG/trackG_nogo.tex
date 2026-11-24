@@ -1,0 +1,205 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,slashed,geometry,hyperref,booktabs,array,enumitem}
+\geometry{margin=1in}
+\newcommand{\gf}{\gamma_5}
+\newcommand{\ph}{\hat p}
+\newcommand{\sla}[1]{\slashed{#1}}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\st}[1]{\textsf{[#1]}}
+\newcommand{\Dov}{D_{\rm ov}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{conj}[thm]{Conjecture}
+\title{Track G, item J12: Wilson terms that vanish in a neighbourhood of $p=0$.\\ A no-go theorem, and what survives it}
+\date{\today}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Status labels.} \st{P} proven here. \st{S} shown numerically by a script in \texttt{calc/trackG2/} (each script asserts and exits non-zero on failure; outputs \texttt{*.out}). \st{L} read in a paper in \texttt{papers/} (arXiv number and TeX line). \st{M} from memory, not in \texttt{papers/}, not checked against a source (this includes standard mathematics). \st{R} reproduced by the referee's independent code, \texttt{calc/refG2/} (report \texttt{referee\_report\_nogo.md}). \st{C} conjecture. \st{A} analogy. \st{O} open.
+
+\noindent\emph{Revised after the referee report} (accept with minor revisions; changes listed at the end).
+Companion of \texttt{trackG.tex} (cited as G); its conventions are used: Euclidean, hermitian $\gamma_\mu$, $a=1$, $\ph_\mu=2\sin(p_\mu/2)$, $\lambda_p\equiv\ph^2$.
+
+\section*{Summary}
+The question (J12): can BMHV's structure, a chirality-breaking term that commutes with $\gf$ and lives only on evanescent momenta, be carried to the lattice as a Wilson term $W(p)$ that vanishes \emph{identically} in a neighbourhood $N$ of $p=0$ and still removes all doublers; and, with gauge fields, what goes wrong.
+\begin{enumerate}[nosep]
+\item \textbf{No-go, exponential locality} (Theorem~\ref{thm:A}) \st{P}. If the lattice Dirac operator is exponentially local, its $\gf$-even part is real-analytic on the Brillouin zone; if it vanishes on an open set it vanishes identically, and Nielsen--Ninomiya then gives doublers. The same holds if it only vanishes to infinite order at $p=0$: for an exponentially local operator, chirality breaking is an irrelevant operator of some \emph{finite} dimension, never an exactly evanescent one. With gauge fields nothing changes, since the free limit of a gauge-covariant operator is a free operator. The proof is the identity theorem for analytic functions. The content is folklore: Lüscher and Kaplan both state the locality hypothesis of Nielsen--Ninomiya as analyticity.
+\item \textbf{The theorem is sharp in the locality class} (Proposition~\ref{prop:B}) \st{P}\st{S}. With stretched-exponential locality, $|D(x,y)|\le Ce^{-c|x-y|^{\beta}}$ for any $\beta<1$, such Wilson terms exist. They can be made gauge covariant, $W[U]=f(-\Delta[U])$ with $f$ a Gevrey function of the covariant Laplacian. The locality bound is then uniform in \emph{all} gauge fields, link derivatives included, with no admissibility condition. Non-analyticity does \emph{not} force non-local gauge couplings. $\gf$-hermiticity, hypercubic symmetry, gauge covariance and a single species all survive, and the index comes out right (checked for the GW version). A no-go theorem for these properties alone is false.
+\item \textbf{What fails is the physics} (Proposition~\ref{prop:C}). (a) \st{S} The one-loop additive mass of $D_{\rm naive}[U]+f(-\Delta[U])$ (4D, U(1), Feynman gauge) is non-zero and of order $g^2/a$: $\Sigma_{\rm scalar}(0)/g^2=0.0823$, $0.0761$, $0.0883$ for three cut-outs, against $0.3257$ for Wilson. The integrand vanishes for loop momenta inside $N$; the mass comes from loop momenta where $W\neq0$, which a vanishing on $N$ cannot remove. The reduction by a factor of about 4 has an exact cause, and it is not evanescence. (Z$_N$) forces $f'(0)=0$, which removes the $(d-1)f'(0)Z_0$ part of the tadpole. The $\lambda_1\to0$ limit, $0.0933$, is \emph{not} the Wilson value. This is an order-of-limits effect, since the family leaves every fixed locality class, and it holds for the gauging $f(-\Delta[U])$. The numbers are confirmed by an independent code \st{R}. (b) \st{P} The free operator is a Ginsparg--Wilson (GW) operator with a \emph{local} $R=W/(v^2+W^2)$ that vanishes on $N$ (the free Wilson operator is not, since its $R$ is not smooth at $0$). This is lost at first order in $g$: the $O(g)$ GW condition forces $|R_1(p',p)|\sim1/|p'|$, so no local $R[U]$ exists. Vanishing on $N$ is a property of the free kernel, not a symmetry. Hard gauge-field momenta connect $N$ to its complement.
+\item \textbf{The GW version exists and is the overlap in disguise} (Proposition~\ref{prop:D}) \st{P}\st{S}. Chiu's general solution with $R'=r(-\Delta[U])$, $r=0$ on low modes, gives $D'=\Dov\big(1+(R'-\tfrac12)\Dov\big)^{-1}$. It is gauge covariant and exactly GW for every $U$, so there is no additive mass. Its free $\gf$-even part vanishes identically on $N$, it has the right index, $-\Tr\gf R'D'=n_+-n_-$ (the general-$R$ index formula), and in a background its evanescence is lost while the symmetry is not. It differs from the overlap only by a contact term in the propagator, $D'^{-1}=\Dov^{-1}+R'-\tfrac12$. The mass protection comes from the GW symmetry, not from the vanishing on $N$, and the cost is that of the overlap.
+\end{enumerate}
+\noindent\textbf{Verdict for D4/J12.} Zero-in-a-neighbourhood Wilson terms are dead as a source of BMHV-like protection. With exponential locality they are excluded by a theorem. With Gevrey locality they are allowed but give no protection. The Wilson-type version still has a $1/a$ mass, smaller than Wilson's only through $f'(0)=0$. The GW-type version is protected for the usual GW reason. This confirms D1 from the lattice side: what protects the mass is a symmetry (grading, site parity, GW), not evanescence.
+
+\section{Setting}
+Translation-invariant free operators $D(x-y)$ on $\mathbb Z^d$ with values in $n\times n$ matrices (spin $\otimes$ internal) and $\tilde D(p)=\sum_xD(x)e^{-ipx}$. Their $\gf$-even part is
+\[
+W:=\tfrac12(D+\gf D\gf),\qquad D_\chi:=\tfrac12(D-\gf D\gf),\qquad \{\gf,D_\chi\}=0,\ [\gf,W]=0 .
+\]
+For Wilson-type operators $D=i\gamma_\mu v_\mu+W$, $W$ is the Wilson term. The properties at issue:
+\begin{itemize}[nosep]
+\item[(Z$_N$)] $\tilde W(p)=0$ for all $p$ in an open neighbourhood $N$ of $0$ (exact evanescence near the continuum);
+\item[(ND)] $\tilde D(p)$ invertible for $p\neq0$ (no doublers), and $\tilde D(p)=i\gamma_\mu p_\mu\otimes1_{\rm int}+O(p^2)$ (for $n=4$, no internal index, this is Lüscher's (b)+(c));
+\item[(L$_{\rm exp}$)] $\sum_x|D(x)|e^{\alpha|x|}<\infty$ for some $\alpha>0$; \quad (L$_\beta$) $|D(x)|\le Ce^{-c|x|^\beta}$, $0<\beta<1$; \quad (L$_\infty$) $|D(x)|=O(|x|^{-k})$ for all $k$.
+\end{itemize}
+With gauge fields: $D[U]$ gauge covariant, $\gf$-hermitian, local in the sense of Lüscher (kernel and link derivatives decay with distance), and its free limit $D[1]$ has (Z$_N$), (ND).
+
+\section{The no-go theorem}
+\begin{thm}[exponential locality]\label{thm:A}\st{P}
+Let $D$ satisfy (L$_{\rm exp}$). If $\tilde W$ vanishes on a non-empty open subset of $T^d$, or to infinite order at one point, then $\tilde W\equiv0$, so $\{\gf,D\}=0$ and $D$ violates (ND) (Nielsen--Ninomiya). Hence no exponentially local operator has (Z$_N$) and (ND).
+\end{thm}
+\begin{proof}
+Under (L$_{\rm exp}$) the series $\sum_xD(x)e^{-ipx}$ converges absolutely and uniformly for complex $p$ with $|{\rm Im}\,p_\mu|<\alpha/d$, since $|e^{-ipx}|\le e^{|{\rm Im}\,p|_\infty|x|_1}$. So $\tilde D$, and with it $\tilde W=\frac12(\tilde D+\gf\tilde D\gf)$, is holomorphic in a tube around $T^d$ and real-analytic on $T^d$. $T^d$ is connected. A real-analytic function that vanishes on an open set, or whose Taylor series vanishes at one point, vanishes identically (identity theorem, entry by entry). Then $D=D_\chi$ anticommutes with $\gf$, and the Nielsen--Ninomiya theorem excludes (ND). For $n=4$ this is the form \st{L} hep-lat/9802011, TeX l.~456--482 (properties (a)--(d), (a) being analyticity; same in 0912.2560, l.~966--974). With internal indices, $\tilde D=i\gamma\cdot p\otimes1_{\rm int}+O(p^2)$ at $p=0$ contributes $n/4$ species of the same chirality, and the general NN theorem (vanishing sum of chiral charges of the zeros of a smooth chirally symmetric $\tilde D$; Nielsen--Ninomiya NPB185 (1981) 20, Friedan CMP85 (1982) 481) forces further zeros \st{M}.
+\end{proof}
+\begin{cor}\label{cor:A}\st{P}
+(i) For an exponentially local single-species operator, the zero set of $\tilde W$ has empty interior and measure zero. (ii) The chirality breaking has a finite order: $\tilde W(p)=P_n(p)+O(|p|^{n+1})$ with $P_n\not\equiv0$ a homogeneous polynomial of degree $n\ge2$ (by (ND)), so it is an irrelevant operator of definite finite dimension, never ``evanescent to all orders''. (iii) For a free, translation-invariant GW operator with exponentially local $\gf$-even $R$ ($\{\gf,D\}=2D\gf RD$), $\tilde R$ cannot vanish on an open set unless $R\equiv0$. (iv) With gauge fields, any gauge-covariant $D[U]$ whose free limit is exponentially local is covered, whatever $D[U]$ does at $U\neq1$.
+\end{cor}
+\begin{proof} (i), (ii) are the identity theorem again. (iii): $\tilde R$ is analytic by the same argument. (iv): Theorem~\ref{thm:A} applies to $D[1]$. \end{proof}
+
+\paragraph{Where the borderline is.} \st{P} For (L$_\beta$) with $\beta<1$ the theorem fails, by construction (next section). The mechanism: if $w$ is in the Gevrey class $G^s$ on $T^d$, i.e.\ $|\partial^\nu w|\le CA^{|\nu|}(|\nu|!)^s$, then $|\hat w(x)|\le CA^n(n!)^s/|x|^n$ for every $n$, and optimizing over $n$ gives $|\hat w(x)|\le C'e^{-c|x|^{1/s}}$. For $s>1$, $G^s$ contains compactly supported functions; for example $e^{-1/t^\alpha}$ is in $G^{1+1/\alpha}$ \st{M} (standard Gevrey estimate; e.g.\ Rodino's book). So every $\beta=1/s<1$ is reached, though not $\beta=1$. \st{M} The exact borderline is the Denjoy--Carleman (Beurling) condition: for regular $h$ (e.g.\ $h(t)/t$ eventually monotone), decay $e^{-h(|x|)}$ permits vanishing on an open set iff $\int^\infty h(t)\,dt/t^2<\infty$. For example $h=t/\log^2t$ is allowed and $h=t/\log t$ is not. I quote this from memory (Koosis, \emph{The Logarithmic Integral}~I) and use it nowhere.
+
+\paragraph{Relation to Nielsen--Ninomiya.} Theorem~\ref{thm:A} is not a new Nielsen--Ninomiya theorem. NN concerns operators with \emph{exact} chiral symmetry, needs only continuity of $\tilde D$ (it is topological), and so is insensitive to the locality class. Theorem~\ref{thm:A} concerns operators whose chiral symmetry holds \emph{exactly on an open set} and is broken elsewhere, and depends on the locality class. Analyticity is what forces the breaking to be felt at all momenta.
+
+\section{The theorem is sharp: Gevrey-local constructions, with gauge fields}\label{sec:B}
+Take a smooth step $S_\alpha(t)$ ($0$ for $t\le0$, $1$ for $t\ge1$, $e^{-1/t^\alpha}/(e^{-1/t^\alpha}+e^{-1/(1-t)^\alpha})$ between), which is in $G^{1+1/\alpha}$, and the ``cut-out Wilson'' function
+\begin{equation}
+f(\lambda)=\tfrac r2\,\lambda\,S_\alpha\!\Big(\frac{\lambda-\lambda_0}{\lambda_1-\lambda_0}\Big),\qquad
+D[U]=D_{\rm naive}[U]+f(-\Delta[U]),\label{eq:cut}
+\end{equation}
+where $-\Delta[U]=\sum_\mu(2-U_\mu T_\mu-T_\mu^\dagger U_\mu^\dagger)$ is the covariant scalar Laplacian. In the free theory $W(p)=f(\ph^2)$: zero for $\ph^2\le\lambda_0$, the Wilson term $r\sum(1-\cos p_\mu)$ for $\ph^2\ge\lambda_1$. Doublers have $\ph^2=4n_\pi\ge4>\lambda_1$, so they keep the Wilson mass $2rn_\pi$.
+\begin{prop}\label{prop:B}\st{P}
+For $f\in G^s([0,4d])$ and every gauge field $U$ (any gauge group):
+(i) $W[U]=f(-\Delta[U])$ is gauge covariant, $\gf$-commuting, hermitian, hypercubic and charge-conjugation symmetric; $D[U]$ in \eqref{eq:cut} is $\gf$-hermitian, has (Z$_N$) with $N=\{\ph^2<\lambda_0\}$ and (ND); if $f\ge0$, every eigenvalue of $D[U]$ has ${\rm Re}\,\lambda\ge0$.
+(ii) $|W[U](x,y)|\le B(|x-y|_1)$, $B(n):=\sum_{m\ge n}|c_m|\le C e^{-cn^{1/s}}$, with $c_m$ the Chebyshev coefficients of $f$ on $[0,4d]$. The bound does not depend on $U$.
+(iii) $|\partial W[U](x,y)/\partial A_\ell|\le\|\delta X\|\sum_{m>n_\ell}m(m+2)|c_m|$, with $\|\delta X\|=\|\partial(-\Delta[U])/\partial A_\ell\|/2d\le1/d$, where $n_\ell$ is the sum of the distances of $x$ and $y$ from the link $\ell$; this too is uniform in $U$ and of stretched-exponential decay.
+\end{prop}
+\begin{proof}
+(i) is immediate ($-\Delta[U]$ has all these properties; ${\rm Re}\langle\psi,D\psi\rangle=\langle\psi,W\psi\rangle$ since $D_{\rm naive}$ is anti-hermitian). (ii) $\|\Delta[U]\|\le4d$ for every $U$, so the spectrum of $X=(-\Delta[U]-2d)/2d$ lies in $[-1,1]$ and $f(-\Delta)=\sum_mc_mT_m(X)$ converges absolutely. Each $T_m(X)$ is a polynomial of degree $m$ in a nearest-neighbour operator, so it has range $m$, and $|\langle x|T_m(X)|y\rangle|\le\|T_m(X)\|\le1$. The $c_m$ are the Fourier coefficients of $\theta\mapsto f(2d(1+\cos\theta))\in G^s(T^1)$, hence $|c_m|\le Ce^{-cm^{1/s}}$. (iii) Differentiating the recursion $T_{m+1}=2XT_m-T_{m-1}$ in the direction $\delta X$ gives $\delta T_m=\sum_{j<m}U_{m-1-j}(X)\,2\delta X\,T_j(X)-U_{m-1}(X)\delta X$ ($U_k$: Chebyshev polynomials of the second kind, $\|U_k(X)\|\le k+1$). So $\|\delta T_m\|\le m(m+2)\|\delta X\|$. A term contributes to $(x,y)$ only if a path of length $\le m-1$ from $x$ to $y$ passes through $\ell$.
+\end{proof}
+\noindent\st{S: h1} (a) Free 1D kernel of $f(\ph^2)$: the effective rate $-\log|W(x)|/|x|$ falls ($0.48\to0.07$ for $|x|=11\to430$, $\alpha=1$), so the decay is not exponential, while $-\log|W(x)|/\log|x|$ grows ($2.2\to4.9$), so it is faster than any power. The same holds for $\alpha=\frac12,2$. Pre-asymptotic fits give $\beta\approx0.27,0.43$ for $\alpha=\frac12,1$, below the asymptotic $\alpha/(1+\alpha)$. (b) On a $12^2$ U(1) lattice I computed $\max|W[U](x,y)|$ at each distance for the free field, a $Q=2$ smooth field and three fully random fields. It lies below $B(n)$, but that is only a sanity check: the bound is rigorous, and $B(n)\ge0.087$ for all $n\le12$, so it says nothing about decay on this lattice. The informative output is that the profiles for different $U$ are close (within a factor of a few). For reference, $B(50)=1.9\times10^{-3}$, $B(100)=9\times10^{-5}$, $B(200)=1.6\times10^{-6}$. (c) The link derivative falls by $2\times10^3$ over 12 lattice units.
+
+\paragraph{What else is \emph{not} an obstruction.}
+\begin{itemize}[nosep]
+\item \emph{Non-local gauge couplings}: excluded by Prop.~\ref{prop:B}(ii)--(iii). Here the operator is in fact better behaved than the overlap, whose locality needs an admissibility condition (hep-lat/9808010). The reason is that $f$ is smooth on the whole interval $[0,4d]$ that contains the spectrum of $-\Delta[U]$ for every $U$, whereas ${\rm sign}(x)$ is discontinuous at $0$. This is not special to Gevrey $f$: for analytic $f$, $f(-\Delta[U])$ is uniformly \emph{exponentially} local for the same reason.
+\item \emph{Anomaly, index}: the singlet axial anomaly is carried by the doublers, where $W$ is the Wilson term. I expect the free anomaly coefficient (the sum over doublers of $-\chi_z$) to be unchanged, since for $D=i\gamma\cdot v+W$ it depends only on the signs of $W$ at the zeros of $v$ \st{M} (cf.\ G, \st{V:\,g1(3)}; not recomputed here). The index lives at large $-\Delta$ eigenvalue: for the GW version below it is reproduced exactly \st{S: h3}. The suggestion that ``the index theorem forces $W\neq0$ near $p=0$ in a topological background'' is wrong. Exact zero modes sit where $W'$ vanishes, and the anomaly density is supported where $R'\ne0$.
+\item \emph{Nielsen--Ninomiya}: not applicable, since chirality is broken.
+\item \emph{Perturbative power counting}: vertices and propagators are $C^\infty$ and periodic. I expect Reisz's theorem to apply. My recollection (and the referee's) is that it needs $C^\infty$ periodic integrands with lattice-degree conditions, not analyticity; unverified \st{M}\st{O}.
+\item \emph{Reflection positivity}: not examined \st{O}. It is unproven for any non-ultralocal operator, the overlap included.
+\end{itemize}
+
+\section{What fails for the Wilson-type operator}\label{sec:C}
+\begin{prop}\label{prop:C}
+For $D[U]=D_{\rm naive}[U]+f(-\Delta[U])$:
+\begin{itemize}[nosep]
+\item[(a)] \st{S: h2} The one-loop additive mass is non-zero, of order $g^2/a$ (table).
+\item[(b)] \st{P} In the free theory $D$ is a GW operator with local $R_0=W/(v^2+W^2)$, and $R_0=0$ on $N$. At first order in $g$ there is no bounded $R_1$: the $O(g)$ GW condition forces $|R_1(p',p)|\ge c/|p'|$ as $p'\to0$ on an open set of $p$.
+\end{itemize}
+\end{prop}
+\noindent\emph{Vertices.} Since $-\Delta$ is spin trivial and diagonal in momentum at $U=1$, the Daleckii--Krein formula gives \st{P} (checked \st{S: h2(0)} against the numerical expansion of an explicit gauged Laplacian; deviation $<10^{-8}$)
+\[
+V^W_\mu(p',p)=f[\lambda_{p'},\lambda_p]\,2\sin\tfrac{(p+p')_\mu}{2},\qquad
+T^W_\mu(p;k)=f'(\lambda_p)\cos p_\mu+f[\lambda_p,\lambda_{p+k},\lambda_p]\,\big(2\sin(p_\mu+\tfrac{k_\mu}2)\big)^2 ,
+\]
+with divided differences $f[\cdot,\cdot]$, $f[\cdot,\cdot,\cdot]$. They are added to the naive vertices, and $\Sigma$ is computed with the engine and conventions of G, eq.~(3) (\texttt{calc/trackG/g3}). The Ward identity $\sum_\mu\hat k_\mu V^W_\mu(p+k,p)=f(\lambda_{p+k})-f(\lambda_p)$ holds. The longitudinal ($\xi$) part of the scalar self-energy vanishes pointwise, which tests the $f[\cdot,\cdot,\cdot]$ term.
+
+\noindent\emph{End-to-end check} \st{S: h2(0b)}. On an $8^2$ lattice in 2D, $\Sigma(0)$ was computed from the explicit gauged operator $D[e^{igA}]$, with numerical $g$-derivatives and an exact Gaussian mode sum in Feynman gauge. It agrees with the vertex-formula sum on the same lattice to $2\times10^{-7}$ (Wilson, $0.32699$) and $4\times10^{-9}$ (cut $(0.5,2)$, $0.07416$).
+
+\noindent\emph{(a) Numbers.} $\Sigma_{\rm scalar}(0)/g^2$, 4D U(1), Feynman gauge, $r=1$, $\alpha=1$. Grids $N=24,32,48$ (periodized map of G). Output in \texttt{h2\_selfenergy\_cut.out}.
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$(\lambda_0,\lambda_1)$ & $N=24$ & $N=32$ & $N=48$ & comment; $W=0$ for\\
+\midrule
+linear $f$ (Wilson) & 0.325742 & 0.325719 & 0.325715 & engine check; G: 0.325715\\
+$(0.02,0.2)$ & 0.092168 & 0.092259 & 0.092282 & $\lambda_1\to0$ prediction $0.0933$\\
+$(0.1,1)$ & 0.088316 & 0.088303 & 0.088311 & $|p|<0.32$ on an axis\\
+$(0.5,2)$ & 0.082214 & 0.082297 & 0.082297 & $|p|<0.72$ on an axis\\
+$(1,3)$ & 0.076142 & 0.076131 & 0.076123 & $|p|<1.05$ on an axis\\
+\bottomrule
+\end{tabular}
+\end{center}
+The scalar part of the integrand is exactly zero (on the grid) for every loop momentum with $\ph^2(k)\le\lambda_0$, i.e.\ whenever the internal fermion lies in $N$; the $\gf$ part of $\Sigma$ is zero. Cutting out a larger neighbourhood lowers the number only slightly and leaves the power of $a$, as for the Yukawa lemma of G (bump: $0.0622$ in 2D).
+
+\noindent\emph{Why the numbers are about $1/4$ of Wilson's} \st{P}\st{S: h2(b$'$)}. At $p=0$ the tadpole vertices sum to $\sum_\mu T^W_\mu(0;k)=f(\lambda_k)/\lambda_k+(d-1)f'(0)$. For Wilson, $f=\frac r2\lambda$, this is $\frac{dr}2$, giving the tadpole $2rZ_0=0.3099$. (Z$_N$) forces $f'(0)=0$, so the tadpole of any cut-out operator is $\int_kG\,f(\lambda_k)/\lambda_k\le\frac r2Z_0=0.0775$, i.e.\ the tadpole is reduced to at most $1/d$ of Wilson's. The sunset contribution tends to Wilson's as $\lambda_1\to0$, so $\lim_{\lambda_1\to0}\Sigma=0.325715-3\cdot\frac12Z_0=0.0933$; the $(0.02,0.2)$ entry, $0.0923$, approaches it. The additive mass is therefore \emph{discontinuous} under the uniform limit $f\to$ Wilson. Three remarks. (1) The missing $(d-1)f'(0)Z_0$ is not an infrared effect. $f'(\lambda_p)$ is evaluated at the external momentum $p=0$, and the missing term is the seagull of the zero-momentum fermion with photons of \emph{all} momenta. It is fixed by $f$ near $0$, so it does not shrink as the cut-out shrinks. (2) The family $\lambda_1\to0$ leaves every fixed locality class. The transition sits at $|p|\sim\lambda_1^{1/2}$, so the range of the kernel grows like $\lambda_1^{-1/2}$ and the Gevrey constants degrade. The discontinuity is an order-of-limits effect, not a paradox. (3) The result is specific to the gauging $W[U]=f(-\Delta[U])$. Other gaugings with the same free $W$, e.g.\ adding a clover term $c_{\rm SW}\sigma\cdot F$ that vanishes in the free theory, change the one-loop mass. This is the only systematic effect of (Z$_N$) found here, and it holds for this gauging only. It lowers $m_c$ but does not remove it.
+Since $f\ge0$, the sign is fixed in the sense of Prop.~\ref{prop:B}(i). A sign-indefinite $f$ could be tuned so that the one-loop number vanishes. That is tuning, not protection \st{C}: nothing in the action changes when it is done.
+
+\noindent\emph{(b) Proof.} Free: for $D=i\gamma\cdot v+W$ with scalar $W$, $2D\gf R_0D=2R_0\gf(v^2+W^2)=2\gf W=\{\gf,D\}$. $R_0$ is as smooth as $W$ because $W\equiv0$ on the only neighbourhood where $v^2+W^2$ vanishes. (For Wilson, $(R_0(tn)-\frac12)/t^2$ is $0$ along $e_1$ and $-0.0937$ along $(1,1,1,1)/2$ \st{S: h3(a)}, so $R_0$ contains $\sum p_\mu^4/p^2$, is not smooth at $0$, and has a power-law tail.)
+At $O(g)$, with vertex $D_1(p',p)$ and $D_0(0)=0$, the GW relation reads
+\[
+\{\gf,D_1(p',p)\}=2\big[D_1\gf R_0(p)D_0(p)+D_0(p')\gf R_0(p')D_1+D_0(p')\gf R_1(p',p)D_0(p)\big].
+\]
+For bounded $R_1$ and $p'\to0$ the last two terms vanish, leaving the condition $M_\mu(p):=\gf W_{1\mu}(0,p)-D_{1\mu}(0,p)\gf R_0(p)D_0(p)=0$. Contracting with $\hat k_\mu$ ($k=-p$) gives zero identically: the Ward identity and the free GW relation take care of the longitudinal part. The transverse part does not vanish. $D_{1\mu}(0,p)\ni i\gamma_\mu\cos(p_\mu/2)$ and $D_0\ni i\gamma_\nu\sin p_\nu$ produce
+\[
+M_\mu(p)\ni -R_0(p)\cos\tfrac{p_\mu}{2}\sum_{\nu\neq\mu}\sin p_\nu\;\gf\gamma_\mu\gamma_\nu ,
+\]
+while $\gf W_{1\mu}$ is a multiple of $\gf$. So $M_\mu\neq0$ wherever $R_0\neq0$ and some $\sin p_\nu\neq0$, an open set. $D_0(p')$ is invertible for $p'\in N\setminus\{0\}$, so the $O(g)$ relation \emph{determines} $R_1$. Indeed $R$ is unique wherever $D$ is invertible, $R=\frac12\gf D^{-1}\{\gf,D\}D^{-1}$, so ``no local $R[U]$'' is the same statement as ``this $R[U]$ is non-local''. Explicitly $R_1=\frac12\gf D_0(p')^{-1}X(p',p)D_0(p)^{-1}$ with $X\to2M\neq0$; hence $|R_1|\sim|p'|^{-1}$. $R_1(p',p)$ is the Fourier transform of $\partial R(x,y)/\partial A(z)$. An unbounded transform means a non-summable kernel, so $R[U]$ is non-local at $O(g)$. This holds whether or not one asks $[R,\gf]=0$. For $p'\in N$ the middle term of the $O(g)$ relation vanishes identically, since $R_0(p')=0$. \st{S: h3(b)}: $\max|\hat k\cdot M|=1.5\times10^{-15}$, the $\gf\sigma$ part of $M$ reaches $0.41$, and $t|R_1(te,p)|=0.122,0.119,0.118,0.118$ for $t=0.1,\dots,0.003$. \st{R} The referee's independent code (\texttt{calc/refG2}) finds $t|R_1|$ constant at three further $p$. In a 2D $32^2$ smooth background, the exact $R[U]-R[1]$ exceeds the free $R$ by ten orders of magnitude at $|x-y|_1=32$. \qed
+
+\paragraph{Reading.} \st{P}\st{A} In the free theory, (Z$_N$) is an exact Lüscher symmetry with local $R$. It is the closest lattice relative of free BMHV, which obeys GW with $R=-2i\sla{\ph}/p^2$, non-local and zero on four-dimensional momenta (index A1). With interactions it is lost at once. The vertex $W_1(p',p)=f[\lambda_{p'},\lambda_p]\,2\sin(\cdot)$ is non-zero for $p'\in N$ and $p\notin N$, i.e.\ for a hard photon. The ``evanescent sector'' (low modes of $-\Delta[U]$) is momentum dependent and not conserved by the interaction. This is the failure of hypothesis (H1) of G's No-go A in its gauge-theory form. The one-loop mass in (a) is precisely the contribution of such hard loop momenta.
+\begin{conj}\st{C}
+Every gauge-covariant, Gevrey-local $D[U]$ with (Z$_N$), (ND) and no exact symmetry beyond those of the Wilson operator (gauge, hypercubic, C, P, $\gf$-hermiticity) has a non-zero additive mass, of order $g^2/a$ at one loop for generic $f$. This is Assumption N of G, Sec.~5 for this class. It is not a theorem: the one-loop coefficient can be tuned to zero.
+\end{conj}
+
+\section{The GW version: exact symmetry, and the vanishing on $N$ is a choice of $R$}\label{sec:D}
+\begin{prop}\label{prop:D}
+Let $\Dov[U]=1+\gf\,{\rm sign}(\gf(D_{\rm w}-1))$ (overlap, $R=\frac12$), $R'=r(-\Delta[U])\otimes1_{\rm spin}$ with $r\in G^s$, $r=0$ on $[0,\lambda_0]$, $r=\frac12$ on $[\lambda_1,4d]$, and
+\[
+D'=\Dov\big(1+(R'-\tfrac12)\Dov\big)^{-1},\qquad\text{equivalently}\qquad D'^{-1}=\Dov^{-1}+R'-\tfrac12 .
+\]
+\begin{itemize}[nosep]
+\item[(i)] \st{P} $D'$ is gauge covariant and $\gf$-hermitian. It satisfies $\{\gf,D'\}=2D'\gf R'D'$ for every $U$ for which $A=1+(R'-\frac12)\Dov$ is invertible. This is Chiu's general solution $D=D_c(1+RD_c)^{-1}$ (\st{L} hep-lat/9806019, TeX l.~142) with $D_c$ the chirally symmetric operator of the overlap. Hence $D'$ has Lüscher's exact symmetry $\delta\psi=\gf(1-2R'D')\psi$, $\delta\bar\psi=\bar\psi(1-2D'R')\gf$, and no additive mass renormalization (\st{L} hep-lat/9802011; hep-lat/9802007, l.~146--147: ``the mildest way a local lattice action can break chiral symmetry'').
+\item[(ii)] \st{P}\st{S: h3(c-ii)} Free: $A_0(p)$ is invertible on the whole Brillouin zone. The free overlap has real eigenvalues only at $p=0$ ($\lambda=0$) and at the doublers ($\lambda=2$, where $A_0=2r\neq0$). $D'(p)$ is $G^s$, its $\gf$-even part vanishes identically for $\ph^2\le\lambda_0$ (to $7\times10^{-16}$), it is invertible for $p\ne0$ (doubler singular values $2$), and it has one species. Along an axis, its kernel decays as $1.2\times10^{-2},5\times10^{-5},1.5\times10^{-6},1.7\times10^{-8}$ at $|x|=4,16,32,64$.
+\item[(iii)] \st{S: h3(c)} 2D U(1), $8^2$ and $16^2$, $(\lambda_0,\lambda_1)=(0.8,3)$. The GW residual is $<10^{-14}$. $\ker D'=\ker\Dov$. Backgrounds of charge $Q=1,2,-1$ (the last noisy) give $|Q|$ zero modes of one chirality, and $-\Tr(\gf R'D')=n_+-n_-$ to $10^{-8}$. This is the general-$R$ index formula $\Tr(\gf RD)=n_--n_+$, valid for any GW operator \st{L} (Chiu, hep-lat/9806019, l.~100--106, crediting Hasenfratz and Lüscher; proof by adding an infinitesimal mass, $\epsilon\Tr[\gf(D+\epsilon)^{-1}]\to\Tr(\gf RD)$). \st{R} The referee's code confirms it for $Q=0,1,2,-1,3$ on $8^2$ and $12^2$, equal there to the overlap's $-\frac12\Tr\gf\Dov$. The smallest singular value of $A$ is $\ge0.68$ in all fields tried. The kernel of $D'$ in a $Q=1$ background tracks the free one within a factor $\le2$ on $16^2$.
+\item[(iv)] \st{S: h3(c)} In the free theory the $\gf$-even part of $D'$ annihilates the low non-zero modes exactly ($4\times10^{-15}$). In the backgrounds it does not: $|W'\psi|/|\lambda|=0.015$--$0.07$ on the four lowest modes. Exact evanescence is a free-field property here too. What survives in the background is the GW symmetry.
+\end{itemize}
+\end{prop}
+\noindent\textbf{Physical content} \st{P}\st{C}. Changing $R$ changes the fermion propagator by a contact term, $D'^{-1}-\Dov^{-1}=R'-\frac12$, which is local by Prop.~\ref{prop:B}(ii). The determinant changes by $\det A^{-1}$, and $A-1$ is local with a gap in the fields tried, so $\log\det A=\Tr\log A$ is a local functional of $U$ \st{C}. So $D'$ is the overlap up to contact terms and a local change of the gauge action: same universality class, same cost (sign function), plus an inverse. Locality of $A^{-1}$ for general admissible fields would follow from a uniform gap and inverse-closedness of Gevrey-weighted operator algebras (Jaffard; Gröchenig--Leinert) \st{M}\st{C}. Making $R$ vanish on $N$ is thus a reparametrization of the GW symmetry and gives nothing new. By Cor.~\ref{cor:A}(iii) it is possible only with non-analytic $R$.
+
+\section{Prior art and novelty}
+\begin{itemize}[nosep]
+\item \emph{Locality as analyticity.} \st{L} Lüscher, hep-lat/9802011, l.~461, 484, 540: ``$\tilde D(p)$ is an analytic periodic function'', ``necessary if we want $D$ to be an essentially local operator'', and from analyticity ``its Fourier transform falls off exponentially''. Kaplan, 0912.2560, l.~968--974 (same condition). Hasenfratz, hep-lat/9802007, l.~174--180, defines ``local'' as exponential decay, warning that non-local interactions lose ``renormalizability and universality in general''. Bietenholz, hep-lat/9803023, l.~44. Given these, Theorem~\ref{thm:A} is a two-line corollary. I do not claim it as new; I did not find it stated in \texttt{papers/} (a negative search, weak evidence).
+\item \emph{General $R$.} \st{L} Chiu, hep-lat/9806019, l.~142 ($D=D_c(1+aRD_c)^{-1}$, $D_c$ necessarily non-local) and its theorem that a non-zero index requires $\det(1-aRD)=0$ (l.~205--234). In $D'$ this happens on the doubler-like modes, where $R'=\frac12$. Fujikawa, hep-lat/0004012, generalizes the relation algebraically. None of the papers read discusses $R$ vanishing on an open set of momenta or Gevrey locality. The construction of Prop.~\ref{prop:D} is a direct instance of Chiu's formula and should be presented as such.
+\item \emph{SLAC and other non-local chiral operators.} \st{L} Golterman, hep-lat/0011027, l.~104--106: non-local theories with SLAC or Rebbi derivatives ``have even more severe problems'', citing Karsten--Smit (NPB144 (1978) 536; PLB85 (1979) 100), Bodwin--Kovacs (PLB193 (1987) 283; PRD37 (1988) 1008) and Pelissetto (Ann.\ Phys.\ 182 (1988) 177). Bietenholz (l.~104--112): Rebbi-type poles give zero anomaly (Pelissetto). \st{M} The SLAC derivative (Drell--Weinstein--Yankielowicz, PRD14 (1976) 1627) is chirally symmetric with $v(p)=p$ on $(-\pi,\pi)$, discontinuous at the zone boundary, so its kernel falls as $1/|x|$. The construction here is the opposite corner: $v$ is analytic, chirality is exactly symmetric only on $N$, $W$ is smooth, and the kernel is faster than any power. Unlike SLAC it is not chirally symmetric, so the Karsten--Smit obstruction (non-covariant one-loop terms from a non-local chiral operator) does not arise, and Prop.~\ref{prop:B} excludes it. None of these papers is in \texttt{papers/}.
+\item \emph{Smooth interpolations.} \st{L} Golterman l.~768 (citing Shamir, NPB Proc.\ Suppl.\ 47 (1996) 212): ``a smooth, gauge-covariant interpolation cannot be local''. That is a statement about interpolating lattice gauge fields to the continuum and does not bear on Prop.~\ref{prop:B}, whose $W[U]$ is built from links.
+\item \emph{No ultralocal GW operator}: Horváth (PRL 81 (1998) 4063), Bietenholz \st{M}. Consistent with the above; $D'$ is not ultralocal.
+\item \emph{Mathematics}: identity theorem, Gevrey classes, Denjoy--Carleman, Daleckii--Krein, Jaffard, Gröchenig--Leinert \st{M}. All standard.
+\item \emph{Related, opposite corner} \st{M} (referee's list, unverified, none in \texttt{papers/}): SLAC (DWY 1976) and Rebbi derivatives, Karsten--Smit 1979 (non-covariant one-loop vacuum polarization for SLAC), Bodwin--Kovacs 1987/88 (non-local chirally invariant actions), Pelissetto 1988 (non-local chiral fermions and the anomaly). All are chirally symmetric and non-local, the opposite of the operators here, which are chirally broken and local in the Gevrey sense. Continuum analogue: smooth regulators $f(-D^2/M^2)$ of the covariant Laplacian (Fujikawa's anomaly regulator; Frolov--Slavnov, cf.\ \texttt{papers\_nonarxiv/FrolovSlavnov1993}, not reread here), of which the lattice $f(-\Delta[U])$ is the obvious transcription. Perfect and fixed-point actions (Hasenfratz--Niedermayer, Bietenholz--Wiese) are exponentially local, so their Wilson terms are not of this type.
+\end{itemize}
+\textbf{Novelty, honestly:} Theorem~\ref{thm:A} is folklore-level. The Gevrey construction with uniform-in-$U$ locality (Prop.~\ref{prop:B}), the one-loop numbers, the $O(g)$ GW obstruction (Prop.~\ref{prop:C}(b)) were not found in \texttt{papers/}. They are small results, and the first is easy once posed. Prop.~\ref{prop:D} is a direct instance of Chiu's general solution, and the choice $R'=0$ on low modes may well be in the 1998--2001 GW literature on general $R$; treat it as \emph{not new}. A targeted INSPIRE search (``Wilson term'' with ``compact support'' or ``vanishing at low momenta''; Gevrey with lattice fermion) is needed before any novelty claim is printed. Not checked: the post-2000 literature on ``smooth''/Gevrey lattice operators. Papers to obtain if this is to be printed: DWY 1976; Karsten--Smit 1979 (SLAC vacuum polarization); Pelissetto 1988; Friedan, CMP 85 (1982) 481 (NN proof, smoothness hypothesis); Reisz, CMP 116 (1988) 81 (hypotheses of the power-counting theorem); Horváth hep-lat/9802012 or PRL 81 (1998) 4063. Only the arXiv ones can be downloaded.
+
+\section{Weak points}
+\begin{enumerate}[nosep]
+\item The one-loop numbers are abelian and Feynman gauge. They are now two codes: the referee's independent code (\texttt{calc/refG2}) gives Wilson $0.325714$, cut $(0.5,2)$ $0.082297$, and the limit $0.093315=0.325714-\frac32Z_0$, approached by $0.093304$ at $\lambda_1=0.002$. The 2D end-to-end check, $R_1\sim1/|p'|$, and the $D'$ algebra and index were also reproduced. The engine reproduces Wilson to $10^{-6}$; the new vertices are checked against an explicit expansion, the Ward identity and, end to end, against an explicit gauged operator in 2D. The $\xi$-independence is pointwise, so it tests the vertices, not the quadrature. Non-abelian: multiply by $C_F$ (the gluon tadpole has the same colour structure at one loop); not run.
+\item Prop.~\ref{prop:D}(iii)--(iv) are $8^2$ and $16^2$ checks in a few backgrounds. Locality of $D'$ beyond perturbation theory (a uniform gap of $A$) is \st{C}. On $16^2$ the kernel cannot distinguish stretched-exponential from exponential decay.
+\item ``Physically the overlap'' assumes that $\log\det A$ is a local functional \st{C}.
+\item Reflection positivity, Reisz's hypotheses and universality with Gevrey (rather than exponential) locality are \st{O}/\st{M}.
+\item The Denjoy--Carleman borderline is quoted, not proven, and not used.
+\end{enumerate}
+
+\section*{Changes in this revision}
+\begin{itemize}[nosep]
+\item Theorem A: (ND) stated with $1_{\rm int}$; Lüscher's form cited for $n=4$, NN/Friedan for internal indices. Cor.~A(ii) now says degree $n\ge2$; Cor.~A(iii) is restricted to free translation-invariant $R$; regularity of $h$ is stated in the Denjoy--Carleman remark.
+\item Prop.~B(iii): factor $\|\delta X\|\le1/d$. h1(b) reworded: the bound is rigorous, and the numerics show only that the profiles are close across $U$. Uniformity is explained by smoothness of $f$ on $[0,4d]$, and analytic $f$ gives uniform exponential locality.
+\item Prop.~C(a): hard-photon seagull reading of the $f'(0)$ term; the $\lambda_1\to0$ limit leaves every locality class (order of limits); dependence on the gauging (clover); ``at most $1/d$ of Wilson's''.
+\item Prop.~C(b): uniqueness of $R$ where $D$ is invertible; the middle term vanishes identically on $N$; referee's checks quoted.
+\item Prop.~D: the index formula is cited (Chiu l.~100--106, general $R$), with the referee's confirmation.
+\item Novelty: related literature listed as the opposite (chirally symmetric, non-local) corner; continuum $f(-D^2/M^2)$; Prop.~D marked not new; Reisz recollection; INSPIRE search required. Weak point 1: two codes.
+\end{itemize}
+
+\section*{Proposed index changes (not applied)}
+\begin{itemize}[nosep]
+\item \textbf{D4}: replace ``zero-in-a-neighbourhood Wilson term with gauge fields not computed'' by: ``Zero-in-a-neighbourhood Wilson term $f(-\Delta[U])$ (Gevrey; uniformly local in $U$): one-loop additive mass $0.0823$, $0.0761$, $0.0883\,g^2/a$ for cut-outs $(\lambda_0,\lambda_1)=(0.5,2),(1,3),(0.1,1)$ (Wilson $0.3257$); integrand zero for loop momenta inside $N$; reduction by about 4 from $f'(0)=0$ (tadpole), limit $0.0933$ as the cut-out shrinks (discontinuous). C: calc/trackG2/h2. N: derivation/trackG/trackG\_nogo.tex §4.'' Add ``for the gauging $f(-\Delta[U])$''. Status: ESTABLISHED (two codes: calc/trackG2/h2, calc/refG2).
+\item \textbf{New D8} (or D5 addendum): ``No-go: exponentially local $D$ cannot have a $\gf$-even part vanishing on an open set or to infinite order (identity theorem). Sharp: Gevrey-local, gauge-covariant examples exist with uniform-in-$U$ locality. Free cut-out Wilson is GW with local $R$ vanishing on $N$, lost at $O(g)$ ($R_1\sim1/|p'|$). GW version $D'=\Dov(1+(R'-\frac12)\Dov)^{-1}$ (Chiu's formula) is exactly symmetric and $=$ overlap up to contact terms. Evanescence is a free-field property; protection is the GW symmetry.'' Status: Thm [P], Prop.~B [P]+[S], Prop.~C(a) [S], C(b) [P], D [P]+[S]+[C]. Ours? Theorem: folklore (no). Prop.~D: no (Chiu's formula). Prop.~B and C(b): partly (not found in papers/, negative search weak; INSPIRE search pending).
+\item \textbf{J12}: mark DONE (2026-11-20, refereed: \texttt{referee\_report\_nogo.md}); remaining: Reisz hypotheses for Gevrey kernels; non-perturbative gap of $A$; the SLAC/Karsten--Smit papers (not in papers/).
+\item \textbf{Claims map}: D4 bracket ``[ESTABLISHED; zero-in-a-neighbourhood with gauge fields not computed]'' $\to$ ``[ESTABLISHED; zero-in-a-neighbourhood: one-loop mass SINGLE-CODE]''; D5 ``conditional no-go'' gains a real theorem for this subclass (Theorem~\ref{thm:A}).
+\end{itemize}
+
+\begin{thebibliography}{9}\small
+\bibitem{} Read in \texttt{papers/} (TeX source, lines cited): hep-lat/9802011 (Lüscher); hep-lat/9806019 (Chiu); hep-lat/9802007 (Hasenfratz); hep-lat/9803023 (Bietenholz); hep-lat/0011027 (Golterman); 0912.2560 (Kaplan). Opened for context, not used: hep-lat/0004012, hep-lat/0204008. Project: \texttt{derivation/trackG/trackG.tex}, \texttt{notes/results\_index.md} (A1, D1--D7). Code: \texttt{calc/trackG2/} (\texttt{h1\_locality.py}, \texttt{h2\_selfenergy\_cut.py}, \texttt{h3\_gw.py}, \texttt{common.py}; \texttt{run\_all.sh}); reuses \texttt{calc/trackG/g3\_selfenergy\_4d.py} (imported, unchanged).
+\end{thebibliography}
+\end{document}

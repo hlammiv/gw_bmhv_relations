@@ -1,0 +1,29 @@
+bare L3 / L1(0), by vertex class (J = quark vertices on the J5 loop, Y = on a second quark loop, G 3-gluon, H ghost, F 4-gluon); 1/ep^3, 1/ep^2, 1/ep poles and finite part at Feynman gauge
+J2G4     [0, 635*cA**2/36, 12649*cA**2/144, -635*pi**2*cA**2/144 + 21*cA**2*zeta(3)/8 + 27047*cA**2/72]
+J2G2H2   [0, 17*cA**2/36, 53*cA**2/24, -17*pi**2*cA**2/144 + 131*cA**2/12]
+J2G1H3   [0, -5*cA**2/36, -23*cA**2/36, -59*cA**2/24 + 5*pi**2*cA**2/144 + cA**2*zeta(3)/2]
+J2H4     [0, 0, cA**2/48, -cA**2*zeta(3)/8 + 25*cA**2/144]
+J2G2F1   [0, -87*cA**2/8, -799*cA**2/16, -6601*cA**2/32 + 87*pi**2*cA**2/32]
+J2F2     [0, 0, 3*cA**2/4, 2*cA**2]
+J2Y2G2   [0, -28*cA*nf/9, -14*cA*nf, -500*cA*nf/9 + 7*pi**2*cA*nf/9]
+J2Y3G1   [0, 20*cA*nf/9, 22*cA*nf/3, -8*cA*nf*zeta(3) - 5*pi**2*cA*nf/9 + 224*cA*nf/9]
+J2Y4     [0, 0, 2*cA*nf/3 - 3*cF*nf, -4*cA*nf*zeta(3) + 44*cA*nf/9 - 85*cF*nf/6 + 8*cF*nf*zeta(3)]
+J3G3     [0, -529*cA**2/144, -1193*cA**2/96, -27533*cA**2/576 + 529*pi**2*cA**2/576 + 521*cA**2*zeta(3)/12]
+J3G1H2   [0, -5*cA**2/72, -109*cA**2/144, -731*cA**2/288 + 5*pi**2*cA**2/288 + cA**2*zeta(3)]
+J3H3     [0, cA**2/48, 17*cA**2/288, -cA**2*zeta(3)/4 - pi**2*cA**2/192 + 47*cA**2/576]
+J3G1F1   [0, 27*cA**2/8, 201*cA**2/16, -35*cA**2*zeta(3)/2 - 27*pi**2*cA**2/32 + 4469*cA**2/96]
+J3Y2G1   [0, 13*cA*nf/18, 53*cA*nf/36, -8*cA*nf*zeta(3) - 13*pi**2*cA*nf/72 + 527*cA*nf/72]
+J3Y3     [0, -cA*nf/3, -7*cA*nf/9, -5*cA*nf/6 + pi**2*cA*nf/12 + 4*cA*nf*zeta(3)]
+J4G2     [0, -19*cA**2/24, -331*cA**2/48 + 59*cA*cF/6, -13555*cA**2/288 + 19*pi**2*cA**2/96 + 197*cA**2*zeta(3)/6 - 39*cA*cF*zeta(3) + 617*cA*cF/9]
+J4H2     [0, -cA**2/24, -7*cA**2/48 + cA*cF/6, -287*cA**2/288 + pi**2*cA**2/96 + cA**2*zeta(3)/2 - cA*cF*zeta(3) + 4*cA*cF/3]
+J4F1     [0, 0, cA**2/2, 2*cA**2*zeta(3) + 29*cA**2/12]
+J4Y2     [0, 0, 7*cA*nf/18 - 4*cF*nf/3, -4*cA*nf*zeta(3) + 43*cA*nf/12 - 28*cF*nf/3 + 8*cF*nf*zeta(3)]
+J5G1     [0, -cA**2, -8*cA**2/3 + 19*cA*cF/2, -70*cA**2/3 + pi**2*cA**2/4 + 53*cA**2*zeta(3)/3 - 148*cA*cF*zeta(3)/3 + 1933*cA*cF/36]
+J6       [0, cA**2/3, 65*cA**2/72 - 25*cA*cF/6, -32*cA**2*zeta(3)/3 - pi**2*cA**2/12 + 1511*cA**2/144 - 203*cA*cF/12 + 64*cA*cF*zeta(3)/3 - 6*cF**2]
+largest power of xi in a single graph: 4 ; in the sum: 4
+J3Y3 (three gluons between the J5 loop and a second quark loop) sum: 2*I*cA*nf*(ep**2*(-60*pi**2*ep*eta**2 + 1200*ep*eta**2 - 2515*ep*eta - 1160*ep*eta*zeta(3) + 195*pi**2*ep*eta - 48*pi**4*ep - 3460*ep - 140*pi**2*ep + 18000*ep*zeta(3) + 480*eta**2 - 1570*eta - 10*pi**2*eta - 2880*zeta(3) - 60*pi**2 + 600) + 20*ep*(12*eta**2 - 39*eta + 28) + 40*eta + 240)/(5*ep**2)
+bare L3 C_F^2    xi-degree 0
+bare L3 C_F C_A  xi-degree 2
+bare L3 C_A^2    xi-degree 4
+bare L3 C_F n_f  xi-degree 0
+bare L3 C_A n_f  xi-degree 2

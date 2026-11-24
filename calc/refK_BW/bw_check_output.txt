@@ -1,0 +1,48 @@
+== A. projections (4.21), ratio to tree, as polynomials in n and in eps (n=-2eps) ==
+HV  tree      n: 1    eps: 1
+HV  Xa        n: 2*n**2 + 8    eps: 8*epsilon**2 + 8
+HV  Xb        n: -4*n**2 + 8*n + 32    eps: -16*epsilon**2 - 16*epsilon + 32
+HV  Xc        n: 2*n**2 + 8    eps: 8*epsilon**2 + 8
+HV  flip      n: 0    eps: 0
+HV  H417      n: -n**2/4 + n/2    eps: -epsilon**2 - epsilon
+HV  HHb       n: -n**2 + 2*n    eps: -4*epsilon**2 - 4*epsilon
+HV  HHc       n: n**2    eps: 4*epsilon**2
+HV  H1b       n: 0    eps: 0
+HV  HHb_dbl   n: n    eps: -2*epsilon
+HV  HHc_dbl   n: n    eps: -2*epsilon
+HV  Xb_dbl    n: 4*n + 32    eps: 32 - 8*epsilon
+HV  Xc_dbl    n: 2*n + 8    eps: 8 - 4*epsilon
+NDR tree      n: 1    eps: 1
+NDR Xa        n: 2*n**2 + 8*n + 8    eps: 8*epsilon**2 - 16*epsilon + 8
+NDR Xb        n: -2*n**2 + 4*n + 32    eps: -8*epsilon**2 - 8*epsilon + 32
+NDR Xc        n: 2*n**2 + 8*n + 8    eps: 8*epsilon**2 - 16*epsilon + 8
+  [ok] A1 HV  = 4(1+eps^2)
+  [ok] A3 HV  = 4(1+eps^2)
+  [FAIL: 4*epsilon**2 + 4*epsilon] A2 HV  = -4(4-eps-eps^2)
+  [ok] A1 NDR = 4(1-eps)^2
+  [ok] A3 NDR = 4(1-eps)^2
+  [ok] A2 NDR = -4(4-eps-eps^2)
+  [ok] flip projects to 0
+  [ok] single-hat part of b projects to 0
+  [FAIL: -epsilon**2 - epsilon] (4.17) last bracket projects to 0
+  two-hat structures: same order -> -n**2 + 2*n ; reversed -> n**2   => tau(single-trace projection) = 2
+  double-trace projection: same order -> n ; reversed -> n   => tau = 1
+  Track K a_b = -2 tau, a_c = -2(2-tau) at tau=2: -4, 0;  BW HV: d/deps Xb/2 = -8 , d/deps Xc/2 = 0
+
+== B. exact tensor form of (4.10)+(4.17), D = 6, 8 ==
+  D=6: |C1 residual|=0.00e+00  |C3 residual|=0.00e+00  |C2 residual as printed|=3.20e+01   |Xb+Xc-2(6D-4)tree| (HV)=1.28e+02
+  D=8: |C1 residual|=0.00e+00  |C3 residual|=0.00e+00  |C2 residual as printed|=3.20e+01   |Xb+Xc-2(6D-4)tree| (HV)=2.56e+02
+  (C1 and C3 are identities by construction; the C2 line tests the printed last bracket of (4.17).)
+
+== C. colour and anomalous-dimension bookkeeping (sympy) ==
+  sign +1: U_NDR-U(5.10) = 0 ; U_HV-U(5.10) = 0 ; dgamma~ = 4*(N - 1)*(11*N - 2*n_F)/(3*N) ; -2 b0 dB = 4*(N - 1)*(11*N - 2*n_F)/(3*N)
+          Track K Delta r_pm(tau) diag - 4CF = (N - 1)*(N*tau - 2*N + 4*tau)/(4*N)  off-diag = -(N + 1)*(tau - 2)/4 ; at tau=2: 2*(N - 1)/N  vs -(B_HV-B_NDR) = 2*(N - 1)/N ; 2 b0 (Delta r - 4CF)|tau=2 - dgamma~ = 0
+  sign -1: U_NDR-U(5.10) = 0 ; U_HV-U(5.10) = 0 ; dgamma~ = -4*(N + 1)*(11*N - 2*n_F)/(3*N) ; -2 b0 dB = -4*(N + 1)*(11*N - 2*n_F)/(3*N)
+          Track K Delta r_pm(tau) diag - 4CF = (N + 1)*(N*tau - 2*N - 4*tau)/(4*N)  off-diag = -(N - 1)*(tau - 2)/4 ; at tau=2: -2*(N + 1)/N  vs -(B_HV-B_NDR) = -2*(N + 1)/N ; 2 b0 (Delta r - 4CF)|tau=2 - dgamma~ = 0
+  gamma_J^(1) HV (5.1) = (N^2-1)/N * 2 b0 ; 2 b0 * (2 C_F) = 2*(11*N - 2*n_F)*(N**2 - 1)/(3*N)  ratio: 1
+  finite O_+ -> O_-:  (N + 1)*(f1 - f3)/4 ;  HV(tau): -(N + 1)*(tau - 2)/4 ; tau=0: (N + 1)/2  tau=2: 0
+  finite O_- -> O_+:  (N - 1)*(f1 - f3)/4 ;  HV(tau): -(N - 1)*(tau - 2)/4 ; tau=0: (N - 1)/2  tau=2: 0
+
+real	0m24.206s
+user	2m33.429s
+sys	0m2.121s

@@ -1,0 +1,5 @@
+(i) |V calD^-1 V' - V D^-1 V'| / |.| = 1.1690738779777546e-15  (chiral vertices V = gamma P_R: contact term invisible)
+    control with vector vertices: 1.0071284375329008
+(ii) photon carries the mode mass (BMHV): c1=0.500000 c2=0.333333  defect = 0.833333 + 0.166667 xi
+(ii) massless photon (fermion determinant picture): c1=1.000000 c2=1.000000  defect = 1.500000 + 0.500000 xi
+     (5+xi)/6 = 0.833333 + 0.166667 xi ;  (3+xi)/2 = 1.5 + 0.5 xi

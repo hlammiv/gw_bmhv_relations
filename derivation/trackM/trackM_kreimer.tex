@@ -1,0 +1,134 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref,slashed}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\Y}{\mathcal{Y}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\veps}{\varepsilon}
+\newcommand{\script}[1]{\texttt{calc/trackM4/#1}}
+\newcommand{\tagD}{\textbf{[D]}}
+\newcommand{\tagS}{\textbf{[S]}}
+\newcommand{\tagA}{\textbf{[A]}}
+\newcommand{\tagO}{\textbf{[O]}}
+\sloppy
+\title{Track M4: a three-loop finite Slavnov--Taylor violation\\ from Kreimer's final reading prescription}
+\author{}\date{}
+\begin{document}\maketitle
+
+\noindent Tags: \tagD\ derived in the text; \tagS\ computed by a script in \texttt{calc/trackM4/} (\texttt{run\_all.sh}: python, FORM~4.3.1 + Forcer, about 10\,min, one process, $<2$\,GB); \tagA\ argued; \tagO\ open. Conventions of \texttt{trackM\_threeloop.tex}: $a=e^2/16\pi^2$, $d=4-2\eps$, vertex $ie\Y\gamma^\mu P_R$, $\overline{\rm MS}$ with $e^{\eps\gamma_E}$ per loop,
+\[
+i\Gamma^\mu_{\psi\bar\psi A}(p,p,0)\supset ia^3e\,\Y^2\Tr\Y_R^5\,[x\,\gamma^\mu+y\,p^\mu\slashed p/p^2]P_R ,\qquad L=\ln(-p^2/\mu^2).
+\]
+Kreimer $=$ hep-ph/9401354. Chen~I $=$ 2304.13814 (\texttt{acg5.tex}). Chen~II $=$ 2409.08099 (g5anchor). BP $=$ Bednyakov--Pikelner 1508.02680. PT $=$ Poole--Thomsen 1901.02749. The claim under test (Kreimer, abstract): ``this $\gamma_5$-scheme does not modify the BRST identities at any loop orders''. The object is index entry F8, ``outside'' Bose-averaged row: $x=16\zeta_3/3-34/9\approx2.633$, no pole, no $L$, $y=0$.
+
+\paragraph{Revision after the referee report} (\texttt{referee\_report\_kreimer.md}, code \texttt{calc/refM4/}). The referee reproduced every row of the table by a factorized route with absolute normalization and no fitted constant. Changes:
+\begin{enumerate}
+\item The scope is now Kreimer's literal final prescription (\S2/App.~C). The readings that give zero are reported: Kreimer's \S3 fixed reading point and the internal-vertex points that his Fig.~18 clause admits. So the result is an inconsistency inside Kreimer's paper (Sec.~\ref{sec:scope}).
+\item The literature is added (Chen~II, BP, PT, 2603.05059, Davies et al.\ 1912.07624), and the novelty is reworded (graph-dependent reading points; mechanism credited to Kreimer \S3, Chen~I, Zoller) (Sec.~\ref{sec:d}).
+\item Two wrong statements are corrected: ``the only zero is the internal slot'' (the bare vertex slots at legs 1 and 2 also give 0) and ``unique pole-free choice'' (every fixed reading point is pole-free and gives 0).
+\item Chiral variants are added. I computed them independently from my per-slot data; they agree with refM4.
+\item The normalization is now derived (refM4), not only fitted. The counterterm graphs cancel identically. The F6 caveat is stated. The $D$-dimensional projection matters only for rows with poles.
+\end{enumerate}
+
+\section{Result}
+(a) The trackM3 three-loop rule is Kreimer's \emph{final} 1994 prescription ($(i^++i_I)/2$ outside maximal forests, Bose-summed over the exterior couplings; \S2, App.~C), equivalently Chen's anchor procedure (Chen~I Sec.~2, Chen~II g5anchor). This is checked in code on the full three-loop graphs: $144/144$ cases \tagS. (b) Two computations agree on every row, constants included. They differ in the Dirac algebra, the integrals, the routing, the normalization and in factorized versus whole-graph evaluation. Kreimer's four-dimensional $\veps$ (trackM3) and Chen's $D$-dimensional $\veps$ (this note, and refM4) give the same results, and $i^+$, $i_I$ and $(i^++i_I)/2$ give the same results \tagS. (c) No symmetric renormalization absorbs the violation. The abelian analogue of Chen's $Z_{JK}K^\mu$ vanishes identically \tagD/\tagS. (d) Kreimer's final prescription therefore needs the finite non-invariant counterterm $-a^3x\,\Y^2\Tr\Y_R^5\,e\bar\psi\slashed AP_R\psi$ (sign for the vertex rule $ie\Y\gamma^\mu P_R$; corrected 2026-11-23 from the letter referee) at three loops in an anomaly-free chiral U(1). Unlike BP's external-vertex finding (here the fixed $q=0$ slot, which gives a non-local $-8/\eps$), it comes from graph-dependent reading points; every graph-independent internal choice gives 0 (Sec.~\ref{sec:d}). It sits in the diagram class that Chen~II expects to need no restoration terms. Readings that keep the reading point fixed give $x=0$ (Sec.~\ref{sec:scope}).
+
+\section{Mechanism}
+Kreimer \S3 treats this case (Fig.~11a: the external boson on the $\gamma_5$-odd loop). He reduces the $q=0$ vertex to a total derivative (Eq.~3), ``evaluated with one arbitrarily chosen reading point'', and concludes that no counterterm is needed and that the BRST identity holds. His final prescription (\S2) is instead ``the Bose symmetrized sum of Eq.~(2), where the sum runs over all axial couplings to the fermion loop''. Its reading points depend on the graph: the maximal forest of every exterior vertex changes as the $q=0$ vertex is inserted elsewhere, and $\frac13$ of the weight sits at the inserted vertex itself. So the reading point moves with the insertion, against Kreimer's own rule (pp.~4--5) that one may not ``start Trace reading at different points in graphs contributing to the same process''. The graph dependence is the cause: each cut point used in every graph gives zero, except the cut at the $q=0$ vertex, which gives a non-local row (Sec.~\ref{sec:d}). The sum over insertions is then not a total derivative, and Kreimer's own remark applies: ``all noncyclic results are at least of order $(D-4)$ algebraically, a UV divergence is needed''. The $O(\eps)$ non-cyclic part of the finite two-loop loop subgraph (Bose-averaged, $\propto\eps(\frac{68}9-\frac{32}3\zeta_3)$, no $O(\eps^0)$ term) multiplies the one-loop UV pole of the enclosing vertex and gives a finite constant. The overall pole of the vertex vanishes, as Chen~II argues for this topology, but a finite remainder survives.
+
+\section{(a) Identification at three loops, in code \tagS}
+\script{kreimer\_forests.py} builds the $24$ loop orderings $\times$ $2$ attachment orders on the open line. It enumerates all $2^9-1$ subsets of internal lines, keeps the 1PI ones and computes $\omega=4L-2n_\gamma-n_f$.
+\begin{itemize}
+\item The proper divergent subgraphs are the one-loop vertex corrections on the loop ($\omega=0$), the one-loop self-energies on the loop ($\omega=1$) and the two-loop blob ($\omega=1$, actual pole zero). Every proper 1PI subgraph containing the open-line propagator has $\omega\le-2$.
+\item Kreimer's maximal forest of each exterior vertex (App.~C; subdivergences of the fermion loop, blob excluded) gives $i^+$ and $i_I$. The $(i^++i_I)/2$ weights agree with trackM3's \texttt{sOut} in $144/144$ cases ($12$ screened by a vertex correction per attachment order). Chen's Step~1 subgraph gives the same block in every case.
+\item Chen~I App.~A: the minimal boson cut is $\{g_1,g_2\}$, so $E_Q=\{k,-k,0\}$ with weight $\frac13$ per leg. This equals Kreimer's ``$\frac13\sum$(3 reading possibilities)''.
+\end{itemize}
+The computation of Sec.~\ref{sec:b} takes its Kreimer slots from this script. refM4 derived the same rule from App.~C independently and reproduced every row.
+
+\section{(b) Computation and dependence on the treatment of $\veps$}\label{sec:b}
+\paragraph{Argument \tagD.} Every factor except the single $\veps$ is $d$-covariant. So the blob at $(k,-k,0)$ is $f(k^2)\,\veps^{\mu_1\mu_2\mu_3\sigma}k_\sigma$, with the same $f$ for four- and $D$-dimensional $\veps$. The treatments differ only where $\veps$ meets the open line or a projector, i.e.\ in the outer kernel at relative $O(\eps^0)$. For the Bose-averaged Kreimer blob $f=O(\eps)$, so that difference enters $x$ only at $O(\eps)$.
+
+\paragraph{Computations \tagS.}
+\begin{itemize}
+\item \textbf{This note} (\script{vertex\_form.py}, \script{combine.py}). Chen's $D$-dimensional variant. The $P_R$ are collected first, $\hat\gamma_5=-\frac{i}{4!}\veps\gamma\gamma\gamma\gamma$ goes at the slot, and $\gamma_5$ is moved to the external structure on the open line. $T^\mu$ is projected on $E_1^\mu=\veps^{\mu abc}\gamma_a\gamma_b\gamma_c$ and $E_2^\mu=p^\mu p_\nu E_1^\nu/p^2$ with the $D$-dimensional Gram matrix. Each whole graph is one three-loop Forcer integral. Blob factors: $-\sum$ at one loop, $+\frac12\sum\{g+(1-\xi)rr/D_r\}$ at two loops (\texttt{m\_gen.wl}). One overall constant is fitted on the two-loop pole $x=-3/\eps$.
+\item \textbf{refM4} (referee). It generates its own $12$ graphs with symmetry factor 1 and uses Feynman rules from scratch, with absolute normalization ($x=-\kappa F$, $\kappa=6$). Its checks: the one-loop QED vertex pole $+\xi/\eps$, the closed-loop sign, and Furry. The route is factorized: a two-loop Forcer blob, then an analytic outer loop. It reproduces the two-loop $-3/\eps+6L-\frac{19}2$, $y=-4$ \emph{without} a fit, so the fitted constant is confirmed.
+\item \textbf{trackM3} (4D $\veps$, Mathematica frame code, \texttt{item2\_reading.out}).
+\end{itemize}
+\begin{center}\small\begin{tabular}{lcccl}\toprule
+prescription & $x$ pole & $L$ & $x_{\rm const}$ & $y$\\\midrule
+two loops, read at leg 3 & $-3$ & 6 & $-\frac{19}2$ & $-4$\\
+two loops, read at leg 1 or 2 & 0 & 0 & 0 & 0\\\midrule
+vertex slot, leg 3 & $-8$ & 24 & $24\zeta_3-58$ & $-16$\\
+vertex slot, Bose & $-\frac83$ & 8 & $8\zeta_3-\frac{58}3$ & $-\frac{16}3$\\
+vertex slot, leg 1 or 2 (fixed) & 0 & 0 & 0 & 0\\
+Kreimer, leg 3 & $-2$ & 6 & $24\zeta_3-25+2\xi$ & $-4$\\
+Kreimer, leg 1 (= leg 2) & $1$ & $-3$ & $\frac{41}6-4\zeta_3-\xi$ & $2$\\
+\textbf{Kreimer, Bose (final prescription)} & \textbf{0} & \textbf{0} & $\mathbf{\frac{16}3\zeta_3-\frac{34}9}$ & \textbf{0}\\
+$i^+$ only / $i_I$ only / $i_I$ at far end of the leaving line (refM4), Bose & 0 & 0 & $\frac{16}3\zeta_3-\frac{34}9$ & 0\\
+internal-photon vertex slots (fixed) & 0 & 0 & 0 & 0\\\bottomrule
+\end{tabular}\end{center}
+No row has $1/\eps^2$ or $1/\eps^3$. All three computations agree on every common row. The $D$-dimensional and four-dimensional treatments agree even on the constants of rows with poles. The $E_{1,2}$ projection could matter only there, and it does not with this basis. For the Bose row it cannot matter. The pole and $L$ cancel among the legs ($-2+1+1$), the gauge parts cancel ($2\xi-\xi-\xi$), and the constant does not cancel. The one-loop subdivergence counterterm graphs cancel identically for every slot rule: each reduces to the same triangle, read at the same leg, with weight $3\delta Z_1-3\delta Z_2=0$. So bare $=$ renormalized for these graphs, apart from the zero overall pole.
+
+\paragraph{Chiral variants \tagS} (\script{combine.out}, refM4 \texttt{bl\_variants.out}, the two codes agree). Kreimer does not say how a chiral vertex $\gamma^\mu P_R$ counts as an ``axial coupling''.
+\begin{itemize}
+\item \textbf{All five vertices as axial couplings.} The internal vertices $A,B$ get Kreimer-type slots around the forest containing them (refM4's rule), each giving $-2-2\xi$. The Bose sum is then $x=\frac{16}5\zeta_3-\frac{46}{15}-\frac45\xi$, which is gauge dependent.
+\item \textbf{Chirality-resolved reading.} Expand $\prod(1+\gamma_5)/2$; each odd subset of vertices gets weight $\frac1{16}$ and is read at its exterior axial vertices, or at the internal ones if it has none. This puts $\frac78$ of the weight on the exterior legs (uniform by symmetry) and $\frac18$ on the internal vertices. It gives $x=\frac78(\frac{16}3\zeta_3-\frac{34}9)=\frac{14}3\zeta_3-\frac{119}{36}\approx2.30$ with plain internal slots, or $\frac{14}3\zeta_3-\frac{32}9-\frac\xi4$ (gauge dependent) with forest-type internal slots.
+\end{itemize}
+No chiral reading tried gives zero, except those that put all the weight on fixed slots.
+
+\section{Scope: which Kreimer?}\label{sec:scope}
+\begin{itemize}
+\item \textbf{Final prescription (\S2, App.~C, p.~7).} This is unique, ``independent from all further topological properties''. It gives $x=\frac{16}3\zeta_3-\frac{34}9\neq0$. This is the claim of this note.
+\item \textbf{\S3, fixed reading point.} Kreimer's BRST argument uses ``one arbitrarily chosen reading point'' that stays put while the $q=0$ photon moves. Every single cut point that can stay fixed while the $q=0$ vertex moves (before or after $g_1$, $g_2$, $A$, $B$) gives $x=0$ exactly, cut by cut (\script{bk\_slots.out}). The argument is therefore correct for what it assumes; it does not cover the prescription of \S2. (A cut at the inserted $q=0$ vertex itself is not fixed in this sense; used in every graph it gives the non-local $-8/\eps$ row.) The nonzero result comes from the graph dependence of the \S2 reading points: the forest shifts make each leg nonzero, legs 1 and 2 included, which carry no weight at $q=0$; the $\frac13$ at the $q=0$ leg only cancels the poles.
+\item \textbf{\S4, Fig.~18.} If the blob ($\omega=1$, a proper subgraph containing the whole loop) is counted as the maximal forest, the clause ``Any reading point which does not coincide with an exterior vertex or an incoming propagator of such a vertex is anomaly free'' applies. It admits the internal-photon vertices, which give $x=0$. It also admits $i_I$-type slots, which give $x\ne0$. The clause is stated for the Adler--Bardeen argument and assigns no weights, so it does not fix a prescription. It does show that the paper admits a zero-giving choice.
+\end{itemize}
+So the precise statement is an internal inconsistency in hep-ph/9401354. The prescription defined in \S2/App.~C is not the one for which \S3 proves the BRST identity, and for this three-loop vertex the two give different finite parts. The fixed slots that give zero are excluded by \S2/App.~C: they lie inside a maximal forest for the screened graphs, are not Bose symmetric, or are not ``determined by exterior couplings''. Chen's anchor procedure (Chen~I, II) implements the \S2 version.
+
+\section{(c) Is the violation removable by a symmetric renormalization?}
+\begin{itemize}
+\item \textbf{Requirement.} At three loops the fermion self-energy has no $\Y\Tr\Y_R^5$ term (tadpole; $\Y^3\Tr\Y_R^3=0$). The zero-momentum Ward identity $\Gamma^\mu(p,p,0)=\Y\,\partial\Sigma/\partial p_\mu$ then demands $x=y=0$. That identity is the $q\to0$ limit of $q_\mu\Gamma^\mu=\Y[\Sigma(p+q)-\Sigma(p)]$. Using it assumes analyticity at $q=0$ for these off-shell massless Green functions (index F6: \tagA, regions). The full $q$-dependence is not computed.
+\item \textbf{Fermion counterterms \tagD.} $f(\Y,\text{traces})\,\bar\psi i\slashed DP_R\psi$ shifts the vertex and $\Sigma$ in ratio $\Y$, so it cannot give a $\Y^2\Tr\Y_R^5$ vertex with no kinetic part (\script{local\_terms.py}). Photon field and charge renormalization are universal.
+\item \textbf{Three-photon counterterms \tagS.} For one abelian field the Bose-symmetrized local $\veps^{\mu_1\mu_2\mu_3\sigma}(c\cdot k)_\sigma$ vanishes identically ($\veps AA\partial A\equiv0$). So there is no finite or evanescent ($\eps\times$local) two-loop counterterm. The $O(\eps)$ part of the Bose blob is non-local. Chen's $Z_{JK}K^\mu$ admixture to the gauge current gives $A_\mu K^\mu\equiv0$.
+\item \textbf{Charge redefinition \tagA.} $\Y_f\to\Y_f(1+a^3x\Y_f\Tr\Y_R^5)$ is non-universal and anomalous ($\Tr\Y'^3=3a^3x\Tr\Y^4\Tr\Y^5$). It changes the theory.
+\end{itemize}
+Verdict: the violation is removable only by the finite non-symmetric counterterm, as in BMHV (BMHV: $x_{\rm fin}=7\zeta_3-\frac{215}{96}$ at $\xi=1$, plus a vertex-only pole).
+
+\section{(d) Relation to the literature}\label{sec:d}
+\begin{itemize}
+\item \textbf{Chen~I} (2304.13814). For an \emph{external} singlet axial current, Kreimer's scheme violates the bare ABJ equation and needs $Z_{JK}K^\mu$ (Adler--Bardeen, VVA-type). The single-leg two-loop value $4C_F$ equals our ``4''.
+\item \textbf{Chen~II} (2409.08099). This is the same prescription (anchor points at the ends of the maximal 1PI open vertex subgraph, averaged, then the $E_Q$ average). It notes that $\gamma_5$-odd loops can sit inside overall-divergent amplitudes ``contrary to what was expected in ref.~[Kreimer]''.
+  \begin{itemize}
+  \item It discusses this topology, the CF-type correction to the fermion--gauge vertex with the boson on the odd loop (its Fig.~AxialVertexLoopGraphs(b)). It argues that the topology has no overall UV divergence. That agrees with our zero pole.
+  \item It states that for diagrams whose odd loops are not inside a truly overall-divergent 1PI graph (Case~A), the prescription ``is expected to work ... in the sense of no need to manually incorporate $\gamma_5$-related gauge-symmetry-restoration terms''.
+  \item It also says that ``explicit establishment of the Ward/Slavnov-Taylor identities ... are not yet available ... at 3-loop orders''. It recommends the procedure ``at least up to two-loop order''.
+  \item \emph{Our result contradicts that expectation for this topology.} The overall pole vanishes, yet a finite restoration term is needed. The absence of an overall divergence is not sufficient. Chen~II's separate claim that $D$-dimensional and four-dimensional $\veps$ treatments agree is \emph{confirmed} here. What fails is not the $\veps$ treatment but the $O(\eps)$ non-cyclicity of the anchor itself times the enclosing pole.
+  \item Chen~II's assumption (l.~390) is that the massless $\veps$-parts of multi-gauge amplitudes are proportional to anomaly coefficients. It is not contradicted at $O(\eps^0)$, since the blob vanishes there. The $O(\eps)$ part is $\propto\Tr\Y^5$.
+  \end{itemize}
+\item \textbf{BP} (1508.02680 \S3). This is the four-loop $\beta_{a_s}$ with two odd traces (Yukawa/Goldstone), with reading-point ambiguity $1\le R\le3$. They write: ``reading points at external vertices could spoil gauge invariance [KKS] ... finite parts of the (sum of) corresponding diagrams are not transverse if both Dirac traces are cut at the external vertices''. They prefer internal vertices ($R=3$).
+\item \textbf{PT} (1901.02749). Weyl consistency forces $R=3$, ``a reading whereby one cuts the traces at any of the internal vertices''. PT also note that such ambiguities ``may appear for the first time at three loops'' but spare the SM three-loop $\beta$ functions. Our violation is finite (no pole), so it does not touch three-loop $\beta$ functions either. \textbf{Davies et al.} (1912.07624) fix the four-loop $\gamma_5$ terms by these relations. \textbf{2603.05059} (Weißwange thesis) summarizes: ``placing the reading points at external vertices can violate gauge invariance ... casting doubt on the symmetry-preserving properties of the scheme''.
+\item \textbf{Where the violation comes from.} Every single cut point at $g_1$, $g_2$ or at the internal-photon vertices, used in every graph, gives $x=0$ exactly (the blob vanishes through $O(\eps)$; \script{bk\_slots.out}). The fixed cut at the external $q=0$ vertex gives the non-local row $-8/\eps$, $24L$: this is the analogue of BP's external-vertex non-transversality. The Kreimer row is different. Its reading points change from graph to graph (forest shifts at every leg), and that alone makes each leg nonzero (legs 1, 2: $+1/\eps$, $-3L$, with no weight at $q=0$). The $\frac13$ weight at the $q=0$ leg cancels the poles and leaves the constant. Consequently every graph-independent internal-vertex rule gives $x=0$: BP's prescription C, PT's $R=3$, and the averaged rule of Bezuglov--Kniehl (2607.21586, 2609.40326), applied to this vertex (\script{bk\_slots.out}). A uniform average over all cut points (2012.05918) gives $\frac15$ of the external-vertex row, a non-local violation: $x=-\frac8{5\eps}+\frac{24}5L+\frac{24\zeta_3-58}5$, $y=-\frac{16}5$ (\script{uniform.out}). Kreimer himself states (pp.~4--5) that one may not ``start Trace reading at different points in graphs contributing to the same process''; this is KKS's Rule~IV (ZPC 54 (1992) p.~504: ``all traces must be read starting at the same vertex''), with its one-loop Z$\to$GG$\gamma$ example (pp.~505--506). His \S2 rule departs from its letter for the insertions of Fig.~13. The departure is KKS's own appendix clause, however (p.~511: ``Any reading point choosen to be outside the divergent subgraphs will do'', with ``a symmetrized reading-prescription'' for several axial vertices). Applied here, that clause is exactly Kreimer's \S2 rule and gives $\frac{16}3\zeta_3-\frac{34}9$; KKS readings that keep the cut at the vertex in the screened graphs give the fixed-slot rows (0 at $g_1,g_2,A,B$; $-8/\eps$ at $q=0$; $-\frac8{3\eps}$ symmetrized). KKS assert that the `in' and `out' readings agree after renormalization up to an $O(D-4)$ operator that ``does not give any contribution'' without an overall divergence; at this vertex they differ by a non-local pole. KKS do not warn against external reading points; Bednyakov--Pikelner's attribution of that warning to KKS is not supported by the text, and Zoller's reading (same vertex in all diagrams) is.
+\item \textbf{Prior statements of the mechanism.} KKS (1992) App.~p.~511 ($\mathrm{Tr_{in}}-\mathrm{Tr_{out}}=O(D-4)$, harmless because ``there is no overall divergence''); Kreimer's \S3 sentence (non-cyclic terms are $O(D-4)$, ``a UV divergence is needed''); Kreimer 1990 p.~61 (readings differ ``only for the anomaly graphs''); Chen~I l.~138--141 (an $O(\eps)$ reading difference inside a divergent diagram ``can affect $\eps^0$ order or even pole terms''); Zoller 1508.03624 ($\tilde\eps/\eps^2$ from different reading points in different terms, four loops). Di Noi et al.\ 2504.00112 already describe Kreimer-type reading as failing ``at three-loop level'', citing Chen~I's anomalous external current. 2012.05918 asserts that a consistent reading-point prescription ``automatically'' preserves the chiral symmetry with no finite counterterms.
+\end{itemize}
+\textbf{What is new (proposed wording).} A three-loop, finite, gauge-parameter-independent Slavnov--Taylor violation produced by Kreimer's final (Bose-summed, forest-shifted) reading prescription, equivalently Chen's g5anchor, in the fermion--gauge vertex of an anomaly-free chiral U(1), with a single $\gamma_5$-odd loop and no composite operator. Its cause is identified: the reading points of the \S2 rule depend on the graph, while every graph-independent internal choice gives zero. It realizes, for Kreimer's own rule, the $O(\eps)\times$pole mechanism that Kreimer's \S3 argument treats as harmless and that Chen~I raised as a worry. It contradicts Chen~II's expectation for this topology and exposes a difference between Kreimer's \S2 prescription and his \S3 proof. \textbf{Not claimed:} the mechanism; the first gauge-Ward-identity violation of reading-point schemes (BP 2015); the first three-loop failure of the Kreimer scheme (Chen~I, external anomalous current); a counterexample to every reading of Kreimer (graph-independent internal readings give 0). KKS (read) do not warn against external reading points. They require one common reading vertex (Rule~IV), read anomalous graphs at the axial vertex (Rule~V), and allow any reading point outside divergent subgraphs (App.). The last clause, symmetrized, is Kreimer's \S2 rule at this vertex. Also not claimed: the mechanism (KKS App.~1992) and the observation that `in' and `out' readings might differ (KKS raise it and argue it away). Claimed in addition: at this vertex they do differ, by a non-local pole.
+
+\section{Test versus fit; status}
+\begin{center}\small\begin{tabular}{p{0.6\textwidth}p{0.33\textwidth}}\toprule
+statement & status\\\midrule
+trackM3 rule $=$ Kreimer's final prescription on the full three-loop graphs & \tagS\ test, 144/144; refM4 independent App.~C rule\\
+$x_{\rm const}=\frac{16}3\zeta_3-\frac{34}9$, no pole, no $L$, $y=0$ & \tagS\ three computations; refM4 without fit\\
+4D $\veps$ $=$ $D$-dim $\veps$, all rows; $i^+=i_I=$ symmetric & \tagS\\
+every fixed reading point gives $x=0$; the \S2 prescription does not & \tagS\\
+chiral variants nonzero, two of them gauge dependent & \tagS\ (two codes)\\
+not removable by symmetric renormalization; $K^\mu$ analogue $\equiv0$ & \tagD\ + \tagS\\
+violation of $q_\mu\Gamma^\mu=\Y(\Sigma-\Sigma)$ at $q\neq0$ & \tagA\ (analyticity, F6)\\
+not in print in this form & \tagO\ (sampled sweep, \texttt{notes/referee\_reading\_kreimer\_priorart.md}; KKS 1992 and Kreimer 1990 read, \texttt{notes/referee\_reading\_nonarxiv\_batch2.md})\\\bottomrule
+\end{tabular}\end{center}
+
+\section{Weak points}\label{sec:weak}
+\begin{enumerate}
+\item \textbf{Which prescription is ``Kreimer's''.} The scope is restricted to \S2/App.~C (Sec.~\ref{sec:scope}). The chiral reading of ``axial couplings'' is an interpretation; the variants above bracket it.
+\item \textbf{Zero photon momentum.} The identity at $q=0$ is violated. Extending this to $q\neq0$ uses analyticity (F6).
+\item \textbf{Abelian, one U(1).} Non-abelian or SM cases are not computed. In the SM this is the $g'^7Y_f^2\Tr Y^5$ hypercharge vertex, with $\Tr Y^5=-\frac59$ per generation; there several U(1)s or mixed traces open Bardeen-type local terms.
+\item \textbf{Literature} \tagO: KKS 1992 and Kreimer 1990 now read (\texttt{notes/reading\_nonarxiv\_batch2.md}, refereed): the external-vertex warning is not in KKS; KKS's App.~clause is Kreimer's forest shift, so ``Kreimer's rule'' and ``KKS's rule (App.~reading)'' coincide here, while KKS's Rule~IV letter (fixed vertex) gives 0 or the $-8/\eps$ row. The KKS App.~argument is stated for $n>4$ legs; our loop has three. Zoller, Davies 2021 and Herren 2021 read (\texttt{notes/reading\_kreimer\_priorart.md}).
+\end{enumerate}
+\end{document}

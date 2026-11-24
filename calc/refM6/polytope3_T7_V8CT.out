@@ -1,0 +1,21 @@
+T7 E1 E2 E3 Pa Pb Qa Qb                      points   335 facets   28694 lower  2  subgraph regions  2  match True
+T7 E1 E2 E3 Pa Qa Pb Qb                      points   769 facets  491240 lower  2  subgraph regions  2  match True
+T7 E1 E2 E3 Pa Qa Qb Pb                      points   532 facets  105142 lower  2  subgraph regions  2  match True
+T7 E1 E2 Pa E3 Pb Qa Qb                      points   652 facets  289830 lower  3  subgraph regions  3  match True
+T7 E1 E2 Pa E3 Qa Pb Qb                      points  1202 facets 1748756 lower  4  subgraph regions  4  match True
+T7 E1 E2 Pa E3 Qa Qb Pb                      points   739 facets  487678 lower  3  subgraph regions  3  match True
+T7 E1 E2 Pa Pb E3 Qa Qb                      points   420 facets  176056 lower  2  subgraph regions  2  match True
+T7 E1 E2 Pa Pb Qa E3 Qb                      points   652 facets  409594 lower  3  subgraph regions  3  match True
+T7 E1 E2 Pa Pb Qa Qb E3                      points   335 facets   35018 lower  2  subgraph regions  2  match True
+Traceback (most recent call last):
+  File "/home/hlamm/Desktop/Ideas/contin_gw/calc/trackM6/polytope3.py", line 164, in <module>
+    regs, npts, nfac = facets(edges)
+                       ^^^^^^^^^^^^^
+  File "/home/hlamm/Desktop/Ideas/contin_gw/calc/trackM6/polytope3.py", line 111, in facets
+    hull = ConvexHull(P)
+           ^^^^^^^^^^^^^
+  File "scipy/spatial/_qhull.pyx", line 2494, in scipy.spatial._qhull.ConvexHull.__init__
+  File "scipy/spatial/_qhull.pyx", line 1600, in scipy.spatial._qhull._QhullUser.__init__
+  File "scipy/spatial/_qhull.pyx", line 2500, in scipy.spatial._qhull.ConvexHull._update
+  File "scipy/spatial/_qhull.pyx", line 637, in scipy.spatial._qhull._Qhull.get_simplex_facet_array
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 74.4 MiB for an array with shape (2167536, 9) and data type int32

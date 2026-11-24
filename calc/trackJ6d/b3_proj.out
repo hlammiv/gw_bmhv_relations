@@ -1,0 +1,18 @@
+FORM 4.3.1 (Apr 11 2023, v4.3.1) 64-bits         Run: Sat Nov 21 18:31:02 2026
+    #-
+
+   pHV =
+       + nh
+      ;
+
+   pNDRc =
+       + 4
+       + 3*nh
+      ;
+
+   pNDRu =
+       + 16
+       + 3*nh
+      ;
+
+  0.00 sec out of 0.00 sec

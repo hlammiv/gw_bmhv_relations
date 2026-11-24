@@ -1,0 +1,31 @@
+A. O(g) Wilson R_1, 2D
+   vertex check mu=0: |V_num - V_formula| = 1.2e-13
+   vertex check mu=1: |V_num - V_formula| = 1.2e-13
+   p=[0.7 0.3], mu=0: t|R_1(t e1, p)| at t=1e-2,1e-3,1e-4: 0.37777 0.37777 0.37777
+   p=[0.7 0.3], mu=1: t|R_1(t e1, p)| at t=1e-2,1e-3,1e-4: 0.85448 0.86559 0.86670
+   p=[ 1.2 -0.4], mu=0: t|R_1(t e1, p)| at t=1e-2,1e-3,1e-4: 0.29903 0.29903 0.29903
+   p=[ 1.2 -0.4], mu=1: t|R_1(t e1, p)| at t=1e-2,1e-3,1e-4: 0.84319 0.84921 0.84981
+   t*|S_chi(p') V_odd R(p)/2| = 0.90537
+   t*|S_chi(p') V_even S_chi(p)| = 0.83723
+   t*|R(p')/2 V S| = 0.00013
+B. non-perturbative gauged Wilson R_A(x,0), fixed-size Q=0 dipole at distance ~6 from the source
+   L=96 (direction e2, away from the dipole axis):
+     n=8: free 1.90e-04 dip 2.78e-03 n*dip 2.221e-02
+     n=12: free 2.76e-05 dip 2.00e-03 n*dip 2.396e-02
+     n=16: free 7.96e-06 dip 1.63e-03 n*dip 2.613e-02
+     n=24: free 1.48e-06 dip 1.31e-03 n*dip 3.139e-02
+     n=32: free 4.42e-07 dip 1.18e-03 n*dip 3.781e-02
+     n=40: free 1.43e-07 dip 1.13e-03 n*dip 4.515e-02
+   L=192 (direction e2, away from the dipole axis):
+     n=8: free 1.90e-04 dip 2.85e-03 n*dip 2.283e-02
+     n=12: free 2.76e-05 dip 1.94e-03 n*dip 2.333e-02
+     n=16: free 7.96e-06 dip 1.50e-03 n*dip 2.405e-02
+     n=24: free 1.49e-06 dip 1.08e-03 n*dip 2.586e-02
+     n=32: free 4.65e-07 dip 8.81e-04 n*dip 2.820e-02
+     n=40: free 1.89e-07 dip 7.75e-04 n*dip 3.101e-02
+     n=48: free 9.02e-08 dip 7.12e-04 n*dip 3.420e-02
+C. BMHV per-mode lattice R_A(khat) in a Q=1 bump (L=64)
+   mu=0.4: identity dev 5.8e-16; fitted rate 0.4387; asinh mu 0.3900; CT bound ln(1+mu/4) 0.0953
+      max |R_A|/CT-bound over the lattice = 0.095  (must be <= 1)
+   mu=0.1: identity dev 2.7e-15; fitted rate 0.1662; asinh mu 0.0998; CT bound ln(1+mu/4) 0.0247
+      max |R_A|/CT-bound over the lattice = 0.013  (must be <= 1)

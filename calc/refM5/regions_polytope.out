@@ -1,0 +1,49 @@
+E1 E2 E3   (2 regions)
+    r = ['-2', '-2', '0']   r-values ['-2', '0'] soft lines E1-E2,E2-E3: L_s=1 n_f=2 n_ph=0 -> q^(2-2 eps)
+    r = ['0', '0', '0']   hard q^0
+E1 E3 E2   (2 regions)
+    r = ['0', '-2', '-2']   r-values ['-2', '0'] soft lines E3-E2,E2-E1: L_s=1 n_f=2 n_ph=0 -> q^(2-2 eps)
+    r = ['0', '0', '0']   hard q^0
+E1 E2 E3 Pa Pb   (2 regions)
+    r = ['-2', '-2', '0', '0', '0', '0']   r-values ['-2', '0'] soft lines E1-E2,E2-E3: L_s=1 n_f=2 n_ph=0 -> q^(2-2 eps)
+    r = ['0', '0', '0', '0', '0', '0']   hard q^0
+E1 E2 Pa E3 Pb   (3 regions)
+    r = ['-2', '-2', '-2', '0', '0', '-2']   r-values ['-2', '0'] soft lines E1-E2,E2-Pa,Pa-E3,Pa-Pb(ph): L_s=2 n_f=3 n_ph=1 -> q^(3-4 eps)
+    r = ['-2', '-2', '0', '0', '0', '0']   r-values ['-2', '0'] soft lines E1-E2,E2-Pa: L_s=1 n_f=2 n_ph=0 -> q^(2-2 eps)
+    r = ['0', '0', '0', '0', '0', '0']   hard q^0
+E1 E2 Pa Pb E3   (2 regions)
+    r = ['-2', '-2', '-2', '-2', '0', '-2']   r-values ['-2', '0'] soft lines E1-E2,E2-Pa,Pa-Pb,Pb-E3,Pa-Pb(ph): L_s=2 n_f=4 n_ph=1 -> q^(2-4 eps)
+    r = ['0', '0', '0', '0', '0', '0']   hard q^0
+E1 E3 E2 Pa Pb   (2 regions)
+    r = ['0', '-2', '-2', '-2', '-2', '-2']   r-values ['-2', '0'] soft lines E3-E2,E2-Pa,Pa-Pb,Pb-E1,Pa-Pb(ph): L_s=2 n_f=4 n_ph=1 -> q^(2-4 eps)
+    r = ['0', '0', '0', '0', '0', '0']   hard q^0
+E1 E3 Pa E2 Pb   (3 regions)
+    r = ['0', '-2', '-2', '-2', '-2', '-2']   r-values ['-2', '0'] soft lines E3-Pa,Pa-E2,E2-Pb,Pb-E1,Pa-Pb(ph): L_s=2 n_f=4 n_ph=1 -> q^(2-4 eps)
+    r = ['0', '0', '-2', '-2', '0', '0']   r-values ['-2', '0'] soft lines Pa-E2,E2-Pb: L_s=1 n_f=2 n_ph=0 -> q^(2-2 eps)
+    r = ['0', '0', '0', '0', '0', '0']   hard q^0
+E1 E3 Pa Pb E2   (2 regions)
+    r = ['0', '-2', '-2', '-2', '-2', '-2']   r-values ['-2', '0'] soft lines E3-Pa,Pa-Pb,Pb-E2,E2-E1,Pa-Pb(ph): L_s=2 n_f=4 n_ph=1 -> q^(2-4 eps)
+    r = ['0', '0', '0', '0', '0', '0']   hard q^0
+E1 Pa E2 E3 Pb   (3 regions)
+    r = ['-2', '-2', '-2', '0', '0', '-2']   r-values ['-2', '0'] soft lines E1-Pa,Pa-E2,E2-E3,Pa-Pb(ph): L_s=2 n_f=3 n_ph=1 -> q^(3-4 eps)
+    r = ['0', '-2', '-2', '0', '0', '0']   r-values ['-2', '0'] soft lines Pa-E2,E2-E3: L_s=1 n_f=2 n_ph=0 -> q^(2-2 eps)
+    r = ['0', '0', '0', '0', '0', '0']   hard q^0
+E1 Pa E2 Pb E3   (3 regions)
+    r = ['-2', '-2', '-2', '-2', '0', '-2']   r-values ['-2', '0'] soft lines E1-Pa,Pa-E2,E2-Pb,Pb-E3,Pa-Pb(ph): L_s=2 n_f=4 n_ph=1 -> q^(2-4 eps)
+    r = ['0', '-2', '-2', '0', '0', '0']   r-values ['-2', '0'] soft lines Pa-E2,E2-Pb: L_s=1 n_f=2 n_ph=0 -> q^(2-2 eps)
+    r = ['0', '0', '0', '0', '0', '0']   hard q^0
+E1 Pa E3 E2 Pb   (3 regions)
+    r = ['0', '0', '-2', '-2', '-2', '-2']   r-values ['-2', '0'] soft lines E3-E2,E2-Pb,Pb-E1,Pa-Pb(ph): L_s=2 n_f=3 n_ph=1 -> q^(3-4 eps)
+    r = ['0', '0', '-2', '-2', '0', '0']   r-values ['-2', '0'] soft lines E3-E2,E2-Pb: L_s=1 n_f=2 n_ph=0 -> q^(2-2 eps)
+    r = ['0', '0', '0', '0', '0', '0']   hard q^0
+E1 Pa E3 Pb E2   (3 regions)
+    r = ['0', '0', '-2', '-2', '-2', '-2']   r-values ['-2', '0'] soft lines E3-Pb,Pb-E2,E2-E1,Pa-Pb(ph): L_s=2 n_f=3 n_ph=1 -> q^(3-4 eps)
+    r = ['0', '0', '0', '-2', '-2', '0']   r-values ['-2', '0'] soft lines Pb-E2,E2-E1: L_s=1 n_f=2 n_ph=0 -> q^(2-2 eps)
+    r = ['0', '0', '0', '0', '0', '0']   hard q^0
+E1 Pa Pb E2 E3   (2 regions)
+    r = ['-2', '-2', '-2', '-2', '0', '-2']   r-values ['-2', '0'] soft lines E1-Pa,Pa-Pb,Pb-E2,E2-E3,Pa-Pb(ph): L_s=2 n_f=4 n_ph=1 -> q^(2-4 eps)
+    r = ['0', '0', '0', '0', '0', '0']   hard q^0
+E1 Pa Pb E3 E2   (2 regions)
+    r = ['0', '0', '0', '-2', '-2', '0']   r-values ['-2', '0'] soft lines E3-E2,E2-E1: L_s=1 n_f=2 n_ph=0 -> q^(2-2 eps)
+    r = ['0', '0', '0', '0', '0', '0']   hard q^0
+all r-values that occur: ['-2', '0']

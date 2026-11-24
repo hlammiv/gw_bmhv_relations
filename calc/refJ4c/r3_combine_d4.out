@@ -1,0 +1,28 @@
+== one loop (own Feynman rules) ==
+  x1 = (xi + 5)/6  y1 = 0   [Paper I: (5+xi)/6, 0]
+  delta_2 = -K[Sigma] = -xi/eps  (x C_F)   [standard -xi/eps]
+  delta_1: abelian graph -xi/eps x (C_F - C_A/2); non-abelian graph -3*(xi + 1)/(4*eps) x C_A
+  => delta_1 C_A part = -(xi + 3)/(4*eps)   [standard -(3+xi)/(4eps)];  delta_1 C_F part = delta_2: True
+  gauge loop k.Pi.k (must vanish) = -I*(kap - 1)*(6*eps**3*z2 + 14*eps**3*z3 - 48*eps**3 + 3*eps**2*z2 - 24*eps**2 - 12*eps - 6)/(24*eps) -> kap = 1
+  transversality at kap=1 through eps^3: True
+  pole ratio gauge/chiral-fermion transverse = (3*xi - 13)/4   [standard -(13-3xi)/4 (C_A/T)]; fermion-loop non-transverse b = -I/3 (finite)
+  c_f = x1(eps=0) = (xi + 5)/6
+
+== C_F C_A (direct, own integrand, Forcer) ==
+  T group, site p-k-l: x                         (-(xi + 1)*(xi + 5)/16)/eps^1  +  -(25*xi**2 + 76*xi - 209)/288
+              y                                  0
+  T group, site p-k: x                           (-(xi + 1)*(xi + 5)/16)/eps^1  +  -(25*xi**2 + 76*xi - 209)/288
+              y                                  0
+  G group: x                                     (5*(3*xi - 13)/72)/eps^1  +  (45*xi**2 + 219*xi - 74)/432
+           y                                     0
+  crossed C_A part (-1/2 x abelian crossed): x   (xi*(xi + 5)/12)/eps^1  +  (23*xi**2 + 69*xi + 358)/360
+              y                                  0
+  TOTAL x[C_F C_A]                               (-(3*xi**2 + 9*xi + 110)/72)/eps^1  +  -(12*xi**2 - 369*xi - 4913)/2160
+  worker value - mine = 0
+  per group worker - mine: T [0, 0]  G 0  crossed 0
+  xi=1: 527/216 - 61/(36*eps)
+
+== C_F^2 calibration (rainbow + crossed + vertex ct + kinetic ct line incl. c_f) ==
+  x[C_F^2]                                       (-xi*(3*xi + 17)/24)/eps^1  +  -(3*xi**2 + 519*xi + 4558)/1440
+  y[C_F^2]                                       0
+  Paper II Y^4 - mine = 0

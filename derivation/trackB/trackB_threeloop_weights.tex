@@ -1,0 +1,180 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,slashed,geometry,hyperref,booktabs,graphicx}
+\geometry{margin=1in}
+\newcommand{\sla}[1]{\slashed{#1}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\Y}{\mathcal{Y}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\K}{\mathbf{K}}
+\newcommand{\script}[1]{\texttt{calc/trackJ4d/#1}}
+\newcommand{\tagP}{\textbf{[P]}}
+\newcommand{\tagS}{\textbf{[S]}}
+\newcommand{\tagC}{\textbf{[C]}}
+\newtheorem{prop}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{cor}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\title{Track J4d: the subtracted mode rule at three loops (weights, mixed terms, two tests against Paper~II)}
+\date{2026-11-22}
+\begin{document}
+\sloppy
+\maketitle
+
+\noindent Tags: \tagP\ proved in the text; \tagS\ computed by \texttt{calc/trackJ4d/} (\texttt{run\_all.sh}, one locked job of about 10 minutes; \texttt{t5\_t2\_remainder.py}, seconds); \tagC\ argued, not proved. Refereed: \texttt{referee\_report\_threeloop\_weights.md} (referee code \texttt{calc/refJ4d/}, independent Mathematica integrand: Test~A, the two-loop values and the groups R$_o$\,s1, s3 confirmed at general $\xi$; the other Test~B groups not re-done); this version answers its required revisions. Index entries: B5, B9 (with the J4c update), F9, J4. Predecessors: \texttt{trackB\_twoloop\_rule.tex} (rule and lemma), \texttt{trackB\_grouping\_rule.tex} (restricted forest rule $R_j$), their referee reports. Conventions as there: abelian right-handed model, BMHV, general $\xi$, Minkowski, $d=4-2\eps$, $n=-2\eps$, measure $e^{\eps\gamma_E}d^dk/(i\pi^{d/2})$ per loop, $s=\mu^2=-\hat q^2$; Ward violation $X^\mu=x\,\bar\gamma^\mu P_R+y\,\bar p^\mu\bar{\sla p}P_R/\bar p^2$ at zero current momentum. Paper~II is 2312.11291 (three-loop results at $\xi=1$, App.~A; read in \texttt{papers/2312.11291\_Stockinger/src/main.tex}).
+
+\section{Summary}
+\begin{enumerate}
+\item \textbf{Three-loop form of $G$} (Sec.~\ref{sec:form}) \tagP\ for the hard region; the soft-region (mixed) terms rest on region completeness \tagC. For a group $(\Gamma,j)$ of the rule $R_j$ at three loops the outer loop is the hat integral itself, so only the two inner loops can be $d$-dimensional. At fixed $p\ne0$ and large $s$,
+\[
+G(s,p)=\sum_{j=0}^{2}\ \sum_{j'=0}^{2-j} c_{j,j'}(\eps)\,s^{-j\eps}(-p^2)^{-j'\eps}+O(1/s),
+\]
+where $j$ is the number of loops of the hard subgraph other than the outer one that are not contracted by a forest counterterm, and $j'$ the number of soft loops. Hard regions give $j'=0$, $j\in\{0,1,2\}$ ($j=2$ for the empty forest, $j=1$ for a forest that contracts one of the two inner loops, $j=0$ when both are contracted, disjointly or nested). Soft regions give the mixed terms $(j,j')=(1,1)$ (two-loop hard subgraph, one soft loop), $(0,1)$ and $(0,2)$.
+\item \textbf{Weights} (Sec.~\ref{sec:lemma}) \tagP. The lemma of J4 holds unchanged: $\frac{e^{\eps\gamma_E}}{\pi^{n/2}}\int d^n\hat q\,G=\frac{e^{\eps\gamma_E}}{\Gamma(1-\eps)}\big[G(0)-\sum_{j,j'}c_{j,j'}/(1+j)-\eps R\big]$ with $R$ finite under (H1), (H2), and $G(0)=0$ for every group used here (the site carries the factor $\hat q^2$, so $G(s)=O(s\ln s)$ at $s\to0$; Remark~\ref{rem:G0}); hence the form $-\sum c_{j,j'}/(1+j)$ used throughout. The weight depends on $j$ only: $1,\frac12,\frac13$, i.e.\ $1/L_H$ with $L_H$ the number of uncontracted loops of the hard subgraph (the outer one included). The $(-p^2)^{-j'\eps}$ factors are part of the coefficient and get no weight of their own. A weight $\frac14$ cannot occur at three loops (it would need three $d$-dimensional loops besides the hat integral). Overlapping inner subgraphs cannot change this: in the hard region every forest term is homogeneous in $-q^2$ of degree $-\eps\times$(uncontracted inner loops), for disjoint, nested or overlapping subgraphs alike (for $\gamma_1,\gamma_2\subset\gamma_{12}$ overlapping, the forests $\{\},\{\gamma_i\},\{\gamma_{12}\},\{\gamma_i,\gamma_{12}\}$ give $j=2,1,0,0$), so $j\le2$ and the weight $1/L_H$ hold for any forest. What overlapping subgraphs can affect is the hypothesis (H2), pointwise finiteness of the group under the restricted forest set $R_j$, and region completeness. What is new at three loops: the $c_j$ have double poles, so the normalisation $e^{\eps\gamma_E}/\Gamma(1-\eps)=1-\frac{\zeta_2}2\eps^2+O(\eps^3)$ contributes at $O(\eps^0)$; it must be kept.
+\item \textbf{Leading-pole corollary} \tagP. For a group without soft regions, pointwise finiteness forces $[c_j]_{\eps^{-2}}=a\,(1,-2,1)_j$, and the double pole of the group is $-\frac a3=-\frac13[c_0]_{\eps^{-2}}$ (in general $1/L$, the leading-pole weight of the $R$-operation). Checked in the bubble chain below.
+\item \textbf{Test A: $x[\Y^2(\Tr\Y_R^2)^2]$, complete} (Sec.~\ref{sec:chain}) \tagS. One graph class (the photon carries two one-loop self-energies, $\Pi_R=b-\K_b+F$ each), one site, forests $\{\},\{b_1\},\{b_2\},\{b_1,b_2\}$, $j=0,1,2$, double poles, no soft region. Rule and an exact direct $d$-dimensional evaluation agree identically in $\xi$:
+\begin{align*}
+x[\Y^2(\Tr\Y_R^2)^2]={}&\frac{4\xi^3+9\xi^2+12\xi+1795}{22680\,\eps^2}+\frac{5756\xi^3+2871\xi^2-3312\xi+548385}{9525600\,\eps}\\
+&+\frac{6193804\xi^3-1892061\xi^2-3624408\xi-342476835}{4000752000},
+\end{align*}
+$y=0$, no logarithm. At $\xi=1$: $\frac{13}{162\eps^2}+\frac{113}{1944\eps}-\frac{1993}{23328}$, which is exactly Paper~II ($-\mathcal B^{3,\rm break}/\eps^2-\mathcal A^{3,\rm break}/\eps-\mathcal F^{3,\rm break}$, $(\Y_R^2)(\Tr\Y_R^2)^2$ part), poles and finite part. Without the factor $e^{\eps\gamma_E}/\Gamma(1-\eps)$ the finite part would carry $+\zeta_2\frac{4\xi^3+9\xi^2+12\xi+1795}{45360}$ and disagree. The literal recipe (all weights $1$) gives no pole at all.
+\item \textbf{Test B: $x[\Y^4\Tr\Y_R^2]$, complete by the rule} (Sec.~\ref{sec:y4t2}) \tagS. Twelve groups (rainbow and crossed, the inner or the outer photon dressed, three sites each) with nested forests ($b\subset$ inner self-energy or vertex subgraph), disjoint forests, and two groups with leading soft regions, one of which produces the mixed term $s^{-\eps}(-p^2)^{-\eps}$ with a two-loop hard factor; plus the finite and no-site counterterm graphs (direct). At $\xi=1$ the total is
+\[
+x[\Y^4\Tr\Y_R^2]\big|_{\xi=1}=-\frac1{6\eps^2}-\frac{169}{108\eps}-\frac{10}9,\qquad y=0,
+\]
+exactly Paper~II. General $\xi$: Sec.~\ref{sec:y4t2}. The six rainbow-type groups (including both soft-region groups) are also evaluated directly in $d$ dimensions at $p\neq0$ and agree with the rule group by group, identically in $\xi$, in $x$ and $y$ including $L=\ln(-p^2)$, $L^2$ and $\zeta_2$ terms. The crossed groups are not of insertion type at $p\ne0$; they are tested only through the total. Literal recipe: wrong poles and non-local ($L$-dependent) total.
+\item \textbf{Validation at two loops} \tagS. The same code reproduces $x[\Y^4]$ and $x[\Y^2\Tr\Y_R^2]$ of Paper~II at general $\xi$, every J4/J4c group coefficient, and the soft region of Rr22; the one-loop photon counterterms are generated from the bubble (Paper~I ratios).
+\item \textbf{Not done.} $x[\Y^6]$ (three photons on the open line; genuine two-loop inner parts at $d$-dimensional external momentum, $\zeta_3$; the first class with overlapping inner subgraphs, where it tests (H2) for the restricted forests and region completeness, not the weights), a direct (Forcer) evaluation of the crossed $\Y^4\Tr\Y^2$ groups, and the $\Tr\Y^4$-type ($\Y^2\Tr\Y_R^4$, $\Y\Tr\Y_R^5$) classes. Cost estimates in Sec.~\ref{sec:cost}.
+\end{enumerate}
+
+\section{Setup}
+Everything is as in J4c: the Ward violation is a sum of integrands with one hat factor at a site $j$ (a fermion line of the open line; the closed loops cannot carry the zero-momentum current in the charge structures used here, since that would produce $\Tr\Y_R^3=0$). The group of $(\Gamma,j)$ is
+\[
+G_{\Gamma,j}(\mu,p)=\int\frac{d^4\bar q}{i\pi^2}\,\mathcal O_j\,\bar R_j\big[\mathcal I_{\Gamma\setminus j}\big],\qquad \bar R_j=\sum_{F\in\mathcal F_j(\Gamma)}\prod_{\gamma\in F}(-\K_\gamma),
+\]
+with $\mathcal F_j(\Gamma)$ the forests of UV-divergent 1PI subgraphs avoiding $j$ (Zimmermann nesting) and $\K$ the MS pole at $d$-dimensional external momenta. Finite counterterms (the photon restoring term $F$, $c_f^{(1)}$, $c_f^{(2)}$) may be placed in any group or computed directly; here $F$ sits inside $\Pi_R$ and the fermion finite counterterms are computed directly.
+
+\paragraph{Counterterms of the charge structures.} For $\Y^2(\Tr\Y^2)^2$ and $\Y^4\Tr\Y^2$ at three loops the lower-order counterterms that enter are: the one-loop photon counterterms (singular, with the evanescent $\hat k^2\bar g$ part, and $F$), the one-loop fermion singular ($\delta_2$, with its current-vertex partner) and finite ($c_f^{(1)}=x^{(1)}=\frac{5+\xi}6$) kinetic counterterms, the one-loop vertex counterterm, and the two-loop $\Y^2\Tr\Y^2$ fermion counterterms: kinetic and vertex singular (the forests $\K$ of the two-loop self-energy and vertex subgraphs) and the finite $c_f^{(2)}$. The two-loop photon counterterm is $\propto\Tr\Y^4$ and does not enter. Every one of them is generated by the code (no value typed in): $-\K$ of the code's own subgraph values, $c_f^{(1)}$ from the one-loop rule, $x^{(2)}[\Y^2\Tr\Y^2]$ from the two-loop rule (equal to Paper~II, Sec.~\ref{sec:val}).
+
+\section{The three-loop form of $G$}\label{sec:form}
+\begin{prop}\label{prop:form}\tagP\ for the hard region; the soft-region terms \tagC\ (they assume region completeness)
+Let $(\Gamma,j)$ be a three-loop group at non-exceptional $p$. Then at large $s$
+$G=\sum c_{j,j'}s^{-j\eps}(-p^2)^{-j'\eps}+O(1/s)$ with $j+j'\le2$, where $j$ and $j'$ are as in the Summary.
+\end{prop}
+\begin{proof}
+By dimensional analysis the outer integral of a term of fixed $\mu$-scaling is a pure power of $s$. In the hard region (all inner momenta $\sim\mu$, $p$ Taylor-expanded to the order that gives $s^0$, here order $0$) each forest term is a massless two-loop (or one-loop, or no-loop) integral at the $d$-dimensional external momentum $q$, homogeneous of degree $-\eps\times$(number of uncontracted inner loops) in $-q^2$ (for any forest: disjoint, nested or overlapping); the outer 4D integral at fixed $\mu$ turns $(-q^2)^{-j\eps}$ into $s^{-j\eps}$. In a soft region the hard subgraph $H\ni j$ is Taylor-expanded in the soft momenta; at leading power it is its value at zero soft momenta, homogeneous in $s$ with exponent $-j\eps$, $j$ = uncontracted loops of $H$ minus one; the soft subgraph is a massless integral at $p$, homogeneous of degree $-j'\eps$ in $-p^2$. With three loops and the outer loop always hard, $j+j'\le2$. The hard-region part is a proof; the soft-region part only lists the leading-power regions and assumes that the hard and these soft regions are all of them (region completeness, \tagC).
+\end{proof}
+\noindent Which forest gives which $j$ at three loops (inner part two loops):
+\begin{center}\small
+\begin{tabular}{p{0.5\textwidth}p{0.28\textwidth}l}\toprule
+inner part & forest & $j$ (hard)\\\midrule
+two disjoint one-loop subgraphs $\gamma_1,\gamma_2$ (chain; outer photon dressed) & $\{\},\{\gamma_i\},\{\gamma_1,\gamma_2\}$ & $2,1,0$\\
+nested $\gamma_1\subset\gamma_2$ (self-energy or vertex subgraph containing a bubble) & $\{\},\{\gamma_1\},\{\gamma_2\},\{\gamma_1,\gamma_2\}$ & $2,1,0,0$\\
+two-loop part with one divergent subgraph (site on the middle or inner line) & $\{\},\{\gamma_1\}$ & $2,1$\\\bottomrule
+\end{tabular}
+\end{center}
+Soft regions are those of J4c (inner lines that become $q$-independent after a shift, with at least two distinct $p$-offsets), now with possibly two-loop hard or soft subgraphs. Power counting (J4c): a soft region scales as $(p/\mu)^{4-w}$, $w=1$ per soft fermion line, $2$ per soft photon; a dressed photon ($D\Pi D$) counts as one photon, since $\Pi(k)\sim k^2(k^2)^{-\eps}$. Leading ($w=4$) regions exist only for the rainbow with the site on the inner line: two soft outer fermions and the soft outer photon (bare or dressed). For $\Y^4\Tr\Y^2$ these are the groups R$_i$\,s2 (hard subgraph = inner line + dressed inner photon, two loops, $(j,j')=(1,1),(0,1)$) and R$_o$\,s2 (hard subgraph one-loop, soft subgraph = dressed outer photon, $(0,2),(0,1)$). All other candidate regions are power suppressed ($w=3$, the crossed groups) or scaleless (a single soft line, or a bubble with one soft line). Region completeness is argued, not proved \tagC; the direct comparison of the soft-region groups is the check.
+
+\section{The lemma at three loops}\label{sec:lemma}
+\begin{lemma}\label{lem:3}\tagP
+Let $G(s)$ satisfy (H1) $G(s)-G(0)=O(s^a)$, $a>0$, and (H2) $G$ finite as $\eps\to0$ at every $s$, with $G=\sum_jc_j(\eps)s^{-j\eps}+O(s^{-1})$, $c_j$ with poles of any finite order and possibly $p$-dependent. Then
+\[
+\frac{e^{\eps\gamma_E}}{\pi^{n/2}}\int d^n\hat q\,G(-\hat q^2)=\frac{e^{\eps\gamma_E}}{\Gamma(1-\eps)}\Big[G(0)-\sum_j\frac{c_j}{1+j}-\eps R(\eps)\Big],\qquad R\ \text{finite}.
+\]
+\end{lemma}
+\begin{proof}
+The proof of J4 (\texttt{trackB\_twoloop\_rule.tex}, Lemma~1) did not use the pole order: split $\int_0^\infty ds\,s^{n/2-1}G$ at $s=1$; $\int_0^1s^{-\eps-1}[G-G(0)]$ is finite by (H1); $\int_1^\infty s^{-\eps-1}[G-\sum_jc_js^{-j\eps}]$ is finite because both $G$ and $\sum_jc_js^{-j\eps}$ (the large-$s$ asymptote of a function finite at every $s$) are finite at every $s$ and their difference is $O(1/s)$; the endpoint terms are exact. What the pole order changes is only that $e^{\eps\gamma_E}/\Gamma(1-\eps)=1-\frac{\zeta_2}2\eps^2+O(\eps^3)$ multiplies double poles of $\sum_jc_j/(1+j)$ into finite terms, so it must be kept; $-\eps R$ stays $O(\eps)$.
+\end{proof}
+\begin{remark}[$G(0)=0$]\label{rem:G0}
+Every group here has $G(0)=0$, so the $G(0)$ term of the lemma never contributes. Reason: the zero-momentum current at the site gives the factor $\hat q^2=-s$ times a doubled propagator, and at fixed non-exceptional $p\neq0$ the rest of the 4D outer integral (inner parts finite at every $s$ by (H2)) is at most logarithmically singular as $s\to0$ (the doubled propagator); hence $G(s)=O(s\ln s)$, $G(0)=0$, and (H1) holds with any $a<1$. In the code the lemma is applied as $-\sum_jc_j/(1+j)$ for this reason.
+\end{remark}
+\begin{cor}[leading poles]\label{cor:lp}\tagP
+If $G=\sum_{j=0}^{L-1}c_js^{-j\eps}$ exactly (no soft region) and $c_j=a_j\eps^{-(L-1)}+\dots$, finiteness at every $s$ forces $\sum_jj^ma_j=0$ for $m=0,\dots,L-2$, i.e.\ $a_j=a_0(-1)^j\binom{L-1}j$, and the leading pole of the group is $-a_0\sum_j(-1)^j\binom{L-1}j/(1+j)=-a_0/L$. At $L=3$: $a\propto(1,-2,1)$, leading pole $-a_0/3$, and the normalisation gives the finite term $+\frac{\zeta_2}6a_0$.
+\end{cor}
+\noindent At two loops this is J4's ``pole $=-\frac12[c_0]_{\rm pole}$'' ('t~Hooft's relation); at three loops it is the leading-pole weight $\frac13$ of the $R$-operation. The corollary uses only the pure-power form; with soft regions the finiteness conditions mix $s$ and $p$ powers.
+
+\paragraph{Soft regions and counterterms without a site} \tagP\ for the $T_1$ mechanism, \tagS\ otherwise. At two loops the soft region of Rr22 cancels $c_fF_{\rm mis}$ exactly, because its hard factor is the 4D one-loop heavy-mode constant $-c_f$ (no $\eps$ dependence). At three loops:
+\begin{itemize}
+\item R$_o$\,s2 (one-loop hard factor, two-loop soft factor): the same mechanism; its soft region cancels $T_1=c_f^{(1)}F_{\rm mis}$ with the dressed photon exactly, in $x$ and $y$, to all orders in $\eps$ (\script{t3\_y4t2.out}: soft $c_0=-L+\frac{61}{27}-\frac1{9\eps}$ at $\xi=1$, $T_1=-\frac1{9\eps}-L+\frac{61}{27}$ with opposite sign, $y=\pm2$).
+\item R$_i$\,s2 (two-loop hard factor $h(s)=h_0+h_1s^{-\eps}$, the Ward-violation vertex of the $\Y^2\Tr\Y^2$ class at zero momenta): the region contributes $S(p)\,[-h_0-\frac12h_1]$ ($S$ = one-loop vertex integral at $p$), the mixed term carrying the weight $\frac12$. The partner without a site is $T_2$, the own violation $-i\,x^{(2)}\bar\gamma^\mu$ of the two-loop $\Y^2\Tr\Y^2$ counterterms (singular breaking part plus $c_f^{(2)}$; $x^{(2)}$ truncated at $\eps^0$). Now $-h_0-\frac12h_1=x^{(2)}+O(\eps)$ only, and $S$ has a pole, so the cancellation is exact in the $\eps^{-2}$ and $\eps^{-1}$ terms (and in $y$) and leaves a finite, local remainder (soft${}+T_2=-\frac{13}{18}$ at $\xi=1$, general $\xi$ in \script{t3\_y4t2.out}), \tagS. Mechanism (\script{t5\_t2\_remainder.out}, \tagS\ at $\xi=0,1,2,3$, interpolated): the lemma on the hard factor gives $H_{\rm eff}=\frac{e^{\eps\gamma_E}}{\Gamma(1-\eps)}(-h_0-\frac12h_1)=i\,x^{(2)}+\eps H_1+O(\eps^2)$, exactly $x^{(2)}$ through $\eps^0$; $S$ has the local pole $-i\xi/\eps$; so, with $T_2=-i\,x^{(2)}S$ in the code's normalisation, soft${}+T_2=(H_{\rm eff}-ix^{(2)})\,S=[H_{\rm eff}]_{\eps^1}[S]_{\eps^{-1}}+O(\eps)=-i\xi H_1+O(\eps)$ ($H_1=-\frac{13}{18}i$ at $\xi=1$), a pure number with no $L$, and it vanishes at $\xi=0$ with the pole of $S$. This is the insertion of the $O(\eps)$ (evanescent) part of the two-loop $\Y^2\Tr\Y^2$ Ward violation, which the scheme drops (Paper~II truncates its two-loop counterterms at $\eps^0$), into the divergent one-loop vertex. Why a nonzero remainder is consistent with Paper~II: the scheme fixes the lower-order counterterms by their $\eps^{\le0}$ parts only, and the three-loop finite counterterm in $\bar\psi i\bar{\sla\partial}P_R\psi$ is then whatever local finite violation is left at three loops; a truncation of the two-loop counterterm at $O(\eps)$ shifts it by exactly such a local number (pole of a one-loop subgraph times an $O(\eps)$ counterterm coefficient). So the remainder is part of $x^{(3)}$ in Paper~II's scheme, not a mismatch; in a scheme that kept the $O(\eps)$ part of $x^{(2)}$ it would move from $x^{(3)}$ into $T_2$. Evidence that the code makes the same choice as Paper~II: the $\xi=1$ total agrees with Paper~II including the finite part, and the remainder ($-\frac{13}{18}$) is not small compared with $\mathcal F=\frac{10}9$. This is where the three-loop rule is more than ``two-loop rule plus counterterms'': the mixed term with weight $\frac12$ is required, and so is the $O(\eps)$ part of the two-loop hard factor.
+\end{itemize}
+
+\section{The engine}\label{sec:engine}
+\script{t3\_lib.py}: integrands are polynomials in bar dot products times $\prod(-M^2)^{-(n+j\eps)}$; each loop with at most two distinct denominators is done exactly (Feynman parameter, bar/hat isotropic average, Gamma functions; formulas in the module docstring), innermost first; $\K$ is the pole part at fixed external momenta, applied right after the subgraph's loops (nested forests: after the bubble and its counterterm are inserted; disjoint: before the other loop), with a hard check that logs, $\gamma_E$ and $\zeta$'s cancel in every pole; the rule's outer loop is the 4D fixed-mode tadpole (with an auxiliary $4-2\delta$ for the $j=0$ terms, $\delta$ poles checked to cancel); Laurent coefficients are exact Gaussian rationals truncated at $\eps^{6}$ (re-run at $\eps^8$: identical, \script{t4\_nord\_check.out}). $\xi$ is a number in each run; general $\xi$ by exact Lagrange interpolation from $\xi=0,1,2,3$, checked at $\xi=7$. Traces: FORM \texttt{trace4} (numerators are four-dimensional; $\gamma_5$ parts vanish after integration).
+
+\paragraph{What is shared and what is independent.} Rule and direct share the integrands (Feynman rules, traces, counterterm insertions) and the one-loop routine for the inner loops. They differ in the outer loop (4D fixed-mode tadpole plus the hat lemma, versus a $d$-dimensional loop at $p\neq0$) and in the region expansion (Taylor at $p=0$ plus factorised soft regions, versus nothing). So rule${}={}$direct tests the weights, the mixed terms, the normalisation and the region list, not the integrands. The integrands, the counterterm generation and the conventions are tested externally by Paper~II: two-loop $x[\Y^4]$, $x[\Y^2\Tr\Y^2]$ at general $\xi$, and the two three-loop $\xi=1$ totals.
+
+\section{Test A: $x[\Y^2(\Tr\Y_R^2)^2]$}\label{sec:chain}
+\script{t2\_chain.py}. Fixed-mode coefficients (units $a^3\Y^2(\Tr\Y_R^2)^2$, projector $P_1$):
+\begin{align*}
+c_0&=-\frac{4\xi^3+9\xi^2+12\xi+1795}{7560\,\eps^2}-\frac{10\xi^3+12\xi^2+9\xi+739}{3780\,\eps}-\frac{10\xi^3+5\xi^2+2\xi+53}{1260},\\
+c_1&=\frac{4\xi^3+9\xi^2+12\xi+1795}{3780\,\eps^2}+\frac{11044\xi^3+17289\xi^2+18432\xi+693135}{1587600\,\eps}+O(\eps^0)\ (\text{contains }\zeta_2),\\
+c_2&=-\frac{4\xi^3+9\xi^2+12\xi+1795}{7560\,\eps^2}-\frac{6844\xi^3+12249\xi^2+14652\xi+382755}{1587600\,\eps}+O(\eps^0)\ (\text{contains }\zeta_2),
+\end{align*}
+full $O(\eps^0)$ terms in \script{t2\_chain.out}. The $\eps^{-2}$ coefficients are $(1,-2,1)$ (Corollary~\ref{cor:lp}); $c_0+c_1+c_2$ is pole-free. At $\xi=1$ per forest term: $bb$ ($j=2$) $-\frac{13}{54\eps^2}-\frac{85}{324\eps}+\dots$, $bc$ and $cb$ ($j=1$) $\frac{13}{54\eps^2}+\frac{151}{648\eps}+\dots$ each, $cc$ ($j=0$) $-\frac{13}{54\eps^2}-\frac{11}{54\eps}-\frac1{18}$. Rule: $x$ as in the Summary; $\zeta_2$ cancels between $c_1$, $c_2$ and the normalisation. Direct (three exact loops at $p\ne0$): identical, $y=0$, no $L$ \tagS. Paper~II at $\xi=1$ (Eqs.\ Ssct\_3-Loop, BfermionBreak, AfermionBreak, FfermionBreak; $x=-\mathcal B/\eps^2-\mathcal A/\eps-\mathcal F$, sign fixed by the two-loop case, where $x$ equals the coefficients of $S_{\rm sct}^{\rm break}+S_{\rm fct}$ of $\bar\psi i\bar{\sla\partial}P_R\psi$): $\mathcal B=-\frac{13}{162}$, $\mathcal A=-\frac{113}{1944}$, $\mathcal F=\frac{1993}{23328}$; difference $0$. Literal recipe: $x=-\sum_jc_j$, pole free ($\frac{1651}{3888}$ at $\xi=1$, \script{t2\_chain.out}).
+
+\section{Test B: $x[\Y^4\Tr\Y_R^2]$}\label{sec:y4t2}
+\script{t3\_y4t2.py}. Graphs: rainbow and crossed with one photon dressed by $\Pi_R$; R$_i$/X$_l$: the photon $l$ emitted at the second vertex is dressed, R$_o$/X$_k$: the photon $k$ emitted at the first vertex. Sites s1, s2, s3 = the three fermion lines in order along the fermion flow. Group values at $\xi=1$ (units $a^3\Y^4\Tr\Y_R^2$; hard $c_j$ and soft terms in \script{t3\_y4t2.out}):
+\begin{center}\small
+\resizebox{\textwidth}{!}{\begin{tabular}{llll}\toprule
+group & forests & regions & rule $x$ ($\xi=1$)\\\midrule
+R$_i$\,s1, s3 (each) & nested $b\subset\Sigma_{\rm in}$ & hard $j=0,1,2$ & $-\frac7{54\eps}+\frac{41}{648}$\\
+R$_i$\,s2 & $b$ & hard $j=1,2$; soft $(1,1),(0,1)$ & $\frac4{27\eps^2}-\frac{16L-53}{72\eps}+\frac{864L^2-5472L-864\zeta_2+10373}{7776}$\\
+R$_o$\,s1, s3 (each) & disjoint $\{\Sigma_1\},\{b\}$ & hard $j=0,1,2$ & $\frac{11}{108\eps^2}+\frac{23}{432\eps}-\frac{2089}{15552}$\\
+R$_o$\,s2 & $b$ & hard $j=1,2$; soft $(0,2),(0,1)$ & $\frac1{24\eps}+L-\frac{71}{32}$\\
+X$_l$\,s1 = X$_k$\,s3 & nested $b\subset$ vertex & hard $j=0,1,2$ & $-\frac5{144\eps}-\frac{25}{1728}$\\
+X$_l$\,s3 = X$_k$\,s1 & disjoint vertex, $b$ & hard $j=0,1,2$ & $-\frac4{27\eps^2}-\frac7{108\eps}+\frac{677}{3888}$\\
+X$_l$\,s2 = X$_k$\,s2 & $b$ & hard $j=1,2$ & $-\frac{47}{108\eps}-\frac{71}{144}$\\\midrule
+$F_1$ ($c_f^{(1)}$ in the dressed graph, sites; both) & & direct & $2\times\big(-\frac{11}{72\eps}-\frac{79}{864}\big)$\\
+$T_1$ ($c_f^{(1)}F_{\rm mis}$, dressed) & & direct & $-\frac1{9\eps}-L+\frac{61}{27}$, $y=-2$\\
+$F_2$ ($c_f^{(2)}$ in the one-loop graph, sites; both) & & direct & $2\times\big(-\frac2{81}\big)$\\
+$T_2$ ($-ix^{(2)}\bar\gamma^\mu$ in the one-loop graph) & & direct & $-\frac2{9\eps^2}+\frac{6L-19}{27\eps}+\frac{-3L^2+19L+3\zeta_2-39}{27}$\\\bottomrule
+\end{tabular}}
+\end{center}
+The mirror equalities (X$_l$\,s1 $=$ X$_k$\,s3 etc., R\,s1 $=$ R\,s3) are reversal symmetry, not input. The $y$ parts: R$_i$\,s2 $-\frac4{9\eps}+\frac{2(6L-13)}{27}$, R$_o$\,s2 $+2$, $T_1$ $-2$, $T_2$ $\frac4{9\eps}-\frac{2(6L-13)}{27}$; total $0$.
+
+\paragraph{Total} \tagS. At $\xi=1$: $x=-\frac1{6\eps^2}-\frac{169}{108\eps}-\frac{10}9$, $y=0$, no $L$, no $\zeta_2$: exactly Paper~II ($\mathcal B^{3,\rm break}=\frac16$, $\mathcal A^{3,\rm break}=\frac{169}{108}$, $\mathcal F^{3,\rm break}=\frac{10}9$ for $(\Y_R^4)\Tr\Y_R^2$). General $\xi$ (exact interpolation from $\xi=0,1,2,3$, checked at $\xi=7$):
+\begin{align*}
+x[\Y^4\Tr\Y_R^2]={}&-\frac{\xi(7\xi^2+12\xi+341)}{2160\,\eps^2}-\frac{9397\xi^3+38902\xi^2+16231\xi+543870}{388800\,\eps}\\
+&+\frac{96029\xi^3-2395885\xi^2-4451809\xi-83968335}{81648000},\qquad y=0,
+\end{align*}
+no $L$, no $\zeta_2$ \tagS\ (single code; at $\xi\neq1$ no external value). Soft${}+T_2=-\xi\frac{5933\xi^2+9884\xi+192183}{288000}$, soft${}+T_1=0$. Literal recipe at $\xi=1$: off by $-\frac1{18\eps^2}+\frac{2(L+2)}{9\eps}+\dots$, non-local.
+
+\paragraph{Direct check of the rainbow-type groups} \tagS. R$_i$\,s1, s2, s3 and R$_o$\,s1, s2, s3 (and the two-loop rainbow groups) are evaluated directly in $d$ dimensions at $p\ne0$ (graph plus its forest counterterm graphs, both projections). Direct${}-{}$rule${}=0$ in $x$ and in $y$ for every one, identically in $\xi$, including $L$, $L^2$, $\zeta_2$ \tagS. These six groups contain all three new features: $j=2$ with the weight $\frac13$ (all six), nested forests (R$_i$\,s1, s3), disjoint two-element forests with double poles (R$_o$\,s1, s3) and the two kinds of three-loop soft region (R$_i$\,s2 with the mixed $s^{-\eps}(-p^2)^{-\eps}$ term, R$_o$\,s2 with a two-loop soft factor). A first version of the code truncated the soft factor $S(p)$ at $\eps^0$; R$_i$\,s2 then failed by $L^2$ and $\zeta_2$ terms at $O(\eps^0)$, because $h_1$ has a pole: the soft factor is needed to $O(\eps^2)$.
+
+\section{Two-loop validation}\label{sec:val}
+\script{t1\_calib.out}, first part of \script{t3\_y4t2.out}. One loop: $x^{(1)}=\frac{5+\xi}6$ (rule and direct), $y=0$. Photon counterterms from the bubble: $-\K[i\Pi]=\frac{2i}{3\eps}(\bar K^2\bar g-\bar K\bar K)+\frac{i}{3\eps}\hat K^2\bar g$, restoring term $\frac i3\bar K^2\bar g$ (Paper~I ratios $2:1$ and $\frac12$). Two loops: $x[\Y^2\Tr\Y_R^2]$ with $c_0$, $c_1$ equal to J4's table, rule${}={}$direct${}={}$Paper~II at general $\xi$; $x[\Y^4]$ by the rule (six groups, the Rr22 soft region, $c_fF_{\rm def}$, $c_fF_{\rm mis}$) $=-\frac{\xi(17+3\xi)}{24\eps}-\frac{3\xi^2+519\xi+4558}{1440}$ (Paper~II); the group coefficients equal J4c's table; the two-loop rainbow groups also direct${}={}$rule.
+
+\section{What is not done, and its cost}\label{sec:cost}
+\begin{itemize}
+\item \emph{Crossed $\Y^4\Tr\Y^2$ groups, direct.} At $p\ne0$ the inner loop has three distinct denominators. Needs Forcer three-loop massless propagators with a dressed line (one-loop insertion, power $1+\eps$) and the bar-moment table of \texttt{calc/refM3b}; the J5 pipeline (\texttt{calc/trackJ5/pipe.py}, dressed two-loop photon graphs, about 8 min) is the template, with an open-line projector instead of the photon one. Estimate: half a day of code, under 30 min of compute in one locked job (an earlier unfinished attempt, \texttt{calc/trackJ4d/prev\_unfinished\_2026-11-21/d1\_direct.py}, hit FORM's 10~MB WorkSpace; raising it to 200--500~MB stays far below 2~GB). The total already tests them against Paper~II at $\xi=1$.
+\item \emph{$x[\Y^6]$.} Ten three-loop graphs (two-loop self-energy and vertex insertions in the one-loop graph, ladder, crossed-ladder and non-planar topologies), three to five sites each. Rule side: the inner two-loop parts at $d$-dimensional external $q$ are genuine two-loop propagator integrals for the crossed and non-planar inner parts; they need a two-loop Forcer run with a bar-moment table for a $d$-dimensional external momentum (the transverse projector $\bar g-\bar q\bar q/q^2$; new code), or IBP. Soft regions: one-loop and two-loop hard factors as here, but more of them (every rainbow-type inner site). Direct side: Forcer three-loop with bar moments. $\zeta_3$ appears (Paper~II $\mathcal F\ni\frac{58}9\zeta_3$). Estimate: 2--3 days of development, a few one-hour locked jobs. This is the first class with overlapping inner subgraphs (two vertex subgraphs sharing a line), which none of the classes here has. It does not test the weights (overlaps cannot change $j\le2$ or $1/L_H$, Summary item~2); it tests (H2), the pointwise finiteness of the groups under the restricted forest set $R_j$ when the forests overlap, and region completeness.
+\item \emph{$\Y^2\Tr\Y^4$, $\Y\Tr\Y^5$.} Need the two-loop photon self-energy at $d$-dimensional momentum as an insertion (not of insertion type in one loop) and, for $\Tr\Y^5$, light-by-light-type closed loops; not attempted.
+\end{itemize}
+
+\section{Status and weak points}
+\begin{center}\small
+\begin{tabular}{p{0.6\textwidth}p{0.32\textwidth}}\toprule
+statement & status\\\midrule
+three-loop form of $G$ (exponents $j$, $j'$; $j\le2$) & \tagP\ hard region; soft terms \tagC\ (region completeness); referee confirmed\\
+lemma with poles of any order; weights $1/(1+j)=1/L_H$ (any forest, overlapping included); $G(0)=0$; normalisation $e^{\eps\gamma_E}/\Gamma(1-\eps)$ needed & \tagP; referee re-derived\\
+leading-pole corollary ($1/L$; $(1,-2,1)$ at three loops) & \tagP; seen in Test A and R$_o$\,s1 (both codes)\\
+Test A, $x[\Y^2(\Tr\Y^2)^2]$, general $\xi$: rule $=$ direct; $=$ Paper~II at $\xi=1$ & \tagS, two independent codes (worker, referee), external value\\
+Test B, $x[\Y^4\Tr\Y^2]$, rule total $=$ Paper~II at $\xi=1$; general-$\xi$ value & \tagS\ (single code; $\xi=1$ externally anchored)\\
+rule $=$ direct for the six rainbow-type groups (weights $\frac13$, nested, disjoint, mixed soft terms) & \tagS; R$_o$\,s1, s3 two codes, R$_i$\,s1, s2, s3 and R$_o$\,s2 single code\\
+crossed groups group by group & rule only; total checked\\
+soft${}+T_1=0$ exactly & \tagP\ (mechanism), \tagS\ single code\\
+soft${}+T_2$ pole-free, local, $=[H_{\rm eff}]_{\eps^1}[S]_{\eps^{-1}}\ne0$ & \tagS\ single code\\
+region completeness & \tagC\\\bottomrule
+\end{tabular}
+\end{center}
+Weak points.
+(1) Rule and direct share the integrands and the inner one-loop routine; the external anchor is Paper~II (two three-loop totals at $\xi=1$, two-loop values at general $\xi$). Paper~II computes its counterterms by a different method (all-massive tadpoles, FIRE), so agreement of both totals, poles and finite parts, is a strong check of the integrands and of the rule together; but the general-$\xi$ three-loop values have no external check.
+(2) The crossed groups are checked only in the sum.
+(3) No overlapping inner subgraph is tested (that first occurs in $\Y^6$); what is untested there is (H2) for overlapping restricted forests and region completeness, not the weights.
+(4) Region completeness rests on the expansion-by-regions theorem, not proved for the BMHV integrand at $d$-dimensional $q$; the direct agreement of the two soft-region groups is evidence, not proof.
+(5) The finite parts depend on Paper~II's scheme (MS-bar $e^{\eps\gamma_E}$ per loop, finite counterterms only in $\bar\psi i\bar{\sla\partial}P_R\psi$, $\Pi_{\rm fct}$, zero-momentum $c_f$ placement); the agreement shows that the code uses the same one.
+(6) $\xi$ is handled by exact interpolation from integer values; the degree is checked at one extra point only.
+(7) Refereed: the referee's independent code confirms Test~A, the two-loop values and R$_o$\,s1, s3 at general $\xi$; the nested groups (R$_i$\,s1, s3), the soft-region groups (R$_i$\,s2, R$_o$\,s2 and the $T_1$, $T_2$ statements), the crossed groups and the general-$\xi$ Test~B total are single code. (8) Procedural (referee): short debug runs were made outside the shared lock; they took seconds, but future runs will all be locked.
+\end{document}

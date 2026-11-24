@@ -1,0 +1,112 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref,slashed}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\Y}{\mathcal{Y}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\veps}{\varepsilon}
+\newcommand{\dt}{\tilde d_R}
+\newcommand{\script}[1]{\texttt{calc/trackM7/#1}}
+\newcommand{\tagP}{\textbf{[P]}}
+\newcommand{\tagS}{\textbf{[S]}}
+\newcommand{\tagC}{\textbf{[C]}}
+\sloppy
+\title{Track M7: the $\gamma_5$-odd sector of chiral Yang--Mills in BMHV at two loops.\\ The $d^{abc}$-type three-gauge-boson function at $(p,-p,0)$, colour structure by colour structure; five-photon and two-odd-trace remarks}
+\author{}\date{}
+\begin{document}\maketitle
+
+\noindent Tags: \tagP\ proved in the text (given the stated inputs); \tagS\ computed by a script in \texttt{calc/trackM7/} (\texttt{run\_all.sh}: python/numpy, FORM~4.3.1, wolframscript with the Track~M engine \texttt{calc/trackM/m\_engine.wl}; one process, $<1$\,GB, about ten minutes); \tagC\ argued, not computed. Conventions of \texttt{trackM.tex}: $a=g^2/16\pi^2$, $d=4-2\eps$, $\overline{\rm MS}$, $L=\ln(-p^2)$ ($\mu=1$), $i\Gamma^{abc,\mu_1\mu_2\mu_3}(p_1,-p_1,0)=-a^Lg\,[\text{colour}]\,k_L\,\veps^{\mu_1\mu_2\mu_3\sigma}p_{1\sigma}$, normalized so that the one-loop triangle is $k_1=\frac43$. Item J7 of \texttt{notes/results\_index.md}. Refereed (\texttt{derivation/trackM/referee\_report\_nonabelian\_odd.md}): every entry of the table in \S\ref{sec:res} is reproduced by an independent second code, \texttt{calc/refM7/} (Minkowski rules with all factors of $i$ multiplied in, explicit $4/d$ projector tensor, own $O(d-1)$ pairing average, Forcer with the full graph topology, explicit $SU(3)$ and $SU(4)$ generators, no fitted two-loop/one-loop ratio), at $(p,-p,0)$ and again at the cyclic image $(0,-p,p)$.
+
+\section{Question and answer}
+J7 lists the non-abelian odd sector, five-photon functions and two odd traces. Two pieces were done.
+
+\paragraph{(1) Non-abelian two-loop $d^{abc}$ function \tagS.} Chiral Yang--Mills with right-handed fermions in a (possibly reducible) representation $R=\oplus_iR_i$ of a simple group, BMHV with the vertex $ig\,T^a\bar\gamma^\mu P_R$ and the one-loop counterterms of 2004.14398 (Eqs.~\texttt{SingularCT1Loop\_NoScalarContrib} and \texttt{FiniteCT1Loop}): singular $-\frac{\xi C_2(R)}{\eps}(\bar S_{\bar\psi\psi_R}+\bar S_{\bar\psi G\psi_R})-\frac{(3+\xi)C_A}{4\eps}\bar S_{\bar\psi G\psi_R}$, finite $\frac{5+\xi}6C_2(R)\,S_{\bar\psi\psi}$ (no finite vertex term). At $(p,-p,0)$, general $\xi$, the $\gamma_5$-odd part has only the $d$-type colour tensor (the $f^{abc}$ part vanishes by Bose symmetry of legs 1,~2, and does so in the code), and only two colour structures occur:
+\[
+k_2=\kappa_2\,\tfrac12\Tr_R\big(C_2\,T^a\{T^b,T^c\}\big)+\kappa_A\,C_A\,\tfrac12\Tr_R\big(T^a\{T^b,T^c\}\big),
+\]
+with $C_2=\oplus_iC_2(R_i)$. The result is
+\[
+\boxed{\kappa_2=0\ \ \text{for all }\xi,\qquad
+\kappa_A=\tfrac{17}3+4\zeta_3+\tfrac23\xi-\tfrac13\xi^2-(3+\xi)\,L .}
+\]
+$\kappa_2$ is the abelian $\Tr\Y_R^5$ coefficient of F2, row by row ($\frac83$, $\frac23(1-\xi)$, $\frac43\xi$, $-\frac23(5+\xi)$, reproduced by new, independent code). $\kappa_A$ is not zero, not $\xi$-independent and not local: it carries the renormalization-group logarithm $-(3+\xi)L=3\times[\text{coefficient of }(Z_gZ_A^{1/2}-1)]\times k_1\times L$. Since $\sum_i\Tr_{R_i}(T^a\{T^b,T^c\})=0$ is the anomaly-cancellation condition, $\kappa_A$ multiplies zero in every consistent theory. So:
+\begin{itemize}
+\item In an anomaly-free chiral Yang--Mills theory the two-loop $d$-type three-gauge-boson coefficient at $(p,-p,0)$ vanishes for all $\xi$, with the counterterms of 2004.14398. The only surviving structure is $\sum_iC_2(R_i)d_{R_i}^{abc}$, and its coefficient is the abelian zero of F2. Same for the Casimir of any other gauge factor exchanged inside the loop, given per-factor counterterms of abelian form (\S\ref{sec:other}).
+\item ``Colour structure by colour structure'' the F2-type zero holds for $C_2d$ and fails for $C_Ad$. This does not mean a violation of the Adler--Bardeen theorem. The $C_Ad$ term exists only when $d_R\neq0$, i.e.\ in an anomalous theory. There the one-loop Slavnov--Taylor identity is not restored, the quantum action principle gives no local two-loop breaking, and the special-point coefficient is not a breaking coefficient. In addition the antifield function $\Gamma_{\rho cA}$ acquires a $d$-type part at two loops that enters the identity at $O(q)$. The logarithm shows directly that $\kappa_A$ is not a local quantity. Its constant is changed by a finite renormalization of $g$ or of the gluon field (by $3\delta\times k_1$), so it has no scheme-independent meaning (\S\ref{sec:read}).
+\end{itemize}
+
+\paragraph{(2) Five photons and two odd traces.} \tagP: a local, dimension-zero, $\gamma_5$-odd breaking of the five-photon Ward identity must be $c\,\veps^{\mu_1\mu_2\mu_3\mu_4}$, which Bose symmetry of the four remaining photons forces to vanish. At one loop the BMHV breaking is local (QAP), so the one-loop breaking is zero with no further assumption; at higher orders the statement holds where the breaking is local, i.e.\ once the lower orders are restored (anomaly-free charges, $\Tr\Y^3=0$). It is not claimed for anomalous charge assignments. The value of the five-photon function itself was not computed (\S\ref{sec:five}). Two odd traces ($\Tr\Y^3\Tr\Y^3$, $(\Tr\Y^5)^2$) need at least three-loop three-point or four-loop four-point functions. With the present machinery and the resource limits this is out of reach (\S\ref{sec:two}).
+
+\section{Setup and method}\label{sec:method}
+\paragraph{Feynman rules.} 2004.14398 uses Peskin--Schroeder conventions: $D_\mu=\partial_\mu-igT^aG^a_\mu$, $F=\partial G-\partial G+gfGG$. Vertices: fermion $igT^a\bar\gamma^\mu P_R$; $3g$: $gf^{abc}[g^{\mu\nu}(k_1-k_2)^\rho+\text{cycl.}]$ (incoming); $4g$: $-ig^2[f^{abe}f^{cde}(g^{\mu\rho}g^{\nu\sigma}-g^{\mu\sigma}g^{\nu\rho})+\dots]$. Between two $P_R$ vertices only $\bar{\slashed k}$ survives, so every Dirac string is four-dimensional (as in Track~M). The gluon sector is $d$-dimensional: metric, momenta and indices of propagators and of $3g$/$4g$ vertices. \tagS\ \script{check\_vertices.py}: tree-level $gg\to gg$ with one polarization replaced by its momentum vanishes ($|M|\le 8\cdot10^{-14}$ against $|M|\sim350$, $\xi=1$ and $0.3$); flipping the $4g$ sign gives $43$.
+
+\paragraph{Diagrams at $O(g^5)$, odd trace.} Every graph contains one fermion loop (two fermion loops need three loops for a 1PI three-point function). With $D_j=-q_j^2$, fermion $-i\bar{\slashed q}/D$, gluon $i[g+(1-\xi)rr/D_r]/D_r$, the prefactor $ig^5/(16\pi^2)^2$ and the one-loop convention $ig^3/16\pi^2\times(-\sum\int\mathrm{tr}/\prod D)$, the classes are \tagP\ (counting of $i$'s in \texttt{gen7.py}, header):
+\begin{center}\small\begin{tabular}{lll}\toprule
+class & graphs & factor\\\midrule
+1 & loop with five vertices, one gluon between two of them (24 labelled, 12 distinct) & $+\frac12\,C\,\mathrm{tr}\,N$\\
+2 & loop with four vertices, two gluons to a $3g$ vertex with one external leg (18 labelled) & $+\frac i2\,C\,\mathrm{tr}\,NNV$\\
+3 & triangle, two gluons to a $4g$ vertex with two external legs (4 labelled $\times$ 3 colour terms) & $+\frac12\,C\,\mathrm{tr}\,NNW_4$\\
+4 & triangle, two gluons joined through a $3g$--$3g$ chain with two external legs (12 labelled) & $-\frac12\,C\,\mathrm{tr}\,NNNVV$\\
+c.t. & triangle with one vertex or kinetic insertion & $-\{c'\cdot3\,T+c\,{\rm KIN}\}$\\\bottomrule
+\end{tabular}\end{center}
+$\frac12$ removes the double counting of the two labelled internal ends (class~4: together with $V_1\leftrightarrow V_2$). The class-3 graph with the zero-momentum leg on the triangle has no external momentum on any line (scaleless, $0$). Gluon-loop insertions, ghosts and the gauge-sector counterterms ($S_2(R)$ evanescent and finite gauge terms) enter only at three loops in this function: the one-loop odd graph has no internal gluon.
+
+\paragraph{Colour \tagS.} Each graph's colour tensor is computed numerically for $SU(3)$ in the representations $3$, $6$ and $10$, projected onto $\dt=\frac12\Tr_R(T^a\{T^b,T^c\})$ and $f^{abc}$ (residual $<10^{-9}$), and fitted as $\alpha C_2(R)+\beta C_A$ on $3$, $6$; the $10$ is a check (passed for every graph). With one group the $C_2$/$C_A$ split rests on $C_2$ varying at fixed $C_A$; the referee code uses $SU(3)$ ($3,6,\bar3,10$) and $SU(4)$ ($4,10$), so $C_A$ takes two values and the assignment is tested directly (overdetermined fit, residual $<10^{-9}$ for every graph). Examples: a gluon straddling one external vertex $(C_2-\frac12C_A)$, straddling two external vertices $(C_2-\frac12C_A)$ in the $d$ projection, a self-energy $C_2$; class~2 $\pm\frac i2C_A$, classes 3, 4 $\pm\frac12C_A$ (\script{gen7.out}). In the abelian limit $\dt\to\Tr\Y^3$ and $\frac12\Tr(C_2T\{T,T\})\to\Tr\Y^5$, so $\kappa_2$ must equal Track~M's $k_2$ row by row \tagP; the code confirms it.
+
+\paragraph{Lorentz part and integrals \tagS.} Momenta are routed automatically onto the lines $k$, $k+p$, $l$, $l+p$, $k-l$ (every graph fits, including the bubble-insertion topology of class~4 with the zero-momentum leg on the triangle). FORM contracts the $d$-dimensional gluon tensors first (internal indices of dimension $d$, free fermion and external indices four-dimensional, momenta renamed to their barred parts after contraction), then multiplies the four-dimensional string, takes \texttt{trace4} with $\gamma_5$ and projects with $\veps_{\mu_1\mu_2\mu_3\tau}p^\tau$. The bar-space invariants are averaged over $O(d-1)$ and the two-loop propagator integrals done with the unchanged Track~M engine. One constant is fixed: the one-loop triangle at $\eps^0$.
+
+\section{Results \tagS}\label{sec:res}
+\script{eval7.out}. Entries in units of the normalization above; $\omega\equiv1-\xi$.
+\begin{center}\small\begin{tabular}{lll}\toprule
+row & $C_2\,\dt$ ($\kappa_2$) & $C_A\,\dt$ ($\kappa_A$)\\\midrule
+one loop (test) & \multicolumn{2}{l}{$\frac43+\eps(\frac{26}9-\frac43L)$ \quad (Track M)}\\
+kinetic insertions, unit (test) & \multicolumn{2}{l}{$-4+\eps(-10+4L)$ \quad (Track M)}\\\midrule
+class 1 & $\frac83+\frac23\omega$ & $(-\frac{34}3-\frac2\eps+4L)+(9+\frac2\eps-4L)\omega$\\
+class 2 & 0 & $(\frac{83}3+\frac6\eps-12L-8\zeta_3)+(-\frac{23}2-\frac3\eps+6L+4\zeta_3)\omega-\omega^2$\\
+class 3 & 0 & 0\\
+class 4 & 0 & $(-\frac53+12\zeta_3)+(\frac13-4\zeta_3)\omega+\frac23\omega^2$\\
+singular c.t. & $\frac43\xi$ & $-\frac{3+\xi}\eps+(3+\xi)L-\frac{13}2-\frac{13}6\xi$\\
+finite c.t. & $-\frac23(5+\xi)$ & 0\\\midrule
+total & $\mathbf 0$ & $\frac{17}3+4\zeta_3+\frac23\xi-\frac13\xi^2-(3+\xi)L$\\\bottomrule
+\end{tabular}\end{center}
+Checks: (i) the $C_2$ column reproduces Track~M exactly (Feynman $\frac83$, gauge $\frac23$, both counterterm rows), with new code for the gluon algebra, routing and projection; (ii) the poles of the $C_A$ column cancel: $-\frac{2\xi}\eps$ (class~1) $+\frac{3+3\xi}\eps$ (class~2) $=\frac{3+\xi}\eps$ against the vertex counterterm $-\frac{3+\xi}{4\eps}C_A$ on three vertices. This fixes the sign and normalization of the $3g$ vertex relative to the fermion vertex, and the $C_A$ part of class~1. (iii) The $f^{abc}$ projection vanishes for every class and every power of $\omega$ (Bose symmetry; tests routing and orderings). (iv) The surviving log is $-(3+\xi)L$. This is what pole cancellation with a subdivergence of a constant one-loop function implies: $\frac{A}{\eps}(-p^2)^{-2\eps}-\frac A\eps(-p^2)^{-\eps}\to-AL$. It equals the RG prediction $3\,[\delta g/g+\frac12\delta Z_G]_{C_A}\,k_1L$ with $\delta g/g+\frac12\delta Z_G=-\frac{(3+\xi)C_A}{4\eps}a$ (2004.14398 Eqs.~\texttt{RenConstFirst}--\texttt{RenConstLast}; the $S_2(R)$ parts cancel in this combination). Class~3 is zero at $(p,-p,0)$ for every $\omega$ power: the graphs with leg~3 on the triangle are scaleless at this point and the remaining ones cancel in the sum. This is a property of the kinematic point, not an identity; at generic momenta class~3 need not vanish. Class~4 has no pole and no log and is not tested by (ii) or (iv) within this code; its sign and normalization rest on the Feynman-rule counting (the same as in \script{check\_vertices.py}). (v) Second code: \texttt{calc/refM7} (\texttt{rint\_main.out}, \texttt{rint\_cyc.out}) reproduces every row, including the class-2 and class-4 $\zeta_3$ and $\omega^2$ terms, with the two-loop/one-loop normalization fixed by explicit prefactors rather than fitted. (vi) $d$-dimensional extension of the finite kinetic counterterm: 2004.14398 writes $S_{\bar\psi\psi}=\int i\bar\psi\slashed\partial\psi$; the code uses the chiral form $i\bar\psi\bar{\slashed\partial}P_R\psi$ (as in 2109.11042, 2303.09120, 2504.06080). The two differ in the unit insertion only at $O(\eps)$ ($-4+\eps(-10+4L)$ vs.\ $-4+\eps(-\frac{34}3+4L)$); the finite counterterm enters at $O(\eps^0)$, so both give the finite c.t.\ row $-\frac23(5+\xi)$ and $\kappa_2=0$ (computed in \texttt{calc/refM7}, \texttt{rint\_main.out}).
+
+\section{Reading}\label{sec:read}
+\paragraph{Anomaly-free theories \tagP\ (given the table).} $\sum_i d_{R_i}=0$ removes $\kappa_A$, and $\kappa_2=0$ for every $\xi$. The two-loop $d$-type coefficient at $(p,-p,0)$ is zero, for the same reason as in the abelian case (F2, F3): the finite kinetic counterterm $\frac{5+\xi}6C_2$ without a vertex partner. The F3 statement carries over (independently of the chiral or Dirac $d$-dimensional extension of $S_{\bar\psi\psi}$, check (vi)): with kinetic and vertex coefficients $c$, $c'$ of $C_2$-type, $\kappa_2=-\frac23(6(c-c')-5-\xi)$. For $C_A$-type finite fermion terms one has $\kappa_A\to\kappa_A+4c'_A$ for a vertex-only term, by the same counting (a vertex insertion is $3c'k_1$); 2004.14398 has $c'_A=0$. As in M5/F6, $K=\mathcal A$ is used for the $C_2$ structure. In an anomaly-free theory locality of the two-loop breaking follows from the QAP. For the abelian rows F6 holds; for the non-abelian $C_2$ part it is the same graphs with the same rows, so F6 carries over \tagP. The $q\neq0$ regions of classes 2--4 are not needed, since they come with $C_Ad_R$ only.
+
+\paragraph{The $C_Ad$ structure.} For an anomalous $R$ ($d_R\neq0$):
+\begin{enumerate}
+\item The one-loop ST identity for $AAc$ is broken by the anomaly. The QAP then gives a non-local two-loop breaking: the one-loop anomaly vertex inserted into one-loop gluon loops. These are exactly classes 2--4 and the $C_A$ part of class 1.
+\item The non-abelian ST identity has terms $\Gamma_{\rho^\mu cA^\nu}(q,p)\,\Gamma_{AA}(p)$. At two loops $\Gamma_{\rho cA}$ has graphs with a fermion triangle, colour $C_Ad_R$ and tensor $\veps^{\mu\nu pq}$, linear in $q$. So even with locality the special-point coefficient would not equal the breaking for this structure \tagC\ (not computed).
+\item $\kappa_A$ contains $L$, and its constant shifts by $3\delta k_1$ under a finite renormalization $g\to g(1+\delta\,aC_A)$ or the analogous field rescaling. It is therefore not an invariant ``two-loop anomaly coefficient''. The log is the running of $g^3Z_G^{3/2}$ multiplying the one-loop anomaly: Adler--Bardeen in the multiplicative sense (the anomaly in terms of bare $g_0^3A_0^3$ is one-loop) is consistent with the pole and log of the table. Whether the finite part is consistent with a one-loop-exact anomaly in a definite scheme was not tested \tagC.
+\end{enumerate}
+The physically relevant statement is the anomaly-free one. The answer to ``does F2 hold colour structure by colour structure?'' is: yes for $C_2$ (and any Casimir of an exchanged boson that commutes with $T^a$), no for $C_A$, where the special-point coefficient is non-local and not a breaking.
+
+\paragraph{Other gauge factors (e.g.\ $SU(3)^3$ in the Standard Model)}\label{sec:other} \tagP, given per-factor counterterms of abelian form (argued, not computed). A gauge boson of another factor $G'$ or of a $U(1)$ exchanged inside the loop has generators commuting with $T^a$. Its graphs are the abelian graphs with $Y^2\to C_2^{G'}$ (for $U(1)$: $Y_i^2$, $\xi\to\xi'$), and the counterterms are assumed to have the abelian form per factor ($-\xi'C_2'/\eps$ on lines and vertices, $\frac{5+\xi'}6C_2'$ kinetic, as in 2109.11042). 2004.14398 treats a simple group only; no cited paper prints the product-group counterterms. Given this input, the coefficient of $\sum_iC_2^{G'}(R_i)d^{abc}_{R_i}$ is F2's zero. Example: $SU(3)^3$ in the Standard Model, left-handed basis ($Q$: two triplets, $u^c,d^c$: antitriplets). There $\sum_iC_2^{SU(2)}d_i=\frac32d_3\neq0$ and $\sum_iY_i^2d_i=-\frac12d_3\neq0$ ($Y=Q-T_3$; both re-derived by the referee) while $\sum_id_i=0$, so these are the structures that actually test the zero in the Standard Model. Mixed $G\times U(1)$ functions ($BGG$) are not Bose-symmetric in all legs. They admit the local term $\veps BG\partial G$, so the special point does not isolate a breaking there. Not studied.
+
+\section{Five photons}\label{sec:five}
+\paragraph{The breaking vanishes where it is local \tagP.} The odd five-photon function $\propto\Tr\Y_R^5$ at one loop is UV-finite (degree $-1$). Its Ward-identity breaking $q_5\cdot\Gamma_5$ has mass dimension $0$ and four free photon indices. If the breaking is a local polynomial, the only $\gamma_5$-odd candidate is $c\,\veps^{\mu_1\mu_2\mu_3\mu_4}$, momentum-independent. Bose symmetry of the four remaining photons requires a momentum-independent term to be symmetric under every exchange of two of them, while $\veps$ is antisymmetric. Hence $c=0$. At one loop the BMHV breaking is the insertion of the local tree-level $\hat\Delta$, local by the quantum action principle, so the one-loop five-photon breaking is zero with no further assumption.
+
+\emph{Remark (not needed for the proof).} The same conclusion is visible at $q_5\to0$: the zero-momentum insertion on a line is $-\partial S/\partial\bar k$ plus the evanescent defect $-\hat k^2\bar\gamma/(k^2)^2$ (Track~H defect identity); the total-derivative part gives the four-photon odd function, which vanishes (Furry), and the defect graphs have degree $4-3-4+2=-1$, hence $O(\eps)$. (For three photons the same count gives degree $0$, the finite anomaly $\frac43$.) This addresses only the $q_5\to0$ limit; the locality + Bose argument above is the proof.
+
+\paragraph{Higher orders \tagP\ (where the breaking is local).} The locality + Bose argument does not depend on the loop order. It applies wherever the breaking is a local polynomial and the function is Bose-symmetric: in BMHV this is guaranteed by the QAP once the lower-order breaking is restored by counterterms, i.e.\ for anomaly-free charges $\Tr\Y^3=0$ (F2/F9). There the odd five-photon Ward identity holds without a five-photon counterterm. For anomalous charge assignments the higher-order breaking need not be local and the statement is not claimed. The only non-trivial five-photon question is the value of the finite function (prescription dependence at two loops, with a reading point inside a subdivergence). It was not computed. At two loops it needs pentagon-type integrals with four independent momenta, which the propagator-type machinery here does not cover.
+
+\section{Two odd traces}\label{sec:two}
+$\Tr\Y^3\Tr\Y^3$-type structures need two closed fermion loops connected by gauge bosons. For the three-photon function this first happens at three loops (two triangles joined by two photons; with $\Tr\Y^3=0$ only $\Tr\Y^5\Tr\Y$, $\Tr\Y^3\Tr\Y^3$ remain in anomalous charge choices). For four photons, $(\Tr\Y^5)^2$ first occurs at four loops (Paper~IV). The two-trace three-loop graphs are products of two $\veps$ tensors, with genuine three-loop topologies (including non-planar ones in the four-point case), and each trace has its own anomalous subgraph. The F9 code (\texttt{calc/trackM3}) handles one trace. Two independent $\gamma_5$'s need either two reading points (ambiguous, the source of the published $R$-dependence) or BMHV in both loops with $\veps\veps$ contracted in $d$ vs.\ 4 dimensions. Not attempted: out of reach within the 1-hour, 2-GB job limits.
+
+\section{Status and weak points}
+\begin{center}\small\begin{tabular}{p{0.62\textwidth}p{0.32\textwidth}}\toprule
+statement & status\\\midrule
+$\kappa_2=0$ for all $\xi$ (non-abelian $C_2$-weighted structure), rows $=$ F2 & \tagS, two codes (\texttt{trackM7}, \texttt{refM7}); \tagP\ via abelian map\\
+same zero for the Casimir of another gauge factor (e.g.\ SM $SU(2)$, $U(1)_Y$) & \tagP\ given per-factor counterterms of abelian form (not computed)\\
+$\kappa_A=\frac{17}3+4\zeta_3+\frac23\xi-\frac13\xi^2-(3+\xi)L$, class rows & \tagS, two codes; pole cancellation and RG log also checked analytically\\
+chiral vs.\ Dirac $d$-dim finite kinetic counterterm & same two-loop result, \tagS\ (\texttt{refM7})\\
+$f$-part $=0$ (Bose); class 3 $=0$ at $(p,-p,0)$ for every $\omega$ power (not an identity) & \tagS, two codes\\
+anomaly-free theories: $d$-type two-loop coefficient zero & \tagP\ given the table\\
+$\kappa_A$ is not a breaking coefficient (anomalous theory; $\Gamma_{\rho cA}$ $d$-part) & \tagC\ (argued, not computed)\\
+five-photon breaking zero at one loop & \tagP\ (QAP locality + dimension 0 + Bose)\\
+five-photon breaking zero at higher orders & \tagP\ where the breaking is local (lower orders restored, $\Tr\Y^3=0$); not claimed for anomalous charges\\
+value of the five-photon function; two odd traces; $C_A\dt$ at $q\neq0$ and $\Gamma_{\rho cA}$; class~3 and the $C_A$ sector at generic momenta & not done (open)\\\bottomrule
+\end{tabular}\end{center}
+Weak points. (1) Codes: resolved by the referee. The whole table, including the class-2 and class-4 $C_A$ constants ($\zeta_3$, $\omega^2$ terms), is reproduced by \texttt{calc/refM7} with a different integral engine (Forcer), colour treatment, $4/d$ split and normalization, at two kinematic images. (2) The special point only. For $C_A d$ no $q\neq0$ analysis was done, and by \S\ref{sec:read} the special point does not isolate a breaking there. (3) Within \texttt{calc/trackM7} the integral engine and the averaging are shared with Track~M; \texttt{calc/refM7} shares neither. (4) The counterterms are those of 2004.14398 as printed. Any $C_A$-type finite vertex term would shift $\kappa_A$ by $4c'_A$; the anomaly-free conclusion does not depend on it.
+\end{document}

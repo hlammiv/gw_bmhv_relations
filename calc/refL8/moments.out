@@ -1,0 +1,14 @@
+r = n identity check: PASS
+MC (1, 0, 0) MC=4.7461 exact=4.7547
+MC (0, 1, 0) MC=-1.2114 exact=-1.2154
+MC (2, 0, 0) MC=29.2323 exact=29.3059
+MC (1, 1, 0) MC=-7.4636 exact=-7.4913
+MC (0, 2, 0) MC=2.6270 exact=2.6361
+MC (1, 0, 1) MC=5.8733 exact=5.8809
+MC (3, 0, 0) MC=206.3485 exact=206.9008
+MC (1, 1, 1) MC=-11.3248 exact=-11.3570
+MC (0, 3, 0) MC=-6.2200 exact=-6.2446
+MC (2, 0, 1) MC=37.0963 exact=37.1557
+MC (0, 2, 1) MC=4.2731 exact=4.2870
+E[kPk] = Gkk*r/n
+E[(kPl)^2] = r*(Gkk*Gll*n - Gkk*Gll*r + Gkl**2*n*r + Gkl**2*n - 2*Gkl**2)/(n*(n - 1)*(n + 2))

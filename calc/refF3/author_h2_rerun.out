@@ -1,0 +1,55 @@
+1. xi closed form vs definition  [ <T1/T0> + d ln W/dT ] / n
+   max relative deviation 1.3e-07  OK;  small-T limit xi*(S+1/2w)/(-x(1-x)) = 1.00000000
+
+2. limits
+   (i) w=1e-4: weight/DR = 1.00000002,  <T1/T0>/(n/2T - x(1-x)khat^2) = 0.99999998  OK
+   (ii) khat=khat'=0: T1/T0 = -0.46195598,  -d ln coth^n/dT = -0.46195598  OK
+
+3. THE TEST:  d1 = m1 - m1_ref,  d2 = m2 - m2_ref  as functions of n  (k^2 = 1)
+   w/k^2 = 0.3
+      n=-0.40:  d1 = -0.059469  d1/n = +0.148672    d2 = +0.035930  d2/n = -0.089824
+      n=-0.20:  d1 = -0.029573  d1/n = +0.147864    d2 = +0.018264  d2/n = -0.091319
+      n=-0.10:  d1 = -0.014827  d1/n = +0.148268    d2 = +0.009238  d2/n = -0.092377
+      n=-0.05:  d1 = -0.007435  d1/n = +0.148693    d2 = +0.004650  d2/n = -0.093003
+      n=+0.05:  d1 = +0.007501  d1/n = +0.150024    d2 = -0.004724  d2/n = -0.094482
+      n=+0.10:  d1 = +0.015095  d1/n = +0.150948    d2 = -0.009535  d2/n = -0.095349
+      n=+0.20:  d1 = +0.030674  d1/n = +0.153368    d2 = -0.019475  d2/n = -0.097377
+      d1/n extrapolated to 0 from n<0: +0.14912, from n>0: +0.14910  ->  d1 = O(n)  OK
+      d2/n extrapolated to 0 from n<0: -0.09363, from n>0: -0.09361  ->  d2 = O(n)  OK
+   w/k^2 = 1.0
+      n=-0.40:  d1 = -0.117180  d1/n = +0.292949    d2 = +0.050413  d2/n = -0.126033
+      n=-0.20:  d1 = -0.065396  d1/n = +0.326979    d2 = +0.029618  d2/n = -0.148089
+      n=-0.10:  d1 = -0.034805  d1/n = +0.348047    d2 = +0.016096  d2/n = -0.160957
+      n=-0.05:  d1 = -0.017990  d1/n = +0.359805    d2 = +0.008398  d2/n = -0.167963
+      n=+0.05:  d1 = +0.019308  d1/n = +0.386151    d2 = -0.009166  d2/n = -0.183315
+      n=+0.10:  d1 = +0.040092  d1/n = +0.400919    d2 = -0.019175  d2/n = -0.191753
+      n=+0.20:  d1 = +0.086837  d1/n = +0.434183    d2 = -0.042084  d2/n = -0.210421
+      d1/n extrapolated to 0 from n<0: +0.37156, from n>0: +0.37138  ->  d1 = O(n)  OK
+      d2/n extrapolated to 0 from n<0: -0.17497, from n>0: -0.17488  ->  d2 = O(n)  OK
+   w/k^2 = 5.0
+      n=-0.40:  d1 = -0.284110  d1/n = +0.710275    d2 = +0.139598  d2/n = -0.348996
+      n=-0.20:  d1 = -0.176709  d1/n = +0.883546    d2 = +0.088095  d2/n = -0.440475
+      n=-0.10:  d1 = -0.099845  d1/n = +0.998453    d2 = +0.049982  d2/n = -0.499822
+      n=-0.05:  d1 = -0.053253  d1/n = +1.065069    d2 = +0.026693  d2/n = -0.533869
+      n=+0.05:  d1 = +0.061034  d1/n = +1.220671    d2 = -0.030628  d2/n = -0.612552
+      n=+0.10:  d1 = +0.131165  d1/n = +1.311652    d2 = -0.065809  d2/n = -0.658090
+      n=+0.20:  d1 = +0.305237  d1/n = +1.526186    d2 = -0.152866  d2/n = -0.764332
+      d1/n extrapolated to 0 from n<0: +1.13169, from n>0: +1.12969  ->  d1 = O(n)  OK
+      d2/n extrapolated to 0 from n<0: -0.56792, from n>0: -0.56701  ->  d2 = O(n)  OK
+   species: external zero modes with w_a=0.5, w_b=3, loop fermion w=1.2 (reference uses S + 1/4w_a + 1/4w_b: the tree exchange a-b)
+      d1/n -> +0.41505 (n<0), +0.41484 (n>0)  ->  pole multiplies the a-b tree exchange, universal dZ3  OK
+      d2/n -> -0.21008 (n<0), -0.20996 (n>0)  ->  pole multiplies the a-b tree exchange, universal dZ3  OK
+
+4. raw m1, m2 at n=-0.6 (no subtraction, long T grid) vs  ref + d;  and a second quadrature route
+   w=1.0: m1 raw -1.34950698  ref+d1 -1.34950649 (ref -1.189135);  m2 raw 1.45980967  ref+d2 1.45980916  OK
+   d1(n=-0.6,w=1): route A -0.1603719   route B -0.1603722  OK
+
+5. w -> infinity at fixed n = -0.5:  m1(w) and its slope in ln w  vs  -(1/3) Gamma(1-n/2)^2 = -0.27386
+   w=      10:  m1 = -1.656110
+   w=     100:  m1 = -2.134703   slope -0.20785
+   w=    1000:  m1 = -2.728703   slope -0.25797
+   w=   10000:  m1 = -3.350790   slope -0.27017
+   no finite limit: the closed loop is cut off by w;  slope -> OK
+
+ALL OK
+exit 0

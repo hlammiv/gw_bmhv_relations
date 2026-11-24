@@ -1,0 +1,20 @@
+    [Rb s1 full/NoneNone r_f0ab839f69bf n=2 depth=3 2.1s]
+    [Rb s1 red/None r_c9e69cdeb673 n=1 depth=4 0.8s]
+  Rb s1   x = (xi*(3*xi + 13)/48)*ep^-1 + ((69*xi**2 - 3*xi - 226)/2880)*ep^0 ; y = 0
+    [Rb s2 full/NoneNone r_d174aea82aaa n=2 depth=3 3.3s]
+  Rb s2   x = (xi*(xi + 5)/12)*ep^-1 + (-(60*L*xi**2 + 300*L*xi - 153*xi**2 - 769*xi - 308)/360)*ep^0 ; y = (-xi*(xi + 5)/3)*ep^0
+    [Rb s3 full/NoneNone r_2239b0d0aac0 n=2 depth=3 3.3s]
+    [Rb s3 red/None r_7247888dc613 n=1 depth=4 0.8s]
+  Rb s3   x = (xi*(3*xi + 13)/48)*ep^-1 + ((69*xi**2 - 3*xi - 226)/2880)*ep^0 ; y = 0
+    [Cr s1 full/NoneNone r_01e8120dc76a n=2 depth=3 3.1s]
+    [Cr s1 red/None r_d53aef051f60 n=1 depth=4 1.3s]
+  Cr s1   x = (-xi*(xi + 5)/12)*ep^-1 + ((23*xi**2 + 834*xi - 617)/2880)*ep^0 ; y = 0
+  Cr s2   x = (-(69*xi**2 + 462*xi + 749)/480)*ep^0 ; y = 0
+    [Cr s3 full/NoneNone r_0b12f82bcb55 n=2 depth=3 3.4s]
+    [Cr s3 red/None r_c74ef93145ac n=1 depth=4 0.8s]
+  Cr s3   x = (-xi*(xi + 5)/12)*ep^-1 + ((23*xi**2 + 834*xi - 617)/2880)*ep^0 ; y = 0
+    [cf Fmis/None r_a8cfa558893c n=1 depth=4 0.8s]
+  cf Fdef s1 x = (-(xi + 5)*(3*xi + 13)/144)*ep^0 ; y = 0
+  cf Fdef s3 x = (-(xi + 5)*(3*xi + 13)/144)*ep^0 ; y = 0
+  cf Fmis    x = (-xi*(xi + 5)/6)*ep^-1 + ((xi + 5)*(6*L*xi - 11*xi - 7)/36)*ep^0 ; y = (xi*(xi + 5)/3)*ep^0
+  TOTAL x[Y^4] = (-xi*(3*xi + 17)/24)*ep^-1 + (-(3*xi**2 + 519*xi + 4558)/1440)*ep^0 ; y = 0 ;  minus Paper II: 0

@@ -1,0 +1,65 @@
+=== ghost sector, C_A S2 (units a^2 C_A S2, ratio to tree)
+ kin 1: one-loop NDR cbarGc -L*xi/2 + xi/2 + xi/(2*ep) ; zetacc -L*xi/2 + xi/2 + xi/(2*ep)
+  [PASS] kin 1: one-loop NDR poles cbarGc = zetacc = xi/(2 eps)
+   cbarGc NDR  0
+   cbarGc BMHV -xi*(41*xi - 81)/1152 + xi*(5*xi - 9)/(96*ep)
+   zetacc NDR  0
+   zetacc BMHV -5*xi**2/108 + xi**2/(18*ep)
+  [PASS] kin 1: remainders free of L, zeta3, pi^2 (compositions 0, 0)
+   Delta_cbarGc = -xi*(41*xi - 81)/1152 ; Delta_zetacc = -5*xi**2/108 ; kappa = Delta_cbarGc - Delta_zetacc = xi*(37*xi + 243)/3456
+   BMHV poles: cbarGc xi*(5*xi - 9)/(96*ep) ; zetacc xi**2/(18*ep) ; NDR poles 0, 0
+ kin 2: one-loop NDR cbarGc -L*xi/2 + xi/4 + 3/4 + xi/(2*ep) ; zetacc -L*xi/2 + xi/4 + 3/4 + xi/(2*ep)
+  [PASS] kin 2: one-loop NDR poles cbarGc = zetacc = xi/(2 eps)
+   cbarGc NDR  L/2 - 29/24
+   cbarGc BMHV L/2 - (41*xi**2 - 81*xi + 2112)/1152 + xi*(5*xi - 9)/(96*ep)
+   zetacc NDR  L/2 - 5/6
+   zetacc BMHV L/2 - 5*(2*xi**2 + 63)/216 + xi**2/(18*ep)
+  [PASS] kin 2: remainders free of L, zeta3, pi^2 (compositions -5/8, -5/8)
+   Delta_cbarGc = -xi*(41*xi - 81)/1152 ; Delta_zetacc = -5*xi**2/108 ; kappa = Delta_cbarGc - Delta_zetacc = xi*(37*xi + 243)/3456
+   BMHV poles: cbarGc xi*(5*xi - 9)/(96*ep) ; zetacc xi**2/(18*ep) ; NDR poles 0, 0
+  [PASS] Delta_cbarGc kin1 = trackL3/refL3 xi(81-41xi)/1152
+  [PASS] Delta_zetacc kin1 = trackL3/refL3 -5xi^2/108
+  [PASS] Delta_cbarGc kin2 = kin1
+  [PASS] Delta_zetacc kin2 = kin1
+  [PASS] kappa from kin2 alone = xi(37xi+243)/3456
+  [PASS] BMHV and NDR poles identical in the two kinematics
+  [PASS] kin2 cbarGc NDR, BMHV = trackL3 cGc_q0 (full functions, other engine)
+  [PASS] kin2 zetacc NDR, BMHV = trackL3 zcc_q0 (full functions, other engine)
+=== fermion-gluon vertex, S2 parts (A gammabar^mu + B p^mu pslash/p^2; units a^2 x colour)
+ kin 1 one loop NDR: C2 A = -L*xi + xi + xi/ep, B = -2*xi ; CA A = L*(-xi/4 - 3/4) + xi/4 + 3/4 + (xi/4 + 3/4)/ep, B = xi/2 - 1/2
+  [PASS] kin 1: one-loop BMHV - NDR (finite) = z_psi on A[C2], 0 on A[CA], B[C2], B[CA]
+  [PASS] kin 1: one-loop NDR poles xi C2 + (3+xi)/4 C_A on A, none on B
+   C2S2 NDR  A = L - 7/4 - 1/(2*ep) ; B = 2
+   C2S2 BMHV A = L - (552*xi**2 + 471*xi + 36877)/10800 + (24*xi**2 - 3*xi - 1)/(180*ep) ; B = 2
+   C2S2 composition A: 0 ; B: 0
+  [PASS] kin 1 C2S2: A remainder free of L, zeta3, pi^2; B remainder = 0
+   C2S2 Delta_psiGpsi = -(552*xi**2 + 471*xi + 17977)/10800 ; BMHV poles (24*xi**2 - 3*xi - 1)/(180*ep) ; NDR poles -1/(2*ep)
+   CAS2 NDR  A = -L**2/4 + 11*L/12 - 221/144 - 5/(24*ep) + 1/(4*ep**2) ; B = 7/18 - L/3
+   CAS2 BMHV A = -L**2/4 + 37*L/24 - (2019*xi**2 - 5363*xi + 214744)/86400 + (33*xi**2 - 241*xi - 1072)/(1440*ep) + 1/(4*ep**2) ; B = 29/36 - L/3
+   CAS2 composition A: 5*L/8 - 5/8 ; B: 5/12
+  [PASS] kin 1 CAS2: A remainder free of L, zeta3, pi^2; B remainder = 0
+   CAS2 Delta_psiGpsi = -(2019*xi**2 - 5363*xi + 28144)/86400 ; BMHV poles (33*ep*xi**2 - 241*ep*xi - 1072*ep + 360)/(1440*ep**2) ; NDR poles -(5*ep - 6)/(24*ep**2)
+ kin 2 one loop NDR: C2 A = -L*xi + xi - 2 + xi/ep, B = 2 ; CA A = L*(-xi/4 - 3/4) - xi**2/4 - xi/2 + 13/4 + (xi/4 + 3/4)/ep, B = xi**2/4 + xi - 9/4
+  [PASS] kin 2: one-loop BMHV - NDR (finite) = z_psi on A[C2], 0 on A[CA], B[C2], B[CA]
+  [PASS] kin 2: one-loop NDR poles xi C2 + (3+xi)/4 C_A on A, none on B
+   C2S2 NDR  A = -L/3 + 41/36 - 1/(2*ep) ; B = 4*L/3 - 26/9
+   C2S2 BMHV A = -L/3 - (552*xi**2 + 471*xi - 12323)/10800 + (24*xi**2 - 3*xi - 1)/(180*ep) ; B = 4*L/3 - 41/9
+   C2S2 composition A: 5/3 ; B: -5/3
+  [PASS] kin 2 C2S2: A remainder free of L, zeta3, pi^2; B remainder = 0
+   C2S2 Delta_psiGpsi = -(552*xi**2 + 471*xi + 17977)/10800 ; BMHV poles (24*xi**2 - 3*xi - 1)/(180*ep) ; NDR poles -1/(2*ep)
+   CAS2 NDR  A = -L**2/4 + L*(2*xi**2 + 31)/12 - (40*xi**2 + 48*xi + 288*z3 + 669)/144 - 5/(24*ep) + 1/(4*ep**2) ; B = -L*(xi**2 + 9)/6 + (5*xi**2 + 6*xi + 36*z3 + 48)/18
+   CAS2 BMHV A = -L**2/4 + L*(4*xi**2 + 77)/24 - (44019*xi**2 + 23437*xi + 172800*z3 + 663544)/86400 + (33*xi**2 - 241*xi - 1072)/(1440*ep) + 1/(4*ep**2) ; B = -L*(xi**2 + 9)/6 + (35*xi**2 + 24*xi + 144*z3 + 327)/72
+   CAS2 composition A: 5*L/8 - 5*xi**2/24 - 65/24 ; B: 5*xi**2/24 + 15/8
+  [PASS] kin 2 CAS2: A remainder free of L, zeta3, pi^2; B remainder = 0
+   CAS2 Delta_psiGpsi = -(2019*xi**2 - 5363*xi + 28144)/86400 ; BMHV poles (33*ep*xi**2 - 241*ep*xi - 1072*ep + 360)/(1440*ep**2) ; NDR poles -(5*ep - 6)/(24*ep**2)
+  [PASS] Delta_psiGpsi[C2S2] kin1 = L3/refL3 -(552xi^2+471xi+17977)/10800
+  [PASS] Delta_psiGpsi[CAS2] kin1 = L3/refL3 -(2019xi^2-5363xi+28144)/86400
+  [PASS] Delta_psiGpsi[C2S2] kin2 = kin1
+  [PASS] C2S2 vertex poles (BMHV and NDR) identical in the two kinematics
+  [PASS] Delta_psiGpsi[CAS2] kin2 = kin1
+  [PASS] CAS2 vertex poles (BMHV and NDR) identical in the two kinematics
+=== K from the second kinematics (cbar(p)G(0)c(p) for z_g + z_G/2, psibar(p)G(p)psi(0) for the vertex)
+   K[C2S2] = -(471*xi**2 - 92*xi - 16779)/43200 (xi=1: 41/108) ; K[CAS2] = (519*xi**2 + 712*xi - 16231)/86400 (xi=1: -25/144) ; kappa = xi*(37*xi + 243)/3456 (xi=1: 35/432)
+  [PASS] K[C2S2] (kin2) = (16779+92xi-471xi^2)/43200
+  [PASS] K[CAS2] (kin2) = (519xi^2+712xi-16231)/86400
+=== summary: 28 checks, 0 failed

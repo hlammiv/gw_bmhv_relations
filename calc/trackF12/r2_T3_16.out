@@ -1,0 +1,4 @@
+T3 ray (triangle, n = 16), w = [4.0, -1.5, -1.5]
+RESULT T3 n=16 s=0.1   : leg 1: perp 6.2e-04, X/C = -2.993412 (res 1e-16), WI 3e-15;  leg 2: perp 6.2e-04, X/C = -2.998554 (res 1e-16), WI 7e-15;  leg 3: perp 3.3e-07, X/C = -2.998549 (res 1e-16), WI 1e-15;  [35s]
+RESULT T3 n=16 s=0.01  : leg 1: perp 6.3e-06, X/C = -2.999920 (res 1e-16), WI 2e-13;  leg 2: perp 6.3e-06, X/C = -2.999972 (res 2e-16), WI 5e-13;  leg 3: perp 1.4e-09, X/C = -2.999972 (res 3e-16), WI 1e-13;  [22s]
+RESULT T3 n=16 s=0.001 : leg 1: perp 6.3e-08, X/C = -2.999999 (res 2e-16), WI 1e-11;  leg 2: perp 6.3e-08, X/C = -3.000000 (res 2e-16), WI 3e-12;  leg 3: perp 1.4e-11, X/C = -3.000000 (res 2e-16), WI 4e-11;  [17s]

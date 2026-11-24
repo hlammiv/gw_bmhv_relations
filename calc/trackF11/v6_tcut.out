@@ -1,0 +1,18 @@
+  Z1 leg 3 contracted, leg 1 transverse: u_min =  -32.0: |tri A| = 4.874592e-04, |tri B| = 7.530452e-04 [0s]
+  Z1 leg 3 contracted, leg 1 transverse: u_min =  -24.0: |tri A| = 4.874592e-04, |tri B| = 7.530452e-04 [0s]
+  Z1 leg 3 contracted, leg 1 transverse: u_min =  -16.0: |tri A| = 4.874591e-04, |tri B| = 7.530451e-04 [0s]
+  Z1 leg 3 contracted, leg 1 transverse: u_min =  -12.0: |tri A| = 4.874576e-04, |tri B| = 7.530425e-04 [0s]
+    u_min  -24.0 vs -32: rel. change tri A 2.0e-11, tri B 2.2e-11
+    u_min  -16.0 vs -32: rel. change tri A 5.8e-08, tri B 6.6e-08
+    u_min  -12.0 vs -32: rel. change tri A 3.2e-06, tri B 3.6e-06
+PASS Z1 leg 3 contracted, leg 1 transverse: contact triangles independent of the small-T cutoff (u_min = -16 vs -32)  6.6e-08
+  Z2 leg 2 contracted, leg 1 transverse: u_min =  -32.0: |tri A| = 5.376044e-04, |tri B| = 4.874592e-04 [0s]
+  Z2 leg 2 contracted, leg 1 transverse: u_min =  -24.0: |tri A| = 5.376044e-04, |tri B| = 4.874592e-04 [0s]
+  Z2 leg 2 contracted, leg 1 transverse: u_min =  -16.0: |tri A| = 5.376044e-04, |tri B| = 4.874591e-04 [0s]
+  Z2 leg 2 contracted, leg 1 transverse: u_min =  -12.0: |tri A| = 5.376026e-04, |tri B| = 4.874576e-04 [0s]
+    u_min  -24.0 vs -32: rel. change tri A 2.0e-11, tri B 2.0e-11
+    u_min  -16.0 vs -32: rel. change tri A 6.1e-08, tri B 5.8e-08
+    u_min  -12.0 vs -32: rel. change tri A 3.3e-06, tri B 3.2e-06
+PASS Z2 leg 2 contracted, leg 1 transverse: contact triangles independent of the small-T cutoff (u_min = -16 vs -32)  6.1e-08
+
+FAILURES: none

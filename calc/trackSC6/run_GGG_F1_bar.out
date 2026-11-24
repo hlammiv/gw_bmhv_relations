@@ -1,0 +1,4 @@
+GGG F1 bar: 2 graphs (scaleless dropped); running 0..1
+  cached  g00 w=1 F,F,F | g03[1p] g14[-1p] g25[] f34[1k1] f45[1k1+-1p] f53[1k1+-1p]
+  cached  g01 w=1 F,F,F | g03[1p] g24[] g15[-1p] f34[1k1] f45[1k1] f53[1k1+-1p]
+complete

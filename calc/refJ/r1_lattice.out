@@ -1,0 +1,103 @@
+== (a) 2D U(1), sterile partner: d=2, L=8, Nc=1, charges (qR,qL)=(1,0), m=0.7
+  [PASS] covariance D[A'] = Ub^-1 D[A] Uf^-1: 1.306e-16
+  [PASS] GW (CKS GWgen, omega=Uf^-1): calD[A']^-1 - 1/m = Uf (calD[A]^-1 - 1/m) Ub: 1.102e-15
+  [CTRL-OK] control: same without the 1/m subtraction must fail (unless vector-like): 6.186e-01
+  [CTRL-OK] control: |Ub Uf - 1| (mass term not invariant; =0 would make everything trivial): 7.671e-01
+  [CTRL-OK] control: fermion rotation not matching the link transformation must fail: 9.464e-01
+  [PASS] CKS GW1: Ub^-1 calD[A] Uf^-1 = Q^-1 calD[A'], Q = 1 - calD[A'] X, X = (1-Uf Ub)/m: 4.976e-16
+  [PASS] CKS GW difference form: calD_w - calD' = calD' X calD_w: 6.755e-16
+  [PASS] exact deformed symmetry: chib cD[A] chi = (chib Ub Q^-1) cD[A'] (Uf chi): 3.281e-15
+  [CTRL-OK] control: undeformed transformation is not a symmetry: 1.420e+00
+  [PASS] Jacobian: W[A']-W[A] = -ln det Q + ln det(Ub Uf)  (mod 2 pi i): 6.453e-14
+  [PASS]                     = ln det(D[A']+m) - ln det(D[A]+m): 6.217e-14
+  [PASS] det D[A'] = det D[A] (massless lattice determinant invariant): 7.229e-15
+  [PASS] det(Ub Uf) = 1: 1.319e-15
+     W[A']-W[A] = -11.490171+0.000000j
+  [PASS] J_m = i m Tr[alpha_A g5 (D+m)^-1] vs central difference of W: 2.368e-09
+  [PASS] ... = i m^2 Tr[alpha_A g5 (m^2-D^2)^-1]: 2.120e-15
+     J_m = -0.578813+0.000000j
+     delta chibar: |num - note form (+i/m chib aA g5 cD)|/|num| = 1.84e+00;  |num - (-(i/m) chib cD aA g5)| = 7.89e-09;  |num - (-(i/m) chib aA g5 cD)| = 1.05e+00
+== (b) 2D U(1), partner with charge qL=3 (qR=1): d=2, L=8, Nc=1, charges (qR,qL)=(1,3), m=0.9
+  [PASS] covariance D[A'] = Ub^-1 D[A] Uf^-1: 1.774e-16
+  [PASS] GW (CKS GWgen, omega=Uf^-1): calD[A']^-1 - 1/m = Uf (calD[A]^-1 - 1/m) Ub: 6.636e-15
+  [CTRL-OK] control: same without the 1/m subtraction must fail (unless vector-like): 2.186e-01
+  [CTRL-OK] control: |Ub Uf - 1| (mass term not invariant; =0 would make everything trivial): 1.242e+00
+  [CTRL-OK] control: fermion rotation not matching the link transformation must fail: 1.436e+00
+  [PASS] CKS GW1: Ub^-1 calD[A] Uf^-1 = Q^-1 calD[A'], Q = 1 - calD[A'] X, X = (1-Uf Ub)/m: 1.321e-15
+  [PASS] CKS GW difference form: calD_w - calD' = calD' X calD_w: 1.541e-15
+  [PASS] exact deformed symmetry: chib cD[A] chi = (chib Ub Q^-1) cD[A'] (Uf chi): 8.663e-15
+  [CTRL-OK] control: undeformed transformation is not a symmetry: 1.886e+00
+  [PASS] Jacobian: W[A']-W[A] = -ln det Q + ln det(Ub Uf)  (mod 2 pi i): 5.493e-15
+  [PASS]                     = ln det(D[A']+m) - ln det(D[A]+m): 1.053e-14
+  [PASS] det D[A'] = det D[A] (massless lattice determinant invariant): 1.432e-14
+  [PASS] det(Ub Uf) = 1: 7.109e-16
+     W[A']-W[A] = -13.222612+0.000000j
+  [PASS] J_m = i m Tr[alpha_A g5 (D+m)^-1] vs central difference of W: 4.460e-07
+  [PASS] ... = i m^2 Tr[alpha_A g5 (m^2-D^2)^-1]: 5.003e-16
+     J_m = 9.189547-0.000000j
+     delta chibar: |num - note form (+i/m chib aA g5 cD)|/|num| = 1.31e+00;  |num - (-(i/m) chib cD aA g5)| = 1.13e-07;  |num - (-(i/m) chib aA g5 cD)| = 1.03e+00
+== (b') 2D U(1), vector-like qR=qL=2 (everything must be trivial): d=2, L=6, Nc=1, charges (qR,qL)=(2,2), m=0.9
+  [PASS] covariance D[A'] = Ub^-1 D[A] Uf^-1: 1.705e-16
+  [PASS] GW (CKS GWgen, omega=Uf^-1): calD[A']^-1 - 1/m = Uf (calD[A]^-1 - 1/m) Ub: 3.504e-15
+  [PASS] control: same without the 1/m subtraction must fail (unless vector-like): 3.503e-15
+  [PASS] control: |Ub Uf - 1| (mass term not invariant; =0 would make everything trivial): 5.523e-17
+  [CTRL-OK] control: fermion rotation not matching the link transformation must fail: 1.456e+00
+  [PASS] CKS GW1: Ub^-1 calD[A] Uf^-1 = Q^-1 calD[A'], Q = 1 - calD[A'] X, X = (1-Uf Ub)/m: 3.594e-16
+  [PASS] CKS GW difference form: calD_w - calD' = calD' X calD_w: 3.578e-16
+  [PASS] exact deformed symmetry: chib cD[A] chi = (chib Ub Q^-1) cD[A'] (Uf chi): 1.595e-15
+  [PASS] control: undeformed transformation is not a symmetry: 1.166e-15
+  [PASS] Jacobian: W[A']-W[A] = -ln det Q + ln det(Ub Uf)  (mod 2 pi i): 2.976e-14
+  [PASS]                     = ln det(D[A']+m) - ln det(D[A]+m): 2.855e-14
+  [PASS] det D[A'] = det D[A] (massless lattice determinant invariant): 1.070e-14
+  [PASS] det(Ub Uf) = 1: 1.443e-15
+     W[A']-W[A] = 0.000000-0.000000j
+  [PASS] J_m = 0 and dW/ds = 0 (vector-like): 1.243e-10
+     J_m = 0.000000+0.000000j
+== (c) 2D SU(2) doublet, sterile partner (qL=0 -> trivial links): d=2, L=6, Nc=2, charges (qR,qL)=(1,0), m=0.6
+  [PASS] covariance D[A'] = Ub^-1 D[A] Uf^-1: 3.069e-16
+  [PASS] GW (CKS GWgen, omega=Uf^-1): calD[A']^-1 - 1/m = Uf (calD[A]^-1 - 1/m) Ub: 6.245e-15
+  [CTRL-OK] control: same without the 1/m subtraction must fail (unless vector-like): 5.775e-01
+  [CTRL-OK] control: |Ub Uf - 1| (mass term not invariant; =0 would make everything trivial): 1.383e+00
+  [CTRL-OK] control: fermion rotation not matching the link transformation must fail: 1.376e+00
+  [PASS] CKS GW1: Ub^-1 calD[A] Uf^-1 = Q^-1 calD[A'], Q = 1 - calD[A'] X, X = (1-Uf Ub)/m: 1.046e-14
+  [PASS] CKS GW difference form: calD_w - calD' = calD' X calD_w: 7.017e-15
+  [PASS] exact deformed symmetry: chib cD[A] chi = (chib Ub Q^-1) cD[A'] (Uf chi): 3.211e-14
+  [CTRL-OK] control: undeformed transformation is not a symmetry: 1.040e+00
+  [PASS] Jacobian: W[A']-W[A] = -ln det Q + ln det(Ub Uf)  (mod 2 pi i): 4.447e-14
+  [PASS]                     = ln det(D[A']+m) - ln det(D[A]+m): 2.612e-14
+  [PASS] det D[A'] = det D[A] (massless lattice determinant invariant): 1.422e-14
+  [PASS] det(Ub Uf) = 1: 5.016e-15
+     W[A']-W[A] = -2.011113+0.000000j
+  [PASS] J_m = i m Tr[alpha_A g5 (D+m)^-1] vs central difference of W: 2.114e-07
+  [PASS] ... = i m^2 Tr[alpha_A g5 (m^2-D^2)^-1]: 5.660e-16
+     J_m = 7.659037-0.000000j
+     delta chibar: |num - note form (+i/m chib aA g5 cD)|/|num| = 1.25e+00;  |num - (-(i/m) chib cD aA g5)| = 3.10e-08;  |num - (-(i/m) chib aA g5 cD)| = 1.19e+00
+== (d) 4D U(1), sterile partner, 4^4: d=4, L=4, Nc=1, charges (qR,qL)=(1,0), m=0.8
+  [PASS] covariance D[A'] = Ub^-1 D[A] Uf^-1: 1.415e-16
+  [PASS] GW (CKS GWgen, omega=Uf^-1): calD[A']^-1 - 1/m = Uf (calD[A]^-1 - 1/m) Ub: 1.978e-15
+  [CTRL-OK] control: same without the 1/m subtraction must fail (unless vector-like): 4.452e-01
+  [CTRL-OK] control: |Ub Uf - 1| (mass term not invariant; =0 would make everything trivial): 7.525e-01
+  [CTRL-OK] control: fermion rotation not matching the link transformation must fail: 1.166e+00
+  [PASS] CKS GW1: Ub^-1 calD[A] Uf^-1 = Q^-1 calD[A'], Q = 1 - calD[A'] X, X = (1-Uf Ub)/m: 1.036e-15
+  [PASS] CKS GW difference form: calD_w - calD' = calD' X calD_w: 1.304e-15
+  [PASS] exact deformed symmetry: chib cD[A] chi = (chib Ub Q^-1) cD[A'] (Uf chi): 3.202e-15
+  [CTRL-OK] control: undeformed transformation is not a symmetry: 2.075e+00
+  [PASS] Jacobian: W[A']-W[A] = -ln det Q + ln det(Ub Uf)  (mod 2 pi i): 7.427e-13
+  [PASS]                     = ln det(D[A']+m) - ln det(D[A]+m): 1.080e-12
+  [PASS] det D[A'] = det D[A] (massless lattice determinant invariant): 1.137e-13
+  [PASS] det(Ub Uf) = 1: 3.775e-15
+     W[A']-W[A] = -68.651896+0.000000j
+  [PASS] J_m = i m Tr[alpha_A g5 (D+m)^-1] vs central difference of W: 1.417e-08
+  [PASS] ... = i m^2 Tr[alpha_A g5 (m^2-D^2)^-1]: 2.227e-15
+     J_m = -1.754261-0.000000j
+== (e) negative controls on the operator: Wilson term, and the overlap built from a chirally coupled Wilson kernel (2D U(1), sterile)
+  [CTRL-OK] control: PV solution of a non-covariant operator (Wilson term with the R links) violates the gauge GW relation: 8.270e-01
+  [CTRL-OK] control: overlap from chirally coupled Wilson kernel (Wilson term with the R links): gauge GW relation violated: 7.867e-01
+  [PASS]          (its V is unitary: |V^dag V - 1|): 2.090e-14
+  [CTRL-OK]          determinant of that overlap is not gauge invariant either: |dW|: 7.232e+00
+  [CTRL-OK] control: PV solution of a non-covariant operator (Wilson term with free links) violates the gauge GW relation: 8.955e-01
+  [CTRL-OK] control: overlap from chirally coupled Wilson kernel (Wilson term with free links): gauge GW relation violated: 7.440e-01
+  [PASS]          (its V is unitary: |V^dag V - 1|): 1.292e-14
+  [CTRL-OK]          determinant of that overlap is not gauge invariant either: |dW|: 4.348e+00
+  [PASS] reference: vector-like overlap is covariant under the vector transformation: 3.006e-14
+ALL AS EXPECTED

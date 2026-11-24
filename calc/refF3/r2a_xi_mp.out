@@ -1,0 +1,3 @@
+xi closed form vs (tau + dlnW/dT)/n, 40 random points incl. species w_a != w_b != w_l: max rel dev 3.13e-35
+double-precision stable forms (xi, tau) vs mpmath: max abs dev x T 1.4e-15
+OK

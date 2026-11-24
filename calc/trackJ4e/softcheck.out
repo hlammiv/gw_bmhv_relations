@@ -1,0 +1,16 @@
+soft factor S (bare, unit current): x = (-I*xi)*ep^-1 + (I*(6*L*xi - 11*xi - 7)/6)*ep^0 + (I*(-9*L**2*xi + 33*L*xi + 21*L + 9*xi*z2 - 70*xi - 38)/18)*ep^1 ; y = (2*I*xi)*ep^0 + (-2*I*xi*(L - 2))*ep^1
+   its pole: x -I*xi  (J4d mechanism: -i xi; here x-projection of the unit-current graph)
+soft factor S_R (Pi_R dressed): x = (-I*(24*xi**2 - 3*xi - 1)/180)*ep^-1 + (-I*(10800*L - 552*xi**2 - 471*xi - 23377)/10800)*ep^0 ; y = (-2*I)*ep^0
+H_eff(dressed, Mathematica) = (I*(3*xi**2 + 4*xi + 153)/720)*ep^-1 + (I*(471*xi**2 - 92*xi + 1221)/43200)*ep^0 + (-I*(5933*xi**2 + 9884*xi + 192183)/288000)*ep^1
+   [H_eff]_{<=0} - i x^(2) (Forcer x^(2)) = 0
+H_eff(bare) - i c_f^(1) = (-I*z2*(xi + 5)/12)*ep^2
+==== R_i s2
+  soft (here) x = (xi*(3*xi**2 + 4*xi + 153)/720)*ep^-2 + (-(180*L*xi**3 + 240*L*xi**2 + 9180*L*xi - 801*xi**3 - 558*xi**2 - 18331*xi - 10710)/43200)*ep^-1 + (-(-5400*L**2*xi**3 - 7200*L**2*xi**2 - 275400*L**2*xi + 48060*L*xi**3 + 33480*L*xi**2 + 1099860*L*xi + 642600*L + 5400*xi**3*z2 - 40413*xi**3 + 7200*xi**2*z2 - 12694*xi**2 + 275400*xi*z2 - 570623*xi - 1248270)/2592000)*ep^0 ;  y = (-xi*(3*xi**2 + 4*xi + 153)/360)*ep^-1 + (xi*(180*L*xi**2 + 240*L*xi + 9180*L - 831*xi**2 - 388*xi - 19581)/21600)*ep^0
+  soft (here) - soft (J4d):  x 0 ;  y 0
+  soft + T2:  x = -xi*(5933*xi**2 + 9884*xi + 192183)/288000 ;  y = 0
+  soft + T2 through ep^1 (not truncated): (-xi*(5933*xi**2 + 9884*xi + 192183)/288000)*ep^0 + ((5933*xi**2 + 9884*xi + 192183)*(6*L*xi - 11*xi - 7)/1728000)*ep^1
+==== R_o s2
+  soft (here) x = ((xi + 5)*(24*xi**2 - 3*xi - 1)/1080)*ep^-1 + ((xi + 5)*(10800*L - 552*xi**2 - 471*xi - 23377)/64800)*ep^0 ;  y = ((xi + 5)/3)*ep^0
+  soft (here) - soft (J4d):  x 0 ;  y 0
+  soft + T1:  x = 0 ;  y = 0
+  soft + T1 through ep^1 (not truncated): (-z2*(xi + 5)*(24*xi**2 - 3*xi - 1)/2160)*ep^1

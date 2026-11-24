@@ -1,0 +1,13 @@
+one-loop SE units a C_A: L*(3/4 - xi/4) - 1 + (xi/4 - 3/4)/ep
+one-loop Z units a C_A: -L*xi/2 + xi/2 + xi/(2*ep)
+one-loop A units a C_A: -L*xi/8 + xi/(8*ep)
+one-loop B units a C_A: -3*L*xi/8 + xi/2 + 3*xi/(8*ep)
+one-loop cbarGc total: xi/2 /eps (expect xi/2)
+two-loop NDR SE : L**2/4 - 13*L/12 + 95/48 + 5/(24*ep) - 1/(4*ep**2)
+two-loop NDR Z : 0
+two-loop NDR A : 0
+two-loop NDR B : 0
+two-loop BMHV SE : L**2/4 - 41*L/24 - 7*xi**2/384 + 11495/3456 + (xi**2/32 + 175/288)/ep - 1/(4*ep**2)
+two-loop BMHV Z : -5*xi**2/108 + xi**2/(18*ep)
+two-loop BMHV A : -7*xi**2/768 - 17*xi/6912 + (xi**2/64 - xi/576)/ep
+two-loop BMHV B : -61*xi**2/2304 + 503*xi/6912 + (7*xi**2/192 - 53*xi/576)/ep

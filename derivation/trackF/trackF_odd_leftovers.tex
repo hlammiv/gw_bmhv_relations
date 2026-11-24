@@ -1,0 +1,237 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx,amsmath,amssymb,slashed,geometry,hyperref,booktabs,enumitem}
+\geometry{margin=1in}
+\newcommand{\sla}[1]{\slashed{#1}}
+\newcommand{\kh}{\hat k}
+\newcommand{\Kh}{\hat K}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\gf}{\gamma_5}
+\newcommand{\Str}{\mathrm{Str}}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\GPT}{\Gamma_{\rm PT}}
+\newcommand{\tP}{\textbf{[P]}}
+\newcommand{\tS}{\textbf{[S]}}
+\newcommand{\tC}{\textbf{[C]}}
+\newcommand{\code}[1]{\texttt{#1}}
+\title{Track F10: leftovers of the $\gf$-odd sector of theory B (J1)\\
+bulk-leg Ward identities of the box, the $\Kh=0$ triangle with bulk legs,\\ internal bulk legs at $n\to0$, and $n\le1$ profile averages}
+\date{\today}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Tags.} \tP\ proved in the text; \tS\ computed by a script in \texttt{calc/trackF10/} (each exits non-zero on failure; \texttt{run\_all.sh}); \tC\ argued or conjectured, not checked here. ``Prev'' quotes earlier notes: F4 = \texttt{trackF\_odd.tex}, F5 = \texttt{trackF\_khat0.tex}, F6 = \texttt{trackF\_nonabelian.tex}, F7 = \texttt{trackF\_twoloop\_odd.tex}.
+Conventions and normalization are those of F4--F6: Euclidean, hermitian $\gamma$'s, $\tr[\gf\gamma_\mu\gamma_\nu\gamma_\rho\gamma_\sigma]=4\epsilon_{\mu\nu\rho\sigma}$, $C=i/12\pi^2$ per leg for the Bose-symmetric triangle; only ratios are claimed.
+Refereed (report \texttt{referee\_report\_odd\_leftovers.md}, independent code \texttt{calc/refF12/}); this version contains the revisions it asked for (Sec.~\ref{sec:rev}). The code reuses the Dirac traces, the simplex rules and the all-4D-polarization amplitudes of \texttt{calc/trackF6na/tf6\_common.py}; the transverse-vertex part is new.
+
+\section*{Summary}
+\begin{enumerate}[nosep]
+\item \textbf{(a) Bulk-leg Ward identities of the odd box} \tP\tS. For a bulk leg the Ward identity contracts the 4D vertex $\gamma^\mu E(\kh)$ with $k_\mu$ and the transverse vertex $c_aE(\kh)$ with $\kh_a$. F6 checked only legs with $\kh=0$, where the transverse vertex is absent. Here the amplitudes with transverse polarizations are computed from the supertraces with $c_a$ insertions (a new numerical Wick evaluator, checked against explicit Fock matrices to $10^{-15}$), \emph{not} from the commutator identity. The colour-ordered identity
+\[
+k_{1\mu}A^{\mu p_2p_3p_4}+\kh_{1a}A^{ap_2p_3p_4}=-i\big[A_3(2,3,4{\oplus}1)-A_3(1{\oplus}2,3,4)\big]
+\]
+holds for the abelian box with one bulk leg, with two bulk legs (adjacent and opposite, oblique $\kh$'s), and with four bulk legs, for 4D and for transverse polarizations $p_i$ of the other legs. The residuals are at the quadrature level and fall with the quadrature order (Table~\ref{tab:box}). The term $\kh\!\cdot\!U$ is of the same size as $k\!\cdot\!A$.
+\item \textbf{(b) The $\Kh=0$ triangle with bulk legs and unequal $\omega_i$} \tS\ (mechanism \tC). With $\kh_i\neq0$, $\sum\kh_i=0$ the triangle is not regulated, and it is defined by the same proper-time order as at $\kh=0$ (Feynman parameters before $T$). All statements in (b) hold \emph{in this proper-time prescription}; ray limits towards $\Kh=0$ would give $\GPT+L(w)$ instead (F5). Its full Ward-identity operator is
+\[
+D_j\equiv k_j\!\cdot\!\Gamma+\kh_j\!\cdot\!U_j=C\,\epsilon k_lk_m\qquad\text{on every leg},
+\]
+independent of $\omega$ and of the $\kh_i$, to $7\times10^{-10}$ (two bulk legs, three bulk legs; $\omega=0.5,1,2$; $|\kh|=0.4,1,2$; referee's code: $7.6\times10^{-8}$ collinear, $7.4\times10^{-6}$ planar, limited by its small-$T$ cutoff). The amplitude itself and the separate pieces depend on both ($k\!\cdot\!\Gamma=0.61\,C$ on a bulk leg at $|\kh|=1$, $\omega=1$). So the boundary term is $\omega$-independent, the defect of a species sum is $(\sum Y^3)\,C\,\epsilon kk$, and it vanishes for anomaly-free charges with unequal $\omega_i$ although the amplitude sum does not. The F4 statement (Sec.~5 item~4) is thereby computed.
+\item \textbf{(c) Internal bulk legs at $n\to0$} \tP\tS\tC.
+ (i) A triangle with exactly one internal bulk leg is always a bridge (one-particle reducible). At every $\kh$ it obeys $K_M\Gamma^M=0$ on the bulk leg and $k\!\cdot\!\Gamma=0$ on the 4D legs \tS, so the bulk gauge parameter drops out. Folded over $d^n\kh$, the 4D-polarized part tends to $\GPT+L$, i.e.\ the distribution $(3,0,0)\,C$, with $O(n)$ corrections \tS. In an exchange between two triangles the transverse polarizations contribute $U_1U_2=(k\!\cdot\!\Gamma_1)(k\!\cdot\!\Gamma_2)/\kh^2$ \tP\ (a corollary of the bulk Ward identity). Its continued $d^n\kh$ integral is $-(k\!\cdot\!\Gamma_1)(k\!\cdot\!\Gamma_2)/k^4$, which completes the 4D transverse projector, \emph{plus a nonlocal term} $\propto(\sum Y^3)^2(k_1^2+k_2^2+k_3^2)/(\omega^2k^2)$ $\times\,1/n$ from the $\kh^2\ln\kh^2$ term of the triangle \tS. This is a divergence of the $n\to0$ limit from the transverse infrared ($\kh\to0$), not an ultraviolet pole; its reading is \tC.
+ For anomaly-free charges with unequal $\omega_i$ both are absent and the exchange is $O(n)$ \tS.
+ (ii) In one-particle-irreducible graphs a triangle has at least two internal bulk legs. Then $L$ enters with weights $w_i=\mathbb E_n[\kh_i\!\cdot\!\Kh/\Kh^2]$ that are \emph{non-polynomial functions of the 4D virtualities}: for bare propagators $w_1\to ab[\ln(b/a)-(b-a)/b]/(b-a)^2$ at $n\to0$ ($a=k_1^2$, $b=k_2^2$) \tP\ for the weights, \tC\ for their use in a graph. All of this is $\propto\sum Y^3$ and drops out for anomaly-free charges at $n=0$.
+\item \textbf{(d) $n\le1$ profile averages} \tP\tS\tC. At $n=1$ the average $\mathbb E[w_i]$ is conditionally convergent: regulators even in $\Kh$ give $\rho_i=\epsilon_i^2/\sum\epsilon_j^2$, a skew regulator gives $\rho_1-p_K(0)\,\mathbb E|\eta|\ln a$ \tS. In dimensional continuation the odd term vanishes identically, so $\rho_i$ is the continuation of the $n>1$ result \tP. For the true amplitude at $n=1$ (collinear $\kh_i$) the part of the remainder that is even in $\Kh$ is bounded uniformly towards $\Kh=0$, and its Gauss--Hermite average vanishes with $\epsilon$ \tS. For $0<n<1$ nothing beyond the continuation argument is computed.
+\end{enumerate}
+
+\section{Transverse-vertex supertraces}\label{sec:fac}
+\paragraph{What is needed.} A bulk photon $K=(k,\kh)$ couples through $V^\mu=\gamma^\mu E(\kh)$ and $V^a=c_aE(\kh)$, $c_a=\psi_a^\dagger-\psi_a$, and $k_\mu V^\mu+\kh_aV^a=-i(DE-ED)$ \textsf{[Prev: F4, F6]}. The odd part of a loop is $\frac12\tr_4[\gf\cdots]\,\Str[(-1)^F\cdots]$. With $v$ transversely polarized legs and a set $S$ of propagators contributing $\DD$, the transverse factor is
+\begin{equation}
+m_0P=\Str\Big[(-1)^F\prod_{i=1}^Nc_{a_i}^{v_i}E(\kh_i)\,\DD^{[i\in S]}e^{-t_iH}\Big],\qquad v+|S|\ \text{even}. \label{eq:fac}
+\end{equation}
+F5 and F6 derived closed forms for $v=0$. For $v\ge1$ no closed form is derived here. The factors are evaluated numerically, for any $N$, any number of directions and any $(v,S)$, as follows \tP.
+\begin{enumerate}[nosep]
+\item $\DD=\sum_b\DD_b$ is expanded over directions. The supertrace of a product of operators that are homogeneous in each direction factorizes over directions, with the Koszul sign that sorts the odd operators ($c_a$, $\DD_b$) by direction. Each direction must contain an even number of odd operators.
+\item One direction: $\DD=\sqrt{2\omega}(\psi^\dagger a+\psi a^\dagger)$ and $c$ flip the form degree, so there are two fermion paths. On a path each $\DD$ is $\sqrt{2\omega}\,a$ or $\sqrt{2\omega}\,a^\dagger$, each $c$ is $\pm1$, and each $e^{-t_iH}$ gives $u_i^{N_B}$ times $u_i^{f_i}$, $u_i=e^{-2\omega t_i}$.
+\item The boson trace is a displaced thermal trace, evaluated by Wick's theorem. With $Q=\prod u_i$ and ${\rm cyc}(p\to q)$ the product of the $u$'s on the cyclic arc from slot $p$ to slot $q$:
+\begin{gather*}
+\langle a_pa_q^\dagger\rangle=\frac{{\rm cyc}(p\to q)}{1-Q},\\
+\langle a_p\rangle=\frac{i}{\sqrt{2\omega}}\,\frac{\Kh-\sum_j\kh_j[1-{\rm cyc}(p\to j)]}{1-Q},\\
+\langle a_q^\dagger\rangle=\frac{i}{\sqrt{2\omega}}\,\frac{\Kh-\sum_i\kh_i[1-{\rm cyc}(i\to q)]}{1-Q},
+\end{gather*}
+with ${\rm cyc}(p\to p)=Q$ in $\langle a_p\rangle$ and $1$ in $\langle a_q^\dagger\rangle$ (components along the direction considered). The $E$-only factor is $m_0=\exp[-\Kh^2(1+Q)/(4\omega(1-Q))+\sum_{i<j}(\kh_i\!\cdot\!\kh_j/2\omega)(1-{\rm cyc}(i\to j))(1-{\rm cyc}(j\to i))/(1-Q)]$, which reproduces F5.
+\end{enumerate}
+\paragraph{Checks} \tS\ (\code{u0\_factors.py}).
+\begin{itemize}[nosep]
+\item Explicit truncated Fock matrices (the Jordan--Wigner matrices of \texttt{calc/trackF4}), $n=1$ and $n=2$ with oblique $\kh$'s, $N=3,4$, generic and $\Kh=0$ configurations, all assignments of up to two $c$'s and all $\DD$ sets ($28+28+88+88+76+76$ cases, and random subsets of 70 and 60 of the $1296$-dimensional $n=2$, $N=4$ cases, the latter with three and four $c$'s): maximal deviation $3.3\times10^{-16}$ (absolute, values $O(1)$).
+\item The $v=0$ factors equal the stabilized Gram forms of \texttt{tf6\_gram.py} ($N=3,4$, three directions, generic and $\Kh=0$): $1.8\times10^{-14}$ (relative).
+\item One insertion: $R_a=-2i\kh_aS'/\kh^2$ (F4). Contracted with $\kh_1$, the $c$-vertex factors equal $-i\,\Str[(\DD E_1-E_1\DD)\cdots]$ built from the $v=0$ factors ($N=3,4$): $6.7\times10^{-16}$.
+\item Contractions with the $\kh$'s are the same in $d=2$ and in a rotated $d=3$ embedding (Gram-only, $1.6\times10^{-15}$). The trace $\sum_ac_a\cdots c_a$ does depend on the number of directions, as $W^{cc}$ in F7; it does not occur at one loop with external legs.
+\end{itemize}
+\paragraph{Numerical stability.} The two fermion paths cancel their $\kh$-independent Wick terms. In the amplitudes used here ($\kh=O(1)$) the loss is harmless: for $\Kh\neq0$ the weight $m_0\simeq e^{-\Kh^2/4\omega^2T}$ removes small $T$, and at $\Kh=0$ only the $(v,|S|)=(1,1)$ factor is needed, whose rounding error after the measure is at machine precision. At $\Kh=0$ the Gram coefficients up to $T^{-2}$ in front of $\Kh$-dependent entries make the result sensitive to a rounding residue of $\Kh$; the code sets $|\Kh|\le10^{-12}\max|\kh_i|$ to exactly zero (Sec.~\ref{sec:k0}). The scaling region $\kh\to0$ at $\Kh\ne0$ (ray limits with $v\ge1$) would need the analytic stabilization of F6 and is not done.
+
+\section{(a) Bulk-leg Ward identities of the box}\label{sec:box}
+\paragraph{Identity} \tP. With $A(p_1\cdots p_N)=\int\frac{d^4\ell}{(2\pi)^4}\frac12\tr_4[\gf\cdots]\Str[(-1)^FV_1^{p_1}G(\ell+r_1)\cdots V_N^{p_N}G(\ell+r_N)]$, inserting $K_{1M}V_1^M=-i[D(\ell+r_N)E_1-E_1D(\ell+r_1)]$ and using $GD=1$ gives
+\begin{equation}
+k_{1\mu}A^{\mu p_2\cdots p_N}+\kh_{1a}A^{ap_2\cdots p_N}=-i\big[A_{N-1}(2,\dots,N{\oplus}1)-A_{N-1}(1{\oplus}2,\dots,N)\big], \label{eq:wi}
+\end{equation}
+where the merged leg carries $E(\kh_i+\kh_j)$ and the polarization of the surviving vertex ($c_bE_2E_1$ is again a transverse vertex). Moving $\gf(-1)^F$ through an odd number of vertex--propagator factors gives the relative sign, as in F6 eq.~(cowi). Every $VG$ commutes with $\gf(-1)^F$, so $A$ is cyclic and \eqref{eq:wi} holds on every leg. For $\Kh\neq0$ all amplitudes converge absolutely and the identity is exact. F6 stated this and checked legs with $\kh_1=0$ only.
+\paragraph{Computation} \tS\ (\code{u1\_box\_wi.py}). The box and the contact triangles are evaluated in proper time as in F6, with the factors of Sec.~\ref{sec:fac} for the transversely polarized legs. For $v\ge1$ the number of $\gamma$'s is $(N-v)+(N-|S|)$, so the box has six-$\gamma$ and four-$\gamma$ terms only and no $C_4$-type term. 4D momenta as in F6 q2; $\omega=1$; box quadrature orders 6 and 8; log-$T$ step $0.1$ (step $0.05$ changes B1 by $1.6\times10^{-14}$).
+\begin{table}[h]\centering\footnotesize
+\caption{\label{tab:box}Ward identity \eqref{eq:wi} for the abelian colour-ordered odd box. ``dev'' is $\max|{\rm lhs}-{\rm rhs}|$ divided by the largest of $|k\!\cdot\!A|$, $|\kh\!\cdot\!U|$, $|{\rm contact}|$ (or by $|k||A|$ when all three vanish), at box quadrature orders 6 and 8. Polarizations: 4 = four-dimensional, $\hat a$ = transverse direction $a$, $K$ = the contracted leg.}
+\begin{tabular}{@{}llcccc@{}}\toprule
+configuration & contracted leg; other polarizations & dev (6) & dev (8) & $|k\!\cdot\!A|$ & $|\kh\!\cdot\!U|$\\\midrule
+B1 & leg 1 (bulk); $(K,4,4,4)$ & $6.4\times10^{-7}$ & $1.0\times10^{-8}$ & $6.1\times10^{-3}$ & $7.7\times10^{-3}$\\
+B1 & leg 2 ($\kh=0$); $(\hat0,K,4,4)$ & $1.9\times10^{-11}$ & $2.6\times10^{-15}$ & $4.7\times10^{-3}$ & 0\\
+B1 & leg 3 ($\kh=0$); $(\hat0,4,K,4)$ & $1.8\times10^{-11}$ & $3.1\times10^{-15}$ & $3.6\times10^{-3}$ & 0\\
+B1 & leg 4 ($\kh=0$); $(\hat0,4,4,K)$ & $1.8\times10^{-11}$ & $2.8\times10^{-15}$ & $4.6\times10^{-3}$ & 0\\
+B2 & leg 1 (bulk); $(K,4,4,4)$ & $1.1\times10^{-6}$ & $3.5\times10^{-8}$ & $2.8\times10^{-3}$ & $3.8\times10^{-3}$\\
+B2 & leg 2 (bulk); $(4,K,4,4)$ & $9.2\times10^{-7}$ & $3.1\times10^{-8}$ & $2.4\times10^{-3}$ & $2.8\times10^{-3}$\\
+B2 & leg 1 (bulk); $(K,\hat0,4,4)$ & $3.8\times10^{-6}$ & $2.1\times10^{-7}$ & $1.2\times10^{-3}$ & $1.9\times10^{-4}$\\
+B2 & leg 1 (bulk); $(K,\hat1,4,4)$ & $8.7\times10^{-7}$ & $4.9\times10^{-8}$ & $2.1\times10^{-3}$ & $6.6\times10^{-5}$\\
+B2 & leg 3 ($\kh=0$); $(\hat0,\hat1,K,4)$ & $2.1\times10^{-16}$ & $1.7\times10^{-16}$ & $5.5\times10^{-21}$ & 0\\
+B3 & leg 1 (bulk); $(K,4,4,4)$ & $1.3\times10^{-6}$ & $7.5\times10^{-8}$ & $5.3\times10^{-3}$ & $3.8\times10^{-3}$\\
+B3 & leg 1 (bulk); $(K,4,\hat1,4)$ & $5.2\times10^{-6}$ & $3.3\times10^{-7}$ & $2.2\times10^{-3}$ & $2.4\times10^{-5}$\\
+B3 & leg 3 (bulk); $(\hat0,4,K,4)$ & $5.9\times10^{-6}$ & $3.8\times10^{-7}$ & $1.1\times10^{-3}$ & $1.6\times10^{-5}$\\
+B4 & leg 1 (bulk); $(K,4,4,4)$ & $1.0\times10^{-5}$ & $8.3\times10^{-7}$ & $2.4\times10^{-3}$ & $1.4\times10^{-3}$\\
+B4 & leg 2 (bulk); $(4,K,4,\hat2)$ & $1.3\times10^{-5}$ & $1.2\times10^{-6}$ & $9.7\times10^{-4}$ & $3.5\times10^{-5}$\\
+\bottomrule\end{tabular}\end{table}
+
+\noindent B1: $\kh_1=0.9$. B2: $\kh_1=(0.8,0.3)$, $\kh_2=(-0.2,0.7)$. B3: the same on legs 1 and 3. B4: four oblique $\kh$'s in three directions.
+What the rows test: (i) rows with a contracted bulk leg test the $c$-vertex amplitudes against the 4D-polarized box and the contact triangles; $|\kh\!\cdot\!U|$ is as large as $|k\!\cdot\!A|$, so the cancellation is not marginal. (ii) Rows with a contracted 4D leg and a transversely polarized bulk leg test the transverse amplitudes among themselves (box against triangles with a transverse vertex). (iii) Rows with two transverse polarizations test the $v=2$ factors, including the graded sign between directions.
+Rows with a contracted bulk leg are limited by the Feynman-parameter quadrature (the identity holds only after the $x$ and $T$ integrals) and improve by a factor $10$--$60$ from order 6 to order 8. In the rows with a contracted bulk leg and a second, transversely polarized leg, $|\kh\!\cdot\!U|$ (the $v=2$ amplitude) is only $1$--$15\%$ of $|k\!\cdot\!A|$, so these rows test the $v=2$ amplitudes to about $10^{-5}$ relative, not $10^{-7}$. Rows with a contracted $\kh=0$ leg of a transversely polarized box converge much faster and reach $10^{-15}$.
+\paragraph{Remarks.} (1) Non-abelian: the transverse operators carry no colour, so the colour-ordered identity \eqref{eq:wi} with the colour factors of F6 Sec.~1 is the Slavnov--Taylor identity of the fermion loop on bulk legs; nothing further needs computing \tP. (2) One bulk leg: $U^a\parallel\kh^a$, so $U^a=(\kh^a/\kh^2)\,[\text{contact}-k_1\!\cdot\!A]$ is the box-level inflow current, as $U^a=-(\kh^a/\kh^2)k\!\cdot\!\Gamma$ for the triangle. (3) Not done: ray limits $\kh\to0$ of the transversely polarized box (they need the stabilized factors), and the pentagon.
+
+\section{(b) The $\Kh=0$ triangle with bulk legs and unequal $\omega_i$}\label{sec:k0}
+\paragraph{Setting.} Legs carry $\kh_i\neq0$ with $\sum_i\kh_i=0$: two bulk legs $(\kh,-\kh,0)$, or three. The transverse weight is then the flat one, $m_0\to1$ as $T\to0$, and the triangle is not regulated (F4, F5). As at $\kh=0$ it is defined by the proper-time order: Feynman parameters before $T$; the pointwise $1/T$ term has the 4D coefficient, whose $x$ integral vanishes, and $m_0-1=O(T)$ makes the rest integrable. F4 Sec.~5 item~4 argued that a Ward-identity defect can only come from the $T\to0$ boundary, where the weight is $\omega$-independent, so that the defect is $\propto\sum Y^3$. F4's support was the $\omega$ scaling of the factors; the triangle was not computed.
+\paragraph{Result} \tS\ (\code{u2\_khat0.py}). Define $D_j=k_j\!\cdot\!\Gamma+\kh_j\!\cdot\!U_j$ (sum of both orientations). The contact terms are odd two-point functions, which vanish identically ($\epsilon$ with one independent momentum; $\tr[\gf\gamma\gamma]=0$). Then
+\begin{equation}
+D_j=C\,\epsilon^{\cdot\cdot\alpha\beta}k_{l\alpha}k_{m\beta}\qquad(j=1,2,3),\qquad C=\frac{i}{12\pi^2}, \label{eq:D}
+\end{equation}
+for every $\omega$ and every $\kh$ configuration tried:
+\begin{center}\resizebox{\textwidth}{!}{\begin{tabular}{@{}lccc@{}}\toprule
+configuration ($\omega=0.5,1,2$; $q=0.4,1,2$) & $\max|D_j/C-1|$ & non-$\epsilon kk$ residual & $k_j\!\cdot\!\Gamma/C$ at $\omega=q=1$\\\midrule
+two bulk legs $(q,-q,0)$ & $6.7\times10^{-10}$ & $1.3\times10^{-15}$ & $(0.6107,\,0.6107,\,1.0000)$\\
+two bulk legs $(0,\hat q,-\hat q)$, $\hat q=q(0.6,0.8)$ & $5.8\times10^{-12}$ & $2.1\times10^{-15}$ & $(1.0000,\,0.6122,\,0.6122)$\\
+three bulk legs, planar, $q\times\{(1,0.2),(-0.3,0.9),(-0.7,-1.1)\}$ & $8.4\times10^{-12}$ & $1.5\times10^{-15}$ & $(0.6466,\,0.6929,\,0.4219)$\\
+\bottomrule\end{tabular}}\end{center}
+The last column shows that the 4D divergence alone is not $C$ on a bulk leg; the transverse vertex supplies the difference. On a leg with $\kh=0$ the 4D divergence is $C$ by itself. The amplitude differs from the $\kh=0$ one by $0.45$ (maximum norm, relative, two bulk legs, $\omega=q=1$; $0.05$ to $1.27$ over the scan), and this difference depends on $\omega$.
+\paragraph{Rotation control and a fixed instability} \tS. The planar row is invariant under rotations and reflections of the $\kh$'s. In the first version of this note it was not: the printed $k_j\!\cdot\!\Gamma/C=(0.6476,0.6893,0.4245)$ moved to $(0.6509,0.6874,0.4231)$ under a rotation by $0.7$~rad (found by the referee). Cause: the Gram forms of F6 in the basis $(\kh_1,\kh_2,\Kh)$ and the linear Wick terms carry coefficients up to $1/(1-Q)^2\sim T^{-2}$ in front of Gram entries containing $\Kh$. These must vanish exactly at $\Kh=0$. In orientation $(1,3,2)$ the sum $\kh_1+\kh_3+\kh_2$ is $10^{-16}$, not $0$, in floating point, and at $T\sim e^{-32}$ this residue is amplified to $10^{-3}$, in the $|S|=2$ terms only (truncating the grid at $\ln T=-24$ already reduces it to $3\times10^{-7}$). At $\Kh\neq0$ the weight $m_0$ removes small $T$ and nothing is amplified; the collinear rows have exact sums. The code now sets $\Kh$ to exactly $0$ when $|\Kh|\le10^{-12}\max|\kh_i|$ (\code{KSNAP} in \code{tf10\_common.py}). With this, \code{u2} checks that rotation by $0.7$~rad and reflection leave $k_j\!\cdot\!\Gamma/C=(0.646563,0.692871,0.421924)$ unchanged to all digits; the referee's independent position-space code gives $(0.646560,0.692868,0.421923)$, stable under rotation, reflection and its own cutoffs. The planar $\Delta\Gamma$ at $\omega=q=1$ is $0.588$ (before: $0.586$). $D_j$ was insensitive to the instability ($D/C=1$ to $10^{-9}$ in all unsnapped runs), so the Ward-identity result was never affected; but its precision did not certify $\Gamma$ or the separate pieces $k\!\cdot\!\Gamma$, $\kh\!\cdot\!U$ in this configuration. The unsnapped values are still printed by \code{u2} for the record.
+\paragraph{Species sum} \tS. One Standard Model generation as right-handed fields, $\sum Y^3=0$, $\omega_i=0.5\dots1.6$ (the F4 o3 set), two bulk legs with $\kh=\pm1$: $|\sum_iY_i^3\Gamma_i|/\sum_i|Y_i^3\Gamma_i|=$ $9.2\times10^{-2}$, while $\max_j|\sum_iY_i^3D_{j,i}|/|C\epsilon kk|=$ $1.9\times10^{-12}$. The amplitude sum is not zero; its Ward-identity defect is.
+\paragraph{Why} \tC. Cut the total proper time at $T>\tau$ after the $x$ integral. The operator identity turns $K_j\!\cdot\!(\text{integrand})$ into total derivatives in the $t_i$, whose endpoint terms at $t_i=0$ are the contact terms (zero here) and whose remaining term lives on $T=\tau$. On $T=\tau\to0$ the integrand is the 4D one up to $O(\tau\kh^2,\omega^2\tau^2)$ (F4: the $m=0$ weight deviates from the flat one by $-0.070(\omega T)^2$; the $\DD$-pair and $c\DD$ factors are $O(1)$ for $\Kh=0$), so the boundary term is the 4D one, $C\epsilon kk$ per leg in this order of integration. The computation confirms the conclusion; the argument is not turned into a proof.
+\paragraph{Consequences.} (1) F4's conclusion for (b), ``no $\gf$-odd restoring counterterm for anomaly-free charges at one loop'', no longer rests on an argument for $\Kh=0$ with unequal $\omega_i$. (2) On the whole hyperplane $\Kh=0$ the proper-time prescription ($x$ before $T$) gives the Bose-symmetric distribution $(\frac13,\frac13,\frac13)$ of the \emph{bulk} Ward-identity operator, continuously connected to $\kh=0$. The discontinuity of F5 Theorem~1 is across $\Kh=0$, not within it. (3) For several $U(1)$'s the same holds with $\sum Y_aY_bY_c$, since the integrand is the abelian one times charges \tP\ given \eqref{eq:D}.
+(4) Amplitudes with one or two transversely polarized legs: $\Gamma^{ab\rho}\equiv0$ (three slashes span two independent vectors; the $\ell$-pair traces vanish), and $\Gamma^{a\nu\rho}$ is the convergent $U$ used above.
+
+\section{(c) Triangle subgraphs with internal bulk legs at $n\to0$}\label{sec:int}
+\paragraph{Topology} \tP. A triangle subgraph with exactly one internal leg and two external legs is attached to the rest of the graph by one line, so the graph is one-particle reducible. In a one-particle-irreducible graph a triangle has at least two internal legs. (F7 said this for two loops; F4's phrase ``triangle subgraphs with one internal bulk leg'' can only refer to reducible graphs.)
+
+\subsection{One internal bulk leg}
+Leg 1 is the bulk leg $K=(k_1,\kh)$, legs 2, 3 are external with $\kh=0$. Write $\kappa=\kh^2$ and $\langle f\rangle_n=\Gamma(n/2)^{-1}\int_0^\infty d\kappa\,\kappa^{n/2-1}f(\kappa)=\int d^n\kh\,\pi^{-n/2}f$, which tends to $f(0)$ for continuous $f$.
+\begin{enumerate}[nosep]
+\item \textbf{Pointwise} \tS\ (\code{u3\_internal.py}, 50 values of $\kappa$ from $10^{-9}$ to $60$, $\omega=1$): $k_1\!\cdot\!\Gamma+\kh\!\cdot\!U=0$ to $1.6\times10^{-12}$, $k_2\!\cdot\!\Gamma=k_3\!\cdot\!\Gamma=0$ to $1.2\times10^{-12}$ (relative, $\kappa\le20$; at $\kappa=60$, where the amplitude is exponentially small, rounding gives $4\times10^{-8}$), with $U$ from the $c$-vertex supertraces. Hence $K_M\Gamma^{M\nu\rho}=0$: the $K_MK_N$ part of the bulk photon propagator drops out of any graph in which this triangle hangs on one bulk photon, for every $n$ and bulk gauge parameter \tP.
+\item \textbf{$\kh\to0$} \tS: $\Gamma\to\GPT+L$, $L=C\epsilon^{\mu\nu\rho\sigma}(k_2-k_3)_\sigma$, to $9\times10^{-10}$ of $|L|$ at $\kappa=10^{-9}$ (F4: $2\times10^{-4}$ at $\lambda=10^{-4}$).
+\item \textbf{Fold with a zero-mode line} \tS. With $W=e^{-\kappa/4\omega}/(k_1^2+\kappa)$ (bulk propagator times the zero-mode form factor; a zero mode does not emit transverse polarizations at tree level, $\langle0|c_aE|0\rangle=0$),
+\[
+k_1^2\,\langle\Gamma W\rangle_n=\GPT+L+O(n),
+\]
+with relative deviation $0.147,\,0.079,\,0.041,\,0.021,\,0.011$ at $n=0.4,0.2,0.1,0.05,0.025$ ($\to0.42\,n$).
+This is the tensor version of F4 o3. So at $n\to0$ the one-loop local term enters a reducible graph as the replacement $\GPT\to\GPT+L$: the internal leg carries the covariant anomaly $3C$ and the external legs are conserved.
+\end{enumerate}
+\paragraph{Two triangles joined by one bulk photon} \tS\tC. This is the two-loop reducible four-photon function. In Feynman gauge, with the second triangle in forward kinematics ($\Gamma_2=-\Gamma_1$, $U_2=-U_1$, checked),
+\[
+X(\kappa)=\frac{\Gamma_1^\mu\Gamma_2^\mu+U_1^aU_2^a}{k_1^2+\kappa},\qquad U_1^aU_2^a=\frac{(k_1\!\cdot\!\Gamma_1)(k_1\!\cdot\!\Gamma_2)}{\kappa}\quad\text{\tP}.
+\]
+The identity for $U_1U_2$ is a corollary of the bulk Ward identity, not an independent check: in one transverse direction $U^a=-(\kh^a/\kh^2)\,k\!\cdot\!\Gamma$ (item 1 with $U\parallel\kh$ by rotation covariance), and the code reproduces it to $4.3\times10^{-15}$. The second term is the exchange of the inflow currents. It is singular at $\kh\to0$: $(k_1\!\cdot\!\Gamma)=3C\,F(\kappa)\,\epsilon k_2k_3$ with
+\begin{equation}
+F(\kappa)=1+c_F\,\kappa\ln\kappa+O(\kappa),\qquad c_F=\frac{k_1^2+k_2^2+k_3^2}{48\,\omega^2}, \label{eq:cF}
+\end{equation}
+from $\int dT\,\Delta e^{-T\Delta-b/T}=2\sqrt{b\Delta}K_1(2\sqrt{b\Delta})$, $b=\kappa/4\omega^2$, and $2\int d^2x\,\Delta=\sum k_i^2/12$ \tP; the fitted log coefficient of $F^2$ is $0.991$ times $2c_F$ (four-parameter fit on $10^{-6}\le\kappa\le3\times10^{-3}$, $\omega=1$) \tS. The referee's code fits $A/c_F=0.9991$ at $\omega=1$ and $0.9994$ at $\omega=2$, which also checks the $1/\omega^2$ scaling of $c_F$ (not tested in \code{u3}). So $U_1U_2/(k_1^2+\kappa)=h_0[1/\kappa+2c_F\ln\kappa+\dots]/(1+\kappa/k_1^2)$ with $h_0=(k_1\!\cdot\!\Gamma_1)(k_1\!\cdot\!\Gamma_2)|_{0^+}/k_1^2$. The $d^n\kh$ integral of the $1/\kappa$ term converges for $n>2$ and its continuation is
+\[
+\frac{1}{\Gamma(n/2)}\int_0^\infty\!d\kappa\,\frac{\kappa^{n/2-2}}{k_1^2+\kappa}=-(k_1^2)^{n/2-2}\,\frac{\pi}{\Gamma(n/2)\sin(\pi n/2)}\ \longrightarrow\ -\frac1{k_1^4},
+\]
+and $\langle\ln\kappa\rangle_n=\psi(n/2)+\dots\simeq-2/n$. Hence, for $n\to0$,
+\begin{equation}
+\langle X\rangle_n=\frac{(\GPT+L)_1^\mu\big[\delta_{\mu\nu}-k_{1\mu}k_{1\nu}/k_1^2\big](\GPT+L)_2^\nu}{k_1^2}\;+\;2c_Fh_0\,\psi(n/2)\;+\;\text{const}\cdot h_0+O(n). \label{eq:X}
+\end{equation}
+Numerically \tS: the 4D-polarization part tends to $(\GPT+L)(\GPT+L)/k_1^2$ with relative deviation $0.151,\,0.082,\,0.042,\,0.022,\,0.011$ at $n=0.4,\dots,0.025$; after removing $-h_0/k_1^2$ and $2c_Fh_0\psi(n/2)$ from the transverse-polarization part the remainder is $-0.143,\,-0.164,\,-0.183,\,-0.194,\,-0.201$ in units of $h_0/k_1^2$, tending to a constant.
+Reading \tC: (1) the transverse polarizations supply exactly the $-kk/k^2$ that makes the exchange four-dimensionally transverse, so the anomalous divergence $k_1\!\cdot\!(\GPT+L)=3C\epsilon k_2k_3$ of the internal leg does not propagate; (2) for $\sum Y^3\neq0$ there is in addition a term that diverges as $n\to0$, $2c_Fh_0\psi(n/2)\simeq-4c_Fh_0/n$, i.e.\ $-4c_Fk_1^2/n=-0.0286/n$ in units of $h_0/k_1^2$ for these momenta (the transverse-polarization part is $2.35$ times its limit at $n=0.025$), which is not a polynomial in the momenta ($\propto(\epsilon k_2k_3)(\epsilon k_4k_5)\sum k_i^2/(\omega^2k_1^2)$). It comes from $\kh\to0$ ($\langle\ln\kappa\rangle_n$), i.e.\ it is an infrared divergence in transverse space of the long-range inflow current (F4: $j^a\propto r^{1-n}$): finite at every $n>0$, divergent in the limit $n\to0$. It is not an ultraviolet pole, and it cannot be removed by a local counterterm. Below, ``$1/n$ pole'' means this divergence of the $n\to0$ limit. The constant in \eqref{eq:X} depends on the normalization of $d^n\kh$.
+\paragraph{Anomaly-free charges} \tS. With one Standard Model generation and $\omega_i=0.5\dots1.6$ on both triangles, $\sum_iY_i^3F_i(\kappa)=O(\kappa\ln\kappa)$, the $1/\kappa$ singularity and the pole cancel, no continuation is needed, and $|\langle X\rangle_n|/n=0.1458,\,0.1437,\,0.1430,\,0.1427,\,0.1426$ in units of the single-species limit ($n=0.4,\dots,0.025$). At one-particle-reducible level there is no $1/n$ to compensate this, so the graph vanishes at $n\to0$.
+
+\subsection{Two internal bulk legs}
+\tP\ for the weights, \tC\ for their use. In a one-particle-irreducible graph (the two-loop fermion--photon vertex with a triangle, three-loop photon functions) the triangle has internal legs $(k_1,\kh_1)$, $(k_2,\kh_2)$ and $\Kh=\kh_1+\kh_2\neq0$ almost everywhere. As $n\to0$ the $d^n\kh$ integrals sample $\kh_i\to0$, where by F5 Theorem~1 the triangle is $\GPT+L(w)$, $w_i=\kh_i\!\cdot\!\Kh/\Kh^2$, $w_3=0$ for the external leg. $L$ is affine in $w$, so only $\mathbb E_n[w_i]$ is needed. If the rest of the graph depends on $\kh_i$ through the propagators $1/(a_i+\kh_i^2)$, $a_i=k_i^2$, write them as Schwinger integrals: at fixed $\alpha_i$ the $\kh_i$ are independent Gaussians of variance $\propto1/\alpha_i$, and Gaussian regression (valid for all $n$ in the continued sense, Sec.~\ref{sec:low}) gives $\mathbb E[w_1|\alpha]=\alpha_2/(\alpha_1+\alpha_2)$. Hence
+\begin{equation}
+w_1(a,b;n)=\frac{\int_0^1dv\,[v(1-v)]^{-n/2}(1-v)\,[av+b(1-v)]^{n-2}}{\int_0^1dv\,[v(1-v)]^{-n/2}[av+b(1-v)]^{n-2}}\ \xrightarrow{\,n\to0\,}\ \frac{ab}{(b-a)^2}\Big[\ln\frac ba-\frac{b-a}{b}\Big], \label{eq:w1}
+\end{equation}
+$w_1=\frac12$ at $a=b$, $w_1\simeq(a/b)\ln(b/a)$ for $b\gg a$, and $w_1=\sqrt a/(\sqrt a+\sqrt b)$ at $n=1$. \tS: at $n=1$ a direct principal-value integral (relative momentum first) agrees with \eqref{eq:w1} to $3\times10^{-11}$ ($b/a=1,3,10,25$: $w_1=0.5,\,0.36603,\,0.24025,\,0.16667$); \eqref{eq:w1} at $n=10^{-4}$ agrees with the closed form ($0.173163$ against $0.173159$ at $b/a=10$; the closed form gives $0.5,\,0.32396,\,0.17316,\,0.09804$).
+So in irreducible graphs $L$ does not enter as a local vertex with fixed weights. The subgraph is $\GPT+L\big(w_1(k_1^2,k_2^2),1-w_1,0\big)$: the external leg is conserved and the two internal legs share the anomaly in a ratio that depends non-polynomially on their virtualities. Not included: the $\kh$ dependence of the line the photons end on (its form factors change the effective widths), and the transverse polarizations. For anomaly-free charges the whole term is $\propto\sum Y^3=0$ at $n=0$ whatever the weights.
+\paragraph{What remains open.} For anomaly-free charges with unequal $\omega_i$ the triangle sum is $O(\kappa\ln\kappa)$, hence $O(n)$ after folding. In an irreducible graph the outer integral can supply a $1/n$ (F4 Sec.~5 item~3: ``against a $1/n$ pole at two loops it could leave a finite piece''). Whether it does is a two-loop computation with two bulk photons attached to a second fermion line and is not done here.
+
+\section{(d) Profile averages for $n\le1$}\label{sec:low}
+\paragraph{Statistics of $w$} \tP\tS. The profile rule gives each external leg an independent Gaussian $\kh_i$ of variance $\sigma_i^2\propto\epsilon_i^2$. Write $\kh_i=\rho_i\Kh+\eta_i$, $\rho_i=\sigma_i^2/\sum\sigma_j^2$, with $\eta_i$ independent of $\Kh$. Then
+\[
+w_i=\rho_i+\frac{\eta_i\!\cdot\!\Kh}{\Kh^2}.
+\]
+For $n>1$ the second term is absolutely integrable and averages to zero. For $n\le1$, $\mathbb E|\eta\!\cdot\!\Kh|/\Kh^2=\infty$.
+(i) In dimensional continuation the map $\kh\mapsto(\Kh,\eta)$ is linear, and the integral of a function odd in $\eta$ vanishes. $\mathbb E_n[w_i]=\rho_i$ is a constant for $n>1$, so its continuation to all $n$ is $\rho_i$ \tP. This is the definition used for theory B's other $d^n\kh$ integrals.
+(ii) At $n=1$, as an ordinary integral, the value depends on the regulator \tS\ (\code{u4\_lowdim.py}, two legs, $\sigma=(1,0.6)$, $\rho_1=0.7353$). An even regulator, $\Kh^2\to\Kh^2+\delta^2$, gives $\rho_1\mathbb E[K^2/(K^2+\delta^2)]\to\rho_1$ (two-dimensional quadrature agrees with this form to seven digits at $\delta=0.3,\dots,0.01$; $0.72745$ at $\delta=0.01$ against $\rho_1=0.73529$). A regulator correlated with the sign of $\eta\Kh$ (excluding $-\delta<K<a\delta$ for $\eta>0$ and $-a\delta<K<\delta$ for $\eta<0$) gives $\rho_1-p_K(0)\,\mathbb E|\eta|\ln a$ as $\delta\to0$: $\mathbb E[w_1]=0.48330,\,0.57098,\,0.58001,\,0.58091$ at $\delta=10^{-1},\dots,10^{-4}$ against the limit $0.58102$, at $a=3$ (average over the retained region, not renormalized by its probability; the referee's normalized average, $0.580994$ at $\delta=10^{-4}$, differs at finite $\delta$ and has the same limit). So at $n=1$ the value $\rho_i$ is a prescription (symmetric integration, or relative momenta first), as F5 said; the continuation (i) selects the same value.
+\paragraph{True amplitude at $n=1$} \tS. The amplitudes depend on the $\kh$'s through their Gram matrix, so $n=1$ means collinear $\kh_i$. Let $r=\Gamma-\GPT-L(w(\kh))$.
+\begin{itemize}[nosep]
+\item Towards $\Kh=0$ at fixed $\eta=\epsilon(1,-1,0)$, $K=d\,\epsilon$, $d=1\to10^{-3}$ ($|w|$ up to $10^3$): $|r_{\rm even}|/|L|\le4.6\times10^{-3}$ ($\epsilon=0.1$) and $\le4.6\times10^{-4}$ ($\epsilon=0.03$), flat in $d$; $|r_{\rm odd}|/(|w||L|)$ falls from $10^{-3}$ to $10^{-8}$.
+\item Gauss--Hermite average ($6^3$ nodes) of $r$ at widths $\epsilon\times(1,1.5,0.6)$, $\rho=(0.277,0.623,0.100)$: $|\mathbb E[r]|/|L(\rho)|=$ $7.5\times10^{-2},\,2.3\times10^{-2},\,6.6\times10^{-3}$ at $\epsilon=0.2,0.1,0.05$ (factor $11.3$ from $0.2$ to $0.05$, against $16$ for $\epsilon^2$; consistent with $\epsilon^2$ up to logarithms or subleading terms, not fitted).
+\end{itemize}
+So with symmetric integration $\mathbb E[\Gamma]=\GPT+L(\rho)+\mathbb E[r_{\rm even}]$ and the last term vanishes with $\epsilon$: the $n=1$ profile average of the true amplitude is the rule's value. The Gauss--Hermite nodes do not resolve the neighbourhood of $\Kh=0$; that region is covered by the first item (the even part is bounded there, the odd part drops out by symmetry).
+\paragraph{$0<n<1$} \tC. Nothing is computed. The continuation of the leading term is (i). For the remainder, even functions of the angle are enhanced as $n\to0$ ($\mathbb E_n[(\hat\eta\!\cdot\!\hat K)^2]=1/n$), so its average is bounded by $c\,\epsilon^2|\ln\epsilon|/n$ at best. The rule's order of limits ($\epsilon\to0$ at fixed $n$, then $n\to0$; F5) is therefore essential, and the opposite order is not controlled.
+
+\section{What is proved, computed, argued}
+\begin{center}\small\begin{tabular}{@{}p{9.6cm}p{1.6cm}p{4.0cm}@{}}\toprule
+claim & tag & source\\\midrule
+Numerical Wick evaluator for supertraces with $c_a$ insertions, any $N$, $n$ & \tP\tS & Sec.~\ref{sec:fac}; u0 (Fock matrices)\\
+Bulk-leg WI \eqref{eq:wi} for the odd box: one, two (adjacent, opposite), four bulk legs; 4D and transverse polarizations & \tP\tS & u1, Table~\ref{tab:box}\\
+4D-leg WIs of transversely polarized boxes & \tS & u1\\
+$\Kh=0$ triangle with bulk legs: $D_j=C\epsilon kk$ on all legs, independent of $\omega$, $\kh$ (proper-time prescription) & \tS & u2\\
+\quad planar $k\!\cdot\!\Gamma$ values, rotation/reflection invariant after the $\Kh$ snap & \tS & u2\\
+\quad mechanism (boundary term at $T\to0$ is the 4D one) & \tC & Sec.~\ref{sec:k0}\\
+Anomaly-free species with unequal $\omega_i$ at $\Kh=0$: amplitude $\neq0$, defect $=0$ & \tS & u2\\
+One internal bulk leg: $K_M\Gamma^M=0$ pointwise; fold $\to\GPT+L$, $O(n)$ & \tS & u3 (c1)\\
+$U_1U_2=(k\!\cdot\!\Gamma_1)(k\!\cdot\!\Gamma_2)/\kh^2$ (corollary of the bulk WI) & \tP & Sec.~\ref{sec:int}\\
+$F=1+c_F\kappa\ln\kappa$, $c_F\propto1/\omega^2$ & \tP\tS & u3 (c2); refF12\\
+Exchange $\to$ 4D transverse projector $+$ $2c_Fh_0\psi(n/2)$ (IR divergence of the $n\to0$ limit) & \tS; reading \tC & u3 (c2), eq.~\eqref{eq:X}\\
+Anomaly-free: exchange $=O(n)$, no pole & \tS & u3 (c2)\\
+Two internal legs: weights \eqref{eq:w1} & \tP\tS & u3 (c3)\\
+\quad their use inside a graph; form factors of the attached line & \tC & --\\
+$O(n)$ remainder against a $1/n$ of an irreducible graph & open & --\\
+$\mathbb E_n[w_i]=\rho_i$ by continuation; $n=1$ conditional convergence & \tP\tS & u4 (d1)\\
+$n=1$ average of the true triangle & \tS & u4 (d2)\\
+$0<n<1$ beyond the continuation; order of limits & \tC & Sec.~\ref{sec:low}\\\bottomrule
+\end{tabular}\end{center}
+
+\section{Weakest points}
+\begin{enumerate}[nosep]
+\item \textbf{Code status after the referee.} Two independent codes (this one and \texttt{calc/refF12}, position-space Mehler kernels with explicit Jordan--Wigner fermions in all directions) agree on: the box bulk-leg Ward identities (a) (B4, four bulk legs, confirmed by the referee only to $10^{-4}$); $D_j=C\epsilon kk$ at $\Kh=0$ and the anomaly-free defect (b); the pointwise one-internal-leg identities, the $c_F$ law with its $1/\omega^2$ scaling and the two-internal-leg weights (c); the $n=1$ statistics of $w$ (d1). Single-code: the exchange fold (transverse projector, $1/n$ divergence numbers, anomaly-free $O(n)$) and the true-amplitude $n=1$ average (d2). The referee found one defect, the rotation instability of the planar $\Kh=0$ values of $\Gamma$ (Sec.~\ref{sec:k0}), now fixed.
+\item \textbf{Box Ward identities are quadrature-limited} ($10^{-8}$ at order 8 for rows that involve the 4D-polarized box). One set of 4D momenta, $\omega=1$, four $\kh$ configurations.
+\item \textbf{(b) is a computation, not a proof.} The mechanism paragraph is an argument. Only the triangle is covered; the $\Kh=0$ box with bulk legs is finite (F6) and was not examined for $\omega$ dependence of its Ward-identity defect.
+\item \textbf{The $1/n$ term} in \eqref{eq:X} (a divergence of the $n\to0$ limit from the transverse infrared, not a UV pole) rests on continuing an integral that diverges at $\kh\to0$ for $n\le2$. The pole coefficient is analytic and its log coefficient is fitted; the reading as a transverse infrared divergence of the inflow current is an interpretation. It concerns $\sum Y^3\neq0$ only.
+\item \textbf{Two internal legs.} Eq.~\eqref{eq:w1} assumes bare propagators and nothing else depending on $\kh_i$. In a real graph the second fermion line has transverse form factors of width $\sqrt\omega$, which at $n\to0$ do not matter for the weights only if the relevant $\kh$ are $\ll\sqrt\omega$; this was not examined. No two-loop graph with a triangle was computed.
+\item \textbf{$n\le1$.} For $0<n<1$ there is no computation. At $n=1$ the average uses a product Gauss--Hermite rule plus a separate scan towards $\Kh=0$, not an adaptive integral over the singular region.
+\end{enumerate}
+
+\section{Revisions after the referee report}\label{sec:rev}
+\begin{enumerate}[nosep]
+\item Planar $\Kh=0$ row: $k\!\cdot\!\Gamma/C$ replaced by the rotation-stable $(0.6466,0.6929,0.4219)$, planar $\Delta\Gamma$ recomputed; cause identified (rounding residue of $\Kh$ amplified by $T^{-2}$ Gram coefficients), fixed by snapping $\Kh$ to $0$; rotation and reflection control added to \code{u2}. $D_j$ unaffected. Agreed with the referee.
+\item ``In the proper-time prescription'' added to Summary (b) and Consequence (2). Agreed.
+\item $U_1U_2$ identity retagged \tP\ as a corollary of the bulk Ward identity. Agreed: in one direction it is algebraically the same statement.
+\item Referee's $c_F\propto1/\omega^2$ check quoted. Agreed.
+\item The ``$1/n$ pole'' is described as a divergence of the $n\to0$ limit from the transverse infrared, not a UV pole; reading kept \tC. Agreed.
+\item Code status updated to two-code where the referee confirmed (weakest point 1). The finite-$\delta$ skew values of (d1) are unnormalized averages; this is now said. Agreed.
+\end{enumerate}
+No point is disputed. \code{u2} and \code{u0} were rerun after the change in \code{tf10\_common.py}; \code{u1}, \code{u3}, \code{u4} have $|\Kh|/\max|\kh_i|\ge10^{-3}$ everywhere and are unaffected by the snap (threshold $10^{-12}$ relative).
+
+\section{Scripts}
+\begin{center}\small\begin{tabular}{@{}lp{12.2cm}@{}}\toprule
+\texttt{tf10\_common.py} & numerical Wick evaluator for transverse factors with $c_a$ vertices; general traces; colour-ordered odd amplitude with any polarizations ($v=0$ delegated to \texttt{tf6\_common.py}); triangle helpers\\
+\texttt{u0\_factors.py} & evaluator against explicit Fock matrices ($n=1,2$), \texttt{tf6\_gram}, F4's $R_a$, the commutator identity, Gram-only property\\
+\texttt{u1\_box\_wi.py} & bulk-leg and 4D-leg Ward identities of the odd box, parts A (B1, B2) and B (B3, B4)\\
+\texttt{u2\_khat0.py} & $\Kh=0$ triangle with bulk legs: $D_j$ for three configurations, $\omega$, $|\kh|$; species sum\\
+\texttt{u3\_internal.py} & one internal bulk leg (pointwise identities, fold); two-triangle exchange; anomaly-free sum; two-internal-leg weights\\
+\texttt{u4\_lowdim.py} & $n=1$ statistics of $w$ (even and skew regulators); true-amplitude remainder and its average\\
+\texttt{run1.sh}, \texttt{run\_all.sh} & one script under the shared lock (one thread, \texttt{nice}, 2\,GB); all scripts\\\bottomrule\end{tabular}\end{center}
+\end{document}

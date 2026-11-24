@@ -1,0 +1,387 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,slashed,geometry,hyperref,booktabs}
+\geometry{margin=1in}
+\newcommand{\gf}{\gamma_5}
+\newcommand{\ghf}{\hat\gamma_5}
+\newcommand{\sla}[1]{\slashed{#1}}
+\newcommand{\Dh}{\hat{\slashed D}}
+\newcommand{\Db}{\bar{\slashed D}}
+\newcommand{\dmu}{d\mu_\epsilon}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\Oh}{\hat{\mathcal O}}
+\newcommand{\script}[1]{\texttt{calc/trackB/#1}}
+\newtheorem{prop}{Proposition}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\title{Track B: the gauged BMHV Ginsparg--Wilson relation, the anomaly, and Conjecture A}
+\date{2026-11-17}
+\begin{document}
+\sloppy
+\maketitle
+
+\noindent\textbf{Status labels.} \textsf{[P]} proven here (short analytic proof given); \textsf{[S]} checked by a script in \texttt{calc/trackB/} (finite matrices, or numerical/symbolic integrals); \textsf{[L]} taken from the literature; \textsf{[C]} conjecture or heuristic. Every numbered statement carries its label.
+
+\section{Summary}
+(Revised after the referee report \texttt{referee\_report.md}; the referee's independent code is in \texttt{calc/refB/}.)
+\begin{enumerate}
+\item \textbf{Negative.} The gauged BMHV operator satisfies an exact Ginsparg--Wilson (GW) relation with $R_A=\gf\{\gf,S_A\}$, but \emph{this pair $(D_A,R_A)$} and the L\"uscher-type symmetry built on it carry no information: the deformed Ward identity is the standard BMHV identity plus a Schwinger--Dyson equation (Prop.~\ref{prop:SD}), and lattice Wilson fermions pass the same algebraic test. The field-independent free $R$ is neither gauge covariant nor a solution of the gauged GW relation (Prop.~\ref{prop:R0}).
+\item \textbf{A GW relation that can fail} (found by the referee, verified here, Prop.~\ref{prop:Dprime}): $D'=\Dh_AS_A\Db_A$ obeys GW with $R'=2\Dh_A^{-1}$ in \emph{any} background, $R'$ is ultralocal in the physical coordinates, and Wilson fermions fail this version. Its content is limited to fermion determinants ($\det D_A=\det\Db_A\det\Dh_A/\det D'$); it says nothing about open fermion lines.
+\item \textbf{Where the anomaly lives.} A bookkeeping choice. The invariant object is
+$X_A(x)=\langle 2\bar\psi\gf\Dh\psi\rangle_A=-\tr[\gf R_AD_A](x,x)$; explicitly $X_A=-\frac{e^2}{16\pi^2}\epsilon_{\mu\nu\rho\sigma}F_{\mu\nu}F_{\rho\sigma}$ (Euclidean), i.e.\ $\partial_\mu j_5^\mu=+\frac{e^2}{2\pi^2}\,\mathbf E\!\cdot\!\mathbf B$ in Minkowski space (Sec.~\ref{sec:anomaly}).
+\item \textbf{Known structure, re-derived} \textsf{[L]}+check. For 4D backgrounds the BMHV fermion is a tower of 4D Dirac fermions of mass $m=|\hat p|$ and the DR measure over $m$ returns ``value at $m=0$ minus the $m^0$ coefficient of the large-$m$ expansion'' (Lemma~\ref{lem:measure}). This is the $\mu^2$-integral / four-dimensional-formulation (FDF) representation of DR (Bern--Morgan; Fazio et al.; review 1705.01827). \emph{For 4D-convergent integrands} it is a Pauli--Villars (PV) subtraction at infinite mass; the PV operator obeys GW with local $R=2/m$, and each BMHV mode carries $2\Tr[\alpha\gf]$ \emph{minus} the PV L\"uscher Jacobian.
+\item \textbf{Conjecture A.} True in a weak one-loop form (Prop.~\ref{prop:oneloop}, the one-loop Bonneau statement). The sharp version of the lattice/BMHV difference is: ultralocal $R$ makes breaking insertions pure contact terms (no counterterm); evanescent $R$ makes them local operator insertions with calculable, generally nonzero coefficients. Example: $\Oh\to\frac{\alpha}{\pi}\partial_\mu j_5^\mu$ on a fermion line, i.e.\ the known $Z_5=1-\alpha/\pi$ (Sec.~\ref{sec:beyond}).
+\item \textbf{Blocking.} Blocking onto a 4D field gives $R_{\rm eff}=2/\alpha$ from the kernel only, and $D_{\rm eff}\to\mathcal D_{\rm PV}(\alpha)$ (Prop.~\ref{prop:block}).
+\item \textbf{New calculation: tower recipe for counterterms} (Sec.~\ref{sec:tower}). In the chiral model of 2109.11042 all three one-loop finite symmetry-restoring counterterms, $-\frac{e^2\Tr\mathcal Y^2}{6}\bar A\!\cdot\!\bar\partial^2\bar A$, $\frac{e^4\Tr\mathcal Y^4}{12}(\bar A^2)^2$ and the fermionic $\frac{5+\xi}{6}$, are reproduced as the $m^0$ non-decoupling constants of 4D loops with a gauge-breaking mass $m$. It is a correct and short shortcut; it is the FDF/PV mechanism and contains no GW input.
+\end{enumerate}
+
+\section{Conventions}
+Euclidean signature, $d=4+n$, $n=-2\epsilon$. Hermitian $\gamma_\mu$, $\{\gamma_\mu,\gamma_\nu\}=2\delta_{\mu\nu}$, $\gamma_\mu=\bar\gamma_\mu+\hat\gamma_\mu$, $\gf=\gamma_1\gamma_2\gamma_3\gamma_4$ (so $\{\gf,\bar\gamma_\mu\}=0$, $[\gf,\hat\gamma_\mu]=0$, $\gf^\dagger=\gf$, $\gf^2=1$), $\tr 1=4$, $\tr[\gf\gamma_\mu\gamma_\nu\gamma_\rho\gamma_\sigma]=4\epsilon_{\mu\nu\rho\sigma}$ with $\epsilon_{1234}=1$. Massless QED,
+\begin{equation}
+S=\int d^dx\,\bar\psi D_A\psi+\tfrac14\int F^2,\qquad D_A=\gamma_\mu(\partial_\mu+ieA_\mu)=\Db_A+\Dh_A ,\qquad F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu,
+\end{equation}
+weight $e^{-S}$, $\psi(x)=\int_p e^{ipx}\psi(p)$, so $D_0=i\sla p$, $S_0(p)=-i\sla p/p^2$, QED vertex $-ie\gamma_\mu$, $[D_\mu,D_\nu]=ieF_{\mu\nu}$. $S_A=D_A^{-1}$, $\langle\psi(x)\bar\psi(y)\rangle_A=S_A(x,y)$, $\langle\bar\psi M\psi\rangle_A=-\Tr[MS_A]$. $\Tr$ is the trace over spinor indices and $d$-dimensional space, $\tr$ over spinor indices only.
+
+A \emph{4D background} means $\hat A=0$ and $\hat\partial A=0$; this is the situation for all renormalized Green functions with external photons. The local parameter $\alpha(x)$ of chiral transformations is always taken independent of $\hat x$. The hat-measure is $\dmu\equiv d^n\hat p/(2\pi)^n$.
+
+The evanescent operator and the currents are
+\begin{equation}
+\Oh\equiv\bar\psi\{\gf,D_A\}\psi=2\bar\psi\gf\Dh_A\psi,\qquad j_5^\mu=\bar\psi\bar\gamma^\mu\gf\psi,\qquad X_A(x)\equiv\langle\Oh(x)\rangle_A=-\tr\big[\{\gf,D_A\}S_A\big](x,x).
+\end{equation}
+
+\section{The gauged operator and its GW relation}\label{sec:gauged}
+\begin{prop}[\textsf{P,S}]\label{prop:RA}
+For any gauge field (4D or not) $\{\gf,D_A\}=2\gf\Dh_A$, and
+\begin{equation}
+\{\gf,D_A\}=D_A\gf R_AD_A,\qquad R_A\equiv\gf\{\gf,S_A\}=S_A+\gf S_A\gf=2\gf S_A\gf\,\Dh_A\,S_A,\qquad[R_A,\gf]=0 .
+\label{eq:RA}
+\end{equation}
+$R_A$ is twice the $\gf$-even part of the propagator. Moreover $\ghf\equiv\gf(1-R_AD_A)=-S_A\gf D_A$, hence $\ghf^2=1$ and $D_A\ghf=-\gf D_A$.
+\end{prop}
+\begin{proof}
+$\gf S+S\gf=S(D\gf+\gf D)S$ gives the last form of $R_A$; $\gf R_A D=\gf(S+\gf S\gf)D=\gf+S\gf D$ gives $\ghf=-S\gf D$; the rest follows.
+\end{proof}
+\noindent None of this uses anything about $D_A$ except invertibility. That is the tautology: $\ghf=-S\gf D$ is $\gf$ conjugated by $D$, and its ``symmetry'' is an equation-of-motion symmetry (Sec.~\ref{sec:WI}).
+
+\begin{prop}[\textsf{P,S}; 4D backgrounds: mode decomposition]\label{prop:modes}
+In a 4D background $\Dh_A=\hat{\sla\partial}$, $\{\Db_A,\hat{\sla\partial}\}=0$ (because $F_{\bar\mu\hat\nu}=0$), $\hat p$ is conserved, and
+\begin{equation}
+D_A^2=\Db_A^2+\hat\partial^2,\qquad S_A=(\Db_A+\hat{\sla\partial})(\Db_A^2+\hat\partial^2)^{-1},\qquad
+\boxed{R_A=2\hat{\sla\partial}\,(\Db_A^2+\hat\partial^2)^{-1}} .
+\label{eq:RAres}
+\end{equation}
+In the sector of fixed $\hat p$, with $m=|\hat p|$ and $\Gamma=\hat{\sla p}/m$ ($\Gamma^2=1$, $\{\Gamma,\bar\gamma_\mu\}=0$, $[\Gamma,\gf]=0$), $D_A=\Db_A+im\Gamma$. The field redefinition $\psi\to U\psi$, $\bar\psi\to\bar\psi U$, $U=e^{-i\pi\Gamma/4}$, commutes with $\gf$, has unit Jacobian, and maps $D_A\to\Db_A+m$. So the BMHV fermion in a 4D background is a continuum of ordinary 4D Dirac fermions of mass $m$, weighted by $\dmu$, with $\Oh\to2m\bar\psi\gf\psi$ and
+$R_A\to 2m\,(m^2-\Db_A^2)^{-1}$. For general backgrounds ($F_{\bar\mu\hat\nu}\neq0$) Eq.~\eqref{eq:RAres} fails.
+\end{prop}
+\begin{proof}
+$\{\Db_A,\hat{\sla\partial}\}=\bar\gamma_\mu\hat\gamma_\nu[D_\mu,\hat\partial_\nu]=0$. Then $D_A^2=\Db_A^2+\hat\partial^2$ commutes with $\gf$ and $S_A=D_A(D_A^2)^{-1}$, whose $\gf$-even part is $\hat{\sla\partial}(D_A^2)^{-1}$. For $U$: $U\bar\gamma_\mu U=\bar\gamma_\mu$ and $U(i\Gamma)U=i\Gamma e^{-i\pi\Gamma/2}=1$. The Jacobian of $e^{i\theta\Gamma}$ is trivial because $\tr[\Gamma\bar\gamma_\mu\bar\gamma_\nu\bar\gamma_\rho\bar\gamma_\sigma]=0$.
+\end{proof}
+\noindent In 4D position space the kernel of $2m(m^2-\bar\partial^2)^{-1}$ is $\frac{m^2}{2\pi^2|x|}K_1(m|x|)\sim e^{-m|x|}$: \emph{mode by mode $R$ has range $1/m$}, exactly like the PV and lattice cases, although the $d$-dimensional kernel $R_0(x)\propto\hat{\sla x}/|x|^d$ is power-law.
+
+\begin{prop}[\textsf{P,S}; field-independent $R$ fails]\label{prop:R0}
+Let $R_0=2\hat{\sla\partial}/\partial^2$ be the free $R$. Then
+\begin{enumerate}
+\item $R_0$ is not gauge covariant, so $\delta\psi=\gf(1-R_0D_A)\psi$ is not a covariant transformation;
+\item $D_A$ does not satisfy GW with $R_0$. The defect is
+$M\equiv\{\gf,D_A\}-D_A\gf R_0D_A=D_A\gf(R_A-R_0)D_A$, with (4D background) $R_A-R_0=2\hat{\sla\partial}\big[(D_A^2)^{-1}-(\partial^2)^{-1}\big]$ and first-order term $M^{(1)}=-(V\gf R_0D_0+D_0\gf R_0V)$, $V=ie\bar{\sla A}$; in momentum space $R_0D_0=2(\hat{\sla p}\bar{\sla p}+\hat p^2)/p^2$, so $M^{(1)}$ is nonlocal, $O(e)$, and evanescent (vanishes at $\hat p=0$);
+\item the Jacobian with $R_0$ vanishes: $\Tr[\alpha\gf R_0D_A]=0$ (it is exactly linear in $A$ and both terms vanish already at the level of the spinor trace). Hence the ``one-loop mismatch'' between the two options is the entire anomaly:
+$\Tr[\alpha\gf(R_A-R_0)D_A]=-\int\alpha X_A=\frac{e^2}{16\pi^2}\int\alpha\,\epsilon FF$.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(3): \[\Tr[\alpha\gf R_0D_A]=\int\alpha\,\tr[\gf (R_0D_0)(x,x)]+ie\int\alpha A_\mu\tr[\gf R_0(x,x)\gamma_\mu];\] $\tr[\gf\hat{\sla p}\gamma_\mu]=0$, $\tr[\gf\hat{\sla p}\bar{\sla p}]=0$ and $\tr\gf=0$, so both terms vanish before any integration. The value of $\Tr[\alpha\gf R_AD_A]$ is computed in Sec.~\ref{sec:anomaly}.
+\end{proof}
+\noindent A gauge-covariant momentum-dependent $R$ necessarily depends on $A$; the lattice escapes because $R=a$ is a multiple of the identity. The natural covariant candidate $R_c=2\Dh_A(D_A^2)^{-1}$ equals $R_A$ in 4D backgrounds and differs from it by $F_{\bar\mu\hat\nu}$ terms otherwise \textsf{[S]}.
+
+\begin{prop}[\textsf{P,S}; referee's operator $D'$]\label{prop:Dprime}
+For an arbitrary $d$-dimensional background with $\Db_A$, $\Dh_A$ invertible define $D'\equiv\Dh_AS_A\Db_A=\Db_AS_A\Dh_A$. Then
+\begin{equation}
+D'^{-1}=\Db_A^{-1}+\Dh_A^{-1},\qquad\{\gf,D'\}=D'\gf R'D',\qquad R'=2\Dh_A^{-1},\qquad[R',\gf]=0,
+\end{equation}
+with no assumption on $\{\Db_A,\Dh_A\}$. $R'$ is gauge covariant, depends on the field only through $\hat A$, and is ultralocal in $\bar x$ because $\Dh_A$ contains no barred derivative. Moreover $\det D_A=\det\Db_A\det\Dh_A/\det D'$ and, for $\hat\partial\alpha=0$,
+$\Tr[\alpha\gf R'D']=2\Tr[\alpha\gf]-\Tr[\alpha\{\gf,D_A\}S_A]$.
+In a 4D background at fixed $\hat p$, $R'\to2/m$ after the rotation $U$ of Prop.~\ref{prop:modes}. For Wilson fermions the analogous $R'_W=2W^{-1}$ (inverse Wilson term) is nonlocal in the physical directions.
+\end{prop}
+\begin{proof}
+$(\Dh S\Db)^{-1}=\Db^{-1}(\Db+\Dh)\Dh^{-1}$; $\Db^{-1}$ anticommutes and $\Dh^{-1}$ commutes with $\gf$. For the Jacobian, $\gf R'D'=2\gf S\Db=2\gf(1-S\Dh)$ and $[\Dh,\alpha]=0$.
+\end{proof}
+\noindent\emph{Content of this relation.} It can fail (Wilson fermions fail it), so it is not a tautology. What it constrains: closed fermion loops. $D'$ is nonlocal; $\det\Db_A$ and $\det\Dh_A$ are determinants of operators without hatted, respectively barred, derivatives and are scaleless in DR, so $\det D_A\simeq1/\det D'$: the BMHV field enters as the ``ghost'' of a GW operator, the same structure as $W_{\rm BMHV}=-\int\dmu\,W_{\rm PV}$ in Eq.~\eqref{eq:PVrep}, now for any background. What it does not constrain: open fermion lines, which propagate with $S_A$; the chirally symmetric part of $D'^{-1}$ is $\Db_A^{-1}$, not the $\gf$-odd part of $S_A$. $Z_5$ and the fermionic counterterms live on open lines. Caveat \textsf{[C]}: in the continuum $\Dh^{-1}=-i\hat{\sla p}/\hat p^2$ is singular at $\hat p\to0$, exactly where Lemma~\ref{lem:measure} fails, so the DR meaning of $D'$ beyond one-loop determinants in 4D backgrounds is not established. Checks: \script{check\_dprime.py} (generic lattice background with $\{\Db,\Dh\}\ne0$; Wilson operator).
+
+\emph{Checks} (\script{check\_operator\_identities.py}): all statements of Props.~\ref{prop:RA}--\ref{prop:R0} that are finite-matrix identities, on a $3^4\times2\times1$ lattice with naive covariant differences and random $U(1)$ links, for a 4D background and for a generic one; the defect $|M|$ scales linearly in $e$ and $M-M^{(1)}$ quadratically. Mode statements: \script{check\_blocking\_pv.py}~(i).
+
+\section{Local Ward identities and the Jacobian}\label{sec:WI}
+For $\delta\psi=K\psi$, $\delta\bar\psi=\bar\psi\bar K$ the Grassmann measure changes by $\exp(-\Tr K-\Tr\bar K)$, so
+\begin{equation}
+\big\langle\bar\psi(\bar KD_A+D_AK)\psi\big\rangle_A=-\Tr K-\Tr\bar K .
+\label{eq:WIgen}
+\end{equation}
+Since $\langle\bar\psi M\psi\rangle=-\Tr[MS_A]$, Eq.~\eqref{eq:WIgen} is the identity $\Tr[\bar KD_AS_A]+\Tr[D_AKS_A]=\Tr\bar K+\Tr K$: \emph{for a bilinear action every such Ward identity is an identity}. Its information is in how the two sides are organized. In DR, $\Tr[\alpha\gf]=\int\alpha\,\tr\gf\int_p1=0$.
+
+\begin{center}\small
+\begin{tabular}{llll}
+\toprule
+& $K$ ($\bar K=\gf\alpha$ always) & $\bar\psi(\bar KD+DK)\psi$ & $-\Tr K-\Tr\bar K$\\
+\midrule
+I (standard) & $\alpha\gf$ & $\partial_\mu\alpha\,j_5^\mu+\alpha\,\Oh$ & $0$\\
+II (L\"uscher, exact $R_A$) & $\alpha\gf(1-R_AD_A)=\alpha\ghf$ & $\partial_\mu\alpha\,J^\mu_{\rm def}$ & $\Tr[\alpha\gf R_AD_A]$\\
+III (EOM ordering) & $-S_A\alpha\gf D_A$ & $0$ & $0$\\
+IV (free $R_0$) & $\alpha\gf(1-R_0D_A)$ & I $-\ \bar\psi D_A\alpha\gf R_0D_A\psi$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $J^\mu_{\rm def}=\bar\psi\bar\gamma^\mu\ghf\psi=j_5^\mu-\bar\psi\bar\gamma^\mu\gf R_AD_A\psi$, a \emph{nonlocal} current that differs from $j_5^\mu$ by an operator proportional to the equation of motion. In I and IV the extra term $\bar\psi\gamma^\mu\gf\psi\,\partial_\mu\alpha$ with hatted $\mu$ drops because $\hat\partial\alpha=0$.
+
+\begin{prop}[\textsf{P,S}; the deformation is a Schwinger--Dyson equation]\label{prop:SD}
+\begin{enumerate}
+\item For arbitrary $Y$, adding $-\alpha YD_A$ to $K$ changes both sides of \eqref{eq:WIgen} by the same amount, $\Tr[D_A\alpha YD_AS_A]=\Tr[\alpha YD_A]$. Versions I--IV differ by such terms ($Y=\gf R_A$, $\gf R_0$, \dots).
+\item For $\hat\partial\alpha=0$,
+\begin{equation}
+\boxed{\ \Tr[\alpha\gf R_AD_A]=\Tr[\alpha\{\gf,D_A\}S_A]=-\int d^dx\,\alpha(x)X_A(x)\ }
+\label{eq:JacX}
+\end{equation}
+i.e.\ the GW Jacobian density $-\tr[\gf R_AD_A](x,x)$ \emph{is} the matrix element of the evanescent operator, for every $A$ and every $\epsilon$.
+\item $\langle J^{\mu}_{\rm def}\rangle_A=\langle j_5^{\mu}\rangle_A$: the difference is $\tr[\gamma^\mu\gf R_A](x,x)=\tr[\{\gamma^\mu,\gf\}S_A](x,x)$, which vanishes for barred $\mu$.
+\end{enumerate}
+All four versions therefore give the single equation $\partial_\mu\langle j_5^\mu\rangle_A=X_A$.
+\end{prop}
+\begin{proof}
+(1) cyclicity and $D_AS_A=1$. (2) $\Tr[\alpha\{\gf,D\}S]=\Tr[\alpha D\gf R_ADS]=\Tr[\gf R_A\alpha D]=\Tr[\alpha\gf R_AD]+\Tr[\gf R_A[\alpha,D]]$; $[\alpha,D]=[\alpha,\Db]$ is $\gf$-odd, $R_A$ is $\gf$-even, and $\Tr[\gf\,(\text{even})(\text{odd})]=0$ by conjugation with $\gf$. (3) $\langle\bar\psi\gamma^\mu(\ghf-\gf)\psi\rangle=\Tr[\gamma^\mu\gf R_AD_AS_A]$ and $\tr[\gamma^\mu\gf(S+\gf S\gf)]=\tr[\gamma^\mu\gf S]+\tr[\gf\gamma^\mu S]$.
+\end{proof}
+\paragraph{Answer to ``where does the anomaly live''.} In version I: in the evanescent operator (Jacobian zero). In version II: in the Jacobian, with $\langle J_{\rm def}\rangle=\langle j_5\rangle$, so \emph{not} in the difference of currents. In version III: nowhere, the identity is $0=0$. These are the same statement, Eq.~\eqref{eq:JacX}. With external fermion legs the versions differ by contact terms, which for II are nonlocal ($\propto R_A(x,z)$). The same algebra holds on the lattice: L\"uscher's identity is the naive Wilson-type identity plus the Schwinger--Dyson equation that converts $\langle a\bar\psi D\gf D\psi\rangle$ into $-a\Tr[\gf D]$. The lattice identity is useful only because $\ghf=\gf(1-aD)$, the current, and the Jacobian density $-a\,\tr[\gf D](x,x)$ are local.
+
+\section{The DR hat-measure}\label{sec:measure}
+DR integration with 4-dimensional external data is $\int d^dp=\int d^4\bar p\int d^n\hat p$, the transverse integral defined by continuation in $n$ (Collins, \emph{Renormalization}, ch.~4) \textsf{[L]}. For $g=g(\hat p^2)$,
+\begin{equation}
+\int\dmu\,g=\frac{(4\pi)^{\epsilon}}{\Gamma(-\epsilon)}\int_0^\infty ds\,s^{-1-\epsilon}g(s).
+\end{equation}
+\begin{lemma}[\textsf{P,S}]\label{lem:measure}
+Let $g$ be continuous at $s=0$ with $g(s)-g(0)=O(s^{\delta'})$, $\delta'>0$, and have a large-$s$ asymptotic expansion in terms $s^a\ln^js$. Then, as $\epsilon\to0$,
+\begin{equation}
+\int\dmu\,g\ \longrightarrow\ g(0)-\big[\text{coefficient of }s^0\big]_{s\to\infty}-c_1\Big(\frac1\epsilon+\ln4\pi-\gamma_E\Big),
+\end{equation}
+where $c_1$ is the coefficient of $s^0\ln s$; pure powers $s^a$ and $s^a\ln s$ with $a\neq0$ drop out. For bounded $g$ this is $g(0)-g(\infty)$, with $\int\dmu\,g=-\frac{(4\pi)^\epsilon}{\Gamma(1-\epsilon)}\int_0^\infty ds\,s^{-\epsilon}g'(s)$.
+The rule fails if $g$ is singular at $s=0$ (example: $1/(s(1+s))\to-1$).
+\end{lemma}
+\begin{proof}
+Bounded case: write $g=g_\infty+(g-g_\infty)$; the constant is scaleless, the remainder converges for $-\delta<\epsilon<0$, and integration by parts gives an expression analytic for $-\delta<\epsilon<1$ that equals $-\int g'$ at $\epsilon=0$. General case: subtract the growing terms of the expansion multiplied by $s^N/(1+s)^N$-type interpolants; each pure power is scaleless after continuation, and $\int_0^\infty ds\,s^{-\epsilon}/(s+a)=a^{-\epsilon}\pi/\sin\pi\epsilon$ gives the logarithmic term. (The general rule was also checked by the referee with exact Mellin continuations, \texttt{calc/refB/ref\_structure.py}; e.g.\ $s^2/(1+s)\to1$, $s\ln(1+s)\to-1$.)
+\end{proof}
+\noindent So the DR measure over the evanescent momentum returns the massless mode minus the $m^0$ term of the large-mass expansion; ``massless minus infinitely heavy mode'' is correct only for bounded $g$, and logarithmic growth becomes the $1/\epsilon$ pole. This is the content of the $\mu^2$-integral representation of DR \textsf{[L]}: Bern--Morgan, hep-ph/9511336 (powers of $\mu^2$ become dimension-shifted integrals and give the rational terms), and the four-dimensional formulation FDF of Fazio, Mastrolia, Mirabella, Torres Bobadilla, 1404.4783, both described in Sec.~2 (\texttt{02\_fdf.tex}) of the review 1705.01827 in \texttt{papers/}. FDF represents the $(-2\epsilon)$ gamma matrices as $\propto\gamma^5_{[4]}$ with $\sla k_{[-2\epsilon]}\sla k_{[-2\epsilon]}=-\mu^2$ and propagator numerator $\sla k_{[4]}+i\mu\gamma^5_{[4]}+m$, which is the mode operator $\Db_A+im\Gamma$ of Prop.~\ref{prop:modes}. Props.~\ref{prop:modes}, Lemma~\ref{lem:measure} and Eq.~\eqref{eq:PVrep} are therefore not new; the label \textsf{[P,S]} refers to the independent derivation and check given here. Checked numerically, including the logarithmic case and the tensor-reduction factor used below, in \script{check\_measure\_lemma.py}.
+
+\section{The anomaly at one loop}\label{sec:anomaly}
+For a background gauge field the fermion integral is exactly one loop. By Prop.~\ref{prop:modes}, in a 4D background
+\begin{equation}
+\tr[\gf\hat{\sla\partial}S_A](x,x)=\int\dmu(\hat p)\ f_A(\hat p^2;x),\qquad
+f_A(m^2;x)\equiv\tr\Big[\gf\frac{m^2}{m^2-\Db_A^2}\Big](x,x)\quad(\text{4D trace}),
+\end{equation}
+because the term with a single $\hat{\sla p}$ has vanishing trace. Therefore
+\begin{equation}
+X_A=-\tr[\gf R_AD_A](x,x)=-2\int\dmu\,f_A=2\big[f_A(\infty)-f_A(0)\big] .
+\label{eq:Xf}
+\end{equation}
+$f_A(M^2)$ is Fujikawa's regulated $\tr[\gf\,g(-\Db^2/M^2)]$ with regulator function $g(s)=1/(1+s)$, and it is also $-M\langle\bar\psi\gf\psi\rangle_M$ of a 4D fermion of mass $M$ (the PV regulator contribution). Perturbatively $f_A(0)=0$ for non-exceptional external momenta; at exactly zero external momenta $m^2I_3(m^2)$ is constant and the integral is scaleless (the lemma's hypothesis at $s=0$ fails), so the condition is needed here and not only in Prop.~\ref{prop:oneloop}. That the anomaly is the $\hat p^2$ term of the triangle is 't~Hooft--Veltman (1972) \textsf{[L]}.
+
+\paragraph{Explicit $O(A^2)$ computation \textsf{[S]}.} With $-\Db_A^2=-\bar D^2-\Sigma$, $\Sigma=\frac{ie}{2}\bar\gamma_\mu\bar\gamma_\nu F_{\mu\nu}$, the only $O(A^2)$ term with nonzero $\gf$-trace is $G\Sigma G\Sigma G$, $G=(\bar p^2+m^2)^{-1}$. In terms of Feynman diagrams, with $V=ie\bar{\sla A}$, the triangle integrand reduces \emph{pointwise in the loop momentum} to
+\begin{equation}
+\tr\big[\gf\,i\hat{\sla p}\,S_0(p{+}k_1{+}k_2)V(k_2)S_0(p{+}k_1)V(k_1)S_0(p)\big]
+=\hat p^2\,\frac{\tr[\gf\Sigma(k_2)\Sigma(k_1)]}{p^2(p+k_1)^2(p+k_1+k_2)^2},
+\label{eq:pointwise}
+\end{equation}
+with $\tr[\gf\Sigma\Sigma]=-e^2\epsilon_{\mu\nu\rho\sigma}F_{\mu\nu}F_{\rho\sigma}$. The only loop integral is
+\begin{equation}
+J(\epsilon)=\int\!\frac{d^dp}{(2\pi)^d}\frac{\hat p^2}{p^2(p+k_1)^2(p+k_1+k_2)^2}
+=-\frac{\Gamma(1+\epsilon)}{2(4\pi)^{2-\epsilon}}\int_{\rm simplex}\!\!2\,dx\,dy\,\Delta^{-\epsilon}\ \to\ -\frac1{32\pi^2},
+\end{equation}
+or, in two steps, $J=\int\dmu(m)\,m^2I_3(m^2)$ with $I_3$ the massive 4D scalar triangle, $m^2I_3\to0$ for $m\to0$ and $m^2I_3\to1/(32\pi^2)$ for $m\to\infty$ (decoupling limit), in agreement with Lemma~\ref{lem:measure}. Hence
+\begin{equation}
+\boxed{\ \partial_\mu\langle j_5^\mu\rangle_A=X_A=-2J(0)\,\tr[\gf\Sigma\Sigma]=-\frac{e^2}{16\pi^2}\,\epsilon_{\mu\nu\rho\sigma}F_{\mu\nu}F_{\rho\sigma}=2a(x)\ }
+\end{equation}
+where $a(x)=\lim_M\tr[\gf e^{\Db^2/M^2}](x,x)=-\frac{e^2}{32\pi^2}\epsilon FF$ is the Fujikawa density in the same conventions (heat-kernel regulator and resolvent regulator give the same coefficient). The sign was fixed independently by the referee (\texttt{calc/refB/ref\_anomaly.py}, Minkowski signature, own matrices, $n=2,4$): with $\mathcal L=\bar\psi i\gamma^\mu(\partial_\mu+ieA_\mu)\psi$, $\gf=i\gamma^0\gamma^1\gamma^2\gamma^3$,
+\begin{equation}
+\partial_\mu j_5^\mu=+\frac{e^2}{2\pi^2}\,\mathbf E\!\cdot\!\mathbf B=+\frac{e^2}{16\pi^2}\epsilon^{\mu\nu\rho\sigma}F_{\mu\nu}F_{\rho\sigma}\quad(\epsilon^{0123}=-1),
+\end{equation}
+the textbook ABJ result and the physical sign (Landau-level counting). My Euclidean expression maps to this under the continuation $\gamma_j^E=-i\gamma^j$, $\gf^E=-\gf^M$; that continuation is a hand calculation by the referee, the ratio to $\mathbf E\!\cdot\!\mathbf B$ is scripted.
+
+The Ward identity $\partial\cdot j_5=\Oh$ itself rests on $i\bar{\sla q}\gf=D_0(p+q)\gf+\gf D_0(p)-2i\gf\hat{\sla p}$ ($\hat q=0$); the first two terms give two-point ``bubbles'' whose traces are $\propto\epsilon_{\nu\alpha\rho\beta}p_\alpha k_\beta$ and integrate to zero. All of this is in \script{check\_anomaly.py} (parts A--E): Eq.~\eqref{eq:pointwise} with explicit matrices for $n=2,4$, $J(\epsilon)$ in closed form against the two-step numerical integral at $\epsilon=0.5,0.25$, the limits, and the assembly.
+
+\begin{remark}[\textsf{C}]
+Nonperturbatively $f_A(0;x)=\sum_{\text{zero modes}}\phi_0^\dagger\gf\phi_0(x)$, so \eqref{eq:Xf} would read ``zero-mode chirality density minus anomaly density'', which integrates to zero by the index theorem, as $\int\partial\cdot j_5$ must. I have not checked this beyond the formal level.
+\end{remark}
+
+\section{Conjecture A at one loop, and the Pauli--Villars representation}\label{sec:oneloop}
+\begin{prop}[\textsf{P,S}; one-loop locality of evanescent and $R$ insertions]\label{prop:oneloop}
+Consider a one-loop integral with 4-dimensional external momenta and polarizations, non-exceptional Euclidean kinematics, whose numerator after $\gamma$-algebra contains $(\hat\ell^2)^j$, $j\ge1$, and/or an explicit factor $n$ from $\hat\gamma^a\dots\hat\gamma_a$. Then its $\epsilon\to0$ limit is a polynomial in the external momenta.
+\end{prop}
+\begin{proof}
+Feynman parametrization shifts $\ell$ by a 4-dimensional vector, so $\hat\ell$ is untouched, and
+\[\int d^d\ell\,(\hat\ell^2)^jF(\ell^2)=c_j\int d^d\ell\,(\ell^2)^jF(\ell^2),\qquad
+c_j=\frac{\Gamma(n/2+j)\Gamma(d/2)}{\Gamma(n/2)\Gamma(d/2+j)}=-\frac{\epsilon}{j(j+1)}+O(\epsilon^2).\]
+The remaining standard integral has at most a simple UV pole with polynomial residue (no IR poles at non-exceptional momenta). $O(\epsilon)\times$ pole is that polynomial.
+\end{proof}
+\noindent This is the one-loop Bonneau statement \textsf{[L]} (2303.09120, Sec.\ on Bonneau identities). Two corollaries:
+
+\emph{(a) $R$-insertions are the rational terms.} Writing $S=S_\chi+\frac12R$ on every line of a fermion loop with 4D external fields, terms with an odd number of $R$'s vanish and terms with $2j\ge2$ factors of $R$ carry $(\hat p^2)^j$, hence are local. Example \textsf{[S]}: in the vacuum polarization $\Pi^{RR}_{\mu\nu}=4e^2\delta_{\mu\nu}\int_p\hat p^2/(p^2(p+k)^2)\to\frac{e^2k^2}{24\pi^2}\delta_{\mu\nu}$, the finite non-transverse local term that the $S_\chi$-only loop needs to satisfy the \emph{vector} Ward identity. The split $S=S_\chi+\frac12R$ is the familiar split of one-loop amplitudes into 4D-numerator and ``$\mu^2$'' (rational) parts; nothing here is specific to chirality.
+
+\emph{(b) PV representation.} If the 4D integral at fixed $\hat p^2=m^2$ converges, the BMHV amplitude is $\int\dmu(m)\,\Gamma_4(m^2)$ with $\Gamma_4$ the amplitude of a 4D Dirac fermion of mass $m$, and by Lemma~\ref{lem:measure} it equals $\Gamma_4(0)-\Gamma_4(\infty)$: massless loop minus the decoupling limit, i.e.\ a single PV subtraction at infinite mass. With an explicit evanescent factor $m^2$ one has $g(0)=0$ and the result is \emph{minus the large-mass limit}, local by the large-mass expansion. Formally, with $W_{\rm PV}(m)=-\ln\det\mathcal D_{\rm PV}(m)$,
+\begin{equation}
+W_{\rm BMHV}[A]=-\int\dmu(m)\,W_{\rm PV}(m)[A],\qquad \mathcal D_{\rm PV}(m)=\frac{m\,\Db_A}{\Db_A+m},\qquad\{\gf,\mathcal D_{\rm PV}^{-1}\}=\frac{2}{m}\gf ,
+\label{eq:PVrep}
+\end{equation}
+and mode by mode \textsf{[S]}
+\begin{equation}
+\Tr[\alpha\gf R_A(m)D_A(m)]=2\Tr\Big[\alpha\gf\frac{m^2}{m^2-\Db_A^2}\Big]=-\frac2m\Tr[\alpha\gf\mathcal D_{\rm PV}(m)]+2\Tr[\alpha\gf].
+\end{equation}
+So each hat-mode of BMHV carries $2\Tr[\alpha\gf]$ \emph{minus} the L\"uscher Jacobian of the PV operator $\mathcal D_{\rm PV}(m)$, which satisfies GW with local, field-independent $R=2/m$ (the PV solution of Clancy--Kaplan--Singh, 2309.08542); the sign is restored by the measure, consistently with $W_{\rm BMHV}=-\int\dmu\,W_{\rm PV}$. In the 4D continuum at fixed $m$ the term $2\Tr[\alpha\gf]$ is an unregulated trace; this is the statement of 2309.08542 that $\mathcal D_{\rm PV}$ ``is not fully regulated, but the phase of its determinant is''. Equation~\eqref{eq:PVrep} is formal for amplitudes whose 4D integral diverges at fixed $m$ (two-, three-, four-point functions without evanescent factors); there the order of integration matters and the logarithmic case of Lemma~\ref{lem:measure} produces the poles. I claim \eqref{eq:PVrep} rigorously only for 4D-convergent integrands, which includes the anomaly.
+
+\begin{center}\small
+\begin{tabular}{p{0.17\textwidth}p{0.2\textwidth}p{0.27\textwidth}p{0.26\textwidth}}
+\toprule
+regulator & $R=\gf\{\gf,S\}$ & range of $R$ & $-\tr[\gf RD](x,x)$\\
+\midrule
+overlap / GW lattice & $a$ & $0$ (ultralocal), field independent & $2a(x)+O(a)$, local, topological\\
+Pauli--Villars & $2/M$ for $\mathcal D_{\rm PV}$ & $0$ for $\mathcal D_{\rm PV}$; $1/M$ for the regulator field & $\to2a(x)$ as $M\to\infty$\\
+BMHV, 4D background & $2\hat{\sla\partial}(\Db_A^2+\hat\partial^2)^{-1}$ & $1/|\hat p|$ per mode; power law in $d$ dimensions & $2a(x)$, from $|\hat p|\to\infty$\\
+BMHV, general $A$ & $2\gf S_A\gf\Dh_AS_A$ & nonlocal, field dependent & local only via Bonneau\\
+NDR & $0$ & -- & $0$ (no anomaly from this mechanism)\\
+Wilson lattice & $\gf\{\gf,S_W\}$ & $\sim a$, not a contact term & $2a(x)+O(a)$ (Karsten--Smit) \textsf{[L]}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Beyond one loop: evanescent insertions on a fermion line and $Z_5$}\label{sec:beyond}
+With dynamical photons $\hat p$ is not conserved along a fermion line, $\hat A\ne0$ and $F_{\bar\mu\hat\nu}\ne0$ inside loops, so Props.~\ref{prop:modes} and the PV representation are lost; $R_A$ is only given by \eqref{eq:RA}.
+
+\paragraph{One-loop insertion of $\Oh$ on a fermion line \textsf{[S]}.} Feynman gauge, off-shell 4D momenta $p\to p'=p+q$. The operator vertices are $2i\gf\hat{\sla\ell}$ and $2ie\gf\hat\gamma^\mu$. Three 1PI diagrams:
+\begin{align}
+A&=\int_k(-ie\gamma^\mu)S_0(p'{+}k)\,2i\gf\hat{\sla k}\,S_0(p{+}k)(-ie\gamma_\mu)\frac1{k^2}\nonumber\\
+ &=-2ie^2(2-n)\,\gf\bar{\sla q}\int_k\frac{\hat k^2}{k^2(p+k)^2(p'+k)^2}\ \to\ \frac{ie^2}{8\pi^2}\gf\sla q,\nonumber\\
+B&=\int_k2ie\gf\hat\gamma^a\,S_0(p{+}k)(-ie\hat\gamma_a)\frac1{k^2}=ie^2\,nB_0\,\gf\sla p\ \to\ -\frac{ie^2}{8\pi^2}\gf\sla p,\nonumber\\
+C&=\int_k(-ie\hat\gamma_a)S_0(p'{+}k)\,2ie\gf\hat\gamma^a\frac1{k^2}\ \to\ +\frac{ie^2}{8\pi^2}\gf\sla p',
+\end{align}
+using $\int_k\hat k^2/(\dots)\to-1/(32\pi^2)$ and $nB_0\to-1/(8\pi^2)$. The tree vertex of $\partial_\mu j_5^\mu$ is $i\gf\bar{\sla q}$, so
+\begin{equation}
+\boxed{\ \big\langle\psi(p')\,\Oh\,\bar\psi(p)\big\rangle^{\rm 1PI}_{\text{1-loop}}=\frac{\alpha}{\pi}\,i\gf\bar{\sla q}=\frac\alpha\pi\,\big\langle\psi(p')\,\partial_\mu j_5^\mu\,\bar\psi(p)\big\rangle_{\rm tree}\quad(\epsilon\to0)\ }
+\label{eq:Z5}
+\end{equation}
+The $\gamma$-algebra is verified with explicit matrices ($n=2,4$) and the integrals symbolically (\script{check\_z5.py}); the prefactors of the three diagrams are assembled by hand in that script. The referee recomputed the result independently (\texttt{calc/refB/ref\_z5.py}: operator insertion, and Larin's vertex condition $Z_5\Lambda_A=\Lambda_V\gf$, contraction coefficients fitted at $n=2,4,6$ and predicted at $n=8$) and agrees diagram by diagram. Equation~\eqref{eq:Z5} is the known finite renormalization of the axial current \textsf{[L]}: Larin, hep-ph/9302240 (in \texttt{papers/}), Eq.~(z5), $Z_5^{ns}=1+a(-4C_F)+\dots$ with $a=\alpha_s/4\pi$, QED limit $C_F=1$: $Z_5=1-\alpha/\pi$. (Larin defines the current through the $\epsilon$ tensor; it agrees with $\bar\psi\bar\gamma^\mu\gf\psi$ at this order.)
+
+\emph{Diagram split.} $A$ is $\hat k^2$ times a 4D-convergent integral: by Lemma~\ref{lem:measure} it is minus the decoupling limit of a 4D triangle in which fermion \emph{and photon} have mass $|\hat k|$, and it gives exactly half of $Z_5-1$. $B+C$ is $n\times$(logarithmic pole) from the $\epsilon$-scalar vertices $\bar\psi\gf\hat{\sla A}\psi$ of $\Oh$; it has no fixed-mass 4D meaning and gives the other half. This is the concrete reason the mode-by-mode PV/GW structure does not produce $Z_5$. (Feynman gauge. The split is gauge dependent: Aoyama and Tonin, Nucl.\ Phys.\ B179 (1981) 293, App.~2, find $\frac32+\frac12$ for the same two graph classes in Landau gauge, with the same total.)
+
+\paragraph{Consequences.}
+\begin{enumerate}
+\item Conjecture A in the form ``an evanescent insertion equals a local \emph{amplitude}'' is a one-loop statement. At two loops the insertion of $\Oh$ in the photon--photon function contains the subgraph \eqref{eq:Z5}, i.e.\ $\frac\alpha\pi\times$ the one-loop matrix element of $\partial_\mu j_5^\mu$; in a general Green function this is a nonlocal function of the momenta. The all-orders statement is Bonneau's \textsf{[L]}: $N[\Oh]=\sum_ic_i(\alpha)N[\mathcal O_i]$ with local 4D operators $\mathcal O_i$ inside renormalized Green functions, here $\mathcal O_i\in\{\epsilon FF,\ \partial_\mu j_5^\mu,\dots\}$ with $c_{\partial j_5}=\alpha/\pi+O(\alpha^2)$. It concerns the local operator $\Oh$, not the nonlocal $R_A$.
+\item The same computation with a flavor matrix gives $\Oh^a\to\frac\alpha\pi\partial_\mu j_5^{a\mu}$ for the non-anomalous non-singlet current. This restates that BMHV needs $Z_5$; it is not a new result. The fair lattice comparison is for the \emph{Noether current of the naive transformation} $\delta\psi=\gf\psi$. On a GW lattice the breaking of the naive transformation is $a\bar\psi D\gf D\psi$ with ultralocal $R=a$: both factors of $D$ act on the external legs and leave contact terms only. L\"uscher, hep-lat/9802011: the GW identity ``protects the quark masses from additive renormalizations'', and ``In perturbation theory the one-particle irreducible diagrams are chirally invariant in the ordinary sense, because the internal fermion lines represent the propagation of $\psi+\chi$ and the vertices are manifestly invariant. Non-symmetric counterterms are hence not needed to renormalize the theory.'' In BMHV $\bar\psi\bar\gamma^\mu\gf\psi$ is the Noether current of the naive transformation, the breaking $2\bar\psi\gf\Dh\psi$ is not of the form $\bar\psi D(\text{ultralocal})D\psi$, and Eq.~\eqref{eq:Z5} is a non-symmetric counterterm that is needed. A generic local lattice current is not protected either; the statement is only about the Noether current. The reference for the absence of current renormalization with GW fermions is P.~Hasenfratz, hep-lat/9802007 (cited by L\"uscher), which is \emph{not} in \texttt{papers/}; I do not quote its content.
+\item IR caveat: with on-shell massless legs or exceptional momenta, evanescent factors can multiply IR poles with non-polynomial residues; Prop.~\ref{prop:oneloop} does not cover that case.
+\end{enumerate}
+
+\section{Blocking}\label{sec:blocking}
+\begin{prop}[\textsf{P,S}]\label{prop:block}
+Block the $d$-dimensional field onto a 4D field $\chi$ \`a la Ginsparg--Wilson, $e^{-\bar\chi D_{\rm eff}\chi}\propto\int d\psi d\bar\psi\,e^{-\alpha(\bar\chi-\bar\psi B^\dagger)(\chi-B\psi)-\bar\psi D_A\psi}$, with $B$ any $\hat x$-smearing that is even in $\hat p$ and spinor-trivial (e.g.\ restriction to $\hat x=0$). Then $D_{\rm eff}^{-1}=\alpha^{-1}+BS_AB^\dagger$ and, in a 4D background,
+\begin{equation}
+\{\gf,D_{\rm eff}^{-1}\}=\frac2\alpha\gf+\gf\,BR_AB^\dagger=\frac2\alpha\gf ,
+\end{equation}
+because $BR_AB^\dagger=\int\dmu\,w(\hat p^2)\,2i\hat{\sla p}\,(\dots)(\hat p^2)=0$. In the continuum, for $B=$ restriction to $\hat x=0$, $BS_AB^\dagger=\int\dmu\,\Db_A(\Db_A^2-\hat p^2)^{-1}=-(4\pi)^\epsilon\Gamma(1+\epsilon)\,\Db_A(-\Db_A^2)^{-1-\epsilon}\to\Db_A^{-1}$, which anticommutes with $\gf$ for every $\epsilon$.
+\end{prop}
+\noindent So blocking yields a GW relation with local $R_{\rm eff}=2/\alpha$, but all of it comes from the blocking kernel; as $\alpha\to\infty$, $R_{\rm eff}=0$ and $D_{\rm eff}$ is an analytically regularized, chirally symmetric 4D operator. The evanescent $R$ is invisible to 4D fields. Since $BS_AB^\dagger\to\Db_A^{-1}$, the blocked operator is $D_{\rm eff}=\alpha\Db_A/(\Db_A+\alpha)=\mathcal D_{\rm PV}(\alpha)$: blocking BMHV onto 4D fields returns the PV GW operator of Eq.~\eqref{eq:PVrep} with $M=\alpha$ (referee; verified numerically in \texttt{calc/refB/ref\_structure.py}), which ties this section to Sec.~\ref{sec:oneloop}. $R_{\rm eff}=2/\alpha$ from the kernel is how the original Ginsparg--Wilson construction works and is not a defect; the informative statement is $BR_AB^\dagger=0$, which holds for any $SO(n)$-invariant spinor-trivial $B$. The anomaly must then sit in the leftover determinant $\det(D_A+\alpha B^\dagger B)$ of the unblocked modes; this is \textsf{[C]}: asserted, clear for $\alpha\to\infty$, not computed at finite $\alpha$. The blocking route therefore does not produce a GW relation in which the evanescent $R$ becomes a local $R$; the only local-$R$ GW structure present is the mode-by-mode PV one of Eq.~\eqref{eq:PVrep}. Checks: \script{check\_blocking\_pv.py} (ii), (iii).
+
+\section{The tower as a recipe for one-loop counterterms}\label{sec:tower}
+This section carries out the test recommended by the referee. Model: the abelian chiral theory of 2109.11042, a right-handed fermion with BMHV vertex $\bar\gamma^\mu P_R$ and $d$-dimensional kinetic term; in the Euclidean conventions of this note
+\begin{equation}
+S=\int\bar\psi\big(\sla\partial+ie\mathcal Y\,\bar{\sla A}P_R\big)\psi,\qquad W[A]=-\ln\det=-\Tr\ln(1+S_0V),\quad V=ie\mathcal Y\bar{\sla A}P_R .
+\end{equation}
+\paragraph{Mode picture.} In a 4D background $\hat p$ is conserved and, after the rotation $U$ of Prop.~\ref{prop:modes} (which commutes with $P_R$), the mode $m=|\hat p|$ is a 4D Dirac fermion $\bar\psi(\bar{\sla\partial}+m+ie\mathcal Y\bar{\sla A}P_R)\psi$: the mass term couples the charged $\psi_R$ to the neutral $\psi_L$ and breaks the gauge symmetry. Since $P_RS_mP_L$ keeps only the chirality-preserving part $S_{\rm odd}=-i\bar{\sla k}/(k^2+m^2)$ of each internal propagator, the parity-even part of the loop is
+\begin{equation}
+W_{\rm chiral}(m)=\tfrac12W_{\rm QED}(m)+\Delta(m),\qquad
+\Delta(m)=-\tfrac12\,W_{\rm QED}(m)\big|_{\ge2\ \text{mass insertions}},
+\end{equation}
+where $W_{\rm QED}(m)$ is the vector-like loop of mass $m$. $\int\dmu\,W_{\rm QED}(m)$ is ordinary dimensionally regularized massless QED and is gauge invariant. Hence, by Lemma~\ref{lem:measure},
+\begin{equation}
+\boxed{\ W_{\rm noninv}=\int\dmu(m)\,\Delta(m)=\Delta\big|_{m=0}-\big[\Delta\big]_{m^0,\ m\to\infty},\qquad S^1_{\rm fct}=-W_{\rm noninv}\ }
+\label{eq:recipe}
+\end{equation}
+with $\Delta|_{m=0}=0$ at non-exceptional momenta: \emph{the finite symmetry-restoring counterterm is the gauge-non-invariant non-decoupling constant of a heavy 4D fermion whose mass breaks the gauge symmetry.} ($\Delta$ is identical to the $R$--$R$ insertions of Track C, Sec.~``Counterterms as $R$--$R$ insertions'', with $R/2\leftrightarrow S_{\rm even}=m/(k^2+m^2)$.)
+
+\paragraph{Two-point function.} The two-insertion term of $W_2=\frac12\Tr(S_mV)^2$ gives $\Delta_2=e^2\mathcal Y^2\,m^2B_0(m^2;p^2)\int_pA_\mu(-p)A_\mu(p)$ with the 4D bubble $16\pi^2B_0=C_{\rm reg}-\int_0^1dx\ln(m^2+x(1-x)p^2)$. This 4D integral is logarithmically divergent and needs a 4D regulator; $C_{\rm reg}$ is its constant (cutoff on $k^2$: $\ln\Lambda^2-1$; PV with fixed mass $\Lambda$: $\ln\Lambda^2$). Large-mass expansion: $16\pi^2m^2B_0=m^2C_{\rm reg}-m^2\ln m^2-\frac{p^2}{6}+O(1/m^2)$. The regulator constant multiplies a pure power of $m^2$ and drops out; the $m^0$ coefficient is $-p^2/6$. Therefore
+\begin{align}
+W^{(2)}_{\rm noninv}&=\frac{e^2\mathcal Y^2}{16\pi^2}\,\frac16\int_pp^2A_\mu(-p)A_\mu(p)\nonumber\\
+\Longrightarrow\quad S^1_{\rm fct}&\supset\frac{1}{16\pi^2}\Big(-\frac{e^2\mathcal Y^2}{6}\Big)\int\bar A\!\cdot\!\bar\partial^2\bar A\quad(\text{Minkowski}),
+\end{align}
+the first term of Eq.~(Sfct1L) of 2109.11042, and $\Pi^{\mu\nu}_{\rm noninv}=\frac13\bar p^2\bar g^{\mu\nu}$ in Track C's units. The exact $d$-dimensional value $16\pi^2\!\int_k\hat k^2/(k^2(k+p)^2)\to p^2/6$ agrees.
+
+\emph{Regulator dependence.} Any mass-independent 4D regulator changes $\Delta(m)$ by a polynomial in $m^2$ and $p$, which is invisible to $\int\dmu$ (it shifts $\Delta|_{m=0}$ and the $m^0$ coefficient equally). A regulator tied to the mode mass does matter: with a cutoff $\Lambda^2=\lambda m^2$ the $p^2$ coefficient becomes $-\frac{\lambda^2(\lambda+3)}{6(\lambda+1)^3}$, e.g.\ $-\frac1{12}$ at $\lambda=1$, and $-\frac16$ only for $\lambda\to\infty$. The 4D regulator must be removed before the large-mass limit.
+
+\paragraph{Four-point function.} At zero momentum with constant $A$, $W_4=\frac14\Tr(S_mV)^4$. The two-insertion terms cancel after 4D angular averaging ($4\times2-2\times4=0$ in units of $k^2m^2(A^2)^2$), and the four-insertion term gives $\Delta_4=-\frac12e^4\mathcal Y^4(A^2)^2\,m^4\!\int_k(k^2+m^2)^{-4}=-\frac{e^4\mathcal Y^4}{16\pi^2}\frac1{12}(A^2)^2$, a 4D-convergent, regulator-free constant. Hence
+\begin{equation}
+W^{(4)}_{\rm noninv}=+\frac{e^4\mathcal Y^4}{16\pi^2}\frac1{12}\int(A^2)^2\quad\Longrightarrow\quad S^1_{\rm fct}\supset\frac1{16\pi^2}\frac{e^4\mathcal Y^4}{12}(\bar A^2)^2\ \ (\text{Minkowski}),
+\end{equation}
+the second term of Eq.~(Sfct1L), and the four-point vertex $\frac23e^4\mathcal Y^4(\bar g\bar g+\bar g\bar g+\bar g\bar g)$ of Track C. The $d$-dimensional value $16\pi^2\!\int_k\hat k^4/(k^2+\mu^2)^4\to-\frac16$ agrees with minus the heavy-mode constant $\frac16$.
+
+\paragraph{Fermionic counterterm.} The referee expected the recipe to fail here because of the $\epsilon$-scalar vertices that carry half of $Z_5$. In this model it does not fail: the BMHV vertex $\bar\gamma^\mu P_R$ contains no $\hat\gamma$, so $\hat A$ does not couple and no explicit factor $n$ arises. The Ward-identity defect between vertex and self-energy is, exactly,
+$P_RS\bar\gamma^\rho SP_L-P_RS\bar\gamma^\rho P_RSP_L=S_{\rm even}\bar\gamma^\rho S_{\rm even}P_L=\hat k^2\bar\gamma^\rho P_L/(k^2)^2$, and with the photon propagator $\delta_{\mu\nu}/k^2-(1-\xi)k_\mu k_\nu/k^4$
+\begin{equation}
+\text{defect}\ \propto\ \Big[-2\!\int_k\frac{\hat k^2}{(k^2)^3}+\frac{1-\xi}{2}\int_k\frac{\hat k^2\bar k^2}{(k^2)^4}\Big]\bar\gamma^\rho P_R
+\ \to\ -\Big[-2\cdot\frac12+\frac{1-\xi}2\cdot\frac13\Big]\frac{\bar\gamma^\rho P_R}{16\pi^2}=\frac{5+\xi}{6}\,\frac{\bar\gamma^\rho P_R}{16\pi^2},
+\end{equation}
+where $\frac12=16\pi^2m^2\!\int d^4k\,(k^2+m^2)^{-3}$ and $\frac13=16\pi^2m^2\!\int d^4k\,k^2(k^2+m^2)^{-4}$ are 4D-convergent heavy-mode constants. This is the coefficient of the third term of Eq.~(Sfct1L). The price: the same $\hat k$ flows through the photon, so the 4D loop has fermion \emph{and photon} of mass $m$. That is FDF, not a PV regulator of the fermion. (Magnitude and $\xi$ dependence are reproduced; the overall sign and the identification with the paper's operator are taken from Track C, whose integrals are the same two.)
+
+\paragraph{Verification.} \script{check\_tower\_counterterms.py}: (A) explicit BMHV matrices, $n=2,4$: $P_RSP_L=S_{\rm odd}P_L$, the pointwise two-point identity chiral $-\frac12$QED $=-2\hat k^2\delta_{\mu\nu}/(k^2(k+p)^2)$, the $\hat k^4$ and averaged $\hat k^2$ terms of the four-point numerator, and the fermion defect; (B) exact $d$-dimensional integrals; (C) 4D large-mass constants and the regulator statements; (D) assembly. The prefactors in (D) and the Euclidean--Minkowski continuation of the two bosonic terms ($\bar A\!\cdot\!\bar\partial^2\bar A$ and $(\bar A^2)^2$ are invariant, $S_M=-S_E$) are done by hand. Benchmarks: Eq.~(Sfct1L) of 2109.11042 and Track C's table.
+
+\paragraph{Assessment.}
+\begin{itemize}
+\item \emph{Positive as a shortcut.} All three one-loop finite counterterms of the abelian chiral model follow from 4D tadpole-type constants ($\frac16p^2$, $\frac16$, $\frac12$, $\frac13$) in a few lines. The mechanism is the known one: non-decoupling of a heavy fermion whose mass breaks the gauge symmetry, as for a gauge-non-invariant PV regulator.
+\item \emph{Scope.} It works for the fermionic term too, but only because the chiral BMHV vertex is purely 4-dimensional. Whenever the regularized action has $\hat\gamma$ vertices (vector-like QED with $\gamma^\mu$ in $d$ dimensions, the operator $\Oh$, $Z_5$) the $n\times$pole terms have no fixed-mass 4D meaning. Beyond one loop there are several hat momenta and no single mass; I have not tested anything at two loops.
+\item \emph{No GW content.} The recipe uses hat-momentum conservation and Lemma~\ref{lem:measure} only. The operator $D'$ of Prop.~\ref{prop:Dprime} organizes the same determinant, but the counterterms are obtained here by computing the large-mass expansion, not from a symmetry of $D'$; the fermionic term involves an open line, where $D'$ says nothing. Negative on that count.
+\end{itemize}
+
+\section{Verdict}\label{sec:verdict}
+\paragraph{Is there a BMHV GW relation with content, i.e.\ one that could fail?}
+\begin{itemize}
+\item \emph{The relation with $R_A=\gf\{\gf,S_A\}$ cannot fail.} Any invertible $D$ passes, including lattice Wilson fermions, for which $R_W=\gf\{\gf,S_W\}$, free $R_W(p)=2W/(\sum\sin^2p_\mu+W^2)$, has the same resolvent form as \eqref{eq:RAres} (\script{check\_wilson\_tautology.py}) \textsf{[S]}.
+\item \emph{The relation for $D'=\Dh_AS_A\Db_A$ with $R'=2\Dh_A^{-1}$ can fail} and Wilson fermions fail it (Prop.~\ref{prop:Dprime}). It holds in any background, and $R'$ is ultralocal in the physical directions. It constrains fermion determinants only, where it is equivalent to the PV/$\mu^2$ representation; it constrains nothing on open fermion lines.
+\item \emph{Structurally} BMHV remains the DR analog of Wilson fermions for open lines: the breaking $\{\gf,D_A\}=2\gf\Dh_A$ is a local, regulator-suppressed operator that is not of the form $D(\text{ultralocal})D$, so non-symmetric counterterms are needed, in contrast to L\"uscher's statement quoted in Sec.~\ref{sec:beyond}.
+\item \emph{NDR and PV.} NDR has $R=0$ and no anomaly from this mechanism. PV realizes GW with local $R=2/M$ for $\mathcal D_{\rm PV}$; for 4D-convergent one-loop integrands in 4D backgrounds BMHV is the $\dmu$-average of PV.
+\end{itemize}
+
+\paragraph{Conjecture A, restated.}
+\begin{center}
+\begin{tabular}{p{0.6\textwidth}p{0.33\textwidth}}
+\toprule
+statement & status\\
+\midrule
+A1: at one loop (4D external data, non-exceptional), $R$- and evanescent insertions are local polynomials & true, \textsf{[P,S]}; one-loop Bonneau / rational terms \textsf{[L]}\\
+A2: to all orders, $N[\Oh]$ is a combination of local 4D operator insertions & true, \textsf{[L]} (Bonneau); not re-derived\\
+A3: ``$R$ evanescent'' gives the BMHV relation the content of the lattice one & not in the form of a protected Noether current or absence of counterterms; A3 was never sharp enough to be falsified. Precise replacement: ultralocal $R$ $\Rightarrow$ contact terms only; evanescent $R$ $\Rightarrow$ local operator insertions with nonzero coefficients\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Open points and weakest links.}
+\begin{enumerate}
+\item The finite-matrix checks use naive lattice fermions purely as an algebra testbed; they verify identities valid for any invertible matrix and cannot see the anomaly.
+\item Hand-assembled steps: part E of \script{check\_anomaly.py}, the final assert of \script{check\_z5.py}, part D of \script{check\_tower\_counterterms.py}. The first two were recomputed independently by the referee (\texttt{calc/refB/}); the third is checked only against the benchmark values.
+\item Lemma~\ref{lem:measure} is used with the 4D integral done first. For UV-divergent 4D integrands this is justified here only by the observed regulator independence (Sec.~\ref{sec:tower}) and agreement with the direct $d$-dimensional values, not by a theorem.
+\item The two-loop statements in Sec.~\ref{sec:beyond} are inferred from the one-loop subgraph and Bonneau's theorem; no two-loop integral was computed. The tower recipe is untested beyond one loop and for non-abelian fields.
+\item $D'$: its DR definition is delicate ($\Dh^{-1}$ is singular at $\hat p=0$); whether its exact L\"uscher symmetry yields anything for determinants beyond the PV representation is open. A modified local operator with a local $R[A]$ that also controls open lines is not excluded and is not found.
+\item Blocking: the location of the anomaly in the leftover determinant at finite $\alpha$ is asserted. The lattice statement on current renormalization needs hep-lat/9802007, which is not in \texttt{papers/}.
+\item The nonperturbative remark on zero modes after Eq.~\eqref{eq:Xf} is unverified.
+\end{enumerate}
+
+\appendix
+\section{Scripts}
+All in \texttt{calc/trackB/}; each prints its checks and ends with an \texttt{ALL \dots PASSED} line (\texttt{run\_all.sh} runs them all, about 4 minutes).
+\begin{center}
+\begin{tabular}{lp{0.62\textwidth}}
+\toprule
+\texttt{bmhv.py} & explicit BMHV Clifford algebra for integer $n$\\
+\texttt{check\_operator\_identities.py} & Props.~\ref{prop:RA}, \ref{prop:modes} (operator part), \ref{prop:R0}(1,2), \ref{prop:SD}\\
+\texttt{check\_measure\_lemma.py} & Lemma~\ref{lem:measure}; factor $c_j$ of Prop.~\ref{prop:oneloop}\\
+\texttt{check\_anomaly.py} & Sec.~\ref{sec:anomaly} (part E is a hand assembly)\\
+\texttt{check\_blocking\_pv.py} & Prop.~\ref{prop:modes} (modes, $U$), Eq.~\eqref{eq:PVrep} mode identity, Prop.~\ref{prop:block}, $\Pi^{RR}$\\
+\texttt{check\_z5.py} & Eq.~\eqref{eq:Z5} (final prefactors are a hand assembly)\\
+\texttt{check\_dprime.py} & Prop.~\ref{prop:Dprime}, including the Wilson counterexample\\
+\texttt{check\_tower\_counterterms.py} & Sec.~\ref{sec:tower}\\
+\texttt{check\_wilson\_tautology.py} & Wilson fermions pass the step-1 test\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{document}

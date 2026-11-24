@@ -1,0 +1,4 @@
+QED two-point, p.Pi.p (must vanish): Feynman SeriesData[eps, 0, {}, 7, 7, 1]   (1-xi) SeriesData[eps, 0, {}, 7, 7, 1]
+QED four-photon (p,-p,0,0), pppp projection (must vanish): Feynman SeriesData[eps, 0, {}, 6, 6, 1]   (1-xi) SeriesData[eps, 0, {}, 6, 6, 1]
+QED four-photon, p_mu p_nu g_{rho sigma} (must vanish): Feynman SeriesData[eps, 0, {}, 5, 5, 1]   (1-xi) SeriesData[eps, 0, {}, 6, 6, 1]
+QED four-photon, g_{mu nu} g_{rho sigma} (must vanish): Feynman SeriesData[eps, 0, {}, 5, 5, 1]   (1-xi) SeriesData[eps, 0, {}, 5, 5, 1]

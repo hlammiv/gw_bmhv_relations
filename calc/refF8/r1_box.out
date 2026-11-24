@@ -1,0 +1,17 @@
+PASS (1)[P] 4D PT triangle: leg divergences equal, C/(i/12pi^2) = 1, local residual small  C/(i/12pi^2) = [1.+0.j 1.+0.j 1.+0.j], resid 3.0e-16
+PASS (1)[P] two orientations have equal odd parts  1.1e-15
+PASS (1)[R] 4D PT triangle: leg divergences equal, C/(i/12pi^2) = 1, local residual small  C/(i/12pi^2) = [1.+0.j 1.+0.j 1.+0.j], resid 3.5e-16
+PASS (1)[R] two orientations have equal odd parts  4.8e-16
+PASS (1) triangle: sum_nodes W L2 = 0 (no log-cutoff dependence)  4.1e-16
+PASS (1) one bulk leg lambda = 0.5: F = 0.7186193 (F4, refF6)  F = 0.71861929
+PASS (2) C4 = l^4 coefficient of the odd box (per ordering) vanishes identically  max 0.0e+00
+FAIL (3)[P] 4D box converged (order 7 vs 9)  3.9e-05, |A| = 5.3284e-03 (15s)
+FAIL (3)[P] 4D box C-odd: reversed orientation = -A  |A+Arev|/|A| = 4.5e-06
+PASS (3)[R] 4D box converged (order 7 vs 9)  2.5e-05, |A| = 4.4644e-03 (12s)
+PASS (3)[R] 4D box C-odd: reversed orientation = -A  |A+Arev|/|A| = 7.7e-07
+FAIL (3) box at finite khat (3 directions) C-odd  7.8e-05 (153s)
+PASS (4) colour-ordered WI on the 4D leg 1 at Khat != 0, legs 2,3,4 bulk, 3 directions  rel dev 9.8e-05 (order 7) -> 1.9e-05 (order 9); |k1.A| = 3.022e-03 (211s)
+PASS (4) colour-ordered WI on the 4D leg 1 at Khat != 0, only leg 3 bulk  rel dev 3.7e-05 (order 7) -> 2.7e-06 (order 9); |k1.A| = 3.858e-03 (104s)
+PASS (4) colour-ordered WI on the 4D leg 1 at Khat != 0, legs 2,4 bulk, 2 directions, near-cancelling  rel dev 6.6e-05 (order 7) -> 6.5e-06 (order 9); |k1.A| = 3.294e-03 (154s)
+
+FAILURES: ['(3)[P] 4D box converged (order 7 vs 9)', '(3)[P] 4D box C-odd: reversed orientation = -A', '(3) box at finite khat (3 directions) C-odd']

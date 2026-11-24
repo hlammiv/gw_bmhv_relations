@@ -1,0 +1,11 @@
+(i) self-energy difference BMHV - NDR (coefficient of pslash P_X, units 1/16pi^2):
+   dSL = h1*h2*xi/3 + 2*h1*h2/3 + h1*l2*xi/6 - h1*l2/6 + h2*l1*xi/6 - h2*l1/6 - 2*l1*l2*xi/3 - l1*l2/3
+   equals (2+xi)/3 That That - (1-xi)/6 {T,That} - (1+2xi)/3 T T : True
+   dSR = h1*h2*xi/3 + 2*h1*h2/3 + h1*r2*xi/6 - h1*r2/6 + h2*r1*xi/6 - h2*r1/6 - 2*r1*r2*xi/3 - r1*r2/3
+   equals (2+xi)/3 That That - (1-xi)/6 {T,That} - (1+2xi)/3 T T : True
+(ii) vertex identity in the commuting sector:
+   L: y = -(aL - aR)*(h**2*xi + 5*h**2 - 2*h*l*xi + 2*h*l + l**2*xi + 5*l**2)/6
+      x (must vanish for commuting generators): 0 ;  y + dV + dS*a = 0
+   R: y = (aL - aR)*(h**2*xi + 5*h**2 - 2*h*r*xi + 2*h*r + r**2*xi + 5*r**2)/6
+      x (must vanish for commuting generators): 0 ;  y + dV + dS*a = 0
+all checks passed

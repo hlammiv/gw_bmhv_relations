@@ -1,0 +1,13 @@
+subdiagrams done 199s
+X2_F  x = -697/72 + 7*zeta(3) - 5/(4*e)    y = -5/2
+X2_G  x = -3067/900 + 6*zeta(3)/25 - 5/(12*e)    y = -5/6
+X1_J  x = -1205/288 - 9/(8*e)    y = -3/2
+X1_K  x = -93/8 - 3/e    y = -4
+x pole (1/e): -5*(xi - 4)/24   1/e^2: 0
+x finite (MSbar): 929*xi/800 + (181/25 - 6*xi/25)*zeta(3) - 4081/1200
+x finite at xi=1: -215/96 + 7*zeta(3) = 6.17481498878383
+y total: 0
+L coefficient: 0
+check pole = Pole[X1]/3: 0
+Paper II (xi=1): pole 5/8, finite -(215/96-7 zeta3) = 6.17481498878383
+time 208s

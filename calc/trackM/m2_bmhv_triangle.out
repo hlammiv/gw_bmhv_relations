@@ -1,0 +1,18 @@
+chirality R:  one loop K1 = (4*I)/3   (O(eps) term: (26*I)/9 - (4*I)/3*Lp)
+   one-loop kinetic-insertion sum (to O(eps)): -4*I + eps*(-10*I + (4*I)*Lp)
+   two loops: genuine Feynman part  (8*I)/3
+              genuine (1-xi) coeff  (2*I)/3
+              singular CT (-xi/eps)(3 vertex + kinetic)  (4*I)/3*xi
+              finite CT (5+xi)/6 kinetic                 (-2*I)/3*(5 + xi)
+   TOTAL K2(xi) = 0      without the finite counterterm: (2*I)/3*(5 + xi)
+   ratio (K2 without finite CT)/K1 = (5 + xi)/2;  finite CT / K1 = (-5 - xi)/2
+chirality L:  one loop K1 = (-4*I)/3   (O(eps) term: (-26*I)/9 + (4*I)/3*Lp)
+   one-loop kinetic-insertion sum (to O(eps)): 4*I + eps*(10*I - (4*I)*Lp)
+   two loops: genuine Feynman part  (-8*I)/3
+              genuine (1-xi) coeff  (-2*I)/3
+              singular CT (-xi/eps)(3 vertex + kinetic)  (-4*I)/3*xi
+              finite CT (5+xi)/6 kinetic                 (2*I)/3*(5 + xi)
+   TOTAL K2(xi) = 0      without the finite counterterm: (-2*I)/3*(5 + xi)
+   ratio (K2 without finite CT)/K1 = (5 + xi)/2;  finite CT / K1 = (-5 - xi)/2
+R + L (gamma5-even; must vanish): 0;  one loop R+L: 0
+time 22 s

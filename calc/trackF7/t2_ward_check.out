@@ -1,0 +1,22 @@
+PASS (b) kh^2=0.7 EE: amplitude nonzero  |Gam| = 1.078e-02
+PASS (a) kh^2=0.7 EE: WI leg 1 pointwise in K  |sum|/max|seq| = 5.2e-04 (order 3) -> 2.1e-05 (order 5);  |Gam_5-Gam_3| = 2.9e-05
+PASS (a) kh^2=0.7 EE: WI leg 2 pointwise in K  |sum|/max|seq| = 2.5e-03 (order 3) -> 7.0e-05 (order 5);  |Gam_5-Gam_3| = 2.9e-05
+PASS (a) kh^2=0.7 EE: WI leg 3 pointwise in K  |sum|/max|seq| = 1.8e-03 (order 3) -> 6.1e-05 (order 5);  |Gam_5-Gam_3| = 2.9e-05
+PASS (c) kh^2=0.7 EE: amplitude converging (order 3 -> 5 change < 10%)  0.000000e+00-1.074945e-02j vs 0.000000e+00-1.077848e-02j
+PASS (b) kh^2=0.7 cc: amplitude nonzero  |Gam| = 8.720e-04
+PASS (a) kh^2=0.7 cc: WI leg 1 pointwise in K  |sum|/max|seq| = 4.0e-04 (order 3) -> 1.5e-04 (order 5);  |Gam_5-Gam_3| = 6.0e-05
+PASS (a) kh^2=0.7 cc: WI leg 2 pointwise in K  |sum|/max|seq| = 5.4e-02 (order 3) -> 7.7e-04 (order 5);  |Gam_5-Gam_3| = 6.0e-05
+PASS (a) kh^2=0.7 cc: WI leg 3 pointwise in K  |sum|/max|seq| = 3.8e-02 (order 3) -> 1.1e-03 (order 5);  |Gam_5-Gam_3| = 6.0e-05
+PASS (c) kh^2=0.7 cc: amplitude converging (order 3 -> 5 change < 10%)  0.000000e+00-8.117817e-04j vs 0.000000e+00-8.720272e-04j
+PASS (b) kh^2=0.0 EE: amplitude nonzero  |Gam| = 2.897e-02
+PASS (a) kh^2=0.0 EE: WI leg 1 pointwise in K  |sum|/max|seq| = 6.3e-04 (order 3) -> 4.3e-05 (order 5);  |Gam_5-Gam_3| = 3.0e-06
+PASS (a) kh^2=0.0 EE: WI leg 2 pointwise in K  |sum|/max|seq| = 3.1e-03 (order 3) -> 1.2e-04 (order 5);  |Gam_5-Gam_3| = 3.0e-06
+PASS (a) kh^2=0.0 EE: WI leg 3 pointwise in K  |sum|/max|seq| = 1.6e-03 (order 3) -> 1.0e-04 (order 5);  |Gam_5-Gam_3| = 3.0e-06
+PASS (c) kh^2=0.0 EE: amplitude converging (order 3 -> 5 change < 10%)  0.000000e+00-2.896944e-02j vs 0.000000e+00-2.897241e-02j
+PASS (b) kh^2=0.0 cc: amplitude nonzero  |Gam| = 2.160e-03
+PASS (a) kh^2=0.0 cc: WI leg 1 pointwise in K  |sum|/max|seq| = 2.9e-03 (order 3) -> 1.9e-05 (order 5);  |Gam_5-Gam_3| = 7.0e-05
+PASS (a) kh^2=0.0 cc: WI leg 2 pointwise in K  |sum|/max|seq| = 2.6e-02 (order 3) -> 2.0e-03 (order 5);  |Gam_5-Gam_3| = 7.0e-05
+PASS (a) kh^2=0.0 cc: WI leg 3 pointwise in K  |sum|/max|seq| = 1.8e-02 (order 3) -> 9.4e-04 (order 5);  |Gam_5-Gam_3| = 7.0e-05
+PASS (c) kh^2=0.0 cc: amplitude converging (order 3 -> 5 change < 10%)  0.000000e+00-2.090558e-03j vs 0.000000e+00-2.160401e-03j
+
+all passed

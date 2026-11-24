@@ -1,0 +1,6 @@
+GG B PT: bubble dressing vs explicit: PASS ; Gs dressing vs explicit: PASS
+GG N PT: bubble dressing vs explicit: PASS ; Gs dressing vs explicit: PASS
+G B P1: bubble dressing vs explicit: PASS ; Gs dressing vs explicit: PASS
+G N P1: bubble dressing vs explicit: PASS ; Gs dressing vs explicit: PASS
+CGC B Pb: bubble dressing vs explicit: PASS ; Gs dressing vs explicit: PASS
+ALL PASS 10

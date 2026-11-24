@@ -1,0 +1,22 @@
+Feynman integrand (x 1/K): -(-K**2*g2 - K**2*gp + 2*K*P*g2 + 2*K*P*gp + 2*K*Q*g2 + 2*K*Q*gp - P**2*g2 - P**2*gp - 4*P*Q*g2 + 2*P*Q*gp + 6*P*g - Q**2*g2 - Q**2*gp)/(3*P)
+gauge integrand (x 1/K^2): -(-K**2*P*g2 - K**2*P*gp + K**2*Q*gp + K**2*g + 2*K*P**2*g2 + 2*K*P**2*gp - 4*K*P*Q*g2 + 4*K*P*g - 2*K*Q**2*gp - 2*K*Q*g - P**3*g2 - P**3*gp + 2*P**2*Q*g2 + 3*P**2*Q*gp + P**2*g - P*Q**2*g2 - 3*P*Q**2*gp - 2*P*Q*g + Q**3*gp + Q**2*g)/(6*P)
+   Feynman, omega/p^2=1.0: residue 1.0, constant 1.0   (IR-regulator dependence 3.0e-37)
+   Feynman, omega/p^2=4.0: residue 1.0, constant 1.0   (IR-regulator dependence 3.0e-37)
+   gauge per -(1-xi), omega/p^2=1.0: residue 1.0, constant -0.5   (IR-regulator dependence 3.0e-37)
+   gauge per -(1-xi), omega/p^2=4.0: residue 1.0, constant -0.499999999999999   (IR-regulator dependence 3.0e-37)
+
+exact (Gamma functions, xi-dependence assembled):
+   Feynman: 1/n + 1;   gauge part L_G = 1/n - 1/2 so that  -(1-xi) L_G = (1-xi)(-1/n + 1/2)
+   total  L1 - A = [1/n + 1] + (1-xi)[-1/n + 1/2] = xi/n + (3-xi)/2   (omega-independent)
+   all numbers as stated (to 1e-12; Lagrange extrapolation error): True
+
+remainder (exact g - large-Q form), w = p^2 = 1; must be O(n):
+      (finer grid: rem_F = -0.6863860)
+   n=-0.20: rem_F = -0.6864095 (rem_F/n = +3.43205),  rem_G = -0.2431838 (rem_G/n = +1.21592)
+      (finer grid: rem_F = -0.3087591)
+   n=-0.10: rem_F = -0.3088585 (rem_F/n = +3.08859),  rem_G = -0.1093026 (rem_G/n = +1.09303)
+      (finer grid: rem_F = -0.1476458)
+   n=-0.05: rem_F = -0.1477146 (rem_F/n = +2.95429),  rem_G = -0.0524449 (rem_G/n = +1.04890)
+   [refF4/r3 (proper time), w=1: rem_F/n = +3.43, +3.09, +2.95;  rem_X/n = -1.22, -1.09, -1.05 at n = -0.2, -0.1, -0.05]
+
+ALL OK

@@ -1,0 +1,66 @@
+dc colour coefficients (C2^2, C2CA, CA^2): [(Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1))]
+kin 1 N one loop: -L*xi/2 + xi/2 + xi/(2*ep)
+kin 1 N C2CA: -xi**2/2
+kin 1 N CA^2: L**2*xi*(2*xi + 3)/8 - L*xi*(5*xi + 11)/8 - xi*(-13*xi + 24*z3 - 45)/16 + xi*(xi + 5)/(16*ep) - xi*(2*xi + 3)/(8*ep**2)
+kin 1 N CAS2: 0
+kin 1 B one loop: -L*xi/2 + 3*xi/4 + xi/(2*ep)
+kin 1 B C2CA: -xi*(305*xi - 33)/576 + xi*(xi - 5)/(24*ep)
+kin 1 B CA^2: L**2*xi*(2*xi + 3)/8 - L*xi*(5*xi + 11)/8 - xi*(-301*xi + 576*z3 - 1107)/384 - xi*(xi - 1)/(8*ep) - xi*(2*xi + 3)/(8*ep**2)
+kin 1 B CAS2: -xi*(63*xi + 17)/1728 + xi*(9*xi - 1)/(144*ep)
+kin 2 N one loop: -L*xi/2 + xi/2 + xi/(2*ep)
+kin 2 N C2CA: 0
+kin 2 N CA^2: L**2*xi*(2*xi + 3)/8 - L*xi*(5*xi + 11)/8 + (3*xi**2*z3 + 7*xi**2 - 6*xi*z3 + 39*xi - 9*z3 + 6)/16 + xi*(xi + 5)/(16*ep) - xi*(2*xi + 3)/(8*ep**2)
+kin 2 N CAS2: 0
+kin 2 B one loop: -L*xi/2 + 3*xi/4 + xi/(2*ep)
+kin 2 B C2CA: -xi*(17*xi - 33)/576 + xi*(xi - 5)/(24*ep)
+kin 2 B CA^2: L**2*xi*(2*xi + 3)/8 - L*xi*(5*xi + 11)/8 + (72*xi**2*z3 + 157*xi**2 - 144*xi*z3 + 963*xi - 216*z3 + 144)/384 - xi*(xi - 1)/(8*ep) - xi*(2*xi + 3)/(8*ep**2)
+kin 2 B CAS2: -xi*(63*xi + 17)/1728 + xi*(9*xi - 1)/(144*ep)
+=== kinematics 1
+  [PASS] no C2^2
+  [PASS] one loop BMHV - NDR = xi/4 (cancelled by BM's finite -xi C_A/4)
+  [PASS] NDR one-loop pole xi/2
+  [PASS] NDR C2CA, CAS2: no pole
+  [PASS] NDR CA^2 single pole xi(xi+5)/16 (Chetyrkin)
+  [PASS] NDR CA^2 double pole = RG
+  [PASS] BMHV poles CA^2 at xi=1 = KS (4.6) -5/(8*ep**2)
+  [PASS] BMHV poles C2CA at xi=1 = KS (4.6) -1/(6*ep)
+  [PASS] BMHV poles CAS2 at xi=1 = KS (4.6) 1/(18*ep)
+  [PASS] C2CA remainder local
+  [PASS] CA^2 remainder local
+  [PASS] CAS2 remainder local
+=== kinematics 2
+  [PASS] no C2^2
+  [PASS] one loop BMHV - NDR = xi/4 (cancelled by BM's finite -xi C_A/4)
+  [PASS] NDR one-loop pole xi/2
+  [PASS] NDR C2CA, CAS2: no pole
+  [PASS] NDR CA^2 single pole xi(xi+5)/16 (Chetyrkin)
+  [PASS] NDR CA^2 double pole = RG
+  [PASS] BMHV poles CA^2 at xi=1 = KS (4.6) -5/(8*ep**2)
+  [PASS] BMHV poles C2CA at xi=1 = KS (4.6) -1/(6*ep)
+  [PASS] BMHV poles CAS2 at xi=1 = KS (4.6) 1/(18*ep)
+  [PASS] C2CA remainder local
+  [PASS] CA^2 remainder local
+  [PASS] CAS2 remainder local
+=== remainders (no composition: Delta^(1) = 0; (2z_g + z_xi xi d_xi) F_N^(1) = 0 since F_N^(1) ~ xi in both kinematics)
+  kin 1  Delta_Rcpsi[C2CA] = -xi*(17*xi - 33)/576
+  kin 1  Delta_Rcpsi[CA^2] = -xi*(11*xi - 27)/384
+  kin 1  Delta_Rcpsi[CAS2] = -xi*(63*xi + 17)/1728
+  kin 1  BMHV-NDR poles: {'C2CA': xi*(xi - 5)/(24*ep), 'CA^2': -3*xi*(xi + 1)/(16*ep), 'CAS2': xi*(9*xi - 1)/(144*ep)}
+  kin 2  Delta_Rcpsi[C2CA] = -xi*(17*xi - 33)/576
+  kin 2  Delta_Rcpsi[CA^2] = -xi*(11*xi - 27)/384
+  kin 2  Delta_Rcpsi[CAS2] = -xi*(63*xi + 17)/1728
+  kin 2  BMHV-NDR poles: {'C2CA': xi*(xi - 5)/(24*ep), 'CA^2': -3*xi*(xi + 1)/(16*ep), 'CAS2': xi*(9*xi - 1)/(144*ep)}
+  [PASS] Delta_Rcpsi[C2CA] identical in the two kinematics
+  [PASS] Delta_Rcpsi[CA^2] identical in the two kinematics
+  [PASS] Delta_Rcpsi[CAS2] identical in the two kinematics
+  B[C2CA] = -xi*(17*xi - 33)/576 ; xi=0,1,2: 0 1/36 -1/288
+  [PASS] B[C2CA] = trackL4 claim
+  B[CA^2] = -xi*(11*xi - 27)/384 ; xi=0,1,2: 0 1/24 5/192
+  [PASS] B[CA^2] = trackL4 claim
+  B[CAS2] = -xi*(3*xi + 277)/3456 ; xi=0,1,2: 0 -35/432 -283/1728
+  [PASS] B[CAS2] = trackL4 claim
+  [PASS] B[CAS2] + kappa = 17 xi (xi-1)/1728
+  [PASS] Delta_Rcpsi[CAS2] - Delta_zetacc = 17 xi(xi-1)/1728
+  K - B [C2CA] = (129*xi**2 - 10953*xi - 84136)/17280
+  K - B [CA^2] = (293*xi**2 + 454*xi + 8853)/7680
+FAILED: 0

@@ -1,0 +1,119 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref}
+\newcommand{\sla}[1]{#1\!\!\!/}
+\newcommand{\eps}{\epsilon}
+\newcommand{\script}[1]{\texttt{calc/trackL/#1}}
+\newcommand{\tagP}{\textbf{[P]}}
+\newcommand{\tagS}{\textbf{[S]}}
+\newcommand{\tagC}{\textbf{[C]}}
+\newcommand{\tagM}{\textbf{[M]}}
+\sloppy
+\title{Track L: the two-loop NDR$\leftrightarrow$BMHV conversion in a non-abelian chiral gauge theory,\\ two-point sector}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\noindent Tags: \tagP\ proven in the text; \tagS\ verified by a script in \texttt{calc/trackL/} (\texttt{run\_all.sh}, foreground, seconds, \texttt{wolframscript} without packages); \textbf{[R]} reproduced or contributed by the referee's independent engine (\texttt{calc/refL/}, \texttt{referee\_report.md}); \tagC\ argument not checked by calculation; \tagM\ quoted from memory. Benchmarks, read as TeX: K\"uhler, St\"ockinger, 2504.06080 (``KS'', \texttt{main.tex}); Belusca-Maito et al., 2004.14398 (``BM'', \texttt{1LoopRTheory.tex}); Lazopoulos et al., 2610.38618 (``L'', \texttt{one\_loop\_analysis.tex}, \texttt{two\_loop\_analysis.tex}); Mart\'{\i}n, S\'anchez-Ruiz, hep-th/9905076 (``MS''). $a=g^2/16\pi^2$, $d=4-2\eps$, $L=\ln(-\bar p^2)$.
+
+\section{Summary}
+\begin{enumerate}
+\item \textbf{Scope.} Right-handed fermions in a representation with invariants $C_2$, $S_2$ of a simple group with adjoint Casimir $C_A$; Feynman gauge; external momentum four-dimensional; two loops; gauge-boson and fermion two-point functions only. Pure Yang--Mills ($C_A^2$) two-loop diagrams contain no fermion and were not computed. The fermion Slavnov--Taylor identity (vertex and source functions) was not computed.
+\item \textbf{The two-loop Green functions are correct} \tagS\textbf{[R]}. Gauge boson, $C_AS_2$ part, BMHV: non-transverse part $N=\frac{17}{36\eps}-\frac{7}{54}$, transverse pole $-\frac5{6\eps^2}+\frac{23}{18\eps}$. Fermion, BMHV poles $(-\frac1{2\eps^2}-\frac7{12\eps})C_2^2+(-\frac1{\eps^2}+\frac{107}{36\eps})C_AC_2-\frac1{9\eps}C_2S_2$. Ghost (computed by the referee), BMHV pole $(-\frac1{4\eps^2}+\frac{23}{36\eps})C_AS_2$. All agree with KS and, where compared, with L. \emph{Matching $N$ is the papers' own Slavnov--Taylor check}: $N$ is the left-hand side of KS's identity $\Gamma_{c\rho}\Gamma_{GG}=(\Delta\cdot\Gamma)_{Gc}$, whose finite part KS state they verified. It validates the calculation and is not evidence for NDR; $N_{\rm NDR}=0$ is likewise automatic.
+\item \textbf{What is established about NDR.} In Feynman gauge at $\hat p=0$, for the three two-point functions (gluon, fermion, ghost) and all colour structures containing a fermion, renormalized BMHV minus NDR $\overline{\rm MS}$ is, after composing the \emph{one-loop} conversion ($z_\psi=2aC_2$; $z_G=\frac56aS_2$, $z_g=-\frac12z_G$, $z_\xi=z_G$; no ghost constant), a polynomial: no $\ln^2$, no $\zeta_3$, no $\ln$. The logarithms that the conversion must produce, $-\frac5{12}L$ (gluon) and $-\frac58L$ (ghost), are reproduced exactly; without the shift of $\xi$ a term $-\frac5{24}L$ would remain in the ghost function. For the gluon the remainder is transverse once the published finite counterterm is added. That is the only statement about BRST invariance of a remainder. Nothing is shown for vertices, source functions, general $\xi$ or $\hat p\ne0$.
+\item \textbf{$\gamma_5$-odd traces} do not enter the two-point sector at two loops \tagP: the only odd-vertex closed loop is the triangle joined to a three-gluon vertex, with colour factor $d^{bcd}f^{acd}=0$. No anomaly condition is needed there. They enter at three loops ($d^{acd}d^{bcd}$) and, at two loops, in the fermion--gluon vertex ($d^{abc}T^bT^c$), as in the abelian case.
+\end{enumerate}
+
+\section{Model, counterterms, and the identity tested}
+KS, Eqs.~(\texttt{Eq:KineticTerms}), (\texttt{Eq:TheModel}): $\mathcal L=i\bar\psi\sla\partial\psi+gT^a\bar\psi_R\bar{\sla G}^a\psi_R-\frac14F^2+\dots$, $D=\partial-igT^aG^a$, $F=\partial G-\partial G+gfGG$, breaking $\widehat\Delta$ of Eq.~(\texttt{Eq:TreeLevelLagrangianBreaking}). Feynman rules used: fermion propagator $i\sla q/q^2$, vertex $igT^a\bar\gamma^\mu P_R$, gluon $-i\delta^{ab}g_{\mu\nu}/k^2$ ($d$-dimensional), three-gluon vertex $gf^{abc}[g^{\mu\nu}(k_1-k_2)^\rho+\text{cyclic}]$ (all momenta incoming), ghost propagator $i/k^2$, ghost vertex $-gf^{abc}p^\mu$ (outgoing ghost momentum). KS never states a value of $\xi$ (it occurs only in the gauge-fixing term and in one one-loop source counterterm). Its own poles fix Feynman gauge (referee): the $S_2$ double pole of the gluon self-energy is $\frac12+\frac\xi3$ by the RG relation, equal to KS's $\frac56$ only at $\xi=1$; the pure-gauge single pole $\frac{23}8C_A^2$ is the Feynman-gauge value of Larin--Vermaseren, hep-ph/9302208, Eq.~(8); the ghost double pole $-C_A^2$ again gives $\xi=1$. L states $\xi=1$ at two loops.
+
+\paragraph{One-loop counterterms used} (BM, Eqs.~(\texttt{eq:SingularCT1Loop\_NoScalarContrib}), (\texttt{eq:FiniteCT1Loop}); only the terms that enter):
+\begin{align*}
+S^{(1)}_{\rm sct}&\supset\frac a\eps\Big\{\tfrac{13-3\xi}6C_AS_{GG}-\tfrac23S_2(\overline{S_{GG}}+\overline{S_{GGG}}+\dots)-\xi C_2(\overline{S_{\bar\psi\psi_R}}+\overline{S_{\bar\psi G\psi_R}})\\
+&\qquad-\tfrac{3+\xi}4C_A\overline{S_{\bar\psi G\psi_R}}\Big\}-\frac a\eps\frac{S_2}3\!\int\!\tfrac12\bar G^a_\mu\widehat\partial^2\bar G^{a\mu},\\
+S^{(1)}_{\rm fct}&\supset a\Big\{\tfrac{S_2}6\Big(5S_{GG}+S_{GGG}-\!\int\!G^a_\mu\partial^2G^{a\mu}\Big)+\big(1+\tfrac{\xi-1}6\big)C_2S_{\bar\psi\psi}-\tfrac{\xi C_A}4(S_{\bar Rc\psi_R}+{\rm h.c.})\Big\},
+\end{align*}
+all finite terms and the $S_2$ singular terms four-dimensional (barred). \emph{Deviation from BM's literal form:} BM's $S_{\bar\psi\psi}=\int i\bar\psi\sla\partial\psi$ contains both chiralities; the code uses the kinetic counterterm $\bar\psi i\bar{\sla\partial}P_R\psi$ of KS, L and 2109.11042 (L notes the sterile left-handed term of BM as ``absent in our choice''). Inside loops the two differ by a finite $-\frac13$ in the one-loop diagram with the counterterm, which affects only the abelian-type structures ($C_2^2$ constant of the fermion self-energy, $C_2S_2$ gluon $N$), not the $C_A$ numbers (referee, \texttt{g5\_extras.wl}). L's Eq.~(\texttt{eqn:fct-1-loop-inv}) gives the same gauge terms, $\frac14S_2\bar G\bar\partial^2\bar G-\frac5{12}S_2\bar G\bar\partial\bar\partial\bar G-\frac g6S_2f(\bar\partial\bar G)\bar G\bar G$, as the convention ``used in our subsequent two-loop comparison'', and notes that its own choice differs by a term $\propto\bar F^2$. Unlike the abelian case the gauge two-point counterterm has a transverse part ($\frac56S_2S_{GG}$).
+
+\paragraph{Two-loop targets.} KS, Sec.~``Two-loop divergent counterterms'' and ``Two-loop finite counterterms'' (global factor $-\frac1{256\pi^4}$, equations unlabelled in the TeX, numbered (4.15)--(4.21) in the text): gauge boson, $S_2$ part of the divergent counterterm: $(-\frac5{6\eps^2}+\frac{23}{18\eps})(\overline{G\square G}-\overline{G\partial\partial G})-\frac{17}{36\eps}\overline{G\partial\partial G}+$evanescent; finite: $(-\frac{11}{48}\sum C_2S_2+\frac7{54}\sum S_2)\,\overline{G\square G}$; fermion divergent: $((-\frac1{2\eps^2}-\frac7{12\eps})C_2-\frac2{\eps^2}+\frac{107}{18\eps}-\frac1{9\eps}\sum S_2)\,\bar\psi C_2\bar{\sla\partial}P_R\psi$; fermion finite: $\frac{127}{36}C_2^2+\frac{41}{108}C_2\sum S_2-\frac{25}{72}\sum S_2-\frac{1181}{108}C_2+\frac{31}6$. L, Sec.~``Finite BRST-restoring counter-terms at two loops'': gauge two-point terms $2[-\frac{271}{4608}C_AS_2+\frac5{144}C_2S_2]\bar G\bar\partial^2\bar G+2[\frac{365}{13824}C_AS_2+\frac{23}{288}C_2S_2]\bar G\bar\partial\bar\partial\bar G$ (sum of the two coefficients: $\frac{11}{48}C_2S_2-\frac7{108}C_AS_2$; taking the sum is legitimate because a counterterm $x\,\bar G\bar\partial^2\bar G+y\,\bar G\bar\partial\bar\partial\bar G$ enters $p_\mu\Pi^{\mu\nu}$ only through $x+y$, and adding $c\bar F^2$ shifts $x$ and $y$ oppositely; KS has $y=0$). KS, same sections, ghost: $g^4S_2(\frac1{2\eps^2}-\frac{23}{18\eps})\bar c\,\overline\square\,c$; L Eq.~(\texttt{eqn:two\_cc}): $2C_AS_2(\frac1{8\eps^2}-\frac{23}{72\eps})\bar p^2$. Where compared, KS and L agree (gauge $x+y$, fermion matrix, ghost pole; fermion matrix $\mathcal K_{\mathcal R}=[\frac{31}{24}C_A^2-\frac{25}{144}C_AS_2]\mathbf 1+[\frac{41}{108}S_2-\frac{1181}{216}C_A]C_2+\frac{127}{36}C_2^2$, which equals KS at $C_A=2$.
+
+\paragraph{Identity tested.} For the gauge boson: KS Eq.~(\texttt{Eq:TransversalityPhotonSelfEnergySubRenormalized}), $\Gamma_{c\rho}\Gamma_{GG}=(\Delta\cdot\Gamma)_{Gc}$. At two loops, with the one-loop renormalized self-energy transverse and $\Gamma^{(1)}_{c\rho}\propto p$, it reduces to $p_\nu\Pi^{(2)\nu\mu}_{\rm sub}=$ breaking; a counterterm $c\,\bar G\square\bar G$ restores it for $c=N/2$, where $\Pi^{\mu\nu}=T(\bar p^\mu\bar p^\nu-\bar p^2\bar g^{\mu\nu})+N\bar p^\mu\bar p^\nu$ (units $ia^2\times$colour). I compute the left-hand side (ordinary Green functions), not the breaking insertions. For the fermion only the self-energy is computed: its poles are compared with KS, its finite part with NDR. The finite fermion counterterm $\mathcal K_{\mathcal R}$ is \emph{not} tested: it requires $\Gamma_{\psi\bar\psi G}$ and $\Gamma_{\bar Rc\psi}$ at two loops.
+
+\section{Machinery and validation}
+The Track~H engine (Schwinger parametrisation, dimension shifts, triangle rule; copied to \script{l\_engine.wl}) plus a mixed tensor algebra: pairings with the four-dimensional metric (fermion traces, external indices) and with the $d$-dimensional metric (gluon vertices and propagators); an index shared by both is barred. Internal gluon momenta are $d$-dimensional, so $\hat k^2$, $\hat k\!\cdot\!\hat l$ appear in numerators through the three-gluon vertices.
+\begin{center}\small
+\begin{tabular}{p{0.5\textwidth}p{0.42\textwidth}}\toprule
+check \tagS & result\\\midrule
+one-loop Yang--Mills self-energy (gluon+ghost) & transverse, $T=-\frac5{3\eps}-\frac{31}9+\frac53L$ (reproduced by the referee)\\
+its $\xi$-derivative at $\xi=1$ & $T'=\frac1{2\eps}-1-\frac12L$, transverse (pole from $\gamma_3\supset-\frac\xi2C_A$, Larin--Vermaseren Eq.~(8))\\
+NDR two-loop gluon self-energy, $C_AS_2$ part & $N=0$ exactly (all poles, $L$, $L^2$, $\pi^2$, constants cancel among six classes); pole $-\frac5{6\eps^2}+\frac5{4\eps}$: single pole from Larin--Vermaseren, hep-ph/9302208, Eq.~(8) ($\gamma_3\supset\frac52C_An_f$, $n_f\to S_2$ for a chiral loop), double pole from the RG relation (referee)\\
+NDR two-loop fermion self-energy, $C_AC_2$ pole & $-\frac1{\eps^2}+\frac{17}{4\eps}$: $\gamma_2\supset\frac{17}2C_FC_A$, Larin--Vermaseren Eq.~(7) and Chetyrkin--Retey, hep-ph/9910332, Eq.~(C.14) ($\frac{25}4+2\xi+\frac{\xi^2}4$ at $\xi=1$)\\
+abelian limit ($C_A\to0$) & Track~H numbers ($\frac{11}{24}$, $s_B$, $s_N$)\\
+one-loop BMHV: gauge $N=-\frac13S_2$; fermion $s_B-s_N=C_2$ & BM Eq.~(\texttt{eq:FiniteCT1Loop}) ($-\frac{S_2}6G\partial^2G$); Track~H\\\bottomrule
+\end{tabular}\end{center}
+One counting error was made and corrected by the transversality check: the two orientations of the fermion triangle attached to a three-gluon vertex are the same Feynman graph (the two internal gluons are interchangeable), so the orientation sum is halved. The factor follows from Wick counting, $3\times2/3!=1$ per position of the three-gluon vertex (referee, Sec.~A.2 of its report); I found it through NDR transversality ($N=0$), not through the BMHV target. The referee fetched and read the two QCD references; I quote them from its report.
+
+\section{Gauge-boson self-energy, $C_AS_2$}
+Diagram classes (\script{l1\_gluon\_S2.wl}): (i) the abelian vertex-type diagram with colour $-\frac12C_AS_2$; (ii) fermion triangle joined to a three-gluon vertex (two positions); (iii) gluon loop with a fermion-loop insertion; (iv) four-gluon tadpole with insertion (scaleless, zero); counterterm diagrams: (v) $C_A$ part of the fermion--gluon vertex counterterm in the fermion loop; (vi) gluon loop with the $S_2$ two-point counterterms (singular four-dimensional, singular evanescent, finite $\frac56S_{GG}-\frac16G\partial^2G$); (vii) gluon loop with the $S_2$ three-gluon counterterm (singular $-\frac2{3\eps}$, finite $\frac16$). BMHV results:
+\begin{center}\small
+\begin{tabular}{lc}\toprule
+class & $N$\\\midrule
+(i) & $\frac1{3\eps}+\frac{109}{48}-\frac23L$\\
+(ii) & $-\frac1{6\eps^2}+\frac1\eps(-\frac{73}{36}+\frac L3)+\frac{73}{18}L-\frac{L^2}3+\frac{-1145+3\pi^2}{108}$\\
+(iii) & $\frac1{6\eps^2}+\frac1\eps(\frac{11}9-\frac L3)-\frac{22}9L+\frac{L^2}3+\frac{2491-12\pi^2}{432}$\\
+(v) & $\frac2{3\eps}+\frac{16}9-\frac23L$\\
+(vi) singular & $-\frac1{3\eps^2}+\frac1\eps(-\frac79+\frac L3)+\frac79L-\frac{L^2}6+\frac{-179+3\pi^2}{108}$\\
+(vi) finite & $\frac1{4\eps}+\frac{11}{18}-\frac L4$\\
+(vii) singular & $\frac1{3\eps^2}+\frac1\eps(\frac89-\frac L3)-\frac89L+\frac{L^2}6+\frac{52}{27}-\frac{\pi^2}{36}$\\
+(vii) finite & $-\frac1{12\eps}-\frac29+\frac L{12}$\\\midrule
+total & $\frac{17}{36\eps}-\frac7{54}$\\\bottomrule
+\end{tabular}\end{center}
+\[
+T_{\rm BMHV}=-\frac5{6\eps^2}+\frac{23}{18\eps}+\frac{2873}{432}+4\zeta_3-\frac{161}{36}L+\frac56L^2,\qquad
+T_{\rm NDR}=-\frac5{6\eps^2}+\frac5{4\eps}+\frac{451}{72}+4\zeta_3-\frac{73}{18}L+\frac56L^2 .
+\]
+Comparison: transverse pole and the non-evanescent non-transverse pole $\frac{17}{36\eps}$ equal KS's divergent counterterm ($N_{\rm div}=2\cdot\frac{17}{36}\cdot\frac{S_2}{\eps}$ at $C_A=2$); $N_{\rm fin}=-\frac7{54}$ gives the counterterm $-\frac7{108}C_AS_2\,\bar G\square\bar G$, i.e.\ KS's $\frac7{54}\sum S_2$ (with its global $-\frac1{256\pi^4}$, $C_A=2$) and L's sum. $N$ does \emph{not} depend on the invariant part of the one-loop finite counterterm: inserting $\delta(\overline{S_{GG}}+\overline{S_{GGG}})$ in the one-loop Yang--Mills diagrams changes $T$ by $\delta(\frac1{2\eps}+\frac32-\frac L2)$ and $N$ by exactly zero (referee). It depends only on the non-invariant content, which the one-loop identity fixes. So the comparison with KS and L does not test the convention (the earlier version of this sentence was wrong), while $T_{\rm BMHV}$, $z_G$ and every constant derived from them are convention dependent: with L's own one-loop choice $z_G=\frac23$.
+
+\section{Fermion self-energy}
+\script{l2\_fermion\_SE.wl}. Diagrams: rainbow ($C_2^2$), crossed ($C_2^2-\frac12C_AC_2$), fermion loop, gluon loop and ghost loop in the gluon line, the three-gluon diagram ($\frac i2C_AC_2$ colour), and one-loop diagrams with all one-loop counterterms (including, in BMHV, the finite transverse $\frac56S_2$ gluon counterterm and the Yang--Mills $\frac5{3\eps}C_AS_{GG}$). $I=is\,\bar{\sla p}P_R$, units $a^2$:
+\begin{center}\small
+\begin{tabular}{lcc}\toprule
+ & BMHV & NDR\\\midrule
+$C_2^2$ & $-\frac1{2\eps^2}-\frac7{12\eps}+\frac{109}{72}-\frac32L+\frac12L^2$ & $-\frac1{2\eps^2}-\frac3{4\eps}-\frac58+\frac12L+\frac12L^2$\\
+$C_2S_2$ & $-\frac1{9\eps}-\frac{169}{54}+L$ & $-\frac1{2\eps}-\frac74+L$\\
+$C_2C_A$ & $-\frac1{\eps^2}+\frac{107}{36\eps}+\frac{4841}{216}-6\zeta_3-\frac{21}2L+L^2$ & $-\frac1{\eps^2}+\frac{17}{4\eps}+\frac{143}8-6\zeta_3-\frac{21}2L+L^2$\\\bottomrule
+\end{tabular}\end{center}
+The BMHV poles are KS's divergent fermion counterterm (at $C_A=2$: $-\frac2{\eps^2}+\frac{107}{18\eps}$). One loop: $s^R_{\rm BMHV}=(3-L)C_2$, $s^R_{\rm NDR}=(1-L)C_2$, $z_1=2C_2$.
+
+\section{The conversion}
+\paragraph{One loop \tagS} (\script{l3\_oneloop\_conversion.wl}). Fermion: $z_\psi=2aC_2$ (Feynman gauge; $\frac{7+5\xi}6$ in general, Track~H). Gauge two-point function: BMHV with its finite counterterm minus NDR $=\frac56aS_2\,S_{GG}$. Fermion-loop three-gluon function at momenta $(p,-p,0)$: BMHV$-$NDR $=\frac23\times$ tree structure, and with the finite counterterm $\frac16S_{GGG}$ the difference is $\frac56\times$ tree, with no other tensor. So the renormalized one-loop actions differ by $\frac56aS_2(S_{GG}+S_{GGG}+\dots)$, a multiple of $-\frac14F^2$: $z_G=\frac56aS_2$, $z_g=-\frac12z_G$, and, because the gauge-fixing term is not renormalized, $\xi_{\rm NDR}=(1+z_G)\xi_{\rm BMHV}$. (The quartic term was not checked.) A Feynman-gauge BMHV calculation with these counterterms therefore corresponds to NDR at $\xi=1+\frac56aS_2$. MS imply the $\xi$ shift but do not state it. They use $S=-\frac1{4g^2}F^2$ and ``the combination $\alpha/g^2$ [\dots] we denote it with $\alpha'$. Therefore, the Feynman gauge here is defined by $\alpha=g^2$ or $\alpha'=1$''; their result is equality of the two one-loop theories for $l_g^{(1)}=-\frac1{(4\pi)^2}\frac5{24}g^2$, $l_\psi^{(1)}=\frac1{(4\pi)^2}g^2C[1+(\alpha'-1)\frac5{12}]$, $l_A^{(1)}=l_\omega^{(1)}=0$, with ``$A=A^\star$, [\dots] $\omega=\omega^\star$, [\dots] $\alpha=\alpha^\star$, $g=(1+\frac1{(4\pi)^2}\frac5{48}{g^\star}^2)g^\star$''. In their variables the gauge parameter is unchanged; in canonical ones $\alpha'=\alpha/g^2$ shifts by $-2\delta g/g$. Their fermion constant is mine, and $\omega=\omega^\star$ is the absence of a ghost constant. Their printed gauge coefficient matches $z_G=\frac56$, $z_g=-\frac5{12}$ only if the prefactor is read as $\frac1{4\pi^2}$ and the missing group factor $(T_L+T_R)$ is restored (their Appendix~C gives $\frac5{18}$ and $-\frac1{12}$ in those units, i.e.\ my $\frac{10}9$, $-\frac13$); as printed it does not (referee, Sec.~C.3).
+\paragraph{Two loops \tagS.} With $\Gamma_B(g,\xi)=(1+z)\,\Gamma_N(g(1+z_g),\xi(1+z_\xi))$:
+\begin{itemize}
+\item Gauge boson, $C_AS_2$: the cross terms, for renormalized functions, are $(z_G+2z_g)T^{R(1)}_{\rm YM}+z_\xi\,\xi\partial_\xi T^{R(1)}_{\rm YM}=\frac56(-1-\frac12L)$. Computed: $T_{\rm BMHV}-T_{\rm NDR}=\frac1{36\eps}+\frac{167}{432}-\frac5{12}L$. The logarithm is reproduced exactly; $L^2$ and $\zeta_3$ cancel. The remainder is local. (For the record only: after the finite counterterm the coefficient of $S_{GG}$ in the remainder is $\frac{167}{432}-\frac7{54}+\frac56=\frac{157}{144}$ for $C_AS_2$ and $\frac{23}{36}$ for $C_2S_2$, in the BM/KS choice of finite counterterms; L's choices give other numbers, and whether it is a field or coupling conversion would need the three-point function. It is not established as a conversion constant.)
+\item Fermion, $C_2^2$: $s_B-s_N-z_1s_N^{R(1)}=\frac1{6\eps}+\frac5{36}$ (abelian). $C_2S_2$: the cross terms $2z_gs_N^{R(1)}+z_\xi\xi\partial_\xi s_N^{R(1)}$ cancel because $s_N^{R(1)}\propto\xi$; computed $s_B-s_N=\frac7{18\eps}-\frac{149}{108}$, no $L$. $C_2C_A$: no one-loop conversion constant carries $C_A$; computed $s_B-s_N=-\frac{23}{18\eps}+\frac{245}{54}$, no $L$, no $L^2$, no $\zeta_3$.
+
+\item Ghost, $C_AS_2$ (computed by the referee, \texttt{calc/refL/g4\_ghost.wl}; not in my scripts): with $i\Gamma_{\bar cc}=ip^2(1+\tilde g)$, NDR $\tilde g=-\frac1{4\eps^2}+\frac5{24\eps}+\frac{95}{48}-\frac{13}{12}L+\frac14L^2$, BMHV $\tilde g=-\frac1{4\eps^2}+\frac{23}{36\eps}+\frac{1429}{432}-\frac{41}{24}L+\frac14L^2$, difference $\frac{31}{72\eps}+\frac{287}{216}-\frac58L$. The conversion with $z_\xi=z_G=-2z_g=\frac56S_2$ and no ghost constant predicts $z_G(-\tilde g^{R(1)}+\xi\partial_\xi\tilde g^{R(1)})=\frac56-\frac58L$: the logarithm is exact and the remainder local. With the coupling shift alone $-\frac5{24}L$ would be left. This is the only one of the three functions in which the $\xi$ shift is tested without a field constant cancelling against it.
+\end{itemize}
+So for the three two-point functions the difference between the two schemes is local after the one-loop conversion, for all colour structures with a fermion line or loop. A two-loop fermion conversion constant is \emph{not} given: a local term $c\,\bar{\sla p}P_R$ in a two-point function is always of invariant form, and whether it is the constant that the vertex and source functions need is the Slavnov--Taylor identity, which was not computed. In particular the finite fermion counterterm $\mathcal K_{\mathcal R}$ of KS/L, whose terms $\frac{31}{24}C_A^2-\frac{25}{144}C_AS_2$ are present even for a gauge singlet, is a convention-dependent piece of their solution and cannot be combined with my self-energy difference into a field conversion.
+\paragraph{What ``BRST invariant'' means here, and what was not shown.} Locality is shown for three functions. That the local remainder is BRST invariant is shown only for the gauge-boson two-point function (transversality after the published counterterm). For the fermion sector invariance requires the same $z_\psi$, $z_G$, $z_g$ and a ghost/source conversion to work in $\Gamma_{\psi\bar\psi G}$, $\Gamma_{\bar Rc\psi}$, $\Gamma_{GGG}$, \dots; this follows from the equivalence theorem if NDR is a consistent symmetric renormalization for these functions, but it was not computed \tagC.
+
+\section{$\gamma_5$-odd traces in the two-point sector}
+Closed fermion loops with an odd number of vertices are $\gamma_5$-odd up to the colour-antisymmetric even part. At two loops: fermion self-energy, only two-vertex loops; gauge-boson self-energy, loops with four vertices (even) and the triangle joined to a three-gluon vertex. For the triangle the $\gamma_5$-odd part multiplies $d^{bcd}={\rm tr}\,T^b\{T^c,T^d\}$ and is contracted with $f^{acd}$: zero for any representation \tagP. The $\gamma_5$-even part multiplies $f^{bcd}$ and is the class (ii) above. Hence NDR is unambiguous in this sector at two loops and the anomaly condition is not used. It is needed at two loops in the fermion--gluon vertex (triangle attached by two gluons to the line, $d^{abc}T^bT^c$) and from three loops on in the two-point functions. The side observation about the extra $S_2(R)$ in BM Eq.~(\texttt{eq:Anomalies}) plays no role here.
+
+\section{Status}
+\begin{center}\small
+\begin{tabular}{p{0.6\textwidth}p{0.32\textwidth}}\toprule
+statement & status\\\midrule
+gauge boson, $C_AS_2$: $N=\frac{17}{36\eps}-\frac7{54}$, $T$ pole & \tagS\textbf{[R]}; matches KS and L; the papers' own check\\
+fermion self-energy poles, three colour structures & \tagS\textbf{[R]}; matches KS\\
+ghost self-energy pole and BMHV$-$NDR difference & \textbf{[R]} only; matches KS and L\\
+NDR gauge-boson self-energy transverse; QCD poles & \tagS\textbf{[R]}; Larin--Vermaseren, Chetyrkin--Retey\\
+one-loop conversion $z_\psi$, $z_G=\frac56S_2$, $z_g=-\frac12z_G$, $z_\xi=z_G$ & \tagS\textbf{[R]} (two- and three-point; quartic not checked); convention dependent\\
+two-loop differences of gluon, fermion, ghost two-point functions local after one-loop conversion & two engines\\
+remainder transverse & gluon only\\
+two-loop conversion constants & not established\\
+fermion finite counterterm $\mathcal K_{\mathcal R}$, source counterterms, three- and four-gluon counterterms & not computed\\
+vertices, source functions; pure Yang--Mills two-loop parts; general $\xi$; $\hat p\neq0$ & not computed\\\bottomrule
+\end{tabular}\end{center}
+\paragraph{Weakest points.} (1) The conversion is demonstrated as locality of three two-point functions; BRST invariance of the remainder is shown for the gluon only, and the fermion Slavnov--Taylor identity, where the non-abelian source terms matter, is untested. (2) $T$, $z_G$ and the recorded $S_{GG}$ coefficients depend on the papers' choices of finite counterterms. (3) Feynman gauge and $\hat p=0$ only; the $z_\xi$ composition is checked through first derivatives at $\xi=1$. (4) The ghost result and the literature values are the referee's; I did not recompute or reread them. (5) The quartic part of the one-loop conversion is unchecked.
+\end{document}

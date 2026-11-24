@@ -1,0 +1,33 @@
+== psibar psi
+   C2**2   1/ep^2: -xi**2/2                     1/ep: (xi - 2)*(5*xi + 9)/24
+   C2*CA   1/ep^2: -xi*(xi + 3)/4               1/ep: -(3*xi**2 - 36*xi - 181)/72
+   CA**2   1/ep^2: 0                            1/ep: 0
+   C2*S2   1/ep^2: 0                            1/ep: (93*xi**2 - 16*xi - 157)/720
+   CA*S2   1/ep^2: 0                            1/ep: 0
+== psibar G psi kin1 (A)
+   C2**2   1/ep^2: -xi**2/2                     1/ep: (xi**2 - 9*xi - 9)/12
+   C2*CA   1/ep^2: -xi*(xi + 3)/2               1/ep: -(15*xi**2 - 141*xi - 194)/288
+   CA**2   1/ep^2: -(3*xi**2 + 12*xi + 53)/32   1/ep: (6*xi**2 + 33*xi + 95)/96
+   C2*S2   1/ep^2: 0                            1/ep: (24*xi**2 - 3*xi - 1)/180
+   CA*S2   1/ep^2: 1/4                          1/ep: (33*xi**2 - 241*xi - 1072)/1440
+== psibar G psi kin2 (A)
+   C2**2   1/ep^2: -xi**2/2                     1/ep: (xi**2 - 9*xi - 9)/12
+   C2*CA   1/ep^2: -xi*(xi + 3)/2               1/ep: -(15*xi**2 - 141*xi - 194)/288
+   CA**2   1/ep^2: -(3*xi**2 + 12*xi + 53)/32   1/ep: (6*xi**2 + 33*xi + 95)/96
+   C2*S2   1/ep^2: 0                            1/ep: (24*xi**2 - 3*xi - 1)/180
+   CA*S2   1/ep^2: 1/4                          1/ep: (33*xi**2 - 241*xi - 1072)/1440
+== Rbar c psi kin1
+   C2**2   1/ep^2: 0                            1/ep: 0
+   C2*CA   1/ep^2: 0                            1/ep: xi*(xi - 5)/24
+   CA**2   1/ep^2: -xi*(2*xi + 3)/8             1/ep: -xi*(xi - 1)/8
+   C2*S2   1/ep^2: 0                            1/ep: 0
+   CA*S2   1/ep^2: 0                            1/ep: xi*(9*xi - 1)/144
+== Rbar c psi kin2
+   C2**2   1/ep^2: 0                            1/ep: 0
+   C2*CA   1/ep^2: 0                            1/ep: xi*(xi - 5)/24
+   CA**2   1/ep^2: -xi*(2*xi + 3)/8             1/ep: -xi*(xi - 1)/8
+   C2*S2   1/ep^2: 0                            1/ep: 0
+   CA*S2   1/ep^2: 0                            1/ep: xi*(9*xi - 1)/144
+== cbar c, pbar^2 (S2 only)
+   C2*S2   1/ep^2: 0                            1/ep: 0
+   CA*S2   1/ep^2: -1/4                         1/ep: (9*xi**2 + 175)/288

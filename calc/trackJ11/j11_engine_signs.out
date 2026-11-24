@@ -1,0 +1,30 @@
+== (b) R-only engine model vs BM components, converted
+   predicted Delta_odd^E = (0.000000+0.333333j) Q1_E + (-0.333333+0.000000j) Q2_E
+[PASS] b0: Delta_odd(engine) = converted BM (with chirality flip): |err|=7.47e-13 (scale 5.72e+02)
+      without the chirality flip the mismatch would be 1.144e+03 (= 2|Delta_odd| = 1.144e+03)
+[PASS] b1: Delta_odd(engine) = converted BM (with chirality flip): |err|=5.90e-13 (scale 1.48e+03)
+      without the chirality flip the mismatch would be 2.963e+03 (= 2|Delta_odd| = 2.963e+03)
+[PASS] b2: Delta_odd(engine) = converted BM (with chirality flip): |err|=1.67e-12 (scale 1.84e+03)
+      without the chirality flip the mismatch would be 3.688e+03 (= 2|Delta_odd| = 3.688e+03)
+
+== (c1) general (R,L): Delta_odd(engine) vs CFV eq.(anomalyFerm2) eps part, -tr[T_A a2^eps] with (A21)
+   singular values: [19276.9124 10874.6293  4841.5033   828.7584] (N = 3: eps tr[a A^4] is identically 0 for 2x2 matrices)
+   fit Delta_odd = sum_i x_i int tr[alpha_A/2 S_i]:  x = [ 0.         -1.j         -0.         -0.33333333j
+ -2.66666667 -0.j         -0.        +10.66666667j]  residual 7.028685356644522e-12
+[PASS] c1: fit residual (6 configs, 4 structures): |err|=7.03e-12 (scale 1.05e+04)
+   x / (CFV coefficients 1, 1/3, -8i/3, -32/3) = [ 0.-1.j -0.-1.j  0.-1.j  0.-1.j]
+[PASS] c1: all four structures in CFV's ratios: |err|=2.31e-15 (scale 1.00e+00)
+   common factor 0.0000000000-1.0000000000j ; dictionary predicts -i*s with s = eps^0123 of CFV's results
+   => CFV's printed eps terms correspond to eps^0123 = +1 (with gamma5 = i g0g1g2g3, P_R right-handed)
+[PASS] c1: CFV eps-part corresponds to eps^0123=+1 i.e. tr[g^m g^n g^r g^s g5] = -4i eps (not the +4i of their l.1031): |err|=9.18e-16 (scale 1.00e+00)
+[PASS] c1': R-only: same factor: |err|=2.92e-15 (scale 1.00e+00)
+
+== (c2) CFV eq.(LctA2), eps line: Delta_odd + delta C_eps = Delta_odd[R alone] + Delta_odd[L alone] ?
+   (Delta_R + Delta_L - Delta_odd)/delta C_raw = [-0.-0.5j  0.-0.5j  0.-0.5j]
+[PASS] c2: constant ratio (eps line of LctA2 = Bardeen counterterm in the engine's normalisation): |err|=1.33e-14 (scale 1.00e+00)
+   fitted counterterm factor 0.0000000000-0.5000000000j; dictionary with s = +1 predicts -1j
+   FINDING: engine needs C_E = (0.0000-0.5000j) C_raw/16pi^2; LctA2 as printed + dictionary gives (-1j) C_raw/16pi^2:
+            same sign/phase (consistent with s = +1), magnitude ratio 0.4999999999999981 (see j11_cfv_lct.py)
+[PASS] c2: phase of the LctA2 eps line consistent with s = +1: |err|=7.85e-15 (scale 1.00e+00)
+
+ALL PASS

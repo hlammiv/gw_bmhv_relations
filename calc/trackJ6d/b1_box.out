@@ -1,0 +1,258 @@
+FORM 4.3.1 (Apr 11 2023, v4.3.1) 64-bits         Run: Sat Nov 21 18:31:02 2026
+    #-
+
+   B13LL =
+
+       + dk^2*dW*dN*kh2 * (
+          - h1*h3
+          )
+
+       + dk^2*dW*dN*kb2 * (
+          - 4*l1*l3
+          )
+
+       + dk^2*dW*dN*dNx*kh2^2 * (
+          + h1*h3
+          - xN*h1*h3
+          )
+
+       + dk^2*dW*dN*dNx*kb2*kh2 * (
+          + h1*l3
+          + l1*h3
+          - xN*h1*l3
+          - xN*l1*h3
+          )
+
+       + dk^2*dW*dN*dNx*kb2^2 * (
+          + l1*l3
+          - xN*l1*l3
+          )
+
+       + dk^2*dW*dWx*dN*kb2*kh2 * (
+          + 1/4*h1*h3
+          - 1/4*xW*h1*h3
+          )
+
+       + dk^2*dW*dWx*dN*kb2^2 * (
+          + l1*l3
+          - xW*l1*l3
+          )
+
+       + dk^2*dW*dWx*dN*dNx*kb2*kh2^2 * (
+          - 1/4*h1*h3
+          + 1/4*xN*h1*h3
+          + 1/4*xW*h1*h3
+          - 1/4*xW*xN*h1*h3
+          )
+
+       + dk^2*dW*dWx*dN*dNx*kb2^2*kh2 * (
+          - 1/4*h1*l3
+          - 1/4*l1*h3
+          + 1/4*xN*h1*l3
+          + 1/4*xN*l1*h3
+          + 1/4*xW*h1*l3
+          + 1/4*xW*l1*h3
+          - 1/4*xW*xN*h1*l3
+          - 1/4*xW*xN*l1*h3
+          )
+
+       + dk^2*dW*dWx*dN*dNx*kb2^3 * (
+          - 1/4*l1*l3
+          + 1/4*xN*l1*l3
+          + 1/4*xW*l1*l3
+          - 1/4*xW*xN*l1*l3
+          );
+
+   B23LL =
+
+       + dk^2*dW*dN*kh2 * (
+          + h2*h3
+          )
+
+       + dk^2*dW*dN*kb2 * (
+          + l2*l3
+          )
+
+       + dk^2*dW*dN*dNx*kh2^2 * (
+          - h2*h3
+          + xN*h2*h3
+          )
+
+       + dk^2*dW*dN*dNx*kb2*kh2 * (
+          - h2*l3
+          - l2*h3
+          + xN*h2*l3
+          + xN*l2*h3
+          )
+
+       + dk^2*dW*dN*dNx*kb2^2 * (
+          - l2*l3
+          + xN*l2*l3
+          )
+
+       + dk^2*dW*dWx*dN*kb2*kh2 * (
+          - 1/4*h2*h3
+          + 1/4*xW*h2*h3
+          )
+
+       + dk^2*dW*dWx*dN*kb2^2 * (
+          - l2*l3
+          + xW*l2*l3
+          )
+
+       + dk^2*dW*dWx*dN*dNx*kb2*kh2^2 * (
+          + 1/4*h2*h3
+          - 1/4*xN*h2*h3
+          - 1/4*xW*h2*h3
+          + 1/4*xW*xN*h2*h3
+          )
+
+       + dk^2*dW*dWx*dN*dNx*kb2^2*kh2 * (
+          + 1/4*h2*l3
+          + 1/4*l2*h3
+          - 1/4*xN*h2*l3
+          - 1/4*xN*l2*h3
+          - 1/4*xW*h2*l3
+          - 1/4*xW*l2*h3
+          + 1/4*xW*xN*h2*l3
+          + 1/4*xW*xN*l2*h3
+          )
+
+       + dk^2*dW*dWx*dN*dNx*kb2^3 * (
+          + 1/4*l2*l3
+          - 1/4*xN*l2*l3
+          - 1/4*xW*l2*l3
+          + 1/4*xW*xN*l2*l3
+          );
+
+   N13LL =
+
+       + dk^2*dW*dN*kh2 * (
+          - 2*l1*l3
+          )
+
+       + dk^2*dW*dN*kb2 * (
+          - 4*l1*l3
+          )
+
+       + dk^2*dW*dN*dNx*kh2^2 * (
+          + l1*l3
+          - xN*l1*l3
+          )
+
+       + dk^2*dW*dN*dNx*kb2*kh2 * (
+          + 2*l1*l3
+          - 2*xN*l1*l3
+          )
+
+       + dk^2*dW*dN*dNx*kb2^2 * (
+          + l1*l3
+          - xN*l1*l3
+          )
+
+       + dk^2*dW*dWx*dN*kh2^2 * (
+          + l1*l3
+          - xW*l1*l3
+          )
+
+       + dk^2*dW*dWx*dN*kb2*kh2 * (
+          + 2*l1*l3
+          - 2*xW*l1*l3
+          )
+
+       + dk^2*dW*dWx*dN*kb2^2 * (
+          + l1*l3
+          - xW*l1*l3
+          )
+
+       + dk^2*dW*dWx*dN*dNx*kb2*kh2^2 * (
+          - 1/4*l1*l3
+          + 1/4*xN*l1*l3
+          + 1/4*xW*l1*l3
+          - 1/4*xW*xN*l1*l3
+          )
+
+       + dk^2*dW*dWx*dN*dNx*kb2^2*kh2 * (
+          - 1/2*l1*l3
+          + 1/2*xN*l1*l3
+          + 1/2*xW*l1*l3
+          - 1/2*xW*xN*l1*l3
+          )
+
+       + dk^2*dW*dWx*dN*dNx*kb2^3 * (
+          - 1/4*l1*l3
+          + 1/4*xN*l1*l3
+          + 1/4*xW*l1*l3
+          - 1/4*xW*xN*l1*l3
+          )
+
+       + nh*dk^2*dW*dN*kb2 * (
+          - 1/4*l1*l3
+          );
+
+   N23LL =
+
+       + dk^2*dW*dN*kh2 * (
+          + 2*l2*l3
+          )
+
+       + dk^2*dW*dN*kb2 * (
+          + l2*l3
+          )
+
+       + dk^2*dW*dN*dNx*kh2^2 * (
+          - l2*l3
+          + xN*l2*l3
+          )
+
+       + dk^2*dW*dN*dNx*kb2*kh2 * (
+          - 2*l2*l3
+          + 2*xN*l2*l3
+          )
+
+       + dk^2*dW*dN*dNx*kb2^2 * (
+          - l2*l3
+          + xN*l2*l3
+          )
+
+       + dk^2*dW*dWx*dN*kh2^2 * (
+          - l2*l3
+          + xW*l2*l3
+          )
+
+       + dk^2*dW*dWx*dN*kb2*kh2 * (
+          - 2*l2*l3
+          + 2*xW*l2*l3
+          )
+
+       + dk^2*dW*dWx*dN*kb2^2 * (
+          - l2*l3
+          + xW*l2*l3
+          )
+
+       + dk^2*dW*dWx*dN*dNx*kb2*kh2^2 * (
+          + 1/4*l2*l3
+          - 1/4*xN*l2*l3
+          - 1/4*xW*l2*l3
+          + 1/4*xW*xN*l2*l3
+          )
+
+       + dk^2*dW*dWx*dN*dNx*kb2^2*kh2 * (
+          + 1/2*l2*l3
+          - 1/2*xN*l2*l3
+          - 1/2*xW*l2*l3
+          + 1/2*xW*xN*l2*l3
+          )
+
+       + dk^2*dW*dWx*dN*dNx*kb2^3 * (
+          + 1/4*l2*l3
+          - 1/4*xN*l2*l3
+          - 1/4*xW*l2*l3
+          + 1/4*xW*xN*l2*l3
+          )
+
+       + nh*dk^2*dW*dN*kb2 * (
+          + 1/4*l2*l3
+          );
+
+  0.01 sec out of 0.00 sec

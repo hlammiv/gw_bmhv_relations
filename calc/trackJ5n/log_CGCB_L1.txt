@@ -1,0 +1,5 @@
+   FORM CGCB_L1_d0t0Pb 0.5s
+   FORM CGCB_L1_d1t0Pb 0.4s
+[1] {Cx3} w=1  c:C#0>co[p] g:eg>C#1[0] c:ci>C#2[p] c:C#1>C#0[k1] g:C#0>C#2[k1+-p] c:C#2>C#1[k1] dress={} ct3s=[]
+[1] {3,Cx2} w=1  c:C#0>co[p] g:eg>3#0[0] c:ci>C#1[p] g:3#0>C#0[k1] g:3#0>C#1[-k1] c:C#1>C#0[-k1+p] dress={} ct3s=[]
+configs 2, total 1s

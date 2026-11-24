@@ -1,0 +1,13 @@
+   FORM CGCB_L2P_d0t0Pb 0.5s
+   FORM CGCB_L2P_d1t0Pb 0.5s
+   FORM CGCB_L2P_d2t0Pb 0.5s
+   FORM CGCB_L2P_d3t0Pb 0.5s
+   FORM CGCB_L2P_d4t0Pb 0.5s
+   FORM CGCB_L2P_d5t0Pb 0.5s
+[2] {Cx3} w=1  c:C#0>co[p] g:eg>C#1[0] c:ci>C#2[p] c:C#1>C#0[k1] g:C#0>C#2[k1+-p] c:C#2>C#1[k1] dress={4: ('b',)} ct3s=[]
+[2] {Cx3} w=1  c:C#0>co[p] g:eg>C#1[0] c:ci>C#2[p] c:C#1>C#0[k1] g:C#0>C#2[k1+-p] c:C#2>C#1[k1] dress={4: ('s',)} ct3s=[]
+[2] {3,Cx2} w=1  c:C#0>co[p] g:eg>3#0[0] c:ci>C#1[p] g:3#0>C#0[k1] g:3#0>C#1[-k1] c:C#1>C#0[-k1+p] dress={4: ('b',)} ct3s=[]
+[2] {3,Cx2} w=1  c:C#0>co[p] g:eg>3#0[0] c:ci>C#1[p] g:3#0>C#0[k1] g:3#0>C#1[-k1] c:C#1>C#0[-k1+p] dress={4: ('s',)} ct3s=[]
+[2] {3,Cx2} w=1  c:C#0>co[p] g:eg>3#0[0] c:ci>C#1[p] g:3#0>C#0[k1] g:3#0>C#1[-k1] c:C#1>C#0[-k1+p] dress={3: ('b',)} ct3s=[]
+[2] {3,Cx2} w=1  c:C#0>co[p] g:eg>3#0[0] c:ci>C#1[p] g:3#0>C#0[k1] g:3#0>C#1[-k1] c:C#1>C#0[-k1+p] dress={3: ('s',)} ct3s=[]
+configs 6, total 3s

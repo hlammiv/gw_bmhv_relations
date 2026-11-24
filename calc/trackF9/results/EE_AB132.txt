@@ -1,0 +1,206 @@
+
+Time =       0.00 sec    Generated terms =        243
+               F         Terms in output =        243
+                         Bytes used      =      17120
+
+Time =       0.00 sec    Generated terms =        743
+               F         Terms in output =        632
+                         Bytes used      =      37256
+
+Time =       0.00 sec    Generated terms =        271
+               F         Terms in output =        161
+                         Bytes used      =       9428
+
+Time =       0.00 sec    Generated terms =        161
+               F         Terms in output =        161
+                         Bytes used      =      10212
+
+   F =
+
+       + h * (
+          + 16*e_(s1,s2,s3,ep2)*ep1.ep3*i_
+          - 16*e_(s1,s2,s4,ep1)*ep2.ep3*i_
+          + 16*e_(s1,s2,s5,ep1)*ep2.ep3*i_
+          - 16*e_(s1,s2,ep1,ep2)*s3.ep3*i_
+          - 16*e_(s1,s2,ep1,ep2)*s4.ep3*i_
+          + 16*e_(s1,s2,ep1,ep2)*s5.ep3*i_
+          - 16*e_(s1,s2,ep1,ep3)*s4.ep2*i_
+          - 16*e_(s1,s2,ep1,ep3)*s5.ep2*i_
+          + 16*e_(s1,s2,ep2,ep3)*s3.ep1*i_
+          - 16*e_(s1,s3,s4,ep2)*ep1.ep3*i_
+          - 16*e_(s1,s3,s5,ep2)*ep1.ep3*i_
+          + 16*e_(s1,s3,ep1,ep3)*s2.ep2*i_
+          - 16*e_(s1,s3,ep1,ep3)*s4.ep2*i_
+          - 16*e_(s1,s3,ep1,ep3)*s5.ep2*i_
+          + 16*e_(s1,s4,s5,ep1)*ep2.ep3*i_
+          - 16*e_(s1,s4,ep1,ep2)*s3.ep3*i_
+          + 16*e_(s1,s4,ep2,ep3)*s2.ep1*i_
+          + 16*e_(s1,s4,ep2,ep3)*s3.ep1*i_
+          - 16*e_(s1,s4,ep2,ep3)*s5.ep1*i_
+          - 16*e_(s1,s5,ep1,ep2)*s3.ep3*i_
+          - 16*e_(s1,s5,ep1,ep2)*s4.ep3*i_
+          - 16*e_(s1,s5,ep1,ep3)*s4.ep2*i_
+          + 16*e_(s1,s5,ep2,ep3)*s2.ep1*i_
+          + 16*e_(s1,s5,ep2,ep3)*s3.ep1*i_
+          + 32*e_(s2,s3,s4,ep1)*ep2.ep3*i_
+          + 32*e_(s2,s3,ep1,ep2)*s4.ep3*i_
+          - 16*e_(s2,s3,ep1,ep3)*s1.ep2*i_
+          + 32*e_(s2,s3,ep1,ep3)*s4.ep2*i_
+          + 32*e_(s2,s3,ep1,ep3)*s5.ep2*i_
+          - 16*e_(s2,s4,ep2,ep3)*s1.ep1*i_
+          - 32*e_(s2,s4,ep2,ep3)*s3.ep1*i_
+          - 16*e_(s2,s5,ep2,ep3)*s1.ep1*i_
+          + 32*e_(s3,s4,s5,ep2)*ep1.ep3*i_
+          + 16*e_(s3,s4,ep1,ep3)*s1.ep2*i_
+          - 32*e_(s3,s4,ep1,ep3)*s5.ep2*i_
+          - 32*e_(s3,s4,ep2,ep3)*s2.ep1*i_
+          - 16*e_(s3,s5,ep1,ep3)*s1.ep2*i_
+          - 32*e_(s3,s5,ep1,ep3)*s4.ep2*i_
+          - 16*e_(s3,ep1,ep2,ep3)*s1.s2*i_
+          + 16*e_(s3,ep1,ep2,ep3)*s1.s4*i_
+          - 16*e_(s3,ep1,ep2,ep3)*s1.s5*i_
+          - 32*e_(s3,ep1,ep2,ep3)*s4.s5*i_
+          - 32*e_(s4,s5,ep1,ep2)*s3.ep3*i_
+          - 16*e_(s4,s5,ep2,ep3)*s1.ep1*i_
+          + 32*e_(s4,s5,ep2,ep3)*s2.ep1*i_
+          + 32*e_(s4,s5,ep2,ep3)*s3.ep1*i_
+          - 16*e_(s4,ep1,ep2,ep3)*s1.s2*i_
+          - 16*e_(s4,ep1,ep2,ep3)*s1.s5*i_
+          - 32*e_(s4,ep1,ep2,ep3)*s2.s3*i_
+          - 16*e_(s5,ep1,ep2,ep3)*s1.s2*i_
+          )
+
+       + h^2 * (
+          - 96*e_(s2,ep1,ep2,ep3)*i_
+          - 96*e_(s3,ep1,ep2,ep3)*i_
+          - 96*e_(s4,ep1,ep2,ep3)*i_
+          - 96*e_(s5,ep1,ep2,ep3)*i_
+          )
+
+       + dB^2 * (
+          + 8*e_(s1,s2,s3,ep1)*ep2.ep3*i_
+          - 8*e_(s1,s2,s4,ep2)*ep1.ep3*i_
+          + 8*e_(s1,s2,s5,ep2)*ep1.ep3*i_
+          - 8*e_(s1,s2,ep1,ep3)*s4.ep2*i_
+          - 8*e_(s1,s2,ep1,ep3)*s5.ep2*i_
+          + 8*e_(s1,s2,ep2,ep3)*s3.ep1*i_
+          + 8*e_(s1,s3,s4,ep2)*ep1.ep3*i_
+          - 8*e_(s1,s3,s5,ep1)*ep2.ep3*i_
+          - 8*e_(s1,s3,ep1,ep2)*s5.ep3*i_
+          + 8*e_(s1,s3,ep1,ep3)*s4.ep2*i_
+          + 8*e_(s1,s3,ep1,ep3)*s5.ep2*i_
+          + 8*e_(s1,s3,ep2,ep3)*s2.ep1*i_
+          + 8*e_(s1,s4,s5,ep2)*ep1.ep3*i_
+          - 8*e_(s1,s4,ep1,ep2)*s2.ep3*i_
+          + 8*e_(s1,s4,ep1,ep2)*s3.ep3*i_
+          - 8*e_(s1,s4,ep1,ep3)*s5.ep2*i_
+          - 8*e_(s1,s4,ep2,ep3)*s2.ep1*i_
+          - 8*e_(s1,s4,ep2,ep3)*s3.ep1*i_
+          + 8*e_(s1,s5,ep1,ep2)*s2.ep3*i_
+          - 8*e_(s1,s5,ep1,ep3)*s4.ep2*i_
+          + 8*e_(s1,s5,ep2,ep3)*s2.ep1*i_
+          + 8*e_(s1,s5,ep2,ep3)*s3.ep1*i_
+          - 8*e_(s1,ep1,ep2,ep3)*s2.s3*i_
+          - 8*e_(s1,ep1,ep2,ep3)*s4.s5*i_
+          + 8*e_(s2,s3,ep1,ep2)*s1.ep3*i_
+          - 8*e_(s2,s3,ep1,ep3)*s1.ep2*i_
+          + 8*e_(s2,s4,ep1,ep3)*s1.ep2*i_
+          - 8*e_(s2,s5,ep1,ep3)*s1.ep2*i_
+          + 8*e_(s2,ep1,ep2,ep3)*s1.s4*i_
+          - 8*e_(s2,ep1,ep2,ep3)*s1.s5*i_
+          - 8*e_(s3,s4,ep1,ep3)*s1.ep2*i_
+          + 8*e_(s3,s5,ep2,ep3)*s1.ep1*i_
+          - 8*e_(s3,ep1,ep2,ep3)*s1.s4*i_
+          - 8*e_(s4,s5,ep1,ep2)*s1.ep3*i_
+          - 8*e_(s4,s5,ep2,ep3)*s1.ep1*i_
+          + 8*e_(s5,ep1,ep2,ep3)*s1.s3*i_
+          )
+
+       + dB^2*h * (
+          - 32*e_(s1,ep1,ep2,ep3)*i_
+          - 16*e_(s2,ep1,ep2,ep3)*i_
+          - 16*e_(s3,ep1,ep2,ep3)*i_
+          - 16*e_(s4,ep1,ep2,ep3)*i_
+          - 16*e_(s5,ep1,ep2,ep3)*i_
+          )
+
+       + dB^4 * (
+          - 8*e_(s1,ep1,ep2,ep3)*i_
+          )
+
+       + dA*dB * (
+          - 16*e_(s2,s3,s4,ep1)*ep2.ep3*i_
+          + 16*e_(s2,s3,s5,ep1)*ep2.ep3*i_
+          - 16*e_(s2,s3,ep1,ep2)*s4.ep3*i_
+          + 16*e_(s2,s3,ep1,ep2)*s5.ep3*i_
+          - 16*e_(s2,s3,ep1,ep3)*s4.ep2*i_
+          - 16*e_(s2,s3,ep1,ep3)*s5.ep2*i_
+          - 16*e_(s2,s4,s5,ep2)*ep1.ep3*i_
+          + 16*e_(s2,s4,ep1,ep3)*s5.ep2*i_
+          + 16*e_(s2,s4,ep2,ep3)*s3.ep1*i_
+          + 16*e_(s2,s5,ep1,ep3)*s4.ep2*i_
+          - 16*e_(s2,s5,ep2,ep3)*s3.ep1*i_
+          + 16*e_(s2,ep1,ep2,ep3)*s4.s5*i_
+          + 16*e_(s3,s4,s5,ep1)*ep2.ep3*i_
+          + 16*e_(s3,s4,ep2,ep3)*s2.ep1*i_
+          - 16*e_(s3,s4,ep2,ep3)*s5.ep1*i_
+          - 16*e_(s3,s5,ep1,ep2)*s4.ep3*i_
+          - 16*e_(s3,s5,ep1,ep3)*s4.ep2*i_
+          - 16*e_(s3,s5,ep2,ep3)*s2.ep1*i_
+          + 16*e_(s4,s5,ep1,ep2)*s2.ep3*i_
+          + 16*e_(s4,s5,ep2,ep3)*s2.ep1*i_
+          + 16*e_(s4,s5,ep2,ep3)*s3.ep1*i_
+          + 16*e_(s4,ep1,ep2,ep3)*s2.s3*i_
+          - 16*e_(s4,ep1,ep2,ep3)*s3.s5*i_
+          - 16*e_(s5,ep1,ep2,ep3)*s2.s3*i_
+          )
+
+       + dA*dB*h * (
+          + 64*e_(s2,ep1,ep2,ep3)*i_
+          - 64*e_(s3,ep1,ep2,ep3)*i_
+          + 64*e_(s4,ep1,ep2,ep3)*i_
+          - 64*e_(s5,ep1,ep2,ep3)*i_
+          )
+
+       + dA*dB^3 * (
+          + 16*e_(s2,ep1,ep2,ep3)*i_
+          - 16*e_(s3,ep1,ep2,ep3)*i_
+          + 16*e_(s4,ep1,ep2,ep3)*i_
+          - 16*e_(s5,ep1,ep2,ep3)*i_
+          )
+
+       - 8*e_(s1,s2,s3,ep1)*s4.ep3*s5.ep2*i_
+          - 8*e_(s1,s2,s4,ep3)*s3.ep1*s5.ep2*i_
+          + 8*e_(s1,s2,s5,ep2)*s3.s4*ep1.ep3*i_
+          - 8*e_(s1,s2,s5,ep2)*s3.ep1*s4.ep3*i_
+          - 8*e_(s1,s2,s5,ep2)*s3.ep3*s4.ep1*i_
+          - 8*e_(s1,s3,s4,ep3)*s2.ep1*s5.ep2*i_
+          - 8*e_(s1,s3,s5,ep2)*s2.s4*ep1.ep3*i_
+          - 8*e_(s1,s3,s5,ep2)*s2.ep1*s4.ep3*i_
+          + 8*e_(s1,s3,s5,ep2)*s2.ep3*s4.ep1*i_
+          + 8*e_(s1,s4,s5,ep2)*s2.s3*ep1.ep3*i_
+          - 8*e_(s1,s4,s5,ep2)*s2.ep1*s3.ep3*i_
+          - 8*e_(s1,s4,s5,ep2)*s2.ep3*s3.ep1*i_
+          - 8*e_(s1,s4,ep1,ep3)*s2.s3*s5.ep2*i_
+          - 8*e_(s1,s5,ep1,ep2)*s2.s3*s4.ep3*i_
+          - 8*e_(s1,s5,ep1,ep2)*s2.s4*s3.ep3*i_
+          + 8*e_(s1,s5,ep1,ep2)*s2.ep3*s3.s4*i_
+          - 8*e_(s1,s5,ep2,ep3)*s2.s3*s4.ep1*i_
+          + 8*e_(s1,s5,ep2,ep3)*s2.s4*s3.ep1*i_
+          + 8*e_(s1,s5,ep2,ep3)*s2.ep1*s3.s4*i_
+          + 8*e_(s2,s3,s4,ep1)*s1.s5*ep2.ep3*i_
+          - 8*e_(s2,s3,s4,ep1)*s1.ep2*s5.ep3*i_
+          + 8*e_(s2,s3,s4,ep1)*s1.ep3*s5.ep2*i_
+          + 8*e_(s2,s3,s5,ep1)*s1.ep2*s4.ep3*i_
+          + 8*e_(s2,s3,ep1,ep2)*s1.s5*s4.ep3*i_
+          + 8*e_(s2,s3,ep1,ep3)*s1.s4*s5.ep2*i_
+          + 8*e_(s2,s3,ep1,ep3)*s1.s5*s4.ep2*i_
+          - 8*e_(s2,s3,ep1,ep3)*s1.ep2*s4.s5*i_
+          + 8*e_(s2,s4,s5,ep3)*s1.ep2*s3.ep1*i_
+          - 8*e_(s2,s4,ep2,ep3)*s1.s5*s3.ep1*i_
+          + 8*e_(s3,s4,s5,ep3)*s1.ep2*s2.ep1*i_
+          - 8*e_(s3,s4,ep2,ep3)*s1.s5*s2.ep1*i_
+          - 8*e_(s4,s5,ep1,ep3)*s1.ep2*s2.s3*i_
+          - 8*e_(s4,ep1,ep2,ep3)*s1.s5*s2.s3*i_
+         ;
+

@@ -1,0 +1,19 @@
+== (a) O(alpha A): K_4(P)/P for p=(0,0,0,P); exact (sharp cutoff, Lambda>>m,P): -2i[m^2(ln(Lam^2/m^2)-1) - m^2 f(P^2/m^2)] + surface
+   subtracted quantity  R = K_4(P)/P - K_4(P0)/P0 (P0 -> 0) removes the divergent m^2 term; compare with 2i m^2 [f(P^2/m^2)-f(P0^2/m^2)]
+   large-m expansion of R: (i/3) P^2 - (i/30) P^4/m^2 + ...   [m^0 coefficient i/3 <-> kernel (i/3) p^2 p_mu]
+   Lam=   40 m=1.0: K4/P = 0.00000-12.45393j  [-2i m^2(ln(Lam^2/m^2)-1) = 0.00000-12.75552j]  R = -0.000000+0.303256j  exact 0.000000+0.303256j  m^0 term 0.000000+0.332500j
+   Lam=   40 m=2.0: K4/P = -0.00000-39.64636j  [-2i m^2(ln(Lam^2/m^2)-1) = 0.00000-39.93172j]  R = -0.000000+0.324446j  exact 0.000000+0.324452j  m^0 term 0.000000+0.332500j
+   Lam=   40 m=4.0: K4/P = -0.00000-115.66952j  [-2i m^2(ln(Lam^2/m^2)-1) = 0.00000-115.36545j]  R = -0.000000+0.330338j  exact 0.000000+0.330435j  m^0 term 0.000000+0.332500j
+   Lam=   80 m=1.0: K4/P = 0.00000-15.22464j  [-2i m^2(ln(Lam^2/m^2)-1) = 0.00000-15.52811j]  R = 0.000000+0.303256j  exact 0.000000+0.303256j  m^0 term 0.000000+0.332500j
+   Lam=   80 m=2.0: K4/P = -0.00000-50.70678j  [-2i m^2(ln(Lam^2/m^2)-1) = 0.00000-51.02207j]  R = -0.000000+0.324452j  exact 0.000000+0.324452j  m^0 term 0.000000+0.332500j
+   Lam=   80 m=4.0: K4/P = 0.00000-159.55531j  [-2i m^2(ln(Lam^2/m^2)-1) = 0.00000-159.72687j]  R = 0.000000+0.330429j  exact 0.000000+0.330435j  m^0 term 0.000000+0.332500j
+   -> R is Lambda independent; the cutoff enters only the m^2 x (local, dimension 2) term. PASS
+== (b) O(alpha A^3), p1=(0,0,0,P), p2=p3=0: prediction of the m^0 kernel:
+   K_{mnr} = (i/3)[d_mn p_r - d_mr p_n + d_nr p_m] - (i/3) eps_{mnr4} P ;  components (4,4,4): i/3 P, (1,1,4): i/3 P, (1,4,1): -i/3 P, (4,1,1): i/3 P, (1,2,3): -i/3 P
+   m/P=  0.1: +0.02786i  +0.04465i  -0.02786i  +0.04465i  -0.04465i   max|Re|=3.9e-18
+   m/P=  0.3: +0.10852i  +0.17912i  -0.10852i  +0.17912i  -0.17912i   max|Re|=1.7e-17
+   m/P=  1.0: +0.26854i  +0.31392i  -0.26854i  +0.31392i  -0.31392i   max|Re|=3.5e-17
+   m/P=  3.0: +0.32436i  +0.33143i  -0.32436i  +0.33143i  -0.33143i   max|Re|=1.6e-16
+   m/P= 10.0: +0.33250i  +0.33317i  -0.33250i  +0.33317i  -0.33317i   max|Re|=3.5e-16
+   m/P= 30.0: +0.33324i  +0.33331i  -0.33324i  +0.33331i  -0.33331i   max|Re|=8.5e-16
+   -> tends to (+1/3,+1/3,-1/3,+1/3,-1/3) i for m >> P, corrections O(P^2/m^2); vanishes for m -> 0. PASS

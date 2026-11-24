@@ -1,0 +1,7 @@
+NOTE: ev.py routing gives the photon momentum (k, -kh) at I1; the physical K-contraction has the opposite sign of the transverse parts: S10_phys = -S10, S01_phys = -S01 (printed values are raw)
+xi K1 rule2g6: S00=+3.97348e-05 S10=+0.00000e+00 S01=+0.00000e+00 S11=+0.00000e+00  sum=+3.973e-05 maxRe=1.4e-18 max|seq|=3.3838e-03 |sum|/max|seq|=1.17e-02 |sum|/|S00|=1.00e+00  phys_sum=+3.973e-05
+NOTE: ev.py routing gives the photon momentum (k, -kh) at I1; the physical K-contraction has the opposite sign of the transverse parts: S10_phys = -S10, S01_phys = -S01 (printed values are raw)
+xi K0 rule2g8: S00=-8.54816e-04 S10=+0.00000e+00 S01=+0.00000e+00 S11=+0.00000e+00  sum=-8.548e-04 maxRe=1.2e-18 max|seq|=2.3807e-03 |sum|/max|seq|=3.59e-01 |sum|/|S00|=1.00e+00  phys_sum=-8.548e-04
+NOTE: ev.py routing gives the photon momentum (k, -kh) at I1; the physical K-contraction has the opposite sign of the transverse parts: S10_phys = -S10, S01_phys = -S01 (printed values are raw)
+xi K0 rule2g6: S00=-8.36688e-04 S10=+0.00000e+00 S01=+0.00000e+00 S11=+0.00000e+00  sum=-8.367e-04 maxRe=1.2e-18 max|seq|=2.3860e-03 |sum|/max|seq|=3.51e-01 |sum|/|S00|=1.00e+00  phys_sum=-8.367e-04
+XICONV DONE

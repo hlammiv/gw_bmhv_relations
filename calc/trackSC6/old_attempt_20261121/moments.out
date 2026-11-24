@@ -1,0 +1,18 @@
+n=1 type vector: {(1,): r/D}
+n=2 type vector: {(1, 1): r*(D*r + r - 2)/(D*(D - 1)*(D + 2)), (2,): -r*(-D + r)/(D*(D - 1)*(D + 2))}
+E[b11^1]/G11^1 = r/D  Beta check: True
+E[b11^2]/G11^2 = r*(r + 2)/(D*(D + 2))  Beta check: True
+E[b11^3]/G11^3 = r*(r + 2)*(r + 4)/(D*(D + 2)*(D + 4))  Beta check: True
+E[b11^4]/G11^4 = r*(r + 2)*(r + 4)*(r + 6)/(D*(D + 2)*(D + 4)*(D + 6))  Beta check: True
+r = D reproduces b = G for [(1, 2), (1, 2), (2, 2)] : True
+r = D reproduces b = G for [(1, 1), (1, 2), (2, 2), (1, 2)] : True
+Monte-Carlo check (D = 7, r = 3), relative deviations:
+  b11^2 b12^0 b22^0: exact 3.63841  MC 3.65348  rel.dev 4.14e-03
+  b11^1 b12^1 b22^0: exact 0.75784  MC 0.759441  rel.dev 2.11e-03
+  b11^0 b12^2 b22^1: exact 0.244238  MC 0.244948  rel.dev 2.91e-03
+  b11^1 b12^1 b22^1: exact 0.572188  MC 0.573366  rel.dev 2.06e-03
+  b11^2 b12^1 b22^1: exact 1.37504  MC 1.37799  rel.dev 2.14e-03
+  b11^0 b12^3 b22^1: exact 0.213605  MC 0.21444  rel.dev 3.91e-03
+  b11^2 b12^2 b22^0: exact 1.64574  MC 1.6473  rel.dev 9.53e-04
+  b11^1 b12^2 b22^2: exact 0.447164  MC 0.448141  rel.dev 2.18e-03
+wrote fw/sc6_bmom.h up to degree 6

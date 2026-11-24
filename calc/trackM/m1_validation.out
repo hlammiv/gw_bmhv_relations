@@ -1,0 +1,5 @@
+1. chirality: block trace - tr[g P_R S g P_R S ...] = 0
+   R and L traces differ (gamma5-odd part present in the test string): True
+   left-handed: 0
+2. tr5 with 4 gammas: explicit - formula = 0   (value 116*I)
+2. tr5 with 6 gammas: explicit - formula = 0   (value -8880*I)

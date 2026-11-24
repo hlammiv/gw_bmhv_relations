@@ -1,0 +1,51 @@
+scan omega = 1: 101s
+PASS (c1) bulk WI k1.Gamma + khat.U = 0 at every khat (kappa <= 20)  max rel dev 1.6e-12  (all kappa up to 60: 3.6e-08)
+    (info) per-kappa rel dev (bulk, 4D): 1e-09: 2e-15/2e-15, 2e-08: 2e-15/2e-15, 5e-07: 3e-15/2e-15, 1e-05: 2e-15/2e-15, 2e-04: 3e-15/2e-15, 5e-03: 4e-15/2e-15, 2e-02: 1e-14/7e-15, 8e-02: 7e-15/6e-15, 3e-01: 7e-15/5e-15, 9e-01: 1e-14/4e-15, 3e+00: 1e-14/9e-15, 1e+01: 2e-13/8e-14, 3e+01: 6e-11/3e-11
+PASS (c1) 4D WIs k2.Gamma = k3.Gamma = 0 at every khat (kappa <= 20)  1.2e-12  (all kappa up to 60: 2.4e-08)
+    F(kappa) = k1.Gamma/(3C eps k2 k3):  1e-09: 1.000000, 5e-07: 1.000000, 2e-04: 0.999908, 2e-02: 0.991675, 3e-01: 0.922262, 3e+00: 0.449494, 3e+01: 0.000234
+PASS (c1) khat -> 0: Gamma -> Gamma_PT + L (anomaly (3,0,0) C: all on the internal leg)  |Gamma(1e-9) - Gamma_PT - L|/|L| = 9.0e-10, F = 1.00000000
+
+(c1) fold with a zero-mode line:  |a1 <Gamma W>_n - (Gamma_PT + L)| / |Gamma_PT + L|
+    n = 0.400: 1.47115e-01   (/n = 0.3678)
+    n = 0.200: 7.93402e-02   (/n = 0.3967)
+    n = 0.100: 4.12379e-02   (/n = 0.4124)
+    n = 0.050: 2.10275e-02   (/n = 0.4205)
+    n = 0.025: 1.06180e-02   (/n = 0.4247)
+PASS (c1) folded triangle -> Gamma_PT + L, deviation O(n)
+PASS (c2) reversed triangle: Gamma2 = -Gamma1, U2 = -U1
+PASS (c2) U1 U2 = (k1.Gamma1)(k1.Gamma2)/khat^2 pointwise (kappa <= 20)  4.3e-15
+PASS (c2) h(0+) from the scan = from Gamma_PT + L  1.3e-09
+PASS (c2) (k1.Gamma)^2 = (3C eps k k)^2 [1 + 2 c_F kappa ln kappa + O(kappa)], c_F = sum k_i^2/(48 w^2)  fitted log coefficient / (2 c_F) = 0.99096  (2 c_F = 0.037500, B = -0.54312)
+
+(c2) single (anomalous) species: exchange <X>_n = <GG>_n + <UU>_n;  P_T-limit = (Gamma_PT+L).P_T.(Gamma_PT+L)/k1^2
+    n = 0.400: |<GG>_n - lim_GG|/|lim_GG| = 1.513e-01;  <UU>_n/lim_UU [ref. comp.] = +1.2184;  [<UU>_n - lim_UU - 2 c_F h0 psi(n/2)]/lim_UU = +0.14271
+    n = 0.200: |<GG>_n - lim_GG|/|lim_GG| = 8.161e-02;  <UU>_n/lim_UU [ref. comp.] = +1.3127;  [<UU>_n - lim_UU - 2 c_F h0 psi(n/2)]/lim_UU = +0.16353
+    n = 0.100: |<GG>_n - lim_GG|/|lim_GG| = 4.243e-02;  <UU>_n/lim_UU [ref. comp.] = +1.4759;  [<UU>_n - lim_UU - 2 c_F h0 psi(n/2)]/lim_UU = +0.18253
+    n = 0.050: |<GG>_n - lim_GG|/|lim_GG| = 2.164e-02;  <UU>_n/lim_UU [ref. comp.] = +1.7743;  [<UU>_n - lim_UU - 2 c_F h0 psi(n/2)]/lim_UU = +0.19417
+    n = 0.025: |<GG>_n - lim_GG|/|lim_GG| = 1.093e-02;  <UU>_n/lim_UU [ref. comp.] = +2.3533;  [<UU>_n - lim_UU - 2 c_F h0 psi(n/2)]/lim_UU = +0.20053
+PASS (c2) 4D-polarization exchange -> (Gamma_PT+L)(Gamma_PT+L)/k1^2, deviation O(n)
+PASS (c2) transverse-polarization exchange = -(k.G)(k.G)/k^4 [completes P_T] + 2 c_F h0 psi(n/2) [1/n POLE, nonlocal] + const + O(n)  remainder after removing both: +0.14271, +0.16353, +0.18253, +0.19417, +0.20053
+    pole: <UU>_n ~ -(4 c_F/n) h0 = (+0.0286/n) x lim_UU;  c_F = 0.01875 (omega = 1);  it is proportional to (sum Y^3)^2, to (k1^2+k2^2+k3^2)/omega^2 and to 1/k1^2: not a local counterterm
+PASS (c2) the P_T limit is conserved on the external legs; P_T (Gamma_PT + L) is transverse on the internal one  2.3e-15, 1.3e-16
+    (info) longitudinal part removed: |lim_UU|/|lim_GG| = 0.8807
+
+species scans: 575s
+    anomaly-free sum, |sum Y^3 Gamma|/|Gamma_single| at kappa = 1e-09: 1.69e-09, 1e-05: 1.09e-05, 1e-02: 6.42e-03, 1e-01: 7.05e-02, 3e+00: 8.57e-01
+(c2) anomaly-free species (one SM generation, omega_i = 0.5..1.6) on both triangles: <X>_n / |single-species limit|
+    n = 0.400: 5.8305e-02 (/n = 0.14576);  GG part 4.018e-02, UU part 1.812e-02
+    n = 0.200: 2.8739e-02 (/n = 0.14369);  GG part 1.889e-02, UU part 9.849e-03
+    n = 0.100: 1.4297e-02 (/n = 0.14297);  GG part 9.144e-03, UU part 5.153e-03
+    n = 0.050: 7.1344e-03 (/n = 0.14269);  GG part 4.496e-03, UU part 2.638e-03
+    n = 0.025: 3.5643e-03 (/n = 0.14257);  GG part 2.229e-03, UU part 1.335e-03
+PASS (c2) anomaly-free: exchange = O(n), no continuation needed, no pole
+
+(c3) effective anomaly weight of internal leg 1 (virtualities a = k_1^2, b = k_2^2), w_2 = 1 - w_1, external leg 0:
+    b/a =    1.0:  n = 1 direct PV 0.5000000, mixture 0.5000000;  n = 0.5: 0.5000000;  n = 0.1: 0.5000000;  n -> 0 closed form 0.5000000
+    b/a =    3.0:  n = 1 direct PV 0.3660254, mixture 0.3660254;  n = 0.5: 0.3405349;  n = 0.1: 0.3267893;  n -> 0 closed form 0.3239592
+    b/a =   10.0:  n = 1 direct PV 0.2402531, mixture 0.2402531;  n = 0.5: 0.1983079;  n = 0.1: 0.1773173;  n -> 0 closed form 0.1731587
+    b/a =   25.0:  n = 1 direct PV 0.1666667, mixture 0.1666667;  n = 0.5: 0.1222689;  n = 0.1: 0.1019004;  n -> 0 closed form 0.0980415
+PASS (c3) n = 1: direct principal-value integral = Schwinger-mixture regression formula  3.0e-11
+PASS (c3) mixture formula -> closed form w_1(a,b) as n -> 0  0.173163 vs 0.173159
+    w_1 -> (a/b) ln(b/a) for b >> a: the softer photon carries less of the anomaly; w_1 = 1/2 only at a = b.
+
+FAILURES: none

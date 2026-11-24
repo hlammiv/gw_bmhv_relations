@@ -1,0 +1,11 @@
+grid (n_r per segment, n_alpha, n_beta, n_phi) = (32, 32, 32, 6)
+bilinear MOM  S proj=tr    : pole coeff X0/4 = 4.000000; finite = numeric 10.000002 + analytic -4.666667 = 5.333335
+bilinear MOM  V proj=gmu   : pole coeff X0/4 = 1.000000; finite = numeric 2.000005 + analytic -2.000000 = 0.000005
+bilinear SMOM S proj=tr    : pole coeff X0/4 = 4.000000; finite = numeric 5.312323 + analytic -4.666667 = 0.645656
+bilinear SMOM V proj=gmu   : pole coeff X0/4 = 1.000000; finite = numeric 0.666706 + analytic -2.000000 = -1.333294
+bilinear SMOM V proj=qslash: pole coeff X0/4 = 1.000000; finite = numeric 1.999973 + analytic -2.000000 = -0.000027
+expected: S MOM 4C_F = 5.333333; S SMOM C_F(4 - 3/2 C0) = 0.645519 (Sturm 0901.2599 eq. Csrim, xi=0); V SMOM gmu -C_F = -1.333333 (Sturm: C_q^{SMOM_gmu} = 1 + C_F a_s), qslash 0
+Terminated
+
+[exited with code 143]
+(stopped by referee before the four-quark part: run time > session budget)

@@ -1,0 +1,24 @@
+== checks of the rules
+gluon self-energy: Q Q projection = 0 ; delta projection pole/(D-1) = cA*(3*eta + 10)/6   [Z_3 C_A part: 5/3 + xi/2]
+LO: l1 = -288*I (1 + ...),  l1/l1(0) = -ep**3*z2/6 - 7*ep**3*z3/3 + 8*ep**3/3 - ep**2*z2/2 + 4*ep**2/3 + ep/3 + 1 ; r0 = 4*I*(ep - 1)*(2*ep - 3)
+   L2a: poles cA*(eta - 1)/2, finite (11*cA*eta - 17*cA + 48*cF)/12
+   L2b: poles -cA*eta/2, finite -cA*(3*eta**2 - 8*eta + 6)/6
+   L2c: poles -cA*(eta - 5)/2, finite -cA*(5*eta - 109)/12
+   R1a: poles -cA*(eta - 5), finite cA*(2*eta + 11)/3
+   R1b: poles cA*(eta - 6)/2, finite -cA*(3*eta**2 - 13*eta + 6)/6
+lhs a^1: Z_MS^s(1) = {u1: 0, u2: 0} ; remaining poles [0, 0]
+lhs a^1 finite: cA*(-eta**2/2 + 2*eta + 6) + 4*cF    Larin: 4 C_F + C_A (6 + 2 xi - xi^2/2)
+rhs a^1 poles: [0, 0] ; finite: cA*(-eta**2/2 + 2*eta + 6)    Larin: C_A (6 + 2 xi - xi^2/2)
+lhs a^2 pole equations solved: [{v1: 0, v2: 22/3, v3: 0, v4: 0}]
+lhs a^2 C_F^2: remaining poles [0, 0, 0] ; finite = -6
+lhs a^2 C_F C_A: remaining poles [0, 0, 0] ; finite = -2*eta**2 + 8*eta + 323/9
+   Larin: C_F^2: -6, C_F C_A: 323/9 + 8 xi - 2 xi^2 ; Z_MS^s: C_F^2 0, C_F C_A 22/3 a^2/ep, no 1/ep^2
+Z_5^s: a^1 = -4*cF
+Z_5^s: a^2 C_F^2 = 22  (xi-free: True)
+Z_5^s: a^2 C_F C_A = -107/9  (xi-free: True)
+   Larin z5s: 1 - 4 C_F a + a^2 (22 C_F^2 - 107/9 C_F C_A + ...)
+== bare three-loop C_F C_A by class (normalized to l1(0)), poles and finite at xi = 0, 1
+   L3a (6, 0, 0, 0): 1/ep^2 0, 1/ep (28*eta - 25)/6 ; finite xi=0: 64*z3/3 - 101/4 ; xi=1: 4*z3/3 + 221/36
+   L3b (5, 1, 0, 0): 1/ep^2 0, 1/ep -19*(2*eta - 3)/6 ; finite xi=0: 2617/36 - 148*z3/3 ; xi=1: 461/12 - 64*z3/3
+   L3c (4, 2, 0, 0): 1/ep^2 0, 1/ep -(2*eta - 59)/6 ; finite xi=0: 794/9 - 39*z3 ; xi=1: 1583/18 - 41*z3
+   L3d (4, 0, 2, 0): 1/ep^2 0, 1/ep 1/6 ; finite xi=0: 5/3 - z3 ; xi=1: 5/3 - z3

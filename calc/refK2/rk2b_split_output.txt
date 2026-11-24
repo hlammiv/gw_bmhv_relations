@@ -1,0 +1,8 @@
+2 VLL b {'barbar': np.float64(16.0), 'mixed': np.float64(-0.0), 'hathat': np.float64(-0.0)}
+2 VLL c1 {'barbar': np.float64(4.0), 'mixed': np.float64(-0.0), 'hathat': np.float64(4.0)}
+2 VLR b {'barbar': np.float64(4.0), 'mixed': np.float64(0.0), 'hathat': np.float64(0.0)}
+2 VLR c1 {'barbar': np.float64(16.0), 'mixed': np.float64(0.0), 'hathat': np.float64(4.0)}
+4 VLL b {'barbar': np.float64(16.0), 'mixed': np.float64(-0.0), 'hathat': np.float64(-8.0)}
+4 VLL c1 {'barbar': np.float64(4.0), 'mixed': np.float64(-0.0), 'hathat': np.float64(16.0)}
+4 VLR b {'barbar': np.float64(4.0), 'mixed': np.float64(0.0), 'hathat': np.float64(-8.0)}
+4 VLR c1 {'barbar': np.float64(16.0), 'mixed': np.float64(0.0), 'hathat': np.float64(16.0)}

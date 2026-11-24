@@ -1,0 +1,57 @@
+=== (a) one-loop poles = - singular counterterms (ratio convention)
+  [PASS] N psibar psi pole = xi C2/ep  (Fk = -xi C2/ep)
+  [PASS] N vertex kin 1 pole = xi C2/ep + (3+xi)/4 CA/ep  (Fv)
+  [PASS] N vertex kin 1: B0 has no pole
+  [PASS] N Rbar c psi kin 1 pole = xi CA/(2 ep)  (Rv)
+  [PASS] N vertex kin 2 pole = xi C2/ep + (3+xi)/4 CA/ep  (Fv)
+  [PASS] N vertex kin 2: B0 has no pole
+  [PASS] N Rbar c psi kin 2 pole = xi CA/(2 ep)  (Rv)
+  [PASS] N ghost pole = (xi-3) CA/(4 ep)  (Ck = (3-xi)/4 CA/ep)
+  [PASS] B psibar psi pole = xi C2/ep  (Fk = -xi C2/ep)
+  [PASS] B vertex kin 1 pole = xi C2/ep + (3+xi)/4 CA/ep  (Fv)
+  [PASS] B vertex kin 1: B0 has no pole
+  [PASS] B Rbar c psi kin 1 pole = xi CA/(2 ep)  (Rv)
+  [PASS] B vertex kin 2 pole = xi C2/ep + (3+xi)/4 CA/ep  (Fv)
+  [PASS] B vertex kin 2: B0 has no pole
+  [PASS] B Rbar c psi kin 2 pole = xi CA/(2 ep)  (Rv)
+  [PASS] B ghost pole = (xi-3) CA/(4 ep)  (Ck = (3-xi)/4 CA/ep)
+  [PASS] cbar G c pole = xi CA/(2 ep)  (Cv = -xi/2 CA/ep)
+  [PASS] pure YM gluon self-energy transverse (p.Pi.p = 0 to O(ep))
+  [PASS] pure YM gluon self-energy pole = -(13/6 - xi/2) CA/ep  (Gg)
+    Pi (pure YM, NDR) = -CA*xi**2/4 - CA*xi/2 - 97*CA/36 + L*(-CA*xi/2 + 13*CA/6) + ep*(CA*L**2*xi/4 - 13*CA*L**2/12 + CA*L*xi**2/4 + CA*L*xi/2 + 97*CA*L/36 - CA*xi**2/2 - CA*xi*z2/4 - CA*xi + 13*CA*z2/12 - 295*CA/54) + (CA*xi/2 - 13*CA/6)/ep
+  [PASS] pure YM gluon self-energy identical in BMHV
+  [PASS] N three-gluon pole = -(17/12 - 3xi/4) CA/ep  (3c)
+  [PASS] B three-gluon pole = -(17/12 - 3xi/4) CA/ep  (3c)
+=== S2 fermion loop, one loop
+  [PASS] N fermion bubble transverse
+  [PASS] N fermion bubble pole = +(2/3) S2/ep  (Gs NDR = -(2/3) S2/ep x tree = +(2/3)/ep S2 T, kappa = +1)
+  [PASS] N fermion triangle (both orientations) pole = +2/3 S2/ep  (3s = -2/3 S2/ep)
+  [PASS] B fermion bubble purely barred (phat.Pi.phat = p.Pi.phat = 0)
+    BMHV bubble: a0 = 2*L*S2/3 - 13*S2/9 - 2*S2/(3*ep) + ep*(-L**2*S2/3 + 13*L*S2/9 + S2*z2/3 - 80*S2/27)
+                 b0 = -2*L*S2/3 + 10*S2/9 + 2*S2/(3*ep) + ep*(L**2*S2/3 - 10*L*S2/9 - S2*z2/3 + 56*S2/27)
+                 a1 = -L*S2/3 + 5*S2/9 + S2/(3*ep) + ep*(L**2*S2/6 - 5*L*S2/9 - S2*z2/6 + 28*S2/27)
+                 b1 = 0
+  [PASS] B bubble poles: a0 = -2/(3ep), b0 = +2/(3ep), a1 = +1/(3ep), b1 = 0 (cancelled by kappa = +1 ct incl. the evanescent (1/(3ep)) gbar qhat^2)
+  [PASS] B bubble non-transverse finite part (a0 + b0) = -1/3 S2 (BM finite 1/3 gbar qbar^2 restores it)
+    non-transverse O(eta) finite part a1 + b1 - b0 = L*S2/3 - 5*S2/9 (ct gives -1/3)
+  [PASS] B fermion triangle (both orientations) pole = +2/3 S2/ep  (3s = -2/3 S2/ep)
+=== (b) finite counterterms from the one-loop Ward / ST identities (BMHV)
+  [PASS] C2 part of A0(kin 1) - f0 = (5+xi)/6 (finite psibar psi ct)
+  [PASS] ST one loop: Pi + A + B - f - R = (5+xi)/6 C2 - xi/4 CA (finite psibar psi and Rbar c psi cts)
+  [PASS] NDR one-loop ST identity exact
+=== (c) one-loop O(eta) parts (trackL_phat.tex values, two-code there)
+  [PASS] psibar psi f1 = (xi-1)/6 C2 + ep (xi-1)(5-3L)/18 C2
+  [PASS] kin 2 vertex A1 = (5xi+7)/12 C2 + (3xi^2-11xi-16)/48 CA (ep^0)
+  [PASS] kin 2 vertex C0 = (xi-1)(3xi+29)/24 CA (ep^0)
+  [PASS] Rbar c(p) psi(0) f1 = CA/4 (ep^0)
+    one-loop O(eta) (ep^0 and ep^1):
+      S f1 = C2*(-ep*(3*L - 5)*(xi - 1)/18 + (xi - 1)/6)
+      V1 A1 = C2*(ep*(3*L*xi + 6*L - 11*xi - 7)/9 - (xi + 2)/3) + CA*(-ep*(33*L*xi + 39*L - 85*xi - 59)/72 + (11*xi + 13)/24)
+      V1 B1 = CA*(ep*(3*L - 8)*(xi - 1)/36 - (xi - 1)/12)
+      V1 C0 = CA*(ep*(15*L*xi + 21*L - 25*xi - 47)/36 - (5*xi + 7)/12)
+      V2 A1 = C2*(-ep*(15*L*xi + 21*L - 40*xi - 32)/36 + (5*xi + 7)/12) + CA*(-ep*(9*L*xi**2 - 33*L*xi - 48*L - 27*xi**2 + 139*xi + 32)/144 + (3*xi**2 - 11*xi - 16)/48)
+      V2 B1 = CA*(-ep*(xi - 1)*(9*L*xi + 15*L - 27*xi - 43)/144 + (xi - 1)*(3*xi + 5)/48)
+      V2 C0 = CA*(-ep*(xi - 1)*(18*L*xi + 174*L - 27*xi - 329)/144 + (xi - 1)*(3*xi + 29)/24)
+      R1 f1 = CA*(-ep*xi*(L - 2)/4 + xi/4)
+      R2 f1 = CA*(-ep*(2*L - xi - 3)/8 + 1/4)
+summary: 36 checks, 0 failed

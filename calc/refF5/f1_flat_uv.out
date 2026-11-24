@@ -1,0 +1,15 @@
+(1) uniform charge Y_R = Y_L = Y_LR = 1: h(n) polynomial coefficients [n^0, n^1, n^2, ...]
+   h_F: [ 1.    1.    0.25  0.   -0.  ]  fit resid 1.1e-14
+   h_G: [ 1.          0.41666667  0.04166667 -0.          0.        ]  fit resid 2.7e-15
+   h0_F = h0_G = 1 (residue -2 xi/n gamma^mu): OK
+   h1_F = 1, h1_G = 5/12: OK
+
+(2) charge mismatch: R = Lambda_Y - Lambda_Y|_{ext -> Y_R}; fit R(n->0) = -2 h1 as cubic in charges
+   max |h0| of remainder over 24 random charge sets: 3.5e-14
+   remainder has no pole at khat_e = 0 (h0 = 0): OK
+   R_F (n->0): -1.000000 YR^0YL^1YLR^2 +1.000000 YR^1YL^0YLR^2 -1.000000 YR^2YL^1YLR^0 +1.000000 YR^3YL^0YLR^0
+   R_G (n->0, per unit -(1-xi)): -0.166667 YR^0YL^1YLR^2 +0.166667 YR^1YL^0YLR^2 +0.333333 YR^1YL^1YLR^1 -0.333333 YR^2YL^0YLR^1 -0.166667 YR^2YL^1YLR^0 +0.166667 YR^3YL^0YLR^0
+   max dev from author's (Y_R-Y_L)(Y_R^2+Y_LR^2) [F], (Y_R-Y_L)(Y_R-Y_LR)^2/6 [G]: 2.6e-14, 9.1e-15
+   author's general-Y_LR mismatch formula (incl. -Y_R Y_LR/3 cross term): OK
+
+ALL OK

@@ -1,0 +1,119 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref,slashed,graphicx}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\Y}{\mathcal{Y}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\veps}{\varepsilon}
+\newcommand{\Kt}{\widetilde K}
+\newcommand{\script}[1]{\texttt{calc/trackM5/#1}}
+\newcommand{\tagD}{\textbf{[D]}}
+\newcommand{\tagS}{\textbf{[S]}}
+\newcommand{\tagA}{\textbf{[A]}}
+\newcommand{\tagO}{\textbf{[O]}}
+\sloppy
+\title{Track M5: the two-loop $\gamma_5$-odd three-photon function at $q\neq0$.\\ $K_2=\mathcal A_2$ (index F6) by explicit small-$q$ expansion}
+\author{}\date{}
+\begin{document}\maketitle
+
+\noindent Tags: \tagD\ derived in the text; \tagS\ computed by a script in \texttt{calc/trackM5/} (\texttt{run\_all.sh}: python + FORM~4.3.1/Forcer, one process, $<2$\,GB); \tagA\ argued; \tagO\ open. Conventions of \texttt{trackM.tex}: $a=e^2/16\pi^2$, $d=4-2\eps$, vertex $ie\Y\bar\gamma^\mu P_R$, $\overline{\rm MS}$ with $e^{\eps\gamma_E}$ per loop, counterterms of Papers~I/II ($c_s=-\xi/\eps$ on vertices and lines, $c_f=\frac{5+\xi}6$ on lines).
+
+\section{Question and answer}
+Index entry F6 states $K_2=\mathcal A_2$: the coefficient $K$ of the two-loop $\Tr\Y_R^5$ three-photon function at the special point $(p,-p,0)$ (Track~M, $k_2$) equals the coefficient $\mathcal A$ of the breaking $q_\nu i\Gamma^{\mu\nu\rho}(p_1,q,p_3)=\mathcal A\,\veps^{\mu\rho\alpha\beta}p_{1\alpha}p_{3\beta}$ at general momenta. It was argued by regions (\texttt{trackM\_threeloop.tex}, MAJOR~3) and checked with two momenta at one loop only. Here the two-loop function is computed at $q\neq0$, as an asymptotic expansion in $q$ at fixed Euclidean $p$, through $O(q^2)$ relative to the leading term, \emph{including the non-analytic soft regions} $q^{2-2\eps}$ and $q^{2-4\eps}$, for every row of Track~M's table (diagrams, Feynman and gauge parts; singular counterterms; finite counterterm), at general $\xi$.
+
+\textbf{Answer.} F6 holds at two loops. For every row the breaking coefficient is a constant through $O(q^2)$: the $O(q)$ term vanishes, the $O(q^2)$ hard (Taylor) term is cancelled exactly by the two soft regions, no $\ln q^2$ and no pole survives, and the constant is the row's Taylor coefficient at $(p,-p,0)$. \emph{Logic and scope.} F6 itself ($K_2=\mathcal A_2$) needs only the leading order of the expansion, which is fixed by the region enumeration: no region below $q^{2-2\eps}$ exists (confirmed independently by the referee's Newton-polytope analysis, \texttt{calc/refM5}). For the renormalized total, locality of the breaking at general momenta follows from the regularized quantum action principle (the one-loop breaking is restored); with F6 this makes the Adler--Bardeen zero of F2 a zero of the breaking at general momenta, not only of the special-point coefficient. The constancy through $O(q^2)$ found here is a non-trivial check of both, not their proof. For individual bare rows (two-loop graphs, Feynman or gauge part) no theorem gives locality, and constancy through $O(q^2)$ is an asymptotic statement near $q=0$ (i.e.\ near $q^2\to0$, $p_3^2-p_1^2=O(q)$), not a statement at general momenta. The one-loop, kinetic and counterterm rows are exact in $q$ at $\eps^0$ (identity $\mathrm{KIN}=-(3+\eps)T$, below). The soft regions do contribute, but only from $O(q^2)$ on, as the region power counting says; they are needed (without them the rows would not be constant). The same holds for Kreimer's final reading prescription: readings $4,-2,-2$ and Bose average $0$, each constant through $O(q^2)$ (Sec.~\ref{sec:kre}).
+
+\section{Object, normalization, and what is a test}
+\paragraph{Projection \tagD.} With $q$ at leg~2 and $p_3=-p-q$,
+\[
+P(p,q)\equiv\veps_{\mu_1\mu_3\alpha\beta}p^\alpha q^\beta\;q_\nu\,i\Gamma^{\mu_1\nu\mu_3}(p,q,-p-q).
+\]
+$q_\nu\Gamma^{\mu_1\nu\mu_3}$ is a rank-2 pseudotensor built from two independent momenta, so it equals $F(p_1^2,p_3^2,q^2)\,\veps^{\mu_1\mu_3p_1p_3}$ with a single scalar $F$; hence $P=2F\,G$, $G=p^2q^2-(p\cdot q)^2$. I define $\Kt(q)\equiv N_1P/G$ and fix the single constant $N_1$ by the one-loop hard term at $q^0$, $\eps^0$: $\Kt=\frac43$ (Track~M's $k_1$). A local breaking means $\Kt(q)=$ const; F6 means const $=$ the Taylor value at $q=0$ (which is Track~M's $k$ by Bose symmetry). That $P$ is divisible by $G$ is itself checked (no remainder appears).
+
+\paragraph{Fits and tests.} One constant is fitted per scheme: $N_1$ for BMHV, and $N_K$ for the Kreimer rows of Sec.~\ref{sec:kre} (there also the $\eps$-dependent convention $(1-\eps)(1-2\eps)$, which does not affect finite totals at $\eps^0$). Everything else is a test: the one-loop $O(\eps)$ value $\frac{26}9$, the kinetic-insertion row $-4-10\eps$, the two-loop $q^0$ rows $\frac83$ and $\frac23$ (Track~M, independent code: Mathematica frame code there, FORM with covariant averages here), the relative normalization two-loop/one-loop $=+a$ (derived from the Feynman rules, not fitted), and all $q$-dependence.
+
+\section{Regions}
+\paragraph{Enumeration \tagS} (\script{regions.py}, \script{regions.out}). For $q\to0$ at fixed Euclidean $p$ (large momentum in at $E_1$, out at $E_3$), a region is a hard subgraph $\gamma$ containing $E_1,E_3$ and not $E_2$, bridgeless after identifying $E_1\sim E_3$, whose co-graph (plus the external edge $E_2$--$\gamma$) is biconnected without self-loops; it scales as $q^{dL_s-n_f-2n_\gamma}$. Brute force over all subsets of lines, all orderings:
+\begin{center}\footnotesize\begin{tabular}{lll}\toprule
+region & soft lines & power in $\Gamma$\\\midrule
+H & none (Taylor series in $q$) & $q^0,q^1,q^2,\dots$\\
+S1 & the two fermion lines at the $q$ vertex & $q^{2-2\eps}$ (8 of 12 two-loop orderings; both triangles)\\
+S2 & all lines except the $E_1$--$E_3$ line ($E_1,E_3$ adjacent) & $q^{2-4\eps}$ (6 of 12)\\
+-- & three fermion lines and the photon & $q^{3-4\eps}$ (not needed at this order)\\\bottomrule
+\end{tabular}\end{center}
+No region below $q^{2-4\eps}$ exists. The orderings without S1 are those where the photon forms a self-energy on a line at the $q$ vertex (then the would-be hard subgraph has a bridge). This confirms the power counting of \texttt{trackM\_threeloop.tex}.
+
+\paragraph{What is computed.} $P$ through $O(q^4)$ (two powers of $q$ are explicit), i.e.\ $\Kt$ through $O(q^2)$: H at $x^0,x^1,x^2$ ($q\to xq$), S1 and S2 at leading power.
+
+\section{Method \tagS}
+\begin{itemize}
+\item \textbf{Graphs} (\script{gen5.py}). Closed right-handed loop, five vertices ($E_1$, $E_2$ contracted with $q$, $E_3$, photon ends $P_a,P_b$), 12 orderings, Feynman part and $(1-\xi)$ part of the photon; one-loop triangles (2 orderings) with and without a kinetic insertion of unit coefficient on each line. All BMHV numerators of a right-handed loop are four-dimensional, so the trace is $\Tr_4[\dots\gamma_5]$ (FORM \texttt{trace4}), projected with the four-dimensional $\veps_{\mu_1\mu_3pq}$. Minkowski denominators are kept as symbols and converted at the end ($k_M^2=-k_E^2$), so the relative signs of the pieces are fixed by the Feynman rules.
+\item \textbf{H}: Taylor expansion of the $q$-dependent lines (numerator and denominator), then two exact averages: $q_\perp$ over the three-dimensional bar space orthogonal to $p$ (the integrated tensor is $O(3)$-invariant), and the BMHV hat moments over $O(d-1)$ orthogonal to $p$ (\texttt{calc/trackM3/hatmom.py}, the moment table of Track~M3); then Forcer with $Q=p$.
+\item \textbf{S1}: soft lines $k$, $k+q$ exact; hard lines at zero soft momentum, with the hard loop routed to $l^2,(l+p)^2$. The two loops factorize. The hard loop is averaged over $O(d-1)\perp p$, the soft one over $O(d-1)\perp q$, with
+$E[(l\cdot w_1)\cdots(l\cdot w_{n})(\hat l^2)^m]=(l_\perp^2)^{n/2+m}\prod_{j<m}(d-4+2j)\,W_{\rm pair}/\prod_{j<n/2+m}(d-1+2j)$ for four-dimensional $w$'s (a hat slot cannot pair with a bar vector); then one-loop $G(a,b)$ functions.
+\item \textbf{S2}: hard line $=$ tree propagator $i\slashed p/p^2$; two-loop soft integral with external $q$: $p_\perp$ averaged over the bar space orthogonal to $q$, hat moments orthogonal to $q$, Forcer with $Q=q$ and the $q$-dimension restored by a homogeneity marker.
+\end{itemize}
+
+\section{Results \tagS}
+\script{assemble.out}. $\Kt$ by region; $pq=p\cdot q$, $qq=q^2$ (Minkowski, $p^2=-1$), $L_q=\ln(q_E^2/p_E^2)$. Entries not shown are zero (in particular every $O(q)$ term at $\eps^0$, every pole and every $L_q$ at the order shown).
+\begin{center}\small\begin{tabular}{lccccc}\toprule
+row & H, $q^0$ & H, $q^2$ & S1 & S2 & total\\\midrule
+one loop, $\eps^0$ & $\frac43$ & $-\frac23qq$ & $\frac23qq$ & -- & $\frac43$\\
+kinetic insertions (unit), $\eps^0$ & $-4$ & $2qq$ & $-2qq$ & -- & $-4$\\
+two-loop graphs, Feynman part & $\frac83$ & $\frac{19}{12}qq$ & $-\frac43qq$ & $-\frac14qq$ & $\frac83$\\
+two-loop graphs, coeff.\ of $(1-\xi)$ & $\frac23$ & $-\frac{13}{24}qq$ & $-\frac19qq$ & $\frac{47}{72}qq$ & $\frac23$\\
+singular c.t.\ $-\frac\xi\eps(3\,\text{vertex}+\text{kinetic})$ & $\frac43\xi$ & $-\frac23\xi\,qq$ & $\frac23\xi\,qq$ & -- & $\frac43\xi$\\
+finite c.t.\ $\frac{5+\xi}6\,$kinetic & $-\frac23(5+\xi)$ & $\frac{5+\xi}3qq$ & $-\frac{5+\xi}3qq$ & -- & $-\frac23(5+\xi)$\\\midrule
+total $k_2$ & $0$ & $\frac5{24}(13+\xi)qq$ & $\frac49(\xi-7)qq$ & $-\frac{47\xi-29}{72}qq$ & $\mathbf 0$\\
+total without finite c.t. & $\frac23(5+\xi)$ & $\frac{25-3\xi}{24}qq$ & $\frac{7\xi-13}9qq$ & $-\frac{47\xi-29}{72}qq$ & $\frac23(5+\xi)$\\\bottomrule
+\end{tabular}\end{center}
+At $O(\eps)$ the one-loop rows are not constant (e.g.\ $\Kt_T^{(1)}=\frac{26}9+\frac43pq+\frac19(8pq^2+11qq)-\frac23qq\,L_q$, the kinetic row similarly); in the singular-counterterm row $-\frac\xi\eps(3\Kt_T+\Kt_{\rm kin})$ these non-local $O(\eps)$ pieces cancel identically between vertex and kinetic insertions, leaving $\frac43\xi$. The reason is an exact identity found by the referee (\texttt{referee\_report\_twomom.md}, App.~A, Feynman parameters): the summed hat part of the kinetic insertions is $-\eps T$, so $\mathrm{KIN}=-(3+\eps)T$ for all $q$ and $\eps$. Hence the singular row is $\xi T$, the finite row $\frac{5+\xi}6\mathrm{KIN}$, and with the referee's exact finite-$q$ one-loop triangle ($T=\frac43$ at $\eps^0$ for all $q$, \texttt{calc/refM5/oneloop\_exact.out}) these rows are exact in $q$ at $\eps^0$. My $O(\eps)$ series agree with it term by term. The individual two-loop orderings have poles (UV subdivergences, and IR poles of the expanded hard region); the sums over orderings are finite region by region.
+
+\paragraph{Reading.}
+\begin{enumerate}
+\item The $O(q)$ hard term vanishes in every row: no $p\cdot q$ dependence of $F$.
+\item At $O(q^2)$ the hard Taylor term is non-zero and is cancelled exactly by S1 $+$ S2, in each row separately and identically in $\xi$. In the two-loop graphs both soft regions are needed ($\frac{19}{12}-\frac43-\frac14=0$; $-\frac{13}{24}-\frac19+\frac{47}{72}=0$). This is the non-trivial content: the soft regions are present, start at $q^{2-2\eps}$ and $q^{2-4\eps}$ as counted, and conspire with the Taylor term to keep the breaking local.
+\item Hence $\lim_{q\to0}F=$ the Taylor coefficient, and $F$ is constant through $O(q^2)$: $K_2=\mathcal A_2$ row by row, with $\mathcal A_2=0$ for the renormalized amplitude (Papers~I/II counterterms) and $\mathcal A_2=\frac23(5+\xi)$ without the finite fermion counterterm.
+\end{enumerate}
+
+\section{Kreimer's final prescription (the blob of F8)}\label{sec:kre}
+\tagS\ (\script{assembleK.py}, \script{assembleK.out}). Kreimer's final prescription (trackM's ``outside'' rule: reading point at each external vertex, moved out of the one-loop vertex correction when the photon straddles it, Bose average over the three legs), Chen's $D$-dimensional $\veps$ as in Track~M4. Symmetric $\overline{\rm MS}$ counterterms cancel identically in the closed loop at any $q$ ($3\delta Z_1-3\delta Z_2=0$, a kinetic insertion is exactly $-\delta\times$line), so the blob is the two-loop graphs alone. $\hat\gamma_5=-\frac i{4!}\veps\gamma\gamma\gamma\gamma$ at the slot is traced with the exact $d$-dimensional identity $\Tr[\gamma^{[a_1a_2a_3a_4]}Y]=\sum_{\text{4-subsets of }Y}\pm\delta^{[a]}_{\dots}\Tr_d(\text{rest})$ (antisymmetrization kills every pairing among the $a$'s); on one ordering, in all three regions, this gives output identical to FORM's direct \texttt{tracen}. Averages are over $O(d-1)$ (no bar/hat split). Normalization: one constant, the one-loop reading at the $q$ leg at $q^0,\eps^0$ set to $4$, with the $D$-dimensional $\veps\cdot\veps$ factor $(1-\eps)(1-2\eps)$ divided out.
+\begin{center}\resizebox{\textwidth}{!}{\begin{tabular}{lccccc}\toprule
+reading leg & H, $q^0$ & H, $q^2$ & S1 & S2 & total\\\midrule
+one loop, $E_2$ (the $q$ leg) & $4$ & $-\frac43qq$ & $\frac43qq$ & -- & $4$\\
+one loop, $E_1$ or $E_3$ & $0$ & $0$ & $0$ & -- & $0$\\\midrule
+two loops, F part, $E_2$ & $4$ & $\big(-\frac2{3\eps}+\frac{37}9\big)qq$ & $\big(\frac4{3\eps}-\frac49(3L_q+1)\big)qq$ & $\big(-\frac2{3\eps}+\frac13(4L_q-11)\big)qq$ & $4$\\
+two loops, $(1-\xi)$ part, $E_2$ & $0$ & $\big(\frac2{3\eps}+\frac{11}9\big)qq$ & $\big(-\frac4{3\eps}+\frac49(3L_q-11)\big)qq$ & $\big(\frac2{3\eps}-\frac13(4L_q-11)\big)qq$ & $0$\\
+two loops, $E_1$ or $E_3$ (F and $(1-\xi)$) & $-2$, $0$ & $0$ & $0$ & $0$ & $-2$, $0$\\\midrule
+two loops, Bose average & $0$ & $\frac{37+11(1-\xi)}{27}qq$ & $\frac4{27}\big[(1-\xi)(3L_q-11)-(3L_q+1)\big]qq$ & $\frac\xi9(4L_q-11)qq$ & $\mathbf 0$\\\bottomrule
+\end{tabular}}\end{center}
+Tests: the $q^0$ values $4,-2,-2$ (Feynman part) and $0$ (gauge part) reproduce \texttt{trackM.tex} (``outside'' rows) in an independent code; the one-loop readings at $E_1,E_3$ vanish in every region at $q\neq0$ (vector Ward identity). Result: every reading, and hence the Bose average, is constant through $O(q^2)$ at $\eps^0$, identically in $\xi$: $4$ at the $q$ leg, $-2$ at each other leg, $0$ Bose-averaged. Here each region at the $q$ leg carries a $1/\eps$ pole (Feynman part $-\frac23,+\frac43,-\frac23$ times $qq/\eps$ for H$_2$, S1, S2; gauge part the opposite signs; \script{poles.py}, \script{poles.out}); the poles sum to zero, and the $\ln q^2$ they induce in S1 ($(q^2)^{-\eps}$) and S2 ($(q^2)^{-2\eps}$) cancels between them. Because of these poles the $\eps$-dependent convention $(1-\eps)(1-2\eps)$ shifts the individual $\eps^0$ region entries (by $3\times$ their poles: e.g.\ H$_2$ is $\frac{55}9qq$ without it) but not the totals. (A display bug in my first assembly hid these poles: $1/\eps$ terms divided by the expanded $G$ were not recognised; \script{poles.py} computes the poles of $P$ before the division. For BMHV it confirms that every region total, H$_0$, H$_1$, H$_2$, S1, S2, is pole-free in every row, Feynman and gauge parts.) and the rational remainders cancel the hard $O(q^2)$ term; at the legs $E_1,E_3$ no region has any $q$-dependence at this order. So for the blob of F8 the $q\to0$ limit of $q\cdot\Gamma$ is the Taylor coefficient, and the Bose-averaged Kreimer blob is transverse at $q\neq0$ through $O(q^2)$ at $O(\eps^0)$. Its $O(\eps)$ part, which drives the three-loop violation of F8, was not computed at $q\neq0$ (the two-loop pieces stop at $\eps^0$).
+
+\section{Consequences for F8 and F9}
+\begin{itemize}
+\item \textbf{F6} is upgraded from ARGUED to ESTABLISHED at two loops for the leading order, which is F6 (region enumeration by subgraphs, confirmed by the Newton-polytope method; only hard and soft $k^2\sim q^2$ scalings occur). Constancy through relative $O(q^2)$ is established as an asymptotic statement for every row at general $\xi$. Locality at general momenta: for the renormalized total from the quantum action principle; for individual bare rows not shown. Not a closed-form two-momentum function.
+\item \textbf{F9} ($\mathcal K_3=0$ at $(k,-k,0)$): its identification with $\mathcal A_3$ uses the three-loop analogue of F6, which is not computed here. The region structure is the same (soft regions at the $q$ vertex start at $q^{d-2}$); the two-loop check shows that the argument is correct where it was tested, it does not replace a three-loop computation \tagA.
+\item \textbf{F8}: the three-loop vertex result is at zero photon momentum. Its extension to $q\neq0$ (``violation of $q_\mu\Gamma^\mu=\Y[\Sigma(p+q)-\Sigma(p)]$'') uses analyticity of the three-loop fermion--photon vertex at $q=0$, a statement about that vertex, not about the blob. Its soft regions (lines at the external-photon vertex on the closed loop, $q^{d-2}$, and larger soft subgraphs) are of the same type; the region argument is now tested at two loops in BMHV and in the Kreimer blob (at $\eps^0$), but remains \tagA\ for the three-loop vertex. Independently: the $q=0$ statement itself ($\Gamma^\mu(p,p,0)\neq\Y\partial\Sigma/\partial p_\mu$) is the zero-momentum Ward identity and needs no analyticity; only the wording ``at $q\neq0$'' does.
+\end{itemize}
+
+\section{Weak points (what a referee should attack)}
+\begin{enumerate}
+\item \textbf{An expansion, not a function.} Constancy is shown through relative $O(q^2)$. A non-local term starting at $O(q^4)$ would not be seen; it would have to come with a new region below $q^{4-\dots}$ or from subleading terms of the known ones. The decisive statement for F6 ($q\to0$ limit) needs only the leading orders, which are complete by the enumeration.
+\item \textbf{Completeness of the regions.} The enumeration uses the standard hard/soft criteria for Euclidean small-momentum expansions. In BMHV the numerators split into bar and hat parts; the regions are those of the denominators, and the hat moments are applied region by region. A missing region would typically leave an uncancelled pole or $\ln q^2$; none is left, and the $O(q^2)$ cancellation would fail. That is consistency, not proof.
+\item \textbf{The averages.} The $q_\perp$ (H) and $p_\perp$ (S2) averages over the three-dimensional bar space and the factorized S1 averages are exact identities for the integrated tensors, but they are mine; the hat-moment table is Track~M3's (refereed). The $q^0$ rows reproduce Track~M with these averages, and the one-loop rows reproduce the referee's one-loop two-momentum statement ($\Kt_T=\frac43$, constant).
+\item \textbf{Second code.} Independent recomputation by the referee (\texttt{calc/refM5}, own averaging scheme, own slots, plain \texttt{tracen}): the one-loop triangle exactly at finite $q$; the two-loop Feynman part region by region; the Kreimer reading at the $q$ leg (Feynman part, one and two loops) region by region; the regions by the Newton-polytope method. Single-code: the $(1-\xi)$ part of the BMHV graphs, and the Kreimer readings at $E_1,E_3$ and the Kreimer $(1-\xi)$ part. Forcer and FORM are shared.
+\item \textbf{Code change.} The hard-region program was changed once (denominator expansion multiplied after the trace, a speed-up); all 32 BMHV hard pieces were regenerated with the final code and are byte-identical to the originals, so \texttt{assemble.out} is unchanged.
+\item \textbf{External momenta four-dimensional.} $\hat p=\hat q=0$ throughout (as in all Track~M work).
+\end{enumerate}
+
+\section{Status}
+\begin{center}\small\begin{tabular}{p{0.6\textwidth}p{0.33\textwidth}}\toprule
+statement & status\\\midrule
+regions of the two-loop $\Gamma_{AAA}$ for $q\to0$: H, S1 $q^{2-2\eps}$, S2 $q^{2-4\eps}$, next $q^{3-4\eps}$ & \tagS\ (brute force)\\
+every BMHV row: $\Kt(q)=$ Taylor value through $O(q^2)$; total $0$ & \tagS; general $\xi$\\
+soft regions needed for constancy at $O(q^2)$ & \tagS\\
+$K_2=\mathcal A_2$ (F6) & \tagS\ through relative $O(q^2)$; closed-form two-momentum function \tagO\\
+Kreimer blob: each reading and the Bose average constant through $O(q^2)$, $\eps^0$ & \tagS\\
+three-loop analogues (F8 at $q\neq0$, F9) & \tagA\\\bottomrule
+\end{tabular}\end{center}
+\end{document}

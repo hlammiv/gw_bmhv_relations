@@ -1,0 +1,97 @@
+=== 1. H directions (photon a=A, gluon a=G1): x^a, y^a for arbitrary (c_gamma, c_Z, c_s, xi)
+  a=A L:  x == 0: True   y == 0: True
+  a=A R:  x == 0: True   y == 0: True
+  a=G1 L:  x == 0: True   y == 0: True
+  a=G1 R:  x == 0: True   y == 0: True
+=== 2. kinetic counterterm 16pi^2 K_X = (2+xi)/3 That.That - (1-xi)/6 {T_X, That};  check [T_X^a, K_X] = x_X^a
+  L: commutator identity for a in {G1,W1,W2,Z,A}: True
+     K_L diag (u,d,nu,e) = [-(-4*c_Z**2*gp**4*xi - 8*c_Z**2*gp**4 + 3*c_Z*g**2*gp**2*xi - 3*c_Z*g**2*gp**2 - c_Z*gp**4*xi + c_Z*gp**4 - 4*c_gamma**2*g**2*gp**2*xi - 8*c_gamma**2*g**2*gp**2 - 4*c_gamma*g**2*gp**2*xi + 4*c_gamma*g**2*gp**2 - 12*c_s**2*g**2*g_s**2*xi - 24*c_s**2*g**2*g_s**2 - 12*c_s**2*g_s**2*gp**2*xi - 24*c_s**2*g_s**2*gp**2 - 12*c_s*g**2*g_s**2*xi + 12*c_s*g**2*g_s**2 - 12*c_s*g_s**2*gp**2*xi + 12*c_s*g_s**2*gp**2)/(27*(g**2 + gp**2)), -(-2*c_Z**2*gp**4*xi - 4*c_Z**2*gp**4 + 3*c_Z*g**2*gp**2*xi - 3*c_Z*g**2*gp**2 + c_Z*gp**4*xi - c_Z*gp**4 - 2*c_gamma**2*g**2*gp**2*xi - 4*c_gamma**2*g**2*gp**2 - 2*c_gamma*g**2*gp**2*xi + 2*c_gamma*g**2*gp**2 - 24*c_s**2*g**2*g_s**2*xi - 48*c_s**2*g**2*g_s**2 - 24*c_s**2*g_s**2*gp**2*xi - 48*c_s**2*g_s**2*gp**2 - 24*c_s*g**2*g_s**2*xi + 24*c_s*g**2*g_s**2 - 24*c_s*g_s**2*gp**2*xi + 24*c_s*g_s**2*gp**2)/(54*(g**2 + gp**2)), 0, -gp**2*(-2*c_Z**2*gp**2*xi - 4*c_Z**2*gp**2 + c_Z*g**2*xi - c_Z*g**2 - c_Z*gp**2*xi + c_Z*gp**2 - 2*c_gamma**2*g**2*xi - 4*c_gamma**2*g**2 - 2*c_gamma*g**2*xi + 2*c_gamma*g**2)/(6*(g**2 + gp**2))]
+     diagonal: True ; [K,Q]=0: True ; colour singlet: True
+  R: commutator identity for a in {G1,W1,W2,Z,A}: True
+     K_R diag (u,d,nu,e) = [4*(c_Z**2*gp**4*xi + 2*c_Z**2*gp**4 + c_Z*gp**4*xi - c_Z*gp**4 + c_gamma**2*g**2*gp**2*xi + 2*c_gamma**2*g**2*gp**2 + c_gamma*g**2*gp**2*xi - c_gamma*g**2*gp**2 + 3*c_s**2*g**2*g_s**2*xi + 6*c_s**2*g**2*g_s**2 + 3*c_s**2*g_s**2*gp**2*xi + 6*c_s**2*g_s**2*gp**2 + 3*c_s*g**2*g_s**2*xi - 3*c_s*g**2*g_s**2 + 3*c_s*g_s**2*gp**2*xi - 3*c_s*g_s**2*gp**2)/(27*(g**2 + gp**2)), (c_Z**2*gp**4*xi + 2*c_Z**2*gp**4 + c_Z*gp**4*xi - c_Z*gp**4 + c_gamma**2*g**2*gp**2*xi + 2*c_gamma**2*g**2*gp**2 + c_gamma*g**2*gp**2*xi - c_gamma*g**2*gp**2 + 12*c_s**2*g**2*g_s**2*xi + 24*c_s**2*g**2*g_s**2 + 12*c_s**2*g_s**2*gp**2*xi + 24*c_s**2*g_s**2*gp**2 + 12*c_s*g**2*g_s**2*xi - 12*c_s*g**2*g_s**2 + 12*c_s*g_s**2*gp**2*xi - 12*c_s*g_s**2*gp**2)/(27*(g**2 + gp**2)), 0, gp**2*(c_Z**2*gp**2*xi + 2*c_Z**2*gp**2 + c_Z*gp**2*xi - c_Z*gp**2 + c_gamma**2*g**2*xi + 2*c_gamma**2*g**2 + c_gamma*g**2*xi - c_gamma*g**2)/(3*(g**2 + gp**2))]
+     diagonal: True ; [K,Q]=0: True ; colour singlet: True
+  canonical K_L = kq*(2 T3) on quarks, kl*(2 T3) on leptons, K_R = 0:
+     kq = -gp**2*(-2*c_Z**2*gp**2*xi - 4*c_Z**2*gp**2 + c_Z*g**2*xi - c_Z*g**2 - c_Z*gp**2*xi + c_Z*gp**2 - 2*c_gamma**2*g**2*xi - 4*c_gamma**2*g**2 - 2*c_gamma*g**2*xi + 2*c_gamma*g**2)/(36*(g**2 + gp**2))    kl = gp**2*(-2*c_Z**2*gp**2*xi - 4*c_Z**2*gp**2 + c_Z*g**2*xi - c_Z*g**2 - c_Z*gp**2*xi + c_Z*gp**2 - 2*c_gamma**2*g**2*xi - 4*c_gamma**2*g**2 - 2*c_gamma*g**2*xi + 2*c_gamma*g**2)/(12*(g**2 + gp**2))
+=== 3. gauge-vertex counterterms 16pi^2 G_X^a = K_X T_X^a + y_X^a (canonical K)
+  photon:  G^A - K e Q == 0 : True
+  gluon :  G^G1 - K g_s t == 0 : True
+  W+ vertex, ratio to the tree coupling g/sqrt2, units 1/16pi^2, by loop boson
+   ubar W+ d_L :
+      y[g loop] = -2*g_s**2*(c_s**2*xi + 5*c_s**2 - 2*c_s*xi + 2*c_s + xi + 5)/9
+      y[W loop] = -g**2*gp**2*(c_Z - c_gamma)*(xi - 1)/(18*(g**2 + gp**2))
+      y[Z loop] = (-40*c_Z**2*gp**4*xi - 56*c_Z**2*gp**4 + 36*c_Z*g**2*gp**2*xi - 36*c_Z*g**2*gp**2 - 4*c_Z*gp**4*xi + 4*c_Z*gp**4 + 9*g**4*xi + 45*g**4 - gp**4*xi - 5*gp**4)/(216*(g**2 + gp**2))
+      y[A loop] = -g**2*gp**2*(5*c_gamma**2*xi + 7*c_gamma**2 + 5*c_gamma*xi - 5*c_gamma - xi - 5)/(27*(g**2 + gp**2))
+      K part     = -gp**2*(-2*c_Z**2*gp**2*xi - 4*c_Z**2*gp**2 + c_Z*g**2*xi - c_Z*g**2 - c_Z*gp**2*xi + c_Z*gp**2 - 2*c_gamma**2*g**2*xi - 4*c_gamma**2*g**2 - 2*c_gamma*g**2*xi + 2*c_gamma*g**2)/(36*(g**2 + gp**2))
+      S0: all 4-dim (CFV)                  total = -(xi + 5)*(g**2*t_w**2 - 9*g**2 + 48*g_s**2)/216
+      S1: gluon D-dim (KSW (0,1))          total = -(g**2*t_w**2*xi + 5*g**2*t_w**2 - 9*g**2*xi - 45*g**2 + 576*g_s**2)/216
+      S2: gluon + photon-only D-dim        total = -(g**2*t_w**4*xi + 5*g**2*t_w**4 + 36*g**2*t_w**2*xi - 24*g**2*t_w**2 - 9*g**2*xi - 45*g**2 + 576*g_s**2*t_w**2 + 576*g_s**2)/(216*(t_w**2 + 1))
+      S3: KSW c_QED=c_QCD=1 (Yhat=Y_R)     total = -(9*g**2*t_w**2*xi + 13*g**2*t_w**2 - 3*g**2*xi - 15*g**2 + 192*g_s**2)/72
+   nubar W+ e_L :
+      y[g loop] = 0
+      y[W loop] = -g**2*gp**2*(c_Z - c_gamma)*(xi - 1)/(6*(g**2 + gp**2))
+      y[Z loop] = (4*c_Z*gp**2*xi - 4*c_Z*gp**2 + g**2*xi + 5*g**2 - gp**2*xi - 5*gp**2)/24
+      y[A loop] = 0
+      K part     = gp**2*(-2*c_Z**2*gp**2*xi - 4*c_Z**2*gp**2 + c_Z*g**2*xi - c_Z*g**2 - c_Z*gp**2*xi + c_Z*gp**2 - 2*c_gamma**2*g**2*xi - 4*c_gamma**2*g**2 - 2*c_gamma*g**2*xi + 2*c_gamma*g**2)/(12*(g**2 + gp**2))
+      S0: all 4-dim (CFV)                  total = -g**2*(t_w - 1)*(t_w + 1)*(xi + 5)/24
+      S1: gluon D-dim (KSW (0,1))          total = -g**2*(t_w - 1)*(t_w + 1)*(xi + 5)/24
+      S2: gluon + photon-only D-dim        total = -g**2*(t_w**4*xi + 5*t_w**4 + 4*t_w**2*xi + 8*t_w**2 - xi - 5)/(24*(t_w**2 + 1))
+      S3: KSW c_QED=c_QCD=1 (Yhat=Y_R)     total = -g**2*(3*t_w**2 - 1)*(xi + 5)/24
+   [Q, G^+_L] = G^+_L : True ; colour singlet: True
+   ubar W+ d_R :
+      y[g loop] = 2*g_s**2*(c_s**2*xi + 5*c_s**2 - 2*c_s*xi + 2*c_s + xi + 5)/9
+      y[W loop] = 0
+      y[Z loop] = -gp**4*(c_Z**2*xi + 5*c_Z**2 - 2*c_Z*xi + 2*c_Z + xi + 5)/(27*(g**2 + gp**2))
+      y[A loop] = -g**2*gp**2*(c_gamma**2*xi + 5*c_gamma**2 - 2*c_gamma*xi + 2*c_gamma + xi + 5)/(27*(g**2 + gp**2))
+      K part     = 0
+      S0: all 4-dim (CFV)                  total = -(xi + 5)*(g**2*t_w**2 - 6*g_s**2)/27
+      S1: gluon D-dim (KSW (0,1))          total = -(g**2*t_w**2*xi + 5*g**2*t_w**2 - 72*g_s**2)/27
+      S2: gluon + photon-only D-dim        total = -(g**2*t_w**4*xi + 5*g**2*t_w**4 + 12*g**2*t_w**2 - 72*g_s**2*t_w**2 - 72*g_s**2)/(27*(t_w**2 + 1))
+      S3: KSW c_QED=c_QCD=1 (Yhat=Y_R)     total = -4*(g**2*t_w**2 - 6*g_s**2)/9
+   [Q, G^+_R] = G^+_R : True ; colour singlet: True
+  Z vertex 16pi^2 G_X^Z, diagonal entries (u,d,nu,e); tree (g/c_w)(T3 P_L - s_w^2 Q)
+   [Q,G^Z_L]=0: True
+      S0: all 4-dim (CFV)                  L : [-(xi + 5)*(g**2*t_w**2 - 9*g**2 + 48*g_s**2)/432, (xi + 5)*(g**2*t_w**2 - 9*g**2 + 48*g_s**2)/432, -g**2*(t_w - 1)*(t_w + 1)*(xi + 5)/48, g**2*(t_w - 1)*(t_w + 1)*(xi + 5)/48]
+      S1: gluon D-dim (KSW (0,1))          L : [-(g**2*t_w**2*xi + 5*g**2*t_w**2 - 9*g**2*xi - 45*g**2 + 576*g_s**2)/432, (g**2*t_w**2*xi + 5*g**2*t_w**2 - 9*g**2*xi - 45*g**2 + 576*g_s**2)/432, -g**2*(t_w - 1)*(t_w + 1)*(xi + 5)/48, g**2*(t_w - 1)*(t_w + 1)*(xi + 5)/48]
+      S2: gluon + photon-only D-dim        L : [-(g**2*t_w**6*xi + 5*g**2*t_w**6 - 15*g**2*t_w**4*xi + 81*g**2*t_w**4 - 57*g**2*t_w**2*xi + 15*g**2*t_w**2 - 9*g**2*xi - 45*g**2 + 576*g_s**2*t_w**4 + 1152*g_s**2*t_w**2 + 576*g_s**2)/(432*(t_w**2 + 1)**2), (g**2*t_w**6*xi + 5*g**2*t_w**6 - 3*g**2*t_w**4*xi - 3*g**2*t_w**4 + 3*g**2*t_w**2*xi - 45*g**2*t_w**2 - 9*g**2*xi - 45*g**2 + 576*g_s**2*t_w**4 + 1152*g_s**2*t_w**2 + 576*g_s**2)/(432*(t_w**2 + 1)**2), -g**2*(t_w**4*xi + 5*t_w**4 + 8*t_w**2*xi + 4*t_w**2 - xi - 5)/(48*(t_w**2 + 1)), g**2*(t_w**6*xi + 5*t_w**6 + 5*t_w**4*xi + 37*t_w**4 - 13*t_w**2*xi + 19*t_w**2 - xi - 5)/(48*(t_w**2 + 1)**2)]
+      S3: KSW c_QED=c_QCD=1 (Yhat=Y_R)     L : [-(5*g**2*t_w**4*xi + 33*g**2*t_w**4 - 6*g**2*t_w**2*xi + 10*g**2*t_w**2 - 3*g**2*xi - 15*g**2 + 192*g_s**2*t_w**2 + 192*g_s**2)/(144*(t_w**2 + 1)), (5*g**2*t_w**4*xi + 9*g**2*t_w**4 + 6*g**2*t_w**2*xi - 2*g**2*t_w**2 - 3*g**2*xi - 15*g**2 + 192*g_s**2*t_w**2 + 192*g_s**2)/(144*(t_w**2 + 1)), -g**2*(7*t_w**2*xi + 11*t_w**2 - xi - 5)/48, g**2*(7*t_w**4*xi + 35*t_w**4 - 6*t_w**2*xi + 18*t_w**2 - xi - 5)/(48*(t_w**2 + 1))]
+   [Q,G^Z_R]=0: True
+      S0: all 4-dim (CFV)                  R : [(xi + 5)*(g**2*t_w**2 + 3*g_s**2)/27, -(xi + 5)*(g**2*t_w**2 + 12*g_s**2)/108, 0, -g**2*t_w**2*(xi + 5)/12]
+      S1: gluon D-dim (KSW (0,1))          R : [(g**2*t_w**2*xi + 5*g**2*t_w**2 + 36*g_s**2)/27, -(g**2*t_w**2*xi + 5*g**2*t_w**2 + 144*g_s**2)/108, 0, -g**2*t_w**2*(xi + 5)/12]
+      S2: gluon + photon-only D-dim        R : [(g**2*t_w**4*xi + 5*g**2*t_w**4 + 12*g**2*t_w**2 + 36*g_s**2*t_w**2 + 36*g_s**2)/(27*(t_w**2 + 1)), -(g**2*t_w**4*xi + 5*g**2*t_w**4 + 12*g**2*t_w**2 + 144*g_s**2*t_w**2 + 144*g_s**2)/(108*(t_w**2 + 1)), 0, -g**2*t_w**2*(t_w**2*xi + 5*t_w**2 + 12)/(12*(t_w**2 + 1))]
+      S3: KSW c_QED=c_QCD=1 (Yhat=Y_R)     R : [4*(g**2*t_w**2 + 3*g_s**2)/9, -(g**2*t_w**2 + 12*g_s**2)/9, 0, -g**2*t_w**2]
+=== 4. comparison with CFV 2205.10381 eq. (ctSMPeven), S0, xi=1 (fermionic part)
+   ubar_L W+ d_L / tree  : -g**2*t_w**2/36 + g**2/4 - 4*g_s**2/3    CFV: g^2 (9 - t_w^2)/36 , no g_s^2 term
+   nubar_L W+ e_L / tree : -g**2*t_w**2/4 + g**2/4    CFV: g^2 (1 - t_w^2)/4
+   ubar_R W+ d_R / tree  : -2*g**2*t_w**2/9 + 4*g_s**2/3    CFV: + g^2 2 t_w^2/9 (sign as printed), no g_s^2 term
+   Z_L (u,d,nu,e) *c_w/g : [-g**2*t_w**2/72 + g**2/8 - 2*g_s**2/3, g**2*t_w**2/72 - g**2/8 + 2*g_s**2/3, -g**2*t_w**2/8 + g**2/8, g**2*t_w**2/8 - g**2/8]
+        CFV: g^2 (9-t^2)/72 (u,-d), g^2 (1-t^2)/8 (nu,-e)
+   Z_R (u,d,nu,e) *c_w/g : [2*g**2*t_w**2/9 + 2*g_s**2/3, -g**2*t_w**2/18 - 2*g_s**2/3, 0, -g**2*t_w**2/2]
+        CFV as printed: -g^2 t^2 (4/18) u, +g^2 t^2/18 d, +g^2 t^2/2 e   (overall sign relative to the L terms)
+=== 5. KSW 2611.00141 anchors (abelian / commuting parts), general xi
+   gluon loop in ubar_L W d_L:  -2*c_s**2*g_s**2*xi/9 - 10*c_s**2*g_s**2/9 + 4*c_s*g_s**2*xi/9 - 4*c_s*g_s**2/9 - 2*g_s**2*xi/9 - 10*g_s**2/9  ; -u(c_s) g_s^2 C_F with u = 1+c^2-(1-c)^2 (1-xi)/6: True
+   gluon loop in ubar_R W d_R:  +u(c_s) g_s^2 C_F : True
+=== 6. negative control: a non-H-covariant evanescent coupling (That^Z = kappa*g*tau_1-like matrix)
+   photon direction L: y^A == 0: False , x^A == 0: False ; y^A[u,d] = g**2*gp*kappa*(3*g**2 - gp**2)*(xi - 1)/(72*(g**2 + gp**2))
+   photon direction R: y^A == 0: False , x^A == 0: False ; y^A[u,d] = -g**2*gp**3*kappa*(xi - 1)/(18*(g**2 + gp**2))
+=== 7. effect of the photon-only evanescent coupling: (S2 - S1), in units e^2/16pi^2, ratio to tree
+   ubar_L W+ d_L    S2 - S1 = -e**2*(11*xi + 4)/54
+   nubar_L W+ e_L   S2 - S1 = -e**2*(xi + 2)/6
+   ubar_R W+ d_R    S2 - S1 = e**2*(xi - 7)/27
+   Z_L (u,d,nu,e) [units e^2 g/c_w]: S2 - S1 = [-e**2*(8*s_w**2*xi + 4*s_w**2 - 10*xi + 25)/108, -e**2*(4*s_w**2*xi + 2*s_w**2 - 5*xi - 10)/108, -e**2*(2*xi + 1)/12, e**2*(4*s_w**2*xi + 2*s_w**2 - 3*xi + 6)/12]
+   Z_R (u,d,nu,e) [units e^2 g/c_w]: S2 - S1 = [-e**2*(xi - 7)/27, e**2*(xi - 7)/108, 0, e**2*(xi - 7)/12]
+   kinetic: kq(S2) = e**2*(2*xi + 1)/18 , kl(S2) = -e**2*(2*xi + 1)/6 ; kq(S1) = 0
+   right-handed W ud, photon loop only, c_gamma = 1: -4*e**2/9   (= 2 Q_u Q_d e^2 = -4/9 e^2: minus the LEFT VRL artefact, a4_left.out)
+   gluon loop, c_s = 1: L -8*g_s**2/3 , R 8*g_s**2/3  (= -+ 2 C_F g_s^2)
+=== 8. number of independent non-symmetric fermionic counterterm structures (one family, xi generic)
+   S0: all 4-dim (CFV)                  10 : W ud_L W nu e_L Zu_L Zd_L Znu_L Ze_L W ud_R Zu_R Zd_R Ze_R
+   S1: gluon D-dim (KSW (0,1))          10 : W ud_L W nu e_L Zu_L Zd_L Znu_L Ze_L W ud_R Zu_R Zd_R Ze_R
+   S2: gluon + photon-only D-dim        12 : K_q K_l W ud_L W nu e_L Zu_L Zd_L Znu_L Ze_L W ud_R Zu_R Zd_R Ze_R
+   S3: KSW c_QED=c_QCD=1 (Yhat=Y_R)     12 : K_q K_l W ud_L W nu e_L Zu_L Zd_L Znu_L Ze_L W ud_R Zu_R Zd_R Ze_R
+=== 9. full comparison with KSW 2611.00141 (their explicit SM coefficients dF_{qWq,L}, dF_{qWq,R}, dF_{lWl,L},
+       App. "Coefficients of Finite Symmetry-Restoring 1-Loop Counterterms"), family c_gamma = c_Z = c, general c, c_s, xi.
+       KSW keep the non-canonical K = dF_q, dF_l, so compare G = K_full T + y (K_full without its symmetric gluonic part); xi_F = 1 - xi.
+   L (0,3): KSW - ours = -g**2*(xi + 5)/6   [expected C_A/2 term -(5+xi)/6 g^2 : True]
+   L (6,7): KSW - ours = -g**2*(xi + 5)/6   [expected C_A/2 term -(5+xi)/6 g^2 : True]
+   R (0,3): KSW - ours = 0   [expected 0 : True]
+   kinetic K_L(u,d,nu,e) = KSW dF_q, dF_l : True ; K_R T_R^W = 0
+   ALL KSW W-entry comparisons as expected: True

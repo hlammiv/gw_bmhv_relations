@@ -1,0 +1,6 @@
+NDR longitudinal (must vanish): [0, 0, 0]
+F^{3,break}_AA[T2T4](xi) = -(B const) = (3994*xi**2 - 2075*xi - 46172)/583200 ; xi=1: -1639/21600
+NDR three-loop constant t30[T2T4] = 152*z3/9 - 3701/162
+z_A^(3)[T2T4](xi) = -83087*xi**2/4374000 + 61969*xi/4374000 - 192617/4374000 
+   numerically: [-0.044036808, 0.014167581, -0.018995656, 0]
+   degree in xi: 2 ; zeta-free? True

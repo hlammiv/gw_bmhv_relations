@@ -1,0 +1,222 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,slashed,geometry,hyperref,booktabs,enumitem}
+\geometry{margin=1in}
+\newcommand{\sla}[1]{\slashed{#1}}
+\newcommand{\st}[1]{\textsf{[#1]}}
+\newcommand{\kh}{\hat k}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\gf}{\gamma_5}
+\newcommand{\Str}{\mathrm{Str}}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\title{Track F4: the $\gf$-odd sector of theory B at one loop (abelian)}
+\date{\today}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Labels.} \st{D} derived here; \st{N:\,o$k$} computed by \texttt{calc/trackF4/o$k$\_*.py} (each script asserts and exits non-zero on failure; \texttt{run\_all.sh} runs all three, about 2 min, one thread);
+\st{C} argument without a check; \st{Prev} result of \texttt{trackF.tex}, \texttt{trackF\_fermion.tex}, \texttt{trackF\_vertex.tex} or their referee reports, quoted;
+\st{L} literature read in \texttt{papers/}; \st{M} literature from memory.
+All code in \texttt{calc/trackF4/} is new and shares nothing with \texttt{calc/trackF2,F3}.
+
+\paragraph{Referee changes.} Referee report \texttt{referee\_report\_odd.md} (independent code \texttt{calc/refF6/}) confirmed every number. Three interpretations are corrected here.
+(1) The $\hat K=0$ (incl.\ $\kh_e=0$) odd triangle is \emph{not} defined by theory B: its Bose-symmetric value is imposed (Bose symmetry plus the proper-time order), and it is not the $\hat K\to0$ limit of the regulated amplitude (summary items 2, 4; Sec.~2; answer to (a)).
+(2) Prominent limitation added (box below).
+(3) The two-loop statement is corrected: $\hat K=0$ fermion subloops at fixed photon momentum are UV-finite pentagons or vanish, and $n$ acts through the internal photon's $d^n\kh$ (Sec.~4, BMHV comparison). Triangle subgraphs with one internal bulk leg bring in $L$.
+(4) ``Anomaly blindness'' is qualified: $\sum Y^3=0$ is a consistency condition of the unregulated sector.
+(5) PV wording: $c_0\neq1$, $\sum c_N$ only conditionally convergent, higher moments only in the Abel sense.
+(6) The operator ordering of $R_a$ is stated.
+(7) The referee's $\omega$-scaling numbers for $\hat K=0$ weights are quoted in Sec.~5 item 4.
+
+\begin{center}\fbox{\parbox{0.92\textwidth}{\textbf{Limitation.} Theory B is not a complete regulator of $\gf$-odd closed loops. The one-loop odd triangle at $\hat K=0$ (all legs four-dimensional, or the zero-transfer parts of bulk photons) needs an external, Bose-symmetric prescription. That prescription is unique for one $U(1)$. For several $U(1)$'s the Bardeen terms are left open; they cancel for anomaly-free charges. Non-abelian groups are not covered.}}\end{center}
+
+\section*{Summary}
+\begin{enumerate}[nosep]
+\item \textbf{Factorization} \st{D; N:\,o1}. The $\gf$-odd part of any one-loop fermion loop of theory B is $\frac12\tr_4[\gf\cdots]\times\Str[(-1)^F\cdots]$. The transverse supertrace does not depend on $n$: directions orthogonal to all external $\kh$'s contribute the Witten index $1$. So $n$ never acts on the odd part of a loop at fixed photon momenta. It enters only through the $d^n\kh$ measures of bulk photon lines: external legs at one loop, internal photons at two loops (Sec.~4).
+\item \textbf{All external $\kh_e=0$} (4D gauge fields, or the zero-transfer part of bulk photons) \st{D; N:\,o1(d)}. Every heavy level drops out level by level (exact boson--fermion pairing). The odd part is the bare Weyl zero mode for every $n$ and $\omega$: \emph{not regulated}.
+Theory B does not define this triangle; a value must be imposed. For a single $U(1)$, imposing Bose symmetry makes it unique, because no Bose-symmetric local $\epsilon$-polynomial of dimension $\le4$ exists. The proper-time order (Feynman parameters integrated before $T$) is one finite prescription that realizes it: the Bose-symmetric consistent anomaly, $|C|=1/12\pi^2$ per leg per unit $Y^3$ \st{N:\,o2(5,6); Ref6}.
+This value is imposed, not produced. It is also not the $\hat K\to0$ limit of the regulated amplitude: with one bulk leg the limit is $(3,0,0)\,C$, i.e.\ it differs by the local term $L$ of item 4.
+\item \textbf{One bulk leg $\kh\neq0$, two legs at $\kh=0$} \st{D; N:\,o1, o2}. The transverse factors are exactly $S(T)=\exp[-\frac{\kh^2}{4\omega}\coth\omega T]$, $-S'(T)$ and $R_a=-2i\kh_aS'(T)/\kh^2$.
+The odd triangle is then an \emph{infinite Pauli--Villars tower}: Dirac fermions of mass$^2$ $2\omega N$ with weights $c_N=e^{-\lambda/2}L_N^{(-1)}(\lambda)$, $\lambda=\kh^2/2\omega$. This is not PV in the usual sense: the physical weight is $c_0=e^{-\lambda/2}\neq1$. $\sum c_N=0$ holds only conditionally ($c_N\sim N^{-3/4}$), and the higher moments vanish only in the Abel sense. The proper-time weight $S(T)$ vanishes faster than any power at $T\to0$, so the triangle is UV finite. In it:
+ \begin{itemize}[nosep]
+ \item the bulk Ward identity on the bulk leg and the 4D Ward identities on the two 4D legs hold exactly (to $10^{-15}$);
+ \item the 4D divergence on the bulk leg is $C_{\rm cov}\,F(\lambda,k)\,\epsilon k_2k_3$ with $|C_{\rm cov}|=1/4\pi^2=3|C|$ (the covariant anomaly of one Weyl fermion) and a closed-form $F$;
+ \item $F\to1$ as $\kh\to0$ at fixed 4D momenta, and $F\to e^{-\kh^2/4\omega}$ at small 4D momenta.
+ \end{itemize}
+\item \textbf{How the anomaly is realized} \st{D; N:\,o2(7,8)}. (i) As PV mass terms of the heavy levels. As $\kh\to0$ their weight moves to $N\sim1/\lambda$, i.e.\ masses $\sim2\omega/|\kh|\to\infty$ \st{N:\,o1(e$''$)}. (ii) As inflow: the transverse current is exactly $U^a=-(\kh^a/\kh^2)\,k_1\!\cdot\!\Gamma$.
+At low 4D momenta, in position space, it is the $n$-dimensional Coulomb field of the zero-mode density. For $n=1$ that is $\mp\frac12$ at $s\to\pm\infty$, the Callan--Harvey Chern--Simons current with a unit jump; for $n=2$ it is the Goldstone--Wilczek current. Both are $n$-independent in momentum space.
+(iii) The anomaly density in $\hat x$ is $|\psi_0(\hat x)|^2$.
+The $\kh\to0$ limit differs from the value at $\kh=0$ by a local heavy-mode term, $L=\frac{i}{12\pi^2}\epsilon^{\mu\nu\rho\sigma}(k_2-k_3)_\sigma$ (in units where the Bose-symmetric per-leg coefficient is $i/12\pi^2$). $L$ moves the anomaly from $(\frac13,\frac13,\frac13)$ to $(1,0,0)$, i.e.\ onto the leg that carries transverse momentum.
+\item \textbf{When the odd part is regulated} \st{D for the weight; C for the consequence}. Only when the net transverse momentum $\hat K=\sum_i\kh_i$ injected into the loop is nonzero: the UV weight is then $e^{-\hat K^2/4\omega^2T}$. For $\hat K=0$ the weight tends to $1$ as $T\to0$ \st{N:\,o1(f)}. This covers all one-loop configurations with $\kh_e=0$. Two-loop odd diagrams with an internal bulk photon attached at both ends of the fermion loop are different. The $\hat K=0$ fermion subloop at fixed photon momentum is a UV-finite pentagon, or its odd part vanishes. The divergent regions involve the internal photon's $d^n\kh$ integral with a flat $(4+n)$-dimensional weight, so $n$ does act there \st{C: power counting, Ref6; not computed}.
+\item \textbf{Anomaly-free charges, (b)} \st{D; N:\,o3; C where stated}. At one loop no finite non-invariant $\gf$-odd local term survives, and no $\gf$-odd restoring counterterm is needed.
+ \begin{itemize}[nosep]
+ \item At $\kh_e=0$, or for common $\omega$, the odd integrands cancel exactly for $\sum Y^3=0$.
+ \item For species-dependent $\omega_i$ the 4D divergence at fixed $\kh\ne0$ is $\neq0$. It is compensated by the transverse current (bulk Ward identity per species) and vanishes as $\kh\to0$. In the zero-mode exchange it is $O(n)$ \st{N:\,o3}.
+ \item For a single $U(1)$ no candidate odd counterterm exists. For several $U(1)$'s the UV boundary term is $\omega$-independent, hence $\propto\sum Y_aY_bY_c$ \st{C}.
+ \end{itemize}
+ This agrees with BMHV at one loop. In 2109.11042 the only odd breaking is $\propto\Tr\mathcal Y_R^3$; in 2004.14398 it is $\propto d_R^{abc}$ and $\mathcal D_R^{abcd}$. Neither has an odd term in the restoring action \st{L}.
+\item \textbf{Difference from BMHV} \st{D/C}. BMHV regulates the odd sector, and the anomaly is a genuine breaking of the Ward identity. In theory B at $\hat K\ne0$ there is no breaking at all: the 4D anomaly is fed by the bulk current, as for domain walls. That exact gauge invariance, however, holds only on the regulated $\hat K\ne0$ sector. $U^a\propto\kh^a/\kh^2$ is singular as $\kh\to0$. For $\sum Y^3\ne0$ no prescription of the $\hat K=0$ triangle conserves the 4D currents, which are the bulk Ward identities at $\kh=0$. So $\sum Y^3=0$ is a consistency condition: without it the unregulated sector cannot be defined gauge-invariantly at all \st{Ref6}.
+\end{enumerate}
+
+\section{Set-up and factorization}
+Conventions of \texttt{trackF.tex} Sec.~5 and \texttt{trackF\_vertex.tex} Sec.~1: Euclidean, hermitian $\gamma$'s, $\gf=\gamma_1\gamma_2\gamma_3\gamma_4$, $\tr[\gf\gamma_\mu\gamma_\nu\gamma_\rho\gamma_\sigma]=4\epsilon_{\mu\nu\rho\sigma}$, $\epsilon_{1234}=1$.
+$D(q)=i\sla q+\DD$, $G(q)=(-i\sla q+\DD)\int_0^\infty dt\,e^{-t(q^2+H)}$, $\DD=\sqrt{2\omega}(\psi^\dagger\!\cdot a+\psi\cdot a^\dagger)$, $H=\DD^2=2\omega(N_B+N_F)$, $c_a=\psi_a^\dagger-\psi_a$, $E(\kh)=e^{i\kh\cdot\hat x}$.
+The constraint is $\gf(-1)^F=+1$. A bulk photon $K=(k,\kh)$ couples through $\gamma^\mu E(\kh)$ and $c_aE(\kh)$, with uniform charge $Y$ on the whole multiplet. Theory B is exactly gauge invariant under $\Psi\to e^{i\alpha(\bar x,\hat x)}\Psi$ \st{Prev}.
+
+\paragraph{Lemma 1 (factorization)} \st{D}. The projector $\frac12(1+\gf(-1)^F)$ splits every closed loop into an even part $\frac12\tr_4\otimes\tr$ and an odd part
+\[
+\tfrac12\,\tr_4[\gf\,\cdots]\ \Str[(-1)^F\cdots].
+\]
+The transverse operators commute with the 4D $\gamma$'s, and $\Str$ factorizes over transverse directions. A direction that carries no $E$ and no index of a $c_a$ contributes $\Str[(-1)^{F_a}f(H_a)]=1$, or $0$ if a $\DD_a^2$ is inserted. Hence the odd part of any loop is independent of $n$ once $n$ exceeds the number of independent external transverse vectors.
+\st{N:\,o1} The closed forms below agree with explicit truncated matrices at $n=1$ and $n=2$ (oblique $\kh$) to $10^{-10}$ (Table~\ref{tab:o1}).
+
+\paragraph{Lemma 2 (one transverse insertion)} \st{D; N:\,o1(a--c)}. With a single $E(\kh)$ on the loop, the transverse factor depends only on $T=\sum t_i$ and on the number $m$ of $\DD$'s taken from the propagator numerators. Odd $m$ gives zero; $m=0$ gives $S(T)$; $m=2$ gives $\Str[(-1)^FE\,H\,e^{-TH}]=-S'(T)$:
+\begin{equation}
+S(T)=\Str[(-1)^FE(\kh)e^{-TH}]=\exp\Big[-\frac{\kh^2}{4\omega}\coth\omega T\Big]=\sum_{N\ge0}c_N\,e^{-2\omega NT},\qquad c_N=e^{-\lambda/2}L_N^{(-1)}(\lambda). \label{eq:S}
+\end{equation}
+The second form is the generating function of Laguerre polynomials. For the transverse vertex $c_aE$ (one $\DD$ needed),
+\begin{equation}
+R_a(T)=\Str[(-1)^Fc_aE\,\DD\,e^{-TH}]=-2i\,\frac{\kh_a}{\kh^2}\,S'(T), \label{eq:R}
+\end{equation}
+which is parallel to $\kh$. The ordering matters: $c_aE$ stands to the left of $\DD$, as in the loop, where the vertex precedes the propagator numerator. The opposite order gives $\Str[(-1)^F\DD\,c_aE\,e^{-TH}]=-R_a$ \st{Ref6}. Its contraction follows from $\kh\!\cdot\!c\,E=-i[\DD,E]$: $\kh\!\cdot\!R=-2iS'$. The exact statement $R\parallel\kh$ is a parity argument plus the $n=2$ check.
+$S(T\to0)\simeq e^{-\kh^2/4\omega^2T}$ is the Fourier transform of the short-time Witten index density $\omega\sqrt{T/\pi}\,e^{-T\omega^2\hat x^2}$. That density integrates to $1$ for every $T$ but spreads to $|\hat x|\sim1/\omega\sqrt T$, where the local mass $\omega|\hat x|$ equals the loop momentum.
+
+\paragraph{Lemma 3 ($\kh_e=0$)} \st{D; N:\,o1(d)}. With all $E=1$ every level $N\ge1$ is a boson--fermion pair under $\DD$. Its supertrace with any function of $H$, with or without a $\DD^2$ insertion, is zero. The odd part of every one-loop amplitude with 4D gauge fields is therefore exactly that of the bare Weyl zero mode, for every $n$, $\omega$ and profile. This sharpens \texttt{trackF.tex} Sec.~4.2 item~1 \st{Prev}.
+
+\section{The triangle at $\kh_e=0$}
+The bare Weyl triangle is linearly divergent and fixed only up to the local polynomial $\epsilon^{\mu\nu\rho\sigma}(a k_1+bk_2+ck_3)_\sigma$.
+\emph{Single $U(1)$} \st{D}: Bose symmetry of $(\mu,k_1),(\nu,k_2),(\rho,k_3)$ together with the antisymmetry of $\epsilon$ requires the coefficient vector to be totally antisymmetric in three momenta that sum to zero. That forces it to vanish. Equivalently, the only odd local terms built from one abelian $A$ in 4D are $\epsilon F F$ (a total derivative) and $\epsilon AA\cdots=0$.
+So, once Bose symmetry is imposed, the single-$U(1)$ triangle is unique. Theory B itself fixes nothing here: the value is imposed by Bose symmetry, not produced by the regulator. Continuity does not fix it either. The regulated neighbourhood does not approach the Bose-symmetric value: with one bulk leg the $\kh\to0$ limit is $(3,0,0)\,C$ (Sec.~3, $L$), and with several bulk legs it depends on direction. The point $\hat K=0$ is a discontinuity of the regulated amplitude.
+In the proper-time representation (4D loop integral first, then Feynman parameters, then $T$) the would-be $\int dT/T$ term has coefficient $\epsilon(\sum_kp_k-3P(x))$. This integrates to zero over the simplex, which yields the Bose-symmetric value. (The referee checked this with an explicit total-$T$ cutoff $\epsilon$: after the $x$ integral the $\ln\epsilon$ coefficient is $4\times10^{-18}$ \st{Ref6}.) \st{N:\,o2(5,6)}: $k_i\!\cdot\!\Gamma=C\,\epsilon k_jk_l$ on all three legs with $C=0.00844343\,i=i/12\pi^2$ (relative accuracy $10^{-8}$), residual tensor structures $10^{-15}$.
+This is the consistent anomaly of one right-handed Weyl fermion, $\frac{Y^3}{96\pi^2}\epsilon FF$. Summed over species it is $\propto\sum Y^3$, with left-handed fields entered as right-handed fields of charge $-Y$. In the continued theory this is forced, because the antidefect is not continuable \st{Prev: trackF.tex Sec.~3.4}.
+\emph{Several $U(1)$'s}: Bardeen-type terms $\epsilon^{\mu\nu\rho\sigma}A^a_\mu A^b_\nu\partial_\rho A^c_\sigma$ ($a\ne b$) exist, and theory B at $\kh_e=0$ does not fix them. Each species gives the same bare integrand times $Y_aY_bY_c$, so the sum cancels at the integrand level when every $\sum Y_aY_bY_c=0$. ``Same routing for all species'' is automatic here because there is one integrand.
+
+\section{One bulk leg: a Pauli--Villars tower with inflow}
+Leg 1 is $(\mu,k_1,\kh)$ or $(a,k_1,\kh)$; legs 2 and 3 are $(\nu,k_2,0)$ and $(\rho,k_3,0)$. The loop is $\tr[V_1G(\ell-k_1)V_2G(\ell+k_3)V_3G(\ell)]+(2\leftrightarrow3)$.
+With $t_i=Tx_i$ and the shifted momenta $s_i=r_i-\sum_jx_jr_j$, $\Delta=\sum_{i<j}x_ix_j(r_i-r_j)^2$,
+\begin{equation}
+\Gamma^{\mu\nu\rho}=\frac1{32\pi^2}\int d^2x\,\big[C_0\,I_0+\tfrac12C_2\,I_1+D_0\,J\big],\qquad \kh_aU^{a\nu\rho}=\frac1{32\pi^2}\int d^2x\,B\,(2iJ), \label{eq:tri}
+\end{equation}
+with $I_0=\int dT\,S\,e^{-T\Delta}$, $I_1=\int dT\,S\,e^{-T\Delta}/T$, $J=\int dT\,(-S')\,e^{-T\Delta}$. Here $C_0,C_2$ are the 6-$\gamma$ traces (with no and with one $\ell\ell$ contraction), $D_0$ the 4-$\gamma$ traces with two $\DD$'s, and $B$ those of the transverse vertex (\texttt{o2}).
+Because $S(T)$ vanishes faster than any power as $T\to0$, all integrals converge absolutely, every momentum shift is legal and every operator Ward identity integrates to an exact identity.
+
+\paragraph{PV reading} \st{D}. By \eqref{eq:S} the integrand is $\sum_Nc_N\times$[odd triangle of a Dirac fermion of mass $M_N^2=2\omega N$ with vector couplings]. The weights obey $\sum c_N=0$ and $\sum c_NN^j=0$ in the Abel sense \st{N:\,o1(e$'$)}. This is an infinite PV-like regularization with alternating, $\kh$-dependent weights, but not PV in the usual sense.
+The physical (zero-mode) weight is $c_0=e^{-\lambda/2}\neq1$. $\sum c_N$ converges only conditionally (partial sum $3.7\times10^{-3}$ at $N=4\times10^5$, $c_N\sim N^{-3/4}$ \st{Ref6}), and $\sum Nc_N$ diverges, so the higher moments vanish only as Abel sums. All numerics use the proper-time form.
+With a common routing the routing-dependent surface terms cancel in $\sum_Nc_N$. Only the mass terms $2M\Gamma_P(M)$ of the heavy levels remain, with $2M\Gamma_P=-C_{\rm cov}\,2M^2\!\int\!d^2x\,(M^2+\Delta)^{-1}\epsilon k_2k_3$. This gives
+\begin{equation}
+k_{1\mu}\Gamma^{\mu\nu\rho}=C_{\rm cov}\,F(\lambda,k)\,\epsilon^{\nu\rho\alpha\beta}k_{2\alpha}k_{3\beta},\qquad F=2\!\int\!d^2x\,\Delta\!\int_0^\infty\!dT\,S(T)\,e^{-T\Delta},\qquad C_{\rm cov}=3C. \label{eq:F}
+\end{equation}
+
+\paragraph{Results} \st{N:\,o2}, $\omega=1$, two momentum sets (scale 1: $k_2^2=0.87$, $k_3^2=0.57$; scale $0.1$), $\lambda=10^{-4}\dots2$:
+\begin{center}\small\begin{tabular}{cccccc}\toprule
+$\lambda$ & $F$ (scale 1) & $F$ (scale 0.1) & $e^{-\lambda/2}$ & $F/e^{-\lambda/2}$ (0.1) & checks\\\midrule
+$10^{-4}$ & 0.999851 & 0.999949 & 0.999950 & 0.999999 & \\
+0.1 & 0.924110 & 0.950943 & 0.951229 & 0.99970 & bulk WI, legs 2,3: $\le4\times10^{-15}$\\
+0.5 & 0.718619 & 0.778147 & 0.778801 & 0.99916 & $F$ = \eqref{eq:F} to $10^{-8}$\\
+1 & 0.539561 & 0.605790 & 0.606531 & 0.99878 & $\kh\!\cdot\!U=-k_1\!\cdot\!\Gamma$: $10^{-15}$\\
+2 & 0.312586 & 0.367255 & 0.367879 & 0.99830 & \\\bottomrule\end{tabular}\end{center}
+What these numbers test: the vector Ward identities on legs 2 and 3 cancel between $C_0$, $C_2$ (weight $S$) and $D_0$ (weight $-S'$), so they test the relative normalization of the $m=0$ and $m=2$ transverse factors. The bulk Ward identity tests $R_a$ against $S'$. Agreement with \eqref{eq:F} tests the trace algebra against the PV derivation.
+They also confirm $|C_{\rm cov}|=1/4\pi^2$, which is $\frac12$ of the Dirac $AVV$ value $1/2\pi^2$, and $F\to1$.
+
+\paragraph{The limits.}
+\begin{itemize}[nosep]
+\item $\kh\to0$ at fixed 4D momenta: $F\to1$ by dominated convergence ($0\le S\le1$, $\int d^2x\,\Delta\,e^{-T\Delta}$ integrable). The bulk leg carries the full covariant anomaly and the two 4D legs are conserved.
+\item The $m=2$ factor $-S'$ becomes a $\delta$-function at $T\sim\lambda/\omega\to0$ with weight $-1$. It leaves the local term
+\begin{equation}
+L=\lim_{\kh\to0}\Gamma-\Gamma_{\kh=0}=-\frac1{32\pi^2}\int d^2x\,D_0=\frac{i}{12\pi^2}\,\epsilon^{\mu\nu\rho\sigma}(k_2-k_3)_\sigma,
+\end{equation}
+\st{D; N:\,o2(7), $2\times10^{-4}$ at $\lambda=10^{-4}$}. Its divergences are $(2,-1,-1)\times C$ on legs $(1,2,3)$: it converts $(\frac13,\frac13,\frac13)$ into $(1,0,0)$. Physically these are the heavy levels at $N\sim1/\lambda$ (Mehler--Heine, $c_N\simeq-\lambda J_1(2\sqrt{N\lambda})/\sqrt{N\lambda}$ \st{N:\,o1(e$''$)}), i.e.\ PV masses $\sim2\omega/|\kh|$.
+\item Small 4D momenta at fixed $\kh$: $\Delta\to0$ and $\Delta I_0\to S(\infty)=e^{-\lambda/2}$, so $F\to e^{-\kh^2/4\omega}=\langle0|E(\kh)|0\rangle$, the Fourier transform of $|\psi_0(\hat x)|^2$. The 4D anomaly density sits exactly on the zero-mode profile.
+\item At the level of single levels $N$ the bookkeeping ``zero mode vs heavy modes'' is ambiguous (each level is linearly divergent). Only the statements above, about the sum, are routing-free.
+\end{itemize}
+
+\paragraph{Inflow: the bulk current} \st{D from \eqref{eq:R} and the bulk Ward identity; N:\,o2(8)}. $U^{a\nu\rho}=-(\kh^a/\kh^2)\,k_{1\mu}\Gamma^{\mu\nu\rho}$, exactly. At low 4D momenta, with $\mathcal A$ the covariant anomaly density of one Weyl fermion, the current $j^a(\hat x)$ induced by 4D background fields solves $\hat\partial_aj^a=-\mathcal A\,|\psi_0|^2$, $|\psi_0|^2=(\omega/\pi)^{n/2}e^{-\omega r^2}$:
+\begin{equation}
+\begin{gathered}
+j^a(\hat x)=-\mathcal A\,\frac{\hat x^a}{\Omega_n r^n}\,P\big(\tfrac n2,\omega r^2\big)\qquad(P=\text{regularized incomplete }\Gamma),\\
+n=1:\ j^s=-\tfrac{\mathcal A}2\,\mathrm{erf}(\sqrt\omega\,s);\qquad n=2:\ j^a=-\mathcal A\frac{\hat x^a}{2\pi r^2}(1-e^{-\omega r^2}).
+\end{gathered}
+\end{equation}
+For $n=1$ this is the Callan--Harvey current of a $5$D Dirac fermion with mass $m(s)=\omega s$ \st{M}. It is $\mp\frac12$ far away, the local Chern--Simons level $\frac12\mathrm{sgn}\,m$, and the jump of $1$ is exactly the zero mode's anomaly. For $n=2$ it is the vortex (Goldstone--Wilczek) current \st{M}. The current is long-range ($r^{1-n}$), not confined by the growing gap: it follows from the winding of the hedgehog, not from the size of the mass.
+In momentum space it is $\propto\kh^ae^{-\kh^2/4\omega}/\kh^2$ for every $n$. This is the continued-codimension form of anomaly inflow: no $(4+n)$-dimensional $\epsilon$ tensor is needed, because the supertrace plays its role.
+The $\hat x$-independent part of the local Chern--Simons coefficient (the regulator-dependent ``parity anomaly'' constant for $n=1$) would sit at $\kh=0$. That is the sector theory B does not regulate (Lemma~3).
+
+\paragraph{Answer to (a)} \st{D, N}. Theory B reproduces the ABJ coefficient where it regulates, i.e.\ at $\hat K\ne0$. On a bulk leg it gives the covariant value $1/4\pi^2$ per unit $Y^3$ as $\kh\to0$, summed over species $\propto\sum Y^3$.
+Theory B does \emph{not} define the $\hat K=0$ triangle. Its Bose-symmetric value, $1/12\pi^2$ per leg, is imposed by Bose symmetry plus the proper-time order, not produced by the regulator. That value is not the limit of the regulated amplitude, which is leg-dependent: $(3,0,0)\,C$ for one bulk leg, differing by $L$.
+The anomaly is realized as Callan--Harvey inflow (equivalently, as PV mass terms of heavy levels whose masses go to infinity as $\kh\to0$), with the 4D anomaly density located on the zero-mode profile. It is not produced at $\kh_e=0$, where the heavy modes drop out identically.
+
+\section{Several legs: where the odd part is regulated}
+\st{D for the UV weight; C for the rest}. In any chain $E_1X_1e^{-t_1H}E_2\cdots$ the Gaussian prefactor of the Wick expansion (\texttt{tf3\_wick.py} doc) has small-$T$ behaviour $e^{-\hat K^2/4\omega^2T}$, with $\hat K=\sum\kh_i$ the net transverse momentum injected. It multiplies polynomials in the contractions, which grow at most like powers of $1/T$.
+Hence for $\hat K\ne0$ every odd amplitude is absolutely convergent and every bulk Ward identity is exact \st{C: argued, only the one-leg case is computed}.
+For $\hat K=0$ the weight tends to $1$: the two-insertion closed form gives $\exp[-\kh^2t_1t_2/T+\dots]$ \st{N:\,o1(f)}, which is the flat-space transverse momentum flowing through the loop, and it does not regulate.
+Configurations with $\hat K=0$ include all one-loop amplitudes with $\kh_e=0$. These are not regulated; see the limitation box.
+\emph{Two loops (corrected after referee).} A fermion loop to which an internal bulk photon attaches at both ends also has $\hat K=0$ at fixed photon momentum $(k,\kh)$; an example is the Track M $\Tr Y^5$ blob. That subloop, however, is a pentagon (three external plus two internal vertices), which is UV convergent, or it has fewer vertices and an odd part that vanishes ($\epsilon$ with too few independent momenta, or with contracted photon indices). It needs no transverse damping.
+The divergent regions are the photon-containing subgraphs and the overall region. There the photon is integrated with $d^4k\,d^n\kh$, and the fermion loop depends on $\kh$ through the flat $(4+n)$-dimensional weight $e^{-\kh^2t_it_j/T}$, which is $\omega$-independent up to relative corrections $-0.070(\omega T)^2$ \st{Ref6}. So $n$ acts, DR-like, with only the photon momentum continued.
+The two-loop $\Tr Y^5$ test is therefore a regulated computation in theory B \st{C: power counting; not computed}.
+Separately, odd triangle subgraphs with one internal bulk leg have $\hat K=\kh_{\rm int}\neq0$. They are regulated, but at $n\to0$ they are sampled at $\kh\to0$, where the non-Bose distribution $(1,0,0)$ and the local term $L$ enter. This is where the non-uniform limit matters beyond one loop.
+For several bulk legs with $\hat K\ne0$ the distribution of the anomaly among the legs depends on the directions and ratios of the $\kh_i$, so the joint limit $\kh_i\to0$ is direction dependent. The fully Bose-symmetric fold (three bulk legs, each to a zero mode) was \emph{not computed}.
+
+\section{(b) Anomaly-free charges: is there a surviving odd non-invariant term?}
+\begin{enumerate}[nosep]
+\item \textbf{Which functions.} \st{D} The odd part of a Weyl determinant in a $U(1)$ background is odd in $A$: $\Gamma_R[A]=\Gamma_L[-A]$ (charge conjugation) and $\Gamma_L=\Gamma_R^*$ (Euclidean). So it contains $\sum Y^3,\sum Y^5,\dots$ only.
+The two-point function vanishes ($\epsilon kk$) and the four-point function vanishes identically. The five-point function is superficially convergent and, at $\hat K\ne0$, absolutely convergent \st{C}. At $\hat K=0$ it is still superficially convergent, so it is unambiguous. Only the triangle can carry a local odd term. Open fermion lines produce no $\epsilon$ at one loop.
+\item \textbf{$\kh_e=0$ or common $\omega$.} \st{D} The odd integrand is species independent ($S\equiv1$ at $\kh_e=0$ for any $\omega_i$; the same $S$ for common $\omega$). The sum cancels identically for $\sum Y^3=0$ \st{N:\,o3(c)}.
+\item \textbf{Species-dependent $\omega_i$, one bulk leg.} \st{N:\,o3(a)} One Standard Model generation (right-handed-equivalent hypercharges, $\sum Y^3=0$), $\omega_i=0.5\dots1.6$. At $\kh=0.7$ the 4D divergence is $\sum_iY_i^3F_i=0.147\,C_{\rm cov}\ne0$; it is $\approx\sum Y_i^3e^{-\kh^2/4\omega_i}$.
+This is not a breaking: each species satisfies the bulk Ward identity exactly, and the transverse current takes up the difference. As $\kh\to0$ the sum vanishes, because $F_i\to1$ independently of $\omega_i$.
+Folded with the tree exchange to an external zero mode in $n\to0^+$ dimensions, the ratio to the tree is $R(n)=0.0207,\,0.0095,\,0.0046,\,0.0022,\,0.0011$ at $n=0.4,0.2,0.1,0.05,0.025$, i.e.\ $R/n\to0.044$: $O(n)$. A single species gives $R\to1$, the covariant anomaly in the 4D exchange \st{N:\,o3(b)}.
+At one loop an $O(n)$ remainder is harmless. Against a $1/n$ pole at two loops it could leave a finite piece; not studied.
+\item \textbf{$\hat K=0$, species-dependent $\omega_i$.} \st{C} A Ward-identity defect can only come from the boundary term at $T\to0$. Its transverse weight there is the $\omega$-independent flat-space one, so the defect is $\propto\sum Y^3$ (or $\sum Y_aY_bY_c$) and vanishes for anomaly-free charges.
+Support \st{Ref6, $n=1$, $\kh=1$, $\omega=0.15,0.3,0.6$}:
+ \begin{itemize}[nosep]
+ \item the $m=0$ weight is $Q/(\kh^2t_1t_2/T)-1=-0.070(\omega T)^2$;
+ \item the $\omega$ spread of $\Str[EeE^*e]$ is $3.7\times10^{-4},\,4.9\times10^{-5},\,6.3\times10^{-6}$ at $T=0.4,0.2,0.1$ ($\propto T^3$);
+ \item that of the $\DD^2$ and $c\DD$ insertions is $3.6\times10^{-3},\,9.7\times10^{-4},\,2.5\times10^{-4}$ ($\propto T^2$);
+ \item $\Str[E\DD eE^*\DD e]\equiv0$.
+ \end{itemize}
+ A full $\hat K=0$ two-bulk-leg triangle was not computed.
+\item \textbf{Candidate counterterms.} \st{D} Single $U(1)$: none exists at dimension $\le4$ (Sec.~2). Several $U(1)$'s: Bardeen terms exist but are not generated for anomaly-free charges (items 2, 4). Terms of dimension $>4$ suppressed by $\omega$ would need non-polynomial $\omega$ dependence of the odd part at $O(n^0)$. There is none: at $\kh_e=0$ the odd part has no $\omega$, and folded bulk legs are sampled at $\kh\to0$, where $F\to1$.
+\end{enumerate}
+\textbf{Conclusion for (b):} at one loop, abelian, uniform charge, no $\gf$-odd restoring counterterm is needed in theory B for anomaly-free charges \st{D for single $U(1)$ and one bulk leg; C for $\hat K=0$ with unequal $\omega_i$ and several $U(1)$'s}.
+
+\paragraph{Comparison with BMHV} \st{L}. 2109.11042 (abelian, right-handed): the only $\epsilon$-tensor contribution to the one-loop breaking is $(\widehat\Delta\cdot\Gamma)^1_{AAc}\propto\Tr(\mathcal Y_R^3)\epsilon^{\mu\nu\rho\sigma}$, ``an essential anomaly'' that is zero by $\Tr\mathcal Y_R^3=0$. The finite counterterms ($-\frac16$ photon, $\frac1{12}$ quartic, $\frac{5+\xi}6$ fermion) are all $\gf$-even.
+2004.14398 (non-abelian): the odd parts are the consistent anomalies $\propto d_R^{abc}$ (with the extra $S_2(R)$ factor flagged in Track J) and $\mathcal D_R^{abcd}$. Eq.~(FiniteCT1Loop) contains no $\epsilon$ term.
+So the two schemes agree that no odd counterterm is needed at one loop. They differ in mechanism.
+BMHV regulates the odd sector by continuing the loop momentum with a 4D $\gf$. The Bose-symmetric consistent anomaly appears as a genuine breaking ($\frac43$ in the thesis normalization of Track M \st{Prev}), and the Ward identity detects it.
+Theory B leaves the $\hat K=0$ odd sector bare, and at $\hat K\ne0$ it has no breaking, only inflow. At two loops the difference matters: Track M showed that in BMHV the $\Tr Y^5$ three-photon breaking vanishes only with the $(5+\xi)/6$ counterterm. Theory B has no such counterterm (its fermion Ward identity is exact \st{Prev}). The two-loop $\Tr Y^5$ check is a regulated computation in theory B: the $\hat K=0$ fermion subloop at fixed photon momentum is a UV-finite pentagon or vanishes, and $n$ acts through the internal photon's $d^n\kh$ (Sec.~4, \st{C}). It is not done. One-internal-leg triangle subgraphs would bring in $L$.
+
+\section{What this changes in earlier notes}
+\begin{itemize}[nosep]
+\item \texttt{trackF.tex} (``the $\gf$-odd sector is not regulated'', ``$n$-independent Gaussian weight; cancels for $\sum Y^3=0$ and common $\omega$''): refine to ``not regulated where the net injected transverse momentum vanishes, in particular at $\kh_e=0$. Regulated, finite and exactly gauge invariant (anomaly via inflow) for $\hat K\ne0$; with species-dependent $\omega_i$ the anomaly-free sum is still harmless at one loop''.
+\item \texttt{trackF\_vertex.tex} item 5 (``any anomaly sits in the odd sector or the tower (inflow), not treated here''): now treated for one bulk leg. The anomaly sits in both: 4D density on $|\psi_0|^2$, compensated by the tower's transverse current.
+\item \texttt{results\_summary.md}, HKS comparison: HKS claim the parity-odd part is regulated via a nonlocal $\hat\gamma_5$ \st{Prev}. Here the odd part is regulated only at $\hat K\ne0$, by the defect's Witten-index density, with no $\hat\gamma_5$.
+\end{itemize}
+
+\section{Weakest points (what a referee should attack)}
+\begin{enumerate}[nosep]
+\item \textbf{Definition at $\hat K=0$.} Theory B does not define the $\hat K=0$ odd triangle. The Bose-symmetric value is an external prescription (Bose symmetry plus the proper-time order with $x$ before $T$, the even-sector convention ``4D integral first'' \st{Prev}). It is not the limit of the regulated amplitude.
+\item \textbf{Non-uniform limit.} $\lim_{\kh\to0}\neq$ value at $\kh=0$, by the local $L$. One may object that the physical theory is defined only after folding, where $\kh$ is integrated with $d^n\kh$ and endpoint sampling picks the limit, not the value. For one bulk leg the fold is unambiguous (\texttt{o3}). For three bulk legs the joint limit is direction dependent and was not computed. Whether Bose symmetry of the fold forces $(\frac13,\frac13,\frac13)$ is open.
+\item \textbf{Multi-leg UV finiteness for $\hat K\ne0$} rests on the Gaussian-prefactor argument, not on a computation.
+\item \textbf{$\hat K=0$ with unequal $\omega_i$} (the ``boundary term is $\omega$-independent'' step) is an argument.
+\item \textbf{Normalization.} $|C|=1/12\pi^2$ and $|C_{\rm cov}|=1/4\pi^2$ are checked in magnitude. The phase $i$ is the Euclidean convention of \eqref{eq:tri}, which omits the factor $-ie^3Y^3$ and the loop sign. The sign of the inflow current relative to the orientation of the hedgehog was not tracked.
+\item \textbf{Anomaly-blindness (qualified after referee).} At $\hat K\neq0$ there is no breaking, only inflow. But $U^a\propto\kh^a/\kh^2$ is singular as $\kh\to0$, and for $\sum Y^3\neq0$ no prescription of the $\hat K=0$ triangle conserves the 4D currents (the bulk Ward identities at $\kh=0$). So $\sum Y^3=0$ is a consistency condition of the unregulated sector, not an optional extra requirement.
+\item The PV reading uses Abel sums of conditionally convergent level series. Only the proper-time form \eqref{eq:S} is used numerically.
+\end{enumerate}
+
+\section{Scripts}
+\begin{center}\small\begin{tabular}{@{}lp{12.3cm}@{}}\toprule
+\texttt{tf4\_common.py} & gamma matrices and trace tensors; exact displacement matrix elements; explicit transverse matrices ($n=1,2$, Jordan--Wigner); closed forms $S$, $S'$, $c_N$; simplex rule (six Duffy triangles)\\
+\texttt{o1\_supertrace.py} & \eqref{eq:S}, $m$-selection rule, \eqref{eq:R} at $n=1,2$ (oblique $\kh$); $\kh=0$ pairing; level weights $c_N$; Abel PV sums; Mehler--Heine; two-insertion closed form and its $\hat K=0$ small-$T$ limit (46 checks)\\
+\texttt{o2\_triangle\_onebulk.py} & full odd tensor from explicit traces: $\kh_e=0$ Bose-symmetric value and normalization; bulk and 4D Ward identities; $F$ vs \eqref{eq:F}; $F\to e^{-\lambda/2}$; $F\to1$; local term $L$; $U^a$\\
+\texttt{o3\_species\_fold.py} & anomaly-free SM generation with species-dependent $\omega_i$; common $\omega$; fold over $d^n\kh$, $n\to0^+$\\\bottomrule\end{tabular}\end{center}
+
+\begin{table}[h]\centering\small
+\caption{\label{tab:o1}Selected \texttt{o1} checks ($\omega=0.8$; $n=1$: $\kh=0.9$; $n=2$: $\kh=(0.7,-0.5)$).}
+\begin{tabular}{lccc}\toprule
+quantity & $T$ & explicit matrices & closed form\\\midrule
+$S$, $n=1$ & 0.4 & 0.441387067531 & 0.441387067531\\
+$S$, $n=2$ & 1.0 & 0.705923229598 & 0.705923229598\\
+$\Str[E\DD^2e^{-TH}]$, $n=2$ & 1.0 & $-0.165576847986$ & $-S'=-0.165576847987$\\
+$R_1,R_2$, $n=2$ & 1.0 & $-0.3132534962i,\ +0.2237524973i$ & \eqref{eq:R}\\
+$c_0..c_2$, $n=1$ & -- & $0.776371,\,-0.393038,\,-0.293550$ & $e^{-\lambda/2}L_N^{(-1)}(\lambda)$\\\bottomrule
+\end{tabular}\end{table}
+\end{document}

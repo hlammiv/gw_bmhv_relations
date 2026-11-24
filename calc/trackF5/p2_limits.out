@@ -1,0 +1,38 @@
+PASS (1) Gamma_PT Bose symmetric, |C| = 1/12pi^2  C/(i/12pi^2) = [1.+0.j 1.+0.j 1.+0.j]
+PASS (2) one bulk leg, lam = 0.5: F = 0.7186193 (trackF4)  F = 0.71861929
+PASS (3) bulk WI on legs 1,2,3, both orientations, oblique khat (3 directions)  max rel 4.1e-12
+PASS (3) bulk WI on legs 1,2,3, both orientations, collinear khat (n = 1)  max rel 3.0e-12
+
+ray limits: leg anomalies / Csym at s = 1e-2, 1e-3 vs 3 w_i
+   random A                     w = [0.4762 0.     0.5238]  3w = [1.4286 0.     1.5714]  measured(1e-3) = [ 1.42857 -0.       1.57143]  |G-G_PT-L|/|G_PT| = 1.4e-04, 1.9e-06
+PASS (4) ray limit random A  ratio 74 per decade (s^2: 100)
+   random B                     w = [0.5138 0.4404 0.0459]  3w = [1.5413 1.3211 0.1376]  measured(1e-3) = [1.54128 1.3211  0.13761]  |G-G_PT-L|/|G_PT| = 1.5e-04, 1.9e-06
+PASS (4) ray limit random B  ratio 78 per decade (s^2: 100)
+   one bulk leg                 w = [1. 0. 0.]  3w = [3. 0. 0.]  measured(1e-3) = [ 3.  0. -0.]  |G-G_PT-L|/|G_PT| = 1.8e-04, 2.4e-06
+PASS (4) ray limit one bulk leg  ratio 77 per decade (s^2: 100)
+   two equal legs (q,q,0)       w = [0.5 0.5 0. ]  3w = [1.5 1.5 0. ]  measured(1e-3) = [1.49999 1.49999 0.     ]  |G-G_PT-L|/|G_PT| = 4.5e-04, 6.2e-06
+PASS (4) ray limit two equal legs (q,q,0)  ratio 73 per decade (s^2: 100)
+   antiparallel (q,-q/2,0)      w = [ 2. -1.  0.]  3w = [ 6. -3.  0.]  measured(1e-3) = [ 6. -3. -0.]  |G-G_PT-L|/|G_PT| = 1.0e-04, 1.3e-06
+PASS (4) ray limit antiparallel (q,-q/2,0)  ratio 80 per decade (s^2: 100)
+   orthogonal (q e1, q e2, 0)   w = [0.5 0.5 0. ]  3w = [1.5 1.5 0. ]  measured(1e-3) = [ 1.5  1.5 -0. ]  |G-G_PT-L|/|G_PT| = 2.6e-04, 3.5e-06
+PASS (4) ray limit orthogonal (q e1, q e2, 0)  ratio 76 per decade (s^2: 100)
+   uniform (q,q,q)              w = [0.3333 0.3333 0.3333]  3w = [1. 1. 1.]  measured(1e-3) = [1. 1. 1.]  |G-G_PT-L|/|G_PT| = 1.5e-04, 2.0e-06
+PASS (4) ray limit uniform (q,q,q)  ratio 72 per decade (s^2: 100)
+PASS (5) L(w) = DD-pair integrals with weights -(1-2w2), +(1-2w1), -(1-2w3)  9.5e-15
+PASS (6) target w = [-1.   0.5  1.5]: leg anomalies 3w  [-3.   1.5  4.5]
+PASS (6) target w = [ 2.  2. -3.]: leg anomalies 3w  [ 5.99999  5.99999 -9.     ]
+PASS (6) target w = [0.2 0.3 0.5]: leg anomalies 3w  [0.6 0.9 1.5]
+   Khat = 0, s = 0.1: |G - G_PT|/|G_PT| = 4.00e-03, leg anomalies [0.99524 0.99585 0.99586]
+   Khat = 0, s = 0.03: |G - G_PT|/|G_PT| = 3.61e-04, leg anomalies [0.99957 0.99963 0.99963]
+   Khat = 0, s = 0.01: |G - G_PT|/|G_PT| = 4.01e-05, leg anomalies [0.99995 0.99996 0.99996]
+PASS (7) Khat = 0, delta -> 0: Gamma -> Gamma_PT (O(s^2))
+PASS (8) eta = 0.1: leg anomalies = 3w = [ 33. -15. -15.] (|w| ~ 1/eta)  measured [ 33. -15. -15.]
+PASS (8) eta = 0.01: leg anomalies = 3w = [ 303. -150. -150.] (|w| ~ 1/eta)  measured [ 303. -150. -150.]
+PASS (8) eta = 0.001: leg anomalies = 3w = [ 3003. -1500. -1500.] (|w| ~ 1/eta)  measured [ 3003. -1500. -1500.]
+PASS (9) uniform q = (0.2,0.3) finite: Bose symmetric  2.7e-15; |G_q - G_PT|/|G_PT| = 2.22e-01 (finite-q, nonlocal)
+   uniform s = 0.01: orientation a 2.6e-04, orientation b 2.6e-04, f-part (a - b) 7.4e-15
+   uniform s = 0.001: orientation a 3.7e-06, orientation b 3.7e-06, f-part (a - b) 6.2e-15
+PASS (9) uniform limit = Gamma_PT for each orientation (d and f colour parts)
+PASS (10) limit independent of omega (0.4, 1, 2.5)  [[1.42856, -0.0, 1.57142], [1.42857, -0.0, 1.57143], [1.42857, -0.0, 1.57143]]
+
+FAILURES: none

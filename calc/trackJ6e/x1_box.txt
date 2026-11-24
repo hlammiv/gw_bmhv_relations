@@ -1,0 +1,174 @@
+B13P1 =  - dk^2*dW*dN*kh2*h1*h3 - 4*dk^2*dW*dN*kb2*l1*l3 + dk^2*dW*dN*dNx*kh2^2*h1*h3 + dk^2*dW*dN*dNx*kb2*kh2*h1*l3 + 
+      dk^2*dW*dN*dNx*kb2*kh2*l1*h3 + dk^2*dW*dN*dNx*kb2^2*l1*l3 + 1/4*dk^2*dW*dWx*dN*kb2*kh2*h1*h3 + dk^2*dW*dWx*dN*
+      kb2^2*l1*l3 - 1/4*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*h1*h3 - 1/4*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*h1*l3 - 1/4*dk^2*dW*dWx*
+      dN*dNx*kb2^2*kh2*l1*h3 - 1/4*dk^2*dW*dWx*dN*dNx*kb2^3*l1*l3 - xN*dk^2*dW*dN*dNx*kh2^2*h1*h3 - xN*dk^2*dW*dN*dNx*
+      kb2*kh2*h1*l3 - xN*dk^2*dW*dN*dNx*kb2*kh2*l1*h3 - xN*dk^2*dW*dN*dNx*kb2^2*l1*l3 + 1/4*xN*dk^2*dW*dWx*dN*dNx*kb2*
+      kh2^2*h1*h3 + 1/4*xN*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*h1*l3 + 1/4*xN*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*l1*h3 + 1/4*xN*dk^2
+      *dW*dWx*dN*dNx*kb2^3*l1*l3 - 1/4*xW*dk^2*dW*dWx*dN*kb2*kh2*h1*h3 - xW*dk^2*dW*dWx*dN*kb2^2*l1*l3 + 1/4*xW*dk^2*dW
+      *dWx*dN*dNx*kb2*kh2^2*h1*h3 + 1/4*xW*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*h1*l3 + 1/4*xW*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*l1*
+      h3 + 1/4*xW*dk^2*dW*dWx*dN*dNx*kb2^3*l1*l3 - 1/4*xW*xN*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*h1*h3 - 1/4*xW*xN*dk^2*dW*dWx
+      *dN*dNx*kb2^2*kh2*h1*l3 - 1/4*xW*xN*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*l1*h3 - 1/4*xW*xN*dk^2*dW*dWx*dN*dNx*kb2^3*l1*l3;
+B13P2 =  - 2*dk^2*dW*dN*kh2*h1*h3 + 1/2*dk^2*dW*dWx*dN*kb2*kh2*h1*h3 - 1/2*xW*dk^2*dW*dWx*dN*kb2*kh2*h1*h3 + nh*dk^2*dW
+      *dN*kh2*h1*h3 - 4*nh*dk^2*dW*dN*kb2*l1*l3 + nh*dk^2*dW*dN*dNx*kh2^2*h1*h3 + nh*dk^2*dW*dN*dNx*kb2*kh2*h1*l3 + nh*
+      dk^2*dW*dN*dNx*kb2*kh2*l1*h3 + nh*dk^2*dW*dN*dNx*kb2^2*l1*l3 - 1/4*nh*dk^2*dW*dWx*dN*kb2*kh2*h1*h3 + nh*dk^2*dW*
+      dWx*dN*kb2^2*l1*l3 - 1/4*nh*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*h1*h3 - 1/4*nh*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*h1*l3 - 1/4*
+      nh*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*l1*h3 - 1/4*nh*dk^2*dW*dWx*dN*dNx*kb2^3*l1*l3 - nh*xN*dk^2*dW*dN*dNx*kh2^2*h1*h3
+       - nh*xN*dk^2*dW*dN*dNx*kb2*kh2*h1*l3 - nh*xN*dk^2*dW*dN*dNx*kb2*kh2*l1*h3 - nh*xN*dk^2*dW*dN*dNx*kb2^2*l1*l3 + 1/
+      4*nh*xN*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*h1*h3 + 1/4*nh*xN*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*h1*l3 + 1/4*nh*xN*dk^2*dW*dWx
+      *dN*dNx*kb2^2*kh2*l1*h3 + 1/4*nh*xN*dk^2*dW*dWx*dN*dNx*kb2^3*l1*l3 + 1/4*nh*xW*dk^2*dW*dWx*dN*kb2*kh2*h1*h3 - nh*
+      xW*dk^2*dW*dWx*dN*kb2^2*l1*l3 + 1/4*nh*xW*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*h1*h3 + 1/4*nh*xW*dk^2*dW*dWx*dN*dNx*kb2^2
+      *kh2*h1*l3 + 1/4*nh*xW*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*l1*h3 + 1/4*nh*xW*dk^2*dW*dWx*dN*dNx*kb2^3*l1*l3 - 1/4*nh*xW*
+      xN*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*h1*h3 - 1/4*nh*xW*xN*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*h1*l3 - 1/4*nh*xW*xN*dk^2*dW*
+      dWx*dN*dNx*kb2^2*kh2*l1*h3 - 1/4*nh*xW*xN*dk^2*dW*dWx*dN*dNx*kb2^3*l1*l3;
+B23P1 = dk^2*dW*dN*kh2*h2*h3 + dk^2*dW*dN*kb2*l2*l3 - dk^2*dW*dN*dNx*kh2^2*h2*h3 - dk^2*dW*dN*dNx*kb2*kh2*h2*l3 - dk^2*
+      dW*dN*dNx*kb2*kh2*l2*h3 - dk^2*dW*dN*dNx*kb2^2*l2*l3 - 1/4*dk^2*dW*dWx*dN*kb2*kh2*h2*h3 - dk^2*dW*dWx*dN*kb2^2*l2
+      *l3 + 1/4*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*h2*h3 + 1/4*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*h2*l3 + 1/4*dk^2*dW*dWx*dN*dNx*
+      kb2^2*kh2*l2*h3 + 1/4*dk^2*dW*dWx*dN*dNx*kb2^3*l2*l3 + xN*dk^2*dW*dN*dNx*kh2^2*h2*h3 + xN*dk^2*dW*dN*dNx*kb2*kh2*
+      h2*l3 + xN*dk^2*dW*dN*dNx*kb2*kh2*l2*h3 + xN*dk^2*dW*dN*dNx*kb2^2*l2*l3 - 1/4*xN*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*h2*
+      h3 - 1/4*xN*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*h2*l3 - 1/4*xN*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*l2*h3 - 1/4*xN*dk^2*dW*dWx*
+      dN*dNx*kb2^3*l2*l3 + 1/4*xW*dk^2*dW*dWx*dN*kb2*kh2*h2*h3 + xW*dk^2*dW*dWx*dN*kb2^2*l2*l3 - 1/4*xW*dk^2*dW*dWx*dN*
+      dNx*kb2*kh2^2*h2*h3 - 1/4*xW*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*h2*l3 - 1/4*xW*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*l2*h3 - 1/4
+      *xW*dk^2*dW*dWx*dN*dNx*kb2^3*l2*l3 + 1/4*xW*xN*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*h2*h3 + 1/4*xW*xN*dk^2*dW*dWx*dN*dNx*
+      kb2^2*kh2*h2*l3 + 1/4*xW*xN*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*l2*h3 + 1/4*xW*xN*dk^2*dW*dWx*dN*dNx*kb2^3*l2*l3;
+B23P2 =  - 2*dk^2*dW*dN*kh2*h2*h3 + 1/2*dk^2*dW*dWx*dN*kb2*kh2*h2*h3 - 1/2*xW*dk^2*dW*dWx*dN*kb2*kh2*h2*h3 + 3*nh*dk^2*
+      dW*dN*kh2*h2*h3 + nh*dk^2*dW*dN*kb2*l2*l3 - nh*dk^2*dW*dN*dNx*kh2^2*h2*h3 - nh*dk^2*dW*dN*dNx*kb2*kh2*h2*l3 - nh*
+      dk^2*dW*dN*dNx*kb2*kh2*l2*h3 - nh*dk^2*dW*dN*dNx*kb2^2*l2*l3 - 3/4*nh*dk^2*dW*dWx*dN*kb2*kh2*h2*h3 - nh*dk^2*dW*
+      dWx*dN*kb2^2*l2*l3 + 1/4*nh*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*h2*h3 + 1/4*nh*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*h2*l3 + 1/4*
+      nh*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*l2*h3 + 1/4*nh*dk^2*dW*dWx*dN*dNx*kb2^3*l2*l3 + nh*xN*dk^2*dW*dN*dNx*kh2^2*h2*h3
+       + nh*xN*dk^2*dW*dN*dNx*kb2*kh2*h2*l3 + nh*xN*dk^2*dW*dN*dNx*kb2*kh2*l2*h3 + nh*xN*dk^2*dW*dN*dNx*kb2^2*l2*l3 - 1/
+      4*nh*xN*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*h2*h3 - 1/4*nh*xN*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*h2*l3 - 1/4*nh*xN*dk^2*dW*dWx
+      *dN*dNx*kb2^2*kh2*l2*h3 - 1/4*nh*xN*dk^2*dW*dWx*dN*dNx*kb2^3*l2*l3 + 3/4*nh*xW*dk^2*dW*dWx*dN*kb2*kh2*h2*h3 + nh*
+      xW*dk^2*dW*dWx*dN*kb2^2*l2*l3 - 1/4*nh*xW*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*h2*h3 - 1/4*nh*xW*dk^2*dW*dWx*dN*dNx*kb2^2
+      *kh2*h2*l3 - 1/4*nh*xW*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*l2*h3 - 1/4*nh*xW*dk^2*dW*dWx*dN*dNx*kb2^3*l2*l3 + 1/4*nh*xW*
+      xN*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*h2*h3 + 1/4*nh*xW*xN*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*h2*l3 + 1/4*nh*xW*xN*dk^2*dW*
+      dWx*dN*dNx*kb2^2*kh2*l2*h3 + 1/4*nh*xW*xN*dk^2*dW*dWx*dN*dNx*kb2^3*l2*l3;
+B14P1 = dk^2*dW*dN*kh2*h1*h4 + dk^2*dW*dN*kb2*l1*l4 - dk^2*dW*dN*dNx*kh2^2*h1*h4 - dk^2*dW*dN*dNx*kb2*kh2*h1*l4 - dk^2*
+      dW*dN*dNx*kb2*kh2*l1*h4 - dk^2*dW*dN*dNx*kb2^2*l1*l4 - 1/4*dk^2*dW*dWx*dN*kb2*kh2*h1*h4 - dk^2*dW*dWx*dN*kb2^2*l1
+      *l4 + 1/4*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*h1*h4 + 1/4*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*h1*l4 + 1/4*dk^2*dW*dWx*dN*dNx*
+      kb2^2*kh2*l1*h4 + 1/4*dk^2*dW*dWx*dN*dNx*kb2^3*l1*l4 + xN*dk^2*dW*dN*dNx*kh2^2*h1*h4 + xN*dk^2*dW*dN*dNx*kb2*kh2*
+      h1*l4 + xN*dk^2*dW*dN*dNx*kb2*kh2*l1*h4 + xN*dk^2*dW*dN*dNx*kb2^2*l1*l4 - 1/4*xN*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*h1*
+      h4 - 1/4*xN*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*h1*l4 - 1/4*xN*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*l1*h4 - 1/4*xN*dk^2*dW*dWx*
+      dN*dNx*kb2^3*l1*l4 + 1/4*xW*dk^2*dW*dWx*dN*kb2*kh2*h1*h4 + xW*dk^2*dW*dWx*dN*kb2^2*l1*l4 - 1/4*xW*dk^2*dW*dWx*dN*
+      dNx*kb2*kh2^2*h1*h4 - 1/4*xW*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*h1*l4 - 1/4*xW*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*l1*h4 - 1/4
+      *xW*dk^2*dW*dWx*dN*dNx*kb2^3*l1*l4 + 1/4*xW*xN*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*h1*h4 + 1/4*xW*xN*dk^2*dW*dWx*dN*dNx*
+      kb2^2*kh2*h1*l4 + 1/4*xW*xN*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*l1*h4 + 1/4*xW*xN*dk^2*dW*dWx*dN*dNx*kb2^3*l1*l4;
+B14P2 =  - 2*dk^2*dW*dN*kh2*h1*h4 + 1/2*dk^2*dW*dWx*dN*kb2*kh2*h1*h4 - 1/2*xW*dk^2*dW*dWx*dN*kb2*kh2*h1*h4 + 3*nh*dk^2*
+      dW*dN*kh2*h1*h4 + nh*dk^2*dW*dN*kb2*l1*l4 - nh*dk^2*dW*dN*dNx*kh2^2*h1*h4 - nh*dk^2*dW*dN*dNx*kb2*kh2*h1*l4 - nh*
+      dk^2*dW*dN*dNx*kb2*kh2*l1*h4 - nh*dk^2*dW*dN*dNx*kb2^2*l1*l4 - 3/4*nh*dk^2*dW*dWx*dN*kb2*kh2*h1*h4 - nh*dk^2*dW*
+      dWx*dN*kb2^2*l1*l4 + 1/4*nh*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*h1*h4 + 1/4*nh*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*h1*l4 + 1/4*
+      nh*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*l1*h4 + 1/4*nh*dk^2*dW*dWx*dN*dNx*kb2^3*l1*l4 + nh*xN*dk^2*dW*dN*dNx*kh2^2*h1*h4
+       + nh*xN*dk^2*dW*dN*dNx*kb2*kh2*h1*l4 + nh*xN*dk^2*dW*dN*dNx*kb2*kh2*l1*h4 + nh*xN*dk^2*dW*dN*dNx*kb2^2*l1*l4 - 1/
+      4*nh*xN*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*h1*h4 - 1/4*nh*xN*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*h1*l4 - 1/4*nh*xN*dk^2*dW*dWx
+      *dN*dNx*kb2^2*kh2*l1*h4 - 1/4*nh*xN*dk^2*dW*dWx*dN*dNx*kb2^3*l1*l4 + 3/4*nh*xW*dk^2*dW*dWx*dN*kb2*kh2*h1*h4 + nh*
+      xW*dk^2*dW*dWx*dN*kb2^2*l1*l4 - 1/4*nh*xW*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*h1*h4 - 1/4*nh*xW*dk^2*dW*dWx*dN*dNx*kb2^2
+      *kh2*h1*l4 - 1/4*nh*xW*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*l1*h4 - 1/4*nh*xW*dk^2*dW*dWx*dN*dNx*kb2^3*l1*l4 + 1/4*nh*xW*
+      xN*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*h1*h4 + 1/4*nh*xW*xN*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*h1*l4 + 1/4*nh*xW*xN*dk^2*dW*
+      dWx*dN*dNx*kb2^2*kh2*l1*h4 + 1/4*nh*xW*xN*dk^2*dW*dWx*dN*dNx*kb2^3*l1*l4;
+B24P1 =  - dk^2*dW*dN*kh2*h2*h4 - 4*dk^2*dW*dN*kb2*l2*l4 + dk^2*dW*dN*dNx*kh2^2*h2*h4 + dk^2*dW*dN*dNx*kb2*kh2*h2*l4 + 
+      dk^2*dW*dN*dNx*kb2*kh2*l2*h4 + dk^2*dW*dN*dNx*kb2^2*l2*l4 + 1/4*dk^2*dW*dWx*dN*kb2*kh2*h2*h4 + dk^2*dW*dWx*dN*
+      kb2^2*l2*l4 - 1/4*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*h2*h4 - 1/4*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*h2*l4 - 1/4*dk^2*dW*dWx*
+      dN*dNx*kb2^2*kh2*l2*h4 - 1/4*dk^2*dW*dWx*dN*dNx*kb2^3*l2*l4 - xN*dk^2*dW*dN*dNx*kh2^2*h2*h4 - xN*dk^2*dW*dN*dNx*
+      kb2*kh2*h2*l4 - xN*dk^2*dW*dN*dNx*kb2*kh2*l2*h4 - xN*dk^2*dW*dN*dNx*kb2^2*l2*l4 + 1/4*xN*dk^2*dW*dWx*dN*dNx*kb2*
+      kh2^2*h2*h4 + 1/4*xN*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*h2*l4 + 1/4*xN*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*l2*h4 + 1/4*xN*dk^2
+      *dW*dWx*dN*dNx*kb2^3*l2*l4 - 1/4*xW*dk^2*dW*dWx*dN*kb2*kh2*h2*h4 - xW*dk^2*dW*dWx*dN*kb2^2*l2*l4 + 1/4*xW*dk^2*dW
+      *dWx*dN*dNx*kb2*kh2^2*h2*h4 + 1/4*xW*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*h2*l4 + 1/4*xW*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*l2*
+      h4 + 1/4*xW*dk^2*dW*dWx*dN*dNx*kb2^3*l2*l4 - 1/4*xW*xN*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*h2*h4 - 1/4*xW*xN*dk^2*dW*dWx
+      *dN*dNx*kb2^2*kh2*h2*l4 - 1/4*xW*xN*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*l2*h4 - 1/4*xW*xN*dk^2*dW*dWx*dN*dNx*kb2^3*l2*l4;
+B24P2 =  - 2*dk^2*dW*dN*kh2*h2*h4 + 1/2*dk^2*dW*dWx*dN*kb2*kh2*h2*h4 - 1/2*xW*dk^2*dW*dWx*dN*kb2*kh2*h2*h4 + nh*dk^2*dW
+      *dN*kh2*h2*h4 - 4*nh*dk^2*dW*dN*kb2*l2*l4 + nh*dk^2*dW*dN*dNx*kh2^2*h2*h4 + nh*dk^2*dW*dN*dNx*kb2*kh2*h2*l4 + nh*
+      dk^2*dW*dN*dNx*kb2*kh2*l2*h4 + nh*dk^2*dW*dN*dNx*kb2^2*l2*l4 - 1/4*nh*dk^2*dW*dWx*dN*kb2*kh2*h2*h4 + nh*dk^2*dW*
+      dWx*dN*kb2^2*l2*l4 - 1/4*nh*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*h2*h4 - 1/4*nh*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*h2*l4 - 1/4*
+      nh*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*l2*h4 - 1/4*nh*dk^2*dW*dWx*dN*dNx*kb2^3*l2*l4 - nh*xN*dk^2*dW*dN*dNx*kh2^2*h2*h4
+       - nh*xN*dk^2*dW*dN*dNx*kb2*kh2*h2*l4 - nh*xN*dk^2*dW*dN*dNx*kb2*kh2*l2*h4 - nh*xN*dk^2*dW*dN*dNx*kb2^2*l2*l4 + 1/
+      4*nh*xN*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*h2*h4 + 1/4*nh*xN*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*h2*l4 + 1/4*nh*xN*dk^2*dW*dWx
+      *dN*dNx*kb2^2*kh2*l2*h4 + 1/4*nh*xN*dk^2*dW*dWx*dN*dNx*kb2^3*l2*l4 + 1/4*nh*xW*dk^2*dW*dWx*dN*kb2*kh2*h2*h4 - nh*
+      xW*dk^2*dW*dWx*dN*kb2^2*l2*l4 + 1/4*nh*xW*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*h2*h4 + 1/4*nh*xW*dk^2*dW*dWx*dN*dNx*kb2^2
+      *kh2*h2*l4 + 1/4*nh*xW*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*l2*h4 + 1/4*nh*xW*dk^2*dW*dWx*dN*dNx*kb2^3*l2*l4 - 1/4*nh*xW*
+      xN*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*h2*h4 - 1/4*nh*xW*xN*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*h2*l4 - 1/4*nh*xW*xN*dk^2*dW*
+      dWx*dN*dNx*kb2^2*kh2*l2*h4 - 1/4*nh*xW*xN*dk^2*dW*dWx*dN*dNx*kb2^3*l2*l4;
+N13P1 =  - 2*dk^2*dW*dN*kh2*l1*l3 - 4*dk^2*dW*dN*kb2*l1*l3 + dk^2*dW*dN*dNx*kh2^2*l1*l3 + 2*dk^2*dW*dN*dNx*kb2*kh2*l1*
+      l3 + dk^2*dW*dN*dNx*kb2^2*l1*l3 + dk^2*dW*dWx*dN*kh2^2*l1*l3 + 2*dk^2*dW*dWx*dN*kb2*kh2*l1*l3 + dk^2*dW*dWx*dN*
+      kb2^2*l1*l3 - 1/4*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*l1*l3 - 1/2*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*l1*l3 - 1/4*dk^2*dW*dWx*
+      dN*dNx*kb2^3*l1*l3 - xN*dk^2*dW*dN*dNx*kh2^2*l1*l3 - 2*xN*dk^2*dW*dN*dNx*kb2*kh2*l1*l3 - xN*dk^2*dW*dN*dNx*kb2^2*
+      l1*l3 + 1/4*xN*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*l1*l3 + 1/2*xN*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*l1*l3 + 1/4*xN*dk^2*dW*
+      dWx*dN*dNx*kb2^3*l1*l3 - xW*dk^2*dW*dWx*dN*kh2^2*l1*l3 - 2*xW*dk^2*dW*dWx*dN*kb2*kh2*l1*l3 - xW*dk^2*dW*dWx*dN*
+      kb2^2*l1*l3 + 1/4*xW*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*l1*l3 + 1/2*xW*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*l1*l3 + 1/4*xW*dk^2
+      *dW*dWx*dN*dNx*kb2^3*l1*l3 - 1/4*xW*xN*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*l1*l3 - 1/2*xW*xN*dk^2*dW*dWx*dN*dNx*kb2^2*
+      kh2*l1*l3 - 1/4*xW*xN*dk^2*dW*dWx*dN*dNx*kb2^3*l1*l3 - 1/4*nh*dk^2*dW*dN*kb2*l1*l3;
+N13P2 =  - 4*dk^2*dW*dN*kh2*l1*l3 + 2*nh*dk^2*dW*dN*kh2*l1*l3 - 9/2*nh*dk^2*dW*dN*kb2*l1*l3 + nh*dk^2*dW*dN*dNx*kh2^2*
+      l1*l3 + 2*nh*dk^2*dW*dN*dNx*kb2*kh2*l1*l3 + nh*dk^2*dW*dN*dNx*kb2^2*l1*l3 + nh*dk^2*dW*dWx*dN*kh2^2*l1*l3 + 2*nh*
+      dk^2*dW*dWx*dN*kb2*kh2*l1*l3 + nh*dk^2*dW*dWx*dN*kb2^2*l1*l3 - 1/4*nh*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*l1*l3 - 1/2*nh
+      *dk^2*dW*dWx*dN*dNx*kb2^2*kh2*l1*l3 - 1/4*nh*dk^2*dW*dWx*dN*dNx*kb2^3*l1*l3 - nh*xN*dk^2*dW*dN*dNx*kh2^2*l1*l3 - 
+      2*nh*xN*dk^2*dW*dN*dNx*kb2*kh2*l1*l3 - nh*xN*dk^2*dW*dN*dNx*kb2^2*l1*l3 + 1/4*nh*xN*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*
+      l1*l3 + 1/2*nh*xN*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*l1*l3 + 1/4*nh*xN*dk^2*dW*dWx*dN*dNx*kb2^3*l1*l3 - nh*xW*dk^2*dW*
+      dWx*dN*kh2^2*l1*l3 - 2*nh*xW*dk^2*dW*dWx*dN*kb2*kh2*l1*l3 - nh*xW*dk^2*dW*dWx*dN*kb2^2*l1*l3 + 1/4*nh*xW*dk^2*dW*
+      dWx*dN*dNx*kb2*kh2^2*l1*l3 + 1/2*nh*xW*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*l1*l3 + 1/4*nh*xW*dk^2*dW*dWx*dN*dNx*kb2^3*l1
+      *l3 - 1/4*nh*xW*xN*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*l1*l3 - 1/2*nh*xW*xN*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*l1*l3 - 1/4*nh*
+      xW*xN*dk^2*dW*dWx*dN*dNx*kb2^3*l1*l3 + 1/4*nh^2*dk^2*dW*dN*kb2*l1*l3;
+N23P1 = 2*dk^2*dW*dN*kh2*l2*l3 + dk^2*dW*dN*kb2*l2*l3 - dk^2*dW*dN*dNx*kh2^2*l2*l3 - 2*dk^2*dW*dN*dNx*kb2*kh2*l2*l3 - 
+      dk^2*dW*dN*dNx*kb2^2*l2*l3 - dk^2*dW*dWx*dN*kh2^2*l2*l3 - 2*dk^2*dW*dWx*dN*kb2*kh2*l2*l3 - dk^2*dW*dWx*dN*kb2^2*
+      l2*l3 + 1/4*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*l2*l3 + 1/2*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*l2*l3 + 1/4*dk^2*dW*dWx*dN*dNx*
+      kb2^3*l2*l3 + xN*dk^2*dW*dN*dNx*kh2^2*l2*l3 + 2*xN*dk^2*dW*dN*dNx*kb2*kh2*l2*l3 + xN*dk^2*dW*dN*dNx*kb2^2*l2*l3
+       - 1/4*xN*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*l2*l3 - 1/2*xN*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*l2*l3 - 1/4*xN*dk^2*dW*dWx*dN*
+      dNx*kb2^3*l2*l3 + xW*dk^2*dW*dWx*dN*kh2^2*l2*l3 + 2*xW*dk^2*dW*dWx*dN*kb2*kh2*l2*l3 + xW*dk^2*dW*dWx*dN*kb2^2*l2*
+      l3 - 1/4*xW*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*l2*l3 - 1/2*xW*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*l2*l3 - 1/4*xW*dk^2*dW*dWx*
+      dN*dNx*kb2^3*l2*l3 + 1/4*xW*xN*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*l2*l3 + 1/2*xW*xN*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*l2*l3
+       + 1/4*xW*xN*dk^2*dW*dWx*dN*dNx*kb2^3*l2*l3 + 1/4*nh*dk^2*dW*dN*kb2*l2*l3;
+N23P2 =  - 4*dk^2*dW*dN*kh2*l2*l3 + 6*nh*dk^2*dW*dN*kh2*l2*l3 + 1/2*nh*dk^2*dW*dN*kb2*l2*l3 - nh*dk^2*dW*dN*dNx*kh2^2*
+      l2*l3 - 2*nh*dk^2*dW*dN*dNx*kb2*kh2*l2*l3 - nh*dk^2*dW*dN*dNx*kb2^2*l2*l3 - nh*dk^2*dW*dWx*dN*kh2^2*l2*l3 - 2*nh*
+      dk^2*dW*dWx*dN*kb2*kh2*l2*l3 - nh*dk^2*dW*dWx*dN*kb2^2*l2*l3 + 1/4*nh*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*l2*l3 + 1/2*nh
+      *dk^2*dW*dWx*dN*dNx*kb2^2*kh2*l2*l3 + 1/4*nh*dk^2*dW*dWx*dN*dNx*kb2^3*l2*l3 + nh*xN*dk^2*dW*dN*dNx*kh2^2*l2*l3 + 
+      2*nh*xN*dk^2*dW*dN*dNx*kb2*kh2*l2*l3 + nh*xN*dk^2*dW*dN*dNx*kb2^2*l2*l3 - 1/4*nh*xN*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*
+      l2*l3 - 1/2*nh*xN*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*l2*l3 - 1/4*nh*xN*dk^2*dW*dWx*dN*dNx*kb2^3*l2*l3 + nh*xW*dk^2*dW*
+      dWx*dN*kh2^2*l2*l3 + 2*nh*xW*dk^2*dW*dWx*dN*kb2*kh2*l2*l3 + nh*xW*dk^2*dW*dWx*dN*kb2^2*l2*l3 - 1/4*nh*xW*dk^2*dW*
+      dWx*dN*dNx*kb2*kh2^2*l2*l3 - 1/2*nh*xW*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*l2*l3 - 1/4*nh*xW*dk^2*dW*dWx*dN*dNx*kb2^3*l2
+      *l3 + 1/4*nh*xW*xN*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*l2*l3 + 1/2*nh*xW*xN*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*l2*l3 + 1/4*nh*
+      xW*xN*dk^2*dW*dWx*dN*dNx*kb2^3*l2*l3 + 3/4*nh^2*dk^2*dW*dN*kb2*l2*l3;
+N14P1 = 2*dk^2*dW*dN*kh2*l1*l4 + dk^2*dW*dN*kb2*l1*l4 - dk^2*dW*dN*dNx*kh2^2*l1*l4 - 2*dk^2*dW*dN*dNx*kb2*kh2*l1*l4 - 
+      dk^2*dW*dN*dNx*kb2^2*l1*l4 - dk^2*dW*dWx*dN*kh2^2*l1*l4 - 2*dk^2*dW*dWx*dN*kb2*kh2*l1*l4 - dk^2*dW*dWx*dN*kb2^2*
+      l1*l4 + 1/4*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*l1*l4 + 1/2*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*l1*l4 + 1/4*dk^2*dW*dWx*dN*dNx*
+      kb2^3*l1*l4 + xN*dk^2*dW*dN*dNx*kh2^2*l1*l4 + 2*xN*dk^2*dW*dN*dNx*kb2*kh2*l1*l4 + xN*dk^2*dW*dN*dNx*kb2^2*l1*l4
+       - 1/4*xN*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*l1*l4 - 1/2*xN*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*l1*l4 - 1/4*xN*dk^2*dW*dWx*dN*
+      dNx*kb2^3*l1*l4 + xW*dk^2*dW*dWx*dN*kh2^2*l1*l4 + 2*xW*dk^2*dW*dWx*dN*kb2*kh2*l1*l4 + xW*dk^2*dW*dWx*dN*kb2^2*l1*
+      l4 - 1/4*xW*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*l1*l4 - 1/2*xW*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*l1*l4 - 1/4*xW*dk^2*dW*dWx*
+      dN*dNx*kb2^3*l1*l4 + 1/4*xW*xN*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*l1*l4 + 1/2*xW*xN*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*l1*l4
+       + 1/4*xW*xN*dk^2*dW*dWx*dN*dNx*kb2^3*l1*l4 + 1/4*nh*dk^2*dW*dN*kb2*l1*l4;
+N14P2 =  - 4*dk^2*dW*dN*kh2*l1*l4 + 6*nh*dk^2*dW*dN*kh2*l1*l4 + 1/2*nh*dk^2*dW*dN*kb2*l1*l4 - nh*dk^2*dW*dN*dNx*kh2^2*
+      l1*l4 - 2*nh*dk^2*dW*dN*dNx*kb2*kh2*l1*l4 - nh*dk^2*dW*dN*dNx*kb2^2*l1*l4 - nh*dk^2*dW*dWx*dN*kh2^2*l1*l4 - 2*nh*
+      dk^2*dW*dWx*dN*kb2*kh2*l1*l4 - nh*dk^2*dW*dWx*dN*kb2^2*l1*l4 + 1/4*nh*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*l1*l4 + 1/2*nh
+      *dk^2*dW*dWx*dN*dNx*kb2^2*kh2*l1*l4 + 1/4*nh*dk^2*dW*dWx*dN*dNx*kb2^3*l1*l4 + nh*xN*dk^2*dW*dN*dNx*kh2^2*l1*l4 + 
+      2*nh*xN*dk^2*dW*dN*dNx*kb2*kh2*l1*l4 + nh*xN*dk^2*dW*dN*dNx*kb2^2*l1*l4 - 1/4*nh*xN*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*
+      l1*l4 - 1/2*nh*xN*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*l1*l4 - 1/4*nh*xN*dk^2*dW*dWx*dN*dNx*kb2^3*l1*l4 + nh*xW*dk^2*dW*
+      dWx*dN*kh2^2*l1*l4 + 2*nh*xW*dk^2*dW*dWx*dN*kb2*kh2*l1*l4 + nh*xW*dk^2*dW*dWx*dN*kb2^2*l1*l4 - 1/4*nh*xW*dk^2*dW*
+      dWx*dN*dNx*kb2*kh2^2*l1*l4 - 1/2*nh*xW*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*l1*l4 - 1/4*nh*xW*dk^2*dW*dWx*dN*dNx*kb2^3*l1
+      *l4 + 1/4*nh*xW*xN*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*l1*l4 + 1/2*nh*xW*xN*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*l1*l4 + 1/4*nh*
+      xW*xN*dk^2*dW*dWx*dN*dNx*kb2^3*l1*l4 + 3/4*nh^2*dk^2*dW*dN*kb2*l1*l4;
+N24P1 =  - 2*dk^2*dW*dN*kh2*l2*l4 - 4*dk^2*dW*dN*kb2*l2*l4 + dk^2*dW*dN*dNx*kh2^2*l2*l4 + 2*dk^2*dW*dN*dNx*kb2*kh2*l2*
+      l4 + dk^2*dW*dN*dNx*kb2^2*l2*l4 + dk^2*dW*dWx*dN*kh2^2*l2*l4 + 2*dk^2*dW*dWx*dN*kb2*kh2*l2*l4 + dk^2*dW*dWx*dN*
+      kb2^2*l2*l4 - 1/4*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*l2*l4 - 1/2*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*l2*l4 - 1/4*dk^2*dW*dWx*
+      dN*dNx*kb2^3*l2*l4 - xN*dk^2*dW*dN*dNx*kh2^2*l2*l4 - 2*xN*dk^2*dW*dN*dNx*kb2*kh2*l2*l4 - xN*dk^2*dW*dN*dNx*kb2^2*
+      l2*l4 + 1/4*xN*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*l2*l4 + 1/2*xN*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*l2*l4 + 1/4*xN*dk^2*dW*
+      dWx*dN*dNx*kb2^3*l2*l4 - xW*dk^2*dW*dWx*dN*kh2^2*l2*l4 - 2*xW*dk^2*dW*dWx*dN*kb2*kh2*l2*l4 - xW*dk^2*dW*dWx*dN*
+      kb2^2*l2*l4 + 1/4*xW*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*l2*l4 + 1/2*xW*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*l2*l4 + 1/4*xW*dk^2
+      *dW*dWx*dN*dNx*kb2^3*l2*l4 - 1/4*xW*xN*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*l2*l4 - 1/2*xW*xN*dk^2*dW*dWx*dN*dNx*kb2^2*
+      kh2*l2*l4 - 1/4*xW*xN*dk^2*dW*dWx*dN*dNx*kb2^3*l2*l4 - 1/4*nh*dk^2*dW*dN*kb2*l2*l4;
+N24P2 =  - 4*dk^2*dW*dN*kh2*l2*l4 + 2*nh*dk^2*dW*dN*kh2*l2*l4 - 9/2*nh*dk^2*dW*dN*kb2*l2*l4 + nh*dk^2*dW*dN*dNx*kh2^2*
+      l2*l4 + 2*nh*dk^2*dW*dN*dNx*kb2*kh2*l2*l4 + nh*dk^2*dW*dN*dNx*kb2^2*l2*l4 + nh*dk^2*dW*dWx*dN*kh2^2*l2*l4 + 2*nh*
+      dk^2*dW*dWx*dN*kb2*kh2*l2*l4 + nh*dk^2*dW*dWx*dN*kb2^2*l2*l4 - 1/4*nh*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*l2*l4 - 1/2*nh
+      *dk^2*dW*dWx*dN*dNx*kb2^2*kh2*l2*l4 - 1/4*nh*dk^2*dW*dWx*dN*dNx*kb2^3*l2*l4 - nh*xN*dk^2*dW*dN*dNx*kh2^2*l2*l4 - 
+      2*nh*xN*dk^2*dW*dN*dNx*kb2*kh2*l2*l4 - nh*xN*dk^2*dW*dN*dNx*kb2^2*l2*l4 + 1/4*nh*xN*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*
+      l2*l4 + 1/2*nh*xN*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*l2*l4 + 1/4*nh*xN*dk^2*dW*dWx*dN*dNx*kb2^3*l2*l4 - nh*xW*dk^2*dW*
+      dWx*dN*kh2^2*l2*l4 - 2*nh*xW*dk^2*dW*dWx*dN*kb2*kh2*l2*l4 - nh*xW*dk^2*dW*dWx*dN*kb2^2*l2*l4 + 1/4*nh*xW*dk^2*dW*
+      dWx*dN*dNx*kb2*kh2^2*l2*l4 + 1/2*nh*xW*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*l2*l4 + 1/4*nh*xW*dk^2*dW*dWx*dN*dNx*kb2^3*l2
+      *l4 - 1/4*nh*xW*xN*dk^2*dW*dWx*dN*dNx*kb2*kh2^2*l2*l4 - 1/2*nh*xW*xN*dk^2*dW*dWx*dN*dNx*kb2^2*kh2*l2*l4 - 1/4*nh*
+      xW*xN*dk^2*dW*dWx*dN*dNx*kb2^3*l2*l4 + 1/4*nh^2*dk^2*dW*dN*kb2*l2*l4;
+RTP1 = 1;
+RTP2 = nh;
+RHP1 = nh;
+RHP2 = 2*nh - nh^2;
+RB1P1 = 1;
+RB1P2 = nh;
+RUP1 = 16 + 3*nh;
+RUP2 = 22*nh - 3*nh^2;
+RCP1 = 4 + 3*nh;
+RCP2 =  - 2*nh + 9*nh^2;

@@ -1,0 +1,10 @@
+L1: 2 graphs
+L2: 12 graphs
+L3a: 90 graphs
+L1(ep^0) = -288*I  (trackJ13's L1(ep^0) = -288 I with the factor D-3 kept; it is 1 at ep = 0; ratio: 1 )
+L2: poles [1/ep^3,1/ep^2,1/ep] = [0, 0, 0] ; eta-free at ep^0: True ; eta-free (all computed orders): True
+    L2(ep^0)/L1(ep^0) = 4
+L3a: poles [1/ep^3,1/ep^2,1/ep] = [0, 0, 0] ; eta-free at ep^0: True ; eta-free (all computed orders): True
+    L3a(ep^0)/L1(ep^0) = -6
+targets: L2/L1 = 4 (Larin 4 C_F; two codes),  L3a/L1 = -6 (Larin's C_F^2 term; was single-code)
+Z_5^s quenched: (1 + 4a - 6a^2)^-1 = 1 - 4a + 22 a^2  (the two-code Z_5^ns on quark states), i.e. no quenched O(a^2) term on the rhs

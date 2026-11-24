@@ -1,0 +1,19 @@
+L3d (Furry, must vanish): 0
+LO: L1(0) = -288*I  R0(0) = 48*I  kappa = -6
+L2/L1(0) at ep^0: 4  (Larin: 4 C_F; eta-free: True )
+lhs : 1/ep^2 at a^3: 0 ; pole solved for zs = [10*n_f/3]
+rhs : 1/ep^2 at a^3: 0 ; pole solved for g1 = [-2]
+normalized lhs = 1 + a*(4) + a^2*(n_f*(-349/9 + 16*zeta(3)) - 6)
+   Larin QED   = 1 + a*4 + a^2*(-6 + 2 n_f(-349/18 + 8 z3)) = -349*n_f/9 + 16*n_f*zeta(3) - 6
+normalized rhs = 1 + a*(0) + a^2*(n_f*(-106/3 + 16*zeta(3)))
+   Larin QED   = 1 + a^2*2 n_f(-53/3 + 8 z3) = -106*n_f/3 + 16*n_f*zeta(3)
+Z_5^s(QED) = a**2*(31*n_f/9 + 22) - 4*a + 1   Larin QED: 1 - 4a + a^2 (22 + 31/9 n_f)
+Z_MS^s pole coefficient (a^2/ep): 10*n_f/3  Larin QED: 10/3 n_f
+Z_GJ (a/ep), physical normalization (kappa x our-unit coefficient): 12  Larin: 12 C_F
+('NS1', 'A') bare Gram form factors, POLES ONLY [gamma^mu-type, p^mu pslash-type]: [[0, 1 - eta], [0, 0]]
+('NS1', 'V') bare Gram form factors, POLES ONLY [gamma^mu-type, p^mu pslash-type]: [[0, 1 - eta], [0, 0]]
+('NS2', 'A') bare Gram form factors, POLES ONLY [gamma^mu-type, p^mu pslash-type]: [[eta**2/2 - eta + 1/2, eta**2 - 6*eta + 17/4], [0, -2*eta**2 + 4*eta - 2]]
+('NS2', 'V') bare Gram form factors, POLES ONLY [gamma^mu-type, p^mu pslash-type]: [[eta**2/2 - eta + 1/2, eta**2 - 2*eta + 1/4], [0, -2*eta**2 + 4*eta - 2]]
+('NSf', 'A') bare Gram form factors, POLES ONLY [gamma^mu-type, p^mu pslash-type]: [[0, -11/3], [0, 0]]
+('NSf', 'V') bare Gram form factors, POLES ONLY [gamma^mu-type, p^mu pslash-type]: [[0, -1], [0, 0]]
+('PS', 'A') bare Gram form factors, POLES ONLY [gamma^mu-type, p^mu pslash-type]: [[0, -6], [0, 0]]

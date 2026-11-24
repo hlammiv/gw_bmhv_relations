@@ -1,0 +1,29 @@
+PASS (0) per-orientation L_tri = ray limit of the theory-B triangle (s = 1e-3)  1.8e-06
+PASS (0) sum of orientations = F5 L(w) = Csym eps[...]  Csym/(i/12pi^2) = 1.00000000+0.00000000j
+PASS (1) khat = 0 leg: colour-ordered WI of (4D + L) holds exactly in the limit, any w of the other legs (box quadrature order 12)  |defect|/|4D defect| = 2.0e-05; with w1 = 0.4 (bulk leg): 4.93 (anomaly)  [133s]
+PASS (2) 4D proper-time WI defect per ordering is local: eps(c.k) with momentum-independent c (quadrature-limited, box order 12)  fit residual 1.5e-05, c(set1) vs c(set2) 9.3e-06
+   ordering (1, 2, 3, 4): c * 32 pi^2 = [ 6.66667e-01+0.j -2.00000e-06+0.j -0.00000e+00+0.j]
+   ordering (1, 2, 4, 3): c * 32 pi^2 = [-6.66667e-01+0.j -4.00000e-06+0.j -0.00000e+00+0.j]
+PASS (3) simple G, equal widths: L_box(1/4,..) = 0 and L_tri(1/3,1/3,1/3) = 0 per ordering
+PASS (4) G-B merged contact terms cancel in the colour sum (independent of their assignment)
+   rho = inf: |G-anomaly f-part| = 5.267e-08, |d-part| = 2.4e-17
+   rho = 0.0: |G-anomaly f-part| = 5.267e-08, |d-part| = 2.7e-17
+   rho = 0.25: |G-anomaly f-part| = 1.178e-03, |d-part| = 2.4e-17
+   rho = 1.0: |G-anomaly f-part| = 2.870e-03, |d-part| = 1.9e-17
+   rho = 4.0: |G-anomaly f-part| = 3.280e-03, |d-part| = 1.7e-17
+PASS (4a) G-anomaly (A A B alpha) vanishes at rho = inf (G fields exactly 4D)  1.8e-05 of the rho = 1 value
+PASS (4a) G-anomaly (A A B alpha) vanishes at rho = 0 (B exactly 4D): endpoint difference is B ^ omega_3  1.8e-05 of the rho = 1 value
+   rho = 0.25: G-anomaly = [0.41025556 1.00000001 0.99999999] x (rho = 1 value); predicted 0.41025641
+   rho = 4.0: G-anomaly = [1.14285735 0.99999999 1.        ] x (rho = 1 value); predicted 1.14285714
+PASS (4a) G-anomaly(rho) local and proportional to w_B^(4) - w_B^(3) = rho/(rho+3) - rho/(rho+2)  rho = 1: c * 32 pi^2 = [ 1.333331e+00+0.j  1.000000e-06+0.j -0.000000e+00+0.j]
+   rho = 0.0: |B-anomaly (A A A beta) f-part| = 8.842e-08, d-part 9.5e-18
+PASS (4b) B-anomaly at order A A A beta vanishes at rho = 0  4.2e-06 of the rho = 1 value
+   rho = 1.0: |B-anomaly (A A A beta) f-part| = 2.128e-02, d-part 1.1e-17
+   rho = inf: |B-anomaly (A A A beta) f-part| = 8.514e-02, d-part 1.0e-17
+   mixed box local term (f-part, eps coefficient x 32 pi^2): rho=inf 12.000000+0.000000j, rho=0 -4.000000+0.000000j, rho=1 0.000000+0.000000j
+   rho = 0.25: tau_box = 0.9230769231 (3/(rho+3) = 0.9230769231), tau_tri = 2/(rho+2) = 0.8888888889
+   rho = 1.0: tau_box = 0.7500000000 (3/(rho+3) = 0.7500000000), tau_tri = 2/(rho+2) = 0.6666666667
+   rho = 4.0: tau_box = 0.4285714286 (3/(rho+3) = 0.4285714286), tau_tri = 2/(rho+2) = 0.3333333333
+PASS (4c) box local term moves along the segment with tau_box = 3/(rho+3); triangle tau_tri = 2/(rho+2)
+
+FAILURES: none

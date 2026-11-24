@@ -1,0 +1,11 @@
+n = 1: dim 81
+   all 28 chains, engine vs explicit matrices (max abs dev): 1.1e-16  OK
+n = 2: dim 685
+   all 28 chains, engine vs explicit matrices (max abs dev): 2.2e-16  OK
+n = 3: dim 1561
+   all 28 chains, engine vs explicit matrices (max abs dev): 8.9e-16  OK
+gauss_average vs direct lhat integration
+   n = 1: closed form -0.2004218890 vs quadrature -0.2004218890: 2.8e-17  OK
+   n = 2: closed form -0.6150358391 vs quadrature -0.6150358391: 1.1e-16  OK
+
+ALL OK

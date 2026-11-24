@@ -1,0 +1,38 @@
+==== two-loop conversion constants, exponential parametrisation, units a^2
+BMHV: BM one-loop counterterms (P_R kinetic term), MS-bar two-loop poles, and the non-symmetric two-loop finite
+counterterms needed by the Slavnov-Taylor identity:
+  zeta s c :  +kappa a^2 C_A S_2 int zeta s c,  kappa = xi*(37*xi + 243)/3456  (xi=1: 35/432 ; 2504.06080, 2610.38618: 35/432)
+  fermion  :  -K a^2 psibar i dbar P_R psi,  K[C_2S_2] = -(471*xi**2 - 92*xi - 16779)/43200  (xi=1: 41/108 ; KS/L 41/108)
+                                          K[C_AS_2] = (519*xi**2 + 712*xi - 16231)/86400  (xi=1: -25/144 ; KS/L -25/144)
+  gluon    :  longitudinal  -N_fin (pbar pbar) with N_fin[C_AS_2] = -(67*xi + 73)/1080 , N_fin[C_2S_2] = (5*xi + 17)/48
+              choice "long": purely longitudinal (Gbar dbar dbar Gbar);  choice "KS": Gbar box Gbar (adds N_fin to T)
+---- choice long
+  [CAS2]  z_G = z_xi = -(30*xi**2 - 337*xi - 747)/864     z_c = -(123*xi**2 - 674*xi - 3269)/1728  z_g = -(431*xi + 3269)/3456
+  [C2S2]  z_G = z_xi = -(167*xi - 245)/432                z_c = -(167*xi - 245)/432                z_g = (167*xi - 245)/864
+  [S2S2]  z_G = z_xi = -25/72                             z_c = -25/72                             z_g = 25/144
+  d z_g / d xi :  C_AS_2 -431/3456 ;  C_2S_2 167/864
+---- choice KS
+  [CAS2]  z_G = z_xi = -(150*xi**2 - 1417*xi - 3443)/4320 z_c = -(615*xi**2 - 2834*xi - 15761)/8640 z_g = -(1619*xi + 15761)/17280
+  [C2S2]  z_G = z_xi = -(61*xi - 199)/216                 z_c = -(61*xi - 199)/216                 z_g = (61*xi - 199)/432
+  [S2S2]  z_G = z_xi = -25/72                             z_c = -25/72                             z_g = 25/144
+  d z_g / d xi :  C_AS_2 -1619/17280 ;  C_2S_2 61/432
+---- z_psi^(2) (does not depend on the gluon choice)
+  fermion non-symmetric counterterm on the vertex (none on psibar psi):  z_psi = Delta_psibarpsi
+     [C2C2] -(121*xi**2 - 412*xi + 5651)/2880
+     [C2S2] -(2679*xi**2 + 1792*xi + 55129)/43200
+     [C2CA] -(591*xi**2 - 12762*xi - 66229)/17280
+     [CAS2] 0
+  KS form (on psibar psi, -K):  z_psi = Delta_psibarpsi - K  ->  [C2S2] -(552*xi**2 + 471*xi + 17977)/10800  [CAS2] -(519*xi**2 + 712*xi - 16231)/86400  (C_2^2, C_2C_A, C_A^2 need the C_2^2, C_2C_A, C_A^2 vertex: not computed)
+  zeta-form vs rho-form of the ghost counterterm: z_g + z_G/2 = Delta_cGc - Delta_cc is the same for both;
+  rho-form (-kappa rho~ s G) shifts z_c - z_G by -2 kappa: -(100*xi**2 + 243*xi - 1775)/1728
+  Landau gauge: Delta_cGc(0) = 0 , kappa(0) = 0 (antighost equation / Taylor)
+  z_g + z_G/2 = -(60*xi**2 - 243*xi + 1775)/3456  (C_A S_2, choice independent)
+==== three-loop beta (mu da/dmu = -2 a^2 (b0 + b1 a + b2 a^2)):
+  b2_B - b2_N = 2*b0*c1**2 - 2*b0*c2(xi) + 2*b1*c1 - 2*gG1*xi*Derivative(c2(xi), xi)
+  choice long: b2_B - b2_N = 835*C_2*S_2**2/648 + C_A**2*S_2*(1293*xi**2 + 3879*xi - 26002)/10368 - C_A*S_2*(501*C_2*xi**2 + 1503*C_2*xi - 5390*C_2 - 3931*S_2)/2592
+        xi-dependent part: -167*C_2*C_A*S_2*xi*(xi + 3)/864 + 431*C_A**2*S_2*xi*(xi + 3)/3456
+  choice KS: b2_B - b2_N = 341*C_2*S_2**2/324 + C_A**2*S_2*(4857*xi**2 + 14571*xi - 142858)/51840 - C_A*S_2*(1830*C_2*xi**2 + 5490*C_2*xi - 43780*C_2 - 20239*S_2)/12960
+        xi-dependent part: -61*C_2*C_A*S_2*xi*(xi + 3)/432 + 1619*C_A**2*S_2*xi*(xi + 3)/17280
+==== anomalous dimensions, all orders: gamma_B(a, xi) = gamma_N(a e^{2 z_g}, xi e^{z_xi}) + (1/2)(beta_a d_a + beta_xi d_xi) z
+  gamma^(3)_B - gamma^(3)_N = -2*b0*z2(xi) - b1*z1(xi) + 2*c1**2*gam1(xi) + 2*c1*xi*d1(xi)*Subs(Derivative(gam1(_xi_1), _xi_1), _xi_1, xi) + 4*c1*gam2(xi) - gG1*xi*Derivative(z2(xi), xi) - gG2*xi*Derivative(z1(xi), xi) + xi**2*d1(xi)**2*Subs(Derivative(gam1(_xi_1), (_xi_1, 2)), _xi_1, xi)/2 + xi*d1(xi)**2*Subs(Derivative(gam1(_xi_1), _xi_1), _xi_1, xi)/2 + xi*d1(xi)*Subs(Derivative(gam2(_xi_1), _xi_1), _xi_1, xi) + xi*d2(xi)*Subs(Derivative(gam1(_xi_1), _xi_1), _xi_1, xi) + 2*c2(xi)*gam1(xi)
+  (d1, d2: z_xi = z_G; c1, c2: z_g; z1, z2: the field constant; gG1, gG2: gamma_G^(1,2) of the B scheme)

@@ -1,0 +1,91 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref}
+\newcommand{\eps}{\epsilon}
+\newcommand{\tagP}{\textbf{[P]}}
+\newcommand{\tagS}{\textbf{[S]}}
+\newcommand{\tagC}{\textbf{[C]}}
+\sloppy
+\title{Track L6: the pure-gauge colours of the two-loop fermion--gluon vertex at nonzero gluon momentum, $\bar\psi(p)G(p)\psi(0)$, and the Slavnov--Taylor identity there (general $\xi$, BMHV and NDR)}
+\author{}\date{}
+\begin{document}\maketitle
+
+\noindent Tags: \tagP\ proved, \tagS\ computed by \texttt{calc/trackL6/} (\texttt{run\_all.sh}; FORM~4.3.1 + Forcer, one thread, small buffers, $<300$\,MB; whole chain about 10\,min from scratch, $\sim$2\,min with the FORM cache), \tagC\ argued or conjectured. Conventions, schemes, one-loop counterterms (BM 2004.14398, d-dim pure-YM counterterms, finite $\frac{5+\xi}6C_2\bar S_{\bar\psi\psi}$ and $-\frac\xi4C_AS_{\bar Rc\psi}$), $z_\psi^{(1)}=\frac{7+5\xi}6C_2$ and the definition of the remainder $\Delta^{(2)}=[F_{\rm B}-F_{\rm N}-\Delta^{(1)}F_{\rm N}^{(1)}]_{\rm fin}-\frac12(\Delta^{(1)})^2$ are those of \texttt{trackL\_twoloop\_conv.tex} and \texttt{trackL\_colour\_K.tex} (Track L4). Finite non-invariant counterterms in the KS/L form, $-K a^2\int\bar\psi i\bar\partial\!\!\!/P_R\psi - B a^2\int(\bar R s\psi+{\rm h.c.})$. Units $a^2\times$colour, ratios to the tree. Open item J9 (first part).
+
+\section{Results in brief}
+\begin{enumerate}
+\item \textbf{The vertex remainder at $\bar\psi(p)G(p)\psi(0)$ equals the zero-gluon-momentum one, in every pure-gauge colour, at every $\xi$ \tagS.} Writing the vertex as $A\gamma^\mu+B\,p^\mu p\!\!\!/ /p^2$ (equivalently transverse part $A$, longitudinal part $A+B$), the BMHV$-$NDR remainder after the one-loop conversion is local (no $L$, $\zeta_3$, $\zeta_2$), has no $p^\mu p\!\!\!/$ part, and
+\[
+\Delta_{\bar\psi G\psi}[C_2^2]=-\tfrac{127\xi^2+626\xi+14767}{2880},\quad
+\Delta_{\bar\psi G\psi}[C_2C_A]=\tfrac{30073+4545\xi-42\xi^2}{3456},\quad
+\Delta_{\bar\psi G\psi}[C_A^2]=-\tfrac{73\xi^2+994\xi+8853}{7680},
+\]
+identical to the $\bar\psi(p)G(0)\psi(p)$ values of E14. The transverse and the longitudinal parts give the same number. So one local counterterm $\propto\bar\psi\bar G\!\!\!/P_R\psi$ accounts for the vertex at nonzero gluon momentum; there is no separate transverse structure. With $\Delta_{\bar\psi\psi}$ this reproduces $K[C_2^2]$, $K[C_2C_A]$, $K[C_A^2]$ of E14 at all $\xi$ (now from a vertex with a hard gluon). Two codes: \texttt{calc/trackL6/} and the referee's independent \texttt{calc/refL6/} (own graph generator, routing, per-graph Forcer topologies, colour and hat moments) agree exactly on the kin-2 full functions $A$, $B$ at one and two loops in both schemes (20/20, including the $C_A^2$ transverse part), and on these remainders in all three colours.
+\item \textbf{NDR Slavnov--Taylor identity at two loops, full functions \tagS.} At $\bar\psi(p)G(p)\psi(0)$, $\bar c(p)c(p)$, $\bar R(-p)c(p)\psi(0)$ the renormalized (MS-bar) NDR functions satisfy
+\[
+(1+\Pi_c)\,(A+B)=(1+\Sigma)(1+R)\qquad\text{through }a^2,
+\]
+($\Pi_c$ ghost self-energy, $\Sigma$ fermion self-energy, $R$ the $\bar Rc\psi$ function, all as ratios to the tree), exactly, including $L$, $L^2$, $\zeta_3$, for $C_2^2$, $C_2C_A$, $C_A^2$ at symbolic $\xi$. At one loop it holds in both schemes (BMHV with BM's finite counterterms). Inputs: $A+B$, $\Sigma$ and $\Pi_c$ are two-code (trackL6, refL6). $R$ at $\bar R(-p)c(p)\psi(0)$ is two-code between trackL6 and \texttt{calc/refL4/rc.pkl}, but it is shared input to the two ST checks: refL6 used \texttt{refL4/rc.pkl} and did not recompute it.
+\item \textbf{BMHV Slavnov--Taylor identity at nonzero gluon momentum \tagS.} The two-loop violation is a pure constant (no $L$, $\zeta_3$, $\zeta_2$) and equals the E14 combination, colour by colour, at every $\xi$:
+\[
+K+B\,[C_2^2]=\tfrac{3\xi^2+519\xi+4558}{1440},\quad
+K+B\,[C_2C_A]=-\tfrac{891\xi^2+8973\xi+84136}{17280},\quad
+K+B\,[C_A^2]=\tfrac{-147\xi^2+1534\xi+8853}{7680}
+\]
+($\xi=1$: $\frac{127}{36}$, $-\frac{1175}{216}$, $\frac43$). So the finite counterterms $K$ and $B$ of E14, fixed at zero gluon (resp.\ zero ghost) momentum, restore this identity at $p_G\neq0$ as well. This is the invariant $K+B+n_{\bar cc}$ of E14 ($n_{\bar cc}=0$ here), read off from Green functions in a different kinematics. refL6 confirms this with its own vertex, $\Sigma$ and $\Pi_c$, and the same $R$ input as in item 2.
+\item \textbf{IR safety of $\psi(0)$ \tagS.} The two-loop vertex poles are identical in the two kinematics in both schemes and all colours (no IR pole from the zero-momentum fermion at any $\xi$), and the BMHV poles at $\xi=1$ equal the divergent counterterm of KS 2504.06080, Sec.~4.1, paragraph ``Fermion-Gauge Boson Vertex'' (SU(2), $C_A=2$ substituted): $C_2^2$: $-\frac1{2\eps^2}-\frac{17}{12\eps}$; $C_2C_A$: $-\frac4{\eps^2}+\frac{20}{9\eps}$; $C_A^2$: $-\frac{17}{2\eps^2}+\frac{67}{12\eps}$. (The equation number is not quoted because it was not confirmed.) refL6 checked this independently against the paper source, including the fermion self-energy poles. The $p^\mu p\!\!\!/$ structure has no pole.
+\item \textbf{Lesson from a bug \tagS.} An earlier run had one wrongly routed graph (see Sec.~\ref{sec:bug}). It produced a spurious $C_A^2$ pole $\propto(\xi-1)(\xi+3)(\xi+5)$, purely transverse. The Slavnov--Taylor identity was blind to it (it sees only $A+B$); the kinematics independence of the poles caught it. \texttt{check\_routing.py} now checks the loop-momentum rank of all 138 graphs; this is a necessary condition only. What protects kin 2 is the second code (refL6), which agrees exactly.
+\end{enumerate}
+
+\section{Method \tagS}
+\paragraph{Generator.} \texttt{gen.py}: brute-force Wick contraction of the vertex legs, classification by graph isomorphism, weights $(\#\text{pairings})/(\prod n!\prod\text{leg symmetry})$, 1PI and connectedness tested on the graph, no closed fermion loop (pure-gauge colours). Nothing is imported from \texttt{calc/trackL*}, \texttt{calc/refL*}. Graph counts (\texttt{count.out}): vertex 2 (one loop), 28 (two loops), 12 (one loop with one one-loop counterterm) in each kinematics; fermion and ghost self-energies 1, 5, 4; $\bar Rc\psi$ 1, 10, 6. Peskin rules; colour by explicit SU($N$), $N=2..5$, exact over-determined fit to $\{C_2^2,C_2C_A,C_A^2\}$. BMHV: barred $\gamma^\mu P_R$ fermion vertices (open line with 4-dim algebra and barred momenta), d-dim Yang--Mills; hat parts of the loop momenta through the conditional hat-moment table \texttt{hatmom.h} (copy of \texttt{calc/refL5}, checked by \texttt{hatmom\_check.py}). Projectors $P_1=\frac14{\rm tr}[\gamma_\mu\cdot]$ (barred in BMHV), $P_2=\frac14{\rm tr}[p\!\!\!/\,p_\mu\cdot]/p^2$, solved for $A$, $B$ with $1/(d-1)$ in NDR and $1/3$ in BMHV.
+\paragraph{Kinematics.} Kin 1: $\bar\psi(p)G(0)\psi(p)$, $\bar R(-p)c(0)\psi(p)$. Kin 2: $\bar\psi(p)G(p)\psi(0)$, $\bar R(-p)c(p)\psi(0)$. Both are massless propagator integrals for Forcer.
+\paragraph{Validation (\texttt{analysis.out}, 88 checks, all pass).}
+\begin{enumerate}
+\item Kin 1 full functions (all orders in $L$, $\zeta_3$, with the poles) of the vertex ($A$ and $B$) and the fermion self-energy, both schemes, all three colours, symbolic $\xi$: identical to \texttt{calc/trackL4/fvertex4.pkl}. $\bar Rc\psi$ in both kinematics and both schemes identical to \texttt{calc/refL4/rc.pkl}. These are independent codes; they test rules, weights, colour and the BMHV treatment of the new generator.
+\item One loop: NDR self-energy, BMHV$-$NDR $=z_\psi$ on $A[C_2]$ and zero on $A[C_A]$, $B$ in both kinematics; $\bar Rc\psi$ difference $\frac\xi4C_A$.
+\item Poles kinematics independent (item 4 above); KS ``Fermion-Gauge Boson Vertex'' divergent counterterm ($C_A=2$) at $\xi=1$ in kin 2.
+\item NDR Slavnov--Taylor identity through two loops with full functions (item 2). This is a strong test of the kin-2 longitudinal vertex, ghost self-energy and kin-2 $\bar Rc\psi$, including signs of ghost graphs.
+\end{enumerate}
+\paragraph{Second code (referee, \texttt{calc/refL6/}, \texttt{analysis.out}: 101 checks, all pass).} Independent of \texttt{calc/trackL*}: graphs from half-edge matchings de-duplicated by isomorphism with $1/|{\rm Aut}|$ weights; routing by spanning tree plus linear solve, with conservation and rank asserted per graph; each graph its own Forcer topology; colour from explicit SU($N$), $N=2..6$; hat moments from its own derivation (to degree 7, checked analytically and by Monte Carlo). It reproduces exactly: the kin-2 full functions of this code (20/20), the kin-1 functions of \texttt{trackL4/fvertex4.pkl} (26/26), the remainders, the NDR ST identity, the BMHV violation $K+B$ (with $R$ from \texttt{refL4/rc.pkl}, not recomputed), and the poles. The $S_2$ colours at kin 2 are two-code from Track L5 (E11).
+
+\paragraph{NDR $Z$-factor checks \tagS\ (\texttt{calc/refL6/zcheck.py}, \texttt{zcheck.out}).} The referee ran these on its own functions (identical to ours) in both kinematics, with the same result. The MS-bar vertex factor at two loops is $Z_{1F}^{(2)}=C_2^2\big[\frac{\xi^2}{2\eps^2}+\frac3{4\eps}\big]+C_2C_A\big[\frac{\xi(\xi+3)}{2\eps^2}-\frac{\xi^2+8\xi+25}{8\eps}\big]+C_A^2\big[\frac{3\xi^2+12\xi+53}{32\eps^2}-\frac{6\xi^2+33\xi+95}{96\eps}\big]$. The $C_2$ colours of $Z_{1F}/Z_2$ vanish at all $\xi$, as $Z_{1F}/Z_2=\tilde Z_1/\tilde Z_3$ requires. At $\xi=0$, $Z_{1F}=Z_2/\tilde Z_3$ holds exactly in all colours (Taylor: $\tilde Z_1=1$). The implied two-loop $\tilde Z_1$ is $C_A^2\big[\frac{\xi(2\xi+3)}{8\eps^2}-\frac{\xi(\xi+5)}{16\eps}\big]$ (at one loop $-\frac{\xi}{2\eps}C_A$). It was not compared with the literature (no Larin--Vermaseren or Chetyrkin paper is in \texttt{papers/}): these are consistency identities, not a check against a printed table.
+
+\section{Remainders at $\bar\psi(p)G(p)\psi(0)$ \tagS}
+Compositions: $C_2^2$ and $C_2C_A$ carry $z_\psi^{(1)}F^{(1)}_{\rm N}[C_2]$ resp.\ $z_\psi^{(1)}F^{(1)}_{\rm N}[C_A]$ (both on $A$ and $B$; at kin 2 $F^{(1)}_{\rm N}$ has $B[C_2]=2$, $B[C_A]=\frac{\xi^2+4\xi-9}4$), and $C_2^2$ also $\frac12(z_\psi^{(1)})^2$. $C_A^2$ has no composition (no $C_A$ in $z^{(1)}$ for these colours). After that:
+\begin{center}\begin{tabular}{llll}\toprule
+ & $\Delta[A]$ (transverse) & $\Delta[B]$ & BMHV$-$NDR pole of $A$\\\midrule
+$C_2^2$ & $-\frac{127\xi^2+626\xi+14767}{2880}$ & 0 & $\frac{\xi(\xi-9)}{12\eps}$\\
+$C_2C_A$ & $\frac{30073+4545\xi-42\xi^2}{3456}$ & 0 & $-\frac{51\xi^2+147\xi+706}{288\eps}$\\
+$C_A^2$ & $-\frac{73\xi^2+994\xi+8853}{7680}$ & 0 & 0\\\bottomrule
+\end{tabular}\end{center}
+All entries are the kin-1 (E14) entries. The poles are the non-symmetric singular counterterms (MS-bar subtracted, as KS). For $C_A^2$ the BMHV and NDR vertices have identical poles, logarithms and $p^\mu p\!\!\!/$ part; they differ only by the constant in the table.
+
+\paragraph{What this does and does not fix \tagC.} By power counting the finite counterterm of the vertex is a momentum-independent coefficient of $\bar\psi\bar G\!\!\!/P_R\psi$ (evanescent structures need $\hat p\neq0$ external, not used here). The result therefore tests locality (and IR safety) rather than adding a new number; that it holds separately for the transverse part is the new statement. It does not separate $n_V$ from $n_{\rm kin}$: that split is a convention (E12), and the conversion fixes only $K=n_V-n_{\rm kin}$ for a given ghost-sector placement. The vertex value $\Delta_{\bar\psi G\psi}$ itself, now fixed at a hard gluon, is what enters the vertex-convention $z_\psi$ of E12.
+
+\section{Slavnov--Taylor identity at $p_G\neq0$}
+\paragraph{Form \tagC.} Contracting the vertex with the gluon momentum, the identity of the BRST-extended action at $\bar\psi(p)G(p)\psi(0)$ relates $p_\mu\Gamma^\mu$ to the ghost two-point function at $p$, the fermion self-energy at $p$ and $\bar R c\psi$ at $c(p)\psi(0)$; the self-energy at the zero-momentum leg drops out ($\Sigma(0)=0$, massless). In ratios to the tree, $p_\mu\Gamma^\mu\to(A+B)p\!\!\!/$, so
+\[
+(1+\Pi_c)(A+B)=(1+\Sigma)(1+R).
+\]
+In NDR this must hold with MS-bar functions (anticommuting $\gamma_5$, no anomaly in these colours); it does, exactly \tagS. That is the check of the form and of the normalizations.
+\paragraph{BMHV \tagS.} With BM's one-loop counterterms the identity holds at one loop and fails at two loops by a constant. Adding $-K$ to $\Sigma$ and $-B$ to $R$ (the E14 counterterms) restores it iff the violation equals $K+B$, which it does for all three colours at every $\xi$ (item 3). $\Pi_c$ is pure Yang--Mills (computed once, NDR = BMHV). The identity checks only $A+B$, so it says nothing about the transverse part; that part is tested by Sec.~3.
+
+\section{The routing bug and the guard}\label{sec:bug}
+In the run before this one, the generator's momentum router returned, for one kin-2 graph (external gluon on a three-gluon vertex, joined by two lines to a four-gluon vertex, $\{3,4,F^2\}$), an assignment in which both loops carried $k_1$ (rank 1 in the loop momenta). Momentum conservation held, so nothing failed locally. The effect was a $C_A^2$ shift $\mp\frac{3(\xi-1)}{32}\big[(\xi+3)(\xi+5)/\eps+\dots\big]$ in $A$ and $B$ with opposite signs, i.e.\ purely transverse. It looked like an IR divergence from $\psi(0)$ in non-Feynman gauges. In fact $\psi(0)$ is IR safe here. The corrected router gives the graph with $k_1$ and $k_2$, the spurious pole disappears, and all checks pass. \texttt{check\_routing.py} now asserts that the internal momenta of every graph of every run have rank equal to the number of loops and to the cycle rank of the graph (138 graphs, all pass). Kin 1 was unaffected (its full functions agree with Track L4 before and after).
+
+\section{Not done, with cost estimates}
+\begin{enumerate}
+\item \textbf{$\bar Rc\psi$ (and $\bar\psi\psi$, $\bar\psi G\psi$) at $\hat p\neq0$.} Needs the external momentum in the hat subspace: the hat-moment table must be extended from two to three vectors ($W_3$ Wishart moments, conditional on the full Gram matrix) and the results expanded to $O(\hat p^2/p^2)$, with projectors onto the evanescent structures ($\hat p\!\!\!/$, $\hat p^2$, $\gamma^{\hat\mu}$). Coding about one day; runs minutes (as the kin-1/2 runs). Value: for $\bar Rc\psi$ (dimensionless, no local momentum structure) it is a locality test only; for $\bar\psi\psi$ and $\bar\psi G\psi$ it would fix the two-loop \emph{evanescent} singular counterterms ($\bar\psi i\hat\partial\!\!\!/\psi$-type, $\bar\psi\hat G\!\!\!/\psi$-type), which matter first at three loops.
+\item \textbf{Vertex with all three momenta nonzero.} Two-scale two-loop vertex integrals (off-shell masters of Usyukina--Davydychev / Davydychev--Osland--Tarasov type, or IBP with a vertex family) with BMHV tensor reduction. Weeks of work. Not needed for counterterms: the two IR-safe single-scale kinematics already fix and test the momentum-independent counterterm.
+\item \textbf{Three loops.} Forcer handles three-loop propagator integrals, but the vertex at general $\xi$ with BMHV hat moments for three loop momenta ($W_3$ table in a $3\times3$ Gram matrix) is $O(10^3)$ graphs per scheme; expect many hours and probably more than the 2\,GB limit at symbolic $\xi$. Not attempted.
+\item \textbf{Scalars, Yukawas, reducible representations:} not touched.
+\end{enumerate}
+
+\section{What a referee should attack}
+\begin{enumerate}
+\item (Answered by the referee.) Kin 2 was single-code. The independent code \texttt{calc/refL6/} now reproduces the kin-2 full functions exactly in all three colours, including the $C_A^2$ transverse part where the bug lived. The one input still shared between the two ST checks is $R$ at $c(p)\psi(0)$: it is two-code (trackL6, refL4), but refL6 did not recompute it.
+\item The form of the ST identity at $\psi(0)$ (dropping $\Sigma(0)$, the absence of other terms, the normalization of $R$); it is supported by the exact NDR check, not derived here in detail.
+\item The routing guard: \texttt{check\_routing.py} tests only the rank. That is a necessary condition, not a guard against every routing error (the referee rates it unverified as a guard). What now protects kin 2 is the second code, which routes each graph independently.
+\end{enumerate}
+\end{document}

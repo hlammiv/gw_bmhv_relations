@@ -1,0 +1,295 @@
+\documentclass[11pt]{article}
+\sloppy
+\usepackage{amsmath,amssymb,amsthm,slashed,geometry,hyperref,booktabs,array,enumitem}
+\geometry{margin=1in}
+\newcommand{\gf}{\gamma_5}
+\newcommand{\sla}[1]{\slashed{#1}}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\Dov}{D_{\rm ov}}
+\newcommand{\kh}{\hat k}
+\newcommand{\st}[1]{\textsf{[#1]}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\title{Track R1: an $R$-locality hierarchy of Ginsparg--Wilson relations,\\ and where BMHV sits in it}
+\date{2026-11-23 (revised after referee report \texttt{referee\_report\_locality.md}, same day)}
+\begin{document}\sloppy
+\maketitle
+
+\noindent\textbf{Tags.} \st{P} proved here (elementary unless stated). \st{S} computed by a script in \texttt{calc/trackR1/} (\texttt{run\_all.sh}; each script asserts and exits non-zero on failure; outputs \texttt{*.out}). \st{C} argued, not proved. \st{M} from memory, not checked against a source. \st{L} read in the literature survey \texttt{notes/lit\_R\_locality.md} (which quotes TeX sources with line numbers). Project entries are cited by their \texttt{notes/results\_index.md} labels (A1, B2, D8, H1, \dots).
+
+\noindent\textbf{Conventions.} Euclidean, hermitian $\gamma_\mu$, lattice units $a=1$ unless $a$ is shown. The GW relation is $\{\gf,D\}=D\gf RD$ with $[R,\gf]=0$, and the tautological solution is $R=\gf\{\gf,D^{-1}\}$ (A2). With this normalisation the overlap $\Dov=1+\gf\,{\rm sign}(H_W)$ has $R=1$ ($=a$), Wilson has $R_W=2W/(v^2+W^2)\to1$ at $p=0$, BMHV has $R=-2i\hat{\sla p}/p^2$ (A1, B2). (Track G2 uses $\{\gf,D\}=2D\gf RD$, so its $R$ is half of ours.)
+
+\section*{Summary}
+\begin{enumerate}[leftmargin=1.3em]
+\item \textbf{The object that is classified.} Not a regulator, and not the free $R$. A class is assigned to a pair (operator, packaging) through the gauged kernel $R_A$, with bounds uniform over a stated set of gauge fields. Both qualifiers are forced. Track E's classification of regulators by $R$ was withdrawn (H5) because it mixed the packagings P1 and P2 (B2). And the free $R$ can sit in a better class than $R_A$ does. Free Wilson has a summable power-law $R$, while its $R_A$ is singular at $O(g)$, has a non-summable $|x|^{-(d-1)}$ tail in a smooth $Q=0$ background, and does not decay in a $Q=1$ background (item 3). Six classes are defined in Sec.~\ref{sec:classes}: C0 contact, C1 exponential, C2 stretched-exponential, C3$(\alpha,k)$ power law with exponent $\alpha$ and prefactor $a^k$, C4 evanescent, C5 unrestricted. C4 is a \emph{support} condition (vanishing on the physical subspace), not a decay rate, so it is a second axis and not a link in the chain C0 $\subset\dots\subset$ C3.
+\item \textbf{Computed decays (free)} \st{S}.
+\begin{itemize}[nosep]
+\item Overlap: $R=1$ to $4\times10^{-14}$, so C0. $\Dov$ itself is C1, with rate $0.732$ per lattice unit (2D, $M=1$).
+\item Wilson: a local core plus a power tail. The core is $R_W(0)=0.7698$ (2D) and $0.4694$ (4D), with $\sum_nR_W(n)=1$. The tail is the continuum Fourier transform of $-\sum_{\mu<\nu}p_\mu^2p_\nu^2/(2p^2)$:
+\[
+R_W(n)\simeq\frac{3\cos4\theta}{2\pi|n|^4}\ (2D),\qquad R_W(n)\simeq\frac{12\,(2\sum_\mu n_\mu^4/|n|^4-1)}{\pi^2|n|^6}\ (4D).
+\]
+The 2D tail is checked on $L=1024$ (ratio to the two-term tail $1.0001$ at $|n|=64$; referee, one-term tail: $n^4R=0.4798$ at $n=64$ against $3/2\pi=0.4775$). The 4D formula is derived analytically twice (here, and by the referee from $\partial^4$ of $1/4\pi^2x^2$). On the 4D lattices reached ($L\le64$) the data at $|n|\le16$ are \emph{not} in the asymptotic regime: the $|n|^{-8}$ term and torus images are large (referee, $L=48$: $n^6R=3.26,1.90,1.54$ at $n=8,12,16$ against $1.216$), so the 4D lattice data only show the approach to the formula. So free Wilson is C3$(d+2,3)$: summable, and suppressed by $(a/|x|)^{d+2}$ relative to its contact term.
+\item D8 cut-out (Gevrey) Wilson term: C2. The local power exponent grows ($3.8\to8.5$, $1.5\to13$) and the local exponential rate falls ($0.33\to0.09$, $0.13\to0.07$) over $8\le n\le128$.
+\item A7: $R=c\,\hat{\sla\partial}/\mu^2$ is C0 and evanescent. Its $D'$ is exponential per mode with rate $M_1\simeq\rho m^3\ll m$, so it is not uniformly local.
+\item BMHV in $d$ dimensions:
+\[
+R(x)=\frac{\Gamma(d/2)}{\pi^{d/2}}\,\frac{\hat{\sla x}}{|x|^d}.
+\]
+This has no scale and no $a$-suppression, and it decays as $|x|^{-(d-1)}$, so it is not integrable: $R(p)\sim1/|p|$ is unbounded. That puts it in C3$(d-1,0)$, a worse decay class than free Wilson. It vanishes identically on the slice $\hat x=0$ and integrates to zero against every test function of $\bar x$, so it is C4.
+\item BMHV per mode: $R(\bar x;\kh)=-2i\hat{\sla k}\,\mu K_1(\mu r)/(4\pi^2r)$, with rate $\mu=|\kh|$ and $\|R\|_{L^1}=2/\mu$. Summing over modes reproduces the $d=5$ kernel to $10^{-10}$.
+\end{itemize}
+\item \textbf{Gauged $R_A$.}
+\begin{itemize}[nosep]
+\item Wilson \st{S} (two codes): $R_1(p',p)\sim c\,a/|p'|$ as $p'\to0$ in 2D and 4D. The coefficient $c$ is $O(1)$ but depends on the polarization of the vertex relative to $p'$: in 2D lattice units $t|R_1(te_1,p)|=0.378$ (polarization $\parallel p'$) and $0.867$ ($\perp$) at $p=(0.7,0.3)$, $0.299$ and $0.850$ at $p=(1.2,-0.4)$ (referee). In position space this is a tail $|x'|^{-(d-1)}$.
+\item Wilson, non-perturbative (2D, antiperiodic). The free tail is $|R(24e)|\,24^4=0.485$. In a smooth $Q=0$ dipole of \emph{fixed} size, $|R_A(ne_1,0)|$ decays as $|n|^{-1}=|n|^{-(d-1)}$, with $n|R_A|=0.0181$--$0.0190$ for $8\le n\le16$ ($L=96$), $8\le n\le32$ ($L=192$) and $0.0186$--$0.0194$ for $8\le n\le64$ ($L=384$), converged in $L$ and with the same shape at half the flux, about $10^3$ times the free value at $n=32$ (\texttt{r5}; the referee's \texttt{ref2}, another dipole and other boundary conditions, also finds a slow power decay). This is the $O(g)$ tail, so gauged Wilson over smooth $Q=0$ fields is C3$(d-1,1)$. (The first version reported a plateau; that came from a dipole whose size scaled with $L$.) In $Q=1$ backgrounds the near-zero real mode ($|\lambda|=3.4\times10^{-4}$, $9.3\times10^{-3}$) makes $R_A$ spread over the lattice, and $\|R_A\|\gtrsim1/|\lambda_{\min}|$ is unbounded over all fields; only in this uniform sense is gauged Wilson C5.
+\item BMHV: the per-mode $R_A$ is exact to all orders for 4D gauge fields \st{P},
+\[
+R_A(\kh)=-2i\hat{\sla k}\,\big(-\bar{\sla D}_A^2+\kh^2\big)^{-1}.
+\]
+Its decay rate is $\ge\ln(1+\mu/2d)$ uniformly in \emph{all} gauge fields (Combes--Thomas, Prop.~\ref{prop:CT}) \st{P}. On the lattice the fitted rate is $0.41$--$0.46$ ($\mu=0.4$), $0.216$--$0.251$ ($0.2$) and $0.112$--$0.138$ ($0.1$) over five backgrounds including $Q=1$ and noise \st{S}. At $O(g)$, $R_1$ is bounded at fixed $\kh$ ($\max|R_1|\approx1.1$--$1.2/\mu^2$) and vanishes identically at $\kh=0$ \st{S}. So the per-mode BMHV kernel is uniformly local in the gauge field and non-uniform only in $\kh$, as the gap closes. Gauging does not degrade it, because 4D gauge fields conserve $\kh$. Gauging does degrade Wilson's.
+\end{itemize}
+\item \textbf{What survives in which class} (Sec.~\ref{sec:props}).
+\begin{itemize}[nosep]
+\item Exact Lüscher symmetry: every class, C5 included (algebra).
+\item Integer index: a property of the chirally symmetric part $S_\chi=D^{-1}-R/2$, not of $R$ (known: Chiu 9912005, Chiu--Zenkin 9806019 \st{L}). In the Chiu family all seven test classes give index $-1$ at $Q=1$ \st{S}. The tautological $R$ gives index $0$ identically (one line; in substance Chiu--Zenkin). $|{\rm index}|=|Q|$ needs $S_\chi$ to be local, uniformly over admissible fields.
+\item Absence of an additive mass: a \emph{bound} $\|R_A\|\le B$, uniform in $A$ and independent of $g$, is what is used, not decay (Prop.~\ref{prop:mass}) \st{P}. Further assumptions: $D_A$ invertible on the support of the measure (IR regulator or $Q=0$), continuity of the 1PI two-point function at $p=0$; non-perturbatively the conclusion is only ``$m=0$ or $|m|\ge2/B\sim1/a$''. It is the gauge average of the tautology A2. A one-loop mass $m_1$ appears as a $2m_1/p^2$ term in the effective $R$; the perturbative criterion is $R_{\rm eff}^{(g^2)}=o(1/p^2)$, not boundedness (log terms). Uniform summability (C0--C3 with $\alpha>d$, uniform in $A$) is sufficient. This corrects the unargued statement of Chiu 9910029 (l.581--584) that locality of $R$ is \emph{necessary}.
+\item Correct free continuum limit: $R(p)$ bounded near $0$ \st{S}. $\|D'-\Dov\|/|p|\to0$ for C0--C3$_s$; it tends to $1/\sqrt{17}=0.2425$ (operator norm, analytic; $4/17=0.235$ is the largest matrix element, which \texttt{r4} printed) for $R\sim1/(2|p|)$ and to $1.00$ for $R\sim1/(4p^2)$.
+\item Jacobian density local and $=-F/2\pi$ in the continuum limit: C0--C3$_s$ converge (deviation falls by 4--9 for $w=1.5\to4.5$); C3$_u$ stalls, C5$'$ grows \st{S}.
+\item Symmetric-only counterterms: C1 \st{L} (Hasenfratz; Reisz--Rothe, who also need analyticity at zero momentum); C2 kernels analytic at $p=0$ (cut-outs) \st{C}; generic Gevrey and C3$_s$ open.
+\end{itemize}
+\item \textbf{Nielsen--Ninomiya question.} Yes, classes strictly weaker than C1 admit new doubler-free operators that are protected. The Chiu family with a Gevrey or summable power-law $R'$ is exactly GW and has no additive mass, and in the Gevrey case $D'$ is exactly chiral near $p=0$, which is impossible in C1 by D8(A). But every such operator is an overlap plus a contact term in the propagator, $D'^{-1}=\Dov^{-1}+(R'-1)/2$. Weakening $R$ only changes the $R$ half of the split $D^{-1}=S_\chi+R/2$, and $S_\chi$ carries the poles, the index and the Nielsen--Ninomiya constraint. No new evasion arises. This is known in substance (Chiu 9912005, D8(D)) \st{L}; the referee finds $s_{\min}(1+X\Dov)\ge0.78$ in all runs, so the map is safe in the backgrounds tested.
+\item \textbf{BMHV in the hierarchy, and H1.} On the decay axis BMHV is C3$(d-1,0)$, a class that would be fatal by item 4 (unbounded $R$, wrong continuum limit) were it not also C4. Per mode it is C1, uniform in $A$, with rate $|\kh|\to0$. The precise H1 statement (Sec.~\ref{sec:H1}): \emph{the GW term of every Ward identity is the insertion of the local operator $\bar\psi\{\gf,D\}\psi$. With C0 $R$ it is a contact term. With C4 $R$ it is the insertion of a local evanescent operator. By Bonneau's identities that insertion equals local 4D insertions with calculable, generally nonzero coefficients: the finite BMHV counterterms. At one loop these coefficients are the $m^0$ coefficient of the C0 (CKS) Jacobian, B7.} The locality of those insertions comes from evanescence and power counting (Bonneau \st{L}; that power counting gives locality beyond one loop is \st{C}), not from any decay of $R$; $R$ itself is non-local. So H1 is the C4 entry, provided ``evanescent $R$'' is read as ``$R$ in C4, and per-mode C1 uniformly in the field''. It is \emph{not} a statement that the insertion is a contact term; that is the C0 entry.
+\end{enumerate}
+\noindent\textbf{Known vs new} (against \texttt{notes/lit\_R\_locality.md} and the referee's INSPIRE searches). Known: the binary local/non-local picture; that Wilson has a non-local $R$ (HLN, Bietenholz); that the index is unchanged by any change of $R$, and the split $S_\chi+R/2$ (Chiu 9912005, Chiu--Zenkin 9806019); that pole stability is set by $D_c$ (Chiu--Wang--Zenkin); that mass protection with a local $R$ goes through a contact term (Hasenfratz); Bonneau's identities; Combes--Thomas; inverse-closedness of decay algebras (Jaffard, Gröchenig--Leinert). The BMHV kernels are textbook Fourier transforms (the massive 4D propagator per mode). Chiu 9910029 l.581--584 asserts that locality of $R$ is necessary for the absence of an additive mass; D9 below says boundedness suffices. Not found in print, and new here only as organisation:
+\begin{itemize}[nosep]
+\item the graded classes with the gauged-$R_A$ uniformity requirement;
+\item the explicit tails of the Wilson $R$, and the $O(a)/|p'|$ singularity of its $R_A$, which is C3$(d-1,1)$ over smooth fields;
+\item the boundedness criterion for the additive mass (the averaged form of A2);
+\item the uniform per-mode Combes--Thomas bound for BMHV;
+\item the placement of BMHV as C3$(d-1,0)\cap{}$C4, and the contrast with Wilson under gauging.
+\end{itemize}
+Every item is elementary, and some may be folklore.
+
+\section{What is classified}\label{sec:what}
+\paragraph{Packaging.} $R=\gf\{\gf,S\}$ depends on which operator is inverted (B2, trackE.tex §dictionary). P1 is the kinetic operator of each field or mode as it stands. P2 is the ratio operator left after integrating out the regulator fields. Under P2 every PV-type regulator has a contact $R$: PV $2/M$, each BMHV mode $2/m$, the overlap $a$. Track E withdrew its classification of regulators because it compared P1 for BMHV with P2 for PV (H5). Here every entry carries its packaging. The default is P1 for BMHV and Wilson (for Wilson P1 $=$ P2), and P2 entries are listed separately.
+\paragraph{Gauge-field uniformity.} For a family $D_A$, $R_A=\gf\{\gf,D_A^{-1}\}$, or any field-dependent $R_A$ with which $D_A$ obeys GW, is a functional of $A$. A class bound must hold uniformly over a stated set $\mathcal A$: all fields, admissible fields (Lüscher, HJL), or 4D backgrounds (for BMHV). The free kernel is not enough (Sec.~\ref{sec:gauged}).
+
+\section{The classes}\label{sec:classes}
+\begin{defn}\label{def:classes} Let $\mathcal A$ be a set of gauge fields and $R_A(x,y)$ a kernel, $A\in\mathcal A$. Constants $C,\rho,c,\beta$ do not depend on $A$.
+\begin{description}[nosep,leftmargin=1.6em]
+\item[C0 (contact / ultralocal):] $R_A(x,y)=0$ for $|x-y|>r_0$. Subclass C0$_c$: $R$ a field-independent constant (overlap; PV and BMHV modes in P2).
+\item[C1 (exponential):] $|R_A(x,y)|\le Ce^{-|x-y|/\rho}$, together with the link derivatives (Lüscher's form).
+\item[C2 (stretched-exponential / Gevrey):] $|R_A(x,y)|\le Ce^{-c|x-y|^\beta}$, $0<\beta<1$ (faster than every power, slower than every exponential). Free kernels: Gevrey order $s=1/\beta$ in momentum space.
+\item[C3$(\alpha,k)$ (power law):] $|R_A(x,y)|\le C\,a^k|x-y|^{-\alpha}$ outside a core. C3$_s$ (summable): $\alpha>d$, so $\sup_x\sum_y|R_A(x,y)|<\infty$ and $R_A$ is a bounded operator. C3$_u$ ($\alpha\le d$): $R(p)$ may be unbounded at $p\to0$.
+\item[C4 (evanescent):] in a regularization with a physical subspace (DR: $\kh=0$, i.e.\ 4D external momenta, or $\hat x$-independent test functions), $P_{\rm phys}R_AP_{\rm phys}=0$ for $A\in\mathcal A_{\rm phys}$ (4D gauge fields), while $R_A\neq0$. This is a support condition and is combined with a decay class.
+\item[C5 (unrestricted):] no condition. Every invertible $D$ is GW with $R=\gf\{\gf,D^{-1}\}$ (A2).
+\end{description}
+On the decay axis C0 $\subset$ C1 $\subset$ C2 $\subset$ C3$_s\subset$ C5. C4 is orthogonal to it.
+\end{defn}
+For each class the class of $D$ must be given separately. The GW relation alone links them only through $D^{-1}=S_\chi+R/2$, $\{\gf,S_\chi\}=0$ (Prop.~\ref{prop:split}). Examples where they differ: A7 ($R$ C0, $D'$ non-uniform per mode); free Wilson ($D$ C0, $R$ C3$(d+2,3)$). In the Chiu family $D'=\Dov(1+X\Dov)^{-1}$, $X=(R'-1)/2$, $D'$ inherits the class of $R'$ only if that class is an inverse-closed algebra and $\|(1+X\Dov)^{-1}\|$ is bounded uniformly in $A$. Inverse-closedness holds for C1 (with a smaller rate; Combes--Thomas, Demko--Moss--Smith), for C2 (Gröchenig--Leinert, subexponential weights) and for C3$_s$ (Jaffard, $|x|^{-\alpha}$ with $\alpha>d$) \st{M}; it fails for C3$_u$, which is not an algebra. The uniform bound on $(1+X\Dov)^{-1}$ is observed ($s_{\min}\ge0.78$, referee) but not proved for general fields.
+
+\section{Computed decays of the free $R$}\label{sec:free}
+\st{S} \texttt{r1\_free\_decay.py}, \texttt{r2\_bmhv\_and\_Og.py}.
+\begin{center}\footnotesize
+\begin{tabular}{@{}>{\raggedright}p{2.4cm}>{\raggedright}p{4.4cm}>{\raggedright}p{2.2cm}>{\raggedright\arraybackslash}p{5.0cm}@{}}
+\toprule
+operator & free $R$ (position space) & class of $R$ & class of $D$; remark\\
+\midrule
+overlap & $R=1\cdot\delta$ (dev.\ $4\times10^{-14}$) & C0$_c$ & C1, rate $0.732$ (2D, $M=1$)\\
+Wilson & core $R(0)=0.7698$ (2D), $0.4694$ (4D); tail $\frac{3\cos4\theta}{2\pi|n|^4}$ (2D), $\frac{12(2\sum n_\mu^4/|n|^4-1)}{\pi^2|n|^6}$ (4D) & C3$(d+2,3)$, summable & C0. The tail is the FT of $-\sum_{\mu<\nu}p_\mu^2p_\nu^2/2p^2$ (B2); with the $|n|^{-(d+4)}$ term the 2D ratio is $1.0001$ at $|n|=64$; 4D lattice data pre-asymptotic at $|n|\le16$\\
+cut-out Wilson (D8) & vanishes for $\hat p^2\le0.5$; local power $3.8\to8.5$, local rate $0.33\to0.09$ ($8\le n\le128$) & C2 & C2 (D8(B))\\
+A7, $R=c\hat{\sla\partial}/\mu^2$ & polynomial in $\kh$ & C0 $\cap$ C4 & per mode C1 with rate $M_1\simeq\rho m^3$ ($M_1M_2=m^2$ to $10^{-12}$); not uniform\\
+BMHV, $d$-dim & $\frac{\Gamma(d/2)}{\pi^{d/2}}\frac{\hat{\sla x}}{|x|^d}$; zero on $\hat x=0$ & C3$(d-1,0)\cap$C4 & $D=i\sla\partial$, C0\\
+BMHV, mode $\kh$ & $-2i\hat{\sla k}\frac{\mu K_1(\mu r)}{4\pi^2r}$, $\|R\|_1=2/\mu$ & C1, rate $\mu$ (non-uniform in $\kh$) & C0; P2: $R=2/m$, C0$_c$ with unbounded coefficient\\
+\bottomrule
+\end{tabular}
+\end{center}
+Remarks. (i) The analytic small-$p$ form of the Wilson $R$ (B2) fixes the tail completely: $R_W=1+t^2P_4/p^2+t^4P_8/p^4+\dots$ at $p=tn$, and the Fourier transform of a degree-$2j$ non-polynomial homogeneous term decays as $|x|^{-(d+2j)}$. The direction dependence ($\cos4\theta$ in 2D; a node on the 4D plane diagonals) is that of the hypercubic, non-rotational part. (ii) $d$-dim BMHV \st{P}: $G_d=\Gamma(d/2-1)/(4\pi^{d/2}|x|^{d-2})$ is the Green function for symbolic $d$ (sympy), $\mathcal F[p_\mu/p^2]=-i\partial_\mu G_d$. The per-mode kernel is checked by a numerical Hankel transform ($2\times10^{-16}$), and the mode integral at $d=5$ reproduces $3\hat x/(4\pi^2r^5)$ to $10^{-10}$. (iii) The Gevrey exponent $\beta$ is not resolved numerically in the accessible range. The class membership rests on the proofs of D8(A,B); the numbers only illustrate it.
+
+\section{Gauged $R_A$}\label{sec:gauged}
+\paragraph{Wilson.} \st{S} With $S=D^{-1}$ and vertex $V$, $R_1(p',p)=-2[S(p')VS(p)]_{\rm even}$. In 2D and 4D, $t|R_1(te,p)|\to0.7344$ and $0.2611$ (lattice units; random $p$ and direction $e$; maximum over the vertex polarization $\mu$ of the largest matrix element) as $t\to0$. The referee's independent code (vertex checked against finite differences to $10^{-13}$, operator norm) resolves the polarization: $t|R_1(te_1,p)|=0.378$ ($\mu\parallel p'$) and $0.867$ ($\mu\perp p'$) at $p=(0.7,0.3)$; $0.299$ and $0.850$ at $p=(1.2,-0.4)$. So $c$ is $O(1)$ but polarization dependent, by a factor $\approx2.5$. Restoring $a$ ($S_{\rm phys}=aS$, $A_{\rm lat}=aA_{\rm phys}$) gives $R_1|p'|=0.0847,\,0.0424,\,0.0212$ at $a=0.1,0.05,0.025$, i.e.\ $0.85a$ (4D: $0.83a$), and $0.90a$ for a second physical momentum. So
+\[
+R_{A,1}(p',p)\ \xrightarrow{p'\to0}\ \frac{c\,a}{|p'|},\qquad c=O(1):
+\]
+a long-range $|x'|^{-(d-1)}$ tail at first order, suppressed by one power of $a$ instead of the three powers of the free tail. Mechanism: write $S=S_\chi+R/2$ and $V=V_{\rm odd}+V_{\rm even}$ ($V_{\rm even}=O(a)$, the Wilson part of the vertex). The $\gf$-even part of $SVS$ that survives as $p'\to0$ has two pieces of the same order, $S_\chi(p')V_{\rm odd}R(p)/2$ (the contact $R/2$) and $S_\chi(p')V_{\rm even}S_\chi(p)$; the term $R(p')/2\,VS(p)$ is regular. At $p=(0.7,0.3)$, $\mu\perp p'$, the two pieces give $t|\cdot|=0.905$ and $0.837$ and combine to $0.867$ (referee). Both are $O(a)/|p'|$, and neither cancels. This is the Wilson case of D8(C)'s $O(g)$ obstruction. Non-perturbatively (\texttt{r3\_gauged\_lattice.py}, $L=96$, antiperiodic; the $Q=0$ row is superseded, see below):
+\begin{center}\footnotesize
+\begin{tabular}{@{}lllll@{}}
+\toprule
+background & $|\lambda_{\min}(D_W)|$ & $|R_A(8e,0)|$ & $|R_A(32e,0)|$ & local power ($n\ge12$)\\
+\midrule
+free & $4.6\times10^{-2}$ & $1.9\times10^{-4}$ & $4.3\times10^{-7}$ & $4.2$--$4.3$\\
+dipole, $Q=0$, size $\propto L$ & $3.0\times10^{-2}$ & $5.3\times10^{-4}$ & $4.5\times10^{-4}$ & $\approx0$ (artefact)\\
+uniform, $Q=1$ & $3.4\times10^{-4}$ & $3.6\times10^{-4}$ & $8.3\times10^{-5}$ & $0.3$--$1.5$\\
+bump, $Q=1$ & $9.3\times10^{-3}$ & $1.6\times10^{-2}$ & $1.6\times10^{-2}$ & $\approx0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent\textbf{Correction (after the referee).} In \texttt{r3} the two fluxes of the dipole sat $L/4$ apart, so the probe points $n\le32$ lay inside the field region and the apparent plateau is a finite-size artefact, not a property of $R_A$. With a dipole of fixed size (\texttt{r5\_dipole\_volume.py}: $\pm0.3\cdot2\pi$ flux, Gaussian width $2.5$, centres $(0,\pm5)$, probe along $e_1$ through the midpoint) \st{S}:
+\begin{center}\footnotesize
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+$L$ & $n=8$ & $16$ & $24$ & $32$ & $48$ & $64$\\
+\midrule
+96 & $2.27\times10^{-3}$ & $1.13\times10^{-3}$ & $7.22\times10^{-4}$ & $5.13\times10^{-4}$ & -- & --\\
+192 & $2.32\times10^{-3}$ & $1.19\times10^{-3}$ & $7.87\times10^{-4}$ & $5.79\times10^{-4}$ & $3.65\times10^{-4}$ & $2.58\times10^{-4}$\\
+384 & $2.35\times10^{-3}$ & $1.21\times10^{-3}$ & $8.09\times10^{-4}$ & $6.04\times10^{-4}$ & $3.96\times10^{-4}$ & $2.91\times10^{-4}$\\
+384, flux$/2$ & $1.05\times10^{-3}$ & $5.29\times10^{-4}$ & $3.55\times10^{-4}$ & $2.66\times10^{-4}$ & $1.77\times10^{-4}$ & $1.32\times10^{-4}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+$n|R_A(ne_1,0)|=0.0181$--$0.0190$ for $8\le n\le16$ ($L=96$), $8\le n\le32$ ($L=192$), and $0.0186$--$0.0194$ for $8\le n\le64$ ($L=384$): a clean $|n|^{-1}=|n|^{-(d-1)}$ tail. The local exponent rises above $1$ only within a factor $\sim3$ of $L/2$ (torus images), and the profile converges as $L$ grows ($|R_A(32e_1)|=5.13,5.79,6.04\times10^{-4}$ at $L=96,192,384$, approached from below). At half the flux ($L=384$) the local exponent is $1.00\pm0.04$ for all $8\le n\le96$, and the amplitude ratio is $2.09$--$2.28$: the tail is dominantly linear in the field, i.e.\ the $O(g)$ tail of Sec.~\ref{sec:gauged}, with $\sim15\%$ higher-order corrections at this (large) flux $0.3\cdot2\pi$, which do not change the $|x|^{-1}$ shape. The referee, with an independent code and a different dipole ($\pm0.3\cdot2\pi$, width $2$, centres $(\pm4,0)$, probe along $e_2$), finds the same qualitative picture: a 25\% drop of $|R_A(32e)|$ from $L=96$ to $192$ and a slow power with local exponent $0.6$--$0.8$ on $L=192$. The smaller exponent is probably due to the referee's boundary conditions (periodic along the dipole axis, antiperiodic only along $e_2$), under which the periodic images of a $1/|x|$ tail add with equal sign; with antiperiodic conditions in both directions (\texttt{r5}) they alternate. This explanation was not checked. So: free Wilson is C3$(d+2,3)$; its $R_A$ over smooth $Q=0$ fields is C3$(d-1,1)$, the $O(g)$ tail, which is C3$_u$; over $Q\ne0$ or all fields it is not bounded uniformly (near-zero real modes, $\|R_A\|\gtrsim1/|\lambda_{\min}|$, the exceptional configurations). Only in this last, uniform sense is it C5. The $Q=1$ profiles (spread over the lattice) are single-code \st{S}; the referee confirmed only $|\lambda_{\min}|$.
+
+\paragraph{BMHV per mode.}
+\begin{prop}\label{prop:modeR}\st{P} Let $\bar{\sla D}_A$ be anti-hermitian and $\gf$-odd, and let $\hat\gamma$ commute with $\gf$ and anticommute with $\bar\gamma$. Then for $D(\kh)=\bar{\sla D}_A+i\hat{\sla k}$ (any 4D field, continuum or lattice),
+\[
+R_A(\kh)=\gf\{\gf,D(\kh)^{-1}\}=-2i\hat{\sla k}\,\big(-\bar{\sla D}_A^2+\kh^2\big)^{-1}.
+\]
+\end{prop}
+\begin{proof} $\{\bar{\sla D}_A,i\hat{\sla k}\}=0$, so $D^\dagger D=DD^\dagger=-\bar{\sla D}_A^2+\kh^2\equiv H$, which commutes with $\hat\gamma$. Then $D^{-1}=H^{-1}D^\dagger=H^{-1}(-\bar{\sla D}_A-i\hat{\sla k})$. Its $\gf$-even part is $-i\hat{\sla k}H^{-1}$, and $R=2\times$ that.\end{proof}
+\begin{prop}[uniform per-mode locality]\label{prop:CT}\st{P} On $\mathbb Z^d$ with nearest-neighbour $\bar{\sla D}_A=\frac12\sum_\mu\gamma_\mu(T_\mu-T_\mu^\dagger)$, $|U|=1$, and $\mu=|\kh|>0$: for every gauge field and every unit vector $e$, $\|R_A(\kh)(x,y)\|\le\frac{2}{\mu-d(e^\kappa-1)}e^{-\kappa\,e\cdot(x-y)}$ for $0<\kappa<\ln(1+\mu/d)$. In particular the rate is at least $\ln(1+\mu/2d)$, uniformly in $U$ and without admissibility.
+\end{prop}
+\begin{proof}(Combes--Thomas \st{M}.) $\|D^{-1}\|\le1/\mu$ because $D^\dagger D\ge\mu^2$. Conjugating by $e^{\kappa e\cdot x}$ multiplies each hop by $e^{\pm\kappa e_\mu}$, so $\|D_\kappa-D\|\le\sum_\mu\frac12(|e^{\kappa e_\mu}-1|+|e^{-\kappa e_\mu}-1|)\le d(e^\kappa-1)$. Then $D_\kappa$ is invertible with $\|D_\kappa^{-1}\|\le(\mu-d(e^\kappa-1))^{-1}$, and $|D^{-1}(x,y)|\le\|D_\kappa^{-1}\|e^{-\kappa e\cdot(x-y)}$. $R=D^{-1}+\gf D^{-1}\gf$ doubles the bound. Take $\kappa=\ln(1+\mu/2d)$.\end{proof}
+\noindent\st{S} ($L=96$, 4$\times$4 spin $\bar\gamma=\sigma_\mu\otimes1$, $\gf=\sigma_3\otimes1$, $\hat\gamma=\sigma_3\otimes\sigma_1$; free, dipole, uniform $Q=1$, bump $Q=1$, bump with noise.) Prop.~\ref{prop:modeR} holds to $\le6\times10^{-15}$. The fitted rates $[0.410,0.455]$, $[0.216,0.251]$, $[0.112,0.138]$ at $\mu=0.4,0.2,0.1$ lie above $\operatorname{asinh}\mu$ (the free rate) and well above the bound $\ln(1+\mu/4)$. Referee (own code, $L=64$, $Q=1$ bump): identity to $6\times10^{-16}$, rate $0.439$ at $\mu=0.4$ ($0.166$ at $\mu=0.1$, pre-asymptotic window), $\max|R_A|/$bound $=0.095$, $0.013$; the proof was checked line by line (the displayed bound already contains the factor 2 from $R=D^{-1}+\gf D^{-1}\gf$). The bound is correct and very weak; Prop.~\ref{prop:CT} is a standard Combes--Thomas application. At $O(g)$ in the continuum (\texttt{r2}, part D), $R_1$ is bounded as $\bar p'\to0$ at fixed $\kh$, with $\max|R_1|\,\mu^2\in[1.07,1.24]$; it equals the $O(g)$ term of Prop.~\ref{prop:modeR} to $10^{-14}$ and vanishes identically at $\kh=0$.
+
+\noindent\textbf{Reading.} BMHV's per-mode $R_A$ is in C1 uniformly in all 4D fields, with a rate set by $|\kh|$ alone. It closes only at $\kh\to0$, where its support on physical data vanishes (C4). This is Niedermayer's caveat about a localization length that is non-uniform in the gauge field (l.176--183 in the survey), moved from gauge-field space to mode space \st{C}. Here it is harmless, because the weight of the gapless end is zero for 4D external data. Wilson's non-uniformity is in gauge-field space and in the physical sector.
+
+\section{What survives in which class}\label{sec:props}
+\begin{prop}[split]\label{prop:split}\st{L} (Chiu--Zenkin 9806019; Chiu 9912005; elementary) If $D$ obeys GW with $R$ and is invertible, then $D^{-1}=S_\chi+R/2$ with $\{\gf,S_\chi\}=0$. Conversely, for any $\gf$-odd $S_\chi$ and $\gf$-even $R$ with $S_\chi+R/2$ invertible, $(S_\chi+R/2)^{-1}$ is GW with $R$. Two GW operators with the same $S_\chi$ differ only in $R$; Chiu's family $D'=\Dov(1+X\Dov)^{-1}$ is $S_\chi=S_\chi^{\rm ov}$, $R'=1+2X$. Kernels agree: $\ker D'=\ker\Dov$ whenever $1+X\Dov$ is invertible.\end{prop}
+\begin{prop}[index]\label{prop:index}\st{L} (Chiu 9912005 l.395--399 for (b); Chiu--Zenkin 9806019 l.199--260 for (a) in substance) (a) For the tautological $R=\gf\{\gf,D^{-1}\}$ with $D$ invertible, $\Tr\gf RD=\Tr(\gf+D^{-1}\gf D)=2\Tr\gf=0$. So the index formula $-\frac12\Tr\gf RD$ gives $0$ in C5, for Wilson and for any massive operator. (b) In Chiu's family $-\frac12\Tr\gf R'D'$ equals the overlap index for every $X$ with $1+X\Dov$ invertible, whatever the class of $R'$.
+\end{prop}
+\noindent\st{S} (\texttt{r4\_classes\_2d.py}, $L=24$; free, $Q=1$ bump, $Q=0$ dipole). For the seven representatives (C0 $r=1$; C0$'$ $r=1+s/8$; C1 $r=1/(1+s/2)$; C2 Gevrey $r=S((s-0.8)/2.2)$; C3$_s$ $r=1+\sqrt s/2$; C3$_u$ $r=1+1/(2\sqrt s)$; C5$'$ $r=1+1/(4s)$, with $s$ the eigenvalue of $-\Delta[U]$) the GW residual is $\le9\times10^{-15}$ and the index is $-1.000000$ at $Q=1$ and $0$ otherwise in every class. For tautological Wilson, $-\frac12\Tr\gf R_AD_W=7\times10^{-15}$ at $Q=1$. So the integer index belongs to $S_\chi$. That the index equals $-Q$ needs $S_\chi$ (here the overlap) to be local over admissible fields (HJL; Chiu 0106012 for the failure when locality holds only in the free theory) \st{L}. The class of $R$ does not enter.
+
+\begin{prop}[mass protection = bounded effective $R$]\label{prop:mass}\st{P} Let $S_A=D_A^{-1}$ obey GW with $R_A$ in every background of the support of the gauge measure; in particular $D_A$ is invertible there (an IR regulator, or restriction to $Q=0$, is needed for massless operators with exact zero modes). Let $\langle\cdot\rangle$ be a gauge average, $G=\langle S_A\rangle$, $\Gamma=G^{-1}$. Then:
+\begin{enumerate}[nosep,label=(\alph*)]
+\item $\{\gf,G\}=\gf R_{\rm eff}$ with $R_{\rm eff}=\langle R_A\rangle$ (average of the GW relation; no measure argument needed).
+\item With hypercubic symmetry and parity, $\Gamma(0)=m\cdot1$. If $\Gamma$ is continuous at $0$ and $|R_{\rm eff}(p)|\le B$ near $0$, then $m=0$ or $|m|\ge2/B$.
+\item \st{C} for the log terms. In perturbation theory, $\Gamma=D-\Sigma$ with $\Sigma_{\rm even}(0)=-m_1g^2$, $\Gamma_{\rm odd}=iv\!\!\!/(1-\Sigma_V)$. Then
+\[
+R_{\rm eff}^{(g^2)}(p)=\frac{-2\Sigma_{\rm even}(p)(v^2-W^2)+4W v^2\Sigma_V(p)}{(v^2+W^2)^2}
+=\frac{2m_1}{p^2}-\frac{2[\Sigma_{\rm even}(p)-\Sigma_{\rm even}(0)]}{p^2}+2a\Sigma_V(p)+\dots
+\]
+The last two terms are not bounded in general: $\Sigma_V\sim\xi\ln(a^2p^2)$ in covariant gauges other than Landau, and $\Sigma_{\rm even}(p)-\Sigma_{\rm even}(0)$ can carry $a\,p^2\ln(a^2p^2)$ from the IR region. They are $o(1/p^2)$. So $m_1=0$ if and only if $p^2R_{\rm eff}^{(g^2)}(p)\to0$, i.e.\ $R_{\rm eff}^{(g^2)}=o(1/p^2)$. (For the overlap $R_{\rm eff}=1$ exactly, so the logs cancel there; for tuned Wilson they need not.)
+\item Sufficient for the bound in (b): $\sup_{A}\|R_A\|_{\ell^2\to\ell^2}\le B$ (e.g.\ uniform summability, C3$_s$ or better, uniform in $A$; or $R'=r(-\Delta[U])$ with $|r|\le B$).
+\end{enumerate}
+To exclude a perturbative mass $m=g^2m_1+\dots$ by (b), $B$ must not depend on $g$ (a bound $B(g)\sim1/g^2$ would allow it). Non-perturbatively (b) allows $|m|\ge2/B\sim1/a$, a cutoff-size mass.
+\end{prop}
+\begin{proof}(a) Average $\{\gf,S_A\}=\gf R_A$. (b) If $m\ne0$, then $\Gamma^{-1}(0)=1/m$ and, by (a), $R_{\rm eff}(0)=\gf\{\gf,1/m\}=2/m$. (c) $R_{\rm eff}=\gf\{\gf,\Gamma^{-1}\}=2\Gamma_{\rm even}/(v^2(1-\Sigma_V)^2+\Gamma_{\rm even}^2)$ with $\Gamma_{\rm even}=W-\Sigma_{\rm even}$; expand to $O(g^2)$ and use $W\simeq ap^2/2$. (d) A translation-invariant average of operators of norm $\le B$ has $|R_{\rm eff}(p)|\le B$.\end{proof}
+\noindent Remarks. (0) The proposition is the gauge average of the tautology A2: $R_{\rm eff}=\gf\{\gf,\Gamma^{-1}\}$ holds identically for any $\Gamma$. Its only content is that the GW relation of every member of the ensemble passes linearly to the average, so that a field-by-field bound on $R_A$ bounds $R_{\rm eff}$. (1) The bound is set by $\|R\|$, not by the decay class. A non-local but bounded $R$ protects the mass in the sense $\Gamma(0)=0$. Locality of $R$ is not what is used. This corrects Chiu 9910029 (r.tex l.581--584: ``Having $R$ local in the position space is a necessary condition to ensure the absence of additive mass renormalization''), which gives no argument: the Chiu-family C3$_s$ representative $r=1+\sqrt s/2$ has a non-local, power-law but bounded $R'$, is GW for every $U$, and has $\Gamma(0)=0$ (exact, by (a)--(b) with $B=\sup|r|\le1+\sqrt d$, since ${\rm spec}(-\Delta[U])\subset[0,4d]$ for every $U$; the restriction to invertible $D'$ of the proposition applies). (2) This is Chiu--Wang--Zenkin's ``forbids the additive mass'' for constant $R$, extended to bounded $R_A$. It does not guarantee a stable pole (their $D_c$ example) \st{L}. (3) Wilson fails through (c): at one loop $R_{\rm eff}$ acquires $2m_1/p^2$, the range of a massless propagator, from the $O(g)$ singularity of Sec.~\ref{sec:gauged}. The extra $\ln p^2$ terms of (c) are present even after tuning $m_1$ to zero, so ``$R_{\rm eff}$ bounded'' is too strong as a perturbative criterion; $o(1/p^2)$ is the right one. (4) BMHV: $\|R_A(\kh)\|=\sup_\lambda2|\kh|/(\lambda+\kh^2)=2/|\kh|$ is unbounded as $\kh\to0$, so Prop.~\ref{prop:mass} gives nothing. BMHV's protection is the Clifford grading (D1), not GW. (5) Numbers on the protected side are exact zeros (Chiu family, GW for every $U$). The unprotected numbers are in D8: Wilson $0.3257$, cut-out $0.076$--$0.092$ ($\Sigma_{\rm scalar}(0)/g^2$, 4D U(1)).
+
+\paragraph{Free continuum limit.} \st{S} $\max_{ij}|(D'(p)-\Dov(p))_{ij}|/|p|$ at $p=t(1,0.6)$, $t=10^{-4}$ (\texttt{r4}): C0 $2\times10^{-16}$, C0$'$ $10^{-13}$, C1 $4\times10^{-13}$, C2 $6\times10^{-5}$ ($\propto t$), C3$_s$ $3\times10^{-9}$, C3$_u$ $0.2353$, C5$'$ $1.000$. Analytically \st{P} (referee, rechecked): for C3$_u$, $X=1/(4|p|)$ and $\Dov\simeq i\sla p$, so $D'\simeq|p|\tfrac{16}{17}(i\sla n+\tfrac14)$ and $D'-\Dov\simeq|p|(4-i\sla n)/17$, whose largest matrix element is $4/17=0.2353$ (the printed number) and whose operator norm is $1/\sqrt{17}=0.2425$ (the referee's number). The first version quoted ``$0.235$'' as $|D'-\Dov|/|p|$ without saying which norm. So $R(p)\sim|p|^{-1}$ adds a $\gf$-even term of order $|p|$ (marginal, a non-local ``mass'' $c|p|$), and $R\sim p^{-2}$ one of order $1$ (relevant). A non-evanescent C3$_u$ $R$ is not a regulator of the target theory. $\|R'\|$ on free antiperiodic lattices $L=16,32,64$ is $2.80,4.60,8.20$ (C3$_u$, $\propto L$) and $4.25,13.98,52.9$ (C5$'$, $\propto L^2$). All the others are constant.
+
+\paragraph{Dictionary: decay of $R$ $\leftrightarrow$ dimension of the breaking.} \st{C} (a power-counting heuristic: it treats $W$ as a single homogeneous scalar with $W\ll|p|$; for BMHV $W$ is the matrix $\hat{\sla p}$, which vanishes on physical data, and for Wilson the contact-plus-tail split is put in by hand.) For $D=iv\!\!\!/+W$, $R=2W/(v^2+W^2)\approx2W/p^2$ where $W\ll|p|$. A breaking term of dimension $\Delta$, $W\sim a^{\Delta-4}|p|^{\Delta-3}$, gives $R(p)\sim a^{\Delta-4}|p|^{\Delta-5}$. Case by case:
+\begin{itemize}[nosep]
+\item $\Delta=3$ (mass): $R\sim2m/p^2$, tail $|x|^{-(d-2)}$, C5-like.
+\item $\Delta=4$ ($W\sim|\hat p|$, BMHV): $R\sim1/|p|$, C3$(d-1,0)$.
+\item $\Delta=5$ (Wilson): $R=$ contact $+$ C3$(d+2,3)$, with the tail from the non-analytic ratio. It is pure contact only when $W/(v^2+W^2)$ is analytic, which is the overlap.
+\end{itemize}
+The power-law class of $R$ therefore measures the dimension of $\{\gf,D\}$. C4 is what allows BMHV's marginal ($\Delta=4$) breaking: it is evanescent.
+
+\subsection{Jacobian density}\label{sec:density}
+The density is $q(x)=-\frac12\tr[\gf(R'D')(x,x)]$, with total $=$ index. \st{S} Two tests on a $Q=1$ Gaussian flux of width $w$ on $L=8w$ (antiperiodic): $\sum_x|q+\bar\theta/2\pi|$, with $\bar\theta$ the plaquette angle averaged to the site; and $\sum_x|q-q_{\rm ov}|$.
+\begin{center}\footnotesize
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{$\sum|q+\bar\theta/2\pi|$} & & \multicolumn{3}{c}{$\sum|q-q_{\rm ov}|$}\\
+class & $w=1.5$ & $3$ & $4.5$ & ratio & $1.5$ & $3$ & $4.5$\\
+\midrule
+C0 overlap & $3.32\times10^{-2}$ & $1.02\times10^{-2}$ & $4.73\times10^{-3}$ & 7.0 & -- & -- & --\\
+C0$'$ $1+s/8$ & $3.98\times10^{-2}$ & $1.19\times10^{-2}$ & $5.48\times10^{-3}$ & 7.3 & $6.6\times10^{-3}$ & $1.7\times10^{-3}$ & $7.5\times10^{-4}$\\
+C1 $1/(1+s/2)$ & $1.70\times10^{-1}$ & $6.49\times10^{-2}$ & $3.16\times10^{-2}$ & 5.4 & $1.38\times10^{-1}$ & $5.48\times10^{-2}$ & $2.69\times10^{-2}$\\
+C2 Gevrey & $8.62\times10^{-2}$ & $3.63\times10^{-2}$ & $1.85\times10^{-2}$ & 4.7 & $5.56\times10^{-2}$ & $2.64\times10^{-2}$ & $1.38\times10^{-2}$\\
+C3$_s$ $1+\sqrt s/2$ & $6.13\times10^{-2}$ & $1.85\times10^{-2}$ & $8.59\times10^{-3}$ & 7.1 & $2.80\times10^{-2}$ & $8.30\times10^{-3}$ & $3.86\times10^{-3}$\\
+C3$_u$ $1+1/2\sqrt s$ & $4.41\times10^{-2}$ & $1.45\times10^{-2}$ & $1.29\times10^{-2}$ & 3.4 & $1.61\times10^{-2}$ & $1.46\times10^{-2}$ & $1.48\times10^{-2}$\\
+C5$'$ $1+1/4s$ & $4.89\times10^{-2}$ & $1.01\times10^{-1}$ & $1.27\times10^{-1}$ & 0.39 & $6.28\times10^{-2}$ & $1.06\times10^{-1}$ & $1.31\times10^{-1}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Referee (\texttt{calc/refR1/ref3}, own background, own overlap, own C2 cut-out $r={\rm smoothstep}((s-0.5)/1.5)$), $\sum|q-q_{\rm ov}|$ at $w=1.5,3,4.5$: C3$_s$ $2.78\times10^{-2}$, $8.28\times10^{-3}$, $3.86\times10^{-3}$ (agrees to 3 digits); own C2 $6.16\times10^{-2}$, $2.30\times10^{-2}$, $1.26\times10^{-2}$ (converges); C3$_u$ $2.23\times10^{-2}$, $1.69\times10^{-2}$, $1.68\times10^{-2}$ (stalls); C5$'$ $0.081$, $0.154$, $0.186$ (grows); overlap $\sum|q+\bar\theta/2\pi|=4.73\times10^{-3}$ at $w=4.5$, identical. Index $-1.000000$ in every class.
+
+\noindent For C0--C3$_s$ both deviations fall steadily as the field is made smoother. The overlap's falls roughly as $1/w^2$ (factor 7 between $w=1.5$ and $4.5$), and $q'-q_{\rm ov}$ falls by factors 4--9. So the density is local, with the correct coefficient $-F/2\pi$, in the continuum limit; the differences between local $R'$ are local lattice artefacts that integrate to zero. For C3$_u$ ($R'\sim1/2|p|$), $q'-q_{\rm ov}$ stalls at $1.5\times10^{-2}$ and does not decrease with $w$. For C5$'$ ($R'\sim1/4p^2$) it grows ($0.063\to0.131$). The index is still exactly $-1$ in both, so the excess is a redistribution of the density with zero total, and it does not vanish in the continuum limit. Within the range reached, the weakest class with a local, correctly normalised density is C3$_s$. The failure sets in exactly where $R(p)$ becomes unbounded, the same threshold as for the free continuum limit and for Prop.~\ref{prop:mass}. This is a trend on $L\le36$, not a proof.
+
+\noindent Tautological Wilson (C5), $Q=1$ bump, $L=24$: the total is $7\times10^{-15}$, and within $r\le4$ of the flux $q$ sums to $+0.105$ against flux$/2\pi=0.857$ there. The density carries neither the index nor, locally, the anomaly. In Wilson's Ward identity the anomaly sits in $\langle\bar\psi\gf W\psi\rangle$, and the near-zero real mode cancels it in the total \st{C}.
+
+\subsection{Counterterms forced}\label{sec:ct}
+Write the GW term of any Ward identity as the insertion of $\bar\psi\,B\,\psi$ with $B=\{\gf,D\}$ (local whenever $D$ is). With $B=D\gf RD$:
+\begin{description}[nosep,leftmargin=1.4em]
+\item[C0, C1 (uniform in $A$):] $B$ is ``on shell on both sides'' through a local $R$, so the insertion is a contact term at separated points. Counterterms are symmetric only \st{L} (Hasenfratz 9802007, l.459--460, locality of $R$ and the currents; Reisz--Rothe 9908013, all orders, whose hypotheses, main.tex l.736--740, are the correct continuum limit, ``Analyticity of the Fourier transforms of the coefficient functions $D^{(n)}$ \dots at zero momenta'', and absence of doublers).
+\item[C2 (uniform):] no additive mass \st{P} (Prop.~\ref{prop:mass}, with its assumptions). Symmetric-only counterterms \st{C} \emph{only for C2 kernels analytic at $p=0$}, e.g.\ the cut-outs, which are locally constant near $p=0$ (D8, and the Chiu-family C2 representatives with $X=-1/2$ on low modes): these meet the Reisz--Rothe analyticity hypothesis, and are $C^\infty$ elsewhere. A generic Gevrey kernel, non-analytic at $p=0$, is not covered; it is open, like C3$_s$. (The first version said ``$C^\infty$ suffices''; that misstated the hypothesis.)
+\item[C3$_s$ (uniform):] no additive mass \st{P}, given the continuity of $\Gamma$. Other counterterms: open. Momentum-space vertices are only finitely differentiable at $p=0$, so Reisz's theorem does not apply, and non-analytic finite remainders (non-local counterterms) are not excluded \st{C}.
+\item[C3$_u$, non-evanescent:] wrong free continuum limit \st{S}. No counterterm structure is defined.
+\item[C4 (BMHV):] $B=2\gf\hat{\sla D}$ is a local evanescent operator. By Bonneau, its insertion is local 4D insertions with calculable coefficients \st{L}, which gives finite local non-symmetric counterterms (B7, B9). The mass is protected by grading (D1), not by GW.
+\item[Wilson (C3$(d+2,3)$ free; C3$(d-1,1)$ over smooth fields; C5 uniformly):] $B=2\gf W$, a local dimension-5 operator. Its insertions mix with $\bar\psi\gf\psi$ through power divergences: a fine-tuned additive mass and finite non-symmetric renormalizations ($Z_A\ne1$) \st{M} (Karsten--Smit; Bochicchio et al.).
+\end{description}
+\textbf{Weakest class for each property.}
+\begin{center}\footnotesize
+\begin{tabular}{@{}>{\raggedright}p{5.6cm}>{\raggedright\arraybackslash}p{9.6cm}@{}}
+\toprule
+property & weakest class (with tag)\\
+\midrule
+exact Lüscher symmetry & C5 \st{P} (algebra; empty for the tautological $R$, A3)\\
+integer index & property of $S_\chi$; any $R$ in the Chiu orbit, tautological $R$ gives $0$ \st{P,S}\\
+index $=$ topological charge & locality of $S_\chi$ uniformly over admissible fields; independent of the class of $R$ \st{L}\\
+no additive mass & $\|R_A\|\le B$ uniformly in $A$, $B$ independent of $g$ (C3$_s$ uniform in $A$, or any uniformly bounded $R_A$), $D_A$ invertible \st{P}; perturbatively $R_{\rm eff}^{(g^2)}=o(1/p^2)$ \st{P/C}\\
+correct free continuum limit & $R(p)$ bounded near $0$, or the unbounded part evanescent (C4) \st{S}\\
+local Jacobian density, correct coefficient & C3$_s$ (bounded $R(p)$); fails for C3$_u$, C5$'$ \st{S} (trend, $L\le36$); theory \st{C}\\
+symmetric-only counterterms & C1 analytic at $p=0$ \st{L}; C2 analytic at $p=0$ \st{C}; generic C2 and C3$_s$ open\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{BMHV in the hierarchy, and the precise H1}\label{sec:H1}
+\begin{itemize}[leftmargin=1.3em]
+\item \textbf{P1, $d$-dimensional:} C3$(d-1,0)\cap{}$C4. The decay part alone would be fatal (unbounded $R$, a marginal non-local $|p|$ term); C4 confines it to evanescent data.
+\item \textbf{P1, per mode:} C1 uniformly in all 4D gauge fields, with rate $\ge\ln(1+|\kh|/2d)$ (lattice form) and $|\kh|$ in the continuum (Props.~\ref{prop:modeR}, \ref{prop:CT}). It is non-uniform in $\kh$, and $\|R_A(\kh)\|=2/|\kh|$.
+\item \textbf{P2, per mode:} C0$_c$, $R=2/m$ (B2), with a coefficient unbounded at $m\to0$.
+\end{itemize}
+\noindent\textbf{Comparison with Wilson (sharpens B3).} Both have a local $D$, a local breaking $B$ and a non-local $R$ (B3). The difference lies in what gauging does. Wilson's $R$ degrades in the physical sector: from C3$(d+2,3)$ free to C3$(d-1,1)$ over smooth fields ($O(a)/|p'|$ at $O(g)$, an $|x|^{-(d-1)}$ tail seen non-perturbatively), then $2m_1/p^2$ in $R_{\rm eff}$ at $O(g^2)$, and no uniform bound over all fields (near-zero real modes at $Q\neq0$, so C5 uniformly). That degradation is the additive mass. BMHV's per-mode $R_A$ keeps its class for every 4D field, because $\kh$ is conserved, and stays zero on physical data.
+
+\noindent\textbf{H1 as the C4 entry.} H1's sharp version reads: ``ultralocal $R\to$ contact terms; evanescent $R\to$ local insertions with calculable, generally nonzero coefficients''. In the hierarchy it becomes the following.
+\begin{enumerate}[nosep,label=(\roman*)]
+\item (C0 entry) If $R_A$ is C0 or C1 uniformly in $A$, the GW term $\langle\bar\psi D\gf RD\psi\cdots\rangle$ of every Ward identity reduces, by the Schwinger--Dyson equation on both sides, to contact terms. There are no non-symmetric counterterms \st{L} (Hasenfratz; Reisz--Rothe, who also assume analyticity at zero momentum).
+\item (C4 entry) If $R_A$ is C4 (zero on physical data) and C1 per mode uniformly in the 4D field, as in BMHV with 4D backgrounds:
+\begin{itemize}[nosep]
+\item the GW term is the insertion of the \emph{local} evanescent operator $\hat{\mathcal O}=2\bar\psi\gf\hat{\sla D}\psi$ (A3) \st{P};
+\item by Bonneau, $N[\hat{\mathcal O}]=\sum_ic_iN[\mathcal O_i]$ with local 4D $\mathcal O_i$ \st{L};
+\item the $c_i$ are calculable and generally nonzero. At one loop, for a closed fermion loop with 4D external fields at non-exceptional momenta, they are $[J_m]_{m^0}$, the heavy-mode Laurent coefficient of the C0$_c$ (CKS, P2) Jacobian (B7) \st{P, project}. At two and three loops they come from the subtracted mode rule with weights $1/(1+j)$ (B9). On open lines they include a non-evanescent local breaking ($Z_5$, H1, A8).
+\end{itemize}
+\item The locality in (ii) is that of $\hat{\mathcal O}$ and of power counting. $R_A$ is non-local (C3$(d-1,0)$, and per mode with a range $1/|\kh|$ that is not uniform). The heavy end $|\kh|\to\infty$, where per-mode $R$ is most local, supplies the nonzero coefficients. The gapless end $|\kh|\to0$, where per-mode locality fails, has zero weight for 4D data (B1: $g(0^+)$ is the massless physical mode, which has $R=0$).
+\end{enumerate}
+So the answer to (d) is yes, with two qualifications. First, ``evanescent $R$'' means C4 plus per-mode C1 uniform in $A$; it does not mean a decay class of $R$. Second, ``local insertions'' are local because they are insertions of a local evanescent operator. They are not contact terms. The coefficients are the finite BMHV counterterms only within the B7 scope at one loop and through B9 beyond it. A8 and H1 already rule out the stronger reading, that evanescent $R$ is as good as local $R$.
+
+\section{Weak points}
+\begin{enumerate}[nosep]
+\item Prop.~\ref{prop:mass} assumes $D_A$ invertible on the support of the measure, a bound $B$ independent of $g$, and that $\Gamma$ is continuous at $p=0$, order by order; non-perturbatively it leaves $|m|\ge2/B$ open. The log terms in (c) are argued, not computed. For non-local (C3$_s$) operators this is not proved. Without it, the conclusion is ``no mass term analytic at $p=0$''.
+\item The Gevrey exponent and the C3$_s$ tails of the Chiu representatives are not measured. Their class membership comes from the functional form ($r(s)$ non-analytic at $s=0$ only) \st{P/C}, not from fits.
+\item The Jacobian-density tests are limited to $L\le36$ and one smooth $Q=1$ background. ``Local with correct coefficient'' is inferred from convergence trends, not proved.
+\item C4 is defined relative to a physical subspace. With dynamical photons $\kh$ is not conserved on a fermion line, and the per-mode statements (Props.~\ref{prop:modeR}, \ref{prop:CT}) hold for 4D \emph{background} fields only (B1 caveat). Beyond that, (ii) rests on Bonneau, not on $R$.
+\item The Wilson $O(g)$ coefficient is evaluated at sample momenta (two codes, polarization resolved by the referee); its analytic form was not derived. The non-perturbative $Q=0$ tail is 2D only, one background type per code, $L\le192$ (\texttt{r5}, \texttt{ref2}); the $Q=1$ profiles are single-code.
+\item Counterterm statements for C2 (analytic at $p=0$) are \st{C}; generic C2 and C3$_s$ are open. Reisz--Rothe 9908013 was read for its hypotheses (l.736--740); Reisz's original power-counting papers have not been read (D8 open item).
+\item ``$D'$ inherits the class of $R'$'' rests on inverse-closedness theorems quoted from memory (Jaffard, Gröchenig--Leinert) \st{M} and on an observed, not proved, uniform bound on $(1+X\Dov)^{-1}$.
+\item The survey's gaps carry over (pre-1992 power-law literature known only from abstracts). The ``new'' items are new only relative to the searches listed in \texttt{notes/lit\_R\_locality.md}.
+\end{enumerate}
+
+\section{Proposed index entries (not applied)}
+\begin{description}[nosep,leftmargin=1.2em]
+\item[B10 (new). $R$-locality hierarchy (Track R1). ESTABLISHED (elementary; two codes).] Classes C0--C5 (contact, exponential, Gevrey, power law $(\alpha,k)$, evanescent, unrestricted), assigned to (operator, packaging) through $R_A$ uniformly over a stated set of fields. C4 is a support axis, orthogonal to the decay chain.
+\begin{itemize}[nosep]
+\item Free: overlap C0; Wilson C3$(d+2,3)$, tail $3\cos4\theta/(2\pi|n|^4)$ (2D, numerically confirmed by two codes) and $12(2\sum n_\mu^4/|n|^4-1)/(\pi^2|n|^6)$ (4D, derived twice; lattice data pre-asymptotic); D8 C2; A7 C0$\cap$C4.
+\item BMHV $R=\Gamma(d/2)\hat{\sla x}/(\pi^{d/2}|x|^d)$: C3$(d-1,0)\cap$C4 (textbook FT). Per mode $R_A(\kh)=-2i\hat{\sla k}(-\bar{\sla D}_A^2+\kh^2)^{-1}$ exactly, C1 uniformly in all 4D fields (Combes--Thomas rate $\ge\ln(1+|\kh|/2d)$), non-uniform in $\kh$.
+\item Gauged Wilson: $R_1\sim c\,a/|p'|$, $c=O(1)$ polarization dependent ($0.30$--$0.38$ longitudinal, $0.85$--$0.87$ transverse, 2D lattice units); over smooth $Q=0$ fields C3$(d-1,1)$ ($n|R_A|$ constant to 3\% in 2D, $L=96,192$); not uniformly bounded over all fields (near-zero real modes), so C5 only uniformly.
+\item Sharpened B3: Wilson's $R_A$ degrades under gauging in the physical sector, BMHV's per-mode $R_A$ does not ($\kh$ conserved by 4D fields).
+\end{itemize}
+Status: [P] kernels and Props.~\ref{prop:modeR}, \ref{prop:CT}; [S] two codes (calc/trackR1, calc/refR1); [C] dictionary, gauged Wilson beyond $O(g)$, D$'$ inheriting the class of $R'$ (inverse-closedness [M]). Ours? framing only: the hierarchy and BMHV's placement were not found (survey plus referee INSPIRE searches); the ingredients are textbook or already in A2, B2, B3, D8. N: derivation/trackR/trackR\_locality.tex. C: calc/trackR1/ (r1--r5). R: derivation/trackR/referee\_report\_locality.md, calc/refR1/.
+\item[D9 (new). Mass protection $=$ bounded effective $R$. ESTABLISHED (conditional; elementary).] $\{\gf,\langle S_A\rangle\}=\gf\langle R_A\rangle$, the gauge average of A2. If $\|R_A\|\le B$ uniformly in $A$ with $B$ independent of $g$, $D_A$ invertible on the support of the measure, and $\Gamma$ continuous at $0$, then $\Gamma(0)=0$ or $|\Gamma(0)|\ge2/B$; in perturbation theory $m_1=0$ iff $R_{\rm eff}^{(g^2)}=o(1/p^2)$ (not ``bounded'': $\xi\ln p^2$ and $a\ln p^2$ terms survive, [C]). Locality of $R$ is not needed; this corrects the unargued ``necessary'' of Chiu 9910029 l.581--584, and extends Chiu--Wang--Zenkin's constant-$R$ statement. Fails for Wilson and gives nothing for BMHV ($\|R_A(\kh)\|=2/|\kh|$; BMHV protected by D1). Cross-references only (KNOWN): index is a property of $S_\chi$, tautological $R$ gives $0$ (Chiu 9912005, Chiu--Zenkin 9806019); Chiu family $=$ overlap $+$ contact term, no new Nielsen--Ninomiya evasion (Chiu 9912005, D8(D)). Status: [P] conditional, [S] two codes. Ours? small (the bounded-not-local statement and the $o(1/p^2)$ criterion). N, C, R: as B10.
+\item[B10 sub-item: Jacobian-density thresholds. SINGLE-BACKGROUND TREND, two codes.] C0--C3$_s$ (and analytic-at-0 C2) converge to the overlap density as $w$ grows; C3$_u$ stalls, C5$'$ grows. [S] $L\le36$, one $Q=1$ background type per code. Not a theorem.
+\item[H1 (proposed caveat, no new status).] Sharp version $=$ C4 entry of B10: evanescent means C4 $+$ per-mode C1 uniform in 4D backgrounds; local insertions are local through $\hat{\mathcal O}=2\bar\psi\gf\hat{\sla D}\psi$ and Bonneau [L], not through $R$, which is non-local (C3$(d-1,0)$). Restatement of A3, B7, B9; [C] for ``power counting gives locality beyond one loop''.
+\end{description}
+\end{document}

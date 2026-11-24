@@ -1,0 +1,14 @@
+BMHV transverse : poles [1/ep^3,1/ep^2,1/ep] (L = 0): [0, -(xi + 9)*(3*xi - 23)/1620, (6317*xi**2 - 2014*xi - 14653)/291600]
+    constant: -56521*xi**2/2187000 + 155063*xi/8748000 + 152*z3/9 - 99773327/4374000
+BMHV longitudinal : poles [1/ep^3,1/ep^2,1/ep] (L = 0): [0, 0, -(2*xi**2 + 5*xi + 704)/9720]
+    constant: -1997*xi**2/291600 + 83*xi/23328 + 11543/145800
+NDR transverse : poles [1/ep^3,1/ep^2,1/ep] (L = 0): [0, 2/9, -11/27]
+    constant: 152*z3/9 - 3701/162
+NDR longitudinal : poles [1/ep^3,1/ep^2,1/ep] (L = 0): [0, 0, 0]
+    constant: 0
+NDR longitudinal constant (must vanish): 0
+F^{3,break}[T2T4](xi) = -(BMHV longitudinal constant) = (3994*xi**2 - 2075*xi - 46172)/583200   [referee: (3994 xi^2 - 2075 xi - 46172)/583200]
+NDR constant t30[T2T4] = 152*z3/9 - 3701/162   [referee: 152 z3/9 - 3701/162]
+z_A^(3)[T2T4](xi) = -(83087*xi**2 - 61969*xi + 192617)/4374000
+   minus the referee's -(83087 xi^2 - 61969 xi + 192617)/4374000 : 0
+four-loop xi-term from it: b0 d1 xi with d1 = -dz_A^(3)/dxi|linear ... coefficient of xi in z_A^(3): 61969/4374000  -> -(2/3) x that = -61969/6561000  [referee: -61969/6561000]

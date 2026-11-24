@@ -1,0 +1,21 @@
+kin1 C2S2 A: B-N finite = -(552*xi**2 + 471*xi + 17977)/10800 ; composition = 0 ; remainder = -(552*xi**2 + 471*xi + 17977)/10800 ; pole(B)-pole(N) = (24*xi**2 - 3*xi + 89)/(180*ep)
+    equals L3 zero-momentum value: True
+kin1 C2S2 B: B-N finite = 0 ; composition = 0 ; remainder = 0 ; pole(B)-pole(N) = 0
+    equals L3 zero-momentum value: True
+kin1 CAS2 A: B-N finite = (54000*L - 2019*xi**2 + 5363*xi - 82144)/86400 ; composition = 5*L/8 - 5/8 ; remainder = -(2019*xi**2 - 5363*xi + 28144)/86400 ; pole(B)-pole(N) = (33*xi**2 - 241*xi - 772)/(1440*ep)
+    equals L3 zero-momentum value: True
+kin1 CAS2 B: B-N finite = 5/12 ; composition = 5/12 ; remainder = 0 ; pole(B)-pole(N) = 0
+    equals L3 zero-momentum value: True
+kin2 C2S2 A: B-N finite = -(552*xi**2 + 471*xi - 23)/10800 ; composition = 5/3 ; remainder = -(552*xi**2 + 471*xi + 17977)/10800 ; pole(B)-pole(N) = (24*xi**2 - 3*xi + 89)/(180*ep)
+    equals L3 zero-momentum value: True
+kin2 C2S2 B: B-N finite = -5/3 ; composition = -5/3 ; remainder = 0 ; pole(B)-pole(N) = 0
+    equals L3 zero-momentum value: True
+kin2 CAS2 A: B-N finite = (54000*L - 20019*xi**2 + 5363*xi - 262144)/86400 ; composition = 5*L/8 - 5*xi**2/24 - 65/24 ; remainder = -(2019*xi**2 - 5363*xi + 28144)/86400 ; pole(B)-pole(N) = (33*xi**2 - 241*xi - 772)/(1440*ep)
+    equals L3 zero-momentum value: True
+kin2 CAS2 B: B-N finite = 5*(xi**2 + 9)/24 ; composition = 5*xi**2/24 + 15/8 ; remainder = 0 ; pole(B)-pole(N) = 0
+    equals L3 zero-momentum value: True
+poles of A[C2S2] in N equal in both kinematics: True
+poles of A[C2S2] in B equal in both kinematics: True
+poles of A[CAS2] in N equal in both kinematics: True
+poles of A[CAS2] in B equal in both kinematics: True
+summary: all checks PASS

@@ -1,0 +1,21 @@
+omega=1 n=1e-8: n*(L1-A)_F=1.00000001  (L1-A)_F-1/n=0.99999998 |  n*(L1-A)_xi/(1-xi)=-0.99999999  (L1-A)_xi/(1-xi)+1/n=0.50000001
+omega=1 n=-1e-8: n*(L1-A)_F=0.99999999  (L1-A)_F-1/n=1.00000002 |  n*(L1-A)_xi/(1-xi)=-1.00000000  (L1-A)_xi/(1-xi)+1/n=0.49999999
+omega=1 n=-0.3: n*(L1-A)_F=0.41952810  (L1-A)_F-1/n=1.93490633 |  n*(L1-A)_xi/(1-xi)=-1.03365988  (L1-A)_xi/(1-xi)+1/n=0.11219961
+omega=4 n=1e-8: n*(L1-A)_F=1.00000001  (L1-A)_F-1/n=0.99999995 |  n*(L1-A)_xi/(1-xi)=-0.99999999  (L1-A)_xi/(1-xi)+1/n=0.50000002
+omega=4 n=-1e-8: n*(L1-A)_F=0.99999999  (L1-A)_F-1/n=1.00000005 |  n*(L1-A)_xi/(1-xi)=-1.00000000  (L1-A)_xi/(1-xi)+1/n=0.49999998
+omega=4 n=-0.3: n*(L1-A)_F=-0.07090424  (L1-A)_F-1/n=3.56968081 |  n*(L1-A)_xi/(1-xi)=-0.85994547  (L1-A)_xi/(1-xi)+1/n=-0.46684843
+remainder = full - reference (must vanish linearly as n -> 0):
+omega=1 n=-0.30  rem_F=-1.172305 rem_F/n=+3.9077   rem_X=+0.421438 rem_X/n=-1.4048
+omega=1 n=-0.20  rem_F=-0.686045 rem_F/n=+3.4302   rem_X=+0.243024 rem_X/n=-1.2151
+omega=1 n=-0.10  rem_F=-0.308586 rem_F/n=+3.0859   rem_X=+0.109120 rem_X/n=-1.0912
+omega=1 n=-0.05  rem_F=-0.147618 rem_F/n=+2.9524   rem_X=+0.052442 rem_X/n=-1.0488
+omega=1 n=+0.05  rem_F=+0.137429 rem_F/n=+2.7486   rem_X=-0.049879 rem_X/n=-0.9976
+omega=1 n=+0.10  rem_F=+0.267475 rem_F/n=+2.6747   rem_X=-0.098753 rem_X/n=-0.9875
+   consistency n=-0.3: full F=-2.570461 vs ref+rem; full X=3.865886
+omega=4 n=-0.30  rem_F=-2.772066 rem_F/n=+9.2402   rem_X=+1.089468 rem_X/n=-3.6316
+omega=4 n=-0.20  rem_F=-1.511761 rem_F/n=+7.5588   rem_X=+0.583850 rem_X/n=-2.9192
+omega=4 n=-0.10  rem_F=-0.634632 rem_F/n=+6.3463   rem_X=+0.242769 rem_X/n=-2.4277
+omega=4 n=-0.05  rem_F=-0.293433 rem_F/n=+5.8687   rem_X=+0.112136 rem_X/n=-2.2427
+omega=4 n=+0.05  rem_F=+0.255442 rem_F/n=+5.1088   rem_X=-0.098326 rem_X/n=-1.9665
+omega=4 n=+0.10  rem_F=+0.480940 rem_F/n=+4.8094   rem_X=-0.186787 rem_X/n=-1.8679
+   consistency n=-0.3: full F=-2.535814 vs ref+rem; full X=3.954832

@@ -1,0 +1,9 @@
+(ii): gamma5-odd part of the frame numerator (P_R - P_L), projections G, Q: 0, 0
+(ii) BMHV, path X:  T = -1/18*1/eps^2 + (107/108 + Lp/9)/eps - (107*Lp)/54 - Lp^2/9 + (2581 + 3*Pi^2)/324    N = -1/6*1/eps^2 + (-73/36 + Lp/3)/eps + (73*Lp)/18 - Lp^2/3 + (-1145 + 3*Pi^2)/108
+   path C / author:  T = -1/(18 eps^2) + (107/108 + Lp/9)/eps - 107 Lp/54 - Lp^2/9 + (2581 + 3 Pi^2)/324,  N = -1/(6 eps^2) + (-73/36 + Lp/3)/eps + 73 Lp/18 - Lp^2/3 + (-1145 + 3 Pi^2)/108
+T3: tr[pslash string P_R] - tr[pslash string P_L] in the frame: 0
+T3 BMHV, path X: s = 3/(2*eps^2) + (33/4 - 3*Lp)/eps - (33*Lp)/2 + 3*Lp^2 + (259 - 2*Pi^2)/8 - 6*z3     [path C / author: 3/(2 eps^2) + (33/4 - 3 Lp)/eps - 33 Lp/2 + 3 Lp^2 + (259 - 2 Pi^2)/8 - 6 z3]
+three-gluon function, (c1,c2,c3,c4), tree (2,-1,-1,0); normalisation kappa = 1
+   NDR:  {8/9 + 4/(3*eps) - (4*Lp)/3, -10/9 - 2/(3*eps) + (2*Lp)/3, -10/9 - 2/(3*eps) + (2*Lp)/3, 4/3}
+   BMHV: {20/9 + 4/(3*eps) - (4*Lp)/3, -16/9 - 2/(3*eps) + (2*Lp)/3, -16/9 - 2/(3*eps) + (2*Lp)/3, 4/3}
+   BMHV - NDR = {4/3, -2/3, -2/3, 0}  = (2/3) x tree;  with the finite counterterm (1/6) S_GGG: {5/3, -5/6, -5/6, 0}

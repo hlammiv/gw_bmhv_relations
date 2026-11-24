@@ -1,0 +1,34 @@
+  [PASS] C2^2: Delta_psiGpsi, Delta_psipsi of refL4 = trackL4
+  [PASS] C2CA: Delta_psiGpsi, Delta_psipsi of refL4 = trackL4
+  [PASS] CA^2: Delta_psiGpsi, Delta_psipsi of refL4 = trackL4
+=== z_psi^(2) (units a^2 x colour), exponential form
+col   | KS/L form (n_V = 0)                      | vertex form (n_kin = 0) = E12            | K = n_V - n_kin             
+C2^2  | -(127*xi**2 + 626*xi + 14767)/2880       | -(121*xi**2 - 412*xi + 5651)/2880        | (3*xi**2 + 519*xi + 4558)/1440
+       xi=1: -97/18 | -67/36 | 127/36 ;  xi=0: -14767/2880 | -5651/2880 | 2279/720
+  [PASS] C2^2: K = published L3/L4 value
+  [PASS] C2^2: E12 entry = vertex-form z_psi (= Delta_psipsi)
+  [PASS] C2^2: E12 entry differs from the KS/L-form z_psi by exactly K
+C2CA  | -(42*xi**2 - 4545*xi - 30073)/3456       | -(591*xi**2 - 12762*xi - 66229)/17280    | -(381*xi**2 + 9963*xi + 84136)/17280
+       xi=1: 2161/216 | 245/54 | -1181/216 ;  xi=0: 30073/3456 | 66229/17280 | -10517/2160
+  [PASS] C2CA: K = published L3/L4 value
+  [PASS] C2CA: E12 entry = vertex-form z_psi (= Delta_psipsi)
+  [PASS] C2CA: E12 entry differs from the KS/L-form z_psi by exactly K
+CA^2  | -(73*xi**2 + 994*xi + 8853)/7680         | 0                                        | (73*xi**2 + 994*xi + 8853)/7680
+       xi=1: -31/24 | 0 | 31/24 ;  xi=0: -2951/2560 | 0 | 2951/2560
+  [PASS] CA^2: K = published L3/L4 value
+C2S2  | -(552*xi**2 + 471*xi + 17977)/10800      | -(2679*xi**2 + 1792*xi + 55129)/43200    | -(471*xi**2 - 92*xi - 16779)/43200
+       xi=1: -95/54 | -149/108 | 41/108 ;  xi=0: -17977/10800 | -55129/43200 | 5593/14400
+  [PASS] C2S2: K = published L3/L4 value
+  [PASS] C2S2: E12 entry = vertex-form z_psi (= Delta_psipsi)
+  [PASS] C2S2: E12 entry differs from the KS/L-form z_psi by exactly K
+CAS2  | -(519*xi**2 + 712*xi - 16231)/86400      | 0                                        | (519*xi**2 + 712*xi - 16231)/86400
+       xi=1: 25/144 | 0 | -25/144 ;  xi=0: 16231/86400 | 0 | -16231/86400
+  [PASS] CAS2: K = published L3/L4 value
+  [PASS] CAS2: E12 entry = vertex-form z_psi (= Delta_psipsi)
+  [PASS] CAS2: E12 entry differs from the KS/L-form z_psi by exactly K
+=== linear form and Track H (trackH.tex eq. for z_psi, E5): Y^4 <-> C2^2, Y^2 Tr Y^2 <-> C2 S2
+   KS/L form, linear: z_psi[C2^2] = (873*xi**2 + 2174*xi - 12807)/2880  (Track H Y^4: (873xi^2+2174xi-12807)/2880)
+  [PASS] C2^2 KS-form z_psi + (z1)^2/2 = Track H Y^4 entry at all xi
+   C2S2 KS-form minus Track H Y^2TrY^2 entry = -5/4 (the symmetric one-loop convention difference of L3 Sec. 4)
+  [PASS] C2S2 difference to Track H is the constant -5/4
+=== summary: 18 checks, 0 failed

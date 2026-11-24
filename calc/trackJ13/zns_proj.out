@@ -1,0 +1,5 @@
+Larin-form P1: a^1 pole 0; a^2 double pole 0
+Larin-form P1: Z5^ns = 1 + (-4) a + (4*n_f/9 + 22) a^2 ; Z_MS^ns pole = -8*n_f/3 a^2/ep
+Larin-form P2: a^1 pole 0; a^2 double pole 0
+Larin-form P2: Z5^ns = 1 + (-4) a + (4*n_f/9 + 22) a^2 ; Z_MS^ns pole = -8*n_f/3 a^2/ep
+Larin QED: Z5^ns = 1 - 4a + (22 + 4/9 n_f) a^2 ; Z_MS^ns = 1 - (8/3) n_f a^2/ep

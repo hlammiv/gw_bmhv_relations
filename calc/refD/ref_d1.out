@@ -1,0 +1,30 @@
+
+=== currents, mu perp p ===
+V pole, finite: (xi, xi*(1 - EulerGamma))
+A_HV  (gbar g5)           : delta = 4
+A_R   (free hat)          : delta = xi + 1
+A_L   (free check)        : delta = xi + 1
+A_sym (g g5 (1-RD/2))     : delta = xi/2 + 5/2
+V_GW - V                  : xi/2 + 1/2
+A_sym - V_GW  ('half')    : 2
+HV defect split: evanescent-gluon-vertex part = 2 ; evanescent-propagator part = 2
+R' (scalar-Laplacian) covariant hat: delta' = 1   [exact in d: -4*pi**(3/2)*(d - 5)*(d - 4)/(2**d*sin(pi*d/2)*gamma(d/2 - 1/2)) ]
+
+=== currents, mu || p ===
+V pole, finite: (xi, xi*(-1 - EulerGamma))
+A_HV  (gbar g5)           : delta = 4
+A_R   (free hat)          : delta = xi + 1
+A_L   (free check)        : delta = xi + 1
+A_sym (g g5 (1-RD/2))     : delta = xi/2 + 5/2
+V_GW - V                  : xi/2 + 1/2
+A_sym - V_GW  ('half')    : 2
+HV defect split: evanescent-gluon-vertex part = 2 ; evanescent-propagator part = 2
+R' (scalar-Laplacian) covariant hat: delta' = 7   [exact in d: 4*pi**(3/2)*(d - 4)*(d + 3)/(2**d*sin(pi*d/2)*gamma(d/2 - 1/2)) ]
+
+=== densities ===
+S pole, finite: (xi + 3, -EulerGamma*xi + 2*xi - 3*EulerGamma + 4)
+P_HV: delta = 8
+P_R: delta = xi + 3
+P_GW: delta = xi/2 + 11/2
+S_GW - S: xi/2 + 3/2 ; P_GW - S_GW ('half'): 4
+R' (scalar-Laplacian) covariant hat, pseudoscalar: delta' = 5

@@ -1,0 +1,447 @@
+
+== run bb (K0), 284 graph-projections
+one loop (class l1), per structure, ratio to tree:
+  A: CA pole (9*xi - 17)/12 | S2 pole 2/3
+  B1: CA pole (9*xi - 17)/12 | S2 pole 2/3
+  B2: CA pole (9*xi - 17)/12 | S2 pole 2/3
+two loops (graphs + one-loop counterterm graphs):
+  A    C_A S2  ep^-2: -(2*xi + 3)/4
+  A    C_A S2  ep^-1: -(540*cT*xi - 648*cT + 36*ce*xi**2 + 90*ce*xi - 152*ce - 54*xi**2 - 453*xi + 556)/288
+  A    C_A S2  ep^0 : L**2*(2*xi + 3)/4 + L*(270*cT*xi - 324*cT + 18*ce*xi**2 + 45*ce*xi - 76*ce + 54*xi**2 - 336*xi - 98)/144 + (-25920*cT*xi - 19440*cT + 900*ce*xi**3 - 1020*ce*xi**2 - 1060*ce*xi + 1020*ce - 900*xi**3 - 19320*xi**2 + 10342*xi + 69120*z3 + 64933)/17280
+  A    C2 S2   ep^-2: 0
+  A    C2 S2   ep^-1: (xi + 1)/6
+  A    C2 S2   ep^0 : -2*L - (53*xi + 1152*z3 - 1131)/144
+  B1   C_A S2  ep^-2: -(2*xi + 3)/4
+  B1   C_A S2  ep^-1: -(540*cT*xi - 648*cT + 36*ce*xi**2 + 90*ce*xi - 152*ce - 54*xi**2 - 453*xi + 556)/288
+  B1   C_A S2  ep^0 : L**2*(2*xi + 3)/4 + L*(270*cT*xi - 324*cT + 18*ce*xi**2 + 45*ce*xi - 76*ce + 30*xi**2 - 480*xi - 314)/144 + (-2160*cT*xi**2 - 51840*cT*xi + 58320*cT + 560*ce*xi**3 - 2840*ce*xi**2 - 5520*ce*xi + 11000*ce - 560*xi**3 - 13060*xi**2 + 58002*xi + 69120*z3 + 55673)/17280
+  B1   C2 S2   ep^-2: 0
+  B1   C2 S2   ep^-1: (xi + 1)/6
+  B1   C2 S2   ep^0 : -2*L - (53*xi + 1152*z3 - 1419)/144
+  B2   C_A S2  ep^-2: -(2*xi + 3)/4
+  B2   C_A S2  ep^-1: -(540*cT*xi - 648*cT + 36*ce*xi**2 + 90*ce*xi - 152*ce - 54*xi**2 - 453*xi + 556)/288
+  B2   C_A S2  ep^0 : L**2*(2*xi + 3)/4 + L*(270*cT*xi - 324*cT + 18*ce*xi**2 + 45*ce*xi - 76*ce + 30*xi**2 - 480*xi - 314)/144 + (-2160*cT*xi**2 - 51840*cT*xi + 58320*cT + 560*ce*xi**3 - 2840*ce*xi**2 - 5520*ce*xi + 11000*ce - 560*xi**3 - 13060*xi**2 + 58002*xi + 69120*z3 + 55673)/17280
+  B2   C2 S2   ep^-2: 0
+  B2   C2 S2   ep^-1: (xi + 1)/6
+  B2   C2 S2   ep^0 : -2*L - (53*xi + 1152*z3 - 1419)/144
+  V    C_A S2  ep^-2: 0
+  V    C_A S2  ep^-1: 0
+  V    C_A S2  ep^0 : -L*(xi + 3)**2/3 - (108*cT*xi**2 + 1296*cT*xi - 4212*cT + 17*ce*xi**3 + 91*ce*xi**2 + 199*ce*xi - 523*ce - 17*xi**3 - 313*xi**2 - 2359*xi + 757)/432
+  V    C2 S2   ep^-2: 0
+  V    C2 S2   ep^-1: 0
+  V    C2 S2   ep^0 : 4
+
+== run bh (K0), 69 graph-projections
+CHECK bh projection A vanishes at mh = 0 (exact hat-trace factor)            pass
+CHECK bh projection B1 vanishes at mh = 0 (exact hat-trace factor)           pass
+CHECK bh projection B2 vanishes at mh = 0 (exact hat-trace factor)           pass
+CHECK bh projection A vanishes at mh = 0 (exact hat-trace factor)            pass
+CHECK bh projection B1 vanishes at mh = 0 (exact hat-trace factor)           pass
+CHECK bh projection B2 vanishes at mh = 0 (exact hat-trace factor)           pass
+CHECK bh projection A vanishes at mh = 0 (exact hat-trace factor)            pass
+CHECK bh projection B1 vanishes at mh = 0 (exact hat-trace factor)           pass
+CHECK bh projection B2 vanishes at mh = 0 (exact hat-trace factor)           pass
+one loop (class l1), per structure, ratio to tree:
+  A: CA pole (9*xi - 17)/12 | S2 pole 0
+  B1: CA pole (9*xi - 17)/12 | S2 pole 0
+  B2: CA pole (9*xi - 17)/12 | S2 pole 0
+two loops (graphs + one-loop counterterm graphs):
+  A    C_A S2  ep^-2: -(32*ce*xi**2 - 64*ce*xi - 94*ce - 16*xi**2 + 32*xi + 383)/576
+  A    C_A S2  ep^-1: (1920*L*ce*xi**2 - 3840*L*ce*xi - 5640*L*ce - 1920*L*xi**2 + 3840*L*xi + 5640*L - 25920*cT*xi + 43200*cT - 1320*ce*xi**3 - 3560*ce*xi**2 - 3160*ce*xi + 17640*ce + 1320*xi**3 + 6760*xi**2 + 21168*xi - 16093)/34560
+  A    C_A S2  ep^0 : -L**2*(16*ce*xi**2 - 32*ce*xi - 47*ce - 32*xi**2 + 64*xi - 242)/576 + L*(12960*cT*xi - 21600*cT + 660*ce*xi**3 + 1780*ce*xi**2 + 1580*ce*xi - 8820*ce - 1320*xi**3 - 2440*xi**2 - 8928*xi - 1367)/17280 + (-1555200*cT*xi - 1382400*cT - 81600*ce*xi**3 + 57600*ce*xi**2*z2 - 228800*ce*xi**2 - 115200*ce*xi*z2 + 75200*ce*xi - 169200*ce*z2 + 1072800*ce + 273600*xi**3 - 57600*xi**2*z2 + 91600*xi**2 + 115200*xi*z2 + 734528*xi + 169200*z2 + 1977747)/2073600
+  A    C2 S2   ep^-2: 0
+  A    C2 S2   ep^-1: 0
+  A    C2 S2   ep^0 : 0
+  B1   C_A S2  ep^-2: -(32*ce*xi**2 - 64*ce*xi - 94*ce - 16*xi**2 + 32*xi + 383)/576
+  B1   C_A S2  ep^-1: (1920*L*ce*xi**2 - 3840*L*ce*xi - 5640*L*ce - 1920*L*xi**2 + 3840*L*xi + 5640*L - 25920*cT*xi + 43200*cT - 800*ce*xi**3 - 5680*ce*xi**2 + 240*ce*xi + 23520*ce + 800*xi**3 + 8880*xi**2 + 17768*xi - 21973)/34560
+  B1   C_A S2  ep^0 : -L**2*(16*ce*xi**2 - 32*ce*xi - 47*ce - 32*xi**2 + 64*xi - 242)/576 + L*(12960*cT*xi - 21600*cT + 400*ce*xi**3 + 2840*ce*xi**2 - 120*ce*xi - 11760*ce - 800*xi**3 - 4560*xi**2 - 5528*xi - 15647)/17280 + (-21772800*cT*xi + 19353600*cT - 425600*ce*xi**3 + 403200*ce*xi**2*z2 - 4110400*ce*xi**2 - 806400*ce*xi*z2 + 1881600*ce*xi - 1184400*ce*z2 + 17925600*ce + 1321600*xi**3 - 403200*xi**2*z2 + 5322800*xi**2 + 806400*xi*z2 - 207360*xi*z3 + 8910936*xi + 1184400*z2 + 3110400*z3 + 17106909)/14515200
+  B1   C2 S2   ep^-2: 0
+  B1   C2 S2   ep^-1: 0
+  B1   C2 S2   ep^0 : 0
+  B2   C_A S2  ep^-2: -(32*ce*xi**2 - 64*ce*xi - 94*ce - 16*xi**2 + 32*xi + 383)/576
+  B2   C_A S2  ep^-1: (1920*L*ce*xi**2 - 3840*L*ce*xi - 5640*L*ce - 1920*L*xi**2 + 3840*L*xi + 5640*L - 25920*cT*xi + 43200*cT - 800*ce*xi**3 - 5680*ce*xi**2 + 240*ce*xi + 23520*ce + 800*xi**3 + 8880*xi**2 + 17768*xi - 21973)/34560
+  B2   C_A S2  ep^0 : -L**2*(16*ce*xi**2 - 32*ce*xi - 47*ce - 32*xi**2 + 64*xi - 242)/576 + L*(12960*cT*xi - 21600*cT + 400*ce*xi**3 + 2840*ce*xi**2 - 120*ce*xi - 11760*ce - 800*xi**3 - 4560*xi**2 - 5528*xi - 15647)/17280 + (-21772800*cT*xi + 19353600*cT - 425600*ce*xi**3 + 403200*ce*xi**2*z2 - 4110400*ce*xi**2 - 806400*ce*xi*z2 + 1881600*ce*xi - 1184400*ce*z2 + 17925600*ce + 1321600*xi**3 - 403200*xi**2*z2 + 5322800*xi**2 + 806400*xi*z2 - 207360*xi*z3 + 8910936*xi + 1184400*z2 + 3110400*z3 + 17106909)/14515200
+  B2   C2 S2   ep^-2: 0
+  B2   C2 S2   ep^-1: 0
+  B2   C2 S2   ep^0 : 0
+
+== run hb (K1), 156 graph-projections
+two loops (graphs + one-loop counterterm graphs):
+  A    C_A S2  ep^-2: -(16*ce*xi**2 + 8*ce*xi - 18*ce - 8*xi**2 - 4*xi + 201)/576
+  A    C_A S2  ep^-1: (960*L*ce*xi**2 + 480*L*ce*xi - 1080*L*ce - 960*L*xi**2 - 480*L*xi + 1080*L - 51840*cT*xi + 12960*cT + 40*ce*xi**3 - 7080*ce*xi**2 - 5240*ce*xi + 4600*ce - 40*xi**3 + 9760*xi**2 + 37996*xi + 1649)/34560
+  A    C_A S2  ep^0 : -L**2*(8*ce*xi**2 + 4*ce*xi - 9*ce - 16*xi**2 - 8*xi - 174)/576 + L*(25920*cT*xi - 6480*cT - 20*ce*xi**3 + 3540*ce*xi**2 + 2620*ce*xi - 2300*ce + 40*xi**3 - 2560*xi**2 - 32236*xi - 3029)/17280 + (-14515200*cT*xi - 83462400*cT + 716800*ce*xi**3 + 201600*ce*xi**2*z2 - 4032000*ce*xi**2 + 100800*ce*xi*z2 + 2598400*ce*xi - 226800*ce*z2 - 10656800*ce - 845600*xi**3 - 201600*xi**2*z2 - 933120*xi**2*z3 + 1028040*xi**2 - 100800*xi*z2 - 9642240*xi*z3 + 27162652*xi + 226800*z2 - 49662720*z3 + 46002343)/14515200
+  A    C2 S2   ep^-2: 0
+  A    C2 S2   ep^-1: 0
+  A    C2 S2   ep^0 : 0
+  Av   C_A S2  ep^-2: 0
+  Av   C_A S2  ep^-1: -(ce - 1)*(21*xi**3 - 31*xi**2 + 63*xi - 71)/432
+  Av   C_A S2  ep^0 : L*(21*ce*xi**3 - 31*ce*xi**2 + 63*ce*xi - 71*ce - 42*xi**3 - 82*xi**2 + 378*xi - 578)/432 - (362880*cT*xi - 929880*cT + 14280*ce*xi**3 - 140*ce*xi**2 + 90720*ce*xi - 175420*ce - 27090*xi**3 + 9072*xi**2*z3 - 75404*xi**2 - 152928*xi*z3 - 138846*xi - 690768*z3 + 369293)/90720
+  Av   C2 S2   ep^-2: 0
+  Av   C2 S2   ep^-1: 0
+  Av   C2 S2   ep^0 : 0
+  B1   C_A S2  ep^-2: -(16*ce*xi**2 + 8*ce*xi - 18*ce - 8*xi**2 - 4*xi + 201)/576
+  B1   C_A S2  ep^-1: (960*L*ce*xi**2 + 480*L*ce*xi - 1080*L*ce - 960*L*xi**2 - 480*L*xi + 1080*L - 51840*cT*xi + 12960*cT - 720*ce*xi**3 - 6240*ce*xi**2 - 7600*ce*xi + 3040*ce + 720*xi**3 + 8920*xi**2 + 40356*xi + 3209)/34560
+  B1   C_A S2  ep^0 : -L**2*(8*ce*xi**2 + 4*ce*xi - 9*ce - 16*xi**2 - 8*xi - 174)/576 + L*(25920*cT*xi - 6480*cT + 360*ce*xi**3 + 3120*ce*xi**2 + 3800*ce*xi - 1520*ce - 720*xi**3 - 4600*xi**2 - 25956*xi - 7469)/17280 + (-1814400*cT*xi**2 - 47174400*cT*xi - 18144000*cT - 302400*ce*xi**3 + 201600*ce*xi**2*z2 - 4771200*ce*xi**2 + 100800*ce*xi*z2 - 4580800*ce*xi - 226800*ce*z2 - 2391200*ce + 873600*xi**3 - 201600*xi**2*z2 + 103680*xi**2*z3 + 7038840*xi**2 - 100800*xi*z2 - 1555200*xi*z3 + 50260052*xi + 226800*z2 - 23950080*z3 + 16229983)/14515200
+  B1   C2 S2   ep^-2: 0
+  B1   C2 S2   ep^-1: 0
+  B1   C2 S2   ep^0 : 0
+  B1v  C_A S2  ep^-2: 0
+  B1v  C_A S2  ep^-1: (ce - 1)*(14*xi**3 - 24*xi**2 + 8*xi - 73)/432
+  B1v  C_A S2  ep^0 : -L*(14*ce*xi**3 - 24*ce*xi**2 + 8*ce*xi - 73*ce - 28*xi**3 + 48*xi**2 + 20*xi + 596)/432 + (-22680*cT*xi**2 - 555660*cT*xi + 567000*cT + 5180*ce*xi**3 - 58380*ce*xi**2 - 23380*ce*xi + 12740*ce - 20440*xi**3 + 2592*xi**2*z3 + 105306*xi**2 + 15552*xi*z3 + 496274*xi - 272160*z3 + 82397)/181440
+  B1v  C2 S2   ep^-2: 0
+  B1v  C2 S2   ep^-1: 0
+  B1v  C2 S2   ep^0 : 0
+  B2   C_A S2  ep^-2: -(16*ce*xi**2 + 8*ce*xi - 18*ce - 8*xi**2 - 4*xi + 201)/576
+  B2   C_A S2  ep^-1: (960*L*ce*xi**2 + 480*L*ce*xi - 1080*L*ce - 960*L*xi**2 - 480*L*xi + 1080*L - 51840*cT*xi + 12960*cT - 720*ce*xi**3 - 6240*ce*xi**2 - 7600*ce*xi + 3040*ce + 720*xi**3 + 8920*xi**2 + 40356*xi + 3209)/34560
+  B2   C_A S2  ep^0 : -L**2*(8*ce*xi**2 + 4*ce*xi - 9*ce - 16*xi**2 - 8*xi - 174)/576 + L*(25920*cT*xi - 6480*cT + 360*ce*xi**3 + 3120*ce*xi**2 + 3800*ce*xi - 1520*ce - 720*xi**3 - 4600*xi**2 - 25956*xi - 7469)/17280 + (-1814400*cT*xi**2 - 47174400*cT*xi - 18144000*cT - 302400*ce*xi**3 + 201600*ce*xi**2*z2 - 4771200*ce*xi**2 + 100800*ce*xi*z2 - 4580800*ce*xi - 226800*ce*z2 - 2391200*ce + 873600*xi**3 - 201600*xi**2*z2 + 103680*xi**2*z3 + 7038840*xi**2 - 100800*xi*z2 - 1555200*xi*z3 + 50260052*xi + 226800*z2 - 23950080*z3 + 16229983)/14515200
+  B2   C2 S2   ep^-2: 0
+  B2   C2 S2   ep^-1: 0
+  B2   C2 S2   ep^0 : 0
+  B2v  C_A S2  ep^-2: 0
+  B2v  C_A S2  ep^-1: (ce - 1)*(14*xi**3 - 24*xi**2 + 8*xi - 73)/432
+  B2v  C_A S2  ep^0 : -L*(14*ce*xi**3 - 24*ce*xi**2 + 8*ce*xi - 73*ce - 28*xi**3 + 48*xi**2 + 20*xi + 596)/432 + (-22680*cT*xi**2 - 555660*cT*xi + 567000*cT + 5180*ce*xi**3 - 58380*ce*xi**2 - 23380*ce*xi + 12740*ce - 20440*xi**3 + 2592*xi**2*z3 + 105306*xi**2 + 15552*xi*z3 + 496274*xi - 272160*z3 + 82397)/181440
+  B2v  C2 S2   ep^-2: 0
+  B2v  C2 S2   ep^-1: 0
+  B2v  C2 S2   ep^0 : 0
+
+== run hh (K1), 36 graph-projections
+two loops (graphs + one-loop counterterm graphs):
+  A    C_A S2  ep^-2: -(12*ce*xi**2 - 26*ce*xi - 16*ce - 6*xi**2 + 13*xi - 40)/144
+  A    C_A S2  ep^-1: (144*L*ce*xi**2 - 312*L*ce*xi - 192*L*ce - 144*L*xi**2 + 312*L*xi + 192*L - 1728*cT - 56*ce*xi**3 - 332*ce*xi**2 + 248*ce*xi + 272*ce + 56*xi**3 + 518*xi**2 - 27*xi - 280)/1728
+  A    C_A S2  ep^0 : -L**2*(6*ce*xi**2 - 13*ce*xi - 8*ce - 12*xi**2 + 26*xi + 64)/144 + L*(864*cT + 28*ce*xi**3 + 166*ce*xi**2 - 124*ce*xi - 136*ce - 56*xi**3 - 302*xi**2 + 495*xi + 3352)/864 + (-535680*cT - 3080*ce*xi**3 + 4320*ce*xi**2*z2 - 38600*ce*xi**2 - 9360*ce*xi*z2 + 38600*ce*xi - 5760*ce*z2 - 10360*ce + 10600*xi**3 - 4320*xi**2*z2 + 61150*xi**2 + 9360*xi*z2 - 140827*xi + 5760*z2 - 682768)/103680
+  A    C2 S2   ep^-2: 0
+  A    C2 S2   ep^-1: 0
+  A    C2 S2   ep^0 : 0
+  B1   C_A S2  ep^-2: -(12*ce*xi**2 - 26*ce*xi - 16*ce - 6*xi**2 + 13*xi - 40)/144
+  B1   C_A S2  ep^-1: (144*L*ce*xi**2 - 312*L*ce*xi - 192*L*ce - 144*L*xi**2 + 312*L*xi + 192*L - 1728*cT - 92*ce*xi**3 - 348*ce*xi**2 + 204*ce*xi + 416*ce + 92*xi**3 + 534*xi**2 + 17*xi - 424)/1728
+  B1   C_A S2  ep^0 : -L**2*(6*ce*xi**2 - 13*ce*xi - 8*ce - 12*xi**2 + 26*xi + 64)/144 + L*(864*cT + 46*ce*xi**3 + 174*ce*xi**2 - 102*ce*xi - 208*ce - 92*xi**3 - 318*xi**2 + 1315*xi + 2344)/864 + (-155520*cT*xi - 328320*cT - 11120*ce*xi**3 + 4320*ce*xi**2*z2 - 46080*ce*xi**2 - 9360*ce*xi*z2 + 19920*ce*xi - 5760*ce*z2 + 43040*ce + 23920*xi**3 - 4320*xi**2*z2 + 68070*xi**2 + 9360*xi*z2 - 289551*xi + 5760*z2 - 546124)/103680
+  B1   C2 S2   ep^-2: 0
+  B1   C2 S2   ep^-1: 0
+  B1   C2 S2   ep^0 : 0
+  B2   C_A S2  ep^-2: -(12*ce*xi**2 - 26*ce*xi - 16*ce - 6*xi**2 + 13*xi - 40)/144
+  B2   C_A S2  ep^-1: (144*L*ce*xi**2 - 312*L*ce*xi - 192*L*ce - 144*L*xi**2 + 312*L*xi + 192*L - 1728*cT - 92*ce*xi**3 - 348*ce*xi**2 + 204*ce*xi + 416*ce + 92*xi**3 + 534*xi**2 + 17*xi - 424)/1728
+  B2   C_A S2  ep^0 : -L**2*(6*ce*xi**2 - 13*ce*xi - 8*ce - 12*xi**2 + 26*xi + 64)/144 + L*(864*cT + 46*ce*xi**3 + 174*ce*xi**2 - 102*ce*xi - 208*ce - 92*xi**3 - 318*xi**2 + 1315*xi + 2344)/864 + (-155520*cT*xi - 328320*cT - 11120*ce*xi**3 + 4320*ce*xi**2*z2 - 46080*ce*xi**2 - 9360*ce*xi*z2 + 19920*ce*xi - 5760*ce*z2 + 43040*ce + 23920*xi**3 - 4320*xi**2*z2 + 68070*xi**2 + 9360*xi*z2 - 289551*xi + 5760*z2 - 546124)/103680
+  B2   C2 S2   ep^-2: 0
+  B2   C2 S2   ep^-1: 0
+  B2   C2 S2   ep^0 : 0
+
+== run hb2 (K2), 156 graph-projections
+two loops (graphs + one-loop counterterm graphs):
+  A    C_A S2  ep^-2: -(16*ce*xi**2 + 8*ce*xi - 18*ce - 8*xi**2 - 4*xi + 201)/576
+  A    C_A S2  ep^-1: (960*L*ce*xi**2 + 480*L*ce*xi - 1080*L*ce - 960*L*xi**2 - 480*L*xi + 1080*L - 51840*cT*xi + 12960*cT + 40*ce*xi**3 - 7080*ce*xi**2 - 5240*ce*xi + 4600*ce - 40*xi**3 + 9760*xi**2 + 37996*xi + 1649)/34560
+  A    C_A S2  ep^0 : -L**2*(8*ce*xi**2 + 4*ce*xi - 9*ce - 16*xi**2 - 8*xi - 174)/576 + L*(25920*cT*xi - 6480*cT - 20*ce*xi**3 + 3540*ce*xi**2 + 2620*ce*xi - 2300*ce + 40*xi**3 - 2560*xi**2 - 32236*xi - 3029)/17280 + (-14515200*cT*xi - 83462400*cT + 716800*ce*xi**3 + 201600*ce*xi**2*z2 - 4032000*ce*xi**2 + 100800*ce*xi*z2 + 2598400*ce*xi - 226800*ce*z2 - 10656800*ce - 845600*xi**3 - 201600*xi**2*z2 - 933120*xi**2*z3 + 1028040*xi**2 - 100800*xi*z2 - 9642240*xi*z3 + 27162652*xi + 226800*z2 - 49662720*z3 + 46002343)/14515200
+  A    C2 S2   ep^-2: 0
+  A    C2 S2   ep^-1: 0
+  A    C2 S2   ep^0 : 0
+  Av   C_A S2  ep^-2: 0
+  Av   C_A S2  ep^-1: -(ce - 1)*(21*xi**3 - 31*xi**2 + 63*xi - 71)/864
+  Av   C_A S2  ep^0 : L*(21*ce*xi**3 - 31*ce*xi**2 + 63*ce*xi - 71*ce - 42*xi**3 - 82*xi**2 + 378*xi - 578)/864 - (362880*cT*xi - 929880*cT + 14280*ce*xi**3 - 140*ce*xi**2 + 90720*ce*xi - 175420*ce - 27090*xi**3 + 9072*xi**2*z3 - 75404*xi**2 - 152928*xi*z3 - 138846*xi - 690768*z3 + 369293)/181440
+  Av   C2 S2   ep^-2: 0
+  Av   C2 S2   ep^-1: 0
+  Av   C2 S2   ep^0 : 0
+  B1   C_A S2  ep^-2: -(38*ce*xi**2 - 64*ce*xi - 19*xi**2 + 128*xi - 96)/576
+  B1   C_A S2  ep^-1: (2280*L*ce*xi**2 - 3840*L*ce*xi + 600*L*xi**2 + 18240*L*xi - 4320*cT*xi**2 - 17280*cT*xi - 51840*cT - 440*ce*xi**3 - 8060*ce*xi**2 + 4360*ce*xi - 3460*ce - 160*xi**3 + 7105*xi**2 - 25904*xi + 19924)/34560
+  B1   C_A S2  ep^0 : -L**2*(19*ce*xi**2 - 32*ce*xi + 34*xi**2 + 328*xi + 96)/576 + L*(2160*cT*xi**2 + 8640*cT*xi + 25920*cT + 220*ce*xi**3 + 4030*ce*xi**2 - 2180*ce*xi + 1730*ce - 1280*xi**3 + 5555*xi**2 + 24104*xi + 54476)/17280 + (1814400*cT*xi**2 + 137894400*cT*xi - 604195200*cT + 2452800*ce*xi**3 + 1436400*ce*xi**2*z2 - 10701600*ce*xi**2 - 2419200*ce*xi*z2 + 36321600*ce*xi - 70089600*ce + 6157200*xi**3 + 378000*xi**2*z2 - 1347840*xi**2*z3 - 52025095*xi**2 + 11491200*xi*z2 - 4976640*xi*z3 - 238528944*xi - 264902400*z3 + 130096624)/43545600
+  B1   C2 S2   ep^-2: 0
+  B1   C2 S2   ep^-1: 0
+  B1   C2 S2   ep^0 : 0
+  B1v  C_A S2  ep^-2: (xi - 2)*(22*ce*xi - 6*ce - 11*xi + 99)/576
+  B1v  C_A S2  ep^-1: -(264*L*ce*xi**2 - 600*L*ce*xi + 144*L*ce + 312*L*xi**2 + 3480*L*xi - 144*L - 864*cT*xi**2 + 6048*cT*xi - 8640*cT + 72*ce*xi**3 - 276*ce*xi**2 + 2036*ce*xi - 1112*ce - 192*xi**3 - 571*xi**2 - 12303*xi + 2474)/6912
+  B1v  C_A S2  ep^0 : L**2*(11*ce*xi**2 - 25*ce*xi + 6*ce + 50*xi**2 + 314*xi + 180)/576 - L*(432*cT*xi**2 - 3024*cT*xi + 4320*cT - 36*ce*xi**3 + 138*ce*xi**2 - 1018*ce*xi + 556*ce - 96*xi**3 + 2095*xi**2 + 9075*xi + 11614)/3456 - (362880*cT*xi**2 + 52073280*cT*xi - 102332160*cT + 745920*ce*xi**3 + 166320*ce*xi**2*z2 + 1078560*ce*xi**2 - 378000*ce*xi*z2 + 8221920*ce*xi + 90720*ce*z2 - 13231680*ce + 438480*xi**3 + 196560*xi**2*z2 + 1721088*xi**2*z3 - 16359971*xi**2 + 2192400*xi*z2 - 5847552*xi*z3 - 61864407*xi - 90720*z2 - 51487488*z3 + 22619642)/8709120
+  B1v  C2 S2   ep^-2: 0
+  B1v  C2 S2   ep^-1: 0
+  B1v  C2 S2   ep^0 : 0
+  B2   C_A S2  ep^-2: -(54*ce*xi**2 - 56*ce*xi - 18*ce - 27*xi**2 + 124*xi + 105)/1152
+  B2   C_A S2  ep^-1: (3240*L*ce*xi**2 - 3360*L*ce*xi - 1080*L*ce - 360*L*xi**2 + 17760*L*xi + 1080*L - 4320*cT*xi**2 - 69120*cT*xi - 38880*cT - 1160*ce*xi**3 - 14300*ce*xi**2 - 3240*ce*xi - 420*ce + 560*xi**3 + 16025*xi**2 + 14452*xi + 23133)/69120
+  B2   C_A S2  ep^0 : -L**2*(27*ce*xi**2 - 28*ce*xi - 9*ce + 18*xi**2 + 320*xi - 78)/1152 + L*(2160*cT*xi**2 + 34560*cT*xi + 19440*cT + 580*ce*xi**3 + 7150*ce*xi**2 + 1620*ce*xi + 210*ce - 2000*xi**3 + 955*xi**2 - 1852*xi + 47007)/34560 + (-3628800*cT*xi**2 - 3628800*cT*xi - 658627200*cT + 1545600*ce*xi**3 + 2041200*ce*xi**2*z2 - 25015200*ce*xi**2 - 2116800*ce*xi*z2 + 22579200*ce*xi - 680400*ce*z2 - 77263200*ce + 8778000*xi**3 - 226800*xi**2*z2 - 1036800*xi**2*z3 - 30908575*xi**2 + 11188800*xi*z2 - 9642240*xi*z3 - 87748788*xi + 680400*z2 - 336752640*z3 + 178786573)/87091200
+  B2   C2 S2   ep^-2: 0
+  B2   C2 S2   ep^-1: 0
+  B2   C2 S2   ep^0 : 0
+  B2v  C_A S2  ep^-2: -(xi - 2)*(22*ce*xi - 6*ce - 11*xi + 99)/576
+  B2v  C_A S2  ep^-1: (264*L*ce*xi**2 - 600*L*ce*xi + 144*L*ce + 312*L*xi**2 + 3480*L*xi - 144*L - 864*cT*xi**2 + 6048*cT*xi - 8640*cT + 296*ce*xi**3 - 660*ce*xi**2 + 2164*ce*xi - 2280*ce - 416*xi**3 - 187*xi**2 - 12431*xi + 3642)/6912
+  B2v  C_A S2  ep^0 : -L**2*(11*ce*xi**2 - 25*ce*xi + 6*ce + 50*xi**2 + 314*xi + 180)/576 + L*(432*cT*xi**2 - 3024*cT*xi + 4320*cT - 148*ce*xi**3 + 330*ce*xi**2 - 1082*ce*xi + 1140*ce + 128*xi**3 + 1711*xi**2 + 8915*xi + 6846)/3456 + (-725760*cT*xi**2 + 25401600*cT*xi - 75116160*cT + 994560*ce*xi**3 + 166320*ce*xi**2*z2 - 1723680*ce*xi**2 - 378000*ce*xi*z2 + 7099680*ce*xi + 90720*ce*z2 - 12620160*ce - 542640*xi**3 + 196560*xi**2*z2 + 1845504*xi**2*z3 - 11305283*xi**2 + 2192400*xi*z2 - 5101056*xi*z3 - 38043255*xi - 90720*z2 - 64551168*z3 + 26574698)/8709120
+  B2v  C2 S2   ep^-2: 0
+  B2v  C2 S2   ep^-1: 0
+  B2v  C2 S2   ep^0 : 0
+
+== run bh2 (K2), 51 graph-projections
+CHECK bh2 projection A vanishes at mh = 0 (exact hat-trace factor)           pass
+CHECK bh2 projection B1 vanishes at mh = 0 (exact hat-trace factor)          pass
+CHECK bh2 projection B2 vanishes at mh = 0 (exact hat-trace factor)          pass
+CHECK bh2 projection A vanishes at mh = 0 (exact hat-trace factor)           pass
+CHECK bh2 projection B1 vanishes at mh = 0 (exact hat-trace factor)          pass
+CHECK bh2 projection B2 vanishes at mh = 0 (exact hat-trace factor)          pass
+two loops (graphs + one-loop counterterm graphs):
+  A    C_A S2  ep^-2: -(32*ce*xi**2 - 64*ce*xi - 94*ce - 16*xi**2 + 32*xi + 383)/576
+  A    C_A S2  ep^-1: (1920*L*ce*xi**2 - 3840*L*ce*xi - 5640*L*ce - 1920*L*xi**2 + 3840*L*xi + 5640*L - 25920*cT*xi + 43200*cT - 1320*ce*xi**3 - 3560*ce*xi**2 - 3160*ce*xi + 17640*ce + 1320*xi**3 + 6760*xi**2 + 21168*xi - 16093)/34560
+  A    C_A S2  ep^0 : -L**2*(16*ce*xi**2 - 32*ce*xi - 47*ce - 32*xi**2 + 64*xi - 242)/576 + L*(12960*cT*xi - 21600*cT + 660*ce*xi**3 + 1780*ce*xi**2 + 1580*ce*xi - 8820*ce - 1320*xi**3 - 2440*xi**2 - 8928*xi - 1367)/17280 + (-1555200*cT*xi - 1382400*cT - 81600*ce*xi**3 + 57600*ce*xi**2*z2 - 228800*ce*xi**2 - 115200*ce*xi*z2 + 75200*ce*xi - 169200*ce*z2 + 1072800*ce + 273600*xi**3 - 57600*xi**2*z2 + 91600*xi**2 + 115200*xi*z2 + 734528*xi + 169200*z2 + 1977747)/2073600
+  A    C2 S2   ep^-2: 0
+  A    C2 S2   ep^-1: 0
+  A    C2 S2   ep^0 : 0
+  B1   C_A S2  ep^-2: -(8*ce*xi**3 - 6*ce*xi**2 - 16*ce*xi - 112*ce - 4*xi**3 + 3*xi**2 + 152*xi - 40)/576
+  B1   C_A S2  ep^-1: (480*L*ce*xi**3 - 360*L*ce*xi**2 - 960*L*ce*xi - 6720*L*ce - 480*L*xi**3 + 3240*L*xi**2 + 15360*L*xi + 6720*L - 34560*cT - 1320*ce*xi**3 - 1540*ce*xi**2 - 3560*ce*xi + 6340*ce + 980*xi**3 - 1925*xi**2 - 23432*xi - 2228)/34560
+  B1   C_A S2  ep^0 : -L**2*(4*ce*xi**3 - 3*ce*xi**2 - 8*ce*xi - 56*ce - 8*xi**3 + 78*xi**2 + 232*xi + 208)/576 + L*(17280*cT + 660*ce*xi**3 + 770*ce*xi**2 + 1780*ce*xi - 3170*ce - 2420*xi**3 + 14345*xi**2 + 15152*xi + 92948)/17280 + (97977600*cT*xi - 573350400*cT + 302400*ce*xi**3*z2 + 1008000*ce*xi**3 - 226800*ce*xi**2*z2 + 16800*ce*xi**2 - 604800*ce*xi*z2 + 19084800*ce*xi - 4233600*ce*z2 - 48854400*ce - 302400*xi**3*z2 + 9960300*xi**3 + 2041200*xi**2*z2 + 829440*xi**2*z3 - 78420205*xi**2 + 9676800*xi*z2 - 1866240*xi*z3 - 146119752*xi + 4233600*z2 - 359769600*z3 - 49110368)/43545600
+  B1   C2 S2   ep^-2: 0
+  B1   C2 S2   ep^-1: 0
+  B1   C2 S2   ep^0 : 0
+  B2   C_A S2  ep^-2: -(8*ce*xi**3 + 26*ce*xi**2 - 80*ce*xi - 206*ce - 4*xi**3 - 13*xi**2 + 184*xi + 343)/1152
+  B2   C_A S2  ep^-1: (480*L*ce*xi**3 + 1560*L*ce*xi**2 - 4800*L*ce*xi - 12360*L*ce - 480*L*xi**3 + 1320*L*xi**2 + 19200*L*xi + 12360*L - 25920*cT*xi + 8640*cT - 2120*ce*xi**3 - 7220*ce*xi**2 - 3320*ce*xi + 29860*ce + 1780*xi**3 + 6955*xi**2 - 5664*xi - 24201)/69120
+  B2   C_A S2  ep^0 : -L**2*(4*ce*xi**3 + 13*ce*xi**2 - 40*ce*xi - 103*ce - 8*xi**3 + 46*xi**2 + 296*xi - 34)/1152 + L*(12960*cT*xi - 4320*cT + 1060*ce*xi**3 + 3610*ce*xi**2 + 1660*ce*xi - 14930*ce - 3220*xi**3 + 9785*xi**2 + 9624*xi + 77301)/34560 + (32659200*cT*xi - 515289600*cT + 302400*ce*xi**3*z2 - 268800*ce*xi**3 + 982800*ce*xi**2*z2 - 12314400*ce*xi**2 - 3024000*ce*xi*z2 + 24729600*ce*xi - 7786800*ce*z2 + 4922400*ce - 302400*xi**3*z2 + 13925100*xi**3 + 831600*xi**2*z2 + 829440*xi**2*z3 - 62451805*xi**2 + 12096000*xi*z2 - 2488320*xi*z3 - 119386944*xi + 7786800*z2 - 350438400*z3 + 2210359)/87091200
+  B2   C2 S2   ep^-2: 0
+  B2   C2 S2   ep^-1: 0
+  B2   C2 S2   ep^0 : 0
+
+== run hb-t1 (K1), 36 graph-projections
+one loop (class l1), per structure, ratio to tree:
+  A: CA pole (9*xi - 17)/12 | S2 pole 0
+  B1: CA pole (9*xi - 17)/12 | S2 pole 0
+  B2: CA pole (9*xi - 17)/12 | S2 pole 0
+
+== run hb2-t1 (K2), 36 graph-projections
+one loop (class l1), per structure, ratio to tree:
+  A: CA pole (9*xi - 17)/12 | S2 pole 0
+  B1: CA pole -(3*xi**2 - 12*xi - 11)/24 | S2 pole 0
+  B2: CA pole -(3*xi**2 - 30*xi + 23)/48 | S2 pole 0
+
+== sensitivity to the finite GGG coefficient c3 and the finite Tr_R[T^4] quartic coefficient c4 (F per structure; zero entries omitted by nothing: all printed)
+  SENS bb   d/dc3 (BM 1/6)            A    C_A S2: ep^-2: 0 | ep^-1: 3*(8*xi - 1)/8 | C2 S2 ep^-1: 0
+  SENS bb   d/dc3 (BM 1/6)            B1   C_A S2: ep^-2: 0 | ep^-1: 3*(8*xi - 1)/8 | C2 S2 ep^-1: 0
+  SENS bb   d/dc3 (BM 1/6)            B2   C_A S2: ep^-2: 0 | ep^-1: 3*(8*xi - 1)/8 | C2 S2 ep^-1: 0
+  SENS bb   d/dc3 (BM 1/6)            V    C_A S2: ep^-2: 0 | ep^-1: 0 | C2 S2 ep^-1: 0
+  SENS bb   d/dc4 (Tr_R[T^4], BM 1)   A    C_A S2: ep^-2: 0 | ep^-1: (xi + 5)/48 | C2 S2 ep^-1: 0
+  SENS bb   d/dc4 (Tr_R[T^4], BM 1)   B1   C_A S2: ep^-2: 0 | ep^-1: (xi + 5)/48 | C2 S2 ep^-1: 0
+  SENS bb   d/dc4 (Tr_R[T^4], BM 1)   B2   C_A S2: ep^-2: 0 | ep^-1: (xi + 5)/48 | C2 S2 ep^-1: 0
+  SENS bb   d/dc4 (Tr_R[T^4], BM 1)   V    C_A S2: ep^-2: 0 | ep^-1: 0 | C2 S2 ep^-1: 0
+CHECK bh projection A vanishes at mh = 0 (exact hat-trace factor)            pass
+CHECK bh projection B1 vanishes at mh = 0 (exact hat-trace factor)           pass
+CHECK bh projection B2 vanishes at mh = 0 (exact hat-trace factor)           pass
+  SENS bh   d/dc3 (BM 1/6)            A    C_A S2: ep^-2: 0 | ep^-1: (3*xi + 2)/4 | C2 S2 ep^-1: 0
+  SENS bh   d/dc3 (BM 1/6)            B1   C_A S2: ep^-2: 0 | ep^-1: (3*xi + 2)/4 | C2 S2 ep^-1: 0
+  SENS bh   d/dc3 (BM 1/6)            B2   C_A S2: ep^-2: 0 | ep^-1: (3*xi + 2)/4 | C2 S2 ep^-1: 0
+CHECK bh projection A vanishes at mh = 0 (exact hat-trace factor)            pass
+CHECK bh projection B1 vanishes at mh = 0 (exact hat-trace factor)           pass
+CHECK bh projection B2 vanishes at mh = 0 (exact hat-trace factor)           pass
+  SENS bh   d/dc4 (Tr_R[T^4], BM 1)   A    C_A S2: ep^-2: 0 | ep^-1: 0 | C2 S2 ep^-1: 0
+  SENS bh   d/dc4 (Tr_R[T^4], BM 1)   B1   C_A S2: ep^-2: 0 | ep^-1: 0 | C2 S2 ep^-1: 0
+  SENS bh   d/dc4 (Tr_R[T^4], BM 1)   B2   C_A S2: ep^-2: 0 | ep^-1: 0 | C2 S2 ep^-1: 0
+  SENS hb   d/dc3 (BM 1/6)            A    C_A S2: ep^-2: 0 | ep^-1: (12*xi + 5)/8 | C2 S2 ep^-1: 0
+  SENS hb   d/dc3 (BM 1/6)            B1   C_A S2: ep^-2: 0 | ep^-1: (12*xi + 5)/8 | C2 S2 ep^-1: 0
+  SENS hb   d/dc3 (BM 1/6)            B2   C_A S2: ep^-2: 0 | ep^-1: (12*xi + 5)/8 | C2 S2 ep^-1: 0
+  SENS hb   d/dc3 (BM 1/6)            Av   C_A S2: ep^-2: 0 | ep^-1: 0 | C2 S2 ep^-1: 0
+  SENS hb   d/dc3 (BM 1/6)            B1v  C_A S2: ep^-2: 0 | ep^-1: 0 | C2 S2 ep^-1: 0
+  SENS hb   d/dc3 (BM 1/6)            B2v  C_A S2: ep^-2: 0 | ep^-1: 0 | C2 S2 ep^-1: 0
+  SENS hb   d/dc4 (Tr_R[T^4], BM 1)   A    C_A S2: ep^-2: 0 | ep^-1: 0 | C2 S2 ep^-1: 0
+  SENS hb   d/dc4 (Tr_R[T^4], BM 1)   B1   C_A S2: ep^-2: 0 | ep^-1: 0 | C2 S2 ep^-1: 0
+  SENS hb   d/dc4 (Tr_R[T^4], BM 1)   B2   C_A S2: ep^-2: 0 | ep^-1: 0 | C2 S2 ep^-1: 0
+  SENS hb   d/dc4 (Tr_R[T^4], BM 1)   Av   C_A S2: ep^-2: 0 | ep^-1: 0 | C2 S2 ep^-1: 0
+  SENS hb   d/dc4 (Tr_R[T^4], BM 1)   B1v  C_A S2: ep^-2: 0 | ep^-1: 0 | C2 S2 ep^-1: 0
+  SENS hb   d/dc4 (Tr_R[T^4], BM 1)   B2v  C_A S2: ep^-2: 0 | ep^-1: 0 | C2 S2 ep^-1: 0
+  SENS hh   d/dc3 (BM 1/6)            A    C_A S2: ep^-2: 0 | ep^-1: 0 | C2 S2 ep^-1: 0
+  SENS hh   d/dc3 (BM 1/6)            B1   C_A S2: ep^-2: 0 | ep^-1: 0 | C2 S2 ep^-1: 0
+  SENS hh   d/dc3 (BM 1/6)            B2   C_A S2: ep^-2: 0 | ep^-1: 0 | C2 S2 ep^-1: 0
+  SENS hh   d/dc4 (Tr_R[T^4], BM 1)   A    C_A S2: ep^-2: 0 | ep^-1: 0 | C2 S2 ep^-1: 0
+  SENS hh   d/dc4 (Tr_R[T^4], BM 1)   B1   C_A S2: ep^-2: 0 | ep^-1: 0 | C2 S2 ep^-1: 0
+  SENS hh   d/dc4 (Tr_R[T^4], BM 1)   B2   C_A S2: ep^-2: 0 | ep^-1: 0 | C2 S2 ep^-1: 0
+  SENS hb2  d/dc3 (BM 1/6)            A    C_A S2: ep^-2: 0 | ep^-1: (12*xi + 5)/8 | C2 S2 ep^-1: 0
+  SENS hb2  d/dc3 (BM 1/6)            B1   C_A S2: ep^-2: 0 | ep^-1: (3*xi + 8)/8 | C2 S2 ep^-1: 0
+  SENS hb2  d/dc3 (BM 1/6)            B2   C_A S2: ep^-2: 0 | ep^-1: (15*xi + 13)/16 | C2 S2 ep^-1: 0
+  SENS hb2  d/dc3 (BM 1/6)            Av   C_A S2: ep^-2: 0 | ep^-1: 0 | C2 S2 ep^-1: 0
+  SENS hb2  d/dc3 (BM 1/6)            B1v  C_A S2: ep^-2: 0 | ep^-1: (4*xi - 1)/4 | C2 S2 ep^-1: 0
+  SENS hb2  d/dc3 (BM 1/6)            B2v  C_A S2: ep^-2: 0 | ep^-1: -(4*xi - 1)/4 | C2 S2 ep^-1: 0
+  SENS hb2  d/dc4 (Tr_R[T^4], BM 1)   A    C_A S2: ep^-2: 0 | ep^-1: 0 | C2 S2 ep^-1: 0
+  SENS hb2  d/dc4 (Tr_R[T^4], BM 1)   B1   C_A S2: ep^-2: 0 | ep^-1: 0 | C2 S2 ep^-1: 0
+  SENS hb2  d/dc4 (Tr_R[T^4], BM 1)   B2   C_A S2: ep^-2: 0 | ep^-1: 0 | C2 S2 ep^-1: 0
+  SENS hb2  d/dc4 (Tr_R[T^4], BM 1)   Av   C_A S2: ep^-2: 0 | ep^-1: 0 | C2 S2 ep^-1: 0
+  SENS hb2  d/dc4 (Tr_R[T^4], BM 1)   B1v  C_A S2: ep^-2: 0 | ep^-1: 0 | C2 S2 ep^-1: 0
+  SENS hb2  d/dc4 (Tr_R[T^4], BM 1)   B2v  C_A S2: ep^-2: 0 | ep^-1: 0 | C2 S2 ep^-1: 0
+CHECK bh2 projection A vanishes at mh = 0 (exact hat-trace factor)           pass
+CHECK bh2 projection B1 vanishes at mh = 0 (exact hat-trace factor)          pass
+CHECK bh2 projection B2 vanishes at mh = 0 (exact hat-trace factor)          pass
+  SENS bh2  d/dc3 (BM 1/6)            A    C_A S2: ep^-2: 0 | ep^-1: (3*xi + 2)/4 | C2 S2 ep^-1: 0
+  SENS bh2  d/dc3 (BM 1/6)            B1   C_A S2: ep^-2: 0 | ep^-1: -(xi**2 - xi - 4)/8 | C2 S2 ep^-1: 0
+  SENS bh2  d/dc3 (BM 1/6)            B2   C_A S2: ep^-2: 0 | ep^-1: -(xi - 8)*(xi + 1)/16 | C2 S2 ep^-1: 0
+CHECK bh2 projection A vanishes at mh = 0 (exact hat-trace factor)           pass
+CHECK bh2 projection B1 vanishes at mh = 0 (exact hat-trace factor)          pass
+CHECK bh2 projection B2 vanishes at mh = 0 (exact hat-trace factor)          pass
+  SENS bh2  d/dc4 (Tr_R[T^4], BM 1)   A    C_A S2: ep^-2: 0 | ep^-1: 0 | C2 S2 ep^-1: 0
+  SENS bh2  d/dc4 (Tr_R[T^4], BM 1)   B1   C_A S2: ep^-2: 0 | ep^-1: 0 | C2 S2 ep^-1: 0
+  SENS bh2  d/dc4 (Tr_R[T^4], BM 1)   B2   C_A S2: ep^-2: 0 | ep^-1: 0 | C2 S2 ep^-1: 0
+CHECK bb one-loop YM pole A = (9xi-17)/12                                    pass
+CHECK bb one-loop S2 triangle pole A = 2/3                                   pass
+CHECK bb one-loop YM pole B1 = (9xi-17)/12                                   pass
+CHECK bb one-loop S2 triangle pole B1 = 2/3                                  pass
+CHECK bb one-loop YM pole B2 = (9xi-17)/12                                   pass
+CHECK bb one-loop S2 triangle pole B2 = 2/3                                  pass
+CHECK bb CA A poles L-free                                                   pass
+CHECK bb CA B1 poles L-free                                                  pass
+CHECK bb CA B2 poles L-free                                                  pass
+CHECK bb CA locality F_B1 = F_A (poles)                                      pass
+CHECK bb CA locality F_B2 = F_A (poles)                                      pass
+CHECK bb CA non-local V pole-free                                            pass
+CHECK bb C2 A poles L-free                                                   pass
+CHECK bb C2 B1 poles L-free                                                  pass
+CHECK bb C2 B2 poles L-free                                                  pass
+CHECK bb C2 locality F_B1 = F_A (poles)                                      pass
+CHECK bb C2 locality F_B2 = F_A (poles)                                      pass
+CHECK bb C2 non-local V pole-free                                            pass
+CHECK bb C2S2 M_bb = (xi+1)/(6ep)                                            pass
+CHECK bh one-loop YM pole A = (9xi-17)/12                                    pass
+CHECK bh one-loop S2 triangle pole A = 0                                     pass
+CHECK bh one-loop YM pole B1 = (9xi-17)/12                                   pass
+CHECK bh one-loop S2 triangle pole B1 = 0                                    pass
+CHECK bh one-loop YM pole B2 = (9xi-17)/12                                   pass
+CHECK bh one-loop S2 triangle pole B2 = 0                                    pass
+  note: bh CA A: with ce != 1 the poles contain L (non-local); L/ep coefficient: (ce - 1)*(16*xi**2 - 32*xi - 47)/288
+CHECK bh CA A poles L-free                                                   pass
+  note: bh CA B1: with ce != 1 the poles contain L (non-local); L/ep coefficient: (ce - 1)*(16*xi**2 - 32*xi - 47)/288
+CHECK bh CA B1 poles L-free                                                  pass
+  note: bh CA B2: with ce != 1 the poles contain L (non-local); L/ep coefficient: (ce - 1)*(16*xi**2 - 32*xi - 47)/288
+CHECK bh CA B2 poles L-free                                                  pass
+CHECK bh CA locality F_B1 = F_A (poles)                                      pass
+CHECK bh CA locality F_B2 = F_A (poles)                                      pass
+CHECK bh C2 A poles L-free                                                   pass
+CHECK bh C2 B1 poles L-free                                                  pass
+CHECK bh C2 B2 poles L-free                                                  pass
+CHECK bh C2 locality F_B1 = F_A (poles)                                      pass
+CHECK bh C2 locality F_B2 = F_A (poles)                                      pass
+CHECK bh C2S2 hatted block zero                                              pass
+  note: hb CA A: with ce != 1 the poles contain L (non-local); L/ep coefficient: (ce - 1)*(8*xi**2 + 4*xi - 9)/288
+CHECK hb CA A poles L-free                                                   pass
+  note: hb CA B1: with ce != 1 the poles contain L (non-local); L/ep coefficient: (ce - 1)*(8*xi**2 + 4*xi - 9)/288
+CHECK hb CA B1 poles L-free                                                  pass
+  note: hb CA B2: with ce != 1 the poles contain L (non-local); L/ep coefficient: (ce - 1)*(8*xi**2 + 4*xi - 9)/288
+CHECK hb CA B2 poles L-free                                                  pass
+CHECK hb CA locality F_B1 = F_A (poles)                                      pass
+CHECK hb CA locality F_B2 = F_A (poles)                                      pass
+CHECK hb CA non-local Av pole-free                                           pass
+CHECK hb CA non-local B1v pole-free                                          pass
+CHECK hb CA non-local B2v pole-free                                          pass
+CHECK hb C2 A poles L-free                                                   pass
+CHECK hb C2 B1 poles L-free                                                  pass
+CHECK hb C2 B2 poles L-free                                                  pass
+CHECK hb C2 locality F_B1 = F_A (poles)                                      pass
+CHECK hb C2 locality F_B2 = F_A (poles)                                      pass
+CHECK hb C2 non-local Av pole-free                                           pass
+CHECK hb C2 non-local B1v pole-free                                          pass
+CHECK hb C2 non-local B2v pole-free                                          pass
+CHECK hb C2S2 hatted block zero                                              pass
+  note: hh CA A: with ce != 1 the poles contain L (non-local); L/ep coefficient: (ce - 1)*(2*xi + 1)*(3*xi - 8)/72
+CHECK hh CA A poles L-free                                                   pass
+  note: hh CA B1: with ce != 1 the poles contain L (non-local); L/ep coefficient: (ce - 1)*(2*xi + 1)*(3*xi - 8)/72
+CHECK hh CA B1 poles L-free                                                  pass
+  note: hh CA B2: with ce != 1 the poles contain L (non-local); L/ep coefficient: (ce - 1)*(2*xi + 1)*(3*xi - 8)/72
+CHECK hh CA B2 poles L-free                                                  pass
+CHECK hh CA locality F_B1 = F_A (poles)                                      pass
+CHECK hh CA locality F_B2 = F_A (poles)                                      pass
+CHECK hh C2 A poles L-free                                                   pass
+CHECK hh C2 B1 poles L-free                                                  pass
+CHECK hh C2 B2 poles L-free                                                  pass
+CHECK hh C2 locality F_B1 = F_A (poles)                                      pass
+CHECK hh C2 locality F_B2 = F_A (poles)                                      pass
+CHECK hh C2S2 hatted block zero                                              pass
+  note: hb2 CA A: with ce != 1 the poles contain L (non-local); L/ep coefficient: (ce - 1)*(8*xi**2 + 4*xi - 9)/288
+CHECK hb2 CA A poles L-free                                                  pass
+  note: hb2 CA B1: with ce != 1 the poles contain L (non-local); L/ep coefficient: xi*(19*ce*xi - 32*ce + 5*xi + 152)/288
+DIAG  hb2 CA B1 poles L-free                                                 differs (expected: IR-unsafe)
+  note: hb2 CA B2: with ce != 1 the poles contain L (non-local); L/ep coefficient: (27*ce*xi**2 - 28*ce*xi - 9*ce - 3*xi**2 + 148*xi + 9)/576
+DIAG  hb2 CA B2 poles L-free                                                 differs (expected: IR-unsafe)
+DIAG  hb2 CA locality F_B1 = F_A (poles)                                     differs (expected: IR-unsafe)
+DIAG  hb2 CA locality F_B2 = F_A (poles)                                     differs (expected: IR-unsafe)
+CHECK hb2 CA non-local Av pole-free                                          pass
+DIAG  hb2 CA non-local B1v pole-free                                         differs (expected: IR-unsafe)
+DIAG  hb2 CA non-local B2v pole-free                                         differs (expected: IR-unsafe)
+CHECK hb2 C2 A poles L-free                                                  pass
+DIAG  hb2 C2 B1 poles L-free                                                 equal
+DIAG  hb2 C2 B2 poles L-free                                                 equal
+DIAG  hb2 C2 locality F_B1 = F_A (poles)                                     equal
+DIAG  hb2 C2 locality F_B2 = F_A (poles)                                     equal
+CHECK hb2 C2 non-local Av pole-free                                          pass
+DIAG  hb2 C2 non-local B1v pole-free                                         equal
+DIAG  hb2 C2 non-local B2v pole-free                                         equal
+CHECK hb2 C2S2 hatted block zero                                             pass
+  note: bh2 CA A: with ce != 1 the poles contain L (non-local); L/ep coefficient: (ce - 1)*(16*xi**2 - 32*xi - 47)/288
+CHECK bh2 CA A poles L-free                                                  pass
+  note: bh2 CA B1: with ce != 1 the poles contain L (non-local); L/ep coefficient: (4*ce*xi**3 - 3*ce*xi**2 - 8*ce*xi - 56*ce - 4*xi**3 + 27*xi**2 + 128*xi + 56)/288
+DIAG  bh2 CA B1 poles L-free                                                 differs (expected: IR-unsafe)
+  note: bh2 CA B2: with ce != 1 the poles contain L (non-local); L/ep coefficient: (4*ce*xi**3 + 13*ce*xi**2 - 40*ce*xi - 103*ce - 4*xi**3 + 11*xi**2 + 160*xi + 103)/576
+DIAG  bh2 CA B2 poles L-free                                                 differs (expected: IR-unsafe)
+DIAG  bh2 CA locality F_B1 = F_A (poles)                                     differs (expected: IR-unsafe)
+DIAG  bh2 CA locality F_B2 = F_A (poles)                                     differs (expected: IR-unsafe)
+CHECK bh2 C2 A poles L-free                                                  pass
+DIAG  bh2 C2 B1 poles L-free                                                 equal
+DIAG  bh2 C2 B2 poles L-free                                                 equal
+DIAG  bh2 C2 locality F_B1 = F_A (poles)                                     equal
+DIAG  bh2 C2 locality F_B2 = F_A (poles)                                     equal
+CHECK bh2 C2S2 hatted block zero                                             pass
+CHECK hb-t1 one-loop YM pole A = (9xi-17)/12                                 pass
+CHECK hb-t1 one-loop S2 triangle pole A = 0                                  pass
+CHECK hb-t1 one-loop YM pole B1 = (9xi-17)/12                                pass
+CHECK hb-t1 one-loop S2 triangle pole B1 = 0                                 pass
+CHECK hb-t1 one-loop YM pole B2 = (9xi-17)/12                                pass
+CHECK hb-t1 one-loop S2 triangle pole B2 = 0                                 pass
+CHECK hb2-t1 one-loop YM pole A = (9xi-17)/12                                pass
+CHECK hb2-t1 one-loop S2 triangle pole A = 0                                 pass
+DIAG  hb2-t1 one-loop YM pole B1 = (9xi-17)/12                               differs (expected: IR-unsafe)
+CHECK hb2-t1 one-loop S2 triangle pole B1 = 0                                pass
+DIAG  hb2-t1 one-loop YM pole B2 = (9xi-17)/12                               differs (expected: IR-unsafe)
+CHECK hb2-t1 one-loop S2 triangle pole B2 = 0                                pass
+
+== results per C_A S2 (poles of F, = minus the singular counterterm), symbolic c_T, ce:
+bb     M_bb: ep^-2: -(2*xi + 3)/4
+bb     M_bb: ep^-1: -3*cT*(5*xi - 6)/8 + (18*xi**2 + 363*xi - 404)/288
+       BM set (c_T=5/6, ce=1): -(2*xi + 3)/4 /ep^2 + (18*xi**2 - 87*xi + 136)/288 /ep
+       c_T derivative of single pole: -3*(5*xi - 6)/8 ; double pole c_T-free: True
+       SW-type c_T = 0: -(2*xi + 3)/4 /ep^2 + (18*xi**2 + 363*xi - 404)/288 /ep
+       Landau xi=0 (BM set): -3/4 /ep^2 + 17/36 /ep
+       xi=1 in KS units (x2): -5/2 /ep^2 + 67/144 /ep
+CHECK bb M_bb = L9 (both poles, general xi, BM set)                          pass
+CHECK bb M_bb = KS (4.11) at xi=1                                            pass
+bh     M_bh: ep^-2: -(16*xi**2 - 32*xi + 289)/576
+bh     M_bh: ep^-1: -cT*(3*xi - 5)/4 + (3200*xi**2 + 18008*xi + 1547)/34560
+       BM set (c_T=5/6, ce=1): -(16*xi**2 - 32*xi + 289)/576 /ep^2 + (3200*xi**2 - 3592*xi + 37547)/34560 /ep
+       c_T derivative of single pole: -(3*xi - 5)/4 ; double pole c_T-free: True
+       SW-type c_T = 0: -(16*xi**2 - 32*xi + 289)/576 /ep^2 + (3200*xi**2 + 18008*xi + 1547)/34560 /ep
+       Landau xi=0 (BM set): -289/576 /ep^2 + 37547/34560 /ep
+       xi=1 in KS units (x2): -91/96 /ep^2 + 2477/1152 /ep
+CHECK bh M_bh = L9 (both poles, general xi, BM set)                          pass
+CHECK bh M_bh = KS (4.11) at xi=1                                            pass
+hb     M_hb: ep^-2: -(8*xi**2 + 4*xi + 183)/576
+hb     M_hb: ep^-1: -3*cT*(4*xi - 1)/8 + (2680*xi**2 + 32756*xi + 6249)/34560
+       BM set (c_T=5/6, ce=1): -(8*xi**2 + 4*xi + 183)/576 /ep^2 + (2680*xi**2 - 10444*xi + 17049)/34560 /ep
+       c_T derivative of single pole: -3*(4*xi - 1)/8 ; double pole c_T-free: True
+       SW-type c_T = 0: -(8*xi**2 + 4*xi + 183)/576 /ep^2 + (2680*xi**2 + 32756*xi + 6249)/34560 /ep
+       Landau xi=0 (BM set): -61/192 /ep^2 + 5683/11520 /ep
+       xi=1 in KS units (x2): -65/96 /ep^2 + 619/1152 /ep
+CHECK hb M_hb = L9 (both poles, general xi, BM set)                          pass
+CHECK hb M_hb = KS (4.11) at xi=1                                            pass
+hh     M_hh: ep^-2: -(6*xi**2 - 13*xi - 56)/144
+hh     M_hh: ep^-1: -cT + (186*xi**2 + 221*xi - 8)/1728
+       BM set (c_T=5/6, ce=1): -(6*xi**2 - 13*xi - 56)/144 /ep^2 + (186*xi**2 + 221*xi - 1448)/1728 /ep
+       c_T derivative of single pole: -1 ; double pole c_T-free: True
+       SW-type c_T = 0: -(6*xi**2 - 13*xi - 56)/144 /ep^2 + (186*xi**2 + 221*xi - 8)/1728 /ep
+       Landau xi=0 (BM set): 7/18 /ep^2 + -181/216 /ep
+       xi=1 in KS units (x2): 7/8 /ep^2 + -347/288 /ep
+CHECK hh M_hh = L9 (both poles, general xi, BM set)                          pass
+CHECK hh M_hh = KS (4.11) at xi=1                                            pass
+hb2    M_hb: ep^-2: -(8*xi**2 + 4*xi + 183)/576
+hb2    M_hb: ep^-1: -3*cT*(4*xi - 1)/8 + (2680*xi**2 + 32756*xi + 6249)/34560
+       BM set (c_T=5/6, ce=1): -(8*xi**2 + 4*xi + 183)/576 /ep^2 + (2680*xi**2 - 10444*xi + 17049)/34560 /ep
+       c_T derivative of single pole: -3*(4*xi - 1)/8 ; double pole c_T-free: True
+       SW-type c_T = 0: -(8*xi**2 + 4*xi + 183)/576 /ep^2 + (2680*xi**2 + 32756*xi + 6249)/34560 /ep
+       Landau xi=0 (BM set): -61/192 /ep^2 + 5683/11520 /ep
+       xi=1 in KS units (x2): -65/96 /ep^2 + 619/1152 /ep
+CHECK hb2 M_hb = L9 (both poles, general xi, BM set)                         pass
+CHECK hb2 M_hb = KS (4.11) at xi=1                                           pass
+bh2    M_bh: ep^-2: -(16*xi**2 - 32*xi + 289)/576
+bh2    M_bh: ep^-1: -cT*(3*xi - 5)/4 + (3200*xi**2 + 18008*xi + 1547)/34560
+       BM set (c_T=5/6, ce=1): -(16*xi**2 - 32*xi + 289)/576 /ep^2 + (3200*xi**2 - 3592*xi + 37547)/34560 /ep
+       c_T derivative of single pole: -(3*xi - 5)/4 ; double pole c_T-free: True
+       SW-type c_T = 0: -(16*xi**2 - 32*xi + 289)/576 /ep^2 + (3200*xi**2 + 18008*xi + 1547)/34560 /ep
+       Landau xi=0 (BM set): -289/576 /ep^2 + 37547/34560 /ep
+       xi=1 in KS units (x2): -91/96 /ep^2 + 2477/1152 /ep
+CHECK bh2 M_bh = L9 (both poles, general xi, BM set)                         pass
+CHECK bh2 M_bh = KS (4.11) at xi=1                                           pass
+CHECK kinematics K1 vs K2 poles equal (hb, hb2)                              pass
+CHECK kinematics K1 vs K2 poles equal (bh, bh2)                              pass
+
+111 checks, 111 pass
+22 diagnostic K2 B-structure entries (IR-unsafe by construction, not tests): 12 differ from the UV value, 10 equal

@@ -1,0 +1,9 @@
+  two-hat structures: same order -> -n**2 + 2*n ; reversed -> n**2   => tau(single-trace projection) = 2
+  double-trace projection: same order -> n ; reversed -> n   => tau = 1
+  flip coefficient in tree : n: 0        eps: 0
+  flip coefficient in flip : n: 1        eps: 1
+  flip coefficient in Xa   : n: 4*n      eps: -8*epsilon
+  flip coefficient in Xb   : n: 0        eps: 0
+  flip coefficient in Xc   : n: 0        eps: 0
+  => (1/2)Xa has -4 eps * flip (the C1 term of (4.17)); Xb, Xc have none; the C2, C3 flips of (4.17) are
+     cancelled by the flip inside E_NDR = -(1/2)(C2+C3)(Xa - Xc) evaluated with HV Gamma.

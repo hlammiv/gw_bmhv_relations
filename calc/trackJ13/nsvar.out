@@ -1,0 +1,5 @@
+sym tree projections: {'T1': 384*(ep - 2)*(ep - 1)*(2*ep - 3)*(2*ep - 1), 'T2': -192*(ep - 1)*(2*ep - 3)*(2*ep - 1)}
+symmetric-current P1: a^1 pole 0; a^2 double pole 0
+symmetric-current P1: Z5^ns = 1 + (-4) a + (4*n_f/9 + 22) a^2 ; Z_MS^ns pole = -8*n_f/3 a^2/ep
+symmetric-current P2: a^1 pole 0; a^2 double pole 0
+symmetric-current P2: Z5^ns = 1 + (-4) a + (4*n_f/9 + 22) a^2 ; Z_MS^ns pole = -8*n_f/3 a^2/ep

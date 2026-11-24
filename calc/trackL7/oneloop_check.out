@@ -1,0 +1,3 @@
+analytic f1/f0 (xi part) = ep/6
+code one-loop S1 = -(xi - 1)*(3*L*ep - 5*ep - 3)/18 ; predicted = -(xi - 1)*(3*L*ep - 5*ep - 3)/18
+summary: PASS

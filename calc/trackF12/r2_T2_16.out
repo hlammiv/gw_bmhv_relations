@@ -1,0 +1,4 @@
+T2 ray (triangle, n = 16), w = [0.4538, 0.5462, 0.0]
+RESULT T2 n=16 s=0.1   : leg 1: perp 1.4e-03, X/C = -2.982799 (res 1e-16), WI 2e-15;  leg 2: perp 1.4e-03, X/C = -2.982240 (res 3e-16), WI 9e-16;  [22s]
+RESULT T2 n=16 s=0.01  : leg 1: perp 1.4e-05, X/C = -2.999735 (res 2e-16), WI 4e-14;  leg 2: perp 1.4e-05, X/C = -2.999729 (res 2e-16), WI 6e-15;  [23s]
+RESULT T2 n=16 s=0.001 : leg 1: perp 1.4e-07, X/C = -2.999996 (res 2e-16), WI 5e-12;  leg 2: perp 1.4e-07, X/C = -2.999996 (res 3e-16), WI 7e-12;  [22s]

@@ -1,0 +1,82 @@
+T7 E1 E2 E3 Pa Qa Pb Qb      pts 96  scan 2  LP 2  same True  non-integer LP normals 0  (12s)
+   omega=2 eps-part=-2  r in {0,-2}: True  hits 62  soft: L0 L1
+   omega=0 eps-part=0  r in {0,-2}: True  hits 338  soft: (hard)
+T7 E1 E2 E3 Pa Qa Pb Qb      pts 96  scan 2  LP 0  same False  non-integer LP normals 0  (7s)
+T7 E1 E3 Pa Qa E2 Pb Qb      pts 135  scan 5  LP 5  same True  non-integer LP normals 0  (12s)
+   omega=2 eps-part=-6  r in {0,-2}: True  hits 342  soft: L1 L2 L3 L4 L5 L6 Gp(ph) Gq(ph)
+   omega=3 eps-part=-4  r in {0,-2}: True  hits 5  soft: L3 L4 L5 Gp(ph)
+   omega=3 eps-part=-4  r in {0,-2}: True  hits 2  soft: L2 L3 L4 Gq(ph)
+   omega=2 eps-part=-2  r in {0,-2}: True  hits 13  soft: L3 L4
+   omega=0 eps-part=0  r in {0,-2}: True  hits 38  soft: (hard)
+T7 E1 E3 Pa Qa E2 Pb Qb      pts 135  scan 5  LP 0  same False  non-integer LP normals 0  (9s)
+T7 E1 Pa E2 Qa E3 Pb Qb      pts 143  scan 7  LP 6  same False  non-integer LP normals 0  (12s)
+   omega=5 eps-part=-6  r in {0,-2}: True  hits 2  soft: L1 L2 L3 L5 L6 Gq(ph)
+   omega=5 eps-part=-6  r in {0,-2}: True  hits 0  soft: L0 L1 L2 L4 L5 Gp(ph)
+   omega=4 eps-part=-6  r in {0,-2}: True  hits 6  soft: L0 L1 L2 L3 Gp(ph) Gq(ph)
+   omega=3 eps-part=-4  r in {0,-2}: True  hits 11  soft: L1 L2 L3 Gq(ph)
+   omega=3 eps-part=-4  r in {0,-2}: True  hits 6  soft: L0 L1 L2 Gp(ph)
+   omega=2 eps-part=-2  r in {0,-2}: True  hits 33  soft: L1 L2
+   omega=0 eps-part=0  r in {0,-2}: True  hits 342  soft: (hard)
+T7 E1 Pa E2 Qa E3 Pb Qb      pts 143  scan 7  LP 0  same False  non-integer LP normals 0  (10s)
+T7 E1 Pa Qa E3 Pb E2 Qb      pts 143  scan 7  LP 6  same False  non-integer LP normals 0  (14s)
+   omega=4 eps-part=-6  r in {0,-2}: True  hits 4  soft: L3 L4 L5 L6 Gp(ph) Gq(ph)
+   omega=5 eps-part=-6  r in {0,-2}: True  hits 0  soft: L1 L2 L4 L5 L6 Gq(ph)
+   omega=5 eps-part=-6  r in {0,-2}: True  hits 5  soft: L0 L1 L3 L4 L5 Gp(ph)
+   omega=3 eps-part=-4  r in {0,-2}: True  hits 11  soft: L3 L4 L5 Gp(ph)
+   omega=3 eps-part=-4  r in {0,-2}: True  hits 11  soft: L4 L5 L6 Gq(ph)
+   omega=2 eps-part=-2  r in {0,-2}: True  hits 50  soft: L4 L5
+   omega=0 eps-part=0  r in {0,-2}: True  hits 319  soft: (hard)
+T7 E1 Pa Qa E3 Pb E2 Qb      pts 143  scan 7  LP 0  same False  non-integer LP normals 0  (10s)
+T7 E1 E2 Pa Pb Qa Qb E3      pts 60  scan 2  LP 2  same True  non-integer LP normals 0  (9s)
+   omega=2 eps-part=-6  r in {0,-2}: True  hits 313  soft: L0 L1 L2 L3 L4 L5 Gp(ph) Gq(ph)
+   omega=0 eps-part=0  r in {0,-2}: True  hits 33  soft: (hard)
+T7 E1 E2 Pa Pb Qa Qb E3      pts 60  scan 2  LP 0  same False  non-integer LP normals 0  (6s)
+T7 E1 E3 Pa Qa E2 Qb Pb      pts 125  scan 4  LP 4  same True  non-integer LP normals 0  (11s)
+   omega=2 eps-part=-6  r in {0,-2}: True  hits 283  soft: L1 L2 L3 L4 L5 L6 Gp(ph) Gq(ph)
+   omega=2 eps-part=-4  r in {0,-2}: True  hits 84  soft: L2 L3 L4 L5 Gq(ph)
+   omega=2 eps-part=-2  r in {0,-2}: True  hits 14  soft: L3 L4
+   omega=0 eps-part=0  r in {0,-2}: True  hits 16  soft: (hard)
+T7 E1 E3 Pa Qa E2 Qb Pb      pts 125  scan 4  LP 0  same False  non-integer LP normals 0  (10s)
+T7 E1 Pa E3 Qa Pb E2 Qb      pts 143  scan 6  LP 6  same True  non-integer LP normals 0  (13s)
+   omega=3 eps-part=-6  r in {0,-2}: True  hits 80  soft: L2 L3 L4 L5 L6 Gp(ph) Gq(ph)
+   omega=5 eps-part=-6  r in {0,-2}: True  hits 2  soft: L0 L1 L3 L4 L5 Gp(ph)
+   omega=3 eps-part=-4  r in {0,-2}: True  hits 9  soft: L3 L4 L5 Gp(ph)
+   omega=3 eps-part=-4  r in {0,-2}: True  hits 1  soft: L4 L5 L6 Gq(ph)
+   omega=2 eps-part=-2  r in {0,-2}: True  hits 41  soft: L4 L5
+   omega=0 eps-part=0  r in {0,-2}: True  hits 267  soft: (hard)
+T7 E1 Pa E3 Qa Pb E2 Qb      pts 143  scan 6  LP 0  same False  non-integer LP normals 0  (11s)
+V8 E2 A B Pa Pb              pts 95  scan 3  LP 3  same True  non-integer LP normals 0  (12s)
+   omega=1 eps-part=-6  r in {0,-2}: True  hits 294  soft: L0 L1 L2 L3 L4 Gp(ph) GA(ph) GB(ph)
+   omega=2 eps-part=-4  r in {0,-2}: True  hits 73  soft: L0 L2 L3 L4 Gp(ph)
+   omega=0 eps-part=0  r in {0,-2}: True  hits 19  soft: (hard)
+V8 E2 A B Pa Pb              pts 95  scan 3  LP 0  same False  non-integer LP normals 0  (8s)
+TIMEOUT V8CT E2 Pa A Pb B ins@Gp LP
+TIMEOUT V8CT E2 Pa A Pb B ins@Gp box
+TIMEOUT V8CT E2 A Pa B Pb ins@L1 LP
+TIMEOUT V8CT E2 A Pa B Pb ins@L1 box
+V8CT E2 A B ins@L0,L1        pts 58  scan 3  LP 3  same True  non-integer LP normals 0  (10s)
+   omega=1 eps-part=-4  r in {0,-2}: True  hits 331  soft: L0x L0y L1x L1y L2 GA(ph) GB(ph)
+   omega=2 eps-part=-2  r in {0,-2}: True  hits 27  soft: L0x L0y L2
+   omega=0 eps-part=0  r in {0,-2}: True  hits 35  soft: (hard)
+V8CT E2 A B ins@L0,L1        pts 58  scan 3  LP 0  same False  non-integer LP normals 0  (4s)
+V8CT E2 A B                  pts 28  scan 3  LP 3  same True  non-integer LP normals 0  (5s)
+   omega=1 eps-part=-4  r in {0,-2}: True  hits 312  soft: L0 L1 L2 GA(ph) GB(ph)
+   omega=2 eps-part=-2  r in {0,-2}: True  hits 36  soft: L0 L2
+   omega=0 eps-part=0  r in {0,-2}: True  hits 51  soft: (hard)
+V8CT E2 A B                  pts 28  scan 3  LP 0  same False  non-integer LP normals 0  (0s)
+V8CT E2 A B ins@L0           pts 41  scan 3  LP 3  same True  non-integer LP normals 0  (6s)
+   omega=1 eps-part=-4  r in {0,-2}: True  hits 315  soft: L0x L0y L1 L2 GA(ph) GB(ph)
+   omega=2 eps-part=-2  r in {0,-2}: True  hits 50  soft: L0x L0y L2
+   omega=0 eps-part=0  r in {0,-2}: True  hits 33  soft: (hard)
+V8CT E2 A B ins@L0           pts 41  scan 3  LP 0  same False  non-integer LP normals 0  (1s)
+V8CT E2 B A ins@L2           pts 41  scan 3  LP 3  same True  non-integer LP normals 0  (5s)
+   omega=1 eps-part=-4  r in {0,-2}: True  hits 315  soft: L0 L1 L2x L2y GA(ph) GB(ph)
+   omega=2 eps-part=-2  r in {0,-2}: True  hits 60  soft: L0 L2x L2y
+   omega=0 eps-part=0  r in {0,-2}: True  hits 24  soft: (hard)
+V8CT E2 B A ins@L2           pts 41  scan 3  LP 0  same False  non-integer LP normals 0  (1s)
+V8 E2 A Pa B Pb              pts 125  scan 4  LP 0  same False  non-integer LP normals 0  (11s)
+V8 E2 A Pa B Pb              pts 125  scan 4  LP 4  same True  non-integer LP normals 0  (11s)
+   omega=1 eps-part=-6  r in {0,-2}: True  hits 221  soft: L0 L1 L2 L3 L4 Gp(ph) GA(ph) GB(ph)
+   omega=3 eps-part=-4  r in {0,-2}: True  hits 1  soft: L0 L3 L4 Gp(ph)
+   omega=2 eps-part=-2  r in {0,-2}: True  hits 4  soft: L0 L4
+   omega=0 eps-part=0  r in {0,-2}: True  hits 22  soft: (hard)

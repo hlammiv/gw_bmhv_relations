@@ -1,0 +1,10 @@
+n=1: Poisson form factors max dev 2.2e-16 (lambda=0.465); 1-form level N+1 heat-kernel check 1.2e-16  OK
+     self-energy integrand vs closed form 4.5e-16;  vertex integrand vs closed form 1.3e-15;
+     Ward identity Lambda^mu + dSigma/dp_mu (xi=1,0,3) 2.7e-10;  mass-like part P_R Sigma P_R 0.0e+00  OK
+     [D, exp(iKX)] = i (kslash + khat.c) exp(iKX) on low levels: 1.1e-15  OK
+n=2: Poisson form factors max dev 1.7e-16 (lambda=0.408); 1-form level N+1 heat-kernel check 1.1e-16  OK
+     self-energy integrand vs closed form 1.1e-15;  vertex integrand vs closed form 1.3e-15;
+     Ward identity Lambda^mu + dSigma/dp_mu (xi=1,0,3) 2.7e-10;  mass-like part P_R Sigma P_R 0.0e+00  OK
+     [D, exp(iKX)] = i (kslash + khat.c) exp(iKX) on low levels: 8.9e-09  OK
+
+ALL OK

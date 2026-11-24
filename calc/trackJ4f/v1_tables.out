@@ -1,0 +1,10 @@
+(a) direct table vs refM3b/barmom: 209 monomials, 0 differ
+(b) rule chain at r = 1 equals the direct chain (9 monomials): True
+     [(1, 1)] [] 4 4
+     [(1, 2)] [] 0 0
+     [(1, 1), (2, 2)] [] 16 16
+     [(1, 2), (1, 2)] [] 4 4
+     [] [1, 1] 9/25 9/25
+     [(1, 2)] [1, 2] 9/25 9/25
+     [(1, 1), (1, 2)] [2, 2] 0 0
+(c) rule chain at r = 9/25, d = 7: Gaussian check True

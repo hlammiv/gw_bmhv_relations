@@ -1,0 +1,57 @@
+== n=1 (two-point Jacobian kernel, O(alpha A)); note eq. (kernels) line 1 and the display after 'Example, n=1'
+  [PASS] m=1.0: order p^3:  K^R_mu = (i/3) p^2 p_mu   (m-independent): 1.78e-15
+  [PASS] m=1.0:             K^L = -K^R: 6.66e-16
+  [PASS] m=1.0: order p^5:  -2i p_mu * (p^4/(60 m^2))  (note: +p^4/60m^2 inside the bracket): 3.56e-15
+  [PASS] m=1.0, Lambda=1000: order p^1 (divergent): K^R_mu = -2i p_mu m^2 (ln(Lam^2/m^2) - 1) + O(m^4/Lam^2): 1.56e-07
+  [PASS] m=1.0, Lambda=100000: order p^1 (divergent): K^R_mu = -2i p_mu m^2 (ln(Lam^2/m^2) - 1) + O(m^4/Lam^2): 9.08e-12
+  [PASS] m=1.0: order p^0 vanishes (cutoff 1e3): 0.00e+00
+  [PASS] m=2.7: order p^3:  K^R_mu = (i/3) p^2 p_mu   (m-independent): 1.81e-15
+  [PASS] m=2.7:             K^L = -K^R: 1.15e-15
+  [PASS] m=2.7: order p^5:  -2i p_mu * (p^4/(60 m^2))  (note: +p^4/60m^2 inside the bracket): 6.59e-16
+  [PASS] m=2.7, Lambda=1000: order p^1 (divergent): K^R_mu = -2i p_mu m^2 (ln(Lam^2/m^2) - 1) + O(m^4/Lam^2): 1.35e-06
+  [PASS] m=2.7, Lambda=100000: order p^1 (divergent): K^R_mu = -2i p_mu m^2 (ln(Lam^2/m^2) - 1) + O(m^4/Lam^2): 7.28e-11
+  [PASS] m=2.7: order p^0 vanishes (cutoff 1e3): 0.00e+00
+   -> the m^2 x log-divergent photon-mass-variation term is confirmed; coefficient of the log: -2i p_mu m^2 (universal),
+      the '-1' is specific to the sharp cutoff on the loop momentum with this routing.
+== n=2, sterile partner (RR): note eq. (kernels) line 2; 2004.14398 eq. (BIMSp1_BonDeGG)
+  [PASS] m=1.0: K^RR = (i/3)[(p1^2-p2^2) d - 2 p1p1 + 2 p2p2] - (2i/3) eps p1 p2: 1.14e-15
+  [PASS] m=1.0: order p^0 of K^RR (would be m^2 log) vanishes: 0.00e+00
+  [PASS] m=1.0: K^RL order p^0 = +1 2i m^2 (ln(Lam^2/m^2) + c) delta_mu_nu, c = -1.0000; off-diagonal/trace-free part: 0.00e+00
+  [PASS]        log coefficient equals that of n=1 (so the divergence is delta_alpha of -m^2 ln(Lam^2) tr(R-L)^2/16pi^2): 2.00e-08
+  [PASS] m=1.0: K^LR order p^0 = -1 2i m^2 (ln(Lam^2/m^2) + c) delta_mu_nu, c = -1.0000; off-diagonal/trace-free part: 0.00e+00
+  [PASS]        log coefficient equals that of n=1 (so the divergence is delta_alpha of -m^2 ln(Lam^2) tr(R-L)^2/16pi^2): 2.00e-08
+  [PASS] m=2.7: K^RR = (i/3)[(p1^2-p2^2) d - 2 p1p1 + 2 p2p2] - (2i/3) eps p1 p2: 6.66e-16
+  [PASS] m=2.7: order p^0 of K^RR (would be m^2 log) vanishes: 0.00e+00
+  [PASS] m=2.7: K^RL order p^0 = +1 2i m^2 (ln(Lam^2/m^2) + c) delta_mu_nu, c = -1.0000; off-diagonal/trace-free part: 0.00e+00
+  [PASS]        log coefficient equals that of n=1 (so the divergence is delta_alpha of -m^2 ln(Lam^2) tr(R-L)^2/16pi^2): 1.46e-07
+  [PASS] m=2.7: K^LR order p^0 = -1 2i m^2 (ln(Lam^2/m^2) + c) delta_mu_nu, c = -1.0000; off-diagonal/trace-free part: 0.00e+00
+  [PASS]        log coefficient equals that of n=1 (so the divergence is delta_alpha of -m^2 ln(Lam^2) tr(R-L)^2/16pi^2): 1.46e-07
+   2004.14398 (BIMSp1_BonDeGG) divergent part: S2 f^abc[(p1^2-p2^2) g - 2 p1p1 + 2 p2p2] + 2 d_R^abc eps p1 p2:
+   same even tensor; |odd/even| = 2 in both; group structure follows from K_even antisymmetric / K_odd symmetric under (p1,mu)<->(p2,nu):
+  [PASS] K_even(p1,mu;p2,nu) = -K_even(p2,nu;p1,mu)  -> multiplies tr(T^a[T^b,T^c]) = i S2 f^abc: 8.90e-16
+  [PASS] K_odd symmetric -> multiplies tr(T^a{T^b,T^c})/2 = d_R^abc/2 ; ratio to n=1: (i/3)/(i/3) = 1 as in (BIMSp1_BonDeG):(BIMSp1_BonDeGG) = S2/3 : S2/3: 0.00e+00
+== n=3 (four-point Jacobian kernel, O(alpha A^3)): note eq. (kernels) line 3
+  [PASS] m=1.0: K^RRR = (i/3) q_s [d_mn d_rs - d_mr d_ns + d_ms d_nr] - (i/3) eps_mnrs q_s: 1.11e-16
+  [PASS] m=2.7: K^RRR = (i/3) q_s [d_mn d_rs - d_mr d_ns + d_ms d_nr] - (i/3) eps_mnrs q_s: 2.22e-16
+== n=4: K^RRRR at order p^0
+  [PASS] K^RRRR = 0: 0.00e+00
+== abelian position-space coefficients (sterile partner, R = eY A):
+   n=1:  Delta = Int alpha(-p) A_mu(p) (i/3) p^2 p_mu = -(1/3) Int alpha d^2 d.A = -delta_alpha[(1/6) Int A d^2 A]
+  [PASS]    n=3 abelian contraction: K_mnr A_m A_n A_r = (i/3) (q.A) A^2  -> Delta = (1/3) Int alpha d.(A A^2) = -delta_alpha[-(1/12) Int (A^2)^2]: 5.55e-17
+  [PASS]    abelian: eps part of n=3 drops: 2.31e-17
+   => C_E = (1/16pi^2) Int [ (1/6) A d^2 A - (1/12)(A^2)^2 ],  Minkowski S_fct = -C_E: -(1/6) A d^2 A + (1/12)(A^2)^2   (2109.11042 eq. (Sfct1L) gauge terms)
+   consistent anomaly, abelian: Delta_odd = (-2i/3) Int alpha eps d_mu A_nu d_rho A_sigma /16pi^2 = -(i/24pi^2) Int alpha eps dA dA = -(i/96 pi^2) alpha eps F F
+   covariant (per Weyl fermion): (1/32 pi^2) eps F F  ->  ratio 1/3
+== abelian, partner with charge Y_L (R = Y_R A, L = Y_L A, alpha_A = (Y_R-Y_L) alpha): 2411.02543 eq. (Sfct_YLYR_1-Loop)
+   one abelian field: Bose symmetrisation = sum over the assignments of (momentum, amplitude) pairs to the slots
+  [PASS] contracted engine = uncontracted engine (RRR): 3.06e-16
+  [PASS] (YR,YL)=(1.0,0.0): n=2 = (YR^2+YR YL+YL^2) x 2 x (-2i/3) eps(B1,B2,p1,p2), even part cancels  [x(YR-YL): anomaly ~ YR^3-YL^3]: 6.37e-16
+  [PASS] (YR,YL)=(1.0,0.0): n=3 = (YR-YL)^3 (i/3) sym[(q.A)A^2]  [x(YR-YL): quartic counterterm ~ (YR-YL)^4/12]: 5.63e-16
+  [PASS] (YR,YL)=(1.0,3.0): n=2 = (YR^2+YR YL+YL^2) x 2 x (-2i/3) eps(B1,B2,p1,p2), even part cancels  [x(YR-YL): anomaly ~ YR^3-YL^3]: 5.35e-15
+  [PASS] (YR,YL)=(1.0,3.0): n=3 = (YR-YL)^3 (i/3) sym[(q.A)A^2]  [x(YR-YL): quartic counterterm ~ (YR-YL)^4/12]: 4.39e-15
+  [PASS] (YR,YL)=(0.7,-1.9): n=2 = (YR^2+YR YL+YL^2) x 2 x (-2i/3) eps(B1,B2,p1,p2), even part cancels  [x(YR-YL): anomaly ~ YR^3-YL^3]: 3.35e-15
+  [PASS] (YR,YL)=(0.7,-1.9): n=3 = (YR-YL)^3 (i/3) sym[(q.A)A^2]  [x(YR-YL): quartic counterterm ~ (YR-YL)^4/12]: 1.78e-14
+  [PASS] (YR,YL)=(2.0,2.0): n=2 = (YR^2+YR YL+YL^2) x 2 x (-2i/3) eps(B1,B2,p1,p2), even part cancels  [x(YR-YL): anomaly ~ YR^3-YL^3]: 1.13e-14
+  [PASS] (YR,YL)=(2.0,2.0): n=3 = (YR-YL)^3 (i/3) sym[(q.A)A^2]  [x(YR-YL): quartic counterterm ~ (YR-YL)^4/12]: 5.00e-14
+   individual mixed-chirality n=3 kernels are NOT functions of q only; e.g. unsymmetrised RRL vs symmetrised: 0.0000-5.3143j, 0.0000+2.3845j
+ALL PASS

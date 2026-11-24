@@ -1,0 +1,95 @@
+=== (0) conventions and NDR pole checks (own rules vs c1 / textbook) ===
+  [ok]   own self-energy BMHV-NDR = -dS of c1 (sigma = -S, Gamma_2 = pslash(1-S)), word by word
+  [ok]   NDR self-energy pole sigma = +xi/eps (Z_2 = 1 - xi a/eps)
+  omega_pole (antifield vertex, coefficient of T^a/eps) = C_A*xi/2   z_pole (rho-c) = C_A*(xi - 3)/4
+  [ok]   NDR Ward identity of poles: [V + S T]_pole (c1, conventional) = omega_pole - z_pole = (3+xi)/4 C_A
+  [ok]   omega_pole = xi/2 C_A (Z~_1 - 1 = -xi/2 C_A), z_pole = -(3-xi)/4 C_A (Z~_3 - 1)
+  [ok]   antifield BMHV-NDR and all Delta-inserted diagrams finite and IR-scale independent
+  dOmega words  L: -h1*l2*xb/2 + l1*l2*xb/2    R: -h1*r2*xb/2 + r1*r2*xb/2
+  [ok]   Lie algebra (G, W1, W2, Z, A) with couplings absorbed, [T^a,T^b] = i f^{abc} T^c on T_L and T_R
+
+=== (1) alpha-type Delta diagrams (own code, BRST rules) vs E16 y and x = [kappa, T] (xi -> xi_b) ===
+  [ok]   S0, common xi: Y_alpha = y_E16 for a in ['W1', 'W2', 'Z', 'A', 'G1', 'G8'], L and R; X_alpha = [kappa,T] exactly
+  [ok]   S0, separate xi: Y_alpha = y_E16 for a in ['W1', 'W2', 'Z', 'A', 'G1', 'G8'], L and R; X_alpha = [kappa,T] exactly
+  [ok]   S2, common xi: Y_alpha = y_E16 for a in ['W1', 'W2', 'Z', 'A', 'G1', 'G8'], L and R; X_alpha = [kappa,T] exactly
+  [ok]   S2, separate xi: Y_alpha = y_E16 for a in ['W1', 'W2', 'Z', 'A', 'G1', 'G8'], L and R; X_alpha = [kappa,T] except [('W1', 'L'), ('W2', 'L')]
+  [ok]   gen, common xi: Y_alpha = y_E16 for a in ['W1', 'W2', 'Z', 'A', 'G1', 'G8'], L and R; X_alpha = [kappa,T] exactly
+  [ok]   gen, separate xi: Y_alpha = y_E16 for a in ['W1', 'W2', 'Z', 'A', 'G1', 'G8'], L and R; X_alpha = [kappa,T] except [('W1', 'L'), ('W2', 'L')]
+  S2, separate xi, W1 L: X_alpha - [kappa,T] (q, l entries) = g**3*s_W**2*(xi_A - xi_W)/36 , -g**3*s_W**2*(xi_A - xi_W)/12   (the f^{abc}That^c terms of W^{ab} cancel in x only for a common xi)
+
+=== (2) regularized ST identity (c psibar psi component), conventional gauge, separate xi's ===
+  [ok]   S0: (I) qslash part and (II) pslash part hold as 8x8 matrices, a in ['W1', 'W2', 'Z', 'A', 'G1', 'G8'], L and R
+  [ok]   S1: (I) qslash part and (II) pslash part hold as 8x8 matrices, a in ['W1', 'W2', 'Z', 'A', 'G1', 'G8'], L and R
+  [ok]   S2: (I) qslash part and (II) pslash part hold as 8x8 matrices, a in ['W1', 'W2', 'Z', 'A', 'G1', 'G8'], L and R
+  [ok]   S3: (I) qslash part and (II) pslash part hold as 8x8 matrices, a in ['W1', 'W2', 'Z', 'A', 'G1', 'G8'], L and R
+  [ok]   gen: (I) qslash part and (II) pslash part hold as 8x8 matrices, a in ['W1', 'W2', 'Z', 'A', 'G1', 'G8'], L and R
+  (three independent FORM inputs: c1 blocks dS, dV, dTc; antifield dOmega; Delta-inserted alpha + ghost diagrams)
+
+=== (3) the ghost diagrams and the antifield vertex on the W vertex (ratio to tree g/2), common xi ===
+  S0   Y_ghost: q g**2*(2*xi - 5)/6                             l g**2*(2*xi - 5)/6                             | dOmega: q g**2*xi/2                      l g**2*xi/2 | i f(dTc-dTf): q g**2*(xi + 5)/6
+  S1   Y_ghost: q g**2*(2*xi - 5)/6                             l g**2*(2*xi - 5)/6                             | dOmega: q g**2*xi/2                      l g**2*xi/2 | i f(dTc-dTf): q g**2*(xi + 5)/6
+  S2   Y_ghost: q g**2*(2*s_W**2 + 2*xi - 5)/6                  l -g**2*(2*s_W**2*xi - 2*s_W**2 - 2*xi + 5)/6   | dOmega: q -g**2*xi*(s_W**2 - 3)/6        l -g**2*xi*(s_W - 1)*(s_W + 1)/2 | i f(dTc-dTf): q -g**2*(s_W**2*xi + 2*s_W**2 - xi - 5)/6
+  S3   Y_ghost: q g**2*(2*xi - 5)/6                             l g**2*(2*xi - 5)/6                             | dOmega: q g**2*xi/2                      l g**2*xi/2 | i f(dTc-dTf): q g**2*(xi + 5)/6
+  gen  Y_ghost: q -g**2*(2*c_Z*s_W**2 - 2*c_gamma*s_W**2 - 2*xi + 5)/6 l g**2*(2*c_Z*s_W**2*xi - 2*c_Z*s_W**2 - 2*c_gamma*s_W**2*xi + 2*c_gamma*s_W**2 + 2*xi - 5)/6 | dOmega: q g**2*xi*(c_Z*s_W**2 - c_gamma*s_W**2 + 3)/6 l g**2*xi*(c_Z*s_W**2 - c_gamma*s_W**2 + 1)/2 | i f(dTc-dTf): q g**2*(c_Z*s_W**2*xi + 2*c_Z*s_W**2 - c_gamma*s_W**2*xi - 2*c_gamma*s_W**2 + xi + 5)/6
+  [ok]   S0 (That = 0): Y_ghost = -(5-2xi)/12 g^2 C_A, dOmega = +xi/4 g^2 C_A (C_A = 2), so Y_ghost - dOmega = -(5+xi)/6 g^2 C_A/2
+
+=== (4) KSW antifield counterterm: -i dF c Rbar [T_chi - That] psi, dF = -(xi/4) C_2(G)  vs  -dOmega ===
+  [ok]   S0, common xi: -dOmega = KSW finite source counterterm for W1, W2, G1, G8, L and R (incl. (1-c_QCD))
+  [ok]   S1, common xi: -dOmega = KSW finite source counterterm for W1, W2, G1, G8, L and R (incl. (1-c_QCD))
+  [ok]   S3, common xi: -dOmega = KSW finite source counterterm for W1, W2, G1, G8, L and R (incl. (1-c_QCD))
+  S2 (outside KSW family): -dOmega on W1, L, ratio to tree: q g**2*xi*(s_W**2 - 3)/6, l g**2*xi*(s_W - 1)*(s_W + 1)/2 ; KSW form would give -xi/2 g^2 for both
+  photon direction: dOmega = 0 in every scheme? False
+  S0 Z direction, L, separate xi: dOmega diag(u,d,nu,e) = [g**3*xi_W*sqrt(1 - s_W)*sqrt(s_W + 1)/4, -g**3*xi_W*sqrt(1 - s_W)*sqrt(s_W + 1)/4, g**3*xi_W*sqrt(1 - s_W)*sqrt(s_W + 1)/4, -g**3*xi_W*sqrt(1 - s_W)*sqrt(s_W + 1)/4]
+  S2 Z direction, L, separate xi: dOmega diag(u,d,nu,e) = [g**3*xi_W*sqrt(1 - s_W)*sqrt(s_W + 1)/4, -g**3*xi_W*sqrt(1 - s_W)*sqrt(s_W + 1)/4, g**3*xi_W*sqrt(1 - s_W)*sqrt(s_W + 1)/4, -g**3*xi_W*sqrt(1 - s_W)*sqrt(s_W + 1)/4]
+
+=== (5) which counterterm restores the ST identity in conventional gauge? (totals = regularized + counterterm) ===
+  b S_fct|_{c psibar psi}:  Y_ct = K T - G + Omega ,  X_ct = [K,T] + Omega - Omega^dag ; ST needs Y_reg+Y_ct = X_reg+X_ct = 0
+  [ok]   i f(dTc - dTf) on W1, L = (5+xi)/6 g^2 (C_A/2) T_L^W1 = KSW - E16 difference quoted in E16
+  S0 E16  (E16: G = KT + y, no source ct; KSW: G = E16 - i f(dTc-dTf), source ct = -dOmega): ST holds: False W1 L residue Y_tot/tree: q g**2*(2*xi - 5)/6 , l g**2*(2*xi - 5)/6
+  S0 KSW  (E16: G = KT + y, no source ct; KSW: G = E16 - i f(dTc-dTf), source ct = -dOmega): ST holds: True  W1 L residue Y_tot/tree: q 0 , l 0
+  S1 E16  (E16: G = KT + y, no source ct; KSW: G = E16 - i f(dTc-dTf), source ct = -dOmega): ST holds: False W1 L residue Y_tot/tree: q g**2*(2*xi - 5)/6 , l g**2*(2*xi - 5)/6
+  S1 KSW  (E16: G = KT + y, no source ct; KSW: G = E16 - i f(dTc-dTf), source ct = -dOmega): ST holds: True  W1 L residue Y_tot/tree: q 0 , l 0
+  S3 E16  (E16: G = KT + y, no source ct; KSW: G = E16 - i f(dTc-dTf), source ct = -dOmega): ST holds: False W1 L residue Y_tot/tree: q g**2*(2*xi - 5)/6 , l g**2*(2*xi - 5)/6
+  S3 KSW  (E16: G = KT + y, no source ct; KSW: G = E16 - i f(dTc-dTf), source ct = -dOmega): ST holds: True  W1 L residue Y_tot/tree: q 0 , l 0
+  S2 E16  (E16: G = KT + y, no source ct; KSW: G = E16 - i f(dTc-dTf), source ct = -dOmega): ST holds: False W1 L residue Y_tot/tree: q g**2*(2*s_W**2 + 2*xi - 5)/6 , l -g**2*(2*s_W**2*xi - 2*s_W**2 - 2*xi + 5)/6
+  S2 KSW  (E16: G = KT + y, no source ct; KSW: G = E16 - i f(dTc-dTf), source ct = -dOmega): ST holds: True  W1 L residue Y_tot/tree: q 0 , l 0
+  nilpotency (c c Rbar psi component): omega_tot must be a coboundary [T^a, Y]  (c c psi* psi part of b Gamma = 0)
+     E16, no source ct (omega_tot = dOmega): failing pairs [('W1', 'W2'), ('W1', 'Z'), ('W1', 'A'), ('W2', 'Z'), ('W2', 'A')]
+     KSW / ours (omega_tot = 0): trivially satisfied
+  The Z-vertex shift implied for KSW (prediction, not compared with their paper): i f(dTc-dTf) on Z, L, diag(u,d,nu,e)/(g/c_W): [-g**2*(s_W - 1)*(s_W + 1)*(xi + 5)/12, g**2*(s_W - 1)*(s_W + 1)*(xi + 5)/12, -g**2*(s_W - 1)*(s_W + 1)*(xi + 5)/12, g**2*(s_W - 1)*(s_W + 1)*(xi + 5)/12]  R: True
+  [ok]   S0-S3, gen, common xi: i f(dTc-dTf) on A = (5+xi)/6 g^2 e T3 P_L, on Z = (5+xi)/6 g^2 g c_W T3 P_L: in conventional gauge the photon vertex counterterm is K e Q - (5+xi)/6 g^2 e T3 P_L, not K e Q
+  [ok]   S0-S3, gen, separate xi: dOmega on A = xi_W/2 g^2 e T3 P_L, on Z = xi_W/2 g^2 g c_W T3 P_L (= minus KSW source ct in the symmetric basis, C_2(SU2) = 2 g^2 along W3; U(1)_Y part has none)
+
+=== (6) restoring counterterm in conventional gauge for any (xi_g, xi_W, xi_Z, xi_A) and any (c_s, c_gamma, c_Z) ===
+  choice: K = E16 kinetic counterterm (xi -> xi_b);  sigma_tot = K + sigma_reg ;
+          Omega = -dOmega + 1/2 [T^a, sigma_tot] ;  G = 1/2 {sigma_tot, T^a} - G_reg(conventional)
+  [ok]   S0: ST (c psibar psi, both momentum structures) restored for W1, W2, Z, A, G1 (L, R); on-shell q=0 vertex Delta = 0 for quarks and leptons; omega_tot = 1/2[T, sigma_tot] is a coboundary (nilpotency ok)
+  [ok]   S1: ST (c psibar psi, both momentum structures) restored for W1, W2, Z, A, G1 (L, R); on-shell q=0 vertex Delta = 0 for quarks and leptons; omega_tot = 1/2[T, sigma_tot] is a coboundary (nilpotency ok)
+  [ok]   S2: ST (c psibar psi, both momentum structures) restored for W1, W2, Z, A, G1 (L, R); on-shell q=0 vertex Delta = 0 for quarks and leptons; omega_tot = 1/2[T, sigma_tot] is a coboundary (nilpotency ok)
+  [ok]   S3: ST (c psibar psi, both momentum structures) restored for W1, W2, Z, A, G1 (L, R); on-shell q=0 vertex Delta = 0 for quarks and leptons; omega_tot = 1/2[T, sigma_tot] is a coboundary (nilpotency ok)
+  [ok]   gen: ST (c psibar psi, both momentum structures) restored for W1, W2, Z, A, G1 (L, R); on-shell q=0 vertex Delta = 0 for quarks and leptons; omega_tot = 1/2[T, sigma_tot] is a coboundary (nilpotency ok)
+
+  G_conv - G_E16(xi -> xi_b) on the W1 vertex, ratio to tree g/2, L (R entries: zero?):
+   S0  q: -g**2*(s_W**2*xi_A - s_W**2*xi_Z + xi_W + xi_Z + 10)/12
+       l: -g**2*(s_W**2*xi_A - s_W**2*xi_Z + xi_W + xi_Z + 10)/12
+       q - l: 0 ;  R zero: True
+   S1  q: -g**2*(s_W**2*xi_A - s_W**2*xi_Z + xi_W + xi_Z + 10)/12
+       l: -g**2*(s_W**2*xi_A - s_W**2*xi_Z + xi_W + xi_Z + 10)/12
+       q - l: 0 ;  R zero: True
+   S2  q: g**2*(8*s_W**2*xi_A - 5*s_W**2*xi_W + 3*s_W**2*xi_Z + 12*s_W**2 - 3*xi_W - 3*xi_Z - 30)/36
+       l: g**2*(4*s_W**2*xi_A - 3*s_W**2*xi_W + s_W**2*xi_Z + 4*s_W**2 - xi_W - xi_Z - 10)/12
+       q - l: -g**2*s_W**2*(xi_A - xi_W)/9 ;  R zero: True
+   S3  q: g**2*(8*s_W**2*xi_A - 8*s_W**2*xi_Z - 3*xi_W - 3*xi_Z - 30)/36
+       l: g**2*(4*s_W**2*xi_A - 4*s_W**2*xi_Z - xi_W - xi_Z - 10)/12
+       q - l: -g**2*s_W**2*(xi_A - xi_Z)/9 ;  R zero: True
+
+  antifield counterterm Omega on W1, L, ratio to tree g/2 (q, l), separate xi:
+   S0  q: -g**2*(10*s_W**2*xi_A - 10*s_W**2*xi_Z + 9*xi_W + 9*xi_Z)/36 ;  l: -g**2*(2*s_W**2*xi_A - 2*s_W**2*xi_Z + 3*xi_W + 3*xi_Z)/12
+   S1  q: -g**2*(10*s_W**2*xi_A - 10*s_W**2*xi_Z + 9*xi_W + 9*xi_Z)/36 ;  l: -g**2*(2*s_W**2*xi_A - 2*s_W**2*xi_Z + 3*xi_W + 3*xi_Z)/12
+   S2  q: -g**2*(4*s_W**2*xi_A - 10*s_W**2*xi_Z + 9*xi_W + 9*xi_Z)/36 ;  l: g**2*(4*s_W**2*xi_A + 2*s_W**2*xi_Z - 3*xi_W - 3*xi_Z)/12
+   S3  q: -g**2*(4*s_W**2*xi_A - 4*s_W**2*xi_Z + 9*xi_W + 9*xi_Z)/36 ;  l: g**2*(4*s_W**2*xi_A - 4*s_W**2*xi_Z - 3*xi_W - 3*xi_Z)/12
+
+  common xi, S2: G_conv - G_E16 on W1 L (q, l) and Omega (q, l):
+     g**2*(s_W**2*xi + 2*s_W**2 - xi - 5)/6 , g**2*(s_W**2*xi + 2*s_W**2 - xi - 5)/6  | g**2*xi*(s_W**2 - 3)/6 , g**2*xi*(s_W - 1)*(s_W + 1)/2
+  sigma_tot (E16 K + regularized) on the lepton doublet, separate xi, S0 (non-commuting part when xi_Z != xi_A):
+    nu: g**2*(4*s_W**2*xi_W + 2*s_W**2 - 4*xi_W - 2*xi_Z - 3)/(12*(s_W - 1)*(s_W + 1))    e: g**2*(8*s_W**4*xi_A - 8*s_W**4*xi_Z - 8*s_W**2*xi_A + 4*s_W**2*xi_W + 8*s_W**2*xi_Z + 2*s_W**2 - 4*xi_W - 2*xi_Z - 3)/(12*(s_W - 1)*(s_W + 1))    nu - e: -2*g**2*s_W**2*(xi_A - xi_Z)/3

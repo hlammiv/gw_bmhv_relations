@@ -1,0 +1,54 @@
+simplex order 16, 768 nodes; log T in [-48, 36], step 0.05
+PASS (1)[A] Gamma_PT: leg divergences equal, |C| 12pi^2 = 1, phase +i  C 12pi^2/i = [1.00000001+0.j 1.        +0.j 0.99999999+0.j]; min Delta 2.0e-05
+PASS (1)[A] Gamma_PT cutoff independent (1e-14 vs 1e-10)  2.6e-12
+PASS (1)[B] Gamma_PT: leg divergences equal, |C| 12pi^2 = 1, phase +i  C 12pi^2/i = [1.00000001+0.j 0.99999999+0.j 1.        +0.j]; min Delta 1.5e-05
+PASS (1)[B] Gamma_PT cutoff independent (1e-14 vs 1e-10)  1.5e-12
+PASS (1) one bulk leg, lam = 0.5: F = 0.7186193 (F4, refF6)  F = 0.71861928
+PASS (2)[A] analytic L from pair numerators = C eps[k1(w3-w2)+k2(w1-w3)+k3(w2-w1)] (C itself has 1e-8 quadrature error)  2.9e-07
+PASS (2)[B] analytic L from pair numerators = C eps[k1(w3-w2)+k2(w1-w3)+k3(w2-w1)] (C itself has 1e-8 quadrature error)  2.6e-07
+
+(3) ray limits: leg anomalies/C vs 3w; fitted local coefficients (a,b) of eps(a k2 + b k3) vs predicted
+  [A] n=2 random     3w = [ 1.9459  1.9865 -0.9324]  measured [ 1.94594  1.98648 -0.93243];  (a,b)/C = (1.93243,0.98649) pred (1.93243,0.98649) fit-resid 3.8e-07;  dev 1.8e-04, 1.8e-05, 2.3e-06
+PASS (3)[A] ray n=2 random: lim Gamma = Gamma_PT + L(w)
+      (4) ratios per step: 9.66 (s^2: 11.11, s^2 ln s: 9.01), 8.00 (s^2: 9.00, s^2 ln s: 7.43)
+  [A] n=3 random     3w = [1.2336 0.5607 1.2056]  measured [1.23364 0.56075 1.20561];  (a,b)/C = (-0.20561,-0.43925) pred (-0.20561,-0.43925) fit-resid 2.7e-06;  dev 1.0e-04, 1.1e-05, 1.3e-06
+PASS (3)[A] ray n=3 random: lim Gamma = Gamma_PT + L(w)
+      (4) ratios per step: 9.68 (s^2: 11.11, s^2 ln s: 9.01), 8.05 (s^2: 9.00, s^2 ln s: 7.43)
+  [A] (q,-q,q)       3w = [ 3. -3.  3.]  measured [ 3. -3.  3.];  (a,b)/C = (-2.00000,-4.00000) pred (-2.00000,-4.00000) fit-resid 3.2e-07;  dev 4.1e-04, 4.3e-05, 5.5e-06
+PASS (3)[A] ray (q,-q,q): lim Gamma = Gamma_PT + L(w)
+      (4) ratios per step: 9.37 (s^2: 11.11, s^2 ln s: 9.01), 7.84 (s^2: 9.00, s^2 ln s: 7.43)
+  [A] leg 2 only     3w = [0. 3. 0.]  measured [ 0.  3. -0.];  (a,b)/C = (1.00000,2.00000) pred (1.00000,2.00000) fit-resid 4.9e-07;  dev 2.5e-04, 2.7e-05, 3.3e-06
+PASS (3)[A] ray leg 2 only: lim Gamma = Gamma_PT + L(w)
+      (4) ratios per step: 9.57 (s^2: 11.11, s^2 ln s: 9.01), 7.96 (s^2: 9.00, s^2 ln s: 7.43)
+  [A] uniform        3w = [1. 1. 1.]  measured [1. 1. 1.];  (a,b)/C = (0.00000,0.00000) pred (0.00000,0.00000) fit-resid 9.4e-01;  dev 1.5e-04, 1.6e-05, 2.0e-06
+PASS (3)[A] ray uniform: lim Gamma = Gamma_PT + L(w)
+      (4) ratios per step: 9.26 (s^2: 11.11, s^2 ln s: 9.01), 7.81 (s^2: 9.00, s^2 ln s: 7.43)
+  [A] near-cancel V  3w = [ 60. -30. -27.]  measured [ 60. -30. -27.];  (a,b)/C = (28.00000,-31.00000) pred (28.00000,-31.00000) fit-resid 8.1e-09;  dev 4.6e-05, 4.5e-06, 7.7e-07
+PASS (3)[A] ray near-cancel V: lim Gamma = Gamma_PT + L(w)
+      (4) ratios per step: 10.12 (s^2: 11.11, s^2 ln s: 9.01), 5.85 (s^2: 9.00, s^2 ln s: 7.43)
+  [B] n=2 random     3w = [ 1.9459  1.9865 -0.9324]  measured [ 1.94594  1.98649 -0.93243];  (a,b)/C = (1.93243,0.98649) pred (1.93243,0.98649) fit-resid 3.8e-07;  dev 1.3e-04, 1.7e-06
+PASS (3)[B] ray n=2 random: lim Gamma = Gamma_PT + L(w)
+  [B] n=3 random     3w = [1.2336 0.5607 1.2056]  measured [1.23364 0.56075 1.20561];  (a,b)/C = (-0.20561,-0.43925) pred (-0.20561,-0.43925) fit-resid 2.0e-06;  dev 8.3e-05, 1.0e-06
+PASS (3)[B] ray n=3 random: lim Gamma = Gamma_PT + L(w)
+  [B] (q,-q,q)       3w = [ 3. -3.  3.]  measured [ 3. -3.  3.];  (a,b)/C = (-2.00000,-4.00000) pred (-2.00000,-4.00000) fit-resid 2.5e-07;  dev 2.4e-04, 3.2e-06
+PASS (3)[B] ray (q,-q,q): lim Gamma = Gamma_PT + L(w)
+  [B] leg 2 only     3w = [0. 3. 0.]  measured [0. 3. 0.];  (a,b)/C = (1.00000,2.00000) pred (1.00000,2.00000) fit-resid 3.6e-07;  dev 1.9e-04, 2.5e-06
+PASS (3)[B] ray leg 2 only: lim Gamma = Gamma_PT + L(w)
+  [B] uniform        3w = [1. 1. 1.]  measured [1. 1. 1.];  (a,b)/C = (0.00000,-0.00000) pred (0.00000,0.00000) fit-resid 9.5e-01;  dev 1.2e-04, 1.6e-06
+PASS (3)[B] ray uniform: lim Gamma = Gamma_PT + L(w)
+  [B] near-cancel V  3w = [ 60. -30. -27.]  measured [ 60. -30. -27.];  (a,b)/C = (28.00000,-31.00000) pred (28.00000,-31.00000) fit-resid 8.8e-09;  dev 4.6e-05, 6.0e-07
+PASS (3)[B] ray near-cancel V: lim Gamma = Gamma_PT + L(w)
+PASS (5) omega = 0.5: ray limit = 3w, Gamma_PT omega-independent  [1.23364 0.56075 1.2056 ]
+PASS (5) omega = 2.0: ray limit = 3w, Gamma_PT omega-independent  [1.23364 0.56075 1.20561]
+   Khat = 0, s = 0.1: |G - G_PT|/|G_PT| = 2.37e-03, legs [0.99853 0.99706 0.99853]
+   Khat = 0, s = 0.03: |G - G_PT|/|G_PT| = 2.13e-04, legs [0.99987 0.99974 0.99987]
+   Khat = 0, s = 0.01: |G - G_PT|/|G_PT| = 2.37e-05, legs [0.99999 0.99997 0.99999]
+PASS (6) Khat = 0, delta -> 0: Gamma -> Gamma_PT
+PASS (6) eta = 0.1: legs follow 3w = [  7.5 -19.5  15. ]  measured [  7.5 -19.5  15. ], rel 3.2e-05
+PASS (6) eta = 0.01: legs follow 3w = [  75. -222.  150.]  measured [  75. -222.  150.], rel 3.0e-06
+PASS (6) eta = 0.001: legs follow 3w = [  750. -2247.  1500.]  measured [  750. -2247.  1500.], rel 3.2e-07
+   eta = 1e-2, s = 0.5: legs/(3w) = [0.9995 1.0003 0.9997]
+   eta = 1e-2, s = 0.2: legs/(3w) = [0.9999 1.     1.    ]
+   eta = 1e-2, s = 0.05: legs/(3w) = [1. 1. 1.]
+
+FAILURES: none

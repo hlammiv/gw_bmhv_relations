@@ -1,0 +1,17 @@
+one loop: s_B^R = -(Lp*xi) + (7 + 11*xi)/6   s_N^R = xi - Lp*xi   z1 = (7 + 5*xi)/6
+Y^4:  s_B = -1/2*xi^2/eps^2 + (Lp^2*xi^2)/2 + ((-2 + xi)*(9 + 5*xi))/(24*eps) + (Lp*(9 - 7*xi - 11*xi^2))/6 + (-5491 + 6572*xi + 3279*xi^2)/2880
+      s_N = -5/8 - 3/(4*eps) - xi^2/(2*eps^2) + (Lp^2*xi^2)/2 + (Lp*(3 - 2*xi^2))/2
+      difference from the author's s_B, s_N (h5): 0, 0
+      remainder s_B - s_N - z1 s_N^R(1) = (xi*(-1 + 5*xi))/(24*eps) + (-3691 + 3212*xi + 879*xi^2)/2880     (author: xi(5xi-1)/(24 eps) + (879xi^2+3212xi-3691)/2880)
+Y^2TrY^2:  s_B = Lp + (-94729 - 1792*xi - 2679*xi^2)/43200 + (-157 - 16*xi + 93*xi^2)/(720*eps)
+           s_N = -7/4 - 1/(2*eps) + Lp
+      difference from the author's s_B, s_N: 0, 0
+      remainder s_B - s_N = (-19129 - 1792*xi - 2679*xi^2)/43200 + (203 - 16*xi + 93*xi^2)/(720*eps)
+z2(Y^4) = (-12807 + 2174*xi + 873*xi^2)/2880    z2(Y^2TrY^2) = (-4477 - 471*xi - 552*xi^2)/10800    [author: (873xi^2+2174xi-12807)/2880, -(552xi^2+471xi+4477)/10800]
+   values at xi = 0, 3:  {-1423/320, -4477/10800}  {131/240, -5429/5400}
+gamma^(2)[Y^2TrY^2]: BMHV -2/9   NDR -1     gamma^(2)[Y^4]: BMHV -3/2   NDR -3/2   (must be free of Lp and, as claimed, of xi)
+scheme-change formula (2/3)(z1 - xi z1') = 7/9;  split: finite counterterm (2/3)(cf - xi cf') = 5/9 [2208.09006 Table, row -W_3: 5/9], regularised one-loop constant: 2/9
+
+real	0m11.338s
+user	0m0.087s
+sys	0m0.090s

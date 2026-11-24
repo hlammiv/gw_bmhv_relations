@@ -1,0 +1,9 @@
+   FORM F_N_1_1 1.9s
+orientation 1 1 colour 2*C2 - CA
+   FORM F_N_1_-1 2.3s
+orientation 1 -1 colour 2*C2 - CA/2
+   FORM F_N_-1_1 2.3s
+orientation -1 1 colour 2*C2 - CA/2
+   FORM F_N_-1_-1 2.1s
+orientation -1 -1 colour 2*C2 - CA
+total 9s

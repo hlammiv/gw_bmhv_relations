@@ -1,0 +1,36 @@
+PASS m0 n=1 Khat=[0.8]  0.707950122867 vs 0.707950122867
+PASS DD pair (1, 2) n=1 Khat=[0.8]  -0.235204852766 vs -0.235204852766
+PASS DD pair (1, 3) n=1 Khat=[0.8]  -0.156530501250 vs -0.156530501250
+PASS DD pair (2, 3) n=1 Khat=[0.8]  -0.007839569659 vs -0.007839569659
+PASS single DD vanishes n=1 Khat=[0.8]
+PASS transverse vertex, numerator DD at 1, n=1 Khat=[0.8]  0.0000000000-0.1599281591j vs -0.0000000000-0.1599281591j
+PASS transverse vertex, numerator DD at 2, n=1 Khat=[0.8]  0.0000000000-0.2430444224j vs -0.0000000000-0.2430444224j
+PASS transverse vertex, numerator DD at 3, n=1 Khat=[0.8]  0.0000000000-0.3385442047j vs -0.0000000000-0.3385442047j
+PASS m0 n=1 Khat=[0.]  0.786526058126 vs 0.786526058126
+PASS DD pair (1, 2) n=1 Khat=[0.]  0.049375131345 vs 0.049375131345
+PASS DD pair (1, 3) n=1 Khat=[0.]  -0.052545986428 vs -0.052545986428
+PASS DD pair (2, 3) n=1 Khat=[0.]  -0.012438183699 vs -0.012438183699
+PASS single DD vanishes n=1 Khat=[0.]
+PASS transverse vertex, numerator DD at 1, n=1 Khat=[0.]  0.0000000000-0.0646410742j vs -0.0000000000-0.0646410742j
+PASS transverse vertex, numerator DD at 2, n=1 Khat=[0.]  0.0000000000+0.0369369476j vs 0.0000000000+0.0369369476j
+PASS transverse vertex, numerator DD at 3, n=1 Khat=[0.]  0.0000000000+0.1764657647j vs 0.0000000000+0.1764657648j
+PASS m0 n=2 Khat=[0.9 0.4]  0.667294541880 vs 0.667294541880
+PASS DD pair (1, 2) n=2 Khat=[0.9 0.4]  -0.013073452348 vs -0.013073452348
+PASS DD pair (1, 3) n=2 Khat=[0.9 0.4]  0.005396202164 vs 0.005396202164
+PASS DD pair (2, 3) n=2 Khat=[0.9 0.4]  0.010334221739 vs 0.010334221739
+PASS single DD vanishes n=2 Khat=[0.9 0.4]
+PASS transverse vertex, numerator DD at 1, n=2 Khat=[0.9 0.4]  0.0000000000+0.0607159515j vs 0.0000000000+0.0607159516j
+PASS transverse vertex, numerator DD at 2, n=2 Khat=[0.9 0.4]  0.0000000000-0.0027392306j vs -0.0000000000-0.0027392306j
+PASS transverse vertex, numerator DD at 3, n=2 Khat=[0.9 0.4]  0.0000000000-0.0266110784j vs -0.0000000000-0.0266110784j
+PASS m0 n=2 Khat=[-0. -0.]  0.722535658357 vs 0.722535658357
+PASS DD pair (1, 2) n=2 Khat=[-0. -0.]  0.009342166459 vs 0.009342166459
+PASS DD pair (1, 3) n=2 Khat=[-0. -0.]  0.000740155913 vs 0.000740155913
+PASS DD pair (2, 3) n=2 Khat=[-0. -0.]  0.010673449641 vs 0.010673449641
+PASS single DD vanishes n=2 Khat=[-0. -0.]
+PASS transverse vertex, numerator DD at 1, n=2 Khat=[-0. -0.]  0.0000000000+0.0782672865j vs 0.0000000000+0.0782672865j
+PASS transverse vertex, numerator DD at 2, n=2 Khat=[-0. -0.]  0.0000000000+0.0200156161j vs 0.0000000000+0.0200156161j
+PASS transverse vertex, numerator DD at 3, n=2 Khat=[-0. -0.]  0.0000000000+0.0498972102j vs 0.0000000000+0.0498972102j
+PASS point splitting delta=(0.9, -0.4, 0.3): m0 and DD pairs equal those of khat = w delta  0.8016812076 vs 0.8016812076; -0.1704611028 vs -0.1704611028
+PASS point splitting delta=(0.6, 0.5, -1.1): m0 and DD pairs equal those of khat = w delta  0.8575439632 vs 0.8575439632; 0.0344533548 vs 0.0344533548
+
+FAILURES: none

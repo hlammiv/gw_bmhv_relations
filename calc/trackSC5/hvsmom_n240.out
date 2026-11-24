@@ -1,0 +1,32 @@
+HV one-loop vertex at full momentum; exact d-dim HV algebra; Gauss-Legendre n = 240
+== bilinear checks (single line, colour C_F), MS-bar finite parts lambda (Lambda = tree (1 + a lambda))
+  MOM  Feynman scalar      lambda/C_F = 5.999913
+  MOM  Feynman vector g_mu lambda/C_F = 0.499978
+  MOM  Landau  scalar      lambda/C_F = 3.999913
+  MOM  Landau  vector g_mu lambda/C_F = -0.000022
+  SMOM Feynman scalar      lambda/C_F = 1.312186
+  SMOM Feynman vector g_mu lambda/C_F = -0.671954
+  SMOM Feynman vector q/   lambda/C_F = 1.000000
+  SMOM Landau  scalar      lambda/C_F = 0.484139
+  SMOM Landau  vector g_mu lambda/C_F = -1.000000
+  SMOM Landau  vector q/   lambda/C_F = -0.000000
+  targets (Landau): scalar MOM 4, SMOM 4 - 3/2 C0 = 0.484139 (x C_F = 0.645519, Sturm l.931); vector SMOM: g_mu -1, q/ 0; Feynman - Landau = 2 (scalar)
+== B_K operator (sbar g_mu P_L d)(sbar g_mu P_L d), both Wick contractions, Landau, N = 3
+  SMOM P=gmu    tau=0 : lambda_HV = 2.878511 ; NDR literature (2411.19861) + (Delta r5)_VLL = -2.454823 + 5.333333 = 2.878511 ; diff -1.7e-09
+        per diagram: {'a1': np.float64(1.333333), 'a2': np.float64(1.333333), 'b': np.float64(0.105922), 'bp': np.float64(0.105922), 'c1': np.float64(-0.0), 'c2': np.float64(-0.0)}
+  SMOM P=gmu    tau=1 : lambda_HV = 3.545177 ; NDR literature (2411.19861) + (Delta r5)_VLL = -2.454823 + 6.000000 = 3.545177 ; diff -1.7e-09
+        per diagram: {'a1': np.float64(1.333333), 'a2': np.float64(1.333333), 'b': np.float64(0.272589), 'bp': np.float64(0.272589), 'c1': np.float64(0.166667), 'c2': np.float64(0.166667)}
+  SMOM P=gmu    tau=2 : lambda_HV = 4.211844 ; NDR literature (2411.19861) + (Delta r5)_VLL = -2.454823 + 6.666667 = 4.211844 ; diff -1.7e-09
+        per diagram: {'a1': np.float64(1.333333), 'a2': np.float64(1.333333), 'b': np.float64(0.439255), 'bp': np.float64(0.439255), 'c1': np.float64(0.333333), 'c2': np.float64(0.333333)}
+  SMOM P=qslash tau=0 : lambda_HV = 4.878511 ; NDR literature (2411.19861) + (Delta r5)_VLL = -0.454823 + 5.333333 = 4.878511 ; diff -2.2e-09
+        per diagram: {'a1': np.float64(2.0), 'a2': np.float64(2.0), 'b': np.float64(0.105922), 'bp': np.float64(0.105922), 'c1': np.float64(0.333333), 'c2': np.float64(0.333333)}
+  SMOM P=qslash tau=1 : lambda_HV = 5.545177 ; NDR literature (2411.19861) + (Delta r5)_VLL = -0.454823 + 6.000000 = 5.545177 ; diff -2.2e-09
+        per diagram: {'a1': np.float64(2.0), 'a2': np.float64(2.0), 'b': np.float64(0.272589), 'bp': np.float64(0.272589), 'c1': np.float64(0.5), 'c2': np.float64(0.5)}
+  SMOM P=qslash tau=2 : lambda_HV = 6.211844 ; NDR literature (2411.19861) + (Delta r5)_VLL = -0.454823 + 6.666667 = 6.211844 ; diff -2.2e-09
+        per diagram: {'a1': np.float64(2.0), 'a2': np.float64(2.0), 'b': np.float64(0.439255), 'bp': np.float64(0.439255), 'c1': np.float64(0.666667), 'c2': np.float64(0.666667)}
+  MOM  P=gmu    tau=0 : lambda_HV = 6.211771 ; NDR literature (2411.19861) + (Delta r5)_VLL = 0.878511 + 5.333333 = 6.211844 ; diff -7.3e-05
+        per diagram: {'a1': np.float64(2.666638), 'a2': np.float64(2.666638), 'b': np.float64(0.105922), 'bp': np.float64(0.105922), 'c1': np.float64(0.333326), 'c2': np.float64(0.333326)}
+  MOM  P=gmu    tau=1 : lambda_HV = 6.878438 ; NDR literature (2411.19861) + (Delta r5)_VLL = 0.878511 + 6.000000 = 6.878511 ; diff -7.3e-05
+        per diagram: {'a1': np.float64(2.666638), 'a2': np.float64(2.666638), 'b': np.float64(0.272589), 'bp': np.float64(0.272589), 'c1': np.float64(0.499993), 'c2': np.float64(0.499993)}
+  MOM  P=gmu    tau=2 : lambda_HV = 7.545105 ; NDR literature (2411.19861) + (Delta r5)_VLL = 0.878511 + 6.666667 = 7.545177 ; diff -7.3e-05
+        per diagram: {'a1': np.float64(2.666638), 'a2': np.float64(2.666638), 'b': np.float64(0.439255), 'bp': np.float64(0.439255), 'c1': np.float64(0.666659), 'c2': np.float64(0.666659)}

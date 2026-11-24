@@ -1,0 +1,10 @@
+one loop: reading at leg 3: g^nu g5 4, g5 g^nu 4, symmetric 4;  at leg 1: 0;  at leg 2: 0;  Bose average: 4/3
+two loops {Feynman part, (1-xi) coefficient}, full Laurent series (poles/logs would show):
+  vertex slot, symmetric, reading leg 3: {16, 0}    (53 s)
+  vertex slot, g^nu g5,   reading leg 3: {16, 0}    (80 s)
+  vertex slot, symmetric, reading leg 1: {0, 0}    (138 s)
+  vertex slot, symmetric, reading leg 2: {0, 0}    (196 s)
+  outside,     reading leg 3:            {4, 0}    (258 s)
+  outside,     reading leg 1:            {-2, 0}    (316 s)
+  outside,     reading leg 2:            {-2, 0}    (372 s)
+time 372 s;  memory 84 MB

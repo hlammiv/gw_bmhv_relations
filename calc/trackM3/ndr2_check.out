@@ -1,0 +1,13 @@
+two-loop reading-point blob, M2 units, u = 0, -k^2 = 1 (python, independent of ndr_order_e.wl):
+  sym3  F: -48*e*zeta(3) + 100*e + 16
+  sym3  G: 0
+  sym1  F: 0
+  sym1  G: 0
+  out3  F: -48*e*zeta(3) + 42*e + 4
+  out3  G: 4*e
+  out1  F: -29*e/3 + 8*e*zeta(3) - 2
+  out1  G: -2*e
+  out2  F: -29*e/3 + 8*e*zeta(3) - 2
+  out2  G: -2*e
+compare ndr_order_e.out: sym3 F 16 + e(100-48z3); sym1 0; out3 F 4 + e(42-48z3), G 4e; out1,out2 F -2 + e(-29/3+8z3), G -2e
+time 622s

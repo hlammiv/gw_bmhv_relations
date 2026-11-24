@@ -1,0 +1,156 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,slashed,geometry,hyperref,booktabs,graphicx,longtable}
+\geometry{margin=1in}
+\newcommand{\sla}[1]{\slashed{#1}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\Y}{\mathcal{Y}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\K}{\mathbf{K}}
+\newcommand{\script}[1]{\texttt{calc/trackJ4f/#1}}
+\newcommand{\tagP}{\textbf{[P]}}
+\newcommand{\tagS}{\textbf{[S]}}
+\newcommand{\tagC}{\textbf{[C]}}
+\newtheorem{prop}{Proposition}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\title{Track J4f: the subtracted mode rule for $x[\Y^6]$ at three loops}
+\date{2026-11-23}
+\begin{document}
+\sloppy
+\maketitle
+
+\noindent Tags: \tagP\ proved in the text; \tagS\ computed by \texttt{calc/trackJ4f/} (\texttt{run\_all.sh} for the local part; the three-loop direct evaluation as lenore queue jobs, \texttt{y6\_direct.py}); \tagC\ argued, not proved. Refereed: \texttt{referee\_report\_Y6.md}, referee code \texttt{calc/refJ4f/} (independent term generation, forests, counterterms, rule, soft scan and moment tables; shares only Forcer and the scheme definitions); this version is revised after that report. Index entries: B9 (with the J4c, J4d updates), J4. Predecessors: \texttt{trackB\_twoloop\_rule.tex} (rule, lemma), \texttt{trackB\_grouping\_rule.tex} (restricted forests $R_j$), \texttt{trackB\_threeloop\_weights.tex} (three-loop form of $G$, weights, Tests A and B) and their referee reports. Conventions as there: abelian right-handed model, BMHV, general $\xi$, Minkowski, $d=4-2\eps$, measure $e^{\eps\gamma_E}d^dk/(i\pi^{d/2})$ per loop, $s=\mu^2=-\hat q^2$, $L=\ln(-p^2)$; Ward violation at zero current momentum $X^\mu=x\,\bar\gamma^\mu P_R+y\,\bar p^\mu\bar{\sla p}P_R/\bar p^2$; units $a^3(\Y_R^6)$. Paper~II is 2312.11291 (\texttt{papers/2312.11291\_Stockinger/src/main.tex}, App.~A).
+
+\section{Summary}
+\begin{enumerate}
+\item \textbf{$x[\Y^6]$ by the rule, general $\xi$} \tagS. All fifty groups $(\Gamma,j)$ of the ten three-loop graphs (three photons on the open line) are evaluated by the rule with the algorithmic grouping $R_j$ (forests of divergent 1PI subgraphs avoiding the site, counterterms generated, hard region with both inner loops at $d$-dimensional $q$, automatic scan of leading soft regions, weights $1/(1+j)$); the counterterm graphs with the finite counterterms ($c_f^{(1)}$ in the two-loop graphs, twice in the one-loop graph, its missing vertex, $c_f^{(2)}$ and the two-loop breaking $x^{(2)}[\Y^4]$) are computed directly. Result:
+\begin{align*}
+x[\Y^6]={}&\frac{\xi^2(2\xi+13)}{45\,\eps^2}+\frac{-397\xi^3+11477\xi^2+114920\xi+16200}{32400\,\eps}\\
+&+\frac{1413711\xi^3-82046861\xi^2-319658765\xi+5868691915}{381024000}\\
+&+\zeta_3\,\frac{-507\xi^3+41603\xi^2+360491\xi+735213}{176400},\qquad y=0,
+\end{align*}
+no $L$, no $\zeta_2$. At $\xi=1$:
+\[
+x[\Y^6]\big|_{\xi=1}=\frac1{3\eps^2}+\frac{79}{18\eps}+\frac{775}{54}+\frac{58}{9}\zeta_3 ,
+\]
+which is exactly Paper~II ($-\mathcal B/\eps^2-\mathcal A/\eps-\mathcal F$ for $(\Y_R^6)_{ij}$: $\mathcal B=-\frac13$, $\mathcal A=-\frac{79}{18}$, $\mathcal F=-\frac{775}{54}-\frac{58}9\zeta_3$), poles, rational finite part and $\zeta_3$. The referee's independent code reproduces the general-$\xi$ formula by its own rule (difference $0$, identically in $\xi$, group by group) and the $\xi=1$ value both by its rule and by an all-direct sum that uses no rule. The literal recipe (all weights 1) gives the right double pole only and a non-local single pole, $x_{\rm lit}-x=\frac{3L-8}{18\eps}+\dots$ at $\xi=1$.
+\item \textbf{(H2) for overlapping restricted forests} \tagS\ (test), \tagC\ (general argument, Sec.~\ref{sec:H2}). For every one of the fifty groups the large-$s$ form $\sum_{j,j'}c_{j,j'}s^{-j\eps}(-p^2)^{-j'\eps}$ is pole-free for all $s$ and $p$ (every power of $\ln s$ and $L$). Overlapping divergent subgraphs that both avoid the site occur in the groups $g051324$\,s0 and s4 (outer photon around a crossed two-loop self-energy: the two one-loop vertex subgraphs overlap and both lie inside the crossed self-energy, which is also in $R_j$); overlapping vertex subgraphs also occur inside the generated two-loop counterterms (crossed self-energy, crossed vertices). Twenty groups (graphs $g031425$, $g031524$, $g041325$, $g051324$, every site) have a genuine two-loop (kite) inner part in the hard region; there $\zeta_3$ enters through the kite.
+\item \textbf{Region completeness} \tagS\ (test), \tagC\ (in general). The automatic scan finds twenty leading soft regions in eleven groups (proper 1PI self-energy segments containing the site; one- and two-loop hard factors, one- and two-loop soft factors). The direct $d$-dimensional evaluation at $p\ne0$ of each group (the three-loop graph with its site and all its $R_j$ counterterm graphs; Forcer three-loop propagators with the rank-3 bar-moment table, lenore) agrees with the rule group by group, in $x$ and $y$ including $L$, $L^2$, $\zeta_2$, $\zeta_3$: at $\xi=1$ for all fifty groups (Feynman-gauge jobs, \script{y6\_direct\_g*\_xi1.out}; zero differences, \script{y6\_summary.out}); at $\xi=2$ for the ten groups whose forest terms are all of insertion type at $p\ne0$ (graphs $g051234$, $g051423$, every site, six of them with soft regions), with the direct side computed by the independent \texttt{calc/trackJ4d} engine (\script{v4\_direct\_engine.out}; zero differences). The direct total at $\xi=1$ equals Paper~II as well; the referee's own direct sum at $\xi=1$ equals the worker's rule and direct values for all fifty groups and Paper~II. General $\xi$, counting collected result files only (lenore jobs \texttt{J4f\_dirg\_<graph>}, collected in \script{y6\_direct\_xi\_values.json}, compared by \script{y6\_summary.out}): 31 groups, direct $=$ rule identically in $\xi$ for all 31 (graphs $g031524$, $g041235$, $g041523$, $g051234$, $g051423$ every site; $g041325$\,s0, s1; $g051324$\,s0--s3, including the overlapping-forest group s0, and the soft groups s1--s3). The referee computed $g051324$\,s0, s1, s4 directly at general $\xi$ (agree), so 32 distinct groups are checked at general $\xi$. Still open: $g021435$, $g021534$, $g031425$ (all sites; the first attempts ran out of FORM memory and were re-queued), $g041325$\,s2--s4 (running).
+\item \textbf{New tool: bar moments at $d$-dimensional external momentum} \tagP\ (derivation, App.~\ref{app:mom}) \tagS\ (checks). The two inner loops of a three-loop group are a massless two-loop propagator integral at the $d$-dimensional external momentum $q$ with four-dimensional numerators; the moments are reduced to $d$-dimensional dot products with an $r=\bar q^2/q^2$ dependent table, then Forcer. Checked against the referee's moment table at $r=1$, by an explicit-frame Gaussian test at $r=9/25$, by the complete two-loop rule (all J4c/J4d group values and Paper~II's $x[\Y^4]$ reproduced, rule $=$ direct for every group), and term by term against the independent one-loop-at-a-time engine of \texttt{calc/trackJ4d} for all ninety insertion-type three-loop forest terms (zero differences). Indirect independent check of the result: the referee's table, derived differently (Gaussian/Wishart moments on the joint block, \texttt{calc/refJ4f/wmom3.py}), reproduces every rule group value at general $\xi$.
+\item \textbf{Counterterms} \tagS. All singular counterterms are generated (MS poles of the $R$-subtracted subgraphs at $d$-dimensional momenta, a hard locality check on every pole). The one-loop kinetic and vertex counterterms are $-\xi/\eps$; the sum of the generated two-loop $\Y^4$ counterterms (rainbow and crossed self-energies with their one-loop subtractions, the one-loop self-energy with $c_f^{(1)}$, and every zero-momentum photon insertion into these for the vertex) equals Paper~II's $S^2_{\rm sct}$ at general $\xi$: kinetic $\frac{\xi^2}{2\eps^2}-\frac{(\xi-2)(5\xi+9)}{24\eps}$ (invariant $\frac{\xi^2}{2\eps^2}+\frac{9(1+\xi)-\xi^2}{12\eps}$ plus breaking $-\frac{\xi(17+3\xi)}{24\eps}$), vertex $\frac{\xi^2}{2\eps^2}+\frac{9+9\xi-\xi^2}{12\eps}$ (\script{v5\_counterterms.out}; reproduced by the referee's own counterterm generation). An earlier version excluded, inside vertex blobs, the subgraphs containing the external photon vertex; the locality check caught it (a non-local pole), fixed before any value used here.
+\end{enumerate}
+
+\section{Terms of the class $\Y^6$}\label{sec:terms}
+Ward violation of the renormalised three-loop fermion two-point function in the charge structure $\Y^6$ (three photons on the open line, no closed loop; photon counterterms are $\propto\Tr\Y^2$ and do not enter). Every graph with counterterm vertices of total order three contributes its sites (zero-momentum current on a fermion line, factor $-i\hat v^2\bar\gamma^\mu/(v^2)^2$) and the own violation of each counterterm vertex. Organised as in J4c/J4d:
+\begin{itemize}
+\item[A] the ten 1PI three-loop graphs $\times$ five sites, each with the forests of divergent 1PI subgraphs avoiding the site (Zimmermann: nested or vertex-disjoint; overlapping ones never in one forest). Summed over forests with the same maximal elements this is $\sum_M\Gamma_j/M$ with every $\gamma\in M$ replaced by its full counterterm $-\K\bar R\gamma$ (a number times $\bar{\sla k}$ or $\bar\gamma^\alpha$; BMHV right-handed numerators are four-dimensional, so no other structure can appear); the counterterm values are generated from the subgraphs themselves (\texttt{groups.kval}: self-energy blobs at four-dimensional $p$, vertex blobs at zero photon momentum, which is IR safe here; every pole is checked to be $L$-free). These are the groups of the rule.
+\item[B] $c_f^{(1)}=x^{(1)}=\frac{5+\xi}6$ (kinetic, no vertex partner) on each internal line of the rainbow and crossed two-loop graphs, every site, with their forests (these include the one-loop subgraphs containing the $c_f^{(1)}$ vertex, whose $-\K$ are part of the two-loop singular counterterms); B$'$: two $c_f^{(1)}$ in the one-loop graph.
+\item[M1] the own violation of $c_f^{(1)}$ (missing vertex $-ic_f^{(1)}\bar\gamma^\mu$) in the two-loop graphs, forests avoiding it, and in the one-loop graph together with a $c_f^{(1)}$ kinetic insertion.
+\item[F2,\,T2] $c_f^{(2)}[\Y^4]$ kinetic in the one-loop graph (sites), and the own violation $-i\,x^{(2)}[\Y^4]\bar\gamma^\mu$ of the two-loop counterterms in the one-loop graph, $x^{(2)}[\Y^4]=-\frac{\xi(17+3\xi)}{24\eps}-\frac{3\xi^2+519\xi+4558}{1440}$ (pole $+$ finite part, truncated at $\eps^0$ as in Paper~II's scheme; reproduced by \script{v2\_twoloop.out}).
+\end{itemize}
+The own violation of a singular counterterm pair is $\K$ of the subgraph's Ward violation: zero at one loop ($x^{(1)}$ is finite), the pole of $x^{(2)}$ at two loops (this is in T2), as in J4d. The A groups are evaluated by the rule; B--T2 (two loops at most) directly, as J4d did for its finite-counterterm graphs.
+
+\section{The pipeline}\label{sec:pipe}
+\script{fpipe.py} builds every term (graph with items: photon vertices, counterterm vertices, kinetic insertions, missing vertex, bare current; one site) as a FORM program: the open-line Dirac string with the J4d Feynman rules (traces without $P_R$, \texttt{trace4}), the Minkowski-to-Euclidean translation (every denominator $-M^2\to M_E^2$, every Minkowski bar dot product $\to$ minus the Euclidean one; the measure is Forcer's), the bar-moment table, Forcer. The Forcer graph is derived from the term: in rule mode the site line is removed (the external $Q=q$ enters and leaves at its ends) and the outer lines (momentum $\pm q$ only) are contracted; two-valent vertices are merged; momentum conservation is checked at every vertex. Rule mode: the inner result at $q_E^2=1$ is a polynomial $\sum_aC_ar^a$, and with the site factor $s$ the outer four-dimensional integral at fixed $s$ gives
+\[
+c_{L_{\rm in}}=\sum_aC_a\,\frac{(a+1)!}{\prod_{k=1}^{a+2}(k+L_{\rm in}\eps)}
+\]
+(dimension check $w=-3$); the lemma $x=\frac{e^{\eps\gamma_E}}{\Gamma(1-\eps)}\sum_j(-c_j/(1+j))$ (J4d). Direct mode: dimensionless projections at $Q_E^2=1$ times $e^{-L_{\rm loops}\eps L}$. Counterterm coefficients with poles raise the required $\eps$ order of the reduced graph accordingly. $\xi$ is symbolic ($g_x=1-\xi$) throughout. Soft regions (\texttt{fpipe.soft\_regions}): for each forest term, every proper 1PI self-energy segment $H$ of the reduced graph that contains the site; contribution $h_H(s)\times S(p)$ with $h_H$ the rule-mode value of $H$ at zero external momenta and $S$ the direct value of the reduced graph with $H$ replaced by $\bar\gamma^\mu$; the hard factor's $s$-exponent fixes the weight. This is the leading-power list of J4d Sec.~3 (a hard subgraph with two fermion legs and no photon leg; everything else is power suppressed or scaleless).
+
+\section{Validation}\label{sec:val}
+\begin{itemize}
+\item \script{v1\_tables.out}: moment tables (App.~\ref{app:mom}).
+\item \script{v2\_twoloop.out}: the complete two-loop rule with the new pipeline, every group (rainbow and crossed, three sites; the soft region of the rainbow with the site on the inner line found by the scan), rule $=$ direct $=$ J4d table, total $=$ Paper~II's $x[\Y^4]$ at general $\xi$; $c_fF_{\rm def}$, $c_fF_{\rm mis}$ as in J4.
+\item \script{v3\_engine\_check.out}: every insertion-type forest term of the fifty Y$^6$ groups, rule hard region ($c_j$), Forcer pipeline versus the J4d engine at $\xi=2$: 90 agree, 0 differ, 20 kite terms skipped.
+\item \script{v4\_direct\_engine.out}: the direct value of every group whose forest terms are all of insertion type at $p\ne0$ (10 groups), from the J4d engine at $\xi=2$, equals the rule value (zero differences in $x$ and $y$, including $L$, $L^2$, $\zeta_2$). \script{v5\_counterterms.out}: counterterms against Paper~II (Summary item 5).
+\end{itemize}
+
+\section{(H2) and region completeness at three loops}\label{sec:H2}
+\paragraph{(H2), argued} \tagC. Fix $s>0$ and non-exceptional $p\ne0$. (i) The inner part: at fixed $q$ the two inner loops form the core of $\Gamma\setminus j$ (the lines carrying only $q$ are bridges of $\Gamma\setminus j$ and lie in no 1PI subgraph avoiding $j$), and the restricted forest set $R_j$ contains every divergent 1PI subgraph of the core, including the core itself when it is divergent. Overlapping divergent subgraphs of the core (two vertex subgraphs sharing a line, inside a crossed self-energy) are handled by the forest formula exactly as in BPHZ: they are never in one forest, and their union (the crossed self-energy, if it avoids $j$) is. So the inner part is the $\bar R$-subtracted (and, when divergent, $R$-subtracted) core, finite at every $q$ by the BPHZ theorem in dimensional regularisation with MS subtractions, provided the counterterms are local; locality at $d$-dimensional external momenta is checked for every counterterm used (\tagS). (ii) The outer four-dimensional integral at fixed $s$: lines carrying $q$ have Euclidean $q_E^2=\bar q_E^2+s>0$ (no IR singularity), and at large $\bar q$ the site factor $s/(q^2)^2$ makes the group integrand two powers more convergent than the vertex function; subgraphs containing $j$ are suppressed in the same way (J4c sub-region argument, unchanged at three loops). Hence $G(s,p)$ is finite. What is not proved: the sub-region bookkeeping for overlapping regions of the outer and inner momenta at three loops (it is the BPHZ power counting with the site factor, written out only at two loops in J4c).
+\paragraph{Test} \tagS. The large-$s$ asymptote $\sum_{j,j'}c_{j,j'}s^{-j\eps}(-p^2)^{-j'\eps}$ of each of the fifty groups is pole-free for all $\ln s$ and $L$ (\script{y6\_rule\_A.out}, column ``(H2) poles True''): this is the consequence of (H2) the lemma uses. It includes the two groups with overlapping restricted subgraphs and the twenty kite groups. For the eleven groups with soft regions the poles cancel only between the hard and the soft terms.
+\paragraph{Region completeness} \tagC\ in general; tested by rule $=$ direct group by group (Summary item 3).
+
+\section{Group values}\label{sec:groups}
+At $\xi=1$ (general $\xi$ in \script{y6\_rule\_A.out} and \script{y6\_rule\_values.json}; direct values at $\xi=1$ in \script{y6\_direct\_xi1\_values.json}). Columns: number of divergent 1PI subgraphs avoiding the site, overlapping pairs among them, kite inner parts in the hard region, soft regions, $x$, $y$. Reversal $(\Gamma,j)\to(\Gamma^R,4-j)$ maps every group onto its mirror with the same value (checked, not imposed).
+{\small
+\begin{longtable}{lccccll}\toprule
+group & sub & ov & kite & soft & $x$ ($\xi=1$) & $y$\\\midrule
+\endhead
+g021435\,s0 & 2 & 0 & 0 & 0 & $\frac{1}{6}/\eps^2 -  \frac{19}{36}/\eps + \frac{133}{216}$ & $0$\\
+g021435\,s1 & 1 & 0 & 0 & 0 & $\frac{8}{9}/\eps + \frac{37}{54}$ & $0$\\
+g021435\,s2 & 2 & 0 & 0 & 0 & $\frac{1}{3}/\eps^2 -  \frac{1}{18}/\eps -  \frac{29}{108}$ & $0$\\
+g021435\,s3 & 1 & 0 & 0 & 0 & $\frac{8}{9}/\eps + \frac{37}{54}$ & $0$\\
+g021435\,s4 & 2 & 0 & 0 & 0 & $\frac{1}{6}/\eps^2 -  \frac{19}{36}/\eps + \frac{133}{216}$ & $0$\\
+g021534\,s0 & 2 & 0 & 0 & 0 & $- \frac{1}{6}/\eps^2 + \frac{19}{144}/\eps -  \frac{737}{1728}$ & $0$\\
+g021534\,s1 & 1 & 0 & 0 & 0 & $- \frac{5}{6}/\eps -  \frac{5}{72}$ & $0$\\
+g021534\,s2 & 2 & 0 & 0 & 0 & $- \frac{2}{9}/\eps^2 -  \frac{1}{216}/\eps + \frac{743}{2592}$ & $0$\\
+g021534\,s3 & 1 & 0 & 0 & 2 & $- \frac{1}{6}/\eps^2 + \frac{13}{36}/\eps + \frac{L^{2}}{2} - \frac{9 L}{2} - 4 \zeta_3 + \frac{1691}{216}$ & $2 L - 8 \zeta_3 + \frac{17}{3}$\\
+g021534\,s4 & 2 & 0 & 0 & 0 & $- \frac{2}{9}/\eps^2 -  \frac{1}{216}/\eps + \frac{743}{2592}$ & $0$\\
+g031425\,s0 & 1 & 0 & 1 & 0 & $\frac{4}{3}/\eps + \frac{19 \zeta_3}{9} - \frac{199}{108}$ & $0$\\
+g031425\,s1 & 0 & 0 & 1 & 0 & $\frac{35}{54} - \frac{22 \zeta_3}{9}$ & $0$\\
+g031425\,s2 & 0 & 0 & 1 & 0 & $\frac{32 \zeta_3}{3} + \frac{16}{9}$ & $0$\\
+g031425\,s3 & 0 & 0 & 1 & 0 & $\frac{35}{54} - \frac{22 \zeta_3}{9}$ & $0$\\
+g031425\,s4 & 1 & 0 & 1 & 0 & $\frac{4}{3}/\eps + \frac{19 \zeta_3}{9} - \frac{199}{108}$ & $0$\\
+g031524\,s0 & 2 & 0 & 1 & 0 & $\frac{1}{6}/\eps^2 -  \frac{31}{36}/\eps + \frac{52}{27} - \frac{17 \zeta_3}{9}$ & $0$\\
+g031524\,s1 & 1 & 0 & 1 & 0 & $\frac{8}{9}/\eps + \frac{4 \zeta_3}{3} - \frac{37}{27}$ & $0$\\
+g031524\,s2 & 0 & 0 & 1 & 0 & $\frac{59}{54} - \frac{34 \zeta_3}{9}$ & $0$\\
+g031524\,s3 & 0 & 0 & 1 & 0 & $\frac{181}{108} - \frac{\zeta_3}{9}$ & $0$\\
+g031524\,s4 & 2 & 0 & 1 & 0 & $\frac{1}{6}/\eps^2 -  \frac{19}{36}/\eps -  \frac{\zeta_3}{9} - \frac{1}{18}$ & $0$\\
+g041235\,s0 & 2 & 0 & 0 & 0 & $- \frac{2}{9}/\eps^2 -  \frac{1}{216}/\eps + \frac{743}{2592}$ & $0$\\
+g041235\,s1 & 1 & 0 & 0 & 2 & $- \frac{1}{6}/\eps^2 + \frac{13}{36}/\eps + \frac{L^{2}}{2} - \frac{9 L}{2} - 4 \zeta_3 + \frac{1691}{216}$ & $2 L - 8 \zeta_3 + \frac{17}{3}$\\
+g041235\,s2 & 2 & 0 & 0 & 0 & $- \frac{2}{9}/\eps^2 -  \frac{1}{216}/\eps + \frac{743}{2592}$ & $0$\\
+g041235\,s3 & 1 & 0 & 0 & 0 & $- \frac{5}{6}/\eps -  \frac{5}{72}$ & $0$\\
+g041235\,s4 & 2 & 0 & 0 & 0 & $- \frac{1}{6}/\eps^2 + \frac{19}{144}/\eps -  \frac{737}{1728}$ & $0$\\
+g041325\,s0 & 2 & 0 & 1 & 0 & $\frac{1}{6}/\eps^2 -  \frac{19}{36}/\eps -  \frac{\zeta_3}{9} - \frac{1}{18}$ & $0$\\
+g041325\,s1 & 0 & 0 & 1 & 0 & $\frac{181}{108} - \frac{\zeta_3}{9}$ & $0$\\
+g041325\,s2 & 0 & 0 & 1 & 0 & $\frac{59}{54} - \frac{34 \zeta_3}{9}$ & $0$\\
+g041325\,s3 & 1 & 0 & 1 & 0 & $\frac{8}{9}/\eps + \frac{4 \zeta_3}{3} - \frac{37}{27}$ & $0$\\
+g041325\,s4 & 2 & 0 & 1 & 0 & $\frac{1}{6}/\eps^2 -  \frac{31}{36}/\eps + \frac{52}{27} - \frac{17 \zeta_3}{9}$ & $0$\\
+g041523\,s0 & 2 & 0 & 0 & 0 & $- \frac{1}{6}/\eps^2 + \frac{1}{9}/\eps -  \frac{59}{432}$ & $0$\\
+g041523\,s1 & 1 & 0 & 0 & 0 & $- \frac{5}{9}/\eps + \frac{55}{108}$ & $0$\\
+g041523\,s2 & 0 & 0 & 0 & 1 & $- \frac{4}{3}/\eps + 4 L + 8 \zeta_3 - \frac{115}{9}$ & $16 \zeta_3 - \frac{64}{3}$\\
+g041523\,s3 & 1 & 0 & 0 & 0 & $- \frac{5}{9}/\eps + \frac{55}{108}$ & $0$\\
+g041523\,s4 & 2 & 0 & 0 & 0 & $- \frac{1}{6}/\eps^2 + \frac{1}{9}/\eps -  \frac{59}{432}$ & $0$\\
+g051234\,s0 & 2 & 0 & 0 & 0 & $\frac{1}{6}/\eps^2 + \frac{1}{72}/\eps -  \frac{185}{864}$ & $0$\\
+g051234\,s1 & 1 & 0 & 0 & 2 & $\frac{1}{6}/\eps^2 + \frac{1}{72}/\eps -  \frac{L^{2}}{2} + \frac{7 L}{2} - \frac{5153}{864}$ & $3 - 2 L$\\
+g051234\,s2 & 2 & 0 & 0 & 0 & $\frac{1}{6}/\eps^2 + \frac{1}{72}/\eps -  \frac{185}{864}$ & $0$\\
+g051234\,s3 & 1 & 0 & 0 & 2 & $\frac{1}{6}/\eps^2 + \frac{1}{72}/\eps -  \frac{L^{2}}{2} + \frac{7 L}{2} - \frac{5153}{864}$ & $3 - 2 L$\\
+g051234\,s4 & 2 & 0 & 0 & 0 & $\frac{1}{6}/\eps^2 + \frac{1}{72}/\eps -  \frac{185}{864}$ & $0$\\
+g051324\,s0 & 3 & 1 & 1 & 0 & $- \frac{2}{9}/\eps^2 + \frac{7}{27}/\eps -  \frac{2}{81}$ & $0$\\
+g051324\,s1 & 1 & 0 & 1 & 2 & $- \frac{1}{3}/\eps^2 + (\frac{L}{2} - \frac{29}{18})/\eps -  \frac{L^{2}}{4} + \frac{17 L}{12} + \frac{\zeta_2}{4} + \frac{\zeta_3}{3} - \frac{179}{54}$ & $1/\eps + \frac{11}{6} - L$\\
+g051324\,s2 & 0 & 0 & 1 & 1 & $- \frac{8}{9}/\eps + \frac{8 L}{3} + \frac{44 \zeta_3}{9} - \frac{677}{54}$ & $\frac{16}{3}$\\
+g051324\,s3 & 1 & 0 & 1 & 2 & $- \frac{1}{3}/\eps^2 + (\frac{L}{2} - \frac{29}{18})/\eps -  \frac{L^{2}}{4} + \frac{17 L}{12} + \frac{\zeta_2}{4} + \frac{\zeta_3}{3} - \frac{179}{54}$ & $1/\eps + \frac{11}{6} - L$\\
+g051324\,s4 & 3 & 1 & 1 & 0 & $- \frac{2}{9}/\eps^2 + \frac{7}{27}/\eps -  \frac{2}{81}$ & $0$\\
+g051423\,s0 & 2 & 0 & 0 & 0 & $\frac{1}{9}/\eps^2 -  \frac{2}{27}/\eps + \frac{59}{648}$ & $0$\\
+g051423\,s1 & 1 & 0 & 0 & 2 & $\frac{2}{9}/\eps^2 + (\frac{241}{216} - \frac{L}{3})/\eps + \frac{L^{2}}{6} - \frac{17 L}{18} - \frac{\zeta_2}{6} + \frac{4069}{2592}$ & $- \frac{2}{3}/\eps + \frac{2 L}{3} - \frac{11}{9}$\\
+g051423\,s2 & 0 & 0 & 0 & 2 & $\frac{1}{6}/\eps^2 + (\frac{89}{36} - \frac{L}{2})/\eps + \frac{3 L^{2}}{4} - \frac{89 L}{12} - \frac{\zeta_2}{4} + \frac{3661}{216}$ & $-1/\eps + 3 L - \frac{35}{6}$\\
+g051423\,s3 & 1 & 0 & 0 & 2 & $\frac{2}{9}/\eps^2 + (\frac{241}{216} - \frac{L}{3})/\eps + \frac{L^{2}}{6} - \frac{17 L}{18} - \frac{\zeta_2}{6} + \frac{4069}{2592}$ & $- \frac{2}{3}/\eps + \frac{2 L}{3} - \frac{11}{9}$\\
+g051423\,s4 & 2 & 0 & 0 & 0 & $\frac{1}{9}/\eps^2 -  \frac{2}{27}/\eps + \frac{59}{648}$ & $0$\\
+\bottomrule
+\end{longtable}}
+Graph names: $g\,a_1b_1a_2b_2a_3b_3$ lists the photon endpoints $(a_i,b_i)$ on the six vertices of the open line (matrix order, outgoing end $=0$); sites s0--s4 are the five internal fermion lines.
+
+\paragraph{The other terms} (\script{y6\_rule\_B.out}), at $\xi=1$: B (twenty-four terms) $-\frac1{2\eps}+\frac{120L-143}{36}$; B$'$ $\frac32$; M1 $-\frac1{2\eps^2}+\frac{12L-19}{12\eps}+\frac{-72L^2+324L+36\zeta_2-287}{72}$; F2 $\frac{127}{27}$; T2 $\frac5{6\eps^2}-\frac{30L-217}{36\eps}+\frac{15L^2-217L-15\zeta_2+561}{36}$. The A groups sum to $-\frac{3L-8}{18\eps}+\dots$ (non-local); the total is local. The $y$ values at $\xi=1$: B $\frac{20}3$; B$'$ $0$; M1 $\frac2\eps+7-4L$; F2 $0$; T2 $-\frac5{3\eps}+\frac{30L-187}{18}$; sum $\frac1{3\eps}+\frac{59}{18}-\frac{7L}3$, which cancels the A groups' $y=-\frac1{3\eps}-\frac{59}{18}+\frac{7L}3$, so $y=0$ in total.
+
+\section{Status and weak points}
+\begin{center}\small
+\begin{tabular}{p{0.6\textwidth}p{0.32\textwidth}}\toprule
+statement & status\\\midrule
+$x[\Y^6]$ by the rule $=$ Paper~II at $\xi=1$ (poles, rational, $\zeta_3$) & \tagS, refereed: two rule codes and an independent all-direct sum; external value\\
+$x[\Y^6]$ at general $\xi$ & \tagS, refereed: two rule codes (worker, referee); no external value at $\xi\ne1$\\
+rule $=$ direct, group by group & \tagS: 50/50 at $\xi=1$ (Forcer three-loop, lenore); 10/10 insertion-type groups at $\xi=2$ (J4d engine); general $\xi$: 32/50 (31 worker, collected; $g051324$\,s4 referee), all agree; 18 pending on lenore\\
+(H2) at large $s$ for all fifty groups (overlapping restricted forests in two, kites in twenty) & \tagS, refereed ($\xi=1$ and general $\xi$); general argument \tagC\\
+moment table at $d$-dimensional external momentum & derivation \tagP\ (worker; not checked line by line by the referee); result \tagS, checked indirectly by the referee's differently derived table\\
+generated counterterms & \tagS, refereed; two-loop sums $=$ Paper~II at general $\xi$\\
+twenty soft regions in eleven groups & \tagS, refereed (independent scan finds the same)\\
+region completeness & \tagC; tested group by group\\\bottomrule
+\end{tabular}
+\end{center}
+Weak points. (1) Within the worker's code the rule and the direct side share the term generation (Feynman rules, the forest bookkeeping, the counterterm values); they differ in the region expansion, the lemma, the inner/outer split and the moment tables. The referee's code (\texttt{calc/refJ4f/}) generates all of these independently (own forests, counterterms, rule mode, soft scan, moment tables) and reproduces every group value. What remains shared between the two codes is Forcer as the scalar integrator and Paper~II's scheme definitions ($c_f$ placement at zero momentum, truncation of the counterterms at $\eps^0$, the Ward-violation projectors). The external anchor is Paper~II at $\xi=1$, which uses a different method (massive tadpoles). (2) The general-$\xi$ values have no external check; internally they rest on two rule codes and on direct $=$ rule for 32 of the 50 groups so far. (3) (H2) is argued, not proved, at three loops; region completeness is not proved. (4) Only two groups have overlapping restricted subgraphs; the overlaps inside the counterterms (crossed two-loop self-energy and vertices) are tested through locality and the total. (5) The finite parts depend on Paper~II's scheme (MS-bar, finite counterterms only in $\bar\psi i\bar{\sla\partial}P_R\psi$, zero-momentum $c_f$ placement, two-loop counterterms truncated at $\eps^0$); the agreement shows the same scheme is used.
+
+\paragraph{Cost} Local: the rule for all fifty groups $\approx5$ min of one core after the tables (cached); the B--T2 terms 2 min; the engine checks 10--15 min. Remote (lenore): ten Feynman-gauge direct jobs, one per graph, 27--72 min each. Almost all of it is the generation of the degree-6 three-vector moment table, which happens inside the first group of each job (1590--4303 s); the other four groups take 2--19 s each (the \texttt{sec} field of the JSON records). The referee's estimate of about 55 min per group reads the first-group time as a per-group time; with a cached table every group takes seconds, as the referee's pipeline (about 2 s per group) confirms. Ten general-$\xi$ direct jobs (\texttt{J4f\_dirg\_<graph>}; rank-12 numerators): the five completed ones took 0.07--3.4 core-hours (most for the kite graph $g031524$), so the earlier estimate of 30 core-hours in total is high. Three ($g021435$, $g021534$, $g031425$) first ran out of FORM memory and were re-queued with a larger work space.
+
+\appendix
+\input{trackB_Y6_appA.tex}
+\end{document}

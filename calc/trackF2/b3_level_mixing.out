@@ -1,0 +1,41 @@
+(a) Gaussian k-hat average of the fixed-k-hat projections (n = 1, 2), coefficient of each structure
+   n=1 Phi     : max dev 2.2e-16  OK
+   n=1 F1state : max dev 2.7e-15  OK
+   n=1 kpsi    : max dev 4.2e-16  OK
+   n=1 kad     : max dev 8.9e-16  OK
+   n=2 Phi     : max dev 1.5e-16  OK
+   n=2 F1state : max dev 9.4e-16  OK
+   n=2 kpsi    : max dev 6.9e-16  OK
+   n=2 kad     : max dev 2.7e-15  OK
+
+(b) integrated level mixing; bulk-locality predictions K_F -> -3, K_F^xi -> 0, others O(n)
+  w/p^2 = 0.3
+   n=-0.40: K_F (full) = K_F^ref + difference: -3.1079702216  vs  -3.1079702216   diff +3.0e-13  OK
+   n=-0.30: K_F (full) = K_F^ref + difference: -3.0562785490  vs  -3.0562785490   diff +2.9e-13  OK
+   n=-0.20: K_F (full) = K_F^ref + difference: -3.0215364529  vs  -3.0215364529   diff +1.4e-13  OK
+     K_F at n = -0.1, -0.05, +0.05, +0.1: -3.002893  -2.999481  -3.004480  -3.012980
+        K_F(0) (symmetric extrapolation): -2.9999950969  vs  -3.0000000000   diff +4.9e-06  OK
+     K_F^xi at n = -0.2, -0.1, -0.05: +0.057423  +0.027443  +0.013445   (-> 0 linearly)
+     <B_1|Sigma|0>: -0.000844  -0.000509  -0.000275    <F_2|Sigma^F|0>: +0.072673  +0.039689  +0.020746
+     linear in n (no n x 1/n term): OK
+  w/p^2 = 1.0
+   n=-0.40: K_F (full) = K_F^ref + difference: -2.6180130737  vs  -2.6180130737   diff +3.0e-13  OK
+   n=-0.30: K_F (full) = K_F^ref + difference: -2.6849329824  vs  -2.6849329824   diff +2.9e-13  OK
+   n=-0.20: K_F (full) = K_F^ref + difference: -2.7700501603  vs  -2.7700501603   diff +1.4e-13  OK
+     K_F at n = -0.1, -0.05, +0.05, +0.1: -2.874498  -2.934485  -3.071364  -3.148944
+        K_F(0) (symmetric extrapolation): -2.9999919112  vs  -3.0000000000   diff +8.1e-06  OK
+     K_F^xi at n = -0.2, -0.1, -0.05: +0.033952  +0.016516  +0.008166   (-> 0 linearly)
+     <B_1|Sigma|0>: -0.003065  -0.001714  -0.000903    <F_2|Sigma^F|0>: +0.076011  +0.043702  +0.023440
+     linear in n (no n x 1/n term): OK
+  w/p^2 = 5.0
+   n=-0.40: K_F (full) = K_F^ref + difference: -1.9614357073  vs  -1.9614357073   diff +3.0e-13  OK
+   n=-0.30: K_F (full) = K_F^ref + difference: -2.1608239379  vs  -2.1608239379   diff +2.9e-13  OK
+   n=-0.20: K_F (full) = K_F^ref + difference: -2.3957841389  vs  -2.3957841389   diff +1.4e-13  OK
+     K_F at n = -0.1, -0.05, +0.05, +0.1: -2.672798  -2.829541  -3.185523  -3.387629
+        K_F(0) (symmetric extrapolation): -2.9999719075  vs  -3.0000000000   diff +2.8e-05  OK
+     K_F^xi at n = -0.2, -0.1, -0.05: +0.012627  +0.006339  +0.003186   (-> 0 linearly)
+     <B_1|Sigma|0>: -0.006061  -0.003458  -0.001845    <F_2|Sigma^F|0>: +0.069408  +0.043076  +0.024006
+     linear in n (no n x 1/n term): OK
+
+ALL OK
+exit 0

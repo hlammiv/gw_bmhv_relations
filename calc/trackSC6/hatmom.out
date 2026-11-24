@@ -1,0 +1,9 @@
+hat-moment table to degree 7 : 1228 entries
+  [PASS] E[H11] = m/n G11
+  [PASS] E[H12] = m/n G12
+  [PASS] E[H11^2] = m(m+2)/(n(n+2)) G11^2
+  [PASS] E[H11^3] = m(m+2)(m+4)/(n(n+2)(n+4)) G11^3
+  [PASS] E[U1^2]/eta = G11/n
+  [PASS] E[U1 U2]/eta = G12/n
+  [PASS] E[U1^4]/eta^2 = 3 G11^2/(n(n+2))
+  [PASS] identity test (hat space = whole complement reproduces the monomial)

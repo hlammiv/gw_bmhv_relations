@@ -1,0 +1,14 @@
+one loop, reading at leg 3 (zero momentum): after 4*I, before 4*I, symmetric 4*I
+one loop, reading at leg 1 (must vanish):   after 0, before 0;  at leg 2: symmetric 0
+two loops:
+reading at leg 1, symmetric (must vanish)       : Feynman part 0,  (1-xi) coeff 0   [ratio to one-loop K(read at leg 3) = 0, 0]
+reading at leg 1, outside/sym (must vanish)     : Feynman part -2*I,  (1-xi) coeff 0   [ratio to one-loop K(read at leg 3) = -1/2, 0]
+reading at leg 3, gamma^nu gamma5              : Feynman part 16*I,  (1-xi) coeff 0   [ratio to one-loop K(read at leg 3) = 4, 0]
+reading at leg 3, gamma5 gamma^nu              : Feynman part 16*I,  (1-xi) coeff 0   [ratio to one-loop K(read at leg 3) = 4, 0]
+reading at leg 3, symmetric (Larin vertex)     : Feynman part 16*I,  (1-xi) coeff 0   [ratio to one-loop K(read at leg 3) = 4, 0]
+reading at leg 3, gamma5 outside, after         : Feynman part 4*I,  (1-xi) coeff 0   [ratio to one-loop K(read at leg 3) = 1, 0]
+reading at leg 3, gamma5 outside, before        : Feynman part 4*I,  (1-xi) coeff 0   [ratio to one-loop K(read at leg 3) = 1, 0]
+reading at leg 3, gamma5 outside, symmetric     : Feynman part 4*I,  (1-xi) coeff 0   [ratio to one-loop K(read at leg 3) = 1, 0]
+reading at the internal photon vertices (avg)   : Feynman part 0,  (1-xi) coeff 0   [ratio to one-loop K(read at leg 3) = 0, 0]
+Larin: Z5 = 1 - 4 C_F a_s  <->  1 - 4 a Y^2 on the reading vertex adds -4 K1(read) = -16*I to the symmetric-vertex result: 0
+time 191 s

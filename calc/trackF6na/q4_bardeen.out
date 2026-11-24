@@ -1,0 +1,4 @@
+PASS triangle, one orientation: k1.A_3 = (C/2) eps k2 k3 with C = i/12pi^2  C/(i/12pi^2) = 1.000000000+0.000000000j
+PASS box-level defect = c eps k1 with c = C/(4i) = 1/48pi^2 (Bardeen-Zumino A^3 coefficient)  c/pred = 1.0000002+0.0000000j, other components 2.9e-06, fit residual 1.2e-06
+
+FAILURES: none

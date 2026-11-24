@@ -1,0 +1,32 @@
+ghost C_A S2, SW finite gluon ct:
+   X pole:  -1/4 /ep^2 + (9*xi**2 - 5)/288 /ep ; X finite -7*(9*xi**2 - 1025)/3456
+   Y pole:  (xi - 1)*(xi + 1)/144 /ep^2 + 17*(xi - 1)*(xi + 1)/1728 /ep ; Y finite -(311*xi**2 + 1536*xi - 4727)/20736
+     graph vp: eta^1 poles -(xi**2 + 35)/144 -(5*xi**2 + 48*xi + 1699)/1728
+     graph ct: eta^1 poles (xi**2 + 35)/72 -(2*xi**2 - 3*xi - 107)/108
+ghost C_A S2, BM finite gluon ct:
+   X pole:  -1/4 /ep^2 + (9*xi**2 + 175)/288 /ep ; X finite -(63*xi**2 - 11495)/3456
+   Y pole:  (xi - 1)*(xi + 1)/144 /ep^2 + 17*(xi - 1)*(xi + 1)/1728 /ep ; Y finite -(311*xi**2 + 1536*xi - 4727)/20736
+     graph vp: eta^1 poles -(xi**2 + 35)/144 -(5*xi**2 + 48*xi + 1699)/1728
+     graph ct: eta^1 poles (xi**2 + 35)/72 -(4*xi**2 - 6*xi - 79)/216
+worker: X = -1/(4ep^2) + (9xi^2+175)/(288ep); Y = (xi^2-1)[1/(144ep^2) + 17/(1728ep)]; Y finite(L=0) = -(311xi^2+1536xi-4727)/20736
+Rbar c psi C_A S2 SW kin cp:
+  r eta^0:  ep^-2: 0 | ep^-1: xi*(9*xi - 1)/144 | ep^0: -xi*(63*xi + 17)/1728
+  r eta^1:  ep^-2: 0 | ep^-1: 0 | ep^0: (39*xi**2 - 43*xi - 32)/2592
+     graph vp: eta^1 poles 0 -(2*xi + 1)/216
+     graph ct: eta^1 poles 0 (2*xi + 1)/216
+Rbar c psi C_A S2 SW kin psip:
+  r eta^0:  ep^-2: 0 | ep^-1: xi*(9*xi - 1)/144 | ep^0: -xi*(63*xi + 17)/1728
+  r eta^1:  ep^-2: 0 | ep^-1: 0 | ep^0: -xi*(25*xi + 11)/2592
+     graph vp: eta^1 poles 0 -xi*(2*xi + 1)/216
+     graph ct: eta^1 poles 0 xi*(2*xi + 1)/216
+Rbar c psi C_A S2 BM kin cp:
+  r eta^0:  ep^-2: 0 | ep^-1: xi*(9*xi - 1)/144 | ep^0: -xi*(63*xi + 17)/1728
+  r eta^1:  ep^-2: 0 | ep^-1: 0 | ep^0: (39*xi**2 - 43*xi - 32)/2592
+     graph vp: eta^1 poles 0 -(2*xi + 1)/216
+     graph ct: eta^1 poles 0 (2*xi + 1)/216
+Rbar c psi C_A S2 BM kin psip:
+  r eta^0:  ep^-2: 0 | ep^-1: xi*(9*xi - 1)/144 | ep^0: -xi*(63*xi + 17)/1728
+  r eta^1:  ep^-2: 0 | ep^-1: 0 | ep^0: -xi*(25*xi + 11)/2592
+     graph vp: eta^1 poles 0 -xi*(2*xi + 1)/216
+     graph ct: eta^1 poles 0 xi*(2*xi + 1)/216
+worker: pole CAS2 xi(9xi-1)/(144ep); finite eta^1 (L=0): c(p)psi(0) (39xi^2-43xi-32)/2592, c(0)psi(p) -xi(25xi+11)/2592

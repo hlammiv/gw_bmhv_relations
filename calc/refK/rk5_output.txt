@@ -1,0 +1,17 @@
+NDR(BMU):
+   flavour-projected, singlet-current form:   <T.O>  =  -(N - 1)*(2*N + 3)/N x T.O   for T in the 27 (symmetric, traceless): no admixture, any scheme
+   same flavour tensor, colour-crossed form:  <T.Ot> =  -(N - 1)*(2*N + 3)/N x T.O   -> normalisation mismatch 0
+   Delta I = 3/2 operator with (sbar u)(ubar d) replaced by its 4D Fierz image (sbar_a d_b)(ubar_b u_a):
+      <Q32'> - <Q32> = a_s [ 0 ] O^S[sd;uu] + a_s [ 0 ] O^A[sd;uu]
+HV(tau):
+   flavour-projected, singlet-current form:   <T.O>  =  (N - 1)*(tau - 1)/N x T.O   for T in the 27 (symmetric, traceless): no admixture, any scheme
+   same flavour tensor, colour-crossed form:  <T.Ot> =  (N - 1)*(N*tau - 2*N + 2*tau - 2)/(2*N) x T.O   -> normalisation mismatch (N - 1)*(tau - 2)/2
+   Delta I = 3/2 operator with (sbar u)(ubar d) replaced by its 4D Fierz image (sbar_a d_b)(ubar_b u_a):
+      <Q32'> - <Q32> = a_s [ (N - 1)*(tau - 2)/2 ] O^S[sd;uu] + a_s [ -(N + 1)*(tau - 2)/2 ] O^A[sd;uu]
+         tau = 0:  O^S coefficient 1 - N (N=3: -2),  O^A [pure (8,1), Delta I = 1/2] coefficient N + 1 (N=3: 4)
+         tau = 1:  O^S coefficient -(N - 1)/2 (N=3: -1),  O^A [pure (8,1), Delta I = 1/2] coefficient (N + 1)/2 (N=3: 2)
+         tau = 2:  O^S coefficient 0 (N=3: 0),  O^A [pure (8,1), Delta I = 1/2] coefficient 0 (N=3: 0)
+Reading: in a Fierz-breaking scheme the continuum image of the lattice (27,1) operator is pure (27,1) only if the
+d-dimensional operator is flavour-projected with a single colour structure.  Written with the 4D-equivalent
+colour-crossed term it has a finite (8,1), Delta I = 1/2 component of size (N+1) a_s (HV, tau = 0).  The lattice operator
+(4D, Fierz exact) is the same object in both forms; the MS-bar operator is not.

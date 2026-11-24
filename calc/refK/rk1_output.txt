@@ -1,0 +1,24 @@
+One-loop vertex, units C_F a_s, MS-bar at mu^2 = p^2 (referee engine):
+   S      : pole xi + 3   finite 2*xi + 4
+   P_HV   : pole xi + 3   finite 2*xi + 12
+   V_perp : pole xi       finite xi
+   V_par  : pole xi       finite -xi
+   A_perp : pole xi       finite xi + 4
+   A_par  : pole xi       finite 4 - xi
+   T_01   : pole xi - 1   finite 0
+   T_03   : pole xi - 1   finite 0
+   T5_01  : pole xi - 1   finite 0
+   T5_03  : pole xi - 1   finite 0
+
+HV - NDR  (NDR: gamma5 anticommutes out, Lambda[G g5] = Lambda[G] g5):
+   axial (perp, par): 4 4   [claim 4 C_F; Larin Z_5 = 1 - 4 C_F a]
+   pseudoscalar     : 8   [claim 8 C_F; Larin Z_5^p = 1 - 8 C_F a]
+   tensor x gamma5  : 0 0   [claim 0]
+
+Ward identity check: f_Vpar - f_Vperp = -2*xi  (= 2 p^2 dsigma/dp^2; sigma = 1 + C_F a_s xi (1 - ln p^2/mu^2) needs -2 xi)
+
+Conversion constants c_Gamma (C = 1 + c C_F a_s):
+   c_S = c_P(NDR) = xi + 4    [claim 4 + xi]
+   c_T (trace projector) = -xi   ; single components: perp-perp -xi , containing p -xi    [claim -xi]
+   c_V: transverse projector 0 by construction; gamma_mu-trace projector: -xi/2   <-- NOT 0 for xi != 0
+   c_A (HV, poles only): transverse 4 ; gamma_mu-trace 4 - xi/2  ; c_P (HV, poles only) = xi + 12

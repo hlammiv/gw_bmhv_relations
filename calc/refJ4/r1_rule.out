@@ -1,0 +1,48 @@
+one-loop Sigma coefficient (q-slash-bar, times M^-eps F1): 11*xi/6 + 1/6 + xi/epsilon + V*xi/(6*M) - V/(6*M)
+  pole part ->  delta_s = -xi/epsilon   [Paper I/II: c_s = -xi/eps]
+one-loop: G = c0 = -(xi + 5)/6  -> x1 = -c0 = (xi + 5)/6   [Paper I: (5+xi)/6]
+
+Rr11+(cs+cf)Fdef:
+   c0 = (epsilon*(xi + 5)*(3*xi + 13) - 6*xi*(3*xi + 13))/(72*epsilon)
+   c1 = (epsilon*(-69*xi**2 + 3*xi + 226) + 60*xi*(3*xi + 13))/(720*epsilon)
+   pole(c0+c1) = 0
+   rule x = (epsilon*(9*xi**2 - 563*xi - 1526) + 60*xi*(3*xi + 13))/(1440*epsilon)
+   literal x = (39*xi**2 - 283*xi - 876)/720
+
+Rr22:
+   c0 = 0
+   c1 = (epsilon*(-43*xi**2 - 149*xi + 42) + 30*xi*(xi + 5))/(180*epsilon)
+   pole(c0+c1) = xi*(xi + 5)/6
+   rule x = (epsilon*(43*xi**2 + 149*xi - 42) - 30*xi*(xi + 5))/(360*epsilon)
+   literal x = (epsilon*(43*xi**2 + 149*xi - 42) - 30*xi*(xi + 5))/(180*epsilon)
+
+Cc11+Cc22+2cs X1:
+   c0 = xi*(xi + 5)/(3*epsilon)
+   c1 = (epsilon*(-23*xi**2 - 834*xi + 617) - 240*xi*(xi + 5))/(720*epsilon)
+   pole(c0+c1) = 0
+   rule x = (epsilon*(23*xi**2 + 834*xi - 617) - 240*xi*(xi + 5))/(1440*epsilon)
+   literal x = (23*xi**2 + 834*xi - 617)/720
+
+CcKL:
+   c0 = 0
+   c1 = (69*xi**2 + 462*xi + 749)/240
+   pole(c0+c1) = 0
+   rule x = -(69*xi**2 + 462*xi + 749)/480
+   literal x = -(69*xi**2 + 462*xi + 749)/240
+
+individual pieces (c0, c1 at O(eps^0)):
+   Rr11 0 | (epsilon*(-69*xi**2 + 3*xi + 226) + 60*xi*(3*xi + 13))/(720*epsilon)
+   Fdef_s -xi*(3*xi + 13)/(12*epsilon) | 0
+   Fdef_f (xi + 5)*(3*xi + 13)/72 | 0
+   Rr22 0 | (epsilon*(-43*xi**2 - 149*xi + 42) + 30*xi*(xi + 5))/(180*epsilon)
+   Cc11 0 | (epsilon*(-23*xi**2 - 834*xi + 617) - 240*xi*(xi + 5))/(1440*epsilon)
+   Cc22 0 | (epsilon*(-23*xi**2 - 834*xi + 617) - 240*xi*(xi + 5))/(1440*epsilon)
+   X1ct xi*(xi + 5)/(3*epsilon) | 0
+   CcKL 0 | (69*xi**2 + 462*xi + 749)/240
+
+Y^4 rule total   x = (epsilon*(-3*xi**2 - 519*xi - 4558) - 60*xi*(3*xi + 17))/(1440*epsilon)
+Paper II target  x = -(3*xi**2 + 519*xi + 4558)/1440 - xi*(3*xi + 17)/(24*epsilon)
+target - rule      = 0
+Y^4 literal total x = (epsilon*(27*xi**2 - 239*xi - 3908) - 120*xi*(xi + 5))/(720*epsilon)   target-literal = (epsilon*(-57*xi**2 - 41*xi + 3258) + 60*xi*(xi + 3))/(1440*epsilon)
+
+c_f*F_def (rule, j=0) = -(xi + 5)*(3*xi + 13)/72   at xi=1: -4/3

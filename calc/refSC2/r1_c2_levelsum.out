@@ -1,0 +1,39 @@
+/home/hlamm/Desktop/Ideas/contin_gw/calc/refSC2/r1_c2_levelsum.py:33: IntegrationWarning: The occurrence of roundoff error is detected, which prevents 
+  the requested tolerance from being achieved.  The error may be 
+  underestimated.
+  v += integrate.quad(g, a, b, limit=400, epsabs=0, epsrel=1e-12)[0]
+/home/hlamm/Desktop/Ideas/contin_gw/calc/refSC2/r1_c2_levelsum.py:33: IntegrationWarning: The algorithm does not converge.  Roundoff error is detected
+  in the extrapolation table.  It is assumed that the requested tolerance
+  cannot be achieved, and that the returned result (if full_output = 1) is 
+  the best which can be obtained.
+  v += integrate.quad(g, a, b, limit=400, epsabs=0, epsrel=1e-12)[0]
+/home/hlamm/Desktop/Ideas/contin_gw/calc/refSC2/r1_c2_levelsum.py:33: IntegrationWarning: The maximum number of subdivisions (400) has been achieved.
+  If increasing the limit yields no improvement it is advised to analyze 
+  the integrand in order to determine the difficulties.  If the position of a 
+  local difficulty can be determined (singularity, discontinuity) one will 
+  probably gain from splitting up the interval and calling the integrator 
+  on the subranges.  Perhaps a special-purpose integrator should be used.
+  v += integrate.quad(g, a, b, limit=400, epsabs=0, epsrel=1e-12)[0]
+/home/hlamm/Desktop/Ideas/contin_gw/calc/refSC2/r1_c2_levelsum.py:33: IntegrationWarning: The integral is probably divergent, or slowly convergent.
+  v += integrate.quad(g, a, b, limit=400, epsabs=0, epsrel=1e-12)[0]
+/home/hlamm/Desktop/Ideas/contin_gw/calc/refSC2/r1_c2_levelsum.py:49: IntegrationWarning: The maximum number of subdivisions (400) has been achieved.
+  If increasing the limit yields no improvement it is advised to analyze 
+  the integrand in order to determine the difficulties.  If the position of a 
+  local difficulty can be determined (singularity, discontinuity) one will 
+  probably gain from splitting up the interval and calling the integrator 
+  on the subranges.  Perhaps a special-purpose integrator should be used.
+  body = integrate.quad(lambda L: np.exp(2*L) * S_proper(np.exp(L), n), np.log(1e-8), np.log(U), limit=400, epsrel=1e-10)[0]
+n=-0.5: S(u) proper-time vs explicit level sum (K=2e5):
+   u=  0.1  0.1873504250  0.1873504250
+   u=  1.0  0.0422313682  0.0422313682
+   u= 10.0  0.0002041388  0.0002041388
+   Abel sum_{k>=1} g_k check: sum g_k e^{-2k*1e-4} = -0.9900000000166674 (-> -1)
+n=-0.3: S(u) proper-time vs explicit level sum (K=2e5):
+   u=  0.1  0.1189011834  0.1189011834
+   u=  1.0  0.0283677662  0.0283677662
+   u= 10.0  0.0002216401  0.0002216401
+   Abel sum_{k>=1} g_k check: sum g_k e^{-2k*1e-4} = -0.9369042656150766 (-> -1)
+n=-0.5: int u du S(u) = 0.15483740 (body 0.15448709, tail 3.50e-04);  SC2 claim 0;  referee analytic +1/6 = 0.16666667
+n=-0.3: int u du S(u) = 0.15573707 (body 0.15143269, tail 4.30e-03);  SC2 claim 0;  referee analytic +1/6 = 0.16666667
+n=-1.5: int u du S(u) = 0.15460665 (body 0.15460666, tail -8.76e-09);  SC2 claim 0;  referee analytic +1/6 = 0.16666667
+n=-0.5: Gaussian-cutoff coefficient of (L^2/w)^n: per Dirac -0.19634954, per Weyl-eq -0.09817477; SC2 tex formula -pi n(n^2-1)/(12 sin pi n) = 0.09817477; SC2 .out (no minus) = -0.09817477

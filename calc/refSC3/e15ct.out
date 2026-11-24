@@ -1,0 +1,10 @@
+== transverse
+  one-loop bare f0: (13*ep + 6)/(9*ep)
+  X2 poles [1/ep^3,1/ep^2,1/ep]: [0, xi*(xi + 3)/18, -(13*xi**2 - 1453*xi + 2875)/540]
+  X1 poles [1/ep^3,1/ep^2,1/ep]: [0, -xi*(xi + 3)/18, (83*xi**2 - 1101*xi + 5518)/1080]
+  L-dependent 1/ep^2,1/ep from X2+X1 (X2*(-2L ep) + X1*(-L ep) + L^2 terms): [-xi*(xi + 3)/18]
+== longitudinal
+  one-loop bare f0: 1/3
+  X2 poles [1/ep^3,1/ep^2,1/ep]: [0, 0, xi*(17*xi + 45)/360]
+  X1 poles [1/ep^3,1/ep^2,1/ep]: [0, 0, -xi*(xi + 3)/36]
+  L-dependent 1/ep^2,1/ep from X2+X1 (X2*(-2L ep) + X1*(-L ep) + L^2 terms): [0]

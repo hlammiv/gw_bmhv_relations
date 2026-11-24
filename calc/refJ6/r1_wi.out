@@ -1,0 +1,39 @@
+
+   F =
+       - 5/6*h1*h2*aR*Gam*ep
+       + 1/6*h1*h2*aL*Gam*ep
+       - 1/6*h1*l2*aR*Gam*ep
+       + 1/3*h1*l2*aL*Gam*ep
+       - 1/6*l1*h2*aR*Gam*ep
+       + 1/3*l1*h2*aL*Gam*ep
+       - 5/6*l1*l2*aR*Gam*ep
+       - 1/6*xi*h1*h2*aR*Gam*ep
+       - 1/6*xi*h1*h2*aL*Gam*ep
+       + 1/6*xi*h1*l2*aR*Gam*ep
+       - 1/3*xi*h1*l2*aL*Gam*ep
+       + 1/6*xi*l1*h2*aR*Gam*ep
+       - 1/3*xi*l1*h2*aL*Gam*ep
+       - 1/6*xi*l1*l2*aR*Gam*ep
+       + xi*l1*l2*aL*Gam
+      ;
+
+   B =
+       - 2/3*h1*h2*Gam*ep
+       + 1/6*h1*l2*Gam*ep
+       + 1/6*l1*h2*Gam*ep
+       - 1/3*xi*h1*h2*Gam*ep
+       - 1/6*xi*h1*l2*Gam*ep
+       - 1/6*xi*l1*h2*Gam*ep
+       + xi*l1*l2*Gam
+      ;
+
+   S =
+       + 2/3*h1*h2*Gam*ep
+       - 1/6*h1*l2*Gam*ep
+       - 1/6*l1*h2*Gam*ep
+       + 1/3*xi*h1*h2*Gam*ep
+       + 1/6*xi*h1*l2*Gam*ep
+       + 1/6*xi*l1*h2*Gam*ep
+       - xi*l1*l2*Gam
+      ;
+

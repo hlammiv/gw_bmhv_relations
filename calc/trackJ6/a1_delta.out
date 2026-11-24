@@ -1,0 +1,156 @@
+FORM 4.3.1 (Apr 11 2023, v4.3.1) 64-bits         Run: Fri Nov 20 23:10:07 2026
+    #-
+
+Time =       0.00 sec    Generated terms =         60
+              mL         Terms in output =         60
+                         Bytes used      =       2432
+
+Time =       0.00 sec    Generated terms =         60
+              mR         Terms in output =         60
+                         Bytes used      =       2432
+
+Time =       0.00 sec    Generated terms =          1
+              t2         Terms in output =          1
+                         Bytes used      =         32
+
+   mL =
+
+       + p(rho) * (
+          - 2/3*h2*w3
+          + 2/3*h2*aR*w2
+          - 2/3*h2*aL*w1
+          + 1/6*l2*w3
+          - 1/6*l2*aR*w2
+          + 1/6*l2*aL*w1
+          - 2/3*h1*w3
+          - 2/3*h1*aR*w1
+          + 2/3*h1*aL*w2
+          + 1/6*h1*l2*aR
+          - 1/6*h1*l2*aL
+          + 1/6*l1*w3
+          + 1/6*l1*aR*w1
+          - 1/6*l1*aL*w2
+          - 1/6*l1*h2*aR
+          + 1/6*l1*h2*aL
+          - 1/3*xi*h2*w3
+          + 1/3*xi*h2*aR*w2
+          - 1/3*xi*h2*aL*w1
+          - 1/6*xi*l2*w3
+          + 1/6*xi*l2*aR*w2
+          - 1/6*xi*l2*aL*w1
+          - 1/3*xi*h1*w3
+          - 1/3*xi*h1*aR*w1
+          + 1/3*xi*h1*aL*w2
+          - 1/6*xi*h1*l2*aR
+          + 1/6*xi*h1*l2*aL
+          - 1/6*xi*l1*w3
+          - 1/6*xi*l1*aR*w1
+          + 1/6*xi*l1*aL*w2
+          + 1/6*xi*l1*h2*aR
+          - 1/6*xi*l1*h2*aL
+          )
+
+       + q(rho) * (
+          - 2/3*h2*w3
+          + 2/3*h2*aR*w2
+          - 2/3*h2*aL*w1
+          + 1/6*l2*w3
+          - 1/6*l2*aR*w2
+          + 1/6*l2*aL*w1
+          + 1/6*h1*h2*aR
+          - 1/6*h1*h2*aL
+          + 1/3*h1*l2*aR
+          - 1/3*h1*l2*aL
+          + 1/6*l1*h2*aR
+          - 1/6*l1*h2*aL
+          + 5/6*l1*l2*aR
+          - 5/6*l1*l2*aL
+          - 1/3*xi*h2*w3
+          + 1/3*xi*h2*aR*w2
+          - 1/3*xi*h2*aL*w1
+          - 1/6*xi*l2*w3
+          + 1/6*xi*l2*aR*w2
+          - 1/6*xi*l2*aL*w1
+          - 1/6*xi*h1*h2*aR
+          + 1/6*xi*h1*h2*aL
+          - 1/3*xi*h1*l2*aR
+          + 1/3*xi*h1*l2*aL
+          - 1/6*xi*l1*h2*aR
+          + 1/6*xi*l1*h2*aL
+          + 1/6*xi*l1*l2*aR
+          - 1/6*xi*l1*l2*aL
+          );
+
+   mR =
+
+       + p(rho) * (
+          - 2/3*h2*w3
+          - 2/3*h2*aR*w1
+          + 2/3*h2*aL*w2
+          + 1/6*r2*w3
+          + 1/6*r2*aR*w1
+          - 1/6*r2*aL*w2
+          - 2/3*h1*w3
+          + 2/3*h1*aR*w2
+          - 2/3*h1*aL*w1
+          - 1/6*h1*r2*aR
+          + 1/6*h1*r2*aL
+          + 1/6*r1*w3
+          - 1/6*r1*aR*w2
+          + 1/6*r1*aL*w1
+          + 1/6*r1*h2*aR
+          - 1/6*r1*h2*aL
+          - 1/3*xi*h2*w3
+          - 1/3*xi*h2*aR*w1
+          + 1/3*xi*h2*aL*w2
+          - 1/6*xi*r2*w3
+          - 1/6*xi*r2*aR*w1
+          + 1/6*xi*r2*aL*w2
+          - 1/3*xi*h1*w3
+          + 1/3*xi*h1*aR*w2
+          - 1/3*xi*h1*aL*w1
+          + 1/6*xi*h1*r2*aR
+          - 1/6*xi*h1*r2*aL
+          - 1/6*xi*r1*w3
+          + 1/6*xi*r1*aR*w2
+          - 1/6*xi*r1*aL*w1
+          - 1/6*xi*r1*h2*aR
+          + 1/6*xi*r1*h2*aL
+          )
+
+       + q(rho) * (
+          - 2/3*h2*w3
+          - 2/3*h2*aR*w1
+          + 2/3*h2*aL*w2
+          + 1/6*r2*w3
+          + 1/6*r2*aR*w1
+          - 1/6*r2*aL*w2
+          - 1/6*h1*h2*aR
+          + 1/6*h1*h2*aL
+          - 1/3*h1*r2*aR
+          + 1/3*h1*r2*aL
+          - 1/6*r1*h2*aR
+          + 1/6*r1*h2*aL
+          - 5/6*r1*r2*aR
+          + 5/6*r1*r2*aL
+          - 1/3*xi*h2*w3
+          - 1/3*xi*h2*aR*w1
+          + 1/3*xi*h2*aL*w2
+          - 1/6*xi*r2*w3
+          - 1/6*xi*r2*aR*w1
+          + 1/6*xi*r2*aL*w2
+          + 1/6*xi*h1*h2*aR
+          - 1/6*xi*h1*h2*aL
+          + 1/3*xi*h1*r2*aR
+          - 1/3*xi*h1*r2*aL
+          + 1/6*xi*r1*h2*aR
+          - 1/6*xi*r1*h2*aL
+          - 1/6*xi*r1*r2*aR
+          + 1/6*xi*r1*r2*aL
+          );
+
+   t2 =
+       + 4
+         ;
+
+  0.00 sec out of 0.01 sec

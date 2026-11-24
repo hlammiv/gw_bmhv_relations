@@ -1,0 +1,64 @@
+PASS (a) n=1 T=0.3: S  0.341345484308 vs 0.341345484308
+PASS (b) n=1 T=0.3: Str[E DD^2 e]=-S', Str[E DD e]=0  -1.177264920961 vs -1.177264920961
+PASS (c) n=1 T=0.3: R_0  0.0000000000-2.6161442688j vs 0.0000000000-2.6161442688j
+      ordering DD c_a E: -0.0000000000+2.6161442688j  (= -R_a? True)
+PASS (a) n=1 T=0.7: S  0.607562823931 vs 0.607562823931
+PASS (b) n=1 T=0.7: Str[E DD^2 e]=-S', Str[E DD e]=0  -0.353758795430 vs -0.353758795430
+PASS (c) n=1 T=0.7: R_0  0.0000000000-0.7861306565j vs 0.0000000000-0.7861306565j
+      ordering DD c_a E: -0.0000000000+0.7861306565j  (= -R_a? True)
+PASS (a) n=1 T=2.0: S  0.759847309956 vs 0.759847309956
+PASS (b) n=1 T=2.0: Str[E DD^2 e]=-S', Str[E DD e]=0  -0.027265686818 vs -0.027265686818
+PASS (c) n=1 T=2.0: R_0  0.0000000000-0.0605904152j vs 0.0000000000-0.0605904152j
+      ordering DD c_a E: -0.0000000000+0.0605904152j  (= -R_a? True)
+PASS (d) n=1 c_0  +0.776370829 vs +0.776370829
+PASS (d) n=1 c_1  -0.393037732 vs -0.393037732
+PASS (d) n=1 c_2  -0.293550056 vs -0.293550056
+PASS (d) n=1 c_3  -0.210850926 vs -0.210850926
+PASS (d) n=1 c_4  -0.142815540 vs -0.142815540
+PASS (d) n=1 c_5  -0.087534235 vs -0.087534235
+PASS (a) n=2 T=0.8: S  0.664071925836 vs 0.664071925837
+PASS (b) n=2 T=0.8: Str[E DD^2 e]=-S', Str[E DD e]=0  -0.262132206428 vs -0.262132206400
+PASS (c) n=2 T=0.8: R_0  0.0000000000-0.4959257960j vs 0.0000000000-0.4959257959j
+      ordering DD c_a E: -0.0000000000+0.4959257960j  (= -R_a? True)
+PASS (c) n=2 T=0.8: R_1  0.0000000000+0.3542327113j vs 0.0000000000+0.3542327114j
+      ordering DD c_a E: -0.0000000000-0.3542327113j  (= -R_a? True)
+PASS (a) n=2 T=2.0: S  0.778097341333 vs 0.778097341333
+PASS (b) n=2 T=2.0: Str[E DD^2 e]=-S', Str[E DD e]=0  -0.025507667307 vs -0.025507667307
+PASS (c) n=2 T=2.0: R_0  0.0000000000-0.0482577490j vs 0.0000000000-0.0482577490j
+      ordering DD c_a E: -0.0000000000+0.0482577490j  (= -R_a? True)
+PASS (c) n=2 T=2.0: R_1  0.0000000000+0.0344698207j vs 0.0000000000+0.0344698207j
+      ordering DD c_a E: -0.0000000000-0.0344698207j  (= -R_a? True)
+PASS (d) n=2 c_0  +0.793541056 vs +0.793541056
+PASS (d) n=2 c_1  -0.367012738 vs -0.367012738
+PASS (d) n=2 c_2  -0.282141043 vs -0.282141043
+PASS (d) n=2 c_3  -0.210353733 vs -0.210353733
+PASS (d) n=2 c_4  -0.150137928 vs -0.150137928
+PASS (d) n=2 c_5  -0.100120687 vs -0.100120687
+PASS (e) recurrence vs mpmath
+   Abel T=0.05: sum c q^N = +6.710e-03 (exact +6.710e-03), sum N c q^N = -3.352e-01 (-3.352e-01), sum N^2 c q^N = +1.004e+01 (+1.004e+01)
+PASS (e) Abel moments T=0.05 match exact
+   Abel T=0.02: sum c q^N = +3.720e-06 (exact +3.720e-06), sum N c q^N = -1.162e-03 (-1.162e-03), sum N^2 c q^N = +3.051e-01 (+3.051e-01)
+PASS (e) Abel moments T=0.02 match exact
+   Abel T=0.01: sum c q^N = +1.388e-11 (exact +1.388e-11), sum N c q^N = -1.734e-08 (-1.734e-08), sum N^2 c q^N = +1.995e-05 (+1.995e-05)
+PASS (e) Abel moments T=0.01 match exact
+   ordinary partial sums of c_N: N=10^3 +1.192e-01, 10^4 -4.985e-02, 10^5 +3.578e-02, 4x10^5 +3.748e-03;  |c_N| N^(3/4) at 10^5: 0.150
+   ordinary partial sums of N c_N: 10^3 +1.194e+02, 10^5 +3.573e+03  (not convergent: Abel only)
+PASS (e) c_0 = e^{-lam/2} (zero mode carries weight e^{-lam/2}, not 1)
+PASS (f) K=0 two-E closed form k=0.8 t=(0.3,0.5)  0.8902010730 vs 0.8902010730
+PASS (f) K=0 two-E closed form k=1.3 t=(1.0,0.4)  0.6402042142 vs 0.6402042142
+   (f) Q / (k^2 t1 t2 / T) - 1 at t1 = 0.3T, t2 = 0.7T:
+      w=0.5: -1.750e-04  -1.750e-06  -1.750e-08   (ratio to (wT)^2 at T=1e-2: -0.0700)
+      w=1.0: -6.993e-04  -7.000e-06  -7.000e-08   (ratio to (wT)^2 at T=1e-2: -0.0700)
+      w=2.0: -2.789e-03  -2.800e-05  -2.800e-07   (ratio to (wT)^2 at T=1e-2: -0.0700)
+PASS (f) omega dependence of the K=0 weight starts at O((wT)^2)
+   (g) K=0 with DD insertions (n=1, k = 0.9, t1 = t2 = T/2):
+      w=0.6 T=0.4: Str[E DD e E* DD e] = +0.000000+2.8e-16i,  Str[E DD^2 e E* e] = +0.184152,  Str[E e E* e] = 0.922550,  flat exp(-k^2 T/4) = 0.922194
+      w=0.6 T=0.2: Str[E DD e E* DD e] = +0.000000-1.4e-15i,  Str[E DD^2 e E* e] = +0.193774,  Str[E e E* e] = 0.960356,  flat exp(-k^2 T/4) = 0.960309
+      w=1.2 T=0.4: Str[E DD e E* DD e] = +0.000000-7.7e-17i,  Str[E DD^2 e E* e] = +0.176656,  Str[E e E* e] = 0.923597,  flat exp(-k^2 T/4) = 0.922194
+      w=1.2 T=0.2: Str[E DD e E* DD e] = -0.000000-5.2e-16i,  Str[E DD^2 e E* e] = +0.191726,  Str[E e E* e] = 0.960495,  flat exp(-k^2 T/4) = 0.960309
+
+FAILURES: none
+
+real	12m55.080s
+user	12m26.246s
+sys	0m27.917s

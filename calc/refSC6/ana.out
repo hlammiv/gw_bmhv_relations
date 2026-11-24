@@ -1,0 +1,73 @@
+=== refSC6: BMHV GG, S2 colours, two loops, Taylor in phat (own code)
+
+--- one loop
+   NDR bubble T = -2*L*S2/3 + 10*S2/9 + 2*S2/(3*ep)   N = 0
+  [PASS] NDR one-loop fermion bubble T pole = +2 S2/(3ep) (worker/L8 sign convention), N = 0
+   BMHV bubble a3 = -L*S2/3 + 2*S2/9 + S2/(3*ep) + ep*(L**2*S2/6 - 2*L*S2/9 - S2*z2/6 + 13*S2/27) ; N = L*S2*ep/3 - 8*S2*ep/9 - S2/3
+  [PASS] BMHV bubble: a3 pole S2/(3ep); a4..a7 pole free
+  [PASS] BMHV(+BM ct) - NDR(MSbar) one loop: T = 5/6 S2, N = 0, a3 pole cancelled
+
+--- two loops (two-loop graphs + one-loop counterterm graphs)
+  [PASS] cbh = chb (pbar phat symmetric)
+  [PASS] non-local probe cbb|eta pole free (C2S2, CAS2)
+   C2S2 T poles 2*(xi + 2)/(9*ep) | N poles 0 | N fin (5*xi + 17)/48
+   C2S2 a3 poles (26*ep*xi - 43*ep + 12*xi)/(72*ep**2)
+        fin -L**2*xi/6 + L*(13/36 - xi/3) - 66*xi*z3/35 + 20297*xi/7560 + 2*z3/7 - 15623/6048
+   C2S2 a4 poles 0
+        fin 0
+   C2S2 a5 poles 0
+        fin 0
+   C2S2 a6 poles 0
+        fin 0
+   C2S2 a7 poles 0
+        fin 0
+   CAS2 T poles (3*ep*xi**2 - ep*xi + 90*ep - 24*xi - 36)/(72*ep**2) | N poles (4*xi + 13)/(36*ep) | N fin -(67*xi + 73)/1080
+   CAS2 a3 poles (360*ep*xi**2 - 3787*ep*xi + 4717*ep - 1860*xi - 5700)/(8640*ep**2)
+        fin L**2*(31*xi/144 + 95/144) + L*(-7*xi**3/216 - 19*xi**2/216 - 3533*xi/4320 - 973/480) + 7*xi**3/81 - 2*xi**2*z3/7 + 8353*xi**2/9072 + 36*xi*z3/35 + 8611*xi/44800 + 2*z3/35 - 4640621/3628800
+   CAS2 a4 poles (620*ep*xi**2 + 549*ep*xi + 15311*ep - 240*xi**2 + 540*xi - 6540)/(8640*ep**2)
+        fin L**2*(xi**2/36 - xi/16 + 109/144) + L*(-5*xi**3/216 - 5*xi**2/54 + 1391*xi/4320 - 2099/480) + 5*xi**3/81 + 391*xi**2/5184 - 362731*xi/518400 + 3704831/518400
+   CAS2 a5 poles (155*ep*xi**2 + 218*ep*xi - 1958*ep - 60*xi**2 + 120*xi + 600)/(2160*ep**2)
+        fin L**2*(xi**2/36 - xi/18 - 5/18) + L*(-5*xi**3/108 - 31*xi**2/216 + 161*xi/540 + 703/180) + 65*xi**3/648 + 493*xi**2/1728 - 14447*xi/21600 - 659209/64800
+   CAS2 a6 poles (155*ep*xi**2 + 159*ep*xi - 1874*ep - 60*xi**2 + 180*xi + 600)/(2160*ep**2)
+        fin L**2*(xi**2/36 - xi/12 - 5/18) + L*(-7*xi**3/108 - 7*xi**2/72 + 149*xi/120 + 1007/540) + 14*xi**3/81 + 743*xi**2/5184 - 16943*xi/4800 - 236057/64800
+   CAS2 a7 poles (49*ep*xi**2 - 99*ep*xi + 1163*ep - 12*xi**2 - 528)/(864*ep**2)
+        fin L**2*(xi**2/72 + 11/18) + L*(-5*xi**3/216 - 29*xi**2/432 + xi/432 - 1465/432) + 5*xi**3/81 - 4*xi**2*z3/35 + 73049*xi**2/362880 + 3*xi*z3/14 - 18079*xi/72576 - z3/10 + 271543/51840
+
+  [PASS] C2S2 T poles local (no L)
+  [PASS] C2S2 T poles = index/L8 value (2*xi + 4)/(9*ep)
+  [PASS] C2S2 N poles local (no L)
+  [PASS] C2S2 N poles = index/L8 value 0
+  [PASS] C2S2 3 poles local (no L)
+  [PASS] C2S2 3 poles = index/L8 value (26*xi - 43)/(72*ep) + xi/(6*ep**2)
+  [PASS] C2S2 4 poles local (no L)
+  [PASS] C2S2 4 poles = index/L8 value 0
+  [PASS] C2S2 5 poles local (no L)
+  [PASS] C2S2 5 poles = index/L8 value 0
+  [PASS] C2S2 6 poles local (no L)
+  [PASS] C2S2 6 poles = index/L8 value 0
+  [PASS] C2S2 7 poles local (no L)
+  [PASS] C2S2 7 poles = index/L8 value 0
+  [PASS] CAS2 T poles local (no L)
+  [PASS] CAS2 T poles = index/L8 value (3*xi**2 - xi + 90)/(72*ep) + (-2*xi - 3)/(6*ep**2)
+  [PASS] CAS2 N poles local (no L)
+  [PASS] CAS2 N poles = index/L8 value (4*xi + 13)/(36*ep)
+  [PASS] CAS2 3 poles local (no L)
+  [PASS] CAS2 3 poles = index/L8 value (360*xi**2 - 3787*xi + 4717)/(8640*ep) + (-31*xi - 95)/(144*ep**2)
+  [PASS] CAS2 4 poles local (no L)
+  [PASS] CAS2 4 poles = index/L8 value (620*xi**2 + 549*xi + 15311)/(8640*ep) + (-4*xi**2 + 9*xi - 109)/(144*ep**2)
+  [PASS] CAS2 5 poles local (no L)
+  [PASS] CAS2 5 poles = index/L8 value (155*xi**2 + 218*xi - 1958)/(2160*ep) + (-xi**2 + 2*xi + 10)/(36*ep**2)
+  [PASS] CAS2 6 poles local (no L)
+  [PASS] CAS2 6 poles = index/L8 value (155*xi**2 + 159*xi - 1874)/(2160*ep) + (5 - xi)*(xi + 2)/(36*ep**2)
+  [PASS] CAS2 7 poles local (no L)
+  [PASS] CAS2 7 poles = index/L8 value (49*xi**2 - 99*xi + 1163)/(864*ep) + (-xi**2 - 44)/(72*ep**2)
+  [PASS] CAS2 N_fin = -(73+67xi)/1080 (E10)
+  [PASS] C2S2 N_fin = (17+5xi)/48 (E10)
+  [PASS] C2S2 a3 finite part (fixed-p^2 form) = calc/trackL8/analysis.out
+  [PASS] CAS2 a3 finite part (fixed-p^2 form) = calc/trackL8/analysis.out
+  [PASS] CAS2 a4 finite part (fixed-p^2 form) = calc/trackL8/analysis.out
+  [PASS] CAS2 a5 finite part (fixed-p^2 form) = calc/trackL8/analysis.out
+  [PASS] CAS2 a6 finite part (fixed-p^2 form) = calc/trackL8/analysis.out
+  [PASS] CAS2 a7 finite part (fixed-p^2 form) = calc/trackL8/analysis.out
+
+PASS 41  FAIL 0

@@ -1,0 +1,67 @@
+[PASS] Minkowski Clifford {g^mu, g^nu} = 2 eta^{mu nu}
+[PASS] gamma5_M = i g^0 g^1 g^2 g^3: hermitian, squares to 1
+
+== 1. tr[g5 g^mu g^nu g^rho g^sigma] = c * eps^{mu nu rho sigma} for gamma5 = i g0 g1 g2 g3
+   eps^0123 = +1:  c = {-4*I}
+   eps^0123 = -1:  c = {4*I}
+[PASS] tr[g5 g^0 g^1 g^2 g^3] = -4i  (=> c = -4i for eps^0123=+1 [BM, BS review]; +4i for eps^0123=-1)
+[PASS] tr[g5 g^a g^b g^c g^d] = -4i eps^{abcd} (eps^0123=+1) for all 24 orderings
+
+== 2. Paper definitions gamma5 = -(i/4!) eps_{mu nu rho sigma} g^mu g^nu g^rho g^sigma
+[PASS] BM / BS: -(i/4!) eps_{..} g g g g with eps^0123=+1 equals i g0 g1 g2 g3
+
+== 3. BM eq. (ABJ): Tr({g^a,g5} g_a g_mu g_nu g_rho g_sigma) in BMHV, d = 4 + n, n = 2 explicit
+[PASS] 6D Clifford with mostly-minus metric
+[PASS] BMHV gamma5: {g5, gbar}=0, [g5, ghat]=0
+   computed Tr(...)_{0123} = 16*I   (n = d-4 = 2 )
+   BM print: +8 i (d-4) eps_{0123} =  -16*I
+   with their stated eps^0123=+1 (eps_0123=-1) the trace is -8 i (d-4) eps_{mu nu rho sigma}: True
+[PASS] BM eq.(ABJ) as printed (+8i(d-4)eps) is consistent only with tr[g5 gggg] = +4i eps, i.e. NOT with their eq_def + eps^0123=+1
+
+== 4. CFV (2205.10381) l.1031: tr(g^mu g^nu g^rho g^sigma g5) = 4 i eps^{mu nu rho sigma}
+   with gamma5 = i g0g1g2g3: tr(g0 g1 g2 g3 g5) = -4*I  -> requires eps^0123 = -1
+
+== 5. Euclidean gammas from the Wick map and gamma5_E vs gamma5_M
+[PASS] gE hermitian and {gE_mu, gE_nu} = 2 delta
+[PASS] gE_k = -i g^k (x^0 = -i x_4, gE_4 = g^0)
+[PASS] gamma5_E = gE1 gE2 gE3 gE4 = - gamma5_M   [P]
+[PASS] Euclid: tr[g5E gE_mu gE_nu gE_rho gE_sigma] = 4 eps_{mu nu rho sigma}, eps_1234 = 1 (Track B/J)
+   variant x^0 = -i x_4, gE_4 = -g^0 :  gamma5_E = -gamma5_M
+   variant x^0 = +i x_4, gE_4 = +g^0 :  gamma5_E = +gamma5_M
+   variant x^0 = +i x_4, gE_4 = -g^0 :  gamma5_E = +gamma5_M
+   => the sign of gamma5_E/gamma5_M is fixed by the direction of the Wick rotation only; for the physical one (t = -i tau) gamma5_E = -gamma5_M: Euclidean P_R = Minkowski P_L.
+[PASS] g^mu p_mu = i gE_mu p_mu (so i S_M = -S_E with S_E = int psibar gE.(d+iA) psi)
+[PASS] g^mu g5_M p_mu = -i gE_mu g5_E p_mu  (=> d.j5_M = -i d.j5_E)
+
+== 6. epsilon 4-forms under the Wick map (random complex one-forms)
+   eps^0123=+1: eps_M(abcd)/eps_E(abcd) = -1j  spread 2.4e-16+6.7e-16j
+[PASS]    ratio = -i eps^0123/eps_1234 (eps^0123=+1)
+   with d^4x_M = -i d^4x_E:  int_M eps^(..)X = -1+0j * int_E eps_(..)X
+   eps^0123=-1: eps_M(abcd)/eps_E(abcd) = 1j  spread 8.2e-16-1.1e-15j
+[PASS]    ratio = -i eps^0123/eps_1234 (eps^0123=-1)
+   with d^4x_M = -i d^4x_E:  int_M eps^(..)X = +1-0j * int_E eps_(..)X
+[PASS] a^mu b_mu (Minkowski) = -(a.b)_E
+
+== 7. eps F F and E.B (Minkowski, A^mu = (phi, A), F_0i = E_i, F_ij = -eps_ijk B_k)
+   eps^0123=+1: eps^(mu nu rho sigma) F_mu nu F_rho sigma = -8*B1*E1 - 8*B2*E2 - 8*B3*E3
+   eps^0123=-1: eps^(mu nu rho sigma) F_mu nu F_rho sigma = 8*B1*E1 + 8*B2*E2 + 8*B3*E3
+[PASS] eps FF = -8 eps^0123 E.B
+
+== 8. A4: Euclidean X_A = d.j5_E = cE eps_E FF,  cE = -e^2/16pi^2  ->  Minkowski
+   eps^0123=+1: d.j5_M = (-e**2/(16*pi**2)) eps FF = (e**2/(2*pi**2)) E.B
+   eps^0123=-1: d.j5_M = (e**2/(16*pi**2)) eps FF = (e**2/(2*pi**2)) E.B
+[PASS] A4 Minkowski form for eps^0123=-1: +(e^2/16pi^2) eps FF = +(e^2/2pi^2) E.B (as in trackB.tex)
+[PASS] positive energy, p along +z: gamma5_M = i g0g1g2g3 acts as 2 S_z = helicity (gamma5=+1 is right-handed)
+   Landau-level counting (standard, [argued]): dN_R/dt = +q^2 E.B/(4 pi^2) per volume, so d.j5 = +q^2 E.B/(2 pi^2).
+
+== 9. 2D: Euclid (Track A/J): g1 = s1, g2 = s2, g5E = -i g1 g2, tr[g5 g_mu g_nu] = 2 i eps_mu nu, eps_12 = 1
+[PASS] 2D Euclid tr[g5 g1 g2] = 2i
+[PASS] 2D Minkowski Clifford
+[PASS] 2D: gamma5_M = g^0 g^1 equals gamma5_E = -i g1 g2 (sign +, unlike 4D)  [P]
+   tr[g5_M g^0 g^1] = 2  => tr[g5 g^mu g^nu] = 2 eps^{mu nu} with eps^01 = +1
+[PASS] 2D: Dirac Hamiltonian H = alpha p with alpha = g^0 g^1 = gamma5_M, so gamma5 = +1 are right movers (E = +p)
+   eps^01=+1: Track A  d.j5_M = (e/(2*pi)) eps^(mu nu) F_mu nu = (e/pi) F_01 = (e/pi) E
+   [argued] physical: d.j5 = +(q/pi) E for charge q (q E > 0 pushes right movers up); D = d + ieA has q = e: agrees.
+[PASS] 2D: eps^{mu nu}_M a_mu b_nu = -i eps^01 eps_E ab
+
+ALL PASS

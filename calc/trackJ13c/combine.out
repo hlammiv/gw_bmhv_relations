@@ -1,0 +1,16 @@
+== checks
+gluon self-energy (one loop): Q_mu Q_nu projection = 0 ; delta projection pole/(D-1) = cA*(3*eta + 10)/6  (Z_3 C_A part (5/3 + eta/2))
+LO: L1(0) = -288*I  R0(0) = 48*I
+lhs a^0: 1
+lhs a^1 poles: 0 ; finite: cA*(-eta**2/2 + 2*eta + 6) + 4*cF   Larin: 4 C_F + C_A (6 + 2 xi - xi^2/2)
+rhs a^1 poles: 0 ; finite: cA*(-eta**2/2 + 2*eta + 6)   Larin: C_A (6 + 2 xi - xi^2/2)
+lhs a^2 C_F^2: 1/ep^2 = 0 ; Z_MS^s pole (a^2/ep) = [0] ; finite = -6
+lhs a^2 C_F C_A: 1/ep^2 = 0 ; Z_MS^s pole (a^2/ep) = [22/3] ; finite = -2*eta**2 + 8*eta + 323/9
+   Larin: C_F^2: -6 (Z_MS^s: no C_F^2 term);  C_F C_A: 323/9 + 8 xi - 2 xi^2 (Z_MS^s: 22/3)
+Z_5^s: a^1: -4*cF ; a^2 C_F^2: 22 ; a^2 C_F C_A: -107/9  (eta-independent: True )
+   Larin eq. z5s: 1 - 4 C_F a + a^2 (22 C_F^2 - 107/9 C_A C_F + 31/18 C_F n_f)
+== bare three-loop C_F C_A by vertex class, normalized to L1(0) (finite parts at eta = 0, 1)
+  (n_q, n_3g, n_gh, n_4g) = (6, 0, 0, 0) : poles [0, 14*eta/3 - 25/6] ; finite xi=0: -203/12 + 64*zeta(3)/3  xi=1: 4*zeta(3)/3 + 185/36
+  (n_q, n_3g, n_gh, n_4g) = (5, 1, 0, 0) : poles [0, 19/2 - 19*eta/3] ; finite xi=0: 1933/36 - 148*zeta(3)/3  xi=1: 385/12 - 64*zeta(3)/3
+  (n_q, n_3g, n_gh, n_4g) = (4, 2, 0, 0) : poles [0, 59/6 - eta/3] ; finite xi=0: 617/9 - 39*zeta(3)  xi=1: 1241/18 - 41*zeta(3)
+  (n_q, n_3g, n_gh, n_4g) = (4, 0, 2, 0) : poles [0, 1/6] ; finite xi=0: 4/3 - zeta(3)  xi=1: 4/3 - zeta(3)

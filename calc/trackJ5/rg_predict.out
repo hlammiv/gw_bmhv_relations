@@ -1,0 +1,40 @@
+==== 1. general (non-abelian) case, c1 and d1 xi-independent constants assumed only where stated
+b0_B - b0 = 0 ;  b1_B - b1 = 0
+b2_B - b2_N = 2*b0*c1**2 - 2*b0*c2(xi) + 2*b1*c1 - 2*xi*g1(xi)*Derivative(c2(xi), xi)
+   (trackL3/zconv.out: 2*b0*c1**2 - 2*b0*c2(xi) + 2*b1*c1 - 2*gG1*xi*Derivative(c2(xi), xi))
+   agrees with trackL3 (gG1 = g1).
+   z_xi enters b2_B only through ... nothing: True
+   with c2 = A + B xi + Cq xi^2:  b2_B - b2_N = -2*A*b0 + 2*b0*c1**2 + 2*b1*c1 + xi**2*(-2*Cq*b0 - 4*Cq*g1(xi)) + xi*(-2*B*b0 - 2*B*g1(xi))
+   xi-dependent part = -2 xi (b0 + g1) (B + Cq xi) - 2 Cq xi^2 g1 ... : -2*xi*(B*b0 + B*g1(xi) + Cq*b0*xi + 2*Cq*xi*g1(xi))
+
+==== 2. abelian chiral QED (Ward identity: z_g = -z_A/2, z_xi = z_A; gamma_N = -(beta_N/a)/2... )
+  b0_B - b0_N = 0
+  b1_B - b1_N = 0
+  b2_B - b2_N = -b0*xi*Derivative(zA2(xi), xi) + b0*zA2(xi)
+  b3_B - b3_N = -b0*xi*Derivative(zA3(xi), xi) + 2*b0*zA3(xi) - b1*xi*Derivative(zA2(xi), xi)
+  beta_xi^B/xi = -beta_B/a exactly? True
+  => b2_B - b2_N = b0 (zA2 - xi zA2')  : for zA2 linear in xi this is b0 zA2(0), xi INDEPENDENT.
+  Paper I/II (KS-type, E5)     zA2 = T4*(199/216 - 61*xi/216)   b2_B - b2_N = -199*T2*T4/324 ;  b2_B = 197*T2*T4/324 + T6
+  longitudinal photon c.t.     zA2 = T4*(245/432 - 167*xi/432)  b2_B - b2_N = -245*T2*T4/648 ;  b2_B = 547*T2*T4/648 + T6
+  with lambda(xi) (E13), KS    zA2 = 199*T4/216                 b2_B - b2_N = -199*T2*T4/324 ;  b2_B = 197*T2*T4/324 + T6
+  NDR input (chiral QED = half of Dirac QED, Gorishny-Kataev-Larin-Surguladze 1991, beta_2 = 2N + 44N^2/9):
+     b0 = -2/3 T2, b1 = -2 T4, b2_N = T6 + 11/9 T4 T2   (mu da/dmu = -2a^2(b0 + b1 a + b2 a^2))
+  Caveat-(iv)-style term without the -2 b0 c2 xi-dependence would be -2 g1 xi c2' =  -61*T2*T4*xi/324 ; it is cancelled exactly by -2 b0 (c2(xi) - c2(0)).
+  b3_B - b3_N (zA2 = A + B xi, zA3 = d0 + d1 xi + d2 xi^2) = 2*b0*d0 + xi*(-B*b1 + b0*d1)
+    xi-dependent part: xi*(-B*b1 + b0*d1)  -> with Paper I numbers: B = -61/216 T4, b1 = -2 T4: xi-part from two-loop data alone = -61*T4**2*xi/108
+
+==== 3. transverse photon form factor, three loops: what a direct computation must show
+  NDR one loop: T = 1 + L*b0 + t10  (b0 = -2/3 T2: log -(2/3)T2 ... per unit a)
+  a^3 L^1:  T_B - T_N = 0
+  a^3 L^2:  T_B - T_N = 0
+  a^3 L^3:  T_B - T_N = 0
+  a^3 L^0:  T_B - T_N = 0 (+ three-loop conversion zA3, a constant)
+  BMHV RG equation satisfied by T_B through a^4: True
+  NDR a^3 log coefficients (general):
+     L^1: -b0*t20 + b2N
+     L^2: -b0*b1/2
+     L^3: 0
+
+Summary: abelian three-loop prediction is xi independent; it is the statement that the three-loop log terms of
+the renormalized BMHV photon form factor equal the NDR ones at every xi (charge structures T6 and T4 T2),
+with b2_B - b2_N = b0 zA2(0) = -(2/3)(199/216) T2 T4 = -199/324 T2 T4 (Paper I/II counterterms).

@@ -1,0 +1,80 @@
+=== (1) radial reduction, finiteness and BMHV - NDR at D -> 4, per diagram and projection ===
+  D13 LL:  4 integrals (BMHV  4), all UV/IR finite: True ; [BMHV - NDR](nh = 0) = 0 for each: True
+  D13 LR:  0 integrals (BMHV  0), all UV/IR finite: True ; [BMHV - NDR](nh = 0) = 0 for each: True
+  D13 RL:  0 integrals (BMHV  0), all UV/IR finite: True ; [BMHV - NDR](nh = 0) = 0 for each: True
+  D13 RR:  0 integrals (BMHV  0), all UV/IR finite: True ; [BMHV - NDR](nh = 0) = 0 for each: True
+  D23 LL:  4 integrals (BMHV  4), all UV/IR finite: True ; [BMHV - NDR](nh = 0) = 0 for each: True
+  D23 LR:  0 integrals (BMHV  0), all UV/IR finite: True ; [BMHV - NDR](nh = 0) = 0 for each: True
+  D23 RL:  0 integrals (BMHV  0), all UV/IR finite: True ; [BMHV - NDR](nh = 0) = 0 for each: True
+  D23 RR:  0 integrals (BMHV  0), all UV/IR finite: True ; [BMHV - NDR](nh = 0) = 0 for each: True
+  D14 LL:  4 integrals (BMHV  4), all UV/IR finite: True ; [BMHV - NDR](nh = 0) = 0 for each: True
+  D14 LR:  0 integrals (BMHV  0), all UV/IR finite: True ; [BMHV - NDR](nh = 0) = 0 for each: True
+  D14 RL:  0 integrals (BMHV  0), all UV/IR finite: True ; [BMHV - NDR](nh = 0) = 0 for each: True
+  D14 RR:  0 integrals (BMHV  0), all UV/IR finite: True ; [BMHV - NDR](nh = 0) = 0 for each: True
+  D24 LL:  4 integrals (BMHV  4), all UV/IR finite: True ; [BMHV - NDR](nh = 0) = 0 for each: True
+  D24 LR:  0 integrals (BMHV  0), all UV/IR finite: True ; [BMHV - NDR](nh = 0) = 0 for each: True
+  D24 RL:  0 integrals (BMHV  0), all UV/IR finite: True ; [BMHV - NDR](nh = 0) = 0 for each: True
+  D24 RR:  0 integrals (BMHV  0), all UV/IR finite: True ; [BMHV - NDR](nh = 0) = 0 for each: True
+  => every box integral is UV and IR finite; BMHV - NDR = O(nh) x finite = 0 at D = 4, for general
+     T_L, T_R, That on all four external fermions and general xi_W, xi_N.
+  BMHV coefficients at nh = 0 that contain h_f or r_f (should be none for LL, none at all): none
+  non-LL projections nonzero at nh = 0: none
+
+=== (2) NDR boxes at D = 4 (the BMHV boxes are equal to these, see (1)) ===
+  Feynman gauge (xi_W = xi_N = 1), photon mass lambda -> 0, L = log(M_W^2/lambda^2); units alpha/(4 pi) = e^2/(16 pi^2):
+    W-gamma box, beta: 3*L
+    W-gamma box, mu  : L
+    beta - mu: 2*L   (= (alpha/pi) log(M_W/lambda): the quark-level short-distance log of Sirlin, Rev. Mod. Phys. 50 (1978) 573)
+    W-Z box, beta (units 1/16pi^2): -M_W2*g**2*(log(M_W2) - log(M_Z2))*(6*s_W**4 - 10*s_W**2 + 5)/(2*(M_W2 - M_Z2)*(s_W - 1)*(s_W + 1))
+    W-Z box, mu   (units 1/16pi^2): -M_W2*g**2*(log(M_W2) - log(M_Z2))*(2*s_W**4 - 10*s_W**2 + 5)/(2*(M_W2 - M_Z2)*(s_W - 1)*(s_W + 1))
+    W-Z box, beta - mu: -2*M_W2*g**2*s_W**4*(log(M_W2) - log(M_Z2))/((M_W2 - M_Z2)*(s_W - 1)*(s_W + 1))
+      with M_W^2 = c_W^2 M_Z^2, in units e^2/16pi^2: -2*log(c_W2)  = 2 log(M_Z^2/M_W^2)
+    gamma + Z boxes, beta - mu = 2 log(M_W^2/lambda^2) + 2 log(M_Z^2/M_W^2) = 2 log(M_Z^2/lambda^2), i.e. (alpha/pi) log(M_Z/lambda):
+    the familiar log(M_Z/...) of the short-distance enhancement (Sirlin 1982; Marciano-Sirlin 1986), as a check of the setup
+
+  general gauge parameters, numerical check of the gauge-parameter dependence (NDR):
+    A, xi_W = 3/7, xi_N = 5/3: beta 3.1088810370 mu 1.3155589585 | xi_N-dependent part beta - mu: 0.0e+00 | xi_W-dependent part beta - mu: 0.0e+00
+    A, xi_W = 9/4, xi_N = 2/9: beta 2.0886560150 mu 0.2953339365 | xi_N-dependent part beta - mu: 0.0e+00 | xi_W-dependent part beta - mu: 0.0e+00
+    Z, xi_W = 3/7, xi_N = 5/3: beta 0.6826031261 mu 0.6316301458 | xi_N-dependent part beta - mu: 0.0e+00 | xi_W-dependent part beta - mu: 0.0e+00
+    Z, xi_W = 9/4, xi_N = 2/9: beta 0.6800276553 mu 0.6290546751 | xi_N-dependent part beta - mu: 0.0e+00 | xi_W-dependent part beta - mu: 0.0e+00
+  the xi_N (longitudinal photon / Z) and the xi_W (longitudinal W) parts of the box are the same for beta and
+  muon decay (Ward identity: the longitudinal k-slash cancels the adjacent propagator, leaving tree-like terms
+  proportional to differences of the neutral couplings across a W vertex, (Q_1 - Q_2), (Q_3 - Q_4), resp. the
+  Z analogues, which are equal for the two processes); so the box part of the NDR beta/mu ratio is gauge independent.
+
+=== (3) BMHV at D = 4 with the evanescent couplings of S0-S3 / generic c: equal to NDR ===
+  A box, beta, all projections, generic (c_gamma, c_Z), general xi: BMHV - NDR = 0
+  A box, mu  , all projections, generic (c_gamma, c_Z), general xi: BMHV - NDR = 0
+  Z box, beta, all projections, generic (c_gamma, c_Z), general xi: BMHV - NDR = 0
+  Z box, mu  , all projections, generic (c_gamma, c_Z), general xi: BMHV - NDR = 0
+  (couplings: photon T_L = T_R = eQ, That = c_gamma e Q;  Z: T_L = g/c_W (T3 - s_W^2 Q), T_R = -g/c_W s_W^2 Q,
+   That = -c_Z e t_W Q;  W: That^W = 0, as in calc/trackJ6b/c2_assemble.py)
+
+=== (4) O(nh) remainder (evanescent; vanishes at D = 4), Feynman gauge, sum of diagrams, LL ===
+  D13 (1, 2, 1, 0, 1, 0): -nh*(h1*h3 - 3*l1*l3)/4
+  D23 (1, 2, 1, 0, 1, 0): nh*(h2*h3 - 3*l2*l3)/4
+  D14 (1, 2, 1, 0, 1, 0): nh*(h1*h4 - 3*l1*l4)/4
+  D24 (1, 2, 1, 0, 1, 0): -nh*(h2*h4 - 3*l2*l4)/4
+
+=== (5) cross-check against E18 (LEFT side): the hard region with dimensional IR regularization ===
+  massless photon, IR regulated dimensionally (D = 4 - 2 eps, nh = -2 eps): the box is IR divergent and the
+  O(nh) coefficients of (1)/(4) meet 1/eps_IR, giving a finite BMHV - NDR.  In pure DR the LEFT matrix element is
+  scaleless, so C^HV - C^NDR = (hard BMHV - hard NDR); E18: C^HV - C^NDR = -Delta r (alpha/4pi), per photon class.
+  Projection conventions of b1 (b3_proj.out): HV tau = 1 (Track K), NDR a = -3/4 (Cirigliano et al. family; the
+  uncrossed structure 16 + 3 nh is the same member, checked in b3_proj.out).  Feynman gauge xi_W = xi_A = 1.
+  c_gamma = 1, D13 (photon u-e): IR poles equal: True ; (hard BMHV - hard NDR)/(Q_u Q_e) = 1 ; E18 (-Delta r class, tau = 1, a = -3/4): 1 -> agrees
+  c_gamma = 1, D23 (photon d-e): IR poles equal: True ; (hard BMHV - hard NDR)/(Q_d Q_e) = -1 ; E18 (-Delta r class, tau = 1, a = -3/4): -1 -> agrees
+  c_gamma = 0, D13 (photon u-e): IR poles equal: True ; (hard BMHV - hard NDR)/(Q_u Q_e) = 3/2
+  c_gamma = 0, D23 (photon d-e): IR poles equal: True ; (hard BMHV - hard NDR)/(Q_d Q_e) = -3/2
+  c_gamma = 1 (S2, S3: D-dimensional photon coupling, as in the LEFT of E18) reproduces the photon-box classes of
+  E18 from the SM side (one convention point tau = 1, a = -3/4).
+
+  (5b) summed hard box, beta and mu decay (all four diagrams, photon, Feynman gauge, units alpha/4pi):
+  c_gamma = 1: hard BMHV - NDR, beta: -1, mu: -1, (c_gamma^2 - 3)/2 = -1; beta - mu = 0
+  c_gamma = 0: hard BMHV - NDR, beta: -3/2, mu: -3/2, (c_gamma^2 - 3)/2 = -3/2; beta - mu = 0
+  => the c_gamma dependence of the hard box is universal ((Q1 - Q2)(Q3 - Q4) = -1 for both processes) and cancels
+  in the beta/mu ratio; it matters only for the class-by-class comparison with E18 and for C_beta, C_mu separately.
+  [C] Away from (tau, a) = (1, -3/4), assuming hard(class) = -Delta r_class(tau, a) per diagram (checked only at this
+  point) and assigning mu-e to class c2: B_beta - B_mu (hard) = 4(X - 2)/3 with X = tau/2 - 2a; zero only at X = 2.
+  inferred hard B_beta - B_mu = -2*(4*a - tau + 4)/3 ; at (1, -3/4): 0
+  With a photon mass (sections (1)-(3)) the SM box is c_gamma and (tau, a) independent.

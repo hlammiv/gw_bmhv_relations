@@ -1,0 +1,23 @@
+Delta_cbarc [C_A S_2]                            CONFIRMED   mine -(63*xi**2 - 1775)/3456 ; claimed -(63*xi**2 - 1775)/3456
+Delta_cbarGc [C_A S_2]                           CONFIRMED   mine -xi*(41*xi - 81)/1152 ; claimed -xi*(41*xi - 81)/1152
+Delta_zetacc [C_A S_2]                           CONFIRMED   mine -5*xi**2/108 ; claimed -5*xi**2/108
+kappa(xi)                                        CONFIRMED   mine xi*(37*xi + 243)/3456 ; claimed xi*(37*xi + 243)/3456
+kappa(1) = L/KS 35/432                           CONFIRMED   mine 35/432 ; claimed 35/432
+BMHV pole cbarGc at xi=1 (KS: -1/24)             CONFIRMED   mine -1/24 ; claimed -1/24
+BMHV pole zetacc at xi=1 (KS: +1/18)             CONFIRMED   mine 1/18 ; claimed 1/18
+z_g + z_G/2 [C_A S_2]                            CONFIRMED   mine -(60*xi**2 - 243*xi + 1775)/3456 ; claimed -(60*xi**2 - 243*xi + 1775)/3456
+Delta_psipsi [C2 S2]                             CONFIRMED   mine -(2679*xi**2 + 1792*xi + 55129)/43200 ; claimed -(2679*xi**2 + 1792*xi + 55129)/43200
+Delta_psiGpsi [C2 S2]                            CONFIRMED   mine -(552*xi**2 + 471*xi + 17977)/10800 ; claimed -(552*xi**2 + 471*xi + 17977)/10800
+p^mu pslash part of vertex remainder [C2 S2]     CONFIRMED   mine 0 ; claimed 0
+K[C2 S2]                                         CONFIRMED   mine -(471*xi**2 - 92*xi - 16779)/43200 ; claimed -(471*xi**2 - 92*xi - 16779)/43200
+K[C2 S2](1) = 41/108                             CONFIRMED   mine 41/108 ; claimed 41/108
+Delta_psiGpsi [C_A S_2]                          CONFIRMED   mine -(2019*xi**2 - 5363*xi + 28144)/86400 ; claimed -(2019*xi**2 - 5363*xi + 28144)/86400
+K[C_A S_2]                                       CONFIRMED   mine (519*xi**2 + 712*xi - 16231)/86400 ; claimed (519*xi**2 + 712*xi - 16231)/86400
+K[C_A S_2](1) = -25/144                          CONFIRMED   mine -25/144 ; claimed -25/144
+NDR gluon T [C2 S2] xi-independent               CONFIRMED   mine 0 ; claimed 0
+gluon T_B - T_N [C2 S2]                          CONFIRMED   mine -(167*xi - 245)/432 ; claimed -(167*xi - 245)/432
+gluon N_fin [C2 S2]                              CONFIRMED   mine (5*xi + 17)/48 ; claimed (5*xi + 17)/48
+BMHV gluon T pole [C2 S2] (2312.11291: 2(2+xi)/9) CONFIRMED   mine 2*(xi + 2)/9 ; claimed 2*(xi + 2)/9
+longitudinal ('L' in tex): z_G = -(30*xi**2 - 337*xi - 747)/864 | -(167*xi - 245)/432 ; z_c(CA) = -(123*xi**2 - 674*xi - 3269)/1728 ; z_g = -(431*xi + 3269)/3456 | (167*xi - 245)/864 ; d_xi z_g = -431/3456 C_AS2 + 167/864 C2S2
+KS (Gbar box Gbar): z_G = -(150*xi**2 - 1417*xi - 3443)/4320 | -(61*xi - 199)/216 ; z_c(CA) = -(615*xi**2 - 2834*xi - 15761)/8640 ; z_g = -(1619*xi + 15761)/17280 | (61*xi - 199)/432 ; d_xi z_g = -1619/17280 C_AS2 + 61/432 C2S2
+L's actual choice at xi=1: z_G = 3403/3456 C_AS2, 23/72 C2S2 ; z_g = -6587/6912 C_AS2, -23/144 C2S2

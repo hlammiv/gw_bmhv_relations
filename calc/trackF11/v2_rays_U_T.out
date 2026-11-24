@@ -1,0 +1,50 @@
+
+T1 oblique, 2 dir: v = [[1.0, 0.3], [-0.2, 0.8], [0.5, -0.4]], w = [0.6927, 0.1376, 0.1697]
+  s = 0.1   : leg 1: perp 4.8e-04, X/C = -2.970516 (res 1e-16), WI 1e-14;  leg 2: perp 1.8e-03, X/C = -2.976109 (res 2e-16), WI 8e-14;  leg 3: perp 1.3e-03, X/C = -2.975775 (res 3e-16), WI 4e-14;  [3s]
+  s = 0.03  : leg 1: perp 4.4e-05, X/C = -2.996611 (res 3e-16), WI 1e-14;  leg 2: perp 1.7e-04, X/C = -2.997123 (res 3e-16), WI 5e-14;  leg 3: perp 1.2e-04, X/C = -2.997093 (res 2e-16), WI 3e-14;  [3s]
+  s = 0.01  : leg 1: perp 4.9e-06, X/C = -2.999549 (res 2e-16), WI 1e-14;  leg 2: perp 1.9e-05, X/C = -2.999606 (res 3e-16), WI 4e-14;  leg 3: perp 1.4e-05, X/C = -2.999602 (res 1e-16), WI 1e-14;  [3s]
+  s = 0.003 : leg 1: perp 4.4e-07, X/C = -2.999952 (res 9e-17), WI 7e-15;  leg 2: perp 1.7e-06, X/C = -2.999957 (res 2e-16), WI 3e-14;  leg 3: perp 1.2e-06, X/C = -2.999957 (res 2e-16), WI 4e-14;  [3s]
+  s = 0.001 : leg 1: perp 4.9e-08, X/C = -2.999994 (res 1e-16), WI 3e-15;  leg 2: perp 1.9e-07, X/C = -2.999994 (res 3e-16), WI 1e-14;  leg 3: perp 1.4e-07, X/C = -2.999994 (res 2e-16), WI 7e-15;  [3s]
+  s = 0.001  (rotated 3-dir embedding): leg 1: perp 4.9e-08, X/C = -2.999994 (res 2e-16), WI 3e-15;  leg 2: perp 1.9e-07, X/C = -2.999994 (res 2e-16), WI 1e-14;  leg 3: perp 1.4e-07, X/C = -2.999994 (res 2e-16), WI 7e-15;  [4s]
+PASS T1 oblique, 2 dir leg 1: U_j -> (Khat/Khat^2) X_j, perp -> 0 as s^2  perp at s = 0.01, 0.001: 4.9e-06, 4.9e-08
+PASS T1 oblique, 2 dir leg 1: X_j -> -3 C eps k k (ray-independent covariant value)  X/C at s = 0.1: -2.97052, 0.03: -2.99661, 0.01: -2.99955, 0.003: -2.99995, 0.001: -2.99999; rotated -2.99999
+PASS T1 oblique, 2 dir leg 1: rotated embedding reproduces the smallest-s value  4.4e-16
+PASS T1 oblique, 2 dir leg 2: U_j -> (Khat/Khat^2) X_j, perp -> 0 as s^2  perp at s = 0.01, 0.001: 1.9e-05, 1.9e-07
+PASS T1 oblique, 2 dir leg 2: X_j -> -3 C eps k k (ray-independent covariant value)  X/C at s = 0.1: -2.97611, 0.03: -2.99712, 0.01: -2.99961, 0.003: -2.99996, 0.001: -2.99999; rotated -2.99999
+PASS T1 oblique, 2 dir leg 2: rotated embedding reproduces the smallest-s value  0.0e+00
+PASS T1 oblique, 2 dir leg 3: U_j -> (Khat/Khat^2) X_j, perp -> 0 as s^2  perp at s = 0.01, 0.001: 1.4e-05, 1.4e-07
+PASS T1 oblique, 2 dir leg 3: X_j -> -3 C eps k k (ray-independent covariant value)  X/C at s = 0.1: -2.97577, 0.03: -2.99709, 0.01: -2.99960, 0.003: -2.99996, 0.001: -2.99999; rotated -2.99999
+PASS T1 oblique, 2 dir leg 3: rotated embedding reproduces the smallest-s value  0.0e+00
+
+T2 two bulk legs, oblique: v = [[0.7, -0.6], [0.4, 0.9], [0.0, 0.0]], w = [0.4538, 0.5462, 0.0]
+  s = 0.1   : leg 1: perp 1.4e-03, X/C = -2.982799 (res 2e-16), WI 3e-14;  leg 2: perp 1.4e-03, X/C = -2.982240 (res 2e-16), WI 3e-14;  [2s]
+  s = 0.03  : leg 1: perp 1.2e-04, X/C = -2.998016 (res 2e-16), WI 1e-14;  leg 2: perp 1.2e-04, X/C = -2.997965 (res 2e-16), WI 1e-14;  [2s]
+  s = 0.01  : leg 1: perp 1.4e-05, X/C = -2.999735 (res 2e-16), WI 9e-15;  leg 2: perp 1.4e-05, X/C = -2.999729 (res 2e-16), WI 9e-15;  [2s]
+  s = 0.003 : leg 1: perp 1.2e-06, X/C = -2.999972 (res 1e-16), WI 1e-14;  leg 2: perp 1.2e-06, X/C = -2.999971 (res 4e-16), WI 9e-15;  [2s]
+  s = 0.001 : leg 1: perp 1.4e-07, X/C = -2.999996 (res 1e-16), WI 2e-14;  leg 2: perp 1.4e-07, X/C = -2.999996 (res 3e-16), WI 1e-14;  [2s]
+  s = 0.001  (rotated 3-dir embedding): leg 1: perp 1.4e-07, X/C = -2.999996 (res 2e-16), WI 2e-14;  leg 2: perp 1.4e-07, X/C = -2.999996 (res 5e-17), WI 1e-14;  [2s]
+PASS T2 two bulk legs, oblique leg 1: U_j -> (Khat/Khat^2) X_j, perp -> 0 as s^2  perp at s = 0.01, 0.001: 1.4e-05, 1.4e-07
+PASS T2 two bulk legs, oblique leg 1: X_j -> -3 C eps k k (ray-independent covariant value)  X/C at s = 0.1: -2.98280, 0.03: -2.99802, 0.01: -2.99973, 0.003: -2.99997, 0.001: -3.00000; rotated -3.00000
+PASS T2 two bulk legs, oblique leg 1: rotated embedding reproduces the smallest-s value  0.0e+00
+PASS T2 two bulk legs, oblique leg 2: U_j -> (Khat/Khat^2) X_j, perp -> 0 as s^2  perp at s = 0.01, 0.001: 1.4e-05, 1.4e-07
+PASS T2 two bulk legs, oblique leg 2: X_j -> -3 C eps k k (ray-independent covariant value)  X/C at s = 0.1: -2.98224, 0.03: -2.99797, 0.01: -2.99973, 0.003: -2.99997, 0.001: -3.00000; rotated -3.00000
+PASS T2 two bulk legs, oblique leg 2: rotated embedding reproduces the smallest-s value  1.3e-15
+
+T3 w outside [0,1]: v = [[2.0, 0.0], [-1.0, 0.5], [-0.6, -0.3]], w = [4.0, -1.5, -1.5]
+  s = 0.1   : leg 1: perp 6.2e-04, X/C = -2.993412 (res 1e-16), WI 3e-15;  leg 2: perp 6.2e-04, X/C = -2.998554 (res 2e-16), WI 5e-15;  leg 3: perp 3.3e-07, X/C = -2.998549 (res 8e-17), WI 3e-15;  [3s]
+  s = 0.03  : leg 1: perp 5.7e-05, X/C = -2.999341 (res 2e-16), WI 1e-15;  leg 2: perp 5.7e-05, X/C = -2.999807 (res 2e-16), WI 3e-15;  leg 3: perp 1.4e-08, X/C = -2.999807 (res 2e-16), WI 2e-15;  [3s]
+  s = 0.01  : leg 1: perp 6.3e-06, X/C = -2.999920 (res 1e-16), WI 4e-15;  leg 2: perp 6.3e-06, X/C = -2.999972 (res 2e-16), WI 6e-15;  leg 3: perp 1.4e-09, X/C = -2.999972 (res 1e-16), WI 4e-15;  [3s]
+  s = 0.003 : leg 1: perp 5.7e-07, X/C = -2.999992 (res 2e-16), WI 9e-16;  leg 2: perp 5.7e-07, X/C = -2.999997 (res 3e-16), WI 3e-15;  leg 3: perp 1.3e-10, X/C = -2.999997 (res 3e-16), WI 3e-15;  [3s]
+  s = 0.001 : leg 1: perp 6.3e-08, X/C = -2.999999 (res 2e-16), WI 2e-15;  leg 2: perp 6.3e-08, X/C = -3.000000 (res 2e-16), WI 7e-15;  leg 3: perp 1.4e-11, X/C = -3.000000 (res 2e-16), WI 5e-15;  [3s]
+  s = 0.001  (rotated 3-dir embedding): leg 1: perp 6.3e-08, X/C = -2.999999 (res 2e-16), WI 2e-15;  leg 2: perp 6.3e-08, X/C = -3.000000 (res 2e-16), WI 7e-15;  leg 3: perp 1.4e-11, X/C = -3.000000 (res 2e-16), WI 5e-15;  [4s]
+PASS T3 w outside [0,1] leg 1: U_j -> (Khat/Khat^2) X_j, perp -> 0 as s^2  perp at s = 0.01, 0.001: 6.3e-06, 6.3e-08
+PASS T3 w outside [0,1] leg 1: X_j -> -3 C eps k k (ray-independent covariant value)  X/C at s = 0.1: -2.99341, 0.03: -2.99934, 0.01: -2.99992, 0.003: -2.99999, 0.001: -3.00000; rotated -3.00000
+PASS T3 w outside [0,1] leg 1: rotated embedding reproduces the smallest-s value  8.9e-16
+PASS T3 w outside [0,1] leg 2: U_j -> (Khat/Khat^2) X_j, perp -> 0 as s^2  perp at s = 0.01, 0.001: 6.3e-06, 6.3e-08
+PASS T3 w outside [0,1] leg 2: X_j -> -3 C eps k k (ray-independent covariant value)  X/C at s = 0.1: -2.99855, 0.03: -2.99981, 0.01: -2.99997, 0.003: -3.00000, 0.001: -3.00000; rotated -3.00000
+PASS T3 w outside [0,1] leg 2: rotated embedding reproduces the smallest-s value  0.0e+00
+PASS T3 w outside [0,1] leg 3: U_j -> (Khat/Khat^2) X_j, perp -> 0 as s^2  perp at s = 0.01, 0.001: 1.4e-09, 1.4e-11
+PASS T3 w outside [0,1] leg 3: X_j -> -3 C eps k k (ray-independent covariant value)  X/C at s = 0.1: -2.99855, 0.03: -2.99981, 0.01: -2.99997, 0.003: -3.00000, 0.001: -3.00000; rotated -3.00000
+PASS T3 w outside [0,1] leg 3: rotated embedding reproduces the smallest-s value  0.0e+00
+
+FAILURES: none

@@ -1,0 +1,4 @@
+F11111 = e*(pi**4 + 120*zeta(3))/10 + 6*zeta(3)
+F1111,0 = -(-72 + pi**2)/6 + 4/e + e**(-2)
+weights: {2} {2} {2}
+IBP identities tested on 62 index sets, failures: 0

@@ -1,0 +1,7 @@
+lam=16.0 th=45 EE rot rule2g8 w=1.0 dir=[ 0.6563  0.7192 -0.2277 -0.0084]: SE=+4.678904e-02 V=-2.785846e-02 sum=+1.8930575e-02 (maxRe 3.3e-17)  [385s]
+RESULT lam=16.0 th=45 EE rot rule2g8: average=+1.8931e-02 mean|.|=1.8931e-02 ratio=1.00e+00
+lam=16.0 th=45 EE rot rule2g6 w=1.0 dir=[ 0.6563  0.7192 -0.2277 -0.0084]: SE=+4.677159e-02 V=-2.785833e-02 sum=+1.8913263e-02 (maxRe 3.4e-17)  [653s]
+RESULT lam=16.0 th=45 EE rot rule2g6: average=+1.8913e-02 mean|.|=1.8913e-02 ratio=1.00e+00
+lam=16.0 th=45 EE rot rule3g6 w=1.0 dir=[ 0.6563  0.7192 -0.2277 -0.0084]: SE=+4.678904e-02 V=-2.785833e-02 sum=+1.8930709e-02 (maxRe 3.3e-17)  [398s]
+RESULT lam=16.0 th=45 EE rot rule3g6: average=+1.8931e-02 mean|.|=1.8931e-02 ratio=1.00e+00
+CONV DONE

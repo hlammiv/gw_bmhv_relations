@@ -1,0 +1,8 @@
+[PASS] BZ form is WZ-consistent for delta X = d a - i[a, X]: |err|=8.69e-12 (scale 4.18e+03)
+   solve delta(x C_raw) - y (BZ_R - BZ_L) = P :  x = (0.5-0j)   y = (-0.6666666667-0j)   residual 1.1708492924532523e-11
+[PASS] fit closes (P is a coboundary plus the anomaly polynomial): |err|=1.17e-11 (scale 1.15e+04)
+   CFV (LctA2) as printed needs x = 1; found x = 0.500000
+[PASS] x = 1/2: the printed eps line of (LctA2) is twice what cancels CFV's own (A21) eps part: |err|=6.38e-16 (scale 1.00e+00)
+   with x = 1 (as printed) the best residual is 1.170e+04 vs |P| ~ 1.150e+04
+
+ALL PASS

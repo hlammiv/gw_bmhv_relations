@@ -1,0 +1,24 @@
+PASS (0) EE control kh^2=0.7  |Gamma| = 1.0749e-02 (F7: 1.080e-02)
+PASS (0) EE control kh^2=0.0  |Gamma| = 2.8969e-02 (F7: 2.897e-02)
+K0: k=[ 0.45  0.25 -0.3   0.6 ] kh^2=0.7 w=1.0 order=3: sum=+0.000e+00-4.596e-05j max|seq|=3.810e-03  sub-sums: (0, 0)=+0.000e+00+8.280e-04j (1, 0)=+0.000e+00-8.678e-04j (0, 1)=+0.000e+00-8.674e-04j (1, 1)=+0.000e+00+8.613e-04j  flipped=+0.000e+00-3.297e-05j
+K0: k=[ 0.45  0.25 -0.3   0.6 ] kh^2=0.7 w=1.0 order=4: sum=+0.000e+00-1.962e-05j max|seq|=3.802e-03  sub-sums: (0, 0)=+0.000e+00+8.482e-04j (1, 0)=+0.000e+00-8.659e-04j (0, 1)=+0.000e+00-8.658e-04j (1, 1)=+0.000e+00+8.639e-04j  flipped=+0.000e+00-1.564e-05j
+K1: k=[ 0.45  0.25 -0.3   0.6 ] kh^2=0.0 w=1.0 order=3: sum=+0.000e+00-5.153e-05j max|seq|=3.388e-03  sub-sums: (0, 0)=+0.000e+00-5.153e-05j (1, 0)=+0.000e+00+0.000e+00j (0, 1)=+0.000e+00+0.000e+00j (1, 1)=+0.000e+00+0.000e+00j  flipped=+0.000e+00-5.153e-05j
+K1: k=[ 0.45  0.25 -0.3   0.6 ] kh^2=0.0 w=1.0 order=4: sum=+0.000e+00-2.351e-05j max|seq|=3.379e-03  sub-sums: (0, 0)=+0.000e+00-2.351e-05j (1, 0)=+0.000e+00+0.000e+00j (0, 1)=+0.000e+00+0.000e+00j (1, 1)=+0.000e+00+0.000e+00j  flipped=+0.000e+00-2.351e-05j
+K2: k=[-0.2  0.9  0.5  0.1] kh^2=2.3 w=1.0 order=3: sum=+0.000e+00-3.925e-05j max|seq|=7.412e-03  sub-sums: (0, 0)=+0.000e+00-9.876e-04j (1, 0)=+0.000e+00+9.621e-04j (0, 1)=+0.000e+00+9.624e-04j (1, 1)=+0.000e+00-9.762e-04j  flipped=+0.000e+00-1.108e-05j
+K2: k=[-0.2  0.9  0.5  0.1] kh^2=2.3 w=1.0 order=4: sum=+0.000e+00-1.323e-05j max|seq|=7.406e-03  sub-sums: (0, 0)=+0.000e+00-9.735e-04j (1, 0)=+0.000e+00+9.647e-04j (0, 1)=+0.000e+00+9.648e-04j (1, 1)=+0.000e+00-9.691e-04j  flipped=+0.000e+00-4.310e-06j
+K3: k=[ 1.1 -0.4  0.3 -0.8] kh^2=1.5 w=0.4 order=3: sum=+0.000e+00-2.952e-05j max|seq|=1.356e-02  sub-sums: (0, 0)=+0.000e+00-7.956e-04j (1, 0)=+0.000e+00+7.759e-04j (0, 1)=+0.000e+00+7.754e-04j (1, 1)=+0.000e+00-7.852e-04j  flipped=+0.000e+00-1.087e-05j
+K3: k=[ 1.1 -0.4  0.3 -0.8] kh^2=1.5 w=0.4 order=4: sum=+0.000e+00-9.106e-06j max|seq|=1.355e-02  sub-sums: (0, 0)=+0.000e+00-7.839e-04j (1, 0)=+0.000e+00+7.779e-04j (0, 1)=+0.000e+00+7.777e-04j (1, 1)=+0.000e+00-7.808e-04j  flipped=+0.000e+00-3.373e-06j
+FAIL (1) K0: Gamma_LL = 0 pointwise  |sum|/max|seq| = 1.2e-02 (order 3) -> 5.2e-03 (order 4); |sum|/max|sub-sum| = 2.3e-02
+FAIL (2) K0: sub-sums nonzero, S00 + S10 = 0 and S01 + S11 = 0 separately  |S00|/max|seq| = 0.22; |S00+S10|/|S00| = 2.0e-02, |S01+S11|/|S00| = 2.2e-03
+FAIL (1) K1: Gamma_LL = 0 pointwise  |sum|/max|seq| = 1.5e-02 (order 3) -> 7.0e-03 (order 4); |sum|/max|sub-sum| = 1.0e+00
+FAIL (2) K1: kh = 0: transverse parts absent, S00 = 0 alone
+PASS (1) K2: Gamma_LL = 0 pointwise  |sum|/max|seq| = 5.3e-03 (order 3) -> 1.8e-03 (order 4); |sum|/max|sub-sum| = 1.4e-02
+PASS (2) K2: sub-sums nonzero, S00 + S10 = 0 and S01 + S11 = 0 separately  |S00|/max|seq| = 0.13; |S00+S10|/|S00| = 9.1e-03, |S01+S11|/|S00| = 4.5e-03
+PASS (1) K3: Gamma_LL = 0 pointwise  |sum|/max|seq| = 2.2e-03 (order 3) -> 6.7e-04 (order 4); |sum|/max|sub-sum| = 1.2e-02
+PASS (2) K3: sub-sums nonzero, S00 + S10 = 0 and S01 + S11 = 0 separately  |S00|/max|seq| = 0.06; |S00+S10|/|S00| = 7.7e-03, |S01+S11|/|S00| = 3.9e-03
+
+FAILED: ['(1) K0: Gamma_LL = 0 pointwise', '(2) K0: sub-sums nonzero, S00 + S10 = 0 and S01 + S11 = 0 separately', '(1) K1: Gamma_LL = 0 pointwise', '(2) K1: kh = 0: transverse parts absent, S00 = 0 alone']
+
+real	15m34.708s
+user	7m12.133s
+sys	0m19.336s

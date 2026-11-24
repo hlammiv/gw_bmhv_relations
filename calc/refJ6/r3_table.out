@@ -1,0 +1,125 @@
+B + S = 0 (total derivative): True
+point g,gp,gs,xi = 3 4 7/5 2/7
+   S1 udL = (5+xi)/6 g^2(9-t^2)/36 - 8/3 gs^2     True   (direct -137443/37800, worker -137443/37800)
+   S1 nueL = (5+xi)/6 g^2(1-t^2)/4                True   (direct -37/24, worker -37/24)
+   S1 udR = -(5+xi)/27 g^2 t^2 + 8/3 gs^2         True   (direct 9896/4725, worker 9896/4725)
+   S0 udL: gs term (5+xi)/6*4/3                   True   (direct -26899/37800, worker -26899/37800)
+   S0 udR                                         True   (direct -3922/4725, worker -3922/4725)
+   S2-S1 udL = -(11xi+4)/54 e^2                   True   (direct -16/21, worker -16/21)
+   S2-S1 nueL = -(xi+2)/6 e^2                     True   (direct -384/175, worker -384/175)
+   S2-S1 udR = -(7-xi)/27 e^2                     True   (direct -752/525, worker -752/525)
+   S2 kq = (1+2xi)/18 e^2                         True   (direct 88/175, worker 88/175)
+   S2 kl = -(1+2xi)/6 e^2                         True   (direct -264/175, worker -264/175)
+   S1 kq = 0                                      True   (direct 0, worker 0)
+   S1 kl = 0                                      True   (direct 0, worker 0)
+   S0 kq = 0                                      True   (direct 0, worker 0)
+   S3 udL (worker a3 out)                         True   (direct -84481/12600, worker -84481/12600)
+   S3 udR = -4(g^2 t^2 - 6 gs^2)/9                True   (direct -424/225, worker -424/225)
+   S3 nueL                                        True   (direct -481/56, worker -481/56)
+   S2-S1 Z_L[u]                                   True   (direct -18316/2625, worker -18316/2625)
+   S2-S1 Z_L[d]                                   True   (direct 6592/2625, worker 6592/2625)
+   S2-S1 Z_L[nu]                                  True   (direct -132/35, worker -132/35)
+   S2-S1 Z_L[e]                                   True   (direct 15024/875, worker 15024/875)
+   S2-S1 Z_R[u]                                   True   (direct 752/105, worker 752/105)
+   S2-S1 Z_R[d]                                   True   (direct -188/105, worker -188/105)
+   S2-S1 Z_R[nu]                                  True   (direct 0, worker 0)
+   S2-S1 Z_R[e]                                   True   (direct -564/35, worker -564/35)
+   S0: photon y=0 (L,R): True ; gluon y=0: True ; Z diag: True ; W charge/colour structure: True True ; kq,kl = 0 , 0
+   S1: photon y=0 (L,R): True ; gluon y=0: True ; Z diag: True ; W charge/colour structure: True True ; kq,kl = 0 , 0
+   S2: photon y=0 (L,R): True ; gluon y=0: True ; Z diag: True ; W charge/colour structure: True True ; kq,kl = 88/175 , -264/175
+   S3: photon y=0 (L,R): True ; gluon y=0: True ; Z diag: True ; W charge/colour structure: True True ; kq,kl = 12/7 , -36/7
+   S0 Z_L*cw/g (u,d,nu,e): [-26899/75600, 26899/75600, -37/48, 37/48]   Z_R*cw/g: [20239/4725, -9139/4725, 0, -148/21]
+   S0 udL, nueL, udR: -26899/37800 -37/24 -3922/4725   [g^2(9-t^2)/36 = 65/36 , gs^2*4/3 = 196/75 , 2g^2t^2/9 = 32/9 ]
+point g,gp,gs,xi = 5 12 3/2 5/3
+   S1 udL = (5+xi)/6 g^2(9-t^2)/36 - 8/3 gs^2     True   (direct -7/2, worker -7/2)
+   S1 nueL = (5+xi)/6 g^2(1-t^2)/4                True   (direct -595/18, worker -595/18)
+   S1 udR = -(5+xi)/27 g^2 t^2 + 8/3 gs^2         True   (direct -266/9, worker -266/9)
+   S0 udL: gs term (5+xi)/6*4/3                   True   (direct -5/6, worker -5/6)
+   S0 udR                                         True   (direct -290/9, worker -290/9)
+   S2-S1 udL = -(11xi+4)/54 e^2                   True   (direct -13400/1521, worker -13400/1521)
+   S2-S1 nueL = -(xi+2)/6 e^2                     True   (direct -2200/169, worker -2200/169)
+   S2-S1 udR = -(7-xi)/27 e^2                     True   (direct -6400/1521, worker -6400/1521)
+   S2 kq = (1+2xi)/18 e^2                         True   (direct 200/39, worker 200/39)
+   S2 kl = -(1+2xi)/6 e^2                         True   (direct -200/13, worker -200/13)
+   S1 kq = 0                                      True   (direct 0, worker 0)
+   S1 kl = 0                                      True   (direct 0, worker 0)
+   S0 kq = 0                                      True   (direct 0, worker 0)
+   S3 udL (worker a3 out)                         True   (direct -991/18, worker -991/18)
+   S3 udR = -4(g^2 t^2 - 6 gs^2)/9                True   (direct -58, worker -58)
+   S3 nueL                                        True   (direct -2035/18, worker -2035/18)
+   S2-S1 Z_L[u]                                   True   (direct -90100/1521, worker -90100/1521)
+   S2-S1 Z_L[d]                                   True   (direct 42700/1521, worker 42700/1521)
+   S2-S1 Z_L[nu]                                  True   (direct -100, worker -100)
+   S2-S1 Z_L[e]                                   True   (direct 32700/169, worker 32700/169)
+   S2-S1 Z_R[u]                                   True   (direct 6400/117, worker 6400/117)
+   S2-S1 Z_R[d]                                   True   (direct -1600/117, worker -1600/117)
+   S2-S1 Z_R[nu]                                  True   (direct 0, worker 0)
+   S2-S1 Z_R[e]                                   True   (direct -1600/13, worker -1600/13)
+   S0: photon y=0 (L,R): True ; gluon y=0: True ; Z diag: True ; W charge/colour structure: True True ; kq,kl = 0 , 0
+   S1: photon y=0 (L,R): True ; gluon y=0: True ; Z diag: True ; W charge/colour structure: True True ; kq,kl = 0 , 0
+   S2: photon y=0 (L,R): True ; gluon y=0: True ; Z diag: True ; W charge/colour structure: True True ; kq,kl = 200/39 , -200/13
+   S3: photon y=0 (L,R): True ; gluon y=0: True ; Z diag: True ; W charge/colour structure: True True ; kq,kl = 32 , -96
+   S0 Z_L*cw/g (u,d,nu,e): [-5/12, 5/12, -595/36, 595/36]   Z_R*cw/g: [335/9, -95/9, 0, -80]
+   S0 udL, nueL, udR: -5/6 -595/18 -290/9   [g^2(9-t^2)/36 = 9/4 , gs^2*4/3 = 3 , 2g^2t^2/9 = 32 ]
+point g,gp,gs,xi = 8 15 2 -3/4
+   S1 udL = (5+xi)/6 g^2(9-t^2)/36 - 8/3 gs^2     True   (direct -361/96, worker -361/96)
+   S1 nueL = (5+xi)/6 g^2(1-t^2)/4                True   (direct -2737/96, worker -2737/96)
+   S1 udR = -(5+xi)/27 g^2 t^2 + 8/3 gs^2         True   (direct -99/4, worker -99/4)
+   S0 udL: gs term (5+xi)/6*4/3                   True   (direct 901/288, worker 901/288)
+   S0 udR                                         True   (direct -1139/36, worker -1139/36)
+   S2-S1 udL = -(11xi+4)/54 e^2                   True   (direct 200/51, worker 200/51)
+   S2-S1 nueL = -(xi+2)/6 e^2                     True   (direct -3000/289, worker -3000/289)
+   S2-S1 udR = -(7-xi)/27 e^2                     True   (direct -12400/867, worker -12400/867)
+   S2 kq = (1+2xi)/18 e^2                         True   (direct -400/289, worker -400/289)
+   S2 kl = -(1+2xi)/6 e^2                         True   (direct 1200/289, worker 1200/289)
+   S1 kq = 0                                      True   (direct 0, worker 0)
+   S1 kl = 0                                      True   (direct 0, worker 0)
+   S0 kq = 0                                      True   (direct 0, worker 0)
+   S3 udL (worker a3 out)                         True   (direct -1811/96, worker -1811/96)
+   S3 udR = -4(g^2 t^2 - 6 gs^2)/9                True   (direct -268/3, worker -268/3)
+   S3 nueL                                        True   (direct -10387/96, worker -10387/96)
+   S2-S1 Z_L[u]                                   True   (direct -3577000/14739, worker -3577000/14739)
+   S2-S1 Z_L[d]                                   True   (direct 812500/14739, worker 812500/14739)
+   S2-S1 Z_L[nu]                                  True   (direct 600/17, worker 600/17)
+   S2-S1 Z_L[e]                                   True   (direct 2591100/4913, worker 2591100/4913)
+   S2-S1 Z_R[u]                                   True   (direct 12400/51, worker 12400/51)
+   S2-S1 Z_R[d]                                   True   (direct -3100/51, worker -3100/51)
+   S2-S1 Z_R[nu]                                  True   (direct 0, worker 0)
+   S2-S1 Z_R[e]                                   True   (direct -9300/17, worker -9300/17)
+   S0: photon y=0 (L,R): True ; gluon y=0: True ; Z diag: True ; W charge/colour structure: True True ; kq,kl = 0 , 0
+   S1: photon y=0 (L,R): True ; gluon y=0: True ; Z diag: True ; W charge/colour structure: True True ; kq,kl = 0 , 0
+   S2: photon y=0 (L,R): True ; gluon y=0: True ; Z diag: True ; W charge/colour structure: True True ; kq,kl = -400/289 , 1200/289
+   S3: photon y=0 (L,R): True ; gluon y=0: True ; Z diag: True ; W charge/colour structure: True True ; kq,kl = 75/16 , -225/16
+   S0 Z_L*cw/g (u,d,nu,e): [901/576, -901/576, -2737/192, 2737/192]   Z_R*cw/g: [1343/36, -1547/144, 0, -1275/16]
+   S0 udL, nueL, udR: 901/288 -2737/96 -1139/36   [g^2(9-t^2)/36 = 39/4 , gs^2*4/3 = 16/3 , 2g^2t^2/9 = 50 ]
+point g,gp,gs,xi = 3 4 1 1
+   S1 udL = (5+xi)/6 g^2(9-t^2)/36 - 8/3 gs^2     True   (direct -31/36, worker -31/36)
+   S1 nueL = (5+xi)/6 g^2(1-t^2)/4                True   (direct -7/4, worker -7/4)
+   S1 udR = -(5+xi)/27 g^2 t^2 + 8/3 gs^2         True   (direct -8/9, worker -8/9)
+   S0 udL: gs term (5+xi)/6*4/3                   True   (direct 17/36, worker 17/36)
+   S0 udR                                         True   (direct -20/9, worker -20/9)
+   S2-S1 udL = -(11xi+4)/54 e^2                   True   (direct -8/5, worker -8/5)
+   S2-S1 nueL = -(xi+2)/6 e^2                     True   (direct -72/25, worker -72/25)
+   S2-S1 udR = -(7-xi)/27 e^2                     True   (direct -32/25, worker -32/25)
+   S2 kq = (1+2xi)/18 e^2                         True   (direct 24/25, worker 24/25)
+   S2 kl = -(1+2xi)/6 e^2                         True   (direct -72/25, worker -72/25)
+   S1 kq = 0                                      True   (direct 0, worker 0)
+   S1 kl = 0                                      True   (direct 0, worker 0)
+   S0 kq = 0                                      True   (direct 0, worker 0)
+   S3 udL (worker a3 out)                         True   (direct -191/36, worker -191/36)
+   S3 udR = -4(g^2 t^2 - 6 gs^2)/9                True   (direct -40/9, worker -40/9)
+   S3 nueL                                        True   (direct -39/4, worker -39/4)
+   S2-S1 Z_L[u]                                   True   (direct -756/125, worker -756/125)
+   S2-S1 Z_L[d]                                   True   (direct 372/125, worker 372/125)
+   S2-S1 Z_L[nu]                                  True   (direct -36/5, worker -36/5)
+   S2-S1 Z_L[e]                                   True   (direct 2052/125, worker 2052/125)
+   S2-S1 Z_R[u]                                   True   (direct 32/5, worker 32/5)
+   S2-S1 Z_R[d]                                   True   (direct -8/5, worker -8/5)
+   S2-S1 Z_R[nu]                                  True   (direct 0, worker 0)
+   S2-S1 Z_R[e]                                   True   (direct -72/5, worker -72/5)
+   S0: photon y=0 (L,R): True ; gluon y=0: True ; Z diag: True ; W charge/colour structure: True True ; kq,kl = 0 , 0
+   S1: photon y=0 (L,R): True ; gluon y=0: True ; Z diag: True ; W charge/colour structure: True True ; kq,kl = 0 , 0
+   S2: photon y=0 (L,R): True ; gluon y=0: True ; Z diag: True ; W charge/colour structure: True True ; kq,kl = 24/25 , -72/25
+   S3: photon y=0 (L,R): True ; gluon y=0: True ; Z diag: True ; W charge/colour structure: True True ; kq,kl = 8/3 , -8
+   S0 Z_L*cw/g (u,d,nu,e): [17/72, -17/72, -7/8, 7/8]   Z_R*cw/g: [38/9, -14/9, 0, -8]
+   S0 udL, nueL, udR: 17/36 -7/4 -20/9   [g^2(9-t^2)/36 = 65/36 , gs^2*4/3 = 4/3 , 2g^2t^2/9 = 32/9 ]

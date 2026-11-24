@@ -1,0 +1,26 @@
+== 1. covariance and the generalized GW relation
+[PASS] D[U'] = Ub^-1 D[U] Uf^-1 (massless operator covariant): 1.504e-16
+[PASS] mass term NOT invariant: |Ub Uf - 1| > 0.1  (control): 1.131e-02
+[PASS] GW: calD[U']^-1 - 1/m = Uf (calD[U]^-1 - 1/m) Ub: 9.551e-16
+[PASS] control: without the 1/m subtraction the relation fails (ratio>1e-3): 1.750e-03
+[PASS] CKS form: Ub^-1 calD[U] Uf^-1 = Q^-1 calD[U'],  Q = 1 - calD[U'] X: 5.375e-16
+== 2. exact deformed (Luscher-type) symmetry of the regulated action
+[PASS] chibar calD[U] chi = chibar' calD[U'] chi',  chi'=Uf chi, chibar'=chibar Ub Q^-1: 1.106e-15
+[PASS] control: the naive gauge transformation is NOT a symmetry (rel. change > 1e-2): 1.077e-02
+== 3. Jacobian
+[PASS] W[U']-W[U] = -ln det Q + ln det(Ub Uf)   (W = -ln det calD; mod 2 pi i): 6.755e-14
+[PASS] det(Ub Uf) = 1 (the naive measure is invariant): 1.127e-15
+[PASS] det D[U'] = det D[U]: the massless lattice determinant is exactly invariant: 1.776e-15
+   size of the non-invariance: W[U']-W[U] = -6.850905+0.000000j  (all of it from the ghost det(D+m))
+[PASS] W[U']-W[U] = +ln det(D[U']+m) - ln det(D[U]+m): 6.661e-14
+[PASS] d/ds W[U^(s alpha)] = i m Tr[alpha g5 (D+m)^-1]  (central difference): 1.627e-09
+[PASS] same as i m^2 Tr[alpha g5 (m^2 - D^2)^-1] (Fujikawa form): 4.303e-16
+   J = 2.519335-0.000000j
+[PASS] delta chibar = -i chibar alpha P_L - (i/m) chibar calD_m alpha_A g5  (central difference): 2.539e-09
+[PASS] control: first-version form +(i/m) chibar alpha_A g5 calD_m is off at O(1): 5.456e-02
+== 4. the deformed transformation: field dependence and range
+   |Q[U'] - Q[1]|/|Q[1]| = 0.474  (Q depends on the gauge field)
+   m=0.3: decay rate of (D+m)^-1 along an axis = 0.3966 ; asinh(m) = 0.2957  (range of order 1/m; not the asymptotic rate at these separations)
+   m=0.6: decay rate of (D+m)^-1 along an axis = 0.6573 ; asinh(m) = 0.5688  (range of order 1/m; not the asymptotic rate at these separations)
+   m=1.2: decay rate of (D+m)^-1 along an axis = 1.0854 ; asinh(m) = 1.0160  (range of order 1/m; not the asymptotic rate at these separations)
+ALL PASS

@@ -1,0 +1,25 @@
+   4D boxes done
+   rho = 1.0: |G-anom AAB alpha| = 7.810e-04; |B-anom AAA beta| f 5.699e-03, d 8.8e-09; X_box = -0.00000 (16 w_B - 4 = 0.00000, non-eps resid 4.4e+00); tri local (a,b) = [0. 0.] (389s)
+   rho = inf: |G-anom AAB alpha| = 3.179e-08; |B-anom AAA beta| f 2.280e-02, d 8.8e-09; X_box = 12.00001 (16 w_B - 4 = 12.00000, non-eps resid 1.9e-06); tri local (a,b) = [0. 0.] (434s)
+   rho = 0.0: |G-anom AAB alpha| = 1.596e-08; |B-anom AAA beta| f 2.894e-08, d 8.8e-09; X_box = -4.00001 (16 w_B - 4 = -4.00000, non-eps resid 1.6e-06); tri local (a,b) = [0. 0.] (440s)
+   rho = 0.5: |G-anom AAB alpha| = 5.356e-04; |B-anom AAA beta| f 3.257e-03, d 8.8e-09; X_box = -1.71429 (16 w_B - 4 = -1.71429, non-eps resid 4.3e-06); tri local (a,b) = [0. 0.] (410s)
+   rho = 2.0: |G-anom AAB alpha| = 9.372e-04; |B-anom AAA beta| f 9.119e-03, d 8.8e-09; X_box = 2.40000 (16 w_B - 4 = 2.40000, non-eps resid 4.7e-06); tri local (a,b) = [0. 0.] (426s)
+PASS (1) G-anomaly A A B alpha vanishes at rho = inf (eps_G = 0)  4.1e-05 of rho=1
+PASS (1) G-anomaly A A B alpha vanishes at rho = 0 (eps_B = 0)  2.0e-05 of rho=1
+PASS (2) G-anomaly(rho = 0.5) / G-anomaly(1) = [rho/((rho+2)(rho+3))]/(1/12)  0.685720 vs 0.685714; shape resid 7.0e-06
+PASS (2) G-anomaly(rho = 2.0) / G-anomaly(1) = [rho/((rho+2)(rho+3))]/(1/12)  1.199992 vs 1.200000; shape resid 2.7e-06
+   G-anomaly(rho=1) = c eps^(mu B b c) k_alpha,mu with c*32pi^2 = 0.000000+0.666665j, resid 1.5e-05
+PASS (3) B-anomaly A A A beta (f-part) vanishes at rho = 0  5.1e-06
+FAIL (3) d-parts vanish identically
+   rho = 1.0: tau_box measured 0.750000 (3/(rho+3) = 0.750000); tau_tri measured [0.666667 0.666667] (2/(rho+2) = 0.666667)
+PASS (4) rho = 1.0: X_box = 16 w_B - 4
+   rho = inf: tau_box measured -0.000001 (3/(rho+3) = 0.000000); tau_tri measured [ 0. -0.] (2/(rho+2) = 0.000000)
+PASS (4) rho = inf: X_box = 16 w_B - 4
+   rho = 0.0: tau_box measured 1.000001 (3/(rho+3) = 1.000000); tau_tri measured [1. 1.] (2/(rho+2) = 1.000000)
+PASS (4) rho = 0.0: X_box = 16 w_B - 4
+   rho = 0.5: tau_box measured 0.857143 (3/(rho+3) = 0.857143); tau_tri measured [0.8 0.8] (2/(rho+2) = 0.800000)
+PASS (4) rho = 0.5: X_box = 16 w_B - 4
+   rho = 2.0: tau_box measured 0.600000 (3/(rho+3) = 0.600000); tau_tri measured [0.5 0.5] (2/(rho+2) = 0.500000)
+PASS (4) rho = 2.0: X_box = 16 w_B - 4
+
+FAILURES: ['(3) d-parts vanish identically']

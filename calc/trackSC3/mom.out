@@ -1,0 +1,6 @@
+SC3 sequential-frame bar-moment table, degree <= 5: 462 entries
+ E[tb11]   - 3 T11/N           : 0
+ E[tb11^2] - 15 T11^2/(N(N+2)) : 0
+ E[tb11^3] - 105 T11^3/(N(N+2)(N+4)) : 0
+ entries with wrong ep -> 0 limit (must be 0): 0
+ comparison with the data file calc/trackJ5/fw/bm5.txt (referee's linear-solve table): 462 common entries, 0 differ

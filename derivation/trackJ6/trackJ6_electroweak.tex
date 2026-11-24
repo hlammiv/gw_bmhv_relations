@@ -1,0 +1,195 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,slashed,geometry,hyperref,booktabs}
+\geometry{margin=1in}
+\newcommand{\gf}{\gamma_5}
+\newcommand{\gb}{\bar\gamma}
+\newcommand{\gh}{\hat\gamma}
+\newcommand{\Th}{\hat T}
+\newcommand{\sla}[1]{\slashed{#1}}
+\newcommand{\script}[1]{\texttt{calc/trackJ6/#1}}
+\newcommand{\lp}{\frac{1}{16\pi^2}}
+\newtheorem{prop}{Proposition}
+\title{Track J6: electroweak application, first step.\\
+Dirac pairing, a photon-only evanescent coupling, $H$-covariance, and the $\beta$-decay matching constants}
+\date{\today}
+\sloppy
+\begin{document}
+\maketitle
+
+Claim tags: [P] proved, [S] computed, [C] conjectured or argued.
+
+\section{Scope, and why this step}
+Item J6 of \texttt{notes/results\_index.md} lists four open points taken from \texttt{notes/litcheck\_item1.md}: an all-orders $H$-covariance statement for a vector-like subgroup $H$, the broken phase, the photon-only evanescent coupling $\hat Y=c_W^2Q$, $\hat t_3=s_W^2Q$, and anything beyond one loop with Dirac pairing. The full one-loop Standard Model in BMHV exists already (CFV 2205.10381 with the background-field Ward identity; KSW 2611.00141 with BRST and the family $c_{\rm QED},c_{\rm QCD}$). A third full calculation would add little. The step chosen here is the smallest one that settles the untested point and feeds the $\beta$-decay question:
+\begin{enumerate}
+\item At one loop the evanescent gauge couplings enter only where a gauge boson is internal. For external four-dimensional gauge fields the single fermion loop does not see $\gh^\mu\Th$ at all, because $\hat A_\mu$ vanishes for a four-dimensional background (our statement; CFV have no evanescent couplings and say only that the gauge field is a classical background in that loop; index entry B7 for the four-dimensional case). So the whole effect of a photon-only coupling at one loop, without scalars, sits in the fermion two-point function and the fermion--gauge vertex. These are also the only places where finite counterterms enter the $W$-exchange amplitude of $\beta$ decay.
+\item We therefore compute the one-loop breaking $\langle\Delta_a\,\psi\bar\psi\rangle$ once, for arbitrary generators $(T_L,T_R)$ and arbitrary evanescent couplings $\Th$, and evaluate it for one lepton and one quark doublet in four schemes.
+\item The $H$-covariance statement is then a short structural argument, checked on the explicit result.
+\item The LEFT side of the $\beta$-decay matching is a separate small computation with the Track K engine.
+\end{enumerate}
+\paragraph{What is known and what is added.} The general formula is not new in substance. CFV give it for $\Th=0$. KSW's appendix of general coefficients is already written with symbolic evanescent generators $\widehat{T}^B$, in the BRST formulation, and their SM family $(c_{\rm QED},c_{\rm QCD})$ contains our schemes S0, S1 and S3. Added here: the background-field form of the result for arbitrary $\Th$, including the insertion $W^{ab}$ of \eqref{eq:Delta} that appears when $\Th$ is not a covariant tensor of the full group; its evaluation for the photon-only coupling S2, which lies outside KSW's family; and the LEFT-side comparison of Sec.~\ref{sec:beta}. The $H$-covariance proposition of Sec.~\ref{sec:H} is a standard statement and is recorded for reference only.
+
+Not done: scalars and Yukawa couplings, the gauge-sector counterterms (unchanged, see above), the broken-phase loops, anything at two loops.
+
+\section{Setup}
+Fermions are collected in one Dirac multiplet $\psi$ (Dirac pairing: $\psi_L$ and $\psi_R$ share the index space; for the SM $\psi=(u,d,\nu,e)$ with a sterile $\nu_R$). Couplings are absorbed in the generators. The regularized fermion Lagrangian is
+\begin{equation}
+\mathcal L=\bar\psi\, i\sla\partial\,\psi+\bar\psi\,\gb^\mu\big(T_L^aP_L+T_R^aP_R\big)\psi\,A^a_\mu+\bar\psi\,\gh^\mu\,\Th^a\psi\,\hat A^a_\mu ,
+\label{eq:L}
+\end{equation}
+with $\Th^a$ hermitian. The last term couples $\psi_L$ to $\psi_R$. $\Th=0$ is the scheme of CFV. Gauge transformations are $\delta\psi=i\alpha^aT^a_\chi\psi$, $T_\chi=T_LP_L+T_RP_R$, $\delta A^c_\mu=\partial_\mu\alpha^c-f^{abc}\alpha^aA^b_\mu$, with $\alpha$ independent of the evanescent coordinates. With $T'=T_LP_R+T_RP_L$ and $[\gh^\mu,\gf]=0$ one finds [P]
+\begin{align}
+\delta_\alpha S&=\int\alpha^a\Delta_a,\qquad
+\Delta_a=-\bar\psi\,\gh^\mu\,(T_R-T_L)^a\gf\,\partial_\mu\psi
++i\hat A^b_\mu\,\bar\psi\,\gh^\mu\big(W_L^{ab}P_L+W_R^{ab}P_R\big)\psi,\label{eq:Delta}\\
+W_L^{ab}&=\Th^bT_L^a-T_R^a\Th^b+if^{abc}\Th^c,\qquad
+W_R^{ab}=\Th^bT_R^a-T_L^a\Th^b+if^{abc}\Th^c .\nonumber
+\end{align}
+The first term is the breaking of CFV. The second is new when $\Th\neq0$; it measures the failure of $\Th$ to be a covariant tensor. Both vanish for a direction $a$ with $T_L^a=T_R^a\equiv T_V^a$ and $[T_V^a,\Th^b]=if^{abc}\Th^c$.
+
+We use the background-field Ward identity of CFV: $\delta_\alpha\Gamma=\Delta\cdot\Gamma$, and the finite counterterm is fixed by $\delta_\alpha S_{\rm fct}=-[\Delta\cdot\Gamma]^{(1)}_{\rm fin}$. The gauge propagator is $-i[g_{\mu\nu}-(1-\xi)k_\mu k_\nu/k^2]/k^2$ in $D$ dimensions.
+
+\section{General one-loop result}
+Three diagrams contribute to $\langle\Delta_a\psi\bar\psi\rangle$: the two-point insertion inside a gauge-boson loop, and the two diagrams where the boson leaves the $\bar\psi\psi\hat A$ insertion. With incoming fermion momentum $p$ and momentum $q$ carried by $\alpha$, the finite local result is [S]
+\begin{equation}
+[\Delta\cdot\Gamma]^{(1)}=\alpha^a\,\bar\psi(p+q)\,\frac{i}{16\pi^2}\sum_{X=L,R}\big(x^a_X\,\sla{\bar p}+y^a_X\,\sla{\bar q}\big)P_X\,\psi(p),
+\end{equation}
+\begin{align}
+x_L^a&=\big[\kappa_L,\,T_L^a\big],\qquad
+\kappa_L=-\frac{2+\xi}{3}\,\Th^b\Th^b+\frac{1-\xi}{6}\,\{T_L^b,\Th^b\},\label{eq:x}\\
+y_L^a&=-\frac{2+\xi}{3}\,\Th^bW_L^{ab}+\frac{1-\xi}{6}\,T_L^bW_L^{ab}
++\frac{5+\xi}{6}\,T_L^b\,\Delta T^a\,T_L^b\nonumber\\
+&\quad+\frac{1-\xi}{6}\Big(\Th^b\Delta T^a\Th^b+2\,T_L^b\Delta T^a\Th^b+\Th^b\Delta T^aT_L^b\Big),\qquad \Delta T^a=T_R^a-T_L^a,\label{eq:y}
+\end{align}
+summed over $b$, and $x_R$, $y_R$ follow from $L\leftrightarrow R$ with $\Delta T\to-\Delta T$. The commutator form of $x$ is not put in: the raw output contains the structure constants through $W$, and they cancel (\script{a2\_sm.py} checks $[T^a_X,K_X]=x^a_X/16\pi^2$ for all SM directions). The counterterm is
+\begin{equation}
+\mathcal L_{\rm fct}=\sum_X\bar\psi\,\gb^\mu\big(K_X\,i\partial_\mu+G^a_XA^a_\mu\big)P_X\psi,\qquad
+16\pi^2K_X=-\kappa_X,\qquad 16\pi^2G_X^a=16\pi^2K_XT_X^a+y_X^a ,
+\label{eq:ct}
+\end{equation}
+up to symmetric terms ($K_X$ is fixed modulo matrices commuting with all $T_X^a$).
+
+\paragraph{Checks.}
+\begin{itemize}
+\item $\Th=0$: $y_L=\frac{5+\xi}{6}T_L^b\Delta T^aT_L^b$, $y_R=-\frac{5+\xi}{6}T_R^b\Delta T^aT_R^b$, $x=0$. This is CFV's $C^{12,13}$ and the last line of their eq.~(LctA2), including sign [S].
+\item Commuting internal boson with $\Th^b=c\,T^b$ (gluon or hypercharge inside a $W$ vertex): $y=\Delta T\,T^bT^b\,u(c)$ with $u=(1+c^2)\frac{5+\xi}{6}+c\,\frac{1-\xi}{3}$. With $\xi_F=1-\xi$ this is KSW's $u_{\rm QCD}=1+c^2-(1-c)^2\xi_F/6$; $u(1)=2$ is gauge independent and is Larin's $4C_Fa_s$ on the axial current. The kinetic term $-\kappa=c^2\frac{2+\xi}{3}Y_R^2-c\frac{1-\xi}{3}Y_LY_R$ is KSW's $\delta F^{(1)}_{l}$ [S].
+\item Independent method (\script{b1\_direct.frm}, \script{b2\_compare.py}): regularized BMHV self-energy and zero-momentum vertex minus their NDR counterparts, common infrared mass. The self-energy difference is $(2+\xi)/3\,\Th\Th-(1-\xi)/6\,\{T,\Th\}-(1+2\xi)/3\,TT$, word by word, so $K$ of \eqref{eq:ct} plus the regularized difference is the Casimir term $-(1+2\xi)/3\,T^bT^b$ (the constant $s_B-s_N$ of entry E3). For commuting generators $y+\delta V+\delta S\,a=0$ holds identically in $\xi$ and in all tags [S]. This method does not reach the non-commuting part of $y$ (terms with $f^{abc}$ and operator ordering).
+\item Referee computation (\texttt{calc/refJ6/r1\_wi.frm}, \texttt{r2\_sm.py}, own code): the background-field Ward identity at zero momentum, $Y^a=F^a-if^{abc}B^{bc}+(d\Sigma/dp)T^a$ with the fermion-line insertion $F$, the background three-boson diagram $B$ and the self-energy slope, BMHV minus the symmetric reference $T_L=T_R=\Th$, general $\xi$. With explicit $8\times8$ SM matrices and twelve bosons it gives $Y=-y$ and $[d\Sigma,T]=-x$ for $a=G^{1,4,8},W^{1,2},Z,A$, both chiralities, at six parameter points and for the negative control of Sec.~\ref{sec:SM}. This covers the $f^{abc}\Th^c$ terms and the operator ordering. Limits: SM-type representations, not a symbolic check for an arbitrary Lie algebra; both codes use the same realization $\gh=\gf\otimes\hat\Gamma$ [S, two codes].
+\item Fully vector-like, $T_L=T_R=\Th$: $\Delta T=W=0$, so $x=y=0$ [P].
+\end{itemize}
+
+\section{One lepton and one quark doublet}\label{sec:SM}
+Basis $(u,d,\nu,e)$ with three colours, bosons $G^{1..8},W^{1,2},Z,A$ with $T^Z_L=\frac{g}{c_W}(T_3-s_W^2Q)$, $T^Z_R=-\frac{g}{c_W}s_W^2Q$, $T^A=eQ$. Evanescent couplings
+\begin{equation}
+\Th^{G}=c_s\,g_st,\qquad \Th^{A}=c_\gamma\,eQ,\qquad \Th^{Z}=-c_Z\,e\,t_W\,Q,\qquad \Th^{W}=0 .
+\end{equation}
+KSW's family is $c_\gamma=c_Z=c_{\rm QED}$. The photon-only coupling is $c_\gamma=1$, $c_Z=0$, i.e.\ $\hat Y=c_W^2Q$, $\hat t_3=s_W^2Q$; it is outside KSW's family because they set $\hat t=0$. Schemes: S0 $(0,0,0)$ (CFV); S1 $c_s=1$ (KSW's recommended $(0,1)$); S2 $c_s=c_\gamma=1$, $c_Z=0$ (photon-only); S3 $c_s=c_\gamma=c_Z=1$.
+
+\paragraph{Results [S] (\script{a3\_analyse.out}).} Units $1/16\pi^2$, ratio to the tree coupling $g/\sqrt2$ for the $W^+$ vertex, canonical $K$ ($K_R=0$, $K_L$ traceless on each doublet), $t=t_W$:
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+ & S1 & S2 $-$ S1\\
+\midrule
+$\bar u_L\sla W^+d_L$ & $\frac{5+\xi}{6}\,\frac{g^2(9-t^2)}{36}-\frac83g_s^2$ & $-\frac{11\xi+4}{54}\,e^2$\\[2pt]
+$\bar\nu_L\sla W^+e_L$ & $\frac{5+\xi}{6}\,\frac{g^2(1-t^2)}{4}$ & $-\frac{\xi+2}{6}\,e^2$\\[2pt]
+$\bar u_R\sla W^+d_R$ & $-\frac{5+\xi}{27}\,g^2t^2+\frac83g_s^2$ & $-\frac{7-\xi}{27}\,e^2$\\[2pt]
+kinetic $K_L$ & $0$ & $\frac{1+2\xi}{18}e^2\,(2T_3)_q,\;\; -\frac{1+2\xi}{6}e^2\,(2T_3)_\ell$\\
+\bottomrule
+\end{tabular}
+\end{center}
+S0 differs from S1 only by $\frac83g_s^2\to\frac{5+\xi}{6}\frac43g_s^2$. The $Z$ entries and S3 are in the output file. All entries of the table and of the output file were reproduced by the referee's direct computation (\texttt{calc/refJ6/r3\_table.out}, 112 comparisons at four parameter points).
+
+\paragraph{Which numbers are new.} The S0 numbers are CFV's (up to the two points below). The S1 and S3 numbers are KSW's: with $c_\gamma=c_Z=c$ and general $c$, $c_s$, $\xi$, KSW's explicit coefficients $\delta F^{(1),A}_{\bar qWq,L}$, $\delta F^{(1),A}_{\bar qWq,R}$, $\delta F^{(1),A}_{\bar lWl,L}$ and the kinetic $\delta F^{(1)}_{q}$, $\delta F^{(1)}_{l}$ agree with ours in the complete $g'^2$ and $g_s^2$ parts, once our vertex counterterm is written with their non-canonical $K$ (\script{a3\_analyse.py}, block 9) [S]. Example, S3, $g'^2$ part of $\bar u_L\sla W^+d_L$: KSW $-\frac{1+5\xi}{216}$, ours with canonical $K$ $-\frac{27\xi+39}{216}$; the difference $\frac{11\xi+19}{108}$ is $(k_u+k_d)/2$. The right-handed entry agrees identically. The single difference is in the $SU(2)$ part of the two left-handed entries: KSW have $-\frac{5+\xi}{6}g^2C_2(F_L)=-\frac{5+\xi}{6}\frac34g^2$, we have $+\frac{5+\xi}{6}\frac14g^2$, i.e.\ $C_2(F_L)\to C_2(F_L)-\frac12C_2(G_L)$. We attribute this to BRST with quantum ghosts against the background-field identity; the ghost diagrams were not computed and the difference has not been traced [C]. Only the S2 column (photon-only coupling) is new.
+
+Findings:
+\begin{enumerate}
+\item \emph{Photon and gluon directions.} $x^a=y^a=0$ for $a=A$ and $a=G$, for all $(c_\gamma,c_Z,c_s,\xi)$. Hence $G^A=K\,eQ$ and $G^G=K\,g_st$: photon and gluon appear in the counterterm only through the $H$-covariant derivative of the kinetic counterterm. In the background-field Ward identity this needs no evanescent photon coupling: Dirac pairing alone suffices, as CFV state. A negative control with a non-covariant coupling ($\Th^Z\propto\tau_1$) gives $x^A,y^A\neq0$.
+\item \emph{$H$-covariance of the coset counterterms.} $[Q,G^{W^+}_X]=G^{W^+}_X$, $[Q,G^Z_X]=0$, $[Q,K_X]=0$, and all are colour singlets, in every scheme.
+\item \emph{The photon-only coupling does not reduce the counterterms.} It adds two kinetic counterterms ($K_q$, $K_\ell$; none in S0, S1) and changes every $W$ and $Z$ coefficient; the count of non-symmetric fermionic structures per family is 10 (S0, S1) against 12 (S2, S3). The count is convention dependent: it holds for the canonical $K$ ($K_R=0$, $K_L$ traceless on each doublet) and for a Dirac-paired evanescent kinetic term. The new kinetic term is the photon part of the self-energy difference: the evanescent coupling is weighted with $Q^2$, which is not an $SU(2)_L$ singlet. This is the mixed-breaking problem anticipated in the literature check, now with numbers. It agrees in kind with KSW's conclusion for $c_{\rm QED}$.
+\item \emph{Charged current versus neutral current.} For a direction that commutes with $Q$ (the $Z$) or for the right-handed sector, the photon loop gives the gauge-independent $u(1)=2$: e.g.\ $\bar u_R\sla W^+d_R$ receives $2Q_uQ_de^2=-\frac49e^2$. For the left-handed charged current it does not, because $\Th^A=eQ$ is not covariant under the $W$ direction ($W_L^{WA}=eQT_L^W$): the photon-loop term of $y$ in $\bar u_L\sla W^+d_L$ is $-\big[\frac{1+\xi}{2}Q_u^2+\frac{3-\xi}{2}Q_uQ_d\big]e^2=-\frac{3\xi-1}{9}e^2$ at $c_\gamma=1$, gauge dependent, instead of $-2Q_uQ_de^2=+\frac49e^2$; in addition the $W$ loop acquires $\frac{\xi-1}{18}e^2$ through $f^{W W A}\Th^A$.
+\end{enumerate}
+
+\paragraph{Two discrepancies in CFV's explicit SM formula (arXiv v1).} Evaluating CFV's own general result (their eqs.~(coeffFINAL), (LctA2), which we reproduce) for the SM gives, at $\xi=1$ in S0,
+\begin{equation}
+\frac{\bar u_L\sla W^+d_L}{\rm tree}:\ \frac{g^2(9-t^2)}{36}-\frac43g_s^2,\qquad
+\frac{\bar u_R\sla W^+d_R}{\rm tree}:\ -\frac{2g^2t^2}{9}+\frac43g_s^2 .
+\end{equation}
+CFV's eq.~(ctSMPeven) has (i) no $g_s^2$ terms. Their text argues that gluons cannot appear in the fermionic counterterm; this is true of the gluon field but not of gluon loops, and their general formula sums $T^a\mathcal A_\mu T^a$ over all $a$. KSW have these terms ($u_{\rm QCD}\,g_s^2C_2(F_s)\,t^A_L$ in both $\bar qWq$ coefficients). (ii) All right-handed entries ($\bar u_RWd_R$, $\bar f_RZf_R$) carry the opposite sign relative to the left-handed ones, compared with their general formula, with KSW, and with ours; the left-handed entries agree. Both points were confirmed by the referee from the TeX of arXiv:2205.10381v1, the only arXiv version, with an independent evaluation of (LctA2). KSW agree with our right-handed sign and have the $g_s^2$ terms. The published version, JHEP 02 (2023) 244, was not checked, so the discrepancy is established for arXiv v1 only.
+
+\section{$H$-covariance}\label{sec:H}
+\begin{prop}[P, within the background-field Ward identity]
+Let $H\subset G$ be a subgroup with $T_L^a=T_R^a$ for $a\in\mathfrak h$, let the kinetic term be Dirac paired, and let the evanescent couplings satisfy $[T_V^a,\Th^b]=if^{abc}\Th^c$ for $a\in\mathfrak h$ and all $b$. Take gauge parameters independent of the evanescent coordinates and an $H$-background-covariant gauge fixing. Then, to every order at which the regularized action principle holds:
+(i) $\Delta_a\equiv0$ for $a\in\mathfrak h$, as an operator; the $H$ Ward identities hold for the regularized $\Gamma$ and need no counterterm;
+(ii) for coset directions $\Delta_a$ is an $H$-covariant operator, $\delta_h\Delta_a=-f^{hac}\Delta_c$, and the finite counterterms can be chosen $H$-invariant, so that the breaking at the next order is again $H$-covariant.
+\end{prop}
+\begin{proof}
+(i) is \eqref{eq:Delta}. For (ii): $S_{\rm reg}$ is $H$-invariant and $\Delta_a=\delta S_{\rm reg}/\delta\alpha^a$, so $[\delta_h,\delta_a]=\delta_{[h,a]}$ gives the covariance of $\Delta_a$; for compact $G$ the coset is an $H$-representation. Since the regularization and the gauge fixing are $H$-invariant, $[\Delta\cdot\Gamma]$ is $H$-covariant. Suppose the counterterms below order $n$ are $H$-invariant. The order-$n$ equation $\delta_aS^{(n)}_{\rm fct}=-[\Delta_a\cdot\Gamma]^{(n)}_{\rm fin}$ is $H$-covariant, so the average of any solution over the compact group $H$ is an $H$-invariant solution. Existence of a solution is the usual anomaly condition for $G$.
+\end{proof}
+The proposition claims no novelty: it is the standard statement that a symmetry of the regularized action and of the gauge fixing is preserved, combined with averaging over the compact group $H$. The one-loop instance is checked explicitly above (items 1, 2) [S, two codes]. Remarks.
+\begin{itemize}
+\item The proposition does not need a $D$-dimensional $H$ coupling. With $\Th=0$ the action is invariant for parameters with $\hat\partial\alpha=0$; that is all the background-field identity uses.
+\item In the BRST formulation with a linear gauge the ghost is a quantum field. With a four-dimensional $H$ coupling the variation is the evanescent total derivative $-(1-c)\,c^a\hat\partial_\mu(\bar\psi\gh^\mu T^a\psi)$, and it contributes when the ghost is internal. This is KSW's pure-QCD breaking $\propto(1-c_{\rm QCD})\,g_s^2C_2(G)$. It would reconcile the two statements quoted in the literature check (2411.02543: no finite breaking for $Y_L=Y_R$ with a four-dimensional photon; KSW: finite counterterms for four-dimensional QCD): the first is abelian, the second needs an internal ghost. KSW's $w_{\rm QCD}\propto(1-c_{\rm QCD})\,C_2(G_s)$ is compatible with this [C; argued only, the ghost diagrams were not computed here].
+\item A $D$-dimensional $H$ coupling ($\Th^a=T_V^a$ on $\mathfrak h$) makes $S_{\rm reg}$ invariant under $H$ with $D$-dimensional parameters, so the $\mathfrak h$-ghost part of $sS_{\rm reg}$ vanishes identically. A BRST version of the proposition (no breaking with a single $\mathfrak h$ ghost and no coset ghost; rigid $H$ covariance of the rest) should follow along the same lines but is not proved here [C].
+\item What an all-orders theorem still needs: the regularized action principle for the background-field identity with evanescent couplings (standard, Breitenlohner--Maison); the BRST version just mentioned; and control of the mixed breakings, i.e.\ of the $\bar\psi\psi\hat A$ insertions $W^{ab}$ for coset $a$ and $b\in\mathfrak h$, which exist whenever $\Th$ is $H$-covariant but not $G$-covariant. For the SM these are $W^{W^\pm A}_L=c_\gamma eQT^{W}_L$, $W^{W^\pm A}_R=-c_\gamma eT^W_LQ$ and $W^{ZA}=-c_\gamma\frac{eg}{c_W}QT_3\gf$.
+\end{itemize}
+
+\section{Semileptonic $\beta$ decay}\label{sec:beta}
+\subsection{Which constants can appear}
+The matching is $C_\beta=[\text{full SM amplitude}]-[\text{LEFT matrix element}]$ at one loop.
+\begin{itemize}
+\item \emph{SM side.} The boxes ($\gamma W$, $ZW$) are ultraviolet finite and have no local breaking, so evanescent insertions vanish there for $D\to4$. Finite BMHV counterterms enter only through the two $W$ vertices, the fermion kinetic terms and the $W$ two-point function (CFV's $\frac23\frac{g^2}{16\pi^2}D_\mu W^-_\nu D^\mu W^{+\nu}$, suppressed by $q^2/M_W^2$ in the exchange). The vertex entries are those of the table: $G_L^{W}(ud)$, $G_L^W(\nu e)$, and a right-handed $G_R^W(ud)$ which removes the right-handed coupling that the regulator induces. In NDR none of these exist. After the Ward identities are restored the renormalized BMHV and NDR amplitudes can differ only by a symmetric finite renormalization of $g,g'$ and of the fields, which cancels in the ratio to muon decay [C: standard uniqueness argument]. This is not verified. A check needs the broken-phase $W$ vertex with the kinetic counterterms $K_q$, $K_\ell$ and the right-handed counterterm included, which was not computed. The untraced $C_2(G_L)$ difference between the BRST and background-field left-handed coefficients (Sec.~\ref{sec:SM}) belongs to the same question.
+\item \emph{LEFT side.} The operator insertion is divergent; its finite part depends on the $\gf$ scheme and on the evanescent operators. All scheme dependence of $C_\beta$ is here.
+\end{itemize}
+So the constants are: in NDR, the evanescent parameter $a$ of Cirigliano et al.\ 2306.03138, $C_\beta=1+\frac\alpha\pi\ln\frac{M_Z}{\mu}+\frac\alpha\pi B(a)$, $B(a)=\frac a6-\frac34$; in HV, the projection parameter $\tau$ of Track K and the Larin-type normalization of the quark current.
+
+\subsection{LEFT side [S] (\script{a4\_left.out})}
+For $O=(\bar u\gb^\mu P_Ld)(\bar e\gb_\mu P_L\nu)$ with a $D$-dimensional photon, the three non-vanishing vertex classes give, per unit $\alpha/4\pi$ and relative to NDR($a$),
+\begin{equation}
+\Delta r\equiv r^{\rm HV}(\tau)-r^{\rm NDR}(a)=2Q_uQ_d+\Big(\frac\tau2-3-2a\Big)Q_uQ_e+\Big(\frac\tau2-1-2a\Big)Q_dQ_e=\frac{2a}{3}-\frac\tau6+\frac{11}{9},
+\end{equation}
+and a chirality-violating term $-2Q_uQ_d\,(\bar u\gb^\mu P_Rd)(\bar e\gb_\mu P_L\nu)$. Checks: the pole reproduces $\gamma_0$ ($C_\beta\sim1+\frac{\alpha}{4\pi}2\ln M^2/\mu^2$); the $a$-dependence of $r^{\rm NDR}$ is $-\frac23a$, i.e.\ $\frac\alpha\pi\frac a6$ in $C_\beta$, as in 2306.03138; $a=-1$ is the Greek/BMU value used in Track K. The referee reproduced $\Delta r$, the per-class form, the flipped term and the pole by hand, with FORM for the same-line vertex ($4P_L-8\epsilon P_R$) [S, two computations].
+
+The HV matching constant is not fixed by $\Delta r$ alone. It depends on which finite counterterms are included in the definition of the HV operator, and on the assumption that the full-theory side is scheme independent (Sec.~5.1, [C]). With $C^{\rm HV}_\beta=1+\frac\alpha\pi\ln\frac{M_Z}{\mu}+\frac\alpha\pi B^{\rm HV}$, two equally natural conventions are
+\begin{align}
+\text{(A) flipped term removed:}\quad &B^{\rm HV}_{A}=B(a)-\frac{\Delta r}{4}=\frac{\tau}{24}-\frac{19}{18},\label{eq:BHV}\\
+\text{(B) also $+2Q_uQ_d$ removed:}\quad &B^{\rm HV}_{B}=B(a)-\frac{\Delta r-2Q_uQ_d}{4}=\frac{\tau}{24}-\frac{7}{6},\nonumber
+\end{align}
+to be compared with $B(-1)=-\frac{11}{12}$. The $a$ dependence drops out in both, as it must. Convention (A) removes only the chirality-flipped term and keeps the same-line artefact $+2Q_uQ_d$ on the left-handed quark current. Convention (B) is the Larin-type normalization, and it is what we do for the gluon below, where the analogous $+2C_F$ is removed. For $Q_u=Q_d$ the current would be a symmetry current of QED and the Ward identity would force (B). For $Q_u\neq Q_d$ no Ward identity fixes the $Q_uQ_d$ normalization of the charged current, so neither number is ``the'' HV constant; they differ by $\frac{Q_uQ_d}{2}=-\frac19$, and each defines a scheme whose finite counterterm must be stated with it. Both are conditional on the argued SM side. The constant $-\frac34$ in $B(a)$ is taken from 2306.03138 and not recomputed. Whether $\tau=0$ with no further finite terms is exactly the Naterop--Stoffer scheme is the caveat of entry G6 and applies here too. At $O(\alpha_s)$ the same computation gives $+2C_F$ on the left current and $-2C_F$ on the flipped structure; the left current is a chiral symmetry current of QCD, so its normalization is fixed and $C_\beta$ has no $O(\alpha_s)$ term in any chirally symmetric scheme (entries G2, G7).
+
+\subsection{How the two sides meet}
+For the gluon the SM-side counterterms with $c_s=1$ are $\mp2C_Fg_s^2$ on $\bar u_{L,R}\sla Wd_{L,R}$, equal and opposite to the LEFT-side artefacts $\pm2C_F$: the regulator artefact of the quark current is the same object above and below $M_W$ and is removed by the same counterterm [S for both numbers]. For the photon this holds in the right-handed sector ($2Q_uQ_de^2$ against $-2Q_uQ_d$) but not for the left-handed charged current (item 4 of Sec.~4): the photon also couples to the $W$, and those diagrams have no LEFT counterpart. The hope that a photon-only coupling makes the photonic part of the matching trivial is therefore only half realized [S for the coefficients; the full broken-phase matching was not computed].
+
+\section{Broken phase: what changes}
+Nothing was computed with a vacuum expectation value. What can be said [C unless marked]:
+\begin{itemize}
+\item With Dirac pairing the fermion mass term $m\bar\psi\psi$ is $H$-invariant and $D$-dimensionally Lorentz invariant, so the propagator is the ordinary massive one (2411.02543 call this option the more natural one for massive fermions, where the sterile option gives propagators with mixed 4- and $D$-dimensional denominators; for the massless one-loop counterterms they give the sterile option a slight advantage). $\Delta_a$ of \eqref{eq:Delta} is unchanged as an operator, because Yukawa and scalar terms are four-dimensional and invariant [P].
+\item In a mass-independent scheme the counterterms of the broken phase are those of the symmetric phase with $\phi\to v+h$. The broken phase therefore needs the Yukawa and Higgs-sector counterterms (KSW's $S_{\rm fct,Yukawa}$, $S_{\rm fct,Higgs}$), which for the photon-only coupling are not known. They generate fermion mass counterterms that are not of the form $m\bar\psi\psi$ and Goldstone-coupling counterterms.
+\item The Goldstone couplings carry $\gf$ without $\gamma^\mu$; their breaking is of pseudoscalar type (entry G2: $8C_F$).
+\item The photon-only coupling is defined with the mixing angle. In the symmetric phase this is an arbitrary numerical matrix; in the broken phase it is the natural choice, and it is the only one for which the regulated photon and gluon sector coincides with that of the HV LEFT with $D$-dimensional QED and QCD. The proposition applies with $H=U(1)_{\rm em}\times SU(3)_c$ for any $v$.
+\end{itemize}
+
+\section{Status}
+\begin{center}
+\begin{tabular}{p{0.60\textwidth}p{0.33\textwidth}}
+\toprule
+Statement & Status\\
+\midrule
+\eqref{eq:x}--\eqref{eq:ct} for general $(T_L,T_R,\Th)$, general $\xi$ & [S] two methods (ours; referee's direct Ward identity on SM-type representations, \texttt{calc/refJ6}). Known for $\Th=0$ (CFV) and, in BRST form, for symbolic $\Th$ (KSW); ours is the background-field form with $W^{ab}$\\
+S0, S1, S3 numbers & known (CFV; KSW in the full $g'^2$, $g_s^2$ parts, difference $\frac{5+\xi}{6}g^2\frac{C_A}{2}$ in the $SU(2)$ part, untraced)\\
+Photon and gluon Ward identities need no counterterm in S0--S3; coset counterterms $H$-covariant & [S] two codes, and [P] by the proposition\\
+Photon-only coupling (S2): table of Sec.~4, two extra kinetic counterterms & [S] two codes; new, negative result\\
+CFV eq.~(ctSMPeven): missing $g_s^2$ terms, sign of right-handed terms & [S] confirmed by referee on arXiv v1; JHEP version not checked\\
+Proposition (background-field form) & [P] given the regularized action principle; standard, no novelty claimed\\
+BRST version; reconciliation of 2411.02543 and KSW & [C]\\
+$\Delta r$, $a$-dependence & [S] two computations\\
+$B^{\rm HV}$, \eqref{eq:BHV} & convention dependent ($\frac\tau{24}-\frac{19}{18}$ or $\frac\tau{24}-\frac76$); uses $B(a)$ from 2306.03138 (its $-\frac34$ not recomputed) and the scheme independence of the SM side [C]. Not a result\\
+Broken phase & [C]\\
+\bottomrule
+\end{tabular}
+\end{center}
+Weak points: no scalars or Yukawas; the second computation of the non-commuting part of $y$ is on SM-type representations only and shares the $\gh$ realization with ours; the comparison with KSW covers the $W$ entries and the kinetic terms, and its $SU(2)$ part differs by a $C_2(G_L)$ term that is attributed to BRST versus background field but not traced; \eqref{eq:BHV} is not a full matching calculation and its constant is a convention; the broken-phase $W$ vertex is not computed.
+
+Code, run end to end after the revision with all six steps passing:
+\script{run\_all.sh}; \script{a1\_delta.frm} (FORM, $\gh^\mu=\gf\otimes\hat\Gamma^\mu$ on two spin lines), \script{b1\_direct.frm}, \script{b2\_compare.py}, \script{a2\_sm.py}, \script{a3\_analyse.py}, \script{a4\_left.py}.
+ Referee code: directory \texttt{calc/refJ6/}.
+\end{document}

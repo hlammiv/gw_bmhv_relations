@@ -1,0 +1,45 @@
+[1] one-loop open Q2 penguin, coefficient of (q^2 g^al - q^al qslash)P_L T^a (a_s units):
+    HV : ep*(-I*pi**2/18 + 56*I/27) + 10*I/9 + 2*I/(3*ep)    NDR: ep*(-I*pi**2/18 + 26*I/27) + 4*I/9 + 2*I/(3*ep)
+    F_P = 1 + c ep:  HV c = 5/3   NDR c = 2/3   (Ciuchini et al. hep-ph/9304257 eq. fpfp: 5/3, 2/3)
+    NDR/HV = 1 - ep + O(ep**3)
+    closed one-loop of the same Dirac structure (HV), sA = 1: ep*(-I*pi**2/18 + 56*I/27) + 10*I/9 + 2*I/(3*ep)   equal to open (HV Fierz): True
+    pole p1 = 2*I/3  <-> gamma0(Q2 -> P) = 2/3, i.e. one P unit = -3 p1 = -2*I
+[2] Gram matrix of the O(p_s) projections: [[8, 2, 2, 0, 2], [2, 8, 2, 0, 2], [2, 2, 8, 0, 2], [0, 0, 0, 48, 0], [2, 2, 2, 0, 2]]
+  type ('d', 'A') : bare p_s=0 A = {-2: I*(12*eta - 9*sA - 20)/18, -1: I*(222*eta - 171*sA - 536)/108, 0: I*(-72*pi**2*eta + 3822*eta - 2727*sA + 54*pi**2*sA - 10622 + 120*pi**2)/648}
+            transversality A+B = {-2: -I/6, -1: I*(2*eta - 41)/36, 0: I*(98*eta - 1097 + 6*pi**2)/216}
+            O(p_s) coefficients (S1..S5) poles: [I*(-21*eta + 108*sA - 494)/216, I*(-63*eta - 50)/216, I*(-27*eta - 108*sA - 14)/216, I*(-7*eta + 4*sA + 18)/16, 4*I*(3*eta - 1)/9]  double: [I*(15*eta - 26)/36, I*(-3*eta - 2)/36, I*(-3*eta - 2)/36, I*(2 - eta)/8, 0]
+            counterterm A_C = {-2: I*(-2*eta + 3*sA + 5)/3, -1: I*(-10*eta + 15*sA + 22)/9, 0: I*(-224*eta + 6*pi**2*eta - 9*pi**2*sA + 336*sA - 15*pi**2 + 500)/108}
+  type ('d', 'B') : bare p_s=0 A = {-2: I*(-12*eta - 9*sA + 20)/18, -1: I*(-222*eta - 171*sA + 536)/108, 0: I*(-3822*eta + 72*pi**2*eta - 2727*sA + 54*pi**2*sA - 120*pi**2 + 10622)/648}
+            transversality A+B = {-2: I/6, -1: I*(41 - 2*eta)/36, 0: I*(-98*eta - 6*pi**2 + 1097)/216}
+            O(p_s) coefficients (S1..S5) poles: [I*(21*eta + 108*sA + 494)/216, I*(63*eta + 50)/216, I*(27*eta - 108*sA + 14)/216, I*(7*eta + 4*sA - 18)/16, 4*I*(1 - 3*eta)/9]  double: [I*(26 - 15*eta)/36, I*(3*eta + 2)/36, I*(3*eta + 2)/36, I*(eta - 2)/8, 0]
+            counterterm A_C = {-2: I*(2*eta + 3*sA - 5)/3, -1: I*(10*eta + 15*sA - 22)/9, 0: I*(-6*pi**2*eta + 224*eta - 9*pi**2*sA + 336*sA - 500 + 15*pi**2)/108}
+  type ('s', 'A') : bare p_s=0 A = {-2: I*(-2*eta - 3*sA + 5)/6, -1: I*(-16*eta - 25*sA + 45)/12, 0: I*(-336*eta + 4*pi**2*eta - 513*sA + 6*pi**2*sA - 10*pi**2 + 993)/72}
+            transversality A+B = {-2: 0, -1: I*(4 - eta)/6, 0: 11*I*(4 - eta)/12}
+            O(p_s) coefficients (S1..S5) poles: [I*(-15*eta - 12*sA + 10)/24, I*(19*eta - 10)/24, I*(15*eta + 12*sA + 10)/24, I*(-5*eta + 4*sA + 6)/16, -4*I/3]  double: [I*(-3*eta - 2)/12, I*(3*eta - 2)/12, I*(3*eta - 2)/12, I*(2 - eta)/8, 0]
+            counterterm A_C = {-2: I*(2*eta + 3*sA - 5)/3, -1: I*(10*eta + 15*sA - 22)/9, 0: I*(-6*pi**2*eta + 224*eta - 9*pi**2*sA + 336*sA - 500 + 15*pi**2)/108}
+  type ('s', 'B') : bare p_s=0 A = {-2: I*(2*eta - 3*sA - 5)/6, -1: I*(16*eta - 25*sA - 45)/12, 0: I*(-4*pi**2*eta + 336*eta - 513*sA + 6*pi**2*sA - 993 + 10*pi**2)/72}
+            transversality A+B = {-2: 0, -1: I*(eta - 4)/6, 0: 11*I*(eta - 4)/12}
+            O(p_s) coefficients (S1..S5) poles: [I*(15*eta - 12*sA - 10)/24, I*(10 - 19*eta)/24, I*(-15*eta + 12*sA - 10)/24, I*(5*eta + 4*sA - 6)/16, 4*I/3]  double: [I*(3*eta + 2)/12, I*(2 - 3*eta)/12, I*(2 - 3*eta)/12, I*(eta - 2)/8, 0]
+            counterterm A_C = {-2: I*(-2*eta + 3*sA + 5)/3, -1: I*(-10*eta + 15*sA + 22)/9, 0: I*(-224*eta + 6*pi**2*eta - 9*pi**2*sA + 336*sA - 15*pi**2 + 500)/108}
+[3] vector part of the u loop (Furry, must vanish): {-2: 0, -1: 0, 0: 0}
+    gauge dependence (eta) of the axial part: {-2: 0, -1: 0, 0: 0}
+    renormalized (minimal, d-dim counterterm) axial class:  {-2: I, -1: I/6, 0: I*(-54*zeta(3) - 29)/18}
+    double pole / p1 = 3/2   RG prediction: 3/2
+    bare double pole / CT double pole = -1/2   (R-operation: -1/2)
+    summed transversality A+B (p_s = 0, bare): {-2: 0, -1: 0, 0: 0}
+    summed O(p_s) poles S1..S5: [0, 0, 0, I*sA/2, 0]  double: [0, 0, 0, 0, 0]  (gauge invariance: S2 = S3; locality: S5 = 0)
+    type ('d', 'A') : Pen[full] pole/(c Pen[Q] pole) = 1   phi_full = 148*I/9  c phi_Q = 160*I/9
+    type ('d', 'B') : Pen[full] pole/(c Pen[Q] pole) = 1   phi_full = 28*I/9  c phi_Q = 40*I/9
+    type ('s', 'A') : Pen[full] pole/(c Pen[Q] pole) = 1   phi_full = 28*I/9  c phi_Q = 40*I/9
+    type ('s', 'B') : Pen[full] pole/(c Pen[Q] pole) = 1   phi_full = 148*I/9  c phi_Q = 160*I/9
+[4] gamma^(1)_HV(Qt1 -> P) / P-unit, general evanescent eps-coefficients b16, b4: -8*b16/3 + 2*b4/3 + 1/3
+    HV(tau) (trackK2: same-order 16 + tau n, reversed 4 + (2 - tau) n, n = -2 ep):  x(tau) = 2*tau/3 - 1/3
+    BJLW HV (tau = 2): x = 1    BJLW Table 5 HV row Q1: x = 1 for all N
+    without the evanescent finite subtraction (pure d-dim counterterm, E kept): x = 1/3
+    NDR, naive anticommuting gamma5 (closed gamma5-odd traces = 0): the class vanishes, x = 0; BJLW NDR via Fierz (eq. 5.9): x = -7/3 + 2 = -1/3
+    one-loop check of the r normalization: r_HV(Q2)_P = -5/9  r_NDR(Q2)_P = -2/9  (Delta r = -1/3, BJLW eq. 3.13)
+[6] two-loop scheme constant r^(2)_HV(Qt1 -> P) in BJLW units (<Q> = [1 + a r]<Q>_tree, P vector), HV(tau), Feynman = any gauge, p_s = 0, q^2 = mu^2: -5*tau/9 + 49/36 + 3*zeta(3)/2  ; tau = 2: 1/4 + 3*zeta(3)/2 = 2.05308535473939
+[7] variant without BJLW's on-shell rules (p_s = 0 coefficient alone, V3, V5 dropped): poles {-2: I, -1: -I/3, 0: -46*I/9}  x(tau) = 2*tau/3 - 4/3  (tau = 2: 0 , BJLW: 1)  r2(tau) = 28/9 - 5*tau/9
+    i.e. x = 1 at tau = 2 needs the V5 -> V1 rule; r^(2) is not a scheme constant (convention dependent)
+    analytic tau slope: d r2/d tau = d(delta r_{Qt1 Qt2})/d tau * r1_HV(Qt2 -> P) = 1 * -5/9  ; computed: -5/9  match: True
+[5] finite part of the renormalized class (Feynman gauge, p_s = 0, q^2 = mu^2, minimal d-dim CT), in a_s^2: I*(-54*zeta(3) - 29)/18 = -5.21728182058989*I

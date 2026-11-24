@@ -1,0 +1,10 @@
+grid (n_r per segment, n_alpha, n_beta, n_phi) = (16, 16, 16, 6)
+bilinear MOM  S proj=tr    : pole coeff X0/4 = 4.000000; finite = numeric 10.000030 + analytic -4.666667 = 5.333364
+bilinear MOM  V proj=gmu   : pole coeff X0/4 = 1.000000; finite = numeric 2.000072 + analytic -2.000000 = 0.000072
+bilinear SMOM S proj=tr    : pole coeff X0/4 = 4.000000; finite = numeric 5.316600 + analytic -4.666667 = 0.649933
+bilinear SMOM V proj=gmu   : pole coeff X0/4 = 1.000000; finite = numeric 0.668169 + analytic -2.000000 = -1.331831
+bilinear SMOM V proj=qslash: pole coeff X0/4 = 1.000000; finite = numeric 1.998350 + analytic -2.000000 = -0.001650
+expected: S MOM 4C_F = 5.333333; S SMOM C_F(4 - 3/2 C0) = 0.645519 (Sturm 0901.2599 eq. Csrim, xi=0); V SMOM gmu -C_F = -1.333333 (Sturm: C_q^{SMOM_gmu} = 1 + C_F a_s), qslash 0
+B_K MOM  proj=gmu   : lambda1 = numeric 5.545357 + analytic(ref+NDR scheme) -4.666667 = 0.878690;  2411.19861: 0.878511
+B_K SMOM proj=gmu   : lambda1 = numeric 2.215603 + analytic(ref+NDR scheme) -4.666667 = -2.451063;  2411.19861: -2.454823
+B_K SMOM proj=qslash: lambda1 = numeric 4.210875 + analytic(ref+NDR scheme) -4.666667 = -0.455791;  2411.19861: -0.454823

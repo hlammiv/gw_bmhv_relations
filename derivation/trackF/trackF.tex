@@ -1,0 +1,509 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,slashed,geometry,hyperref,booktabs,array,enumitem}
+\geometry{margin=1in}
+\newcommand{\gf}{\gamma_5}
+\newcommand{\pb}{\bar p}
+\newcommand{\sla}[1]{\slashed{#1}}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\xh}{\hat x}
+\newcommand{\st}[1]{\textsf{[#1]}}
+\newtheorem{prop}{Proposition}
+\newtheorem{lem}{Lemma}
+\newtheorem{conj}{Conjecture}
+\theoremstyle{remark}
+\newtheorem{rem}{Remark}
+\title{Track F: the radial test.\\ A rotationally symmetric defect in $n$ evanescent dimensions, continued to $n\to0$}
+\date{\today}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Status labels.} \st{P} proven in the text. \st{V:\,f$k$} verified by \texttt{calc/trackF/f$k$\_*.py} (each script asserts and exits
+non-zero on failure; \texttt{run\_all.sh} runs all twelve). \st{C} conjecture or argument without a check. \st{L} literature, read in the TeX source in \texttt{papers/}.
+\st{M} literature quoted from memory, not in \texttt{papers/}. \st{Ref}, \st{Ref2} results of the first and second referee (\texttt{referee\_report.md}, \texttt{referee\_report\_2.md}), rechecked where stated.
+
+\section*{Summary}
+\begin{enumerate}[nosep]
+\item A rotationally symmetric defect with a normalizable chiral zero mode and a gap exists for every integer $n\ge1$ and continues to all real $n$, including $n\to0^\pm$.
+The right generalization of the $n=1$ wall is not a scalar bubble but the hedgehog, which is the same thing as a Witten-deformed de~Rham complex on the transverse space
+(for $n=1$ it is Kaplan's wall, for $n=2$ the Callan--Harvey vortex, for odd $n$ the Callias hedgehog). The zero mode has weight exactly $1$ for all $n$; every heavy level has a weight that is a polynomial in $n$ vanishing at $n=0$.
+A mass is not even needed: the free BMHV evanescent kinetic term on a transverse \emph{ball} with orbifold-type boundary conditions does the same.
+\item The scalar bubble is vector-like for every $n$, has no zero mode for $n\neq1$, and at $n\to0$ collapses to a constant mass $|m(0)|$.
+\item The light sector is a single Weyl fermion with $R\equiv0$ plus an evanescent, exactly vector-like tower: Kaplan's infinite single wall, not an overlap fermion. No local $R\neq0$ arises.
+What the construction does instead (Sec.~\ref{sec:gauge}; first two points due to the referee): with the whole tower charged and a $4$D gauge field it regulates the modulus of the chiral determinant gauge-invariantly,
+$\Pi(p^2)=\frac{e^2Y^2}{24\pi^2}[\frac1n+\gamma_E+\ln\frac{p^2}\omega-\frac53]$ with no non-transverse remainder, and leaves the phase bare ($Z_R-Z_L=1$ for all $t,n$).
+This is the Narayanan--Neuberger infinite Pauli--Villars tower (at $n=-1$ the weights are $g_k=2(-1)^k$, the same alternating weights as the Frolov--Slavnov tower, whose mass law $M_r=M|r|$ is different) with a continuous parameter and a $1/n$ pole.
+\item \textbf{Deciding calculation (new).} With the photon in $4+n$ dimensions the zero-mode self-energy and vertex are regulated by the same $n$; the form factors are Poisson, $P_N(\hat k^2/2\omega)$, independent of $n$;
+$\Lambda^\mu(p,p)=-\partial\Sigma/\partial p_\mu$ holds at the integrand level for every $n$ and $\xi$, with no finite remainder where BMHV has $\frac{5+\xi}6\bar\gamma^\mu P_R$ (which the same machinery reproduces: $0.9999$ and $0.16665$).
+$\Sigma_{00}$ equals the ordinary DR result at $O(n^0)$; $\omega$ enters as $\ln\omega$.
+\item \textbf{Closing calculation (Sec.~\ref{sec:vp}).} In the bulk-photon theory the fermion-loop insertion in the exchange between two zero modes is, at $O(n^0)$, [bulk $F_{MN}F^{MN}$ insertion with pole $2/n$] $+$ [$4$D-transverse pure logarithm with the coefficient of one Weyl fermion].
+No photon mass, no function of $k^2/\omega$; the difference from this form is $O(n)$, verified from both sides of $n=0$. $\omega\to\infty$ at fixed $n$ is not an alternative limit for closed loops ($\ln\omega$).
+\item \textbf{Verdict:} the bulk-photon construction is a consistent one-loop regularization of the $\gf$-even sector (two-point functions and zero-transfer vertex, abelian) with only bulk-local symmetric counterterms. The reason is that the bulk is vector-like.
+The $\gf$-odd sector is not regulated. See Sec.~\ref{sec:verdict}.
+\end{enumerate}
+
+\section{Conventions and the reduction to a transverse operator}
+Euclidean signature, hermitian $\gamma$'s. Physical coordinates $\bar x^\mu$ ($\mu=1..4$), transverse coordinates $\xh^a$ ($a=1..n$), $r=|\xh|$.
+BMHV Clifford structure in the integer-$n$ model of Track E: $\bar\gamma^\mu=\gamma^\mu\otimes1$, $\hat\gamma^a=\gf\otimes\Gamma^a$, $\gf^{\rm BMHV}=\gf\otimes1$, with $\Gamma^a$ hermitian generators of $\mathrm{Cl}(n)$ acting on an internal space $V$
+(spinor space of the transverse directions, possibly times a flavour space). The most general operator with a $4$D-scalar, $\xh$-dependent mass term is
+\begin{equation}
+D=\bar{\slashed{\partial}}\otimes1+\gf\otimes\Gamma^a\hat\partial_a+1\otimes A(\xh)+i\gf\otimes B(\xh),\qquad A=A^\dagger,\ B=B^\dagger\ \text{on }V. \label{eq:D}
+\end{equation}
+For $n=1$, $\Gamma=1$, $B=0$, $A=m(s)$ this is Kaplan's operator $\vec\gamma\!\cdot\!\vec\nabla+\Gamma_5\partial_s+m(s)$ \st{L: hep-lat/9206013, eq.\ for $\hat K_D$}.
+On the $\gf=\pm1$ subspaces the transverse part is
+\begin{equation}
+T_+=\Gamma^a\hat\partial_a+A+iB,\qquad T_-=-\Gamma^a\hat\partial_a+A-iB=T_+^\dagger .
+\end{equation}
+\begin{lem}\label{lem:red}\st{P} $D^\dagger D=-\bar\partial^2+T_+^\dagger T_+P_++T_+T_+^\dagger P_-$. Hence the $4$D spectrum is: one right-handed ($\gf=+1$) massless Weyl fermion for each element of $\ker T_+$,
+one left-handed one for each element of $\ker T_+^\dagger$, and one Dirac fermion of mass $m_k$ for each nonzero singular value $m_k$ of $T_+$. The net chirality is $\mathrm{index}\,T_+$.
+\end{lem}
+\begin{proof} $D=\bar{\slashed{\partial}}+T$ with $T=T_+P_++T_-P_-$. The cross terms are $-\bar{\slashed{\partial}}T+T^\dagger\bar{\slashed{\partial}}$, and $T^\dagger\bar\gamma^\mu P_\pm=T_\mp^\dagger\bar\gamma^\mu P_\pm=T_\pm\bar\gamma^\mu P_\pm=\bar\gamma^\mu TP_\pm$.\end{proof}
+\noindent For $n=1$ this is the statement $[\pm\partial_s+m(s)]\phi_\pm=0$ with only $\phi_+$ normalizable for a wall, a single positive-chirality mode \st{L: hep-lat/9206013}.
+So ``chiral zero mode and gap'' is a statement about the transverse operator $T_+$ alone, and translation invariance in $\xh$ is broken only by $A,B$.
+
+\section{Integer $n=1,2,3,4$: which defect}\label{sec:int}
+\subsection{(a) Scalar bubble: vector-like for every $n$}
+$A=m(r)$, $B=0$, $V$ the irreducible spinor space, $m<0$ for $r<r_0$ and $m>0$ outside.
+\begin{prop}\label{prop:bubble}\st{P}\st{V:\,f2} For any scalar $m$ with $m(-\xh)=m(\xh)$, $\Pi T_+\Pi=T_+^\dagger$ with $(\Pi\psi)(\xh)=\psi(-\xh)$. So $\mathrm{spec}\,T_+^\dagger T_+=\mathrm{spec}\,T_+T_+^\dagger$ including zero modes:
+the $4$D spectrum is vector-like. \end{prop}
+\noindent With spinor harmonics on $S^{n-1}$, $\psi=r^{-(n-1)/2}(F\,Y_\kappa+G\,\Gamma_rY_\kappa)$, $\kappa=l+\frac{n-1}2$, $l=0,1,\dots$, the radial operator and its square are
+\begin{equation}
+T_\kappa=\begin{pmatrix} m & \partial_r+\kappa/r\\ \partial_r-\kappa/r & m\end{pmatrix},\qquad
+T_\kappa^\dagger T_\kappa=\begin{pmatrix}-\nabla_l^2+m^2&-m'\\-m'&-\nabla_{l+1}^2+m^2\end{pmatrix}, \label{eq:bubrad}
+\end{equation}
+where $-\nabla^2_l=-\partial_r^2-\frac{n-1}r\partial_r+\frac{l(l+n-2)}{r^2}$ acts on $f=r^{-(n-1)/2}F$. Each $l$ has multiplicity $N_n\binom{l+n-2}{l}$, $N_n=2^{\lfloor n/2\rfloor}$. $T^\dagger$ is obtained by $G\to-G$.
+For a thin wall the light modes are the modes of a massless fermion on $S^{n-1}$, $m\simeq\kappa/r_0$: gapped by the curvature for every $n\neq1$; only for $n=1$ ($S^0$, wall plus antiwall) is $\kappa=0$.
+\st{V:\,f2} With $m=r^2-4$ ($r_0=2$), Cartesian brute force (no radial reduction) against \eqref{eq:bubrad}:
+\begin{center}\small\begin{tabular}{cccc}\toprule
+$n$ & lowest masses (brute force) & thin wall $(l+\frac{n-1}2)/r_0$ & $\max|\mathrm{spec}\,T^\dagger T-\mathrm{spec}\,TT^\dagger|$\\\midrule
+1 & $2.6\times10^{-5},\ 2.751,\ 2.754$ & $0$ & $0$\\
+2 & $0.2640,\ 0.7862,\ 1.2949$ & $0.25,\ 0.75,\ 1.25$ & $0$\\
+3 & $0.5265,\ 1.0425,\ 1.5430$ & $0.5,\ 1,\ 1.5$ & $4\times10^{-15}$\\
+4 & $0.7865,\ 1.2951$ & $0.75,\ 1.25$ & $5\times10^{-15}$\\\bottomrule\end{tabular}\end{center}
+The $n=1$ pair has $m^2=6.8\times10^{-10}$ (tunnelling between wall and antiwall). The multiplicities and the first 14 levels agree with the radial reduction (relative deviation $10^{-11}$ to $3\times10^{-4}$, limited by the brute-force cutoff for $n=3,4$).
+
+\subsection{(b) Hedgehog: one chiral zero mode for every $n$}
+The transverse mass must wind over $S^{n-1}$. In $\gamma$-matrix form, with $\tau$ a second set of Clifford generators acting on a flavour space and $\phi(r)\to M>0$:
+\begin{equation}
+\begin{aligned}
+n\ \text{odd}:&\quad T_+=\Gamma\!\cdot\!\hat\partial\otimes1+\phi(r)\,\hat x^a\,1\otimes\tau^a,\qquad \tau\in\mathrm{Cl}(n),\\
+n\ \text{even}:&\quad T_+=\Gamma\!\cdot\!\hat\partial\otimes1+\phi(r)\Big[\sum_{i<n}\hat x^i\,1\otimes\tau^i+i\,\hat x^n\,\Gamma_\chi\otimes1\Big],\qquad \tau\in\mathrm{Cl}(n-1),
+\end{aligned}\label{eq:hedge}
+\end{equation}
+(up to the orientation, see below). $n=1$: $\tau=1$, $T_+=\partial_s+\phi(|s|)\,\mathrm{sgn}\,s$, the wall. $n=2$: $T_+=\sigma\!\cdot\!\partial+\phi\,(\hat x^1\pm i\sigma_3\hat x^2)$, a Dirac fermion in a vortex with $\bar\psi(\varphi_1+i\bar\Gamma\varphi_2)\psi$ coupling
+(the $\gf$-dependent mass term $iB$ of \eqref{eq:D} is needed for even $n$). Odd $n$: Callias. The internal dimension is $2^{n-1}$ in all cases, against $2^{\lfloor n/2\rfloor}$ for an irreducible spinor: a flavour multiplicity $2^{n-1-\lfloor n/2\rfloor}=1,1,2,2,4,4,\dots$ for $n=1,2,3,4,5,6,\dots$, tied together by the flavour-space hedgehog.
+So this is the BMHV Clifford structure at $n=1,2$ and BMHV times a growing flavour space (the chiral half of a transverse K\"ahler--Dirac field) for $n\ge3$; the multiplicity sits entirely in the $O(n)$ weights. The referee recomputed $n=1,2$ with an independent discretization; $n=3,4$ rest on my brute force alone.
+\st{M}: Callias index theorem, Jackiw--Rossi, Callan--Harvey; Kaplan cites Callan--Harvey for the anomaly inflow \st{L: hep-lat/9206013}.
+
+\paragraph{Form version (the one that continues).} Let the $4$D right-handed field take values in even-degree differential forms on $\mathbb R^n$ and the left-handed field in odd-degree forms
+(for $n=1$: $\psi_R\leftrightarrow f(s)$, $\psi_L\leftrightarrow g(s)\,ds$, the two chiralities of one $5$D Dirac fermion). With $\psi_a^\dagger=dx^a\wedge$, $\psi_a=\iota_a$ and a function $W(r)$, $W'=\phi$,
+\begin{equation}
+Q=e^{-W}de^{W}=\psi_a^\dagger(\hat\partial_a+\partial_aW),\qquad T_+=(Q+Q^\dagger)\big|_{\rm even\to odd},\qquad T_+^\dagger T_+=(Q^\dagger Q+QQ^\dagger)\big|_{\rm even}. \label{eq:Q}
+\end{equation}
+At $W=0$, $Q+Q^\dagger=d+d^\dagger$ is the BMHV evanescent kinetic operator $\Gamma\!\cdot\!\hat\partial$ with a flavour multiplicity; the only $O(n)$ tensors used are $\delta_{ab}$ and $\hat x_a$ (no $\epsilon$ tensor).
+This is Witten's supersymmetric quantum mechanics with superpotential $W$ \st{M}.
+\begin{prop}\label{prop:hedge}\st{P}\st{V:\,f1} (i) $Q(e^{-W})=0$ and $Q^\dagger$ annihilates $0$-forms: $e^{-W}$ is a zero mode of $T_+$, right-handed, normalizable iff $\int d^n\xh\,e^{-2W}<\infty$.
+(ii) Nonzero levels are paired between even and odd forms ($R$ and $L$) by $Q+Q^\dagger$. (iii) For $W=\tfrac12\omega r^2$, $T_+^\dagger T_+\oplus T_+T_+^\dagger=2\omega(N_B+N_F)$ and
+\begin{equation}
+\begin{gathered}
+Z_{R}(t)\equiv\Tr\,e^{-tT_+^\dagger T_+},\quad Z_L(t)\equiv\Tr\,e^{-tT_+T_+^\dagger},\qquad Z_{R,L}=\frac{(1+q)^n\pm(1-q)^n}{2(1-q)^n},\quad q=e^{-2\omega t};\\
+Z_R+Z_L=\coth^n\omega t,\qquad Z_R-Z_L=1.
+\end{gathered}\label{eq:Z}
+\end{equation}
+(iv) The spectra of \eqref{eq:hedge} and \eqref{eq:Q} coincide for one orientation of \eqref{eq:hedge}; reflecting one transverse coordinate of the mass term exchanges $R$ and $L$.\end{prop}
+\noindent\st{V:\,f1} Brute force at $\omega=1$: multiplicities of $m^2=0,2,4,6,8$ are $R$: $(1,1,1,1,1)$, $(1,2,4,6,8)$, $(1,3,9,19,33)$, $(1,4,16,44,96)$ for $n=1,2,3,4$, and $L$ the same with the first entry $0$:
+exactly one zero mode, in $\ker T_+$, index $1$, gap $m^2=2\omega$. For the anharmonic $W=\frac12r^2+\frac{0.15}{4}r^4$ the form and $\gamma$-matrix versions agree to $10^{-13}$ (same cutoff), the lowest $R$ eigenvalue tends to $0$ with the cutoff
+($5\times10^{-5},2\times10^{-6},2\times10^{-8}$ at $K=8,12,16$, $n=2$) while $L$ stays gapped, gap $m^2=2.3419,\,2.4417,\,2.5361,\,2.6258$ for $n=1..4$.
+The orientation that matches is $+,-,-,+$ for $n=1..4$ in my basis: a convention, but the two orientations are inequivalent \st{V:\,f1}.
+
+\paragraph{Cone.} $\phi=M$, $W=Mr$: on $0$-forms $Q^\dagger Q=-\nabla^2+M^2-(n-1)M/r$, a Coulomb problem. Zero mode $e^{-Mr}$; bound states $m^2=M^2[1-(n-1)^2/(2n_r+2l+n-1)^2]$ for $n>1$, so the $0$-form gap is $4nM^2/(n+1)^2$
+($\frac89,\frac34,\frac{16}{25}$ for $n=2,3,4$); for $n=1$ the Jackiw--Rebbi result (zero mode, then the continuum at $M^2$) \st{V:\,f5, shooting}.
+
+\subsection{(c) Shamir/orbifold version: no mass at all}
+Take $W=0$ and restrict the transverse space to the ball $r\le r_0$ with \emph{absolute} boundary conditions (normal components of the forms vanish at $r_0$).
+For $n=1$ this is $P_L\psi=0$ at both ends of an interval, i.e.\ the $S^1/\mathbb Z_2$ orbifold condition \st{M}; it differs from Shamir's set-up \st{L: hep-lat/9303005, free boundary conditions in the fifth direction} in having no bulk mass, so the mode is flat and not bound to a boundary.
+The zero modes are the absolute cohomology of the ball: the constant $0$-form only, right-handed. Index $=\chi(B^n)=1$ \st{M: Hodge theory with boundary}.
+\st{V:\,f7} Singlet sector for real $n$: $0$-forms have eigenvalues $\{0\}\cup\{j_{n/2,k}^2/r_0^2\}$, the left-handed partners $g(r)dr$, $g(r_0)=0$, have $\{j_{n/2,k}^2/r_0^2\}$ and no zero mode.
+Gap of the singlet sector: $20.19,\,14.68,\,\pi^2,\,5.82$ for $n=3,2,1,0.01$ ($r_0=1$); the lowest level overall is $l=1$ (weight $n$): $4.33,\,3.39,\,\pi^2/4,\,1.59$.
+
+\noindent The radial analog of a single boundary enclosing a region is also what Kaplan and Sen use, with the difference that there the boundary sphere contains the physical directions \st{L: 2312.04012}.
+Their remark that a hole (annulus) brings back a mirror mode has an analog here: removing a neighbourhood of $r=0$ changes the cohomology.
+
+\subsection{(d) Summary for integer $n$}
+\begin{center}\small\begin{tabular}{@{}p{3.6cm}p{3.0cm}p{2.5cm}p{5.6cm}@{}}\toprule
+defect & $4$D-massless modes & index & gap\\\midrule
+(a) scalar bubble & none ($n\ge2$); near-zero pair ($n=1$) & 0 & $\simeq\frac{n-1}{2r_0}$ (mass of the lightest Dirac pair)\\
+(b) hedgehog / Witten $W$ & 1, $\gf=+1$ & $+1$ & $\sqrt{2\omega}$ (harmonic); $M$ or Coulomb levels (cone)\\
+(b$'$) reflected hedgehog & 1, $\gf=-1$ & $-1$ & same\\
+(b$''$) $W\to-W$ & 1, in the top form & $(-1)^n$ & same \st{V:\,f6}\\
+(c) ball, absolute b.c. & 1, $\gf=+1$, flat & $+1$ & $j'$-type root$/r_0$\\\bottomrule\end{tabular}\end{center}
+
+\section{Continuation in $n$}\label{sec:cont}
+\paragraph{Definition used.} The transverse problem decomposes into $O(n)$ sectors. In each sector the radial operator depends on $n$ polynomially (through $(n-1)/r$, the centrifugal term and $\nabla^2W$), and the sector multiplicity is a polynomial in $n$.
+``Continuation'' means: use the radial operators and the polynomial multiplicities at real $n$. In the scripts the radial operators are represented on $r^lL_j^{(l+n/2-1)}(br^2)e^{-br^2/2}$ by exact three-term identities, so every matrix element is a polynomial in $n$ and no
+integral with measure $r^{n-1}dr$ is done; this also defines $n\le0$. \st{C} Uniqueness of the continuation is assumed (polynomial multiplicities), as in dimensional regularization.
+
+\subsection{The singlet sector carries the zero mode with weight 1}
+The $O(n)$-singlet forms are $f(r)$ and $g(r)\,dr$ (singlets built with $\epsilon$, the top forms, are excluded for non-integer $n$). On them
+\begin{equation}
+Qf=(f'+W'f)\,dr,\qquad Q^\dagger(g\,dr)=-g'-\frac{n-1}rg+W'g. \label{eq:singlet}
+\end{equation}
+The zero-mode equation $f'+W'f=0$ has no $n$ in it: $f=e^{-W}$ for every $n$, with multiplicity $1$. The left-handed candidate $g=r^{1-n}e^{W}$ needs $W\to-\infty$ and satisfies $Q^\dagger(g\,dr)\propto\delta^n(\xh)\neq0$; it is not a zero mode.
+Normalization: $\int d^n\xh\,e^{-2W}=\Omega_n\int_0^\infty dr\,r^{n-1}e^{-2W}$, finite for $n>0$; for the harmonic case it is $(\pi/\omega)^{n/2}$, analytic in $n$, $\to1$ at $n\to0$, and finite for $n<0$ in the sense of analytic continuation only
+(the radial integral diverges at $r=0$ for $n\le0$ while $\Omega_n\to0$). As $n\to0^+$ the normalized density tends to $\delta^n(\xh)$.
+
+\st{V:\,f3} Anharmonic $W=\frac12r^2+\frac{0.15}4r^4$, radial code, real $n$ (the code does not know about supersymmetry):
+\begin{center}\small\begin{tabular}{rcccc}\toprule
+$n$ & $E_0$ ($R$, $0$-form, $l=0$) & lowest $E$ ($L$, $g\,dr$) & gap $l=0$ (weight 1) & lowest $l=1$ (weight $n$)\\\midrule
+4 & $-6\times10^{-12}$ & 6.344672 & 6.344672 & 2.625801\\
+2 & $-8\times10^{-12}$ & 5.635814 & 5.635814 & 2.441700\\
+1 & $-7\times10^{-12}$ & 5.257173 & 5.257173 & 2.341939\\
+0.5 & $7\times10^{-12}$ & 5.060993 & 5.060993 & 2.289767\\
+0.01 & $-8\times10^{-12}$ & 4.863959 & 4.863959 & 2.236990\\
+0 & $0$ & 4.859886 & 4.859886 & 2.235895\\
+$-0.5$ & $-2\times10^{-12}$ & 4.653560 & 4.653560 & 2.180170\\
+$-0.9$ & $-2\times10^{-12}$ & 4.484531 & 4.484531 & 2.134138\\\bottomrule\end{tabular}\end{center}
+All eigenvalues are real for $-0.9\le n\le4$; $\mathrm{spec}(L)=\mathrm{spec}(R)\setminus\{0\}$ to $10^{-11}$ in the singlet sector. At integer $n$ the union of radial sectors with multiplicity $h_l(n)$ reproduces the Cartesian brute-force spectrum of $Q^\dagger Q$ on $0$-forms.
+A single-chirality zero mode therefore survives through $n=1$ to $n\to0^+$ and to $n<0$, with weight $1$ and a gap that varies smoothly.
+
+\subsection{Weights of the heavy levels}
+\st{P}\st{V:\,f6} For the harmonic profile \eqref{eq:Z} is $n$-th power of a one-dimensional result, so it is its own continuation:
+\begin{equation}
+\begin{gathered}\coth^n\omega t=\sum_{k\ge0}g_k(n)\,e^{-2\omega kt},\qquad g_0=1,\ g_1=2n,\ g_2=2n^2,\ g_3=\tfrac43n^3+\tfrac23n,\ \dots,\\ g_k=\frac{2n}{k}[k\ \text{odd}]+O(n^2).\end{gathered}
+\end{equation}
+(Interpolating the brute-force multiplicities at $n=1..k+1$ by a degree-$k$ polynomial gives these $g_k$ and the remaining integer points agree.) Half of each $g_{k\ge1}$ is $R$ and half $L$.
+\emph{So the zero mode has weight $1$ and every heavy level has weight $O(n)$: the tower is evanescent.} For $n<0$ the odd levels have negative weight.
+
+Sector by sector the statement is less trivial. Harmonic polynomials of degree $l$ have $h_l(n)=\binom{l+n-1}{l}-\binom{l+n-3}{l-2}$, so $h_l(0)=1,0,-1,0,0,\dots$: at $n=0$ the $l=0$ sector has weight $+1$ and the $l=2$ sector weight $-1$.
+Their radial operators coincide at $n=0$ (the centrifugal term depends on $(l+\frac{n-2}2)^2$) and differ only in the behaviour at the origin; the $l=0$ excited states go over into the $l=2$ states and cancel, and only the state concentrated at the origin is left.
+\begin{prop}[endpoint sampling, confining case]\label{prop:end}\st{V:\,f3} For $H=-\nabla^2+V(r)$ on functions, $\sum_lh_l(n)\Tr_le^{-tH}\to e^{-tV(0)}$ as $n\to0$: the transverse space becomes a point.
+For the hedgehog $V=W'^2-\nabla^2W$, $V(0)=-nW''(0)\to0$, and $Z_0(t;n)\to1$. \end{prop}
+\noindent Numbers (anharmonic $W$, sum over $l\le39$): $Z_0(1;n)-1=0.01083,\ 0.00109,\ <10^{-6},\ -0.01099$ at $n=0.1,\ 0.01,\ 0,\ -0.1$; linear in $n$. Harmonic cross-check at $n=0.37$: the sector sum gives $(1-e^{-2\omega t})^{-n}$ to $10^{-8}$.
+\st{C} For forms of degree $k\ge1$ and a non-harmonic profile I have the integer-$n$ brute force only; the continuation of those sectors was not computed. Their fibre weight is $\binom nk=O(n)$.
+
+\subsection{What a weight $O(n)$ means}
+A level of weight $c\,n$ contributes $c\,n\times(\text{its }4\text{D loop})$. The sum over the tower diverges like the loop of the zero mode does, and the continuation in $n$ turns $n\times\infty$ into finite local terms and poles, as an evanescent operator does in DR.
+\st{V:\,f6} Example: $I(n)=\int_0^\infty\frac{dt}{t}e^{-tQ^2}\coth^n\omega t$ (zero mode plus tower, logarithmically divergent mode by mode) converges for $n<0$ (this is the logarithmic form factor only; the quadratically divergent part of the same diagram needs $n<-1$, see Sec.~\ref{sec:gauge}) and
+\begin{equation}
+I(n)=-\frac1n-\gamma_E-\ln\frac{Q^2}{\omega}+O(n),\qquad\text{numerically } I(n)+\tfrac1n\to-0.576\ \ (Q^2=\omega=1,\ n\to0^-).
+\end{equation}
+The small-$t$ behaviour $\coth^n\omega t\simeq(\omega t)^{-n}(1+\frac n3\omega^2t^2+\dots)$ is that of $2n$ extra dimensions (phase space of the oscillator), so the UV dimension is $4+2n$ and the regulating side is $n<0$ ($n<-1$ for quadratic and $n<-2$ for quartic divergences, otherwise by continuation), the side of $d=4-2\epsilon$.
+For a profile $\phi\sim r^p$ it is $4+n(1+1/p)$; $4+n$ only for a non-confining profile.
+
+\emph{For a heavy level} weight $O(n)$ is harmless and useful: it is what makes the tower a regulator that disappears from finite amplitudes.
+\emph{For a zero mode} weight $O(n)$ would be fatal: such a mode has no pole contribution at $n\to0$, it only shifts local terms, and there is no propagating chiral fermion. This happens for any zero mode outside the singlet sector
+(e.g.\ in a sector with multiplicity $h_1=n$). The hedgehog avoids it because its zero mode is the singlet $e^{-W}$.
+
+\subsection{Orientation does not continue}
+\st{V:\,f6} $W\to-W$ puts the zero mode in the top form: index $(-1)^n$ at integer $n$ ($-1,+1,-1,+1$ for $n=1..4$). In the continued theory the top form does not exist; Hodge duality maps $W\to-W$ back to \eqref{eq:Z} and one obtains the same weight-1 mode with an undetermined sign of chirality,
+and $(-1)^n\to+1$ at $n\to0$. The defect with index $-1$ for every $n$ is the reflected hedgehog (b$'$), which in form language requires exchanging $\psi_1\leftrightarrow\psi_1^\dagger$ for one direction, i.e.\ the transverse $\epsilon$ tensor.
+\st{C} So a defect--antidefect pair of \emph{opposite} $4$D chirality in the \emph{same} field is not available in an $O(n)$-covariant, $\epsilon$-free continuation. This is the same obstruction as for $\gf$ itself, moved to the transverse space.
+For $n=1$ it is invisible: $W\to-W$ and the reflection coincide.
+
+\subsection{Scalar bubble in $n$}
+\st{V:\,f3} From \eqref{eq:bubrad} with real $n$ ($m=r^2-4$): the lowest mass is $0.5265,\,0.2640,\,0.1321,\,3\times10^{-5},\,0.1321,\,0.2376,\,0.2640$ at $n=3,2,1.5,1,0.5,0.1,0$, close to $|n-1|/2r_0$: the near-zero pair exists only at $n=1$.
+The multiplicities $\binom{l+n-2}{l}$ are $1,-1,0,0,\dots$ at $n=0$; the $l=0$ and $l=1$ sectors have the same light masses there ($0.2640$) and cancel, and
+\begin{equation}
+\frac{1}{N_n}\Tr\,e^{-tT^\dagger T}\ \xrightarrow{n\to0}\ e^{-t\,m(0)^2}\qquad(0.449329\ \text{vs}\ e^{-0.05\cdot16}=0.449329).
+\end{equation}
+The bubble at $n\to0$ is one Dirac fermion of mass $|m(0)|$. No wall is left.
+
+\section{The light sector: effective propagator and $R$}\label{sec:R}
+\subsection{Free propagators}
+\st{P} \emph{Zero-mode field.} By Lemma~\ref{lem:red} the modes decouple in the free theory. The zero-mode field has $S=P_+\frac{-i\sla{\pb}}{\pb^2}P_-$ in the convention where $\bar\psi$ carries the opposite projector: a Weyl fermion,
+\begin{equation}
+R_{\rm eff}=\gf\{\gf,S\}=0 .
+\end{equation}
+\st{P}\st{V:\,f4} \emph{Local field at the centre.} The only $O(n)$-invariant local field at $\xh=0$ is the $0$-form component, right-handed. For the harmonic hedgehog
+\begin{equation}
+\begin{gathered}\langle q\,\bar q\rangle=-i\sla{\pb}\,g(\pb^2)\ \ (\text{between chiral projectors}),\\ g(\pb^2)=\Big(\frac\omega\pi\Big)^{n/2}\frac{1}{4\omega}\,B\!\Big(\frac{\pb^2}{4\omega},1-\frac n2\Big)
+=\Big(\frac\omega\pi\Big)^{n/2}\sum_{j\ge0}\frac{(n/2)_j}{j!}\frac{1}{\pb^2+4\omega j}.\end{gathered} \label{eq:g}
+\end{equation}
+There is no $\gf$-commuting part: the left-handed partners of the $s$-wave tower are $g(r)dr$, which are not invariant at the origin. $D_{\rm eff}=i\sla{\pb}/(\pb^2g)\propto i\sla{\pb}\,\Gamma(x+1-\frac n2)/\Gamma(x+1)$, $x=\pb^2/4\omega$, is analytic for $|\pb^2|<4\omega(1-\frac n2)$:
+local with range $\omega^{-1/2}$, and exactly anticommuting with $\gf$. The residues of the heavy poles are $O(n)$ and $\pb^2g\to1$ at $n\to0$ ($\pb^2g-1=-0.0253,-0.0026,-0.0003$ at $n=0.1,0.01,0.001$, $\pb^2=2\omega$).
+The check integrates the radial ODE inward and matches to the two Frobenius solutions at the origin; it agrees with \eqref{eq:g} to $10^{-13}$ for $n\in\{1.5,1,0.5,0.25,0.1,-0.25,-0.5\}$. $g$ diverges at $n=2$ (coincident points in two transverse dimensions).
+
+So the answer to ``is $R(\pb)$ analytic at $\pb=0$ with range set by the defect'' is: the effective operator is analytic with that range, but $R$ is identically zero. This is Kaplan's infinite single wall, not the overlap.
+
+\subsection{Why no local $R\neq0$ comes out (and what does: see Sec.~\ref{sec:gauge})}
+\begin{enumerate}[nosep]
+\item \st{P} \textbf{Exact pairing.} $Z_R(t)-Z_L(t)=1$ for all $t$ and all $n$ (Prop.~\ref{prop:hedge}, verified in the singlet sector for real $n$). With a $4$D background gauge field $A_\mu(\bar x)$ coupled to the fermion number of the whole multiplet,
+$[T,\bar{\slashed{D}}_A]$ has the same structure as in Lemma~\ref{lem:red} and the determinant factorizes into the Weyl determinant of the zero mode times $\prod_k\det(\bar{\slashed{D}}_A+m_k)^{g_k^R(n)}$ of vector-like Dirac fermions.
+The massive factors are real and gauge invariant mode by mode. The $\gf$-odd part of every amplitude is that of the bare zero mode, with no $n$ dependence: the tower regulates the modulus and leaves the phase (and the anomaly) undefined.
+At $n=1$ this is the infinite wall with $s$-independent gauge fields, whose extra fermions ``look like regulators'' and give a gauge-invariant real part with an undetermined phase \st{L: hep-lat/9307006}; continuing in $n$ adds no handle on the phase.
+For an anomaly-free representation the $\gf$-odd part is finite but only conditionally convergent. The $\gf$-even part is worked out in Sec.~\ref{sec:gauge}.
+\item \textbf{No partner.} In the domain-wall construction the light Dirac fermion is made of two modes of opposite chirality of the same field, on the wall and the antiwall or on the two boundaries \st{L: hep-lat/9303005}, and domain walls approximate the overlap \st{L: hep-lat/9707022}.
+That the local $R$ of the overlap operator appears once the bulk is subtracted from this pair is \st{M}.
+Here the antidefect has index $(-1)^n$ or needs $\epsilon$ (Sec.~3.4). A second field with the opposite grading gives a left-handed mode, but then the two towers do not mix, the axial symmetry is exact, $R=0$ again, and item 1 applies twice.
+\item \textbf{Field content.} The fibre dimensions are $\sum_{k\,\rm even}\binom nk$ and $\sum_{k\,\rm odd}\binom nk$: $2^{n-1}$ each for $n>0$ if summed first, but $1$ and $0$ at $n=0$ term by term ($\sum_k(-1)^k\binom nk=0^n$).
+Sector by sector the $n\to0$ theory \emph{is} a Weyl fermion. The defect resolves the $0^n$ ambiguity ($Z_R-Z_L=1^n$), but it also means the chirality at $n\to0$ is built into the grading rather than produced by a GW mechanism.
+\end{enumerate}
+
+\subsection{Endpoint sampling}
+\st{V:\,f3} (confining), \st{C} (non-confining). The position-space lemma $\int d^n\xh\,f(r)\to f(0)-f(\infty)$ applies to the trace as $\Tr\to[\text{local density at }0]-[\text{asymptotic constant}]$:
+\begin{itemize}[nosep]
+\item scalar bubble: constant mass $|m(0)|$ (minus a Dirac fermion of mass $m(\infty)$ if $m$ saturates; \st{C});
+\item confining hedgehog or ball: a single massless Weyl fermion, nothing else at order $n^0$ (Prop.~\ref{prop:end}); the profile is felt at order $n$, i.e.\ only against poles;
+\item non-confining hedgehog ($\phi\to M$): \st{C} $Z_R\to1-\frac12e^{-tM^2}$, $Z_L\to-\frac12e^{-tM^2}$ if the sum over form degree is done before $n\to0$, i.e.\ a Weyl fermion minus half a Dirac fermion of mass $M$, a one-field Pauli--Villars subtraction of the modulus. Not verified.
+\end{itemize}
+In no case does one get a two-sided wall. The centre and infinity are the only ``sides'', and they have the same chirality label.
+
+\section{Gauge fields: what the tower regulates}\label{sec:gauge}
+This section replaces the earlier ``$R$ is dead'' framing. It follows the referee report (\texttt{referee\_report.md} in this directory, code in \texttt{calc/refFF/}); results credited to the referee are marked \st{Ref} and were rechecked here.
+The accurate statement about $R$ is: \emph{$R=0$ for the light sector, the construction regulates the modulus of the chiral determinant gauge-invariantly, and it leaves the phase bare.}
+
+\subsection{Four-dimensional gauge field (the known construction)}
+Let the whole multiplet carry the charge (vector-like bulk, gauge-invariant gap) and let $A_\mu(\bar x)$ be independent of $\xh$. The vertex $\gamma^\mu\otimes1$ is level-diagonal and the determinant factorizes (Sec.~\ref{sec:R}).
+\st{Ref}\st{V:\,g3} The $\gf$-even one-loop effective action is half the Dirac proper-time action weighted by the tower,
+\begin{equation}
+\Gamma_{\rm even}[A]=-\frac14\int_0^\infty\frac{dt}{t}\,\coth^n(\omega t)\ \Tr_{4\rm D\ Dirac}\,e^{t\bar{\slashed D}^2},
+\end{equation}
+gauge invariant for any $4$D group. The photon two-point function is transverse with
+\begin{equation}
+\Pi(p^2)=\frac{e^2Y^2}{24\pi^2}\Big[\frac1n+\gamma_E+\ln\frac{p^2}{\omega}-\frac53+O(n)\Big],
+\end{equation}
+the logarithm of one Weyl fermion, and no finite non-transverse remainder: the BMHV gauge-sector counterterms ($-\frac16\bar A\!\cdot\!\bar\partial^2\bar A$ and $\frac1{12}(\bar A^2)^2$ in the units of \texttt{trackC.tex}) are not needed.
+My check \st{V:\,g3}: with the building block $I(n)$ of Sec.~3.3, $-6\int_0^1dx\,x(1-x)I(n,x(1-x)p^2)-\frac1n\to\gamma_E+\ln\frac{p^2}\omega-\frac53$ ($-2.2934,-1.0895,+0.5198$ against $-2.2934,-1.0895,+0.5200$ at $p^2/\omega=0.3,1,5$);
+the $-\frac53$ is $6\int x(1-x)\ln[x(1-x)]=-\frac53$.
+
+\paragraph{Corrections to Sec.~3.3 \st{Ref}.} (i) ``Converges for $n<0$'' is true of the logarithmic form factor only. The Pauli--Villars conditions as Abel sums are $\sum_kg_kq^k=\coth^{n}\!\to0$ for $n<0$ but
+$\sum_kkg_kq^k\simeq n2^n(1-q)^{-1-n}$, which vanishes only for $n<-1$, is $-\frac12$ at $n=-1$ and diverges for $-1<n<0$ \st{V:\,g3}. The photon-mass term therefore needs $n<-1$, the vacuum energy $n<-2$, and $-1<n<0$ is reached by continuation,
+as in dimensional regularization between $d=2$ and $d=4$. (ii) For $n<0$ the weights alternate, $g_k\sim(-1)^kk^{-n-1}$; level sums are conditionally convergent or Abel sums, and the usable form is the proper-time weight $\coth^n\omega t$.
+(iii) An auxiliary $4$D cutoff $L$ does not commute with $n\to0$: the non-transverse term is $-\frac13(L^2/\omega)^n\Gamma(2-n)(1+n)$, zero for $L\to\infty$ at $n<0$ and $-\frac13$ (the BMHV number) for $n\to0$ at fixed $L$. The $4$D integral must be done first.
+(iv) The $O(n)$ remainder of $\Pi$ is a non-polynomial function of $p^2/\omega$ (slopes $-0.17,-0.015,+0.75$ at $p^2/\omega=0.3,1,5$), relevant against $1/n$ poles from two loops on.
+
+\paragraph{Relation to the literature.} \st{L: hep-lat/9307006, introduction} Narayanan and Neuberger: a regularization of chiral fermions ``that works to all orders in perturbation theory is achieved by using an infinite number of Pauli--Villars fields with heavy masses and alternating statistics'';
+with gauge fields kept four-dimensional the extra fermions of the wall ``look like regulators''; the absolute value of their overlap ``provides a gauge invariant regularized formula for the real part of the chiral action'' while ``the phase of the overlap is left undetermined''.
+\st{Ref} At $n=-1$ the present weights are $g_k=2(-1)^k$ \st{V:\,g3}: Dirac fermions of mass$^2$ $2\omega k$ with alternating statistics, exactly such a tower (with a mass law for which the second Pauli--Villars condition fails at $n=-1$).
+So the $4$D-gauge-field version is that known construction. What is different here is only the continuous parameter: $n$ interpolates the tower into an analytic regulator with a $1/n$ pole, with $\omega$ as the scale. It is not the overlap and fixes no phase.
+\st{Ref} It also regulates nothing with an internal photon: the vertex is level-diagonal, so the fermion self-energy is the bare $4$D diagram and the BMHV fermionic counterterm $\frac{5+\xi}6$ is not addressed. That is the subject of the next subsection.
+
+\subsection{Photon in $4+n$ dimensions: set-up}\label{sec:bulk}
+Let the photon $A_M(\bar x,\xh)$, $M=(\mu,a)$, propagate freely in all $4+n$ dimensions (no defect for the photon, covariant gauge, measure $d^4k\,d^n\hat k$), and couple minimally:
+\begin{equation}
+D_A=\bar\gamma^\mu(\bar\partial_\mu-ieA_\mu)+\mathcal D_A,\qquad \mathcal D_A=Q_A+Q_A^\dagger=c_a(\hat\partial_a-ieA_a)+\partial_aW\,(\psi_a^\dagger+\psi_a),\qquad c_a\equiv\psi_a^\dagger-\psi_a .
+\end{equation}
+$W$ is neutral and multiplicative, so the action is exactly invariant under $\Psi\to e^{ie\alpha(\bar x,\xh)}\Psi$, including $\xh$-dependent $\alpha$. In the unconstrained notation $D(q)=i\sla q\otimes1+1\otimes\mathcal D$ acting on $\gf(-1)^F=+1$, $G(q)=D(q)^{-1}=(-i\sla q+\mathcal D)(q^2+\mathcal D^2)^{-1}$, $\mathcal D^2=2\omega(N_B+N_F)$. Vertices and photon propagator, $K=(k,\hat k)$:
+\begin{equation}
+V^\mu(K)=\gamma^\mu E(\hat k),\quad V^a(K)=c_aE(\hat k),\quad E(\hat k)=e^{i\hat k\cdot\xh};\qquad D_{MN}(K)=\frac{1}{K^2}\Big[\delta_{MN}-(1-\xi)\frac{K_MK_N}{K^2}\Big].
+\end{equation}
+The vertex is no longer level-diagonal: $E(\hat k)$ connects the zero mode to the tower.
+\begin{prop}[form factors]\label{prop:ff}\st{P}\st{V:\,g1} $E(\hat k)^{-1}\mathcal D\,E(\hat k)=\mathcal D+i\hat k\!\cdot\!c$. On the zero mode $|0\rangle$, $E(\hat k)|0\rangle$ is a coherent state along $\hat k$: the total weight on level $N$ of the $0$-form tower is
+\begin{equation}
+\sum_{\text{level }N}|\langle N|E(\hat k)|0\rangle|^2=P_N(\lambda)=e^{-\lambda}\frac{\lambda^N}{N!},\qquad\lambda=\frac{\hat k^2}{2\omega},\qquad \sum_NP_Ne^{-2\omega Nt}=e^{-\hat k^2\tau(t)},\quad\tau(t)=\frac{1-e^{-2\omega t}}{2\omega},
+\end{equation}
+independent of $n$ and of the direction of $\hat k$; the states $c_aE|0\rangle$ (transverse polarization, left-handed $1$-forms) have the same weights at mass$^2$ $2\omega(N+1)$. \end{prop}
+\noindent The elastic form factor is $|\langle0|E|0\rangle|^2=e^{-\hat k^2/2\omega}$; $\sum_NP_N=1$ restores the translation-invariant result at $\hat k^2\gg\omega$, where $\tau\to t$.
+Brute force at $n=1$ and $n=2$ (oblique $\hat k$): deviations from $P_N$ below $10^{-10}$ \st{V:\,g1}.
+
+\subsection{Self-energy and vertex of the zero mode}
+With $q=p-k$, the one-loop self-energy between zero-mode states is
+\[\Sigma_{00}(p)=-e^2\!\int_K D_{MN}(K)\,\langle0|V^M(-K)\,G(q)\,V^N(K)|0\rangle .\]
+In Feynman gauge Prop.~\ref{prop:ff} gives the integrand
+\begin{equation}
+\sum_M\langle0|V_M(-K)G(q)V_M(K)|0\rangle=-(-i\sla q)\sum_NP_N(\lambda)\Big[\frac{2}{q^2+2\omega N}+\frac{n}{q^2+2\omega(N+1)}\Big]\quad\text{(on $P_R$)}, \label{eq:sigint}
+\end{equation}
+the $4$D polarizations ($\gamma^\mu\sla q\gamma^\mu=-2\sla q$, strictly four-dimensional algebra) and the $n$ transverse ones. \st{V:\,g1} Explicit matrices at $n=1,2$ reproduce \eqref{eq:sigint}, including the sign and weight of the transverse term, to $10^{-9}$.
+In proper time ($s$ photon, $t$ fermion), with $\Sigma_{00}=-ie^2\sla p\,(4\pi)^{-2-n/2}A(p^2)$,
+\begin{equation}
+A=\int_0^\infty\!ds\,dt\ \frac{s}{(s+t)^3}\,\big(s+\tau(t)\big)^{-n/2}\,e^{-\frac{st}{s+t}p^2}\,\big[2+n\,e^{-2\omega t}\big]. \label{eq:A}
+\end{equation}
+The only difference from ordinary dimensional regularization is $(s+t)^{-n/2}\to(s+\tau(t))^{-n/2}$: the transverse proper time of the fermion saturates at $1/2\omega$.
+For $\omega\to0$ \eqref{eq:A} is the QED self-energy in $d=4+n$, $A=(2+n)\Gamma(-\frac n2)B(2+\frac n2,1+\frac n2)(p^2)^{n/2}$ \st{V:\,g2(a)}.
+
+\paragraph{Vertex and Ward identity.} For an external $4$D photon at zero momentum ($\hat k=0$) the insertion is $i\gamma^\mu\otimes1$, level-diagonal, and $G(q)\,i\gamma^\mu\,G(q)=-\partial G/\partial q_\mu$ is an operator identity on the transverse space. The vertices $V^M$ do not depend on $p$. Hence
+\begin{equation}
+\Lambda^\mu_{IJ}(p,p)=-\frac{\partial\Sigma_{IJ}(p)}{\partial p_\mu}\qquad\text{at the level of the integrand, for all levels $I,J$, every $n$ and every $\xi$.} \label{eq:WI}
+\end{equation}
+\st{P}. This is an operator identity, not a result: it holds for any regulator that leaves the charged fermion line's vertices momentum-independent, and the numerical checks of it in \texttt{g1} (finite differences of the same solver) restate it \st{Ref2}.
+For instance $\omega\to\infty$ at fixed $n<0$ leaves a strictly $4$D Weyl line with photon propagator $\propto(k^2)^{-1+n/2}$, $A\to2\Gamma(-\frac n2)B(2,1+\frac n2)(p^2)^{n/2}$, where the identity is the textbook one \st{Ref2}. That limit is one way to see the identity, not the reason it holds. \emph{Retracted} (third referee, \texttt{referee\_report\_3.md}, C3): the earlier sentences ``any photon-line regulator evades $\frac{5+\xi}6$'' and ``BMHV has the term because it continues the fermion line'' are wrong as an explanation. The BMHV remainder is $\frac{5+\xi}6(Y_R-Y_L)Y_R^2$: it needs evanescent momentum on the fermion line \emph{and} a four-dimensional vertex that gives the partner a different charge, and it vanishes for a same-charge partner whether the photon coupling is four- or $d$-dimensional (2411.02543, Sec.~6.1; 2205.10381). The bulk photon makes $\hat k$ flow through the fermion line; charging the partner is what removes the term (see the comparison with BMHV below). The content of \eqref{eq:WI} is in which terms the vertex contains. Its integrand is
+\begin{equation}
+-i\sum_NP_N\Big\{2\,\frac{-\sla q\gamma^\mu\sla q+2\omega N\gamma^\mu}{(q^2+2\omega N)^2}+n\,\frac{-\sla q\gamma^\mu\sla q+2\omega(N+1)\gamma^\mu}{(q^2+2\omega(N+1))^2}\Big\}\qquad\st{V:\,g1},
+\end{equation}
+and the terms $2\omega N\gamma^\mu$ are chirality flips $R\to L\to R$ on the internal line with the photon attached to the left-handed partner. After the $\hat k$ integration they are $\propto\hat k^2\to\frac n2(s+\tau)^{-1}$, i.e.\ $n\times\frac1n$: a finite local $\gamma^\mu$.
+Writing $\Lambda^\mu_{00}=ie^2(4\pi)^{-2-n/2}[\gamma^\mu L_1+p^\mu\sla p\,L_2]$,
+\begin{equation}
+L_1=\int\!ds\,dt\ \frac{t\,(s+\tau)^{-n/2}}{(s+t)^{2}}e^{-\frac{st}{s+t}p^2}\Big\{\Big[\frac1{s+t}+\frac{s^2p^2}{(s+t)^2}\Big]\big[2+ne^{-2\omega t}\big]+\frac{n\,e^{-2\omega t}}{s+\tau}+ne^{-2\omega t}\Big[2\omega+\frac n2\frac{e^{-2\omega t}}{s+\tau}\Big]\Big\}, \label{eq:L1}
+\end{equation}
+and the Ward identity for the $\gamma^\mu$ structure is $L_1=A$.
+
+\subsection{Results}
+\st{V:\,g2} All numbers at $p^2=1$, with $(4\pi)^{-2-n/2}$ stripped.
+\begin{enumerate}[nosep]
+\item \textbf{Ward identity.} $L_1=A$ from the two different integrals \eqref{eq:A}, \eqref{eq:L1}:
+\begin{center}\small\begin{tabular}{rrccc}\toprule $n$ & $\omega/p^2$ & $A$ & $L_1$ & $L_1/A-1$\\\midrule
+$-0.6$ & 0.3 & 4.21434206 & 4.21434206 & $6\times10^{-14}$\\
+$-0.6$ & 5 & 4.64297093 & 4.64297093 & $7\times10^{-14}$\\
+$-0.3$ & 1 & 7.37524448 & 7.37524448 & $4\times10^{-15}$\\\bottomrule\end{tabular}\end{center}
+It holds at every $n$, so there is no remainder at $n\to0$. This tests the bookkeeping of \eqref{eq:L1} (which terms the vertex contains), not physics. By \eqref{eq:WI} it is so for every $\xi$; integrated numbers were produced in Feynman gauge only.
+(The gauge part of $A$ converges for $n>0$ and the Feynman part for $n<0$; the total pole $-2\xi/n$ uses the usual identification through a scaleless integral, which contains no $\omega$ \st{Ref2}.)
+\item \textbf{Regulated, with the pole of ordinary DR.} For $-2<n<0$ \eqref{eq:A} converges, and
+\begin{equation}
+A=-\frac2n-\gamma_E-\ln p^2+1+O(n),\qquad\text{independent of $\omega$ at $O(n^0)$}.
+\end{equation}
+This is exact, not an extrapolation \st{Ref2}: $A(n,\omega)-A_{\rm DR}(n)$ converges for $-2<n<2$ and vanishes pointwise at $n=0$. (My extrapolations gave $0.4230$--$0.4232$ against $1-\gamma_E=0.4228$.)
+This is the Feynman-gauge QED value in $d=4+n$ at $\hat p=0$.
+The reason is endpoint sampling in $\hat k$: at $n\to0$ the integral sees $\hat k=0$ (zero mode to zero mode, the bare $4$D diagram) and $\hat k\to\infty$ (where the defect is invisible).
+The gauge-parameter part $A_\xi=(1-\xi)\int ds\,dt\,s^2(s+t)^{-3}p^2(s+\tau)^{-n/2}e^{-\frac{st}{s+t}p^2}$ likewise differs from its DR value $\Gamma(1-\frac n2)B(2+\frac n2,\frac n2)$ only at $O(n)$
+($[A_\xi(\omega)-A_\xi(0)]/n=0.12,\,0.14$ at $n=0.4,\,0.2$, $\omega=p^2$); the total pole is $-2\xi/n$.
+\item \textbf{$\omega$ dependence.} With the $4$D coupling defined by the elastic form factor, $e_4^2=e^2\int\!\frac{d^n\hat k}{(2\pi)^n}e^{-\hat k^2/2\omega}=e^2(\omega/2\pi)^{n/2}$,
+$\Sigma_{00}=-i\sla p\,\frac{e_4^2}{16\pi^2}\big[-\frac2n-\gamma_E+1-\ln\frac{p^2}{2\omega}+O(n)\big]$: $\omega$ is the renormalization scale and enters only through the logarithm.
+At $O(n)$ the dependence is non-polynomial ($dA/dn|_{n=0}=-0.636,-0.883,-1.293$ at $\omega/p^2=0.3,1,5$ \st{Ref2}; my finite-difference slopes $-0.65,-0.91,-1.30$ were taken at $n\simeq-0.075$ and are off by up to $3\%$), and already the tree-level exchange between zero modes is $e_4^2k^{-2}[1-\frac n2e^{z}E_1(z)+O(n^2)]$, $z=k^2/2\omega$ \st{P}. These matter against $1/n$ poles from two loops on.
+\item \textbf{Chirality and masslessness.} $\Sigma_{00}\propto\sla p$, no mass term, since there is no left-handed zero mode to pair with (the numerical zero in \texttt{g1} is the form-degree selection rule, a restatement \st{Ref2}).
+\item \textbf{Decoupling of the tower} is shown for $\Sigma_{00}$ only. The two orders of limits differ by a local term \st{Ref2}: $n\to0$ at fixed $\omega$ gives the finite part $1-\gamma_E$; $\omega\to\infty$ at fixed $n<0$ and then $n\to0$ gives $\frac32-\gamma_E$, a difference $\frac12\sla p$.
+$\Sigma$ is a matrix in level space and $\Sigma_{0J}\neq0$ for singlet levels $J$; \st{C} the massless pole persists because $\mathrm{index}(T_++\delta T)=\mathrm{index}\,T_+=1$ for a perturbation, and the divergent part of the mixing is a renormalization of the profile ($\delta\omega$, a symmetric counterterm). Not computed.
+\item \textbf{Transverse gauge invariance.} $[D,e^{iK\cdot X}]=i(\sla k+\hat k\!\cdot\!c)e^{iK\cdot X}$ \st{P}\st{V:\,g1}: the defect is neutral and multiplicative and does not break $\xh$-dependent gauge transformations. They act on the localized fermion by mixing levels, which is what the form factors do.
+\end{enumerate}
+
+\subsection{Comparison with BMHV: where $\frac{5+\xi}6$ comes from, and validation of the machinery}
+In BMHV there is no defect ($\tau=t$), the left-handed partner is sterile and the photon couples through $\bar\gamma^\mu P_R$ only. The chirality-flip terms $\hat k^2\gamma^\mu$ of the vertex integrand are then projected out, while $-\partial\Sigma/\partial p_\mu$ still contains them
+through $1/(\bar q^2+\hat k^2)$. The Ward identity fails by exactly these terms:
+\begin{equation}
+\begin{aligned}\big[L_1-A\big]_{\rm BMHV}&=-n\!\int\!ds\,dt\,\frac{t}{(s+t)^{3+n/2}}\,e^{-\frac{st}{s+t}p^2}+(1-\xi)\,\frac n2\!\int\!ds\,dt\,\frac{st}{(s+t)^{4+n/2}}\,e^{-\frac{st}{s+t}p^2}+O(n)\\
+&\xrightarrow{n\to0}\ 1-\frac{1-\xi}6=\frac{5+\xi}6 .\end{aligned}
+\end{equation}
+\st{V:\,g2(d)} With the same integrator and the sterile-partner integrands (the Feynman part as the difference of the two full integrals): Feynman remainder $1.166,\,1.077,\,1.037$ at $n=-0.2,-0.1,-0.05$, extrapolated $0.99989$; gauge coefficient $0.16665$. Both have closed forms, $-n\Gamma(-\frac n2)B(1+\frac n2,2+\frac n2)\to1$ and $\frac n2\Gamma(-\frac n2)B(2+\frac n2,2+\frac n2)\to-\frac16$ \st{Ref2}, which should be preferred to the extrapolation.
+This is Track~C's benchmark $\Lambda_B^\rho(p,p)-\partial^\rho\Sigma_B=\frac{5+\xi}6\bar\gamma^\rho P_R$.
+With the defect and a charged partner the same terms are present in the vertex (the term $n\,e^{-2\omega t}/(s+\tau)$ of \eqref{eq:L1}, which contributes $-1$ to the finite part of $L_1$) and the identity closes.
+The defect is not what restores the identity; charging the partner is. The defect is what allows the partner to be charged without a massless left-handed state.
+
+\section{Closing calculation: the vacuum polarization of the bulk-photon theory}\label{sec:vp}
+Specification from the second referee report (\texttt{referee\_report\_2.md}, code \texttt{calc/refF2/}; results credited to it are marked \st{Ref2}).
+Bulk-photon theory of Sec.~\ref{sec:bulk}, harmonic profile, $\gf$-even part, one loop, abelian.
+
+\subsection{The non-diagonal two-point function}
+$\Pi^{MN}(k;\hat k,\hat k')=-e^2\!\int_\ell\Tr\big[V^M(k,\hat k)\,G(\ell)\,V^N(-k,-\hat k')\,G(\ell+k)\big]$, trace over spinor $\otimes$ forms $\otimes$ oscillators on the constraint surface $\gf(-1)^F=1$.
+The $\gf$-even part is half the unconstrained trace. With $e_i=e^{-t_iH}$, $T=t_1+t_2$, $x=t_1/T$, $u_i=e^{-2\omega t_i}$, $q=u_1u_2$, $\kappa=\hat k/\sqrt{2\omega}$, the transverse traces are
+\begin{align}
+T_0&\equiv\Tr[E\,e_1E'^\dagger e_2]=\coth^n(\omega T)\,e^{-Q},\qquad Q=\frac{(\hat k^2+\hat k'^2)(1+q)-2\hat k\!\cdot\!\hat k'(u_1+u_2)}{4\omega(1-q)}\quad\st{Ref2},\\
+T_1&\equiv\Tr[E\,\mathcal D e_1E'^\dagger\mathcal D e_2]=T_0\,\frac{2\omega q}{1+q}\Big\{\frac{2n}{1-q}+\frac{2(u_1+u_2)\kappa\!\cdot\!\kappa'-(1+q)(\kappa^2+\kappa'^2)}{(1-q)^2}\Big\}\quad\text{(new)},\\
+\mathrm{Str}&\equiv\Tr[(-1)^FE\,e_1E'^\dagger e_2]=e^{-Q}\quad\st{Ref2}.
+\end{align}
+$T_1$ (the mass--mass numerator, both internal lines chirality-flipped) follows from $aE=E(a+i\kappa)$, $a\,e^{-th}=e^{-2\omega t}e^{-th}a$ and cyclicity. \st{V:\,h1} Explicit matrices at $n=1,2$ (oblique $\hat k,\hat k'$): all three to $10^{-15}$,
+and the full constrained spinor trace against its reduction to $T_0,T_1,\mathrm{Str}$ to $10^{-16}$. After the $4$D loop integration,
+\begin{equation}
+\Pi^{\mu\nu}_{\rm even}=-2e^2\!\int\!\frac{dt_1dt_2}{(4\pi T)^2}e^{-Tx(1-x)k^2}\Big\{\Big[\frac{\delta^{\mu\nu}}T-x(1-x)(k^2\delta^{\mu\nu}-2k^\mu k^\nu)\Big]T_0+\delta^{\mu\nu}T_1\Big\}. \label{eq:Pimunu}
+\end{equation}
+Limits \st{V:\,h2}: (i) $\omega\to0$ with $\hat k'$ integrated: weight $2^n(4\pi T)^{-n/2}e^{-x(1-x)T\hat k^2}$ and $\langle T_1/T_0\rangle\to\frac n{2T}-x(1-x)\hat k^2$, the vacuum polarization of ordinary DR in $d=4+n$ with external $K=(k,\hat k)$ ($2^n/2$ Dirac fermions);
+(ii) $\hat k=\hat k'=0$: $T_0=\coth^n\omega T$, $T_1=-\partial_T\coth^n\omega T$, the first referee's $4$D-gauge-field result.
+
+\paragraph{(a) Bulk gauge invariance.} \st{P} From $\hat k\!\cdot\!c\,E=-i[\mathcal D,E]$, $\hat k_a\Tr[c_aE\mathcal De_1E'^\dagger e_2]=-i(T_1+\partial_{t_1}T_0)$ and $\hat k_a\Tr[c_aEe_1E'^\dagger\mathcal De_2]=i(T_1+\partial_{t_2}T_0)$ \st{V:\,h1, $10^{-10}$}. Then
+\begin{equation}
+k_\mu\Pi^{\mu\nu}+\hat k_a\Pi^{a\nu}=4e^2k^\nu\!\int\!\frac{dx\,dT}{(4\pi)^2}\,\partial_T\Big[\frac{e^{-Tx(1-x)k^2}\,T_0}{T}\Big]=0
+\end{equation}
+by continuation in $n$ (the boundary term at $T\to0$ is $T^{-1-n}$ unfolded, $T^{-1-n/2}$ folded). $T_1$ cancels identically. $K_M\Pi^{MN}=0$ is an operator identity; it is not the test. Its consequence used below: the $\xi$-dependent terms of the photon legs drop, and Feynman gauge is general.
+It also shows that $\Pi^{\mu\nu}$ alone is \emph{not} $4$D-transverse: $k_\mu\Pi^{\mu\nu}=-\hat k_a\Pi^{a\nu}\ne0$.
+
+\subsection{The observable: exchange between two zero modes}
+Zero modes have no transverse current ($\langle0|c_aE|0\rangle=0$), so only $\Pi^{\mu\nu}$ enters:
+\begin{equation}
+M^{\mu\nu}(k)=\int_{\hat k}\!\int_{\hat k'}\frac{e^{-\hat k^2/4\omega}\ \Pi^{\mu\nu}(k;\hat k,\hat k')\ e^{-\hat k'^2/4\omega}}{(k^2+\hat k^2)(k^2+\hat k'^2)}\equiv-2e^2(4\pi)^{-2-n}\big[\delta^{\mu\nu}m_1+k^\mu k^\nu m_2\big].
+\end{equation}
+The $\hat k,\hat k'$ integrals are Gaussian. With photon proper times $s_1,s_2$, $S=s_1+s_2$,
+$a_i=s_i+\frac{1+\coth\omega T}{4\omega}$, $b=\frac{\cosh\omega(t_1-t_2)}{4\omega\sinh\omega T}$, $\Delta=a_1a_2-b^2$:
+\begin{equation}
+\begin{gathered}
+m_1=\int\!ds_1ds_2\,e^{-Sk^2}\!\int_0^1\!dx\!\int_0^\infty\!\frac{dT}{T}\,e^{-Tx(1-x)k^2}\ \mathcal W\,\big[n\,\xi-2x(1-x)k^2\big],\qquad m_2=\int\!\cdots\ \mathcal W\cdot2x(1-x),\\
+\mathcal W=\coth^n(\omega T)\,\Delta^{-n/2},\qquad
+\xi=\frac{b}{4\Delta}\Big[(2x-1)\frac{\sinh\omega(t_1-t_2)}{\sinh\omega T}-\frac{\cosh\omega(t_1-t_2)}{\cosh\omega T}\Big].
+\end{gathered}\label{eq:m1}
+\end{equation}
+Here a total $T$-derivative has been removed as in (a), and $n\xi=\langle T_1/T_0\rangle+\partial_T\ln\mathcal W$ is what is left of the quadratically divergent $\delta^{\mu\nu}$ terms; the $1/\sinh2\omega T$ pieces of the two terms cancel exactly
+\st{V:\,h2: closed form of $\xi$ against this definition, $10^{-7}$ (finite-difference limited)}. $\xi\neq0$: this is the $4$D-non-transverse part, and the place where a photon mass would appear.
+
+\subsection{Result}
+For $T\to0$: $\mathcal W\to\mathcal W_{\rm ref}=2^nT^{-n/2}(S+\frac1{2\omega})^{-n/2}$ \st{Ref2} and $\xi\to\xi_{\rm ref}=-x(1-x)/(S+\frac1{2\omega})$ (new). With these replacements the integrals are elementary; using $\int dS\,S\,e^{-Sk^2}[k^2g-g']=\int dS\,e^{-Sk^2}g$ for $g=(S+\frac1{2\omega})^{-n/2}$,
+\begin{equation}
+m_1^{\rm ref}=-2\cdot2^n\,\Gamma(-\tfrac n2)B(2+\tfrac n2,2+\tfrac n2)\,(k^2)^{n/2}\,\tilde D(k),\qquad m_2^{\rm ref}=+2\cdot2^n\,\Gamma(-\tfrac n2)B(2+\tfrac n2,2+\tfrac n2)\,(k^2)^{n/2}\,\tilde D_2(k),
+\end{equation}
+with $\tilde D=\int ds\,e^{-sk^2}(s+\frac1{2\omega})^{-n/2}$ the tree exchange between the zero modes and $\tilde D_2=\int ds\,s\,e^{-sk^2}(s+\frac1{2\omega})^{-n/2}$.
+This is exactly [vacuum polarization of ordinary DR in $d=4+n$] $\times$ [insertion of the bulk operator $F_{MN}F^{MN}$ in the tree exchange, $\int_{\hat k}e^{-\hat k^2/2\omega}(K^2\delta^{\mu\nu}-k^\mu k^\nu)/K^4=\delta^{\mu\nu}\tilde D-k^\mu k^\nu\tilde D_2$].
+The $\xi$ term supplies precisely the $\hat k^2\delta^{\mu\nu}$ part of $K^2\delta^{\mu\nu}$.
+\begin{prop}\label{prop:vp}\st{argument: dominated convergence}\st{V:\,h2} $d_i(n)\equiv m_i-m_i^{\rm ref}$ ($i=1,2$) are given by integrals that converge for $-2<n<2$, whose integrands vanish identically at $n=0$. Hence $d_i=O(n)$ and, at $O(n^0)$,
+\begin{equation}
+M^{\mu\nu}(k)=\frac{e^2}{4\pi^2}\Big\{\frac16\Big(-\frac2n\Big)\big[\delta^{\mu\nu}\tilde D-k^\mu k^\nu\tilde D_2\big]_{O(n)\ \rm kept}+\frac{k^2\delta^{\mu\nu}-k^\mu k^\nu}{k^4}\cdot\frac16\Big[-\gamma_E-\ln\frac{k^2}{4\pi^2}+\frac53\Big]\Big\}+O(n). \label{eq:Mres}
+\end{equation}
+\end{prop}
+\noindent Numbers \st{V:\,h2} ($k^2=1$; two-sided, so that $d_i(0)=0$ is tested and not assumed):
+\begin{center}\small\begin{tabular}{rcccccc}\toprule
+$\omega/k^2$ & $d_1/n$ at $n=-0.1$ & $-0.05$ & $+0.05$ & $+0.1$ & extrap.\ $n\to0^-$ & $n\to0^+$\\\midrule
+0.3 & 0.1483 & 0.1487 & 0.1500 & 0.1509 & 0.14912 & 0.14910\\
+1 & 0.3480 & 0.3598 & 0.3862 & 0.4009 & 0.37156 & 0.37138\\
+5 & 0.9985 & 1.0651 & 1.2207 & 1.3117 & 1.1317 & 1.1297\\\bottomrule\end{tabular}\end{center}
+and $d_2/n\to-0.0936,\,-0.1750,\,-0.568$ (both sides agree to $10^{-3}$). Raw evaluation without subtraction at $n=-0.6$, $\omega=k^2$: $m_1=-1.3495070$ against $m_1^{\rm ref}+d_1=-1.3495065$; $m_2=1.4598097$ against $1.4598092$.
+A second quadrature (log-trapezoid in $s_{1,2}$, logistic map in $x$) gives $d_1=-0.1603722$ against $-0.1603719$.
+
+\paragraph{Pass/fail.}
+\begin{itemize}[nosep]
+\item[(b)] \textbf{Pass.} The divergence is $\delta Z_3\times$ the bulk $F_{MN}F^{MN}$ insertion, with coefficient $\frac{e^2}{24\pi^2}\cdot\frac2n\,(1+O(n))$ per unit charge$^2$, independent of $\omega$ (one Weyl fermion in $d=4+n$). No other counterterm is needed and none is allowed: by power counting the only bulk-local gauge-invariant operator of dimension $\le4$ is $F^2$
+(the background enters as $\omega\hat x$, dimension one, and $\omega^2\hat x^2F^2$ is dimension six). After subtraction the remainder is $4$D-transverse. There is no $\delta^{\mu\nu}\omega$ term: the would-be photon mass is the $\xi$ term, and at $O(n^0)$ it is exactly the $\hat k^2$ part of the counterterm structure.
+Quadratic divergence: the boundary term dropped in \eqref{eq:m1} is $T^{-1-n/2}$, zero for $n<-2$ and by continuation; its only remnant is $n\xi\times\frac1n$, accounted for above. (For comparison, with a $4$D gauge field the condition was $n<-1$ and a finite mass $\sim\omega$ at $n=-1$; here the analogous point is $n=-2$.)
+\item[(c)] \textbf{Pass.} The finite part is a pure logarithm with the coefficient of one Weyl fermion, $\frac{e^2}{24\pi^2}$. In terms of $e_4^2=e^2(\omega/2\pi)^{n/2}$ the renormalized exchange is $\frac{e_4^4}{24\pi^2k^2}[-\ln\frac{k^2}{\omega}-\gamma_E+\frac53+\text{scheme}]$, the same finite part as with a $4$D gauge field, with pole $2/n$ instead of $1/n$.
+The non-polynomial function $e^zE_1(z)$, $z=k^2/2\omega$, appears only inside $\tilde D$ multiplying the pole, i.e.\ exactly as in the counterterm insertion \st{Ref2 had shown this for the leading weight}; it cancels. At $O(n)$ the remainder is non-polynomial ($d_1/n$ above).
+\item[(d)] \textbf{Qualified pass.} $n\to0$ at fixed $\omega$: above. $\omega\to\infty$ at fixed $n<0$ does not exist for the closed loop: $\mathcal W\to(s_1s_2)^{-n/2}$ is $T$-independent for $T\gg1/\omega$ and $m_1\to-\frac13\Gamma(1-\frac n2)^2(k^2)^{n-1}[\ln\frac{\omega}{k^2}+c]$
+\st{V:\,h2}: slopes $-0.208,-0.258,-0.270$ per $e$-fold between $\omega/k^2=10$ and $10^4$ at $n=-0.5$, against $-0.2739$. So $\omega$ is the cutoff of the fermion loop in that order, and the divergence is a defect-localized $F_{\mu\nu}^2\delta^n(\xh)$ (two separate photon legs) rather than bulk $F^2$.
+The coefficient of $\ln k^2$ is the same ($+\frac13$ in $m_1$) in both orders. They agree on the logarithm and differ by the form of the local counterterm and a constant; the constant in the second order was not determined.
+\item[(e)] \textbf{Pass on the photon side.} No induced $\hat k$-dependent photon mass or profile at $O(n^0)$ (that is (b)). Species: for external zero modes with profiles $\omega_a,\omega_b$ and a loop fermion with $\omega_l$, the same algebra gives $\mathcal W_{\rm ref}=2^nT^{-n/2}(S+\frac1{4\omega_a}+\frac1{4\omega_b})^{-n/2}$, independent of $\omega_l$,
+so the pole multiplies the $a$--$b$ tree exchange and $\delta Z_3\propto\sum_lY_l^2$ is universal \st{V:\,h2: $\omega_a,\omega_b,\omega_l=0.5,3,1.2$, $d_i=O(n)$ from both sides}.
+\emph{Not done:} the fermion side. $\omega_i$ is renormalized by photon exchange ($\Sigma_{0J}$) with a charge-dependent pole \st{C}; universality at the next order needs the vertex correction at $\hat k\ne0$ with the $\delta\omega_i$ counterterm.
+\end{itemize}
+
+\paragraph{$\gf$-odd part with bulk photons.} \st{Ref2}\st{V:\,h1} The weight is $\mathrm{Str}=e^{-Q}$, independent of $n$ (directions orthogonal to the $\hat k$'s contribute the Witten index $1$), not the bare loop unless all $\hat k=0$.
+The two-point odd part vanishes identically ($\epsilon^{\mu\alpha\nu\beta}\ell_\alpha k_\beta$ integrates to $\epsilon kk$). For the triangle the Gaussian weight is the same for every species with the same $\omega$, so with $\sum_iY_i^3=0$, common $\omega$ and common routing it cancels at the integrand level.
+With species-dependent $\omega_i$ it does not cancel at the integrand level. It is not regulated by $n$ in the way the even part is, and nothing was computed for it here.
+
+\section{Verdict}\label{sec:verdict}
+\textbf{Chiral zero mode and gap: viable} (Secs.~2--3): harmonic hedgehog in form language, one right-handed zero mode of weight $1$ for all real $n$, gap $m^2=2\omega$, tower weights $O(n)$. The scalar bubble fails.
+
+\textbf{Ginsparg--Wilson $R$:} $R\equiv0$ for the light sector; no local $R\ne0$, no overlap operator. The modulus is regulated gauge-invariantly, the phase is not.
+
+\textbf{One-loop, abelian, $\gf$-even results, by theory.} The two versions are different theories and must not be mixed \st{Ref2}:
+\begin{center}\small\begin{tabular}{@{}p{4.9cm}p{4.9cm}p{5.2cm}@{}}\toprule
+ & (A) $4$D gauge field, charged tower & (B) photon in $4+n$ dimensions, charged tower\\\midrule
+photon two-point (BMHV: $-\frac16$) & transverse, pole $\frac1n$, $\ln\frac{p^2}\omega$, no finite counterterm (first referee; \texttt{g3}) & exchange between zero modes: bulk $F^2$ pole $\frac2n$, $4$D-transverse pure-log finite part, no mass term (Sec.~\ref{sec:vp}; \texttt{h1}, \texttt{h2})\\
+four-photon (BMHV: $\frac1{12}$) & no finite counterterm (first referee; not recomputed) & not computed\\
+fermion self-energy/vertex (BMHV: $\frac{5+\xi}6$) & not regulated: internal fermion is the bare zero mode & Ward identity exact (operator identity); $\Sigma_{00}$ = DR value, $\omega$-independent at $O(n^0)$ (\texttt{g1}, \texttt{g2})\\
+$\gf$-odd & bare zero-mode loop & $n$-independent Gaussian weight; cancels at integrand level for $\sum Y^3=0$ and common $\omega$; not regulated\\\bottomrule\end{tabular}\end{center}
+\textbf{Plain verdict on (B).} In the $\gf$-even sector the bulk-photon construction passes every one-loop two-point test that was set: the photon and fermion two-point functions and the zero-transfer vertex are regulated by the single parameter $n$,
+need only the bulk-local symmetric counterterms $\delta Z_3F^2$ and $\delta Z_2$, and reduce at $n\to0$ to the $4$D results of one Weyl fermion with $\omega$ entering only as the renormalization scale. None of the BMHV finite counterterms for these functions is needed.
+This makes it a consistent one-loop regularization of the $\gf$-even sector of the abelian chiral theory, as far as two-point functions and the zero-transfer vertex go.
+The reason remains structural (vector-like bulk; in the second referee's words, Frolov--Slavnov with a continued codimension), and it is \emph{not} a regularization of the full chiral gauge theory: the phase is untouched.
+
+\textbf{Not settled.}
+\begin{enumerate}[nosep]
+\item The $\gf$-odd sector: no regularization, no inflow, an integrand-level cancellation that requires common $\omega$ and routing.
+\item The fermion side of (e): $\Sigma_{0J}$, the charge-dependent renormalization of $\omega_i$, and the vertex at $\hat k\neq0$; hence coupling universality beyond the photon self-energy.
+\item Three- and four-photon functions in theory (B); $\Pi^{\mu a}$, $\Pi^{ab}$ beyond their role in the Ward identity; exchange between off-shell or heavy-level external states.
+\item Two loops: the $O(n)$ remainders ($d_1/n$, $dA/dn$, $e^zE_1(z)$) are non-polynomial; whether they combine with poles into local terms only is untested.
+\item Non-abelian groups, non-harmonic profiles. Practicality (no momentum-space representation, two scales from one loop) is poor compared with BMHV \st{Ref2}.
+\end{enumerate}
+
+\section{Weakest points}
+\begin{enumerate}[nosep]
+\item The fermionic Ward identity holds for a reason that makes it nearly a tautology (vector-like bulk). A referee should ask whether the low-energy theory is the chiral gauge theory one wants: the answer here is ``yes for the spectrum and for $\gf$-even one-loop functions, unknown for the phase''.
+\item The continuation is defined sector by sector with polynomial multiplicities, and on open lines by Poisson form factors that happen to be $n$-independent. $\sum_k(-1)^k\binom nk=0^n$ shows that sums over sectors and $n\to0$ need not commute; an auxiliary $4$D cutoff does not commute with $n\to0$ either (referee).
+\item Forms of degree $\ge1$ were continued in $n$ only for the harmonic profile and in the singlet sector. All of Sec.~\ref{sec:gauge} is for the harmonic profile. Non-confining profiles at $n\to0$ are conjectural.
+\item Whether \eqref{eq:Q} deserves the name BMHV: flavour multiplicity $2^{n-1-\lfloor n/2\rfloor}$ for $n\ge3$, chirality tied to form degree, and in Sec.~\ref{sec:gauge} a charged partner, which BMHV for a chiral gauge theory does not have.
+\item ``No continuable antidefect'' is an argument plus integer-$n$ checks, not a theorem.
+\item Sec.~\ref{sec:vp}: Prop.~\ref{prop:vp} rests on a dominated-convergence argument plus numerics at $|n|\ge0.05$ (two-sided extrapolations agree to $10^{-3}$ relative); the constant in the $\omega\to\infty$ order was not determined; the fermion side of (e) is an argument.
+\item Finite parts in Sec.~5.4 were extrapolations; the referee's exact statements supersede them.
+\item Negative $n$: zero-mode norm and $\delta^n$ concentration are defined by continuation; real spectra were observed for $n\ge-0.9$ only. Convergence of the full one-loop amplitudes needs $n<-1$ or continuation.
+\item Literature marked \st{M} is from memory. Novelty of the bulk-photon version was not checked beyond \texttt{papers/}.
+\end{enumerate}
+
+\section{Scripts}
+\begin{center}\small\begin{tabular}{@{}lp{12.2cm}@{}}\toprule
+\texttt{tf\_common.py}, \texttt{tf\_radial.py} & Cartesian oscillator basis with rectangular (exact) truncation; radial Laguerre algebra polynomial in $n$\\
+\texttt{f1\_hedgehog\_integer.py} & $n=1..4$: zero modes, index, multiplicities vs \eqref{eq:Z}, forms vs $\gamma$-matrix hedgehog, orientation\\
+\texttt{f2\_bubble\_integer.py} & $n=1..4$ bubble: vector-like spectrum, radial reduction, thin-wall masses\\
+\texttt{f3\_radial\_continuation.py} & real $n$: zero mode, partner, gap, endpoint sampling for hedgehog and bubble\\
+\texttt{f4\_local\_propagator.py} & \eqref{eq:g} against an ODE solution, real $n$\\
+\texttt{f5\_cone.py} & cone: zero mode and Coulomb levels by shooting, $0<n\le4$\\
+\texttt{f6\_weights\_orientation.py} & index $(-1)^n$ for $W\to-W$; $g_k(n)$; $I(n)+1/n$\\
+\texttt{f7\_ball.py} & ball with absolute b.c., real $n$, against Bessel zeros\\
+\texttt{g1\_bulk\_photon\_integrand.py} & photon in $4+n$: brute-force $n=1,2$ form factors, self-energy and vertex integrands, Ward identity ($\xi=1,0,3$), transverse gauge covariance\\
+\texttt{g2\_selfenergy\_vertex.py} & integrated $A$, $L_1$ for real $n$; DR limit; $n\to0$; BMHV $\frac{5+\xi}6$ benchmark; gauge part\\
+\texttt{g3\_modulus\_regulator.py} & recheck of the referee's Pauli--Villars sums and $\Pi(p^2)$\\
+\texttt{h1\_loop\_traces.py} & brute-force $n=1,2$: $T_0$, $T_1$, $\mathrm{Str}$, Ward-identity ingredients, full constrained spinor trace\\
+\texttt{h2\_vacpol\_folded.py} & folded vacuum polarization: $\xi$, limits, $d_{1,2}=O(n)$ two-sided, raw vs.\ subtracted, second quadrature, species, $\omega\to\infty$\\\bottomrule\end{tabular}\end{center}
+\end{document}

@@ -1,0 +1,28 @@
+
+rule layer; orders stored: [3, 4, 5].  Entries are imaginary parts (real parts vanish identically).
+K0: k=[ 0.45  0.25 -0.3   0.6 ] kh^2=0.7 w=1.0
+   order 3: Gamma_LL = -4.590e-05   max|seq| = 3.810e-03   S00=+8.2800e-04 S10=-8.6780e-04 S01=-8.6740e-04 S11=+8.6130e-04   |Gamma_LL|/max|seq| = 1.2e-02
+   order 4: Gamma_LL = -1.960e-05   max|seq| = 3.802e-03   S00=+8.4820e-04 S10=-8.6590e-04 S01=-8.6580e-04 S11=+8.6390e-04   |Gamma_LL|/max|seq| = 5.2e-03
+   order 5: Gamma_LL = -9.410e-06   max|seq| = 3.800e-03   S00=+8.5672e-04 S10=-8.6535e-04 S01=-8.6530e-04 S11=+8.6452e-04   |Gamma_LL|/max|seq| = 2.5e-03
+PASS (1) K0: Gamma_LL -> 0 with the quadrature order (last < 5e-3 and < 0.3 x first)  |sum|/max|seq|: 1.2e-02 -> 5.2e-03 -> 2.5e-03; at order 5 |sum|/max|sub-sum| = 1.1e-02
+PASS (2) K0: sub-sums nonzero; S00 + S10 = 0 and S01 + S11 = 0 separately  |S00|/max|seq| = 0.23; |S00+S10|/max|S| = 1.0e-02, |S01+S11|/max|S| = 9.0e-04
+K1: k=[ 0.45  0.25 -0.3   0.6 ] kh^2=0.0 w=1.0
+   order 3: Gamma_LL = -5.153e-05   max|seq| = 3.388e-03   S00=-5.1530e-05 S10=+0.0000e+00 S01=+0.0000e+00 S11=+0.0000e+00   |Gamma_LL|/max|seq| = 1.5e-02
+   order 4: Gamma_LL = -2.351e-05   max|seq| = 3.379e-03   S00=-2.3510e-05 S10=+0.0000e+00 S01=+0.0000e+00 S11=+0.0000e+00   |Gamma_LL|/max|seq| = 7.0e-03
+   order 5: Gamma_LL = -1.154e-05   max|seq| = 3.376e-03   S00=-1.1545e-05 S10=+0.0000e+00 S01=+0.0000e+00 S11=+0.0000e+00   |Gamma_LL|/max|seq| = 3.4e-03
+PASS (1) K1: Gamma_LL -> 0 with the quadrature order (last < 5e-3 and < 0.3 x first)  |sum|/max|seq|: 1.5e-02 -> 7.0e-03 -> 3.4e-03; at order 5 |sum|/max|sub-sum| = 1.0e+00
+PASS (2) K1: kh = 0: transverse parts absent identically
+K2: k=[-0.2  0.9  0.5  0.1] kh^2=2.3 w=1.0
+   order 3: Gamma_LL = -3.930e-05   max|seq| = 7.412e-03   S00=-9.8760e-04 S10=+9.6210e-04 S01=+9.6240e-04 S11=-9.7620e-04   |Gamma_LL|/max|seq| = 5.3e-03
+   order 4: Gamma_LL = -1.310e-05   max|seq| = 7.406e-03   S00=-9.7350e-04 S10=+9.6470e-04 S01=+9.6480e-04 S11=-9.6910e-04   |Gamma_LL|/max|seq| = 1.8e-03
+   order 5: Gamma_LL = -5.679e-06   max|seq| = 7.404e-03   S00=-9.6911e-04 S10=+9.6529e-04 S01=+9.6532e-04 S11=-9.6717e-04   |Gamma_LL|/max|seq| = 7.7e-04
+PASS (1) K2: Gamma_LL -> 0 with the quadrature order (last < 5e-3 and < 0.3 x first)  |sum|/max|seq|: 5.3e-03 -> 1.8e-03 -> 7.7e-04; at order 5 |sum|/max|sub-sum| = 5.9e-03
+PASS (2) K2: sub-sums nonzero; S00 + S10 = 0 and S01 + S11 = 0 separately  |S00|/max|seq| = 0.13; |S00+S10|/max|S| = 3.9e-03, |S01+S11|/max|S| = 1.9e-03
+K3: k=[ 1.1 -0.4  0.3 -0.8] kh^2=1.5 w=0.4
+   order 3: Gamma_LL = -2.950e-05   max|seq| = 1.356e-02   S00=-7.9560e-04 S10=+7.7590e-04 S01=+7.7540e-04 S11=-7.8520e-04   |Gamma_LL|/max|seq| = 2.2e-03
+   order 4: Gamma_LL = -9.100e-06   max|seq| = 1.355e-02   S00=-7.8390e-04 S10=+7.7790e-04 S01=+7.7770e-04 S11=-7.8080e-04   |Gamma_LL|/max|seq| = 6.7e-04
+   order 5: Gamma_LL = -3.781e-06   max|seq| = 1.355e-02   S00=-7.8085e-04 S10=+7.7836e-04 S01=+7.7828e-04 S11=-7.7957e-04   |Gamma_LL|/max|seq| = 2.8e-04
+PASS (1) K3: Gamma_LL -> 0 with the quadrature order (last < 5e-3 and < 0.3 x first)  |sum|/max|seq|: 2.2e-03 -> 6.7e-04 -> 2.8e-04; at order 5 |sum|/max|sub-sum| = 4.8e-03
+PASS (2) K3: sub-sums nonzero; S00 + S10 = 0 and S01 + S11 = 0 separately  |S00|/max|seq| = 0.06; |S00+S10|/max|S| = 3.2e-03, |S01+S11|/max|S| = 1.7e-03
+
+all passed

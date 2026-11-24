@@ -1,0 +1,33 @@
+n = 1: transverse dim 121 (N_B + N_F <= 60), lambda = 0.4654
+   DD^2 == 2w N_tot on the whole truncated space: 5.7e-14  OK
+   C1 Feynman state, all components with N <= L-4: 5.6e-16  OK
+   C2 gauge state D(p)E^dag G E D(p)|0>, all components with N <= L-4: 1.9e-16  OK
+   C3 mismatch remainder = (Y_L-Y_R)[Y_R^2 F4 + Y_LR^2 XT]: 2.8e-16  OK
+   C3xi gauge-part remainder = (Y_L-Y_R) Y_R^2 i kslash gamma^mu kslash sum P_N 2wN/(q^2+2wN)^2: 4.3e-17  OK
+   C3' remainder = 0 for Y_L = Y_R: 2.2e-16  OK
+   C4 sum_{level 2j} |psi(0)|^2/rho0 = (n/2)_j/j!: 1.1e-16  OK
+   C5 T0 = coth^n(wT) e^-Q (rel.): 4.4e-16  OK
+   C5 Str = e^-Q (rel.): 4.4e-16  OK
+n = 2: transverse dim 1013 (N_B + N_F <= 22), lambda = 0.4077
+   DD^2 == 2w N_tot on the whole truncated space: 2.1e-14  OK
+   C1 Feynman state, all components with N <= L-4: 3.3e-16  OK
+   C2 gauge state D(p)E^dag G E D(p)|0>, all components with N <= L-4: 3.9e-16  OK
+   C3 mismatch remainder = (Y_L-Y_R)[Y_R^2 F4 + Y_LR^2 XT]: 4.5e-16  OK
+   C3xi gauge-part remainder = (Y_L-Y_R) Y_R^2 i kslash gamma^mu kslash sum P_N 2wN/(q^2+2wN)^2: 5.1e-17  OK
+   C3' remainder = 0 for Y_L = Y_R: 4.5e-16  OK
+   C4 sum_{level 2j} |psi(0)|^2/rho0 = (n/2)_j/j!: 2.2e-16  OK
+   C5 T0 = coth^n(wT) e^-Q (rel.): 4.4e-16  OK
+   C5 Str = e^-Q (rel.): 2.2e-16  OK
+n = 3: transverse dim 3303 (N_B + N_F <= 13), lambda = 0.2962
+   DD^2 == 2w N_tot on the whole truncated space: 7.1e-15  OK
+   C1 Feynman state, all components with N <= L-4: 9.2e-13  OK
+   C2 gauge state D(p)E^dag G E D(p)|0>, all components with N <= L-4: 1.4e-13  OK
+   C3 mismatch remainder = (Y_L-Y_R)[Y_R^2 F4 + Y_LR^2 XT]: 5.4e-16  OK
+   C3xi gauge-part remainder = (Y_L-Y_R) Y_R^2 i kslash gamma^mu kslash sum P_N 2wN/(q^2+2wN)^2: 8.0e-17  OK
+   C3' remainder = 0 for Y_L = Y_R: 4.0e-16  OK
+   C4 sum_{level 2j} |psi(0)|^2/rho0 = (n/2)_j/j!: 4.4e-16  OK
+   C5 T0 = coth^n(wT) e^-Q (rel.): 8.9e-16  OK
+   C5 Str = e^-Q (rel.): 8.9e-16  OK
+
+ALL OK
+exit 0

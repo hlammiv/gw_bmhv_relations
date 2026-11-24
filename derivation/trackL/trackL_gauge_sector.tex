@@ -1,0 +1,210 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref}
+\newcommand{\eps}{\epsilon}
+\newcommand{\tagP}{\textbf{[P]}}
+\newcommand{\tagS}{\textbf{[S]}}
+\newcommand{\tagC}{\textbf{[C]}}
+\newcommand{\pb}{\bar p}
+\newcommand{\ph}{\hat p}
+\sloppy
+\title{Track L8 (GG3): two-loop BMHV gauge-sector counterterms with fermions at general $\xi$: the gluon two-point function including its evanescent part, and the three-gluon vertex}
+\author{}\date{}
+\begin{document}\maketitle
+
+\noindent Tags: \tagP\ proved in the text, \tagS\ computed by \texttt{calc/trackL8/} (\texttt{run\_all.sh}; FORM~4.3.1 + Forcer, one thread, small buffers), \tagC\ argued or conjectured. \emph{Code status.} All numbers come from one generator, \texttt{calc/trackL8/gen.py} (the Track L7 generator extended to external gluons). Where a number agrees with an earlier independent code or with the literature, Sec.~\ref{sec:val} says so. \emph{After referee (refL8, \texttt{calc/refL8/}, an independent code sharing only FORM and Forcer):} every $C_2S_2$ entry of this note (the $GG$ functions at $\ph=0$ and to $O(\ph^2)$, including the $\bar G\hat\Box\bar G$ pole and finite part; the $GGG$ poles, $\Delta_{GGG}$ and $n_3$ in both conventions; the NDR $Z$-factor identity) is confirmed at general $\xi$ by two codes. Every $C_AS_2$ entry at $\xi\ne1$ (the five evanescent $GG$ poles, the $GGG$ poles, $\Delta_{GGG}$ and $n_3$) is SINGLE-CODE, checked against KS and L at $\xi=1$ only.
+
+\paragraph{Model and conventions.} As in \texttt{trackL\_twoloop\_conv.tex} and \texttt{trackL\_phat.tex}: right-handed fermions in one irreducible anomaly-free representation ($d_R^{abc}=0$), coupling $\bar\psi\bar\gamma^\mu T^aP_R\psi G^a_\mu$, $d$-dimensional Yang--Mills, gluon propagator $-i[g-(1-\xi)kk/k^2]/k^2$, $a=g^2/16\pi^2$, $L=\ln(-p^2/\mu^2)$, $\overline{\rm MS}$. The one-loop counterterms are BM's (2004.14398), with the kinetic term carrying $P_R$ as in KS (2504.06080) and L (2610.38618):
+\begin{itemize}
+\item singular: $-\frac{2}{3\eps}S_2\bar S_{\rm YM}$ (quadratic, cubic and quartic parts, all barred), the evanescent $\frac{S_2}{3\eps}\bar G\hat\partial^2\bar G$, and the pure-gauge $d$-dimensional counterterms;
+\item finite: $\frac{S_2}6(5S_{GG}+S_{GGG}-\int G\partial^2G)$, the quartic $\frac{g^2}{12}{\rm Tr}_R[T^aT^bT^cT^d]\,\bar G^a\!\cdot\!\bar G^b\,\bar G^c\!\cdot\!\bar G^d$, $\frac{5+\xi}6C_2\bar S_{\bar\psi\psi}$, and $-\frac\xi4C_AS_{\bar Rc\psi}$.
+\end{itemize}
+``Two loops'' means the two-loop graphs plus the one-loop graphs with one one-loop counterterm, so the poles shown are minus the two-loop singular counterterms. Colour units are $C_2S_2$ and $C_AS_2$. All functions are ratios to the tree. KS's ``$\sum S_2$'' with $C_A=2$ corresponds to $\frac12C_AS_2$ here.
+
+\section{Results in brief}
+\begin{enumerate}
+\item \textbf{Two-loop evanescent singular counterterms of $GG$ at general $\xi$ \tagS\ (new for $\xi\ne1$).} The BMHV gluon two-point function at $p=\pb+\ph$, to $O(\ph^2)$, in the seven local structures. The $C_2S_2$ part has one evanescent pole, in $\bar G\hat\Box\bar G$: $\frac{\xi}{6\eps^2}+\frac{26\xi-43}{72\eps}$. At two loops the four structures with a hatted external index vanish identically in $C_2S_2$ (\tagP, Sec.~\ref{sec:ggev}). The $C_AS_2$ part has all five evanescent structures, Table~\ref{tab:ev}. At $\xi=1$ all ten $S_2$ evanescent entries of KS's (4.2) are reproduced (the six non-zero ones and the four $C_2S_2$ zeros), as are the four-dimensional ones. All poles are local; the non-local $O(\ph^2)$ probes are pole-free.
+\item \textbf{The finite symmetry-restoring $GG$ counterterm is purely four-dimensional \tagC\tagS.} It is $N_{\rm fin}=\frac{17+5\xi}{48}C_2S_2-\frac{73+67\xi}{1080}C_AS_2$, as in E10, now from a further independent assembly. Its Lagrangian is $a^2\frac{N_{\rm fin}}2\bar G\bar\partial\bar\partial\bar G$ (longitudinal form) or $a^2\frac{N_{\rm fin}}2\bar G\bar\Box\bar G$ (KS form). The finite $O(\ph^2)$ parts are non-local evanescent functions. They need no counterterm, because the Slavnov--Taylor identity is imposed in ${\rm LIM}_{d\to4}$. The $S_2^2$ colour has no two-loop diagram; its only content is the exponential-form artefact $-\frac{25}{72}$.
+\item \textbf{Three-gluon vertex at $(p,-p,0)$, general $\xi$ \tagS\ (new for $\xi\ne1$).} The two-loop $S_2$ poles are local and of tree form: $\frac{\xi+1}{6\eps}C_2S_2$ and $\big(-\frac{2\xi+3}{4\eps^2}+\frac{18\xi^2-87\xi+136}{288\eps}\big)C_AS_2$, which equal KS and L at $\xi=1$. After the one-loop conversion the BMHV$-$NDR remainder is a constant times the tree in all three tensor structures, $\Delta_{GGG}=\frac{99-53\xi}{144}C_2S_2+\frac{673+9282\xi-900\xi^2}{17280}C_AS_2$. The finite non-invariant counterterm $a^2n_3\times$(barred tree cubic term) is
+\[
+n_3^{\rm long}=-\frac{2\xi+13}{108}C_2S_2+\frac{5392-1327\xi}{17280}C_AS_2,\qquad
+n_3^{\rm KS}=\frac{37\xi+101}{432}C_2S_2+\frac{4224-2399\xi}{17280}C_AS_2,
+\]
+for a purely longitudinal resp.\ KS-type ($\bar G\bar\Box\bar G$) $GG$ counterterm. At $\xi=1$: $n_3^{\rm KS}=\frac{23}{72}C_2S_2+\frac{365}{3456}C_AS_2$ is \emph{exactly} KS's (4.19), and $n_3^{\rm long}=-\frac5{36}C_2S_2+\frac{271}{1152}C_AS_2$ is minus L's transverse $GG$ term (L has no cubic counterterm). $n_3$ is linear in $\xi$ and does not change under $\lambda(\xi)\bar F^2$ (E13).
+\item \textbf{Slavnov--Taylor identity linking $GG$, $GGG$ and the ghost sector \tagS\tagC.} $n_3$ follows from $z_g+\frac12z_G$ (ghost vertex and ghost self-energy, E12), $z_G$ and $N_{\rm fin}$ ($GG$) and $\Delta_{GGG}$. Its agreement with KS's $\Delta$-insertion result at $\xi=1$, in both colours, is the cross-sector test of the Slavnov--Taylor identity at this order. In the $C_2S_2$ colour the identity is also tested directly at general $\xi$: there the ghost functions have no two-loop part, so the identity for $p_\mu\Gamma^{\mu\nu\rho}(p,-p,0)$ is linear, $F_{B_2}=T$ and $2F_A-F_{B_1}+F_C=T+N$. It holds exactly in NDR, and in BMHV it gives $n_3[C_2S_2]$ without E12 or the conversion formula (Sec.~\ref{sec:st}). For $C_AS_2$ at $\xi\ne1$ the tests are only structural (locality and the single tree structure of the $GGG$ remainder, transversality of $\Delta_T$, the NDR identity $Z_1/Z_3=\tilde Z_1/\tilde Z_3$), and $n_3[C_AS_2]$ is a fit.
+\item \textbf{$GGGG$: cost estimate only, not attempted.} About 150--250 two-loop graphs, a ${\rm Tr}_R[T^4]$ colour basis beyond $C_2,C_A,S_2$, and IR divergences at $(p,-p,0,0)$. Estimated at about 20\,h single-thread plus new code, so not attempted. It is argued (\tagC) that the two-loop $GGGG$ counterterms are not needed for a three-loop $\beta$ extracted from two-point functions and $\bar cGc$ or $\bar\psi G\psi$. Still missing for J5: the $GGG$ evanescent ($C_AS_2$) and ghost-vertex evanescent counterterms at $\xi\ne1$.
+\end{enumerate}
+
+\section{Method}\label{sec:method}
+\paragraph{Generator \tagS.} \texttt{calc/trackL8/gen.py} is \texttt{calc/trackL7/gen.py} (brute-force Wick contractions, isomorphism classes, routing on one kite family, explicit SU($N$) colour fitted over $N=2..5$, FORM/Forcer) with these extensions:
+\begin{itemize}
+\item External gluons: $GG$ with $G(p)G(-p)$, and $GGG$ at $(p,-p,0)$. The colour mode $X^{abc}=c\,f^{abc}$ is extracted by contracting with $f^{abc}/(C_AN_A)$; this also removes any $d^{abc}$ part of a single triangle orientation.
+\item Class \texttt{Q}, which holds every two-loop $S_2$ contribution to a purely gluonic function. It contains (i) graphs with exactly one closed fermion loop; (ii) one-loop fermion loops carrying one fermion counterterm (kinetic $F_k$, including BM's finite $\frac{5+\xi}6C_2$ in BMHV; vertex $F_v$, including its $C_A$ part); (iii) one-loop Yang--Mills graphs with one $S_2$ gluon counterterm (quadratic, cubic, quartic singular, and BM's finite quartic, the last with an explicit ${\rm Tr}_R$ colour factor). No ghost line can accompany a fermion loop at two loops.
+\item $\ph$ expansion to $O(\eta^2)$, $\eta=\ph^2/p^2$. This uses $\sqrt{\eta(1-\eta)}\to\lambda-\lambda^3/2$ ($\lambda=\sqrt\eta$) and the fourth isotropic moments $E[t_it_jt_kt_l|h]=(h_{ij}h_{kl}+h_{ik}h_{jl}+h_{il}h_{jk})/(m(m+2))$, $m=d-4$, added to the L7 construction. The $O(\eta^2)$ terms are needed only for the $\hat G\hat\partial\hat\partial\hat G$ structure (see below).
+\end{itemize}
+Graph counts (\texttt{count.out}; \texttt{check\_routing.py}: 94 graphs, rank and cycle tests pass): $GG$ 1 / 7 / 8 (one loop / two loops / one loop with counterterm); $GGG$ 2 / 36 / 30; pure Yang--Mills one loop $GG$ 2, $GGG$ 6. Run time: about 1\,min for $GG$, NDR $GGG$ 3\,min, BMHV $GGG$ 12.5\,min; memory $<200$\,MB.
+
+\paragraph{Gluon two-point decomposition.} With $X^{\mu\nu}=i\Pi^{\mu\nu}$ the sum of diagrams,
+\[
+\Pi^{\mu\nu}=-(a_1\pb^2+a_3\ph^2)\bar g-(a_4\pb^2+a_5\ph^2)\hat g+a_2\,\pb\pb+a_6\,\ph\ph+a_7(\pb\ph+\ph\pb)+(\text{non-local }O(\ph^4/p^2,\ \ph^2\pb\pb/p^2)),
+\]
+with $a_1=T$ and $a_2=T+N$ in the notation of Track L ($\Pi=T(-p^2\bar g+\pb\pb)+N\pb\pb$ at $\ph=0$). The coefficients come from six projections ($\bar g$, $\hat g$, $\pb\pb$, $\ph\ph$, $\pb\ph$, $\ph\pb$). Write $\Pi^{\mu\nu}=\sum c_s(\eta)\,t_s^{\mu\nu}$. The $\hat g$ and $\ph\ph$ coefficients follow from $c_{\hat g}=(P_{\hat g}-P_{\ph\ph}/\ph^2)/(d-5)$ and $\ph^2c_{\ph\ph}=P_{\ph\ph}/\ph^2-c_{\hat g}$, so no division by $\eps$ occurs. $a_6$ needs $P_{\ph\ph}$ to $O(\eta^2)$. Then
+\begin{itemize}
+\item $a_1=c^{(0)}_{\bar g}$ and $a_3=c^{(0)}_{\bar g}+c^{(1)}_{\bar g}$ (from $p^2=\pb^2+\ph^2$), and likewise $a_4$, $a_5$ from $c_{\hat g}$;
+\item $a_2=c^{(0)}_{\pb\pb}$, $a_6=c^{(0)}_{\ph\ph}$, $a_7=c^{(0)}_{\pb\ph}$;
+\item the non-local probes $c^{(1)}_{\pb\pb}$ and $c^{(2)}_{\bar g}$ must be pole-free.
+\end{itemize}
+\emph{KS dictionary.} Write KS's monomials $M_j$ with $L_{\rm sct}=-a^2\,Y_jM_j$: $\bar G\bar\Box\bar G$, $\bar G\bar\partial\bar\partial\bar G$, $\bar G\hat\Box\bar G$, $\hat G\bar\Box\hat G$, $\hat G\hat\Box\hat G$, $\hat G\hat\partial\hat\partial\hat G$, $\bar G\bar\partial\hat\partial\hat G$. From the Feynman rules, the poles of the function are $(a_1,\dots,a_7)=(2Y_1,-2Y_2,2Y_3,2Y_4,2Y_5,-2Y_6,-Y_7)$ per colour unit. For the $C_AS_2$ entries KS's printed $S_2$ coefficient is $C_A=2$ times this $Y$. Check: $a_1(\xi=1)=-\frac5{6\eps^2}+\frac{23}{18\eps}$ and $a_2-a_1=\frac{17}{36\eps}$ are KS's transverse and $\bar G\bar\partial\bar\partial\bar G$ entries, as found in Track L.
+
+\paragraph{Three-gluon decomposition.} $X^{\mu\nu\rho}f^{abc}$ at $(p,-p,0)$ is written as $A\,g^{\mu\nu}p^\rho+B_1g^{\mu\rho}p^\nu+B_2g^{\nu\rho}p^\mu+C\,p^\mu p^\nu p^\rho/p^2$, with four projections. In BMHV the external indices are barred and $\ph=0$; in NDR they are $d$-dimensional. The tree (Peskin) has $A=2$, $B_{1,2}=-1$, $C=0$, and the ratios are $F_A=A/2$, $F_{B_i}=-B_i$, $F_C=C$. In four dimensions there is exactly one local $f$-type cubic operator with one derivative, $f^{abc}\partial_\mu G^a_\nu G^{b\mu}G^{c\nu}$: the other contraction $f^{abc}\partial\!\cdot\!G^a\,G^b\!\cdot\!G^c$ vanishes by antisymmetry. So a local remainder must satisfy $F_A=F_{B_1}=F_{B_2}$ and $F_C=0$ \tagP. This is a real test, since $C\neq0$ and $F_A\neq F_B$ hold for the full NDR function. KS's monomial $(\partial\tilde GG)G=\epsilon^{abc}(\partial^\mu G^{a\nu})G^{b\nu}G^{c\mu}$ is exactly the tree cubic term divided by $g$. Hence $L_{\rm ct}=-a^2g\,Y(\partial\tilde GG)G$ shifts $F$ by $-Y$, and the function pole equals $+Y$.
+
+\paragraph{Conversion (Track L3 conventions).} $\Delta_F=[F_{\rm B}-F_{\rm N}-(2z_g^{(1)}+z_\xi^{(1)}\xi\partial_\xi+\ell_F^{(1)})F_{\rm N}^{(1)}]_{\rm fin}-\frac12(\ell^{(1)}_F)^2F_{\rm tree}$. Here $z_g^{(1)}=-\frac5{12}S_2$, $z_\xi^{(1)}=z_G^{(1)}=\frac56S_2$, and $\ell^{(1)}=z_G^{(1)}$ ($GG_T$) or $z_g^{(1)}+\frac32z_G^{(1)}$ ($GGG$); both equal $\frac56S_2$, so $2z_g^{(1)}+\ell^{(1)}=0$. The only composition term is $\frac56S_2\,\xi\partial_\xi F_{\rm N}^{(1)}$, with $F^{(1)}_{\rm N}$ the full renormalized one-loop NDR function (pure Yang--Mills part included). BMHV with all finite counterterms is NDR followed by the conversion iff $\Delta_{GG_T}=z_G^{(2)}$, $\Delta_{GG_L}+n_{GG}=0$ and $\Delta_{GGG}+n_3=z_g^{(2)}+\frac32z_G^{(2)}$. Here $n_{GG}$ and $n_3$ are the non-invariant finite two-loop counterterms (Lagrangian $a^2n_3\times$ barred tree cubic term).
+
+\section{Validation}\label{sec:val}
+All of the following pass in \texttt{analysis.out} (65 checks).
+\begin{enumerate}
+\item \emph{One loop.}
+\begin{itemize}
+\item NDR $GG$ is transverse in all colours.
+\item BMHV $+$ BM's finite term $-$ NDR gives $T=\frac56S_2=z_G^{(1)}$ and $N=0$ (the loop alone has $N=-\frac13S_2$, as in Track L).
+\item The fermion bubble has one evanescent pole, $\frac{S_2}{3\eps}$ in $\bar g\ph^2$, which BM's $\frac{S_2}{3\eps}\bar G\hat\partial^2\bar G$ cancels.
+\item Pure Yang--Mills in BMHV is $O(d)$ covariant ($a_3=a_4=a_5=a_1$, $a_6=a_7=a_2$).
+\item $GGG$: BMHV $+$ BM's $\frac16S_2$ $-$ NDR $=\frac56S_2\times$tree in $F_A$, $F_{B_1}$, $F_{B_2}$, and $0$ in $F_C$. This is E9 at $(p,-p,0)$.
+\end{itemize}
+\item \emph{Two-loop $GG$ at $\ph=0$, against earlier independent codes.}
+\begin{itemize}
+\item NDR is transverse ($N=0$) at all $\xi$, including poles and $L$. The NDR $C_2S_2$ transverse part is $\frac1\eps-2L+\frac{55}6-8\zeta_3$.
+\item BMHV $C_AS_2$: the full $T$ and $N$ (poles, $L^2$, $L$, $\zeta_3$, symbolic $\xi$) are identical to \texttt{calc/trackL2/twoloop.out}, which uses a different engine (Python tensor reduction, no FORM).
+\item The remainders $\Delta_T[C_AS_2]=\frac{747+337\xi-30\xi^2}{864}$, $\Delta_T[C_2S_2]=\frac{245-167\xi}{432}$ and $N_{\rm fin}$ equal E10/E12, which are two-code in trackL2/3 and refL2b/refL3; refL5 and Track H give $C_2S_2$.
+\item The poles equal KS at $\xi=1$, and the $C_2S_2$ transverse pole is $\frac{2(2+\xi)}{9\eps}$ (E13).
+\end{itemize}
+So the $\ph=0$ part of the $GG$ assembly, and with it the fermion-loop and counterterm machinery shared with $GGG$, is validated by independent codes.
+\item \emph{Two-loop $GG$ at $\ph\ne0$.}
+\begin{itemize}
+\item The machinery identities $P^{(0)}_{\hat g}=(d-4)\,c^{(0)}_{\hat g}$ (to $O(\eps)$) and $c_{\pb\ph}=c_{\ph\pb}$ hold.
+\item The non-local probes are pole-free.
+\item All ten $S_2$ evanescent entries of KS's divergent $GG$ counterterm at $\xi=1$ are reproduced. These are the six non-zero ones, $\bar G\hat\Box\bar G$ ($C_2S_2$ and $C_AS_2$), $\hat G\bar\Box\hat G$, $\hat G\hat\Box\hat G$, $\hat G\hat\partial\hat\partial\hat G$ and $\bar G\bar\partial\hat\partial\hat G$ ($C_AS_2$), and the zero $C_2S_2$ entries of the last four.
+\end{itemize}
+This is the first test of the $O(\eta^2)$ hat-moment extension. It is a literature test at one value of $\xi$, not a second code. For $C_2S_2$ the referee's code (refL8, which reduces the loop momenta by a different projection, with Monte-Carlo-checked moments) reproduces the $\bar G\hat\Box\bar G$ pole and finite part and the four zeros at general $\xi$. The $C_AS_2$ entries at $\xi\ne1$ have no second code.
+\item \emph{Direct Slavnov--Taylor test in $C_2S_2$} (Sec.~\ref{sec:st}, \texttt{analysis.out} section (f); suggested by the referee and found independently in refL8). NDR satisfies $F_{B_2}=T$ and $2F_A-F_{B_1}+F_C=T+N$ exactly. In BMHV, $[T-F_{B_2}]_{\rm fin}=-\frac{2\xi+13}{108}=n_3^{\rm long}$ and $[T+N-(2F_A-F_{B_1}+F_C)]_{\rm fin}=\frac{37\xi+101}{432}=n_3^{\rm KS}$.
+\item \emph{Forcer depth.} The two-loop $GG$ BMHV projections (including the $\lambda^4$ parts) computed with Forcer's \texttt{msbarexpand=5} agree with the default depth 4 through $\eps^2$ in all six projections (\texttt{msbar\_check.out}, 30 coefficients). The decomposition never divides by $\eps$.
+\end{enumerate}
+
+\section{Gluon two-point function at $\ph\neq0$: evanescent singular counterterms}\label{sec:ggev}
+\paragraph{Structure \tagP.} An external gluon attached to the fermion loop carries the barred index of $\bar\gamma^\mu$. The only other places an external gluon can attach in a two-loop $S_2$ graph are Yang--Mills vertices. At two loops these occur only in $C_AS_2$ graphs: the abelian-type $C_2S_2$ graphs have both external gluons on the fermion loop. Hence the $C_2S_2$ part has $c_{\hat g}=c_{\ph\ph}=c_{\pb\ph}=0$ identically, so $a_4=a_5=a_6=a_7=0$, while $\bar g$ and $\pb\pb$ can still depend on $\ph$ through the loop momenta and denominators.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lll}\toprule
+structure (KS monomial) & colour & two-loop BMHV pole of $a_j$ ($=-$singular counterterm), general $\xi$\\\midrule
+$a_1$: $\bar g\pb^2$ (transverse) & $C_2S_2$ & $\frac{2(2+\xi)}{9\eps}$\\
+ & $C_AS_2$ & $-\frac{2\xi+3}{6\eps^2}+\frac{3\xi^2-\xi+90}{72\eps}$\\
+$a_2-a_1$: $\pb\pb$ (non-transverse $N$) & $C_2S_2$ & $0$\\
+ & $C_AS_2$ & $\frac{4\xi+13}{36\eps}$\\
+$a_3$: $\bar G\hat\Box\bar G$ ($\bar g\ph^2$) & $C_2S_2$ & $\frac{\xi}{6\eps^2}+\frac{26\xi-43}{72\eps}$\\
+ & $C_AS_2$ & $-\frac{31\xi+95}{144\eps^2}+\frac{360\xi^2-3787\xi+4717}{8640\eps}$\\
+$a_4$: $\hat G\bar\Box\hat G$ ($\hat g\pb^2$) & $C_AS_2$ & $-\frac{4\xi^2-9\xi+109}{144\eps^2}+\frac{620\xi^2+549\xi+15311}{8640\eps}$\\
+$a_5$: $\hat G\hat\Box\hat G$ ($\hat g\ph^2$) & $C_AS_2$ & $-\frac{\xi^2-2\xi-10}{36\eps^2}+\frac{155\xi^2+218\xi-1958}{2160\eps}$\\
+$a_6$: $\hat G\hat\partial\hat\partial\hat G$ ($\ph\ph$) & $C_AS_2$ & $-\frac{(\xi-5)(\xi+2)}{36\eps^2}+\frac{155\xi^2+159\xi-1874}{2160\eps}$\\
+$a_7$: $\bar G\bar\partial\hat\partial\hat G$ ($\pb\ph+\ph\pb$) & $C_AS_2$ & $-\frac{\xi^2+44}{72\eps^2}+\frac{49\xi^2-99\xi+1163}{864\eps}$\\\bottomrule
+\end{tabular}
+\caption{Two-loop BMHV gluon two-point poles at general $\xi$ (\texttt{analysis.out}, section (c)); $a_{4..7}[C_2S_2]\equiv0$. Counterterm coefficients in KS's normalisation, $L_{\rm sct}=-a^2Y_jM_j$ per colour unit: $Y_j=\frac12a_j$ ($j=1,3,4,5$), $Y_2=-\frac12a_2$, $Y_6=-\frac12a_6$, $Y_7=-a_7$; KS's printed $\sum S_2$ coefficients are $2Y_j$ for the $C_AS_2$ rows. At $\xi=1$: $C_AS_2$ (KS units) $\bar G\hat\Box\bar G$ $-\frac7{8\eps^2}+\frac{43}{288\eps}$, $\hat G\bar\Box\hat G$ $-\frac{13}{18\eps^2}+\frac{103}{54\eps}$, $\hat G\hat\Box\hat G$ $\frac{11}{36\eps^2}-\frac{317}{432\eps}$, $\hat G\hat\partial\hat\partial\hat G$ $-\frac1{3\eps^2}+\frac{13}{18\eps}$, $\bar G\bar\partial\hat\partial\hat G$ $\frac5{4\eps^2}-\frac{371}{144\eps}$; $C_2S_2$ $\bar G\hat\Box\bar G$ $\frac1{12\eps^2}-\frac{17}{144\eps}$; all equal KS (4.2).}\label{tab:ev}
+\end{table}
+None of the poles contains $L$. The $C_AS_2$ evanescent poles are not $O(d)$ covariant. For example, at $\xi=1$ the $\hat g\ph^2$ and $\hat g\pb^2$ entries differ, whereas a covariant $(G\Box G-G\partial\partial G)$ would give equal entries. KS's ``purely barred plus separate hatted'' form is therefore required at every $\xi$; it is not special to $\xi=1$, unlike the ghost (E20). The Landau-gauge values follow by $\xi\to0$, for example $a_3[C_2S_2]=-\frac{43}{72\eps}$.
+
+\paragraph{Finite parts \tagS.} The finite $O(\ph^2)$ coefficients ($a_3,\dots,a_7$ at $\eps^0$) are printed in \texttt{analysis.out}. For example, $a_3[C_2S_2]=-\frac{\xi}6L^2-\frac{12\xi-13}{36}L+\frac{81188\xi-57024\xi\zeta_3+8640\zeta_3-17635}{30240}$ (sign corrected after referee; refL8 agrees). They multiply evanescent structures, vanish in ${\rm LIM}_{d\to4}$, and are not removed (KS likewise state that their finite counterterms are purely four-dimensional). At three loops they enter only as parts of subgraphs, which a three-loop BMHV computation regenerates by itself. An optional finite evanescent counterterm would be a change of scheme.
+
+\paragraph{Four-dimensional part.} The finite non-invariant $GG$ counterterm is fixed by $N_{\rm fin}$ (item 2 of Sec.~1). The transverse remainder $\Delta_T$ is a symmetric conversion ($z_G^{(2)}$ in the longitudinal convention) and needs no counterterm.
+
+\section{Three-gluon vertex at $(p,-p,0)$}\label{sec:ggg}
+\paragraph{Poles \tagS.} The two-loop BMHV function (with BM's one-loop counterterms) has poles only in the tree structure ($F_A=F_{B_1}=F_{B_2}$, $F_C$ pole-free, no $L$):
+\[
+C_2S_2:\ \frac{\xi+1}{6\eps},\qquad
+C_AS_2:\ -\frac{2\xi+3}{4\eps^2}+\frac{18\xi^2-87\xi+136}{288\eps}.
+\]
+At $\xi=1$ these are KS's $\frac1{3\eps}\sum C_2S_2$ and $(-\frac5{2\eps^2}+\frac{67}{144\eps})\sum S_2$ at $C_A=2$, and L's Eq.~(\texttt{eqn:two\_GGG}). In NDR the $S_2$ poles are $\frac1\eps$ ($C_2S_2$) and $-\frac{2\xi+3}{4\eps^2}+\frac{25}{24\eps}$ ($C_AS_2$). They satisfy $Z_1Z_3^{-1}=\tilde Z_1\tilde Z_3^{-1}$ at two loops in both colours, with $Z_3$ from the $GG$ run, $\tilde Z_3$ from the ghost run (\texttt{G N S}), and $\tilde Z_1^{(2)}[S_2]=0$ from Track L3 \tagS. The $C_2S_2$ NDR pole equals that of $GG_T$ ($Z_1=Z_3$ in this colour). The four-dimensional pole structure $\bar V$ means that no non-$\bar V$ four-dimensional singular counterterm arises. The evanescent singular $GGG$ counterterms (KS: $(\bar\partial\tilde{\hat G})\hat G\bar G$, $(\hat\partial\tilde{\bar G})\bar G\hat G$, $(\hat\partial\tilde{\hat G})\hat G\hat G$) were not computed; see Sec.~\ref{sec:open}.
+
+\paragraph{Remainder and locality \tagS.} With the composition term $\frac56S_2\,\xi\partial_\xi F^{(1)}_{\rm N}$,
+\[
+\Delta_{GGG}[C_2S_2]=\frac{99-53\xi}{144},\qquad \Delta_{GGG}[C_AS_2]=\frac{673+9282\xi-900\xi^2}{17280},
+\]
+in $F_A$, $F_{B_1}$ and $F_{B_2}$ alike, with $F_C$ remainder $0$. There is no $L$, $L^2$, $\zeta_3$ or $\pi^2$, although the NDR one-loop function has $F_A\ne F_B$ and $F_C=\frac{3\xi^2+18\xi-37}{12}C_A+\frac43S_2$. So the BMHV$-$NDR difference, after the one-loop conversion, is the single local operator allowed in four dimensions. The $S_2^2$ remainder is the artefact $-\frac{25}{72}$, as for $GG_T$.
+
+\paragraph{Finite non-invariant counterterm \tagS\tagC.} The two-loop condition $\Delta_{GGG}+n_3=z_g^{(2)}+\frac32z_G^{(2)}=(z_g+\frac12z_G)^{(2)}+z_G^{(2)}$ uses the ghost-sector combination $z_g+\frac12z_G=\Delta_{\bar cGc}-\Delta_{\bar cc}=-\frac{60\xi^2-243\xi+1775}{3456}C_AS_2$ (E12, convention independent, two-code; zero in $C_2S_2$). In the \emph{longitudinal convention}, where the non-invariant $GG$ counterterm is the pure $\bar G\bar\partial\bar\partial\bar G$ term and $z_G^{(2)}=\Delta_T$:
+\[
+n_3^{\rm long}=-\frac{2\xi+13}{108}\,C_2S_2+\frac{5392-1327\xi}{17280}\,C_AS_2 .
+\]
+Adding any symmetric $\lambda(\xi)\bar F^2$ leaves $n_3^{\rm long}$ unchanged: it shifts $\Delta_T$ and $\Delta_{GGG}$ by the same $\lambda$, and leaves $z_g+\frac12z_G$ unchanged. Including E13's $\lambda(\xi)$ for the gauge-parameter identity therefore does not affect it. $n_3^{\rm long}$ is minus the transverse part of the $GG$ finite counterterm in any basis without a cubic term (L's basis). The $\xi^2$ terms cancel between $\Delta_{GGG}$ and $(z_g+\frac12z_G)+z_G$, so $n_3$ is linear in $\xi$. In a basis whose $GG$ finite counterterm is $c\,\bar G\bar\Box\bar G$ (KS), with transverse part $T_{\rm ct}=2c=N_{\rm fin}$, $n_3=n_3^{\rm long}+T_{\rm ct}$:
+\[
+n_3^{\rm KS}=\frac{37\xi+101}{432}\,C_2S_2+\frac{4224-2399\xi}{17280}\,C_AS_2 .
+\]
+\emph{Test against KS and L at $\xi=1$ (passes):}
+\begin{itemize}
+\item $n_3^{\rm KS}(1)=\frac{23}{72}C_2S_2+\frac{365}{3456}C_AS_2$. In KS's Lagrangian $-a^2g\,Y(\bar\partial\tilde{\bar G}\bar G)\bar G$ this is $Y=-n_3$, i.e.\ KS (4.19) $-(\frac{23}{72}\sum C_2S_2+\frac{365}{1728}\sum S_2)$ at $C_A=2$.
+\item $n_3^{\rm long}(1)=-\frac5{36}C_2S_2+\frac{271}{1152}C_AS_2=-T^{\rm L}_{\rm ct}$, with L's transverse $GG$ term $T^{\rm L}_{\rm ct}=-\frac{271}{1152}C_AS_2+\frac5{36}C_2S_2$ and no cubic counterterm in L.
+\end{itemize}
+This test combines three independent sectors: the ghost vertex ($z_g$), the gluon self-energy ($z_G$, $N_{\rm fin}$) and the three-gluon vertex. It is the cross-sector content of the Slavnov--Taylor identity at this order, item 4 of Sec.~1. In $C_2S_2$, $\Delta_{GGG}$ and $n_3$ are two-code at general $\xi$ (refL8), and $n_3$ is also fixed directly by the linear Slavnov--Taylor identity (Sec.~\ref{sec:st}). In $C_AS_2$ at $\xi\ne1$, $\Delta_{GGG}$ and $n_3$ are SINGLE-CODE. $n_3[C_AS_2]$ is a fit that depends on E12 and on the conversion formula, and its only independent test is the $\xi=1$ literature value.
+
+KS-normalised general-$\xi$ coefficients (for use with KS's monomials; $\sum S_2$ means $\frac12C_AS_2$):
+\begin{itemize}
+\item $GG$: $Y_{\bar G\bar\Box\bar G}=-\frac{17+5\xi}{96}\sum C_2S_2+\frac{73+67\xi}{1080}\sum S_2$;
+\item $GGG$: $Y_{(\bar\partial\tilde{\bar G}\bar G)\bar G}=-\frac{37\xi+101}{432}\sum C_2S_2+\frac{2399\xi-4224}{8640}\sum S_2$.
+\end{itemize}
+Both reduce to KS at $\xi=1$.
+
+\section{Slavnov--Taylor identity: what is and is not tested \tagC\tagS}\label{sec:st}
+The conversion statement is: BMHV with all two-loop finite counterterms equals NDR followed by a symmetric conversion. Its two-loop content in the gauge sector is:
+\begin{enumerate}
+\item The $GG$ remainder is $z_G\times$(transverse tree) plus a longitudinal constant, which is removed by the non-invariant $n_{GG}=-N_{\rm fin}$. This is locality plus transversality of $\Delta_T$.
+\item The $GGG$ remainder is a constant times the tree, which is locality at $(p,-p,0)$.
+\item The cross-sector relation $n_3=(z_g+\frac12z_G)+z_G-\Delta_{GGG}$. By itself it is a fit: one function, one constant.
+\end{enumerate}
+The independent content is that this fitted $n_3$ is the one the Slavnov--Taylor identity requires, and only the comparison with KS's and L's $\Delta$-insertion results tests that. That comparison is possible at $\xi=1$ only, and it passes in both colours. At general $\xi$ the identity itself, as distinct from its local structure, is tested only through items 1 and 2 and through the NDR $Z_1/Z_3=\tilde Z_1/\tilde Z_3$ relation. A direct test at $\xi\ne1$ would need a second kinematic point for $GGG$ (for example $(0,p,-p)$ with the zero leg on an external index of the other pair), which would fix $n_3$ again. It was not done.
+
+\paragraph{Direct test in $C_2S_2$ \tagS.} In the $C_2S_2$ colour the identity can be tested without E12 and without the conversion formula. No ghost graph carries $C_2S_2$ at two loops, and no product of one-loop functions carries it either, because the one-loop functions have colours $S_2$ and $C_A$ only. So the contracted identity for $p_\mu\Gamma^{\mu\nu\rho}(p,-p,0)$ is linear in the two-loop functions: $F_{B_2}=T$ and $2F_A-F_{B_1}+F_C=T+N$ (ratio units). In NDR both relations hold exactly, including poles, $L$ and $\zeta_3$ at symbolic $\xi$. In BMHV with BM's one-loop counterterms,
+\[
+[T-F_{B_2}]_{\rm fin}=-\tfrac{2\xi+13}{108}=n_3^{\rm long}[C_2S_2],\qquad [T+N-(2F_A-F_{B_1}+F_C)]_{\rm fin}=\tfrac{37\xi+101}{432}=n_3^{\rm long}+N_{\rm fin}=n_3^{\rm KS}[C_2S_2],
+\]
+so the first component fixes $n_3$ directly, and the second holds with the same $n_3$ and the $GG$ counterterm $N_{\rm fin}$. This agrees with the value from the conversion formula. The test was found by the referee (refL8) and is reproduced in \texttt{analysis.out} section (f) from this note's own functions. For $C_AS_2$ the analogous test needs the one-loop ghost dressing functions (the ghost self-energy and the ghost--gluon function $H$ at this kinematics) in the non-linear identity, and the two-loop ghost functions. It was not done, so $n_3[C_AS_2]$ at $\xi\ne1$ remains a fit, tested only at $\xi=1$.
+
+\section{$GGGG$ and what is still missing for J5}\label{sec:open}
+\paragraph{$GGGG$: cost estimate \tagC.}
+\begin{itemize}
+\item \emph{Graph count.} One loop: 6 fermion boxes. Two loops: the brute-force census was stopped after the contents without six fermion vertices (21 graphs so far, \texttt{count4.out}). Scaling from $GG$ (7 two-loop graphs, 8 counterterm graphs) to $GGG$ (36, 30) suggests about 150--250 two-loop and about 100 counterterm graphs.
+\item \emph{Colour.} A fermion loop with four gluons gives ${\rm Tr}_R[T^aT^bT^cT^d]$, which contains $d_R^{abcd}$ and is not reducible to $C_2,C_A,S_2$. The colour fit of \texttt{gen.py} assumes that basis and would have to be replaced by projections onto the trace tensors (L uses $\mathcal Q$, $\mathcal D$, $T$).
+\item \emph{Lorentz structure.} At $(p,-p,0,0)$ there are about 10 tensor structures, times several colour projections, so about 40 projections per graph, against 4 for $GGG$.
+\item \emph{Kinematics.} Two zero-momentum gluons on one internal gluon line give $\Delta V\Delta V\Delta\sim k^{-4}$, an IR divergence that spoils the massless Green-function comparison. Either IR rearrangement with an auxiliary mass and two-loop mass counterterms (KS's method), or a kinematics with three independent scales outside Forcer's family, would be needed.
+\item \emph{Total.} The BMHV $GGG$ run took 12.5\,min. That gives roughly $10^2\times$ that, about 20\,h single-thread, plus new colour and IR code. Not cheap, so not attempted.
+\end{itemize}
+\paragraph{Does J5 need $GGGG$? \tagC} For a three-loop BMHV $\beta$ extracted from $GG$, $\bar cc$ and $\bar cGc$ (or $\bar\psi\psi$, $\bar\psi G\psi$), the two-loop $GGGG$ counterterm enters only through one-loop graphs containing a four-gluon vertex. In the massless two-point functions these are scaleless tadpoles, and the one-loop $\bar cGc$ and $\bar\psi G\psi$ graphs have no four-gluon vertex. So the finite and evanescent $GGGG$ counterterms are \emph{not} needed for that route (argued, not checked by a three-loop calculation). They are needed for a three-loop $GGG$ or $GGGG$.
+\paragraph{Still missing for the non-abelian $\xi(\xi+3)C_A$ term of J5.} Available now at general $\xi$:
+\begin{itemize}
+\item four-dimensional finite counterterms: $GG$ ($N_{\rm fin}$), $GGG$ ($n_3$), the fermion and ghost sectors (E11, E14);
+\item evanescent singular counterterms: $GG$ (this note), ghost two-point (E20, $\propto\xi^2-1$), none in the fermion sector (E20).
+\end{itemize}
+Missing at $\xi\ne1$:
+\begin{itemize}
+\item the evanescent singular counterterms of $GGG$ ($C_AS_2$ only; the $C_2S_2$ ones vanish \tagP\ by the barred-index argument of Sec.~\ref{sec:ggev});
+\item the evanescent singular counterterms of the ghost--gluon and $\rho$ vertices ($(\hat\partial\bar c)\hat Gc$, $\hat\rho\hat Gc$; KS: $\frac1{9\eps}\sum S_2$ at $\xi=1$);
+\item the three-loop calculation itself.
+\end{itemize}
+The $GGG$ evanescent part would need $\ph\neq0$ at $(p,-p,0)$ with about 20 rank-3 structures and $O(\eta^2)$ projections. That is roughly 5--10 times the present BMHV $GGG$ run, i.e.\ 1--2\,h. It is feasible with this code but was not run.
+
+\section{Weak points}
+\begin{enumerate}
+\item Code status. The $\ph=0$ $GG$ results agree with independent codes (trackL2 engine, full functions; E10/E12 two-code; refL8). All $C_2S_2$ results at general $\xi$ are confirmed by refL8. The $C_AS_2$ results at $\xi\ne1$ (the $\ph\ne0$ $GG$ poles, the $GGG$ poles, $\Delta_{GGG}$ and $n_3$) are single-code, with literature tests at $\xi=1$ only (all ten KS evanescent $GG$ entries; KS/L $GGG$ poles and finite counterterm).
+\item The $O(\eta^2)$ extension (fourth isotropic moments, $\lambda-\lambda^3/2$) is new. Its tests are the internal consistency $P^{(0)}_{\hat g}=(d-4)c^{(0)}_{\hat g}$, the vanishing of the non-local probes, and KS's $\hat G\hat\partial\hat\partial\hat G$ entry at $\xi=1$, the only one that needs $O(\eta^2)$. No Monte-Carlo check of the fourth moments was made, unlike L7's second moments.
+\item $GGG$ at one kinematic point. The locality test fixes the structure. In $C_2S_2$ the value of $n_3$ is checked by the linear Slavnov--Taylor identity; in $C_AS_2$ at $\xi\ne1$ it is a fit from one function, see Sec.~\ref{sec:st}.
+\item The ghost-sector input $z_g+\frac12z_G$ (E12) and $\tilde Z_1^{(2)}[S_2]=0$ (L3) are taken from earlier two-code work, not recomputed here.
+\item Single irreducible anomaly-free representation; $\gamma_5$-odd parts of the fermion loops dropped (exact for $GG$, and for $GGG$ by the $f^{abc}$ projection).
+\item All values assume BM's one-loop finite counterterms (the finite fermion term $\frac{5+\xi}6C_2$, including its sign, is re-derived independently in refL8 from its own one-loop self-energy and vertex), including the transverse $\frac56S_2$ $GG$ term, $\frac16S_2$ on $GGG$, the ${\rm Tr}_R[T^4]$ quartic term and the $P_R$ kinetic term (as KS and L). Other symmetric one-loop choices (for example SW's, without the transverse term) shift $z_G$, $\Delta_T$ and $\Delta_{GGG}$. They may also shift $n_3$, because BM's $\frac56S_{GG}+\frac16S_{GGG}$ is not a multiple of $\bar F^2$. This was not checked.
+\end{enumerate}
+
+\paragraph{Files.} \texttt{calc/trackL8/}:
+\begin{itemize}
+\item code: \texttt{gen.py}, \texttt{run.py}, \texttt{run\_all.sh} (steps \texttt{census}, \texttt{runs}, \texttt{analysis}, \texttt{msbar}), \texttt{analysis.py}, \texttt{count.py}, \texttt{check\_routing.py}, \texttt{msbar\_check.py}, \texttt{count4.py} (incomplete $GGGG$ census), \texttt{hatmom.h}, \texttt{hatmom.py} (copies from L7);
+\item outputs: \texttt{analysis.out} (all checks), \texttt{run\_*.out}, \texttt{res\_*.pkl}, \texttt{gg\_eta0.pkl}, \texttt{gg\_evan.pkl}, \texttt{ggg.pkl}, \texttt{count.out}, \texttt{check\_routing.out}, \texttt{msbar\_check.out};
+\item FORM scratch in \texttt{fw/}.
+\end{itemize}
+CPU: about 18\,min in total.
+
+\end{document}

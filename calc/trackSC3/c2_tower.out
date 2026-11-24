@@ -1,0 +1,35 @@
+(ii) surface flux V_mu(m)/(a^2 a_mu) at Lambda = 1 (24-cell average) vs -2i (1+3mu^2)/(1+mu^2)^3
+   mu = 0.0 : [ 0.-2.j -0.-2.j -0.-2.j  0.-2.j]   closed form -2.000000000000 i
+   mu = 0.3 : [-0.-1.96134604j  0.-1.96134604j  0.-1.96134604j  0.-1.96134604j]   closed form -1.961346039355 i
+   mu = 1.0 : [0.-1.j 0.-1.j 0.-1.j 0.-1.j]   closed form -1.000000000000 i
+   mu = 2.5 : [ 0.-0.10365329j -0.-0.10365329j  0.-0.10365329j -0.-0.10365329j]   closed form -0.103653286318 i
+
+(i) n = -0.5
+   g_100 = +7.958924e-02   alternating asymptote 2^-n (-1)^k k^(|n|-1)/Gamma(-n) = +7.978846e-02
+   g_101 = -7.958924e-02   alternating asymptote 2^-n (-1)^k k^(|n|-1)/Gamma(-n) = -7.939248e-02
+   g_10000 = +7.978646e-03   alternating asymptote 2^-n (-1)^k k^(|n|-1)/Gamma(-n) = +7.978846e-03
+   g_10001 = -7.978646e-03   alternating asymptote 2^-n (-1)^k k^(|n|-1)/Gamma(-n) = -7.978447e-03
+   K =   4000 : sum_{k<=K} |g_k| =    100.932   S_K = +1.261e-02   S_{K-1} = -1.561e-17
+   K =  40000 : sum_{k<=K} |g_k| =    319.156   S_K = +3.989e-03   S_{K-1} = -8.674e-17
+   K = 400000 : sum_{k<=K} |g_k| =   1009.254   S_K = +1.262e-03   S_{K-1} = -1.295e-16
+(iii) sum_k g_k f(2k/Lambda^2), f(x) = (1+3x)/(1+x)^3 (tail beyond K negligible: f ~ 3 Lambda^4/(4 k^2))
+   Lambda =    1.0 : +7.717205e-01
+   Lambda =    3.0 : +2.314363e-01
+   Lambda =   10.0 : +6.649605e-02
+   Lambda =   30.0 : +2.215580e-02
+   Lambda =  100.0 : +6.647046e-03
+
+(i) n = -0.1
+   g_100 = +1.234617e-03   alternating asymptote 2^-n (-1)^k k^(|n|-1)/Gamma(-n) = +1.785510e-03
+   g_101 = -2.314493e-03   alternating asymptote 2^-n (-1)^k k^(|n|-1)/Gamma(-n) = -1.769592e-03
+   g_10000 = +2.482251e-05   alternating asymptote 2^-n (-1)^k k^(|n|-1)/Gamma(-n) = +2.829843e-05
+   g_10001 = -3.177142e-05   alternating asymptote 2^-n (-1)^k k^(|n|-1)/Gamma(-n) = -2.829588e-05
+   K =   4000 : sum_{k<=K} |g_k| =      2.582   S_K = +3.810e-01   S_{K-1} = +3.809e-01
+   K =  40000 : sum_{k<=K} |g_k| =      3.251   S_K = +3.026e-01   S_{K-1} = +3.026e-01
+   K = 400000 : sum_{k<=K} |g_k| =      4.092   S_K = +2.404e-01   S_{K-1} = +2.404e-01
+(iii) sum_k g_k f(2k/Lambda^2), f(x) = (1+3x)/(1+x)^3 (tail beyond K negligible: f ~ 3 Lambda^4/(4 k^2))
+   Lambda =    1.0 : +9.454513e-01
+   Lambda =    3.0 : +7.581630e-01
+   Lambda =   10.0 : +5.942749e-01
+   Lambda =   30.0 : +4.770367e-01
+   Lambda =  100.0 : +3.749574e-01

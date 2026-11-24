@@ -1,0 +1,41 @@
+kin1 SW C2C2 (11 graphs: crossed_ins1,crossed_ins3,crossed_ins5,ct_ext_one_ins1,ct_kin_ins1,ct_kin_ins3,ct_v1_ins1,ct_v2_ins1,rainbow_ins1,rainbow_ins3,rainbow_ins5)
+  A eta^0:  ep^-2: -xi**2/2 | ep^-1: (xi**2 - 9*xi - 9)/12 | ep^0: (3273*xi**2 + 5534*xi - 14607)/2880
+  A eta^1:  ep^-2: 0 | ep^-1: 0 | ep^0: (7344*xi**2*z3 - 9332*xi**2 + 23616*xi*z3 - 31519*xi - 720*z3 + 3471)/2520
+  B eta^0:  ep^-2: 0 | ep^-1: 0 | ep^0: -(11*xi**2 + 7*xi - 9)/3
+  B eta^1:  ep^-2: 0 | ep^-1: 0 | ep^0: -(6336*xi**2*z3 - 3417*xi**2 + 2016*xi*z3 - 5082*xi - 288*z3 + 1891)/2520
+   graphs with an O(eta) pole in A: 10 of 11
+   worker finite O(eta): A1 diff = 0  B1 diff = 0
+kin1 SW C2S2 (2 graphs: ct_ph_ins1,vp_ins1)
+  A eta^0:  ep^-2: 0 | ep^-1: (24*xi**2 - 3*xi - 1)/180 | ep^0: -(552*xi**2 + 471*xi + 23377)/10800
+  A eta^1:  ep^-2: 0 | ep^-1: 0 | ep^0: -(5797*xi**2 + 3256*xi - 61253)/32400
+  B eta^0:  ep^-2: 0 | ep^-1: 0 | ep^0: 2
+  B eta^1:  ep^-2: 0 | ep^-1: 0 | ep^0: (28*xi**2 + 16*xi - 71)/81
+   graphs with an O(eta) pole in A: 2 of 2
+kin1 BM C2S2 (2 graphs: ct_ph_ins1,vp_ins1)
+  A eta^0:  ep^-2: 0 | ep^-1: (24*xi**2 - 3*xi - 1)/180 | ep^0: -(552*xi**2 + 471*xi + 36877)/10800
+  A eta^1:  ep^-2: 0 | ep^-1: 0 | ep^0: -(5797*xi**2 + 3256*xi - 106253)/32400
+  B eta^0:  ep^-2: 0 | ep^-1: 0 | ep^0: 2
+  B eta^1:  ep^-2: 0 | ep^-1: 0 | ep^0: 4*(7*xi**2 + 4*xi - 29)/81
+   graphs with an O(eta) pole in A: 2 of 2
+   worker finite O(eta): A1 diff = 0  B1 diff = 0
+kin2 SW C2C2 (11 graphs: crossed_ins1,crossed_ins3,crossed_ins5,ct_ext_one_ins1,ct_kin_ins1,ct_kin_ins3,ct_v1_ins1,ct_v2_ins1,rainbow_ins1,rainbow_ins3,rainbow_ins5)
+  A eta^0:  ep^-2: -xi**2/2 | ep^-1: (xi**2 - 9*xi - 9)/12 | ep^0: (3273*xi**2 - 5026*xi + 4593)/2880
+  A eta^1:  ep^-2: 0 | ep^-1: 0 | ep^0: -(22032*xi**2*z3 - 39217*xi**2 + 101088*xi*z3 - 81460*xi - 231984*z3 + 466925)/45360
+  B eta^0:  ep^-2: 0 | ep^-1: 0 | ep^0: (11*xi - 20)/3
+  B eta^1:  ep^-2: 0 | ep^-1: 0 | ep^0: (216*xi**2*z3 - 237*xi**2 + 15336*xi*z3 - 1252*xi - 27648*z3 + 35341)/3780
+   graphs with an O(eta) pole in A: 10 of 11
+   worker finite O(eta): A1 diff = 0  B1 diff = 0
+kin2 SW C2S2 (2 graphs: ct_ph_ins1,vp_ins1)
+  A eta^0:  ep^-2: 0 | ep^-1: (24*xi**2 - 3*xi - 1)/180 | ep^0: -(552*xi**2 + 471*xi - 7823)/10800
+  A eta^1:  ep^-2: 0 | ep^-1: 0 | ep^0: -(467*xi**2 + 316*xi + 24417)/32400
+  B eta^0:  ep^-2: 0 | ep^-1: 0 | ep^0: -26/9
+  B eta^1:  ep^-2: 0 | ep^-1: 0 | ep^0: 1/9
+   graphs with an O(eta) pole in A: 2 of 2
+kin2 BM C2S2 (2 graphs: ct_ph_ins1,vp_ins1)
+  A eta^0:  ep^-2: 0 | ep^-1: (24*xi**2 - 3*xi - 1)/180 | ep^0: -(552*xi**2 + 471*xi - 12323)/10800
+  A eta^1:  ep^-2: 0 | ep^-1: 0 | ep^0: -(467*xi**2 + 316*xi + 40167)/32400
+  B eta^0:  ep^-2: 0 | ep^-1: 0 | ep^0: -41/9
+  B eta^1:  ep^-2: 0 | ep^-1: 0 | ep^0: 7/18
+   graphs with an O(eta) pole in A: 2 of 2
+   worker finite O(eta): A1 diff = 0  B1 diff = 0
+SW 2312.11291 vertex pole (=-ct): C2^2 -xi^2/(2ep^2) + (xi^2-9xi-9)/(12ep);  C2S2 (24xi^2-3xi-1)/(180ep)

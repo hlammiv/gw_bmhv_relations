@@ -1,0 +1,101 @@
+=== (0) every chain: BMHV = NDR at D = 4 (checked); nonzero (d/dnh)(f_B - f_N)(0):
+   VVT1LLLL     -1/6
+   VVT1LLLR     1/6
+   VVT1LLRL     2/3
+   VVT1LLRR     -1/6
+   VVT1LRLL     -1/6
+   VVT1LRLR     -1/3
+   VVT1LRRL     -1/3
+   VVT1LRRR     1/3
+   VVT1RLLL     1/3
+   VVT1RLLR     -1/3
+   VVT1RLRL     -1/3
+   VVT1RLRR     -1/6
+   VVT1RRLL     -1/6
+   VVT1RRLR     2/3
+   VVT1RRRL     1/6
+   VVT1RRRR     -1/6
+   VVT2LLLL     -1/6
+   VVT2LLLR     1/6
+   VVT2LLRL     2/3
+   VVT2LLRR     -1/6
+   VVT2LRLL     1/3
+   VVT2LRLR     -1/3
+   VVT2LRRL     -1/3
+   VVT2LRRR     -1/6
+   VVT2RLLL     -1/6
+   VVT2RLLR     -1/3
+   VVT2RLRL     -1/3
+   VVT2RLRR     1/3
+   VVT2RRLL     -1/6
+   VVT2RRLR     2/3
+   VVT2RRRL     1/6
+   VVT2RRRR     -1/6
+   VVT3LLLL     -1/6
+   VVT3LLLR     1/6
+   VVT3LLRL     1/6
+   VVT3LLRR     -1/6
+   VVT3LRLL     1/3
+   VVT3LRLR     1/6
+   VVT3LRRL     -5/6
+   VVT3LRRR     1/3
+   VVT3RLLL     1/3
+   VVT3RLLR     -5/6
+   VVT3RLRL     1/6
+   VVT3RLRR     1/3
+   VVT3RRLL     -1/6
+   VVT3RRLR     1/6
+   VVT3RRRL     1/6
+   VVT3RRRR     -1/6
+   SVO1LLL      -1/6
+   SVO1LLR      -1/3
+   SVO1LRL      2/3
+   SVO1LRR      -1/6
+   SVO1RLL      -1/6
+   SVO1RLR      2/3
+   SVO1RRL      -1/3
+   SVO1RRR      -1/6
+   SVO2LLL      1/6
+   SVO2LLR      1/3
+   SVO2LRL      -2/3
+   SVO2LRR      1/6
+   SVO2RLL      1/6
+   SVO2RLR      -2/3
+   SVO2RRL      1/3
+   SVO2RRR      1/6
+   SSLL         -1/6
+   SSLR         1/6
+   SSRL         1/6
+   SSRR         -1/6
+
+=== (1) BMHV - NDR loops (units 1/16pi^2), one generation ===
+  hypercharge-violating (phi phi + h.c.) parts: loop + KSW counterterm, VV: 0 ; kinetic: 0
+    (loop VV phi phi part alone nonzero: True; loop kinetic phi phi part alone: -(phi2**2 + phi2c**2)*(N_c*y_d**2 + N_c*y_u**2 + y_l**2)/6)
+  phi^dagger phi kinetic: loop + KSW  = dZ * p^2 phi^dagger phi with dZ = [{dZ: N_c*y_d**2/3 + N_c*y_d*y_u/3 + N_c*y_u**2/3 + y_l**2/3}]
+  phi^dagger phi V V    : loop + KSW  = dZ * phi^dagger {T_S,T_S} phi V V with dZ = [{dZ: N_c*y_d**2/3 + N_c*y_d*y_u/3 + N_c*y_u**2/3 + y_l**2/3}]
+  => remainder is the symmetric (D phi)^dagger (D phi) renormalization with a common dZ: True
+     dZ_phi = (N_c*y_d**2 + N_c*y_d*y_u + N_c*y_u**2 + y_l**2)/3  (units 1/16pi^2)
+  check: the BMHV - NDR loop alone (phi^dagger phi V V) is of symmetric form: False []
+
+=== (1b) phi^dagger d phi V three-point terms (KSW dF_{B,-}, dF^A_{W,-}); V at zero momentum ===
+  NDR kinetic pole: Gamma_K = (c_K/eps) p^2 phi^dagger phi, c_K = [{dZ: N_c*y_d**2 + N_c*y_u**2 + y_l**2}]  (= H_2(Y), the standard Yukawa part of Z_phi)
+  NDR pole of the three-point function = c_K x tree for routing sign s = -1
+  BMHV - NDR + KSW (dF_{B,-}, dF_{W,-}) = dZ_phi x tree three-point: True
+  (BMHV - NDR alone is of the form const x tree: False)
+  => the remainder in phi^dagger d phi V is the same symmetric dZ_phi (D phi)^dagger (D phi) (KSW dF_{V,+} is a total
+     derivative for V at zero momentum and is not tested; nor are the hypercharge-violating phi phi V terms).
+
+=== (2) broken phase, only the top Yukawa: phi = (0, v/sqrt2), y_d = y_l = 0, m_t = y_t v/sqrt2 ===
+  tree: Pi_W1W1 = g**2*v**2/4 = M_W^2 ;  Pi_W3W3 = g**2*v**2/4 ; Pi_BB = gp**2*v**2/4 ; Pi_BW3 = -g*gp*v**2/4
+  BMHV - NDR loop (J6d: N_c g^2 m_t^2/2):  Pi_W1W1(0) = N_c*g**2*m_t**2/2 ;  matrix / tree: {(0, 0): N_c*y_u**2, (1, 1): N_c*y_u**2, (3, 3): N_c*y_u**2, (0, 3): N_c*y_u**2}
+  KSW counterterm:                         Pi_W1W1(0) = -N_c*g**2*m_t**2/3 ;  matrix / tree: {(0, 0): -2*N_c*y_u**2/3, (1, 1): -2*N_c*y_u**2/3, (3, 3): -2*N_c*y_u**2/3, (0, 3): -2*N_c*y_u**2/3}
+    of which phi^dagger phi W W etc.:      Pi_W1W1(0) = -2*N_c*g**2*m_t**2/3 ;  matrix / tree: {(0, 0): -5*N_c*y_u**2/3, (1, 1): -4*N_c*y_u**2/3, (3, 3): -5*N_c*y_u**2/3, (0, 3): -5*N_c*y_u**2/3}
+    of which phi phi W W + h.c. (hyperch.-viol.): Pi_W1W1(0) = N_c*g**2*m_t**2/3 ;  matrix / tree: {(0, 0): N_c*y_u**2, (1, 1): 2*N_c*y_u**2/3, (3, 3): N_c*y_u**2, (0, 3): N_c*y_u**2}
+  loop + KSW:                              Pi_W1W1(0) = N_c*g**2*m_t**2/6 ;  matrix / tree: {(0, 0): N_c*y_u**2/3, (1, 1): N_c*y_u**2/3, (3, 3): N_c*y_u**2/3, (0, 3): N_c*y_u**2/3}
+  remainder / tree mass matrix = N_c*y_u**2/3 (all entries, photon massless) = dZ_phi at y_d = y_l = 0: N_c*y_u**2/3
+  => KSW removes 2/3 of the BMHV - NDR W mass shift; the rest, N_c*g**2*m_t**2/6, is the symmetric wave-function renormalization
+     of the scalar doublet (same dZ_phi in the scalar kinetic term), i.e. the ratio M_W^2/(g^2 v^2/4) is shifted
+     by a symmetric (gauge-invariant) finite renormalization; M_W/M_Z and the photon mass are untouched.
+
+=== (3) NDR pole checks (orientation; units 1/(16 pi^2 eps)) ===
+  NDR scalar-loop O(p^2) chain values f_N(0): {'SSLL': 0, 'SSLR': -1, 'SSRL': -1, 'SSRR': 0}

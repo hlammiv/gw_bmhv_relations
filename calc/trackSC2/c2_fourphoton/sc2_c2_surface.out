@@ -1,0 +1,15 @@
+(1) per level: c4(Lambda, m) = -Lambda**4*(Lambda**2 + 3*m**2)/(12*(Lambda**2 + m**2)**3)   equals refFF/r2: True
+    m = 0 (bare zero mode): -1/12   for every Lambda
+(2) f = r^(2n):  c4 / Lambda^(2n) = n*(n - 1)*(n + 1)/12
+    tower leading law: c4 = (Lambda^2/w)^n x -(n + 1)*gamma(2 - n)/12  ; n -> 0 at fixed Lambda: -1/12
+(3) exact tower c4 (Weyl units), sharp cutoff on the unshifted momentum:
+    n=-0.5:  ['-0.0055413', '-0.00055389', '-5.5389e-5']   law: ['-0.0055389', '-0.00055389', '-5.5389e-5']
+      refFF/r3 printed: [-0.005541, -0.0005539, -5.539e-05]  agree: True
+    n=-0.2:  ['-0.029244', '-0.011642', '-0.0046346']   law: ['-0.029242', '-0.011642', '-0.0046346']
+    n=-1.5:  ['0.00013793', '1.3847e-7', '1.3847e-10']   law: ['0.00013847', '1.3847e-7', '1.3847e-10']
+    zero mode alone (coth^0 = 1): -0.0833333333333  (-1/12)
+(4) pointwise sum-first value: sum_{k>=1} (g_k/2)(-1/6) = -(1/12)(Abel sum_k g_k - g_0) = -(1/12)(0 - 1) = +1/12;
+    the difference to (3), -1/12, is the bare zero mode's coefficient, carried by Lap^2 ln r^2 = -16 pi^2 delta^4(l):
+    Lap ln r^2 = 4/r**2  (= 4/r^2, harmonic-function Green kernel: Lap(1/r^2) = -4 pi^2 delta^4) -> int Lap^2 ln r^2 d^4l/pi^2 = 2 Lambda^3 (Lap f)'|_Lambda = -16 ; c4 = that/(24*8) = -1/12
+
+ALL OK

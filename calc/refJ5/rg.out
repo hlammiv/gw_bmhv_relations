@@ -1,0 +1,23 @@
+== general: z_g = c1 a + c2(xi) a^2, z_xi = e1(xi) a + e2(xi) a^2, gamma_N = g1(xi) a + g2(xi) a^2
+  b0B = b0 ; b1B = b1
+  b2B - b2 = 2*b0*c1**2 - 2*b0*c2(xi) + 2*b1*c1 - 2*xi*g1(xi)*Derivative(c2(xi), xi)
+  beta_xi^B/xi at O(a): -2*g1(xi)
+== abelian: aN = a exp(-zA), xiN = xi exp(zA), gamma_N = -beta_N/(2 aN) (a xi RG invariant)
+  zA2(xi), zA3(xi) general
+    b0B - b0, b1B - b1: 0 0
+    b2B - b2N = -b0*(xi*Derivative(z2(xi), xi) - z2(xi))
+    b3B - b3N = 2*b0*z3(xi) + xi*(-b0*Derivative(z3(xi), xi) - b1*Derivative(z2(xi), xi))
+    a xi invariant in B (beta_xi/xi = -beta/a): [0, 0, 0, 0]
+  zA2 = A + B xi, zA3 = d0 + d1 xi + d2 xi^2
+    b0B - b0, b1B - b1: 0 0
+    b2B - b2N = A*b0
+    b3B - b3N = 2*b0*d0 + xi*(-B*b1 + b0*d1)
+    a xi invariant in B (beta_xi/xi = -beta/a): [0, 0, 0, 0]
+== numbers (b0 = -2/3 T2, b1 = -2 T4, zA2 = (199-61 xi)/216 T4):
+   b2B - b2N [T2 T4] = -199/324 ; b2B[T2T4] = 197/324 ; b3 xi-term from two-loop data [T4^2] = -61/108 xi
+== one-coupling view: aN = a (1 - B kappa a - A a^2), kappa = a xi fixed
+   b1B - b1 = 0 ; b2B(kappa) - b2N = A*b0 + B**2*b0*kappa**2 - B*b1*kappa  (kappa = a xi: these terms are 4- and 5-loop)
+== non-abelian: -2(b0 + gamma_G1), b0 = 11/3 CA - 2/3 S2, gamma_G1 = (-13/6 + xi/2) CA + 2/3 S2:
+   -CA*(xi + 3)
+== photon T: RG invariance of a/T; T = 1 + sum a^i t_ij L^j, L = ln(Q^2/mu^2)
+   {t11: b0, t21: b1, t22: 0, t31: -b0*t20 + b2, t32: -b0*b1/2, t33: 0}

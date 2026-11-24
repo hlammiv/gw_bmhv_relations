@@ -1,0 +1,3 @@
+Wilson       explicit 0.32699118  formula 0.32699165  diff 4.7e-07  (offdiag 2.9e-15)
+cut(0.5,2)   explicit 0.07415755  formula 0.07415754  diff 1.3e-08  (offdiag 2.6e-15)
+cut(1,3)     explicit 0.06103098  formula 0.06103097  diff 6.9e-09  (offdiag 2.3e-15)

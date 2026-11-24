@@ -1,0 +1,122 @@
+=== SC6 analysis (independent generator, Taylor-in-phat kinematics, Fischer-duality hat moments)
+
+=== (a) one loop
+  [PASS] NDR one-loop GG transverse, all colours, through O(ep)
+   NDR one loop T = -CA*xi**2/4 - CA*xi/2 - 97*CA/36 + L*(-CA*xi/2 + 13*CA/6 - 2*S2/3) + 10*S2/9 + (CA*xi/2 - 13*CA/6 + 2*S2/3)/ep
+  [PASS] NDR one-loop T pole = (3 xi CA - 13 CA + 4 S2)/(6 ep)
+  [PASS] one-loop BMHV fermion bubble: evanescent pole only in gbar phat^2, = S2/(3ep) (a3)
+  [PASS] one-loop BMHV fermion bubble alone: N = -S2/3 (finite)
+  [PASS] one-loop BMHV(+BM counterterms) - NDR(MSbar): T = 5/6 S2 (z_G^(1)), N = 0
+  [PASS] one-loop BMHV(+ct) evanescent a3 pole cancelled
+  [PASS] one-loop GGG BMHV(+BM 1/6 S2) - NDR = 5/6 S2 x tree in FA (E9)
+  [PASS] one-loop GGG BMHV(+BM 1/6 S2) - NDR = 5/6 S2 x tree in FB1 (E9)
+  [PASS] one-loop GGG BMHV(+BM 1/6 S2) - NDR = 5/6 S2 x tree in FB2 (E9)
+  [PASS] one-loop GGG BMHV(+BM 1/6 S2) - NDR = 5/6 S2 x tree in FC (E9)
+  [PASS] one-loop NDR GGG pole = (9 xi CA - 17 CA + 8 S2)/(12 ep) x tree, FC pole-free
+   NDR one-loop renormalized GGG (C_A, S2): {'FA': -3*CA*xi**2/8 - 3*CA*xi/4 - 11*CA/72 + L*(-3*CA*xi/4 + 17*CA/12 - 2*S2/3) + 4*S2/9, 'FB1': -CA*xi**2/4 - 61*CA/36 + L*(-3*CA*xi/4 + 17*CA/12 - 2*S2/3) + 10*S2/9, 'FB2': -CA*xi**2/4 - 61*CA/36 + L*(-3*CA*xi/4 + 17*CA/12 - 2*S2/3) + 10*S2/9, 'FC': CA*xi**2/4 + 3*CA*xi/2 - 37*CA/12 + 4*S2/3}
+
+=== (b) GG two loops, phat = 0 part (units a^2; "two loops" = two-loop graphs + one-loop graphs with one one-loop counterterm)
+  [PASS] NDR two-loop GG transverse (N = 0) in C2S2 and CAS2, all xi, incl. poles and L
+   C2S2 NDR T: poles 1/ep | fin -2*L - 8*z3 + 55/6
+   C2S2 BMHV T: poles 2*(xi + 2)/(9*ep) ; N: poles 0 | fin (5*xi + 17)/48
+  [PASS] C2S2 Delta_T local (no L, z3)
+   C2S2 Delta_T = -(167*xi - 245)/432 ; N_fin = (5*xi + 17)/48
+   CAS2 NDR T: poles (15*ep - 4*xi - 6)/(12*ep**2) | fin L**2*(xi/3 + 1/2) + L*(xi**2/3 - 2*xi/9 - 25/6) - 5*xi**2/9 - 5*xi/9 + 4*z3 + 59/8
+   CAS2 BMHV T: poles (3*ep*xi**2 - ep*xi + 90*ep - 24*xi - 36)/(72*ep**2) ; N: poles (4*xi + 13)/(36*ep) | fin -(67*xi + 73)/1080
+  [PASS] CAS2 Delta_T local (no L, z3)
+   CAS2 Delta_T = -(30*xi**2 - 337*xi - 747)/864 ; N_fin = -(67*xi + 73)/1080
+  [PASS] C2S2 NDR T = 1/ep - 2L + 55/6 - 8 z3
+  [PASS] C2S2 BMHV T pole = 2(2+xi)/(9ep) (E13)
+  [PASS] CAS2 BMHV T poles = -(2xi+3)/(6ep^2) + (3xi^2-xi+90)/(72ep) (L8 Table 1)
+  [PASS] CAS2 BMHV N pole = (4xi+13)/(36ep) (= 17/(36ep) KS at xi = 1)
+  [PASS] C2S2 BMHV N pole = 0
+  [PASS] CAS2 Delta_T = (747+337xi-30xi^2)/864 (E12)
+  [PASS] C2S2 Delta_T = (245-167xi)/432 (E12)
+  [PASS] CAS2 N_fin = -(73+67xi)/1080 (E10)
+  [PASS] C2S2 N_fin = (17+5xi)/48 (E10)
+
+=== (c) GG at phat != 0, O(phat^2): two-loop BMHV poles (= minus the singular counterterms)
+  [PASS] pbar-phat symmetry c_{pb ph} = c_{ph pb}
+  [PASS] C2S2 non-local probe c_{pb pb} at O(phat^2) pole-free
+  [PASS] CAS2 non-local probe c_{pb pb} at O(phat^2) pole-free
+   C2S2 a3 [Gbar boxhat Gbar (gbar phat^2)]: poles (26*ep*xi - 43*ep + 12*xi)/(72*ep**2)
+  [PASS] C2S2 a3 poles local (no L)
+  [PASS] C2S2 a3 poles = L8 (trackL_gauge_sector Table 1)
+   C2S2 a4 [Ghat boxbar Ghat (ghat pbar^2)]: poles 0
+  [PASS] C2S2 a4 poles local (no L)
+  [PASS] C2S2 a4 poles = L8 (trackL_gauge_sector Table 1: zero)
+   C2S2 a5 [Ghat boxhat Ghat (ghat phat^2)]: poles 0
+  [PASS] C2S2 a5 poles local (no L)
+  [PASS] C2S2 a5 poles = L8 (trackL_gauge_sector Table 1: zero)
+   C2S2 a6 [Ghat dhat dhat Ghat (phat phat)]: poles 0
+  [PASS] C2S2 a6 poles local (no L)
+  [PASS] C2S2 a6 poles = L8 (trackL_gauge_sector Table 1: zero)
+   C2S2 a7 [Gbar dbar dhat Ghat (pbar phat + phat pbar)]: poles 0
+  [PASS] C2S2 a7 poles local (no L)
+  [PASS] C2S2 a7 poles = L8 (trackL_gauge_sector Table 1: zero)
+   CAS2 a3 [Gbar boxhat Gbar (gbar phat^2)]: poles (360*ep*xi**2 - 3787*ep*xi + 4717*ep - 1860*xi - 5700)/(8640*ep**2)
+  [PASS] CAS2 a3 poles local (no L)
+  [PASS] CAS2 a3 poles = L8 (trackL_gauge_sector Table 1)
+   CAS2 a4 [Ghat boxbar Ghat (ghat pbar^2)]: poles (620*ep*xi**2 + 549*ep*xi + 15311*ep - 240*xi**2 + 540*xi - 6540)/(8640*ep**2)
+  [PASS] CAS2 a4 poles local (no L)
+  [PASS] CAS2 a4 poles = L8 (trackL_gauge_sector Table 1)
+   CAS2 a5 [Ghat boxhat Ghat (ghat phat^2)]: poles (155*ep*xi**2 + 218*ep*xi - 1958*ep - 60*xi**2 + 120*xi + 600)/(2160*ep**2)
+  [PASS] CAS2 a5 poles local (no L)
+  [PASS] CAS2 a5 poles = L8 (trackL_gauge_sector Table 1)
+   CAS2 a6 [Ghat dhat dhat Ghat (phat phat)]: poles (155*ep*xi**2 + 159*ep*xi - 1874*ep - 60*xi**2 + 180*xi + 600)/(2160*ep**2)
+  [PASS] CAS2 a6 poles local (no L)
+  [PASS] CAS2 a6 poles = L8 (trackL_gauge_sector Table 1)
+   CAS2 a7 [Gbar dbar dhat Ghat (pbar phat + phat pbar)]: poles (49*ep*xi**2 - 99*ep*xi + 1163*ep - 12*xi**2 - 528)/(864*ep**2)
+  [PASS] CAS2 a7 poles local (no L)
+  [PASS] CAS2 a7 poles = L8 (trackL_gauge_sector Table 1)
+  [PASS] C2S2 a3 finite part (converted to fixed-p^2 expansion) = L8 analysis.out
+  [PASS] CAS2 a3 finite part (converted to fixed-p^2 expansion) = L8 analysis.out
+  [PASS] CAS2 a4 finite part (converted to fixed-p^2 expansion) = L8 analysis.out
+  [PASS] CAS2 a5 finite part (converted to fixed-p^2 expansion) = L8 analysis.out
+  [PASS] CAS2 a6 finite part (converted to fixed-p^2 expansion) = L8 analysis.out
+  [PASS] CAS2 a7 finite part (converted to fixed-p^2 expansion) = L8 analysis.out
+  [PASS] CAS2 a3 at xi = 1 = KS (4.2) 43/(288*ep) - 7/(8*ep**2) (KS sum-S2 units: 1 x a)
+  [PASS] CAS2 a4 at xi = 1 = KS (4.2) 103/(54*ep) - 13/(18*ep**2) (KS sum-S2 units: 1 x a)
+  [PASS] CAS2 a5 at xi = 1 = KS (4.2) -317/(432*ep) + 11/(36*ep**2) (KS sum-S2 units: 1 x a)
+  [PASS] CAS2 a6 at xi = 1 = KS (4.2) 13/(18*ep) - 1/(3*ep**2) (KS sum-S2 units: -1 x a)
+  [PASS] CAS2 a7 at xi = 1 = KS (4.2) -371/(144*ep) + 5/(4*ep**2) (KS sum-S2 units: -2 x a)
+  [PASS] C2S2 a3 at xi = 1 = KS 1/(12ep^2) - 17/(144ep)
+
+=== (d) GGG at (p,-p,0), phat = 0
+   C2S2 FA: NDR poles 1/ep | BMHV poles (xi + 1)/(6*ep) | Delta -(53*xi - 99)/144
+   C2S2 FB1: NDR poles 1/ep | BMHV poles (xi + 1)/(6*ep) | Delta -(53*xi - 99)/144
+   C2S2 FB2: NDR poles 1/ep | BMHV poles (xi + 1)/(6*ep) | Delta -(53*xi - 99)/144
+   C2S2 FC: NDR poles 0 | BMHV poles 0 | Delta 0
+  [PASS] C2S2 GGG BMHV and NDR poles local and of tree form (FA = FB1 = FB2, FC pole-free)
+  [PASS] C2S2 Delta_GGG local (no L, z3) and of tree form (FA = FB1 = FB2, FC = 0)
+   CAS2 FA: NDR poles (25*ep - 12*xi - 18)/(24*ep**2) | BMHV poles (18*ep*xi**2 - 87*ep*xi + 136*ep - 144*xi - 216)/(288*ep**2) | Delta -(900*xi**2 - 9282*xi - 673)/17280
+   CAS2 FB1: NDR poles (25*ep - 12*xi - 18)/(24*ep**2) | BMHV poles (18*ep*xi**2 - 87*ep*xi + 136*ep - 144*xi - 216)/(288*ep**2) | Delta -(900*xi**2 - 9282*xi - 673)/17280
+   CAS2 FB2: NDR poles (25*ep - 12*xi - 18)/(24*ep**2) | BMHV poles (18*ep*xi**2 - 87*ep*xi + 136*ep - 144*xi - 216)/(288*ep**2) | Delta -(900*xi**2 - 9282*xi - 673)/17280
+   CAS2 FC: NDR poles 0 | BMHV poles 0 | Delta 0
+  [PASS] CAS2 GGG BMHV and NDR poles local and of tree form (FA = FB1 = FB2, FC pole-free)
+  [PASS] CAS2 Delta_GGG local (no L, z3) and of tree form (FA = FB1 = FB2, FC = 0)
+  [PASS] C2S2 GGG BMHV pole = (xi+1)/(6ep) (L8)
+  [PASS] C2S2 GGG NDR pole = 1/ep
+  [PASS] CAS2 GGG BMHV poles = -(2xi+3)/(4ep^2) + (18xi^2-87xi+136)/(288ep) (E21)
+  [PASS] CAS2 GGG NDR poles = -(2xi+3)/(4ep^2) + 25/(24ep) (L8)
+  [PASS] xi = 1: C2S2 BMHV GGG pole 1/(3ep) and CAS2 -5/(4ep^2) + 67/(288ep) (KS/L)
+  [PASS] C2S2 Delta_GGG = (99-53xi)/144 (L8, refL8)
+  [PASS] CAS2 Delta_GGG = (673+9282xi-900xi^2)/17280 (E21)
+
+=== (e) finite GGG counterterm n_3 = (z_g + z_G/2) + z_G - Delta_GGG
+   C2S2: n3_long = -(2*xi + 13)/108   n3_KS = (37*xi + 101)/432   [xi = 1: -5/36, 23/72]
+   CAS2: n3_long = -(1327*xi - 5392)/17280   n3_KS = -(2399*xi - 4224)/17280   [xi = 1: 271/1152, 365/3456]
+  [PASS] C2S2 n3_long = -(2xi+13)/108
+  [PASS] C2S2 n3_KS = (37xi+101)/432
+  [PASS] CAS2 n3_long = (5392-1327xi)/17280 (E21)
+  [PASS] CAS2 n3_KS = (4224-2399xi)/17280 (E21)
+  [PASS] xi = 1: n3_KS = 23/72 C2S2 + 365/3456 CAS2 (KS (4.19))
+   observation (not a check): n3_long degree in xi = {'C2S2': 1, 'CAS2': 1}
+   NOTE: n3[CAS2] at xi != 1 is a determination from E12 z_g + z_G/2, Delta_T, Delta_GGG; no identity tests it
+
+=== (f) direct Slavnov-Taylor test in C2S2 (linear identity, no E12 input, no conversion formula)
+  [PASS] NDR C2S2: F_B2 = T and 2F_A - F_B1 + F_C = T + N exactly (poles, L, z3, all xi)
+   BMHV: [T - F_B2]_fin = -(2*xi + 13)/108 ; [T + N - (2F_A - F_B1 + F_C)]_fin = (37*xi + 101)/432
+  [PASS] BMHV C2S2: [T - F_B2]_fin = n3_long[C2S2] and the second = n3_KS[C2S2]
+
+PASS 76  FAIL 0

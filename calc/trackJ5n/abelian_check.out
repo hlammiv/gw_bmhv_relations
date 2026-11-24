@@ -1,0 +1,16 @@
+X3 ep^-3: 0  poles: [-(3*xi**2 + 4*xi + 873)/1620, (4727*xi**2 - 4144*xi + 1555200*z3 - 2341483)/291600]
+  [PASS] X3 poles = calc/refJ5/three.out (abelian T2T4, BMHV)
+X2 ep^-3: 0  poles: [(3*xi**2 + 4*xi + 513)/540, -(5257*xi**2 - 3434*xi + 518400*z3 - 853073)/97200]
+  [PASS] X2 poles = calc/refJ5/three.out (abelian T2T4, BMHV)
+X1 ep^-3: 0  poles: [-(3*xi**2 + 4*xi + 153)/540, (1929*xi**2 - 908*xi - 25821)/32400]
+  [PASS] X1 poles = calc/refJ5/three.out (abelian T2T4, BMHV)
+  [PASS] non-local poles cancel
+  local poles: (6317*xi**2 - 2014*xi - 14653)/(291600*ep) - (xi + 9)*(3*xi - 23)/(1620*ep**2)
+  [PASS] local poles = E15 T2T4 BMHV
+  logs L^1, L^2, L^3: [-2*(8*z3 - 11)/3, -2/3, 0]
+  [PASS] logs = E15 (22/3 - 16 z3/3, -2/3, 0)
+  two-loop t20[C2 S2] (SW set, longitudinal two-loop finite GG counterterm): -(167*xi + 3456*z3 - 4205)/432
+  [PASS] t20 (KS form) = E5: 55/6 - 8 z3 + (199-61xi)/216
+  b2B[T2T4] = 197/324
+  [PASS] b2B[T2T4] = 197/324 (E15)
+8 checks, 8 pass

@@ -1,0 +1,31 @@
+(d1) n = 1, two legs, sigma = (1.0, 0.6): rho_1 = 0.735294
+    even regulator delta =  0.30:  E[khat_1 K/(K^2+delta^2)] = 0.5399977   (rho_1 E[K^2/(K^2+delta^2)] = 0.5399977)
+    even regulator delta =  0.10:  E[khat_1 K/(K^2+delta^2)] = 0.6614003   (rho_1 E[K^2/(K^2+delta^2)] = 0.6614003)
+    even regulator delta =  0.03:  E[khat_1 K/(K^2+delta^2)] = 0.7120662   (rho_1 E[K^2/(K^2+delta^2)] = 0.7120662)
+    even regulator delta =  0.01:  E[khat_1 K/(K^2+delta^2)] = 0.7274456   (rho_1 E[K^2/(K^2+delta^2)] = 0.7274456)
+PASS (d1)(i) even regulator: 2D integral = rho_1 E[K^2/(K^2+delta^2)] -> rho_1
+    skew regulator (a = 3.0) delta =  0.1000:  E[w_1] = 0.4833015   (delta -> 0 prediction 0.5810151)
+    skew regulator (a = 3.0) delta =  0.0100:  E[w_1] = 0.5709751   (delta -> 0 prediction 0.5810151)
+    skew regulator (a = 3.0) delta =  0.0010:  E[w_1] = 0.5800091   (delta -> 0 prediction 0.5810151)
+    skew regulator (a = 3.0) delta =  0.0001:  E[w_1] = 0.5809145   (delta -> 0 prediction 0.5810151)
+PASS (d1)(ii) skew regulator: E[w_1] -> rho_1 - p_K(0) E|eta| ln a  (not rho_1): n = 1 average is conditionally convergent
+
+(d2) collinear (n = 1) near-cancelling configurations khat = eta +- K/3, eta = eps (1, -1, 0), K = d eps:
+     r_even = [r(+K) + r(-K)]/2, r_odd = [r(+K) - r(-K)]/2;  the symmetric (PV) average keeps only r_even
+    eps =  0.10, d = 1e+00: max|w| =      1.3,  |r_even|/|L| = 4.610e-03,  |r_odd|/|L| = 9.925e-03  (|r_odd|/(|w||L|) = 7.444e-03)   [3s]
+    eps =  0.10, d = 1e-01: max|w| =     10.3,  |r_even|/|L| = 3.103e-03,  |r_odd|/|L| = 1.477e-03  (|r_odd|/(|w||L|) = 1.429e-04)   [3s]
+    eps =  0.10, d = 1e-02: max|w| =    100.3,  |r_even|/|L| = 3.080e-03,  |r_odd|/|L| = 1.960e-04  (|r_odd|/(|w||L|) = 1.954e-06)   [3s]
+    eps =  0.10, d = 1e-03: max|w| =   1000.3,  |r_even|/|L| = 3.080e-03,  |r_odd|/|L| = 2.444e-05  (|r_odd|/(|w||L|) = 2.443e-08)   [3s]
+    eps =  0.03, d = 1e+00: max|w| =      1.3,  |r_even|/|L| = 4.561e-04,  |r_odd|/|L| = 1.116e-03  (|r_odd|/(|w||L|) = 8.371e-04)   [3s]
+    eps =  0.03, d = 1e-01: max|w| =     10.3,  |r_even|/|L| = 2.802e-04,  |r_odd|/|L| = 1.548e-04  (|r_odd|/(|w||L|) = 1.498e-05)   [3s]
+    eps =  0.03, d = 1e-02: max|w| =    100.3,  |r_even|/|L| = 2.777e-04,  |r_odd|/|L| = 1.980e-05  (|r_odd|/(|w||L|) = 1.974e-07)   [3s]
+    eps =  0.03, d = 1e-03: max|w| =   1000.3,  |r_even|/|L| = 2.777e-04,  |r_odd|/|L| = 2.412e-06  (|r_odd|/(|w||L|) = 2.412e-09)   [3s]
+PASS (d2) even part of the remainder bounded uniformly towards Khat = 0 (and decreasing with eps)  max |r_even|/|L|: eps = 0.1: 4.61e-03, eps = 0.03: 4.56e-04
+
+(d2) Gauss-Hermite (6^3 nodes, khat -> -khat symmetry used) average of r, widths eps x [1.0, 1.5, 0.6], rho = [0.277, 0.6233, 0.0997]
+    eps =  0.20:  |E[r]|/|L(rho)| = 7.470e-02,  max |r|/|L(rho)| = 8.050e-01   [159s]
+    eps =  0.10:  |E[r]|/|L(rho)| = 2.261e-02,  max |r|/|L(rho)| = 2.710e-01   [168s]
+    eps =  0.05:  |E[r]|/|L(rho)| = 6.601e-03,  max |r|/|L(rho)| = 8.494e-02   [176s]
+PASS (d2) n = 1 symmetric average of the true amplitude -> Gamma_PT + L(rho): E[r] -> 0  |L(rho)|/|L(1,0,0)| = 0.736; E[r] ratio eps 0.2 -> 0.05: 11.3 (eps^2: 16)
+
+FAILURES: none

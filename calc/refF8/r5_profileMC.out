@@ -1,0 +1,22 @@
+   rule prediction: E[w] = [0.2 0.2 0.2 0.4], eps-coef of L_box = 1.266515e-03; |A_4D| = 4.4645e-03
+   sample  0: |Khat|/eps = 3.672, w = [0.187 0.079 0.077 0.657], eps-coef true 2.97774e-03, L_box(w) 2.97964e-03, |A - A4D - L_box(w)|/|A4D| = 9.0e-04 (89s)
+   sample  1: |Khat|/eps = 3.377, w = [ 0.62   0.253  0.262 -0.135], eps-coef true -4.83270e-03, L_box(w) -4.83514e-03, |A - A4D - L_box(w)|/|A4D| = 8.5e-04 (117s)
+   sample  2: |Khat|/eps = 4.059, w = [0.009 0.11  0.394 0.487], eps-coef true 1.22332e-03, L_box(w) 1.22461e-03, |A - A4D - L_box(w)|/|A4D| = 1.0e-03 (171s)
+   sample  3: |Khat|/eps = 2.174, w = [ 0.566 -0.208  0.473  0.168], eps-coef true -6.82966e-03, L_box(w) -6.83069e-03, |A - A4D - L_box(w)|/|A4D| = 5.2e-04 (139s)
+   sample  4: |Khat|/eps = 3.736, w = [0.204 0.403 0.165 0.228], eps-coef true 1.65952e-03, L_box(w) 1.66046e-03, |A - A4D - L_box(w)|/|A4D| = 6.9e-04 (111s)
+   sample  5: |Khat|/eps = 1.461, w = [-0.071 -0.527  0.574  1.023], eps-coef true -4.83324e-05, L_box(w) -4.79517e-05, |A - A4D - L_box(w)|/|A4D| = 3.1e-04 (110s)
+   sample  6: |Khat|/eps = 1.150, w = [ 0.264  0.395  0.758 -0.417], eps-coef true -6.60086e-03, L_box(w) -6.60131e-03, |A - A4D - L_box(w)|/|A4D| = 2.1e-04 (112s)
+   sample  7: |Khat|/eps = 3.830, w = [0.281 0.237 0.049 0.432], eps-coef true 2.14405e-03, L_box(w) 2.14537e-03, |A - A4D - L_box(w)|/|A4D| = 7.2e-04 (114s)
+   sample  8: |Khat|/eps = 4.985, w = [ 0.583 -0.14   0.137  0.42 ], eps-coef true -2.78617e-03, L_box(w) -2.78870e-03, |A - A4D - L_box(w)|/|A4D| = 1.2e-03 (103s)
+   sample  9: |Khat|/eps = 3.805, w = [-0.016  0.129  0.423  0.464], eps-coef true 1.18234e-03, L_box(w) 1.18314e-03, |A - A4D - L_box(w)|/|A4D| = 7.2e-04 (104s)
+   sample 10: |Khat|/eps = 6.302, w = [0.127 0.163 0.332 0.378], eps-coef true 5.14616e-04, L_box(w) 5.15625e-04, |A - A4D - L_box(w)|/|A4D| = 1.4e-03 (113s)
+   sample 11: |Khat|/eps = 3.082, w = [-0.151 -0.16   0.534  0.778], eps-coef true 1.48811e-03, L_box(w) 1.48897e-03, |A - A4D - L_box(w)|/|A4D| = 6.8e-04 (111s)
+   sample 12: |Khat|/eps = 3.585, w = [ 0.425  0.083  0.548 -0.056], eps-coef true -5.98972e-03, L_box(w) -5.99242e-03, |A - A4D - L_box(w)|/|A4D| = 1.2e-03 (108s)
+   sample 13: |Khat|/eps = 3.650, w = [ 0.757  0.067  0.251 -0.075], eps-coef true -6.42581e-03, L_box(w) -6.42915e-03, |A - A4D - L_box(w)|/|A4D| = 1.2e-03 (111s)
+   sample 14: |Khat|/eps = 0.457, w = [-0.162 -0.234  1.207  0.189], eps-coef true -6.90961e-03, L_box(w) -6.90965e-03, |A - A4D - L_box(w)|/|A4D| = 9.5e-05 (104s)
+   sample 15: |Khat|/eps = 4.906, w = [0.074 0.394 0.055 0.477], eps-coef true 4.69365e-03, L_box(w) 4.69855e-03, |A - A4D - L_box(w)|/|A4D| = 1.8e-03 (110s)
+
+   mean eps-coef (true amplitude) = -1.53372e-03 +- 1.0e-03; prediction L_box(E[w]) = 1.26651e-03
+   mean L_box(w(khat)) = -1.53367e-03 +- 1.0e-03 (same samples)
+   control variate: mean(true - L_box(w)) = -5.28e-08 +- 5.3e-07  (relative to |pred|: 4.2e-05); max per-sample dev 1.8e-03
+PASS true-amplitude profile average = A_4D + L_box(E[w]) within MC error

@@ -1,0 +1,1 @@
+j1_kernels.wl rerun with wolframscript (arguments 2 and 4) in this directory; the resulting kernels_d2.json and kernels_d4.json were identical (json equality) to calc/trackJ/ and were deleted. Python outputs here are byte-identical to the author's .out files (diff -q).

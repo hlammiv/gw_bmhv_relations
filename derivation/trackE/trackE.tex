@@ -1,0 +1,238 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,slashed,geometry,hyperref,booktabs,array,enumitem}
+\geometry{margin=1in}
+\newcommand{\gf}{\gamma_5}
+\newcommand{\pb}{\bar p}
+\newcommand{\ph}{\hat p}
+\newcommand{\sla}[1]{\slashed{#1}}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\Gch}{\Gamma_{\chi}}
+\newcommand{\st}[1]{\textsf{[#1]}}
+\newtheorem{prop}{Proposition}
+\newtheorem{lem}{Lemma}
+\newtheorem{conj}{Conjecture}
+\theoremstyle{remark}
+\newtheorem{rem}{Remark}
+\title{Track E: the Nielsen--Ninomiya side of the lattice/continuum-regulator dictionary}
+\date{\today}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Status labels.} \st{P} proven here (short algebraic proof in the text).
+\st{V:\,e$n$} verified by script \texttt{calc/trackE/e$n$\_*.py} (all scripts assert and exit non-zero on failure; \texttt{run\_all.sh} runs them).
+\st{L} taken from the literature; I name the paper only where I read the statement in its TeX source.
+\st{A} analogy, not a theorem. \st{O} open or failed.
+
+\section{Conventions}
+Euclidean signature, hermitian $\gamma$'s. $D$ is the kinetic operator, $S=D^{-1}$. The Ginsparg--Wilson (GW) relation is written as in
+\texttt{gw\_bmhv.tex},
+\begin{equation}
+\{\gf,D\}=D\gf R D\quad\Longleftrightarrow\quad \{\gf,S\}=\gf R ,\qquad R\equiv\gf\{\gf,S\}. \label{eq:GW}
+\end{equation}
+Every invertible $D$ satisfies \eqref{eq:GW} for some $R$; the content is in the properties of $R$.
+BMHV: $d=4+2\kappa$ ($\kappa=-\epsilon$), $p=\pb+\ph$, $\{\gf,\bar\gamma^\mu\}=0$, $[\gf,\hat\gamma^a]=0$, $D=i\sla{\pb}+i\sla{\ph}$,
+$R=-2i\sla{\ph}/p^2$.
+
+In $2$D: $\gamma_1=\sigma_1$, $\gamma_2=\sigma_2$, $\gf=\sigma_3$, $\epsilon_{12}=+1$, $\tr(\gf\gamma_\mu\gamma_\nu)=2i\epsilon_{\mu\nu}$.
+For an operator $D(p)=i\gamma_\mu v_\mu(p)+W(p)$ with $[W,\gf]=0$, the naive axial rotation is broken by
+$X=\bar\psi\,\gf W\psi+\bar\psi W\gf\,\psi$ (vertex $\gf[W(p)+W(p+q)]$), and I define
+\begin{equation}
+T_\nu(q)=-\!\int\!\frac{d^2p}{(2\pi)^2}\,\tr\!\big[\gf\,(W(p)+W(p+q))\,S(p)\,V_\nu\,S(p+q)\big]\ \xrightarrow{q\to0}\ \frac{i}{\pi}\,\epsilon_{\nu\lambda}q_\lambda\;c ,
+\label{eq:cdef}
+\end{equation}
+with $V_\nu=\partial D/\partial p_\nu$ at the midpoint. The number $c$ is the anomaly coefficient carried by the breaking term, in units of the
+anomaly of one massless Dirac fermion; the Schwinger-model value $\partial_\mu j_5^\mu\propto\frac1\pi\epsilon_{\mu\nu}\partial_\mu A_\nu$ is $|c|=1$.
+
+\section{The no-go statements}
+\subsection{Lattice (for reference)}
+\st{L} Kaplan's lectures (0912.2560) state the Nielsen--Ninomiya theorem as: $\tilde D(p)$ cannot be (1) periodic and analytic in $p$, (2) $\propto\gamma_\mu p_\mu$ at small $p$,
+(3) invertible except at $p=0$, and (4) anticommuting with $\Gamma$. For naive fermions the similarity transformation that brings the operator at each Brillouin-zone corner to standard form flips the sign of $\Gamma$
+on half of the corners, and the exact lattice U(1) becomes fermion number of $2^{d-1}$ Dirac fermions. The mathematical input is topological: a vector field on the torus has $\sum_{\rm zeros}\chi_z=0$,
+$\chi_z=\mathrm{sign}\det\partial v(z)$ (Poincar\'e--Hopf). The compact Brillouin zone \emph{forces} the doublers.
+
+\subsection{Dimensional regularization: the no-go is algebraic}
+\st{L} BMHV review (2303.09120) and Jegerlehner (hep-th/0005255): in $d\neq4$ one cannot have
+(a) $\{\gf,\gamma^\mu\}=0$ for all $\mu$, (b) cyclic trace, (c) $\tr(\gf\gamma^\mu\gamma^\nu\gamma^\rho\gamma^\sigma)\neq0$, because (a)+(b)+$\gamma^\alpha\gamma_\alpha=d$ give $(d-4)\,t=0$.
+This is the standard statement and it is the whole no-go. Nothing topological enters.
+
+\begin{prop}[integer-dimension model]\label{prop:taste}
+\st{P}\st{V:\,e1} Let $d=4+2k$, $k\ge1$, and realize the Clifford algebra on $\mathbb C^4\otimes\mathbb C^{2^k}$ by
+$\bar\gamma^\mu=\gamma^\mu\otimes 1$, $\hat\gamma^a=\gf\otimes\Gamma^a$ $(a=1..2k)$, with $\Gamma^a$ the generators of $\mathrm{Cl}(2k)$ and $\Gch$ its chirality matrix. Then
+(1) $\gf^{\rm BMHV}=\gf\otimes 1$;
+(2) the matrices anticommuting with all $d$ generators are spanned by $G=\gf\otimes\Gch$;
+(3) $\tr(G\,\gamma\gamma\gamma\gamma)=0$, while $\tr(\gf^{\rm BMHV}\bar\gamma^\mu\bar\gamma^\nu\bar\gamma^\rho\bar\gamma^\sigma)=2^k\,4\,\epsilon^{\mu\nu\rho\sigma}$;
+(4) a matrix $T$ that anticommutes with an invertible $M$ is traceless.
+\end{prop}
+\noindent \st{L} The integer-$D=2n$ realization of the 't~Hooft--Veltman algebra, with $\gf$ built from the four physical $\gamma$'s, is in Jegerlehner, Sec.\ ``Non-existence of a chirally invariant DR''; that the $D$-dimensional chirality matrix
+anticommutes with everything and has vanishing four-$\gamma$ trace is standard. What I add is only the tensor-product (``taste'') notation.
+
+\paragraph{Reading, and its limits.} \st{A} In this model NDR and BMHV use the same kinetic operator and differ in the chirality matrix of the vertex: $\gf\otimes\Gch$ (traceless in the internal space) against $\gf\otimes1$.
+The one-loop $AVV$ integrand with $G$ and four-dimensional external momenta vanishes pointwise \st{V:\,e1}. This resembles the naive-fermion statement, but it is an analogy and not more:
+\begin{itemize}[nosep]
+\item \st{V:\,e1(7)} $1\otimes\Gch$ does not commute with $D$ (the evanescent term $i\gf\otimes\ph\!\cdot\!\Gamma$ anticommutes with it). Its eigenspaces are not invariant sectors and are not species. In the mass eigenbasis of $\tau=\ph\!\cdot\!\Gamma/|\ph|$,
+which is the basis of Sec.~\ref{sec:kk}, $\Gch$ is purely off-diagonal: the NDR $\gf$ is a mode-\emph{changing} vertex between the $+\mu$ and $-\mu$ modes. Naive doublers are $D$-invariant sectors on which the exact U(1) is diagonal.
+\item \st{V:\,e1(7)} $\tr(G\gamma^1\cdots\gamma^d)\neq0$. The model agrees with NDR only for traces with fewer than $d$ independent directions; the pointwise vanishing in $d=6$ relies on four-dimensional external legs and fails with a $d$-dimensional internal gauge line.
+For chiral gauge theories the vertices also differ ($\bar\gamma^\mu P_L$ against $\gamma^\mu P_L$).
+\item Item (4) holds for any non-anomalous flavour-non-singlet generator (e.g.\ $\tau_3\gf$ for two continuum flavours). It is the definition of a non-anomalous symmetry, not something specific to doubling.
+\item No compact momentum space, no forced doublers, $2^k$ continued to $1$, and in NDR the cancellation loses the anomaly of the single physical fermion instead of describing a physical vector-like spectrum.
+\end{itemize}
+The part of the parallel I would keep as a remark is the staggered one: exact non-singlet symmetry (NDR vertex) against a singlet axial current that is anomalous and not exactly conserved (BMHV vertex).
+
+\section{BMHV as a tower of massive modes}\label{sec:kk}
+With the realization of Prop.~\ref{prop:taste}, $D=i\sla{\pb}\otimes1+i\gf\otimes\mu\tau$, $\mu=|\ph|$, $\tau^2=1$.
+The rotation $\psi\to e^{-i\pi\gf/4}\psi$, $\bar\psi\to\bar\psi e^{-i\pi\gf/4}$ turns this into $i\sla{\pb}+\mu\tau$. The breaking operator $2\bar\psi\gf\, i\sla{\ph}\,\psi$ becomes $2\mu\,\bar\psi\gf\tau\psi$.
+\st{L} $\sla k_{[d]}\to\sla k_{[4]}+i\mu\gf$, $\ph^2\to\mu^2$ is the FDF scheme (Gnendiger et al., 1705.01827); integrating over the $(-2\epsilon)$-dimensional momentum as a mass is the standard $\mu^2$-integral technique; the anomaly from the $\ph^2$ term is the original
+'t~Hooft--Veltman mechanism. Track B (\texttt{trackB.tex}) has the same mode decomposition with background fields.
+
+\begin{prop}[pointwise equivalence]\label{prop:pointwise}
+\st{V:\,e2(A)} For $d=4+2$ and $d=2+2$, with external momenta and vertices in the physical dimensions, the fermion-loop integrand with the BMHV breaking insertion equals
+$2^k$ times the integrand of a loop of one Dirac fermion of mass $\mu$ with the insertion $2\mu\gf$.
+\end{prop}
+
+\begin{lem}[DR measure; elementary]\label{lem:dr}
+\st{P}\st{V:\,e2(B)} $\int\!\frac{d^{2\kappa}\ph}{(2\pi)^{2\kappa}}f(\ph^2)=\frac{(4\pi)^{-\kappa}}{\Gamma(\kappa)}\int_0^\infty\!dt\,t^{\kappa-1}f(t)$, and by integration by parts
+\begin{equation}
+\frac{1}{\Gamma(\kappa)}\int_0^\infty\!dt\,t^{\kappa-1}G(t)=-\frac{1}{\Gamma(\kappa+1)}\int_0^\infty\!dt\,t^{\kappa}G'(t)\ \xrightarrow{\kappa\to0}\ G(0)-G_\infty ,
+\end{equation}
+provided $G\to G(0)$ at $0$ with $G-G(0)$ integrable against $dt/t$, and $G=(\text{positive powers})+G_\infty+o(1)$ at infinity with no bare $\ln t$ at either end. This is the $\kappa\to0$ form of the Frullani integral.
+A $\ln t$ at infinity gives a $1/\kappa$ pole \st{V:\,e2(B)}.
+\end{lem}
+\noindent \textbf{Hypothesis on the inner integral.} $G(\mu^2)$ is the physical-dimension integral at fixed $\mu$. If it is only conditionally convergent it must be done by symmetric integration.
+
+\paragraph{What the lemma gives, with its exact scope.} Scope: \emph{finite amplitudes of a single fermion loop with physical-dimension external legs, at non-exceptional momenta.}
+\begin{enumerate}[nosep]
+\item \st{P} $\int d^{2\kappa}\ph\,(\ph^2)^\alpha=0$ for every $\alpha$: the DR measure has zero total weight and kills every moment, i.e.\ it imposes all Pauli--Villars conditions $\sum_ic_iM_i^{2n}=0$ at once. A single PV field does not.
+\item \st{V:\,e2(C,D,E)} Anomaly: for the breaking insertion $G(0)=0$ at $q\ne0$, so the BMHV result is $-G_\infty$, the non-decoupling limit of a massive loop. 2D: $G=-(i/\pi)\epsilon_{\nu\lambda}q_\lambda\,g$, $g=\int_0^1dx\,\mu^2/(\mu^2+x(1-x)q^2)$, $c_{\rm BMHV}=+1$.
+4D: numerator $-8\mu^2\epsilon^{\alpha\beta\rho\sigma}k_{1\rho}k_{2\sigma}$ pointwise (sign checked), $\int\!\frac{d^4p}{(2\pi)^4}(p^2+\mu^2)^{-3}=1/(32\pi^2\mu^2)$, $1/(4\pi^2)$ per diagram.
+\item \st{V:\,e2(H)} A $\gf$-even example: the full 2D vacuum polarization. With symmetric integration $\Pi^{(\mu)}_{\nu\lambda}=\frac1{2\pi}[\delta_{\nu\lambda}+2(q_\nu q_\lambda-q^2\delta_{\nu\lambda})J(\mu)]$, $G_\infty=\delta_{\nu\lambda}/2\pi\neq0$, and
+$G(0)-G_\infty=-\frac1\pi(\delta_{\nu\lambda}-q_\nu q_\lambda/q^2)$, the transverse DR result. In this class ``BMHV $=$ massless loop minus the $M\to\infty$ limit of a massive loop'' is literally true.
+\item \st{O} \textbf{Failure.} If the fixed-$\mu$ integral is log divergent (4D vacuum polarization) the continuation has a $1/\kappa$ pole; BMHV has a pole and a scale, and one PV field does not even make the amplitude finite. ``BMHV is PV at $M=\infty$'' is false as an unqualified statement.
+\item \textbf{Relation to Conjecture A.} What is shown is the known one-loop fact that an evanescent numerator in a finite one-loop amplitude leaves the $\mu^0$ term of a large-mass expansion, a polynomial (rational terms, one-loop Bonneau), restated in PV language.
+It is \emph{not} a proof of Conjecture A in any case where the conjecture is in doubt: insertions of the non-local $R$ with subdivergences, internal $d$-dimensional gauge lines, $\ln\mu$ terms, or beyond one loop are all outside the scope. $G(0)=0$ also fails at exceptional kinematics ($q\to0$, where $g\equiv1$ and the scaleless integral gives $0$; massless thresholds).
+\end{enumerate}
+
+\section{A chirality sum rule: definition, not theorem}\label{sec:sumrule}
+\begin{prop}[2D lattice operators; numerical]\label{prop:species}
+\st{V:\,e3} For $D(p)=i\gamma_\mu v_\mu(p)+W(p)$ on the 2D Brillouin zone and $q$ small compared with all nonzero $|W(z)|$,
+$c=-\sum_{z:\,v(z)=0,\,W(z)\ne0}\chi_z=-2N_{\rm sgn}$, with $N_{\rm sgn}=\frac1{4\pi}\int d^2p\,\mathrm{sgn}(W)\,n\!\cdot\!(\partial_1n\times\partial_2n)$, $n\propto(v_1,v_2,W)$.
+\end{prop}
+\noindent This is a 2D version of the statement, attributed to Karsten--Smit in Golterman's review, that the Wilson term produces the correct anomaly (here: Wilson-term insertion $=$ minus the anomaly of the massive doublers). Verified on eight separable operators by me and on three non-separable ones by the referee (\texttt{calc/refE/r3\_species.py}). No analytic proof of the first equality is given.
+It lives on a compact Brillouin zone where $\sum\chi=0$ is automatic, so \emph{it does not test any continuum statement}. The 4D lattice case is quoted, not recomputed.
+
+\paragraph{The organizing definition.} For a regulator that can be written as four-dimensional species $i$ with weights $c_i$ and chiralities $\chi_i$, call it \emph{balanced} if $\sum_ic_i\chi_i=0$. This is a theorem with content only for Pauli--Villars-like species ($v=p$, minimal coupling), where it is the PV finiteness condition $\sum c_i=0$ and is old.
+Elsewhere it is a bookkeeping device, and it covers two different mechanisms that should not be merged:
+\begin{center}\small
+\begin{tabular}{@{}p{5.2cm}p{4.2cm}p{5.2cm}@{}}
+\toprule
+mechanism & where & what happens to the anomaly\\
+\midrule
+(I) equal $\chi$, weights cancel between light and heavy: $\sum c_i=0$ & PV; DR measure (BMHV vertex); massive lattice doublers (there $\chi$ cancels, by Poincar\'e--Hopf) & produced: light-sector anomaly $=$ minus the non-decoupling heavy-sector term\\
+(II) all $c_i=1$, $\chi$ cancels among \emph{massless} modes & naive, staggered; NDR vertex (in the sense of Prop.~\ref{prop:taste} only) & lost: the exact symmetry is non-anomalous; ``regulated theory with an exact symmetry has zero total anomaly''\\
+\bottomrule
+\end{tabular}
+\end{center}
+\st{O} The rule is neither sufficient nor necessary outside the PV class. For $D=i\sla p(1+p^2/\Lambda^2)$, partial fractions give $S=\frac1{i\sla p}-\frac12\big[\frac1{i\sla p+\Lambda}+\frac1{i\sla p-\Lambda}\big]$ \st{V:\,e2(J)}: counted by propagator poles the weights $(1,-\frac12,-\frac12)$ are balanced, yet the loop is unregulated
+(the vertices grow; the 2D surface term is $(2N+1)/2\pi$, \st{V:\,e2(G)}) and no anomaly is produced. Counted by real zeros of $v$ there is one species, the rule is violated, and the operator is local with exact $\gf$. The species count itself is ambiguous.
+So I do not claim a continuum Nielsen--Ninomiya theorem. The lattice theorem is topological; the DR no-go is the algebraic identity $(d-4)t=0$; the PV statement is the PV condition.
+
+\section{The dictionary}
+\paragraph{Which operator is asked to satisfy \eqref{eq:GW}.} $R=\gf\{\gf,S\}$ depends on the operator, and a regulator with auxiliary fields offers more than one. I use two packagings and apply both to every row \st{V:\,e2(I)}.
+\begin{description}[nosep,leftmargin=1.2em]
+\item[P1, full operator:] the kinetic operator of each field or mode of the regulated action, as it stands.
+\item[P2, ratio operator:] the single operator whose determinant is the regulated determinant after the regulator fields are integrated out, e.g.\ $\mathcal D_{\rm PV}=M\sla D/(\sla D+M)$ (Clancy--Kaplan--Singh).
+\end{description}
+For PV: P1 gives $R=0$ on the physical field and $R=2M/(p^2+M^2)$ on the ghost, the resolvent form $2W/(v^2+W^2)$; P2 gives $R=2/M$. Same regulator.
+For BMHV: P1 on the $d$-dimensional operator gives $R=-2i\sla{\ph}/p^2$, scale-free, with no contact term at any order; P1 mode by mode gives $2\mu\tau/(\pb^2+\mu^2)$, analytic, range $1/\mu$.
+P2 mode by mode: each $\ph$-mode is a 4D fermion of mass $m=|\ph|$ whose ratio operator $m\bar{\sla D}/(\bar{\sla D}+m)$ has the local, field-independent $R=2/m$ (Track B), and by Lemma~\ref{lem:dr}, within its scope, the measure reduces the tower to the single ratio operator at $m\to\infty$.
+For Wilson there are no regulator fields and P1$=$P2: $R_W=2W/(s^2+W^2)=a\,[1-a^2p_1^2p_2^2/(2p^2)+\dots]$ in 2D \st{V:\,e2(I)}: the contact term $a$ of the overlap plus a non-analytic $O(a^3)$ artefact.
+The overlap has $R=a$ exactly \st{V:\,e2(I)}; it is the P2 operator of the domain-wall tower.
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}>{\raggedright}p{2.0cm}>{\raggedright}p{2.5cm}>{\raggedright}p{2.9cm}>{\raggedright}p{2.9cm}>{\raggedright}p{2.2cm}>{\raggedright\arraybackslash}p{1.5cm}@{}}
+\toprule
+ & gives up & anomaly from & $R$, P1 (full) & $R$, P2 (ratio) & status\\
+\midrule
+naive & single species & absent (mechanism II) & $0$ & $0$ & \st{L}\st{V:\,e3}\\
+staggered (Eucl.) & single species; exact singlet axial & singlet current not conserved & $0$ & $0$ & \st{L}\\
+Wilson & $\{\gf,D\}=0$ & Wilson-term insertion, $c=1$ (2D) & $a+O(a^3)$ non-analytic & same & \st{V:\,e3,e2}\\
+domain wall $\to$ overlap & 4-dimensionality $\to$ $\{\gf,D\}=0$ & bulk inflow $\to$ Jacobian & not computed (5D) & $a$, exact contact & \st{L}\st{V:\,e2(I)}\\
+SLAC & locality & ill-defined vertices & $0$ & $0$ & \st{L}\\
+CPS Hamiltonian & $[Q_V,Q_A]=0$ or integrality & operator Schwinger term & n/a & n/a & \st{L}\st{V:\,e4}\\
+\midrule
+NDR & $\tr(\gf\gamma^4)\ne0$ & absent (lost) & $0$ & $0$ & \st{L}\st{V:\,e1}\\
+non-cyclic trace & cyclicity & reading point & $0$ & $0$ & \st{L}\\
+BMHV & $\{\gf,\hat\gamma\}=0$ & evanescent insertion $=-G_\infty$ & $-2i\sla{\ph}/p^2$; per mode $\frac{2\mu\tau}{\pb^2+\mu^2}$ & per mode $2/m$; tower $\to$ PV at $m\to\infty$ (scope of Lemma~\ref{lem:dr}) & \st{V:\,e2}\\
+Pauli--Villars & positivity & $2M\bar\Phi\gf\Phi$ & $0$ ($\psi$); $\frac{2M}{p^2+M^2}$ ($\Phi$) & $2/M$ & \st{L}\st{V:\,e2}\\
+Frolov--Slavnov & finite field content & tower $\leftrightarrow$ extra dimension & not computed & not computed & \st{L}\st{O}\\
+higher cov.\ derivative & one-loop finiteness & supplementary regulator & $0$ & $0$ & \st{V:\,e2(G,J)}\\
+momentum cutoff & vector gauge invariance & surface term & $0$ & $0$ & \st{V:\,e2(G)}\\
+gradient flow (GK) & decoupled mirrors & as overlap & -- & $a$ (lattice) & \st{L}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Sources for \st{L}: Clancy--Kaplan--Singh 2309.08542 (PV and overlap as GW solutions); Kaplan 0912.2560 (PV anomaly, domain-wall inflow, SLAC); Narayanan--Neuberger hep-lat/9307006 (``infinite number of Pauli--Villars fields with heavy masses and alternating statistics'', citing Frolov--Slavnov);
+BMHV review 2303.09120 (reading-point schemes); abstracts and introductions of 1511.03649, 1610.02151. No continuum-perturbative gradient-flow regulator of fermion loops appears in the papers I read.
+
+\paragraph{Classification with one packaging at a time.}
+\begin{itemize}[nosep]
+\item \textbf{P1.} Wilson, the PV ghost and each BMHV mode all have $D=D_\chi+W$, $[W,\gf]=0$, and the resolvent $R=2W/(v^2+W^2)$. This is the statement ``BMHV is a Wilson-type regulator'' already in \texttt{gw\_bmhv.tex}; it is not a Track~E result.
+Within P1 the three differ: Wilson's $R$ is a contact term $a$ up to an irrelevant non-analytic $O(a^3)$ piece; the PV ghost's and a single BMHV mode's are analytic with range $1/M$, $1/\mu$; the $d$-dimensional BMHV $R$ has no contact term and no scale. Under P1, BMHV most resembles a continuum of PV ghosts (equivalently Wilson masses), not Wilson itself.
+\item \textbf{P2.} PV, the overlap and each BMHV mode have a constant contact $R$ ($2/M$, $a$, $2/m$), field independent. Under P2, for four-dimensional backgrounds and one fermion loop, BMHV resembles PV, which is the continuum GW solution; in that restricted sense it is overlap-like. With dynamical photons $\ph$ is not conserved along a fermion line and the mode decomposition is lost (Track B).
+\item \textbf{Locality of $R$ therefore distinguishes packagings, not regulators.} Wilson relates to the overlap (through the domain-wall tower) as the PV ghost relates to $\mathcal D_{\rm PV}$ and as a BMHV mode relates to its ratio operator.
+\end{itemize}
+\textbf{Withdrawn.} The first version of this note paired ``BMHV $\leftrightarrow$ Wilson, not overlap'' with ``PV $\leftrightarrow$ overlap'' and drew a warning for Conjecture~B. That mixed P1 for BMHV with P2 for PV and contradicted Lemma~\ref{lem:dr}. The warning does not survive: this track neither supports nor undermines Conjecture~B.
+What it does supply is the constructive reading that, for 4D backgrounds, BMHV can be repackaged mode by mode with local field-independent $R=2/m$, which is the property Step~3 of \texttt{gw\_bmhv.tex} asks for; whether anything survives with internal gauge lines is Track~B's question.
+Note also that \texttt{gw\_bmhv.tex} says PV has ``$R=O(1/M)$ (local only as $M\to\infty$, which is where the Frolov--Slavnov/overlap connection comes from)''. In P2, $R=2/M$ is a contact term at every $M$, and the Frolov--Slavnov connection concerns the infinite tower, not the single field. I cannot edit that file; it should be corrected there.
+
+\st{A} Golterman's review (hep-lat/0011027) introduces a Wilson term coupling the charged left-handed field to a neutral right-handed spectator and says this form \emph{fails}: the gauge degrees of freedom bring the doublers back and the theory is vector-like.
+Counterterms enter only in the gauge-fixing approach discussed later in that review. The resemblance to the BMHV chiral gauge theory (sterile partner, symmetry-breaking regulator term, restoring counterterms) is to that gauge-fixing approach, and it is a resemblance only.
+
+\section{Hamiltonian evasions}
+Everything verified in this section reproduces known results; none of it is new.
+\subsection{Chatterjee--Pace--Shao and Yamaoka, reproduced}
+\st{L}\st{V:\,e4(1)} For $H=-i\sum_j(c_j^\dagger c_{j+1}+c_jc_{j+1}^\dagger)$, $c_j=\frac12(a_j+ib_j)$: $Q_n=\frac i2\sum_ja_jb_{j+n}$, $G_n=\frac i2\sum_j(a_ja_{j+n}-b_jb_{j+n})$ commute with $H$ and obey the Onsager algebra;
+$Q_A=Q_1$ is integer-valued and does not commute with $Q_V=Q_0$; $\tilde Q_A=\frac12(Q_1+Q_{-1})$ commutes with $Q_V$ and is not integer-valued; $[q^V_j,\tilde q^A_{j'+\frac12}]=\frac i2(\delta_{j,j'}-\delta_{j-1,j'})h_{j'+\frac12}$ (all CPS).
+Rewriting CPS's $[Q_V,Q_A]=iG_1$: $G_1=H_b-H_a$ and $[q^V_j,q^A_{j'+\frac12}]=i(\delta_{j,j'}h^b_{j'+\frac12}-\delta_{j-1,j'}h^a_{j'+\frac12})$ with $h^{a,b}$ the two Majorana hopping densities. These follow in one line from CPS's definitions.
+
+\st{V:\,e4(2)} $\Tr h=0$ and the Fermi-sea value is $\langle h\rangle\to-2/\pi$, which gives the Schwinger-term coefficient $1/\pi$. The operator in the commutator is the nearest-neighbour \emph{hopping} operator whatever $H$ is: under $H\to H+gH_3$ (which preserves the charges) its Fermi-sea value stays $-2/\pi$ while the energy density changes.
+This is the tight-binding $f$-sum rule for $[\text{density},\text{current}]$, not a statement about the vacuum energy.
+\st{V:\,e4(3)} With a constant link phase, $\tilde Q_A(U)=\sum_k\cos(k-A)n_k$ changes by $-2+O(L^{-2})$ per flux quantum.
+
+\st{L}\st{V:\,e4(4)} Yamaoka (2504.10263, App.~B) states $Q_\chi=\sum\psi^\dagger\gamma^5(1-\frac12\mathcal D_W)\psi=\tilde Q_A$ and $\epsilon_k^2/4+q_k^2=1$. The script now builds $\mathcal D_W$, $\gamma^5=\sigma_2$ and the map $\psi_j=(c_{2j},ic_{2j+1})$ from Yamaoka's definitions and checks
+$\mathcal D_W(1)^\dagger\mathcal D_W(1)=1$, the GW relation, and $Q_\chi=\tilde Q_A$ exactly (Yamaoka's $H$ is minus CPS's). So the GW-type charge is the unquantized commuting one, not the Onsager charge; this is Yamaoka's conclusion (CPS trace it to earlier work), and it concerns the 1+1D \emph{Hamiltonian} GW relation, where Wilson $=$ overlap is special to one spatial dimension.
+Carrying it over to the Euclidean L\"uscher symmetry of \texttt{gw\_bmhv.tex} is analogy.
+
+\subsection{Is there a continuum counterpart?}
+\paragraph{(i) Standard.} \st{L} CPS quote $\frac d{dt}\mathcal Q^A=-\frac1\pi\int E$. The standard consequence, not re-derived here: $\tilde Q_5=Q_5+\frac1\pi\int A_1$ is conserved, commutes with $Q_V$ and small gauge transformations, shifts by an even integer under large ones, and its density has a c-number commutator $\propto\frac i\pi\delta'$ with the Gauss-law generator.
+So ``conserved, fails to commute with Gauss-law generators by an amount fixed by the anomaly'' exists in the continuum as a c-number.
+\paragraph{(ii) Dimensional regularization.} \st{O} No counterpart of the Onsager structure. DR has no Hilbert space; the mode tower is not positive. CPS's finite-dimensional argument ($\Tr[A,B]=0$) has as its nearest analogue the sum rule $\lim_{Q^2\to\infty}Q^2\Pi(Q^2)=\frac1\pi\sum_ic_i$ for the Schwinger term \st{V:\,e2(C)} (and $g=1-\pi Q^2\Pi_\mu$),
+which is the PV condition again. \st{A} The natural regulated charges of regulators that keep U(1)$_V$ manifest are of the commuting, unquantized type; for a massive mode $\hat q=kh/E^2$ is just the helicity-like projection, a trivial identity.
+\paragraph{(iii) Remark.} In the Nambu basis $Q_n\leftrightarrow\cos(kn)\tau_3+\sin(kn)\tau_2$, $G_n\leftrightarrow-2\sin(kn)\tau_1$ \st{V:\,e4(5), lattice}, and the same $2\times2$ relations hold for real $n$ and $k$. In the continuum this is $e^{i\varepsilon P_b}Q_Ve^{-i\varepsilon P_b}$, a relative translation of two decoupled Majorana fields, available in any such free theory.
+It is true, trivial, unrelated to the anomaly, and nothing in the continuum forces its use; the continuum operator statements were not tested beyond the $2\times2$ identity.
+
+\subsection{The GW-deformed symmetry and gauge transformations}
+\st{P}\st{V:\,e5} Let $S_A=S_\chi[A]+\frac12R$, $\{\gf,S_\chi\}=0$, $[\gf,R]=0$, $R$ independent of $A$, $D_A=S_A^{-1}$, $\hat\gamma_5=\gf(1-RD_A)$. Under $S_\chi\to S_\chi+i[\omega,S_\chi]$,
+\begin{align}
+\delta_\omega\ln\det D_A=\tfrac i2\Tr\big(\omega[R,D_A]\big),\qquad
+\delta_\omega\hat\gamma_5-i[\omega,\hat\gamma_5]=i\gf(1-\tfrac12RD_A)[\omega,R]D_A .
+\end{align}
+For constant $R$ both vanish. For the $d$-dimensional BMHV $R$, $[\omega,R]\ne0$ for local $\omega$: the deformed axial transformation commutes with $Q_V$ but not with local gauge transformations. \st{O} $\Tr(\omega[R,D_A])$ was not evaluated.
+\emph{Jacobian.} For \emph{invertible} $D_A$, $\hat\gamma_5=-S_A\gf D_A$ is similar to $-\gf$ and the \emph{global} Jacobian $\Tr\gf+\Tr\hat\gamma_5$ vanishes identically (this is all \texttt{e5} tests: a random invertible $D$ with equal chirality blocks). That says nothing about the local Jacobian density, and it does not apply when $D$ has zero modes:
+on the lattice $\Tr\gf(2-aD)=2\,\mathrm{index}$ and the local density $-a\,\tr\gf D(x,x)$ is the anomaly. In DR the perturbative global and local Jacobians of the deformed transformation with the full $R=\gf\{\gf,S_A\}$ vanish by cyclicity, and the anomaly is in the evanescent operator (Track B treats the alternatives).
+
+\section{What is rigorous, what is analogy, what is new}
+\begin{description}[nosep,leftmargin=1.2em]
+\item[Rigorous (proof and script), all elementary or known.] Prop.~\ref{prop:taste} (Clifford algebra; Jegerlehner for the realization). Lemma~\ref{lem:dr} (integration by parts) and items 1--3 within the stated scope. Prop.~\ref{prop:pointwise} for $d=4+2$, $2+2$. The values of $R$ in both packagings for PV, Wilson (2D), overlap (2D, free), BMHV modes. The finite-matrix identities of the last subsection. The Hamiltonian commutators (CPS, Yamaoka).
+\item[Numerical only.] Prop.~\ref{prop:species}: 2D, eleven operators in total, no analytic proof.
+\item[Analogy.] NDR $\leftrightarrow$ naive/staggered. BMHV $\leftrightarrow$ Wilson-type (P1) and BMHV $\leftrightarrow$ PV/overlap-type (P2, 4D backgrounds). The balanced-species bookkeeping outside the PV class. BMHV chiral gauge theory $\leftrightarrow$ the gauge-fixing lattice approach. Hamiltonian GW charge $\leftrightarrow$ Euclidean L\"uscher symmetry.
+\item[Fails.] A topological (Poincar\'e--Hopf) argument for DR. A continuum Nielsen--Ninomiya theorem beyond the PV condition. A DR counterpart of the Onsager algebra. A classification of regulators by locality of $R$. The ``warning for Conjecture~B''. A proof of Conjecture~A.
+\item[New.] Nothing that I can defend as a new result. The note is a dictionary. The two observations I have not found stated in the papers in \texttt{papers/} are (i) the tensor-product reading of the NDR and BMHV $\gf$ as non-singlet and singlet in one integer-$d$ model, and (ii) that the locality of $R$ is a property of the packaging (P1 against P2), uniformly for PV, BMHV modes and Wilson/overlap; (ii) arose from the referee's and Track B's computations. I did not search beyond that folder.
+\end{description}
+
+\paragraph{Remaining weak points.} Sec.~\ref{sec:kk} is one fermion loop with physical external legs. Prop.~\ref{prop:species} is 2D and numerical. The P2 reading of BMHV exists only for 4D backgrounds. The domain-wall and Frolov--Slavnov $R$ entries are not computed. Staggered entries rest on cited sentences.
+
+\begin{thebibliography}{9}\small
+\bibitem{} Papers read in TeX source (arXiv numbers): 0912.2560; hep-lat/0011027; hep-th/0005255; 2303.09120; 1705.01827; 1803.09764; 2309.08542; 2312.04012; 2409.12220; 2504.10263; hep-lat/9307006; 1511.03649; 1610.02151. Also \texttt{derivation/trackB/trackB.tex} and \texttt{derivation/trackE/referee\_report.md}.
+\end{thebibliography}
+\end{document}

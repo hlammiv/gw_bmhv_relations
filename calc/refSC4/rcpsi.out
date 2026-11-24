@@ -1,0 +1,23 @@
+one loop: eta^0 = -CA*(-2*L**2*ep**2*xi + 6*L*ep**2*xi + 4*L*ep*xi + 2*ep**2*xi*z2 - 11*ep**2*xi - ep**2 - 6*ep*xi - 4*xi)/(8*ep) | eta^1 = CA/4 + ep*(-CA*L/4 + CA*xi/8 + 3*CA/8)
+CT_Fk        colour I*CA/2  N-scan {2: 1j, 3: 1.5j, 4: 2j, 5: 2.5j}
+CT_Fv        colour I*CA/2  N-scan {2: 1j, 3: 1.5j, 4: 2j, 5: 2.5j}
+CT_Ck        colour I*CA/2  N-scan {2: 1j, 3: 1.5j, 4: 2j, 5: 2.5j}
+CT_Cv        colour I*CA/2  N-scan {2: 1j, 3: 1.5j, 4: 2j, 5: 2.5j}
+CT_Gg        colour I*CA/2  N-scan {2: 1j, 3: 1.5j, 4: 2j, 5: 2.5j}
+CT_Rv        colour I*CA/2  N-scan {2: 1j, 3: 1.5j, 4: 2j, 5: 2.5j}
+L1_ladder    colour -CA**2/4  N-scan {2: (-1+0j), 3: (-2.25+0j), 4: (-4+0j), 5: (-6.25+0j)}
+L2_crossed   colour 0  N-scan {2: 0j, 3: 0j, 4: 0j, 5: (-0+0j)}
+L3_3gF       colour CA**2/4  N-scan {2: (1+0j), 3: (2.25+0j), 4: (4+0j), 5: (6.25+0j)}
+L4_3gC       colour -I*CA**2/4  N-scan {2: -1j, 3: -2.25j, 4: -4j, 5: -6.25j}
+L5_gSEg      colour I*CA**2/2  N-scan {2: 2j, 3: 4.5j, 4: 8j, 5: 12.5j}
+L6_gSEc      colour -I*CA**2/2  N-scan {2: -2j, 3: -4.5j, 4: -8j, 5: -12.5j}
+L7_Fvert     colour I*C2*CA/2 - I*CA**2/4  N-scan {2: -0.25j, 3: -0.25j, 4: -0.25j, 5: -0.25j}
+L8_FSE       colour I*C2*CA/2  N-scan {2: 0.75j, 3: 2j, 4: 3.75j, 5: 6j}
+L9_Cvert     colour -I*CA**2/4  N-scan {2: -1j, 3: -2.25j, 4: -4j, 5: -6.25j}
+L10_CSE      colour -I*CA**2/2  N-scan {2: -2j, 3: -4.5j, 4: -8j, 5: -12.5j}
+eta^0  C2**2:  poles 0 ;  finite 0
+eta^0  C2*CA:  poles xi*(xi - 5)/(24*ep) ;  finite -xi*(17*xi - 33)/576
+eta^0  CA**2:  poles -xi*(ep*xi - ep + 2*xi + 3)/(8*ep**2) ;  finite L**2*(96*xi**2 + 144*xi)/384 + L*(-240*xi**2 - 528*xi)/384 + 3*xi**2*z3/16 + 157*xi**2/384 - 3*xi*z3/8 + 321*xi/128 - 9*z3/16 + 3/8
+eta^1  C2**2:  poles 0 ;  finite 0
+eta^1  C2*CA:  poles 0 ;  finite -L*xi/24 - 5*xi**2/72 + 19*xi/216 - 1/216
+eta^1  CA**2:  poles 0 ;  finite -L*(4320*xi + 31680)/34560 - 23*xi**2*z3/160 + 899*xi**2/3840 + 553*xi/1728 + 51*z3/160 + 65113/34560

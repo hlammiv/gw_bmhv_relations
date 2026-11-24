@@ -1,0 +1,132 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref,slashed}
+\newcommand{\gf}{\gamma_5}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\script}[1]{\texttt{calc/trackSC3/#1}}
+\title{Track SC3: second computations, batch 2\\(F6 $(1-\xi)$: H and S2; E15: $T_6$ and $z_A^{(3)}[T_2T_4]$; G12: $-6$ and the Furry zero; C2: $p\to0$)}
+\date{\today}
+\sloppy
+\begin{document}\maketitle
+
+\noindent Tags: \textbf{[P]} derived by hand here; \textbf{[S]} computed by a script in \texttt{calc/trackSC3/} (output \texttt{*.out} next to it, \texttt{run\_all.sh}); \textbf{[C]} argued, not checked.
+No module of another track is imported, with one declared exception: the engine of Sec.~\ref{sec:e15} is an adapted copy of the J5 worker's \texttt{calc/trackJ5/pipe.py} (allowed by the task; it is independent of the referee's \texttt{calc/refJ5}).
+All runs are single-threaded, niced, below 2\,GB. FORM~4.3.1 and Forcer are shared with every other code of the repository.
+
+\noindent\emph{Revision after referee SC3} (\texttt{derivation/trackSC2/referee\_report\_secondcodes\_batch2.md}, code \texttt{calc/refSC3/}). The referee confirmed every number. Changes: (i) C2: the claim that the tower series converges absolutely was wrong; it converges only conditionally, and the exchange of level sum and cutoff limit is now done by summation by parts (Sec.~\ref{sec:c2}, new script \script{c2\_tower.py}); (ii) C2: the per-level $c=-\frac16$ is now proved as a surface term, in any kinematics; (iii) G12: the Furry integrand zero is retagged [P]; (iv) E15 and F6: the independence statements now list the shared inputs and the referee's third partial code.
+
+\section*{Summary}
+\begin{center}\small
+\begin{tabular}{p{2.0cm}p{5.0cm}p{5.4cm}p{2.2cm}}\toprule
+entry & number tested & second computation & outcome\\\midrule
+F6 $(1-\xi)$ & H, $q^2$: $\frac{13}{24}s^2$; S2: $-\frac{47}{72}s^2$ & own region code; gauge part done twice, directly and after a Ward-identity reduction to evanescent numerators & agrees exactly\\
+E15 & $T_6$: logs, BMHV poles, $z_A^{(3)}[T_6]$ & worker's engine, own moment table, own graph list and counterterm assembly & agrees exactly\\
+E15 & $z_A^{(3)}[T_2T_4]$ & worker's engine and classes, both projections kept & agrees exactly\\
+G12 & quenched three-loop $-6$ & own generator, Levi-Civita symbols contracted by hand (no \texttt{e\_} in FORM) & agrees exactly\\
+G12 & Furry zero, 24 graphs & pairwise cancellation of the integrands (trace reversal: Furry's theorem, [P]) & zero, exactly\\
+C2 & local quartic term at $p\neq0$ & 4D symmetric integration of the box at $m\ge0$, Ward contraction; surface-term proof & $c=-\frac16$ for all levels [P]; total $0$\\\bottomrule
+\end{tabular}\end{center}
+
+\section{A moment table by a different method}\label{sec:mom}
+\textbf{[P, S]} (\script{mom.py}, \script{mom.out}). Sections \ref{sec:f6} and \ref{sec:e15} need $E[\prod\bar t_i\!\cdot\!\bar t_j]$: $t_i$ are the parts of the loop momenta orthogonal to the external momentum, in $N=d-1=3-2\eps$ dimensions, and $\bar t=Pt$ with $P$ the rank-3 projector on the four-dimensional directions. The existing tables (\texttt{refM3b/barmom.py}, \texttt{refJ5/hatmom.py}, the SC2 code) solve a linear system for the coefficients of the pairing types.
+Here the table is built without any linear solve. Write $P=e_1e_1+e_2e_2+e_3e_3$ and choose the frame one vector at a time: $e_3$ uniform on the sphere in $N$ dimensions, $e_2$ on the sphere orthogonal to $e_3$ ($N-1$ dimensions), $e_1$ on the sphere orthogonal to both ($N-2$). Each step is the single-vector average
+$E[e^{a_1}\cdots e^{a_{2j}}]=\sum_{\rm pairings}\prod g_{ab}\big/\big(M(M+2)\cdots(M+2j-2)\big)$ with the metric of the subspace ($g-e_2e_2-e_3e_3$, $g-e_3e_3$, $g$). FORM does the three steps (\texttt{totensor}, \texttt{dd\_}).
+Result: 462 entries for three momenta through degree 5. All 462 coincide, as rational functions of $\eps$, with the referee's table \texttt{calc/trackJ5/fw/bm5.txt} (read as data). Limits $E[\bar t_1^{2j}]=\frac{3\cdot5\cdots(2j+1)}{N(N+2)\cdots}t_1^{2j}$ and $\eps\to0$ ($P=1$) are checked.
+So the bar/hat moments used in Tracks M3, J5 and SC2 are now derived in two unrelated ways.
+
+\section{F6: the $(1-\xi)$ part of the two-loop region expansion}\label{sec:f6}
+\textbf{[S]} (\script{f6.py}, \script{f6.out}). Object: the two-loop $\gf$-odd three-photon function of one right-handed loop in BMHV, momenta $(p,q,-p-q)$ at legs $E_1,E_2,E_3$, projected with $\epsilon_{\mu_1\mu_3pq}q_\nu$ and divided by the Gram determinant. Small-$q$ expansion by regions. The 12 orderings of $\{E_2,E_3,P_a,P_b\}$ after $E_1$ (with $P_a$ before $P_b$) are generated here, with my own routing: the loop momentum $l$ runs on the line entering $E_2$, and $k$ is the photon.
+\begin{itemize}
+\item H: Taylor expansion of the $q$-dependent denominators through $x^2$ ($x$ counts powers of $q$), with $q=c\,p+s\,e_1$. The direction $e_1$ is averaged over the three-dimensional bar space. The $\bar t$ moments come from the table of Sec.~\ref{sec:mom}, and hat products are written as $T-\bar t$.
+\item S2: both loop momenta soft ($\sim q$). The single line that carries $p$ is replaced by its leading term $\bar p\!\!\!/ /p^2$. The region exists exactly when $E_1$ and $E_3$ are adjacent, which holds for 6 of the 12 orderings (the code finds them itself, from the momentum routing).
+\item Gauge part, done twice. DIRECT uses $\bar k\!\!\!/\ldots\bar k\!\!\!/$ with weight $-1/k^4$. WI-REDUCED applies, at the photon end $P_b$, the tree Ward identity of the effective bar propagator,
+$\bar S(m')\,\bar k\!\!\!/\,\bar S(m)=\sigma[\bar S(m)-\bar S(m')]+\sigma[\tfrac{\hat m^2}{m^2}\bar S(m')-\tfrac{\hat m'^2}{m'^2}\bar S(m)]$.
+The non-evanescent bracket telescopes to zero in the sum over the positions of $P_b$ and is dropped, so only evanescent $\hat{}^{\,2}$ numerators are integrated. This is a different integrand, not a rewriting. FORM \texttt{trace4} and Forcer are used.
+\end{itemize}
+Normalization: one overall factor $N=-\frac14$ (for my momentum flow) is fixed by the H $q^0$ Feynman value $\frac83$. That is a calibration, not a test. Everything else is a test. Euclidean $s^2=q_E^2$ throughout.
+
+\begin{center}\small\begin{tabular}{lcccc}\toprule
+ & H $q^0$ & H $q^1$ & H $q^2$ & S2 (leading)\\\midrule
+Feynman & $\frac83$ (cal.) & 0 & $-\frac{19}{12}$ & $+\frac14$\\
+$(1-\xi)$, DIRECT & $\frac23$ & 0 & $+\frac{13}{24}$ & $-\frac{47}{72}$\\
+$(1-\xi)$, WI-REDUCED & $\frac23$ & 0 & $+\frac{13}{24}$ & $-\frac{47}{72}$\\\bottomrule
+\end{tabular}\end{center}
+There are no poles in H (all orders in $x$ computed) or in S2. H has no $(p\!\cdot\!q)^2$ term beyond $q^2$, and DIRECT $-$ WI-REDUCED $=0$ for the sum over orderings, in H and S2, at every computed order. With the already two-code S1 values ($\frac43$, $\frac19$): Feynman $-\frac{19}{12}+\frac43+\frac14=0$ and $(1-\xi)$: $\frac{13}{24}+\frac19-\frac{47}{72}=0$. So the $O(q^2)$ cancellation of F6 now holds in both parts with all three region coefficients computed twice.
+
+\emph{Independence.} The code shares FORM/Forcer with M5 and SC2, and it uses the region list (H, S1, S2) and the leading-power S2 definition of Track M5. The region list was confirmed there by the polytope method; it was not re-derived here beyond the routing test. Also shared: the BMHV bar model itself (bar numerators, four-dimensional trace, bar vertices and the bar photon numerator) and the leading-power S2 prescription $\bar p\!\!\!/ /p^2$. What differs from M5/refM5/SC2 is the routing, the generator, the moment table and the WI-reduced gauge integrand. A third check, \texttt{calc/refSC3/f6ref.py} (referee SC3: own generator, opposite momentum flow, own routing, own $e_1$ average and moments, DIRECT gauge part), gives the same table; its calibration constant is $N=+\frac14$, which differs from mine by $(-1)^5$ from the reversed flow, and the normalization-free ratio S2$(1-\xi)$/S2(Feynman) $=-\frac{47}{18}$ agrees. \emph{Weak point:} the normalization is calibrated on one Feynman number, so an overall sign or factor error common to all entries would not be seen. It would, however, spoil the ratios to the S1 values, which come from a different code, and those ratios agree.
+
+\section{E15: the $T_6$ part and $z_A^{(3)}[T_2T_4]$}\label{sec:e15}
+\textbf{Engine.} \script{e15pipe.py} is an adapted copy of the worker's \texttt{calc/trackJ5/pipe.py}, as the task allows. It uses the moment table of Sec.~\ref{sec:mom} instead of \texttt{refM3b/barmom.py}, and it returns both the transverse part $F_T$ and the longitudinal $Q\!\cdot\!\Pi\!\cdot\!Q$. The worker's engine was never run on $T_6$. The referee's engine (\texttt{calc/refJ5}: explicit inner loop, own hat moments) is not used.
+
+\subsection{$T_6$ part at general $\xi$}
+\textbf{[S, P]} (\script{e15\_t6.py}, \script{e15\_t6.out}). I wrote the graph list and counterterm assembly myself.
+\begin{itemize}
+\item X3: 15 three-loop orderings, with photon parts FF, FG, GF, GG weighted by $(1-\xi)^{\#G}$.
+\item X2: 3 two-loop orderings with a one-loop $Y^2$ counterterm, either kinetic on any of 4 segments or vertex at any of 4 vertices, with $c_v=-\xi/\eps$ and $c_k=c_v+(5+\xi)/6$.
+\item X1: the one-loop graph with the two-loop $Y^4$ counterterms (Paper II at general $\xi$) and with all pairs of one-loop counterterms.
+\end{itemize}
+In NDR, $c_k=c_v$ and the kinetic insertion is $-c_k$, so X2 and X1 cancel identically \textbf{[P]}; only X3 is run.
+
+Results:
+\begin{itemize}
+\item NDR: pole $-\frac1{3\eps}$, which is local, with no $L$-dependent poles. Logs $L^1=1$, $L^{2,3}=0$. Constant $-\frac{143}{9}-\frac{148}{3}\zeta_3+80\zeta_5$, the QED value. The longitudinal part vanishes identically.
+\item BMHV transverse: $L$-dependent poles cancel among X3, X2 and X1, as in the per-class poles of \script{e15\_t6.out}. Local poles $-\xi(\xi+3)/(54\eps^2)+(70\xi^2+352\xi+2103)/(1620\eps)$. Logs $L^1=1$, $L^{2,3}=0$, equal to NDR. This is the referee's result.
+\item BMHV longitudinal pole: $-\xi(\xi+5)/(360\eps)$, i.e.\ $-\frac1{60}$ at $\xi=1$.
+\item $z_A^{(3)}[T_6]$, the transverse BMHV constant minus the longitudinal constant minus the NDR constant:
+$\xi^2\big(\tfrac{192323}{1360800}-\tfrac{337}{3150}\zeta_3\big)-\xi\big(\tfrac{55123}{680400}+\tfrac{377}{1575}\zeta_3\big)-\tfrac{7765333}{1360800}-\tfrac{1541}{3150}\zeta_3$.
+It is identical to the referee's value. At $\xi=1$ the poles are $\frac{2}{27}$, $-\frac{505}{324}$ with the sign of $B^{3,\rm inv}$, $A^{3,\rm inv}+\bar A^{3,\rm break}$ of 2312.11291 and longitudinal $-\frac1{60}$, as in the referee's comparison.
+\end{itemize}
+Since the logs are equal, $b_2^B[T_6]=b_2^N[T_6]=1$ follows.
+
+\subsection{$z_A^{(3)}[T_2T_4]$}
+\textbf{[S]} (\script{e15\_t2t4.py}, \script{e15\_t2t4.out}). Same engine, with the worker's class decomposition (X3: two-loop orderings with the bubble-dressed photon; X2: the same with the one-loop photon counterterms; X1: the one-loop graph with the two-loop $Y^2\,\mathrm{Tr}Y^2$ fermion counterterms), now keeping both projections. The worker's own run kept only the transverse part, so it could not form $z_A^{(3)}$, which needs the finite counterterm $-(\text{longitudinal constant})$.
+Results ($L=0$, after all three classes):
+\begin{itemize}
+\item BMHV transverse poles: $-(\xi+9)(3\xi-23)/(1620\eps^2)+(6317\xi^2-2014\xi-14653)/(291600\eps)$, the two-code values of E15.
+\item NDR: poles $\frac2{9\eps^2}-\frac{11}{27\eps}$, constant $t_{30}=\frac{152}{9}\zeta_3-\frac{3701}{162}$; the longitudinal part vanishes.
+\item BMHV longitudinal constant: $F^{3,\rm break}[T_2T_4]=(3994\xi^2-2075\xi-46172)/583200$.
+\item Combined:
+\[
+z_A^{(3)}[T_2T_4]=-\frac{83087\xi^2-61969\xi+192617}{4374000},
+\]
+with $\zeta_3$ cancelling between the schemes. This is identical to the referee's value. The four-loop $\xi$-coefficient that follows from it, $-\frac23\times\frac{61969}{4374000}=-\frac{61969}{6561000}$, also agrees.
+\end{itemize}
+\emph{Bug found and fixed in this code} (noted for the record): the first assembly extracted $\eps$-coefficients with a bare \texttt{coeff} on expressions that carry $1/(3-2\eps)$. That silently dropped the whole X3 class and gave a $\zeta_2,\zeta_4$-contaminated constant. The worker's code expands in series and was not affected. After the fix (series first), all numbers above agree.
+\emph{Independence of the $T_6$ subsection.} The X2 and X1 classes (their poles at general $\xi$, transverse and longitudinal) were also reproduced exactly by the referee's own counterterm-insertion code \texttt{calc/refSC3/e15ct.py}, so they rest on three codes (J5 worker's engine as adapted here, \texttt{calc/refJ5}, \texttt{calc/refSC3}). The X3 class (its $1/\eps$ pole and constant) and hence $z_A^{(3)}[T_6]$ rest on two codes (this engine and \texttt{calc/refJ5/eng6}). Shared inputs of all codes: $c_v$, $c_k$, $c_v''$, $c_k''$ and the rule for the kinetic counterterm insertion, $(-c_k)\,\bar q^2/q^2$.
+
+\emph{Independence of this subsection:} it is the worker's \emph{method} re-run with its missing projection. It is independent of the referee's engine, but it is not a third method. The $X_1$ counterterm values $c_v'',c_k''$ and the two-loop photon counterterm in the dressed weight are inputs shared with the referee (Papers I/II, E14).
+
+\section{G12: the quenched $-6$ and the Furry zero}\label{sec:g12}
+\textbf{[S]} (\script{g12.py}, \script{g12.out}, \script{g12\_furry.out}).
+(a) Quenched $\langle A\,J_5(0)\,A\rangle$ in QED through three loops. I generated the graphs myself (2, 12 and 90; one loop with $J$ at zero momentum and $0,1,2$ internal photons). The rules are Euclidean, with photon $(\delta-\eta kk/k^2)/k^2$ at symbolic $\eta$. The method differs from both existing codes. Larin's vertex $\epsilon^{\mu abc}\gamma_a\gamma_b\gamma_c$ and the projector $\epsilon_{\mu\mu_1\mu_2\nu}Q^\nu$ are contracted by hand, $\epsilon^{\mu abc}\epsilon_{\mu\mu_1\mu_2\nu}=(D-3)\det[\delta]$, so FORM sees only $D$-dimensional traces (\texttt{tracen}) and no Levi-Civita symbol. The common factor $(D-3)$ is dropped. This is allowed because $L_2,L_3$ have no poles (checked) and the ratio is taken at $\eps^0$; with $(D-3)$ kept, $L_1(\eps^0)=-288i$ agrees with trackJ13.
+
+Results: $L_2/L_1=4$, the two-code calibration ($4C_F$). The test is $L_{3a}/L_1=-6$: no poles, $\eta$-independent at every computed order. Hence quenched $Z_5^s=(1+4a-6a^2)^{-1}=1-4a+22a^2$, the two-code non-singlet value. Given $L_2/L_1=4$ and no other quenched $a^2$ terms, $-6$ is equivalent to Larin's $22C_F^2$, so the coefficient rests on two codes and the literature. The factor $(D-3)$ cancels exactly in the ratio.
+
+(b) Furry zero. The 24 graphs with the three-photon loop form 12 pairs that differ in the loop orientation. For each pair the \emph{sum of the integrands} was checked: same line momenta, both loops traced in $D$ dimensions, general $\eta$, Larin vertex via FORM's \texttt{e\_}. It vanishes identically, before any integration: each graph has 2927 to 3801 terms and each pair sum has 0. \textbf{[P]}: this is just trace reversal, i.e.\ Furry's theorem in $D$ dimensions (transposing the trace with $C\gamma_\mu^TC^{-1}=-\gamma_\mu$, $C S(l)^TC^{-1}=S(-l)$ maps a graph to its reversed-orientation partner; each photon vertex gives $-1$, while Larin's antisymmetrized $\gamma_{[a}\gamma_b\gamma_{c]}$ gives $+1$, like the C-even axial current; three photons give $(-1)^3$, so each pair cancels identically in $D$ dimensions). The script only confirms it. It is therefore not a second code beyond trackJ13's integrated zero, and should not be counted as one.
+
+\section{C2: $p\to0$ limit of the momentum-dependent four-photon function}\label{sec:c2}
+\textbf{[S, P]} (\script{c2\_box.py}, \script{c2\_box.out}, \script{c2\_tower.py}, \script{c2\_tower.out}). Question: is the local non-invariant term $(A^2)^2$ of the momentum-dependent four-photon function of theory A, as $p\to0$, the constant-field value (total zero)? The SC2 note left this [C]. Method: the one-loop box of a Dirac fermion of mass $m\ge0$ in four dimensions, all 6 orderings, momentum $p_i\ne0$, with symmetric integration (4D angular average, radial integral last). This is the regulator common to all levels of the tower, which is pure numpy quadrature; nothing from SC2, refSC2 or refFF is imported. Kinematics: collinear momenta along $e_4$ with no partial sum vanishing. The $l_\perp$ direction is averaged exactly with a spherical 5-design (icosahedron) and the 2D remainder by Gauss--Legendre.
+\begin{itemize}
+\item Calibration at $p=0$: the integrand equals SC2's closed form $-m^4/(l^2+m^2)^4$; $W(0,m)=-\frac16$ for $m>0$; the $m=0$ integrand vanishes pointwise (the IR ambiguity of SC2).
+\item The local term is isolated by the Ward contraction $D=\Gamma_4(p_1,a,a,a)/(3\,p_1\!\cdot\!a\,a^2)$, which kills the transverse part. Then $c=D/8=-\frac16$ to $10^{-9}$ for $m=0,0.3,1,3$, at two momentum scales, two configurations and a finer grid. So at $p\ne0$ the massless level carries the \emph{same} local term as the massive ones: the $m\to0$-last value, not the pointwise $p=0$ zero.
+\item \emph{Proof of the universality} \textbf{[P]} (the surface-term argument is the referee's, \texttt{calc/refSC3/c2\_surface.py}; I checked it and extended it to finite $m/\Lambda$). Contract leg 1 with $p_1$ and use $S(k)\,p\!\!\!/_1\,S(k+p_1)=-i[S(k)-S(k+p_1)]$. The box becomes $i\sum_{\tau\in S_3}\int[T_1(\tau)-T_2(\mathrm{rot}\,\tau)]$ with $T_1(\tau)(l)=T_2(\mathrm{rot}\,\tau)(l+p_{\tau1})$, a sum of differences of shifted (linearly divergent) triangles. Under a spherical cutoff $\int_{|l|<\Lambda}[g(l+s)-g(l)]=s\cdot V+O(s^2/\Lambda)$ with the surface flux $V_\mu=2\Lambda^3\langle n_\mu\,\tr[a\!\!\!/ S a\!\!\!/ S a\!\!\!/ S]\rangle_{|l|=\Lambda}$ (measure $d^4l/\pi^2$). By hand, with $n\!\!\!/ a\!\!\!/ n\!\!\!/=2(a\cdot n)n\!\!\!/-a\!\!\!/$ and the $S^3$ moments $\langle n_\mu n_\nu\rangle=\delta/4$, $\langle n_\mu n_\nu n_\rho n_\sigma\rangle=(\delta\delta+\delta\delta+\delta\delta)/24$:
+\[ V_\mu=-2i\,a^2a_\mu\,f(m^2/\Lambda^2),\qquad f(x)=\frac{1+3x}{(1+x)^3}, \]
+checked with the 24-cell (a 5-design on $S^3$) in \script{c2\_tower.py} at $m/\Lambda=0,0.3,1,2.5$. The box itself is only log divergent, so its own shifts give no surface term, and $\sum_\tau p_{\tau1}=-2p_1$. Hence, as $\Lambda\to\infty$ at fixed $m$ and $p$, $\Gamma_4(p_1,a,a,a)=-4a^2(p_1\cdot a)$, $D=-\frac43$, $c=-\frac16$, for every $m\ge0$, every $p\ne0$, and in any kinematics (not only collinear). At finite cutoff the leading term is $c(m,\Lambda)=-\frac16 f(m^2/\Lambda^2)+O(p/\Lambda)$.
+\item Remainder $W_{\rm inv}=W-c$. It vanishes for a longitudinal (pure-gauge) polarization (to $10^{-9}$) and is nonzero for a transverse one, so it is the gauge-invariant part. For $m>0$ it goes as $p^4/m^4$. For $m=0$ it is scale invariant and $p$-direction dependent ($+0.0134$ in the test configuration), i.e.\ non-analytic and gauge invariant, so not a counterterm.
+\item Tower, $\omega=1$: the levels $m_k^2=2k$ have weights $g_k/2$ from $\coth^n x=\sum_k g_ke^{-2kx}$, i.e.\ $\big((1+z)/(1-z)\big)^n$ with $z=e^{-2x}$. \emph{Correction (referee SC3):} the earlier statement ``the series converges absolutely ($g_k\sim k^{n-1}$)'' was wrong. The singularity at $z=-1$ adds the alternating tail $g_k\simeq2^{-n}(-1)^kk^{|n|-1}/\Gamma(-n)$, so for $-1<n<0$ $\sum_k|g_k|$ diverges like $K^{|n|}$ (\script{c2\_tower.py}: $\sum_{k\le K}|g_k|=101,319,1009$ at $K=4\cdot10^{3,4,5}$ for $n=-\frac12$). The partial sums $S_K=\sum_{k\le K}g_k$ do tend to $0$, as $O(K^{n})+O(K^{|n|-1})$; so $\sum_kg_k=0$, the Abel value $\lim_{x\to0}\coth^nx$, converges only conditionally \textbf{[P]}. (The extrapolated values $3\times10^{-9}$ at $n=-\frac12$ and $-5\times10^{-6}$ at $n=-0.1$ in \script{c2\_box.out} use even $K$ only; they are unaffected.) Dominated convergence therefore does not apply.
+
+\emph{Exchange of level sum and $\Lambda\to\infty$, by summation by parts.} $\sum_kg_kc_k(\Lambda)=\sum_kS_k[c_k(\Lambda)-c_{k+1}(\Lambda)]$ (boundary term $S_Kc_K\to0$). If the total variation $\sum_k|c_k(\Lambda)-c_{k+1}(\Lambda)|\le V_0$ uniformly in $\Lambda$, split at $K_0$: the finitely many terms $k<K_0$ tend to $0$ because $c_k(\Lambda)\to-\frac16$ for each $k$, and the rest is bounded by $V_0\sup_{k\ge K_0}|S_k|$, which is small. So the tower local term is $0$ at every $p\ne0$. For the leading term $c_k=-\frac16f(2k/\Lambda^2)$ the hypothesis holds \textbf{[P]}: $f'(x)=-6x/(1+x)^4\le0$, so $f$ decreases monotonically from $1$ to $0$ and the variation is exactly $\frac16$, independent of $\Lambda$. Numerically $\sum_kg_kf(2k/\Lambda^2)$ falls as $\Lambda^{2n}$ (from $0.067$ to $0.0066$ for $\Lambda=10\to100$ at $n=-\frac12$; $0.59\to0.37$ at $n=-0.1$), as expected from $\coth^n$ at $x\sim\Lambda^{-2}$ \textbf{[S]}. That the $O(p/\Lambda)$ corrections to $c_k(\Lambda)$ also have bounded variation in $k$, uniformly in $\Lambda$, is \emph{argued, not proved} \textbf{[C]}: order by order in $p/\Lambda$ they are integrals of rational functions of $m^2/\Lambda^2$ that vanish as $m/\Lambda\to\infty$, but I have not bounded the series uniformly. The invariant remainder of the massive levels is $O(p^4)$.
+\end{itemize}
+\textbf{Answer.} Yes, for the non-invariant local term. At every $p\ne0$ the $(A^2)^2$ coefficient of the tower is $c\sum_kg_k/2=0$, so its $p\to0$ limit is $0$, the constant-field value. The zero mode enters with $-\frac1{12}$, the $m\to0$-last value, so the common-regulator prescription of SC2 is the one the momentum-dependent amplitude selects. What does \emph{not} tend to a constant is the zero mode's gauge-invariant, scale-invariant, direction-dependent remainder: the full amplitude has no unique $p\to0$ limit, but that piece is not a counterterm. \emph{Limits:} the per-level $c=-\frac16$ is proved in any kinematics and confirmed numerically (collinear, $10^{-9}$); the tower zero is [P] up to the uniform bounded-variation step for the $O(p/\Lambda)$ corrections [C]; the statements about $W_{\rm inv}$ (zero-mode remainder) are numerical, single-code, collinear kinematics only. Per-level regulator: 4D symmetric integration (spherical cutoff), i.e.\ the regulator of the constant-field definition.
+
+\section{Proposed index changes (not applied)}\label{sec:index}
+\begin{itemize}
+\item F6: ``H $q^2$ (13/24) and S2 ($-47/72$) not independently recomputed'' $\to$ ``$(1-\xi)$ part: two codes, plus a third (calc/trackSC3/f6.py: own routing and moment table, gauge part direct and WI-reduced; calc/refSC3/f6ref.py: opposite flow, own routing, direct). Normalization calibrated on H $q^0$ Feynman $=8/3$; the ratio S2 $(1-\xi)$/Feynman $=-47/18$ is normalization-free. Shared: M5 region list and S2 prescription, BMHV bar model, Forcer, S1 values.'' Status ESTABLISHED. Summary line 487: ``the $(1-\xi)$ part SINGLE-CODE'' $\to$ ``two codes (three with refSC3)''.
+\item E15: $T_6$ part: two codes (X2, X1 counterterm classes: three, with calc/refSC3/e15ct.py); $z_A^{(3)}[T_6]$ and $z_A^{(3)}[T_2T_4]$: two codes; four-loop $\xi T_2^2T_4$ coefficient $-61969/6561000$: two codes. Shared inputs: $c_v,c_k,c_v'',c_k''$, the kinetic-insertion rule, the dressed-photon weights. Still SINGLE-CODE: the $T_4^2$ and $T_2T_6$ four-loop coefficients and the general-$\xi$ $\bar A/F/A^{\rm inv}$ split. J5 Remaining: delete ``second code for the $T_6$ part, $z_A^{(3)}$''.
+\item G12: three-loop quenched $C_F^2$ coefficient $-6$: two codes (calc/trackSC3/g12.py, Levi-Civita contracted by hand) and equivalent to Larin's $22C_F^2$: ESTABLISHED. Furry zero: [P] (Furry's theorem in $D$ dimensions; integrand-level check in calc/trackSC3, integrated zero in trackJ13).
+\item C2: local $(A^2)^2$ term at $p\ne0$: [P] $c=-\frac16$ per level for all $m\ge0$, all kinematics (surface term), confirmed numerically (collinear, $10^{-9}$). Tower local term $=0$ at every $p\ne0$: [P] modulo the uniform bounded-variation step for the $O(p/\Lambda)$ corrections (leading term proved). Massless zero-mode remainder (gauge invariant, scale invariant, direction dependent; no unique $p\to0$ limit of the full amplitude; not a counterterm): [S] SINGLE-CODE, collinear only. Summary line 499: four-photon ``constant field ESTABLISHED; $p\to0$ local term [P]; remainder [S] single-code''.
+\item All four: N: derivation/trackSC2/secondcodes\_batch2.tex; C: calc/trackSC3; R: derivation/trackSC2/referee\_report\_secondcodes\_batch2.md (calc/refSC3).
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,173 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref}
+\newcommand{\eps}{\epsilon}
+\newcommand{\tagP}{\textbf{[P]}}
+\newcommand{\tagS}{\textbf{[S]}}
+\newcommand{\tagC}{\textbf{[C]}}
+\newcommand{\pb}{\bar p}
+\newcommand{\ph}{\hat p}
+\sloppy
+\title{Track L9 (GG4): two-loop BMHV evanescent singular counterterms of the three-gluon, ghost--gluon and $\rho$ vertices in the $S_2$ colours at general $\xi$}
+\author{}\date{}
+\begin{document}\maketitle
+
+\noindent Tags: \tagP\ proved in the text, \tagS\ computed by \texttt{calc/trackL9/} (\texttt{run\_all.sh}, \texttt{bg\_ggge.sh}; FORM~4.3.1 + Forcer, one thread, small buffers), \tagC\ argued or conjectured. \emph{Code status.} Every number comes from one generator, \texttt{calc/trackL9/gen.py}: the Track L8 generator (\texttt{calc/trackL8/gen.py}) with d-dimensional external indices on $GGG$, a ghost line in the $S_2$ class, and the $\rho$ vertex. \emph{Second code (refereed):} \texttt{calc/refL9/} (independent generator, exact in $\eta=\ph^2/p^2$, restricted to the all-hat blocks) reproduces $\hat\rho\hat Gc$ in both kinematics and $M_{\hat{}\hat{}}$ exactly, poles and $\eta^0$ finite parts (Sec.~\ref{sec:val}). $M_{\bar{}\hat{}}$ and $M_{\hat{}\bar{}}$ remain single-code. Sec.~\ref{sec:val} lists which numbers agree with earlier independent codes or with the literature. Open item J5 (non-abelian $\xi(\xi+3)C_A$ term) and J9 (ghost/$\rho$ vertices; gauge-sector $S_2$ evanescent counterterms at general $\xi$).
+
+\paragraph{Model and conventions.} As in \texttt{trackL\_gauge\_sector.tex} (Track L8). Right-handed fermions in one irreducible anomaly-free representation, $d$-dimensional Yang--Mills, gluon propagator $-i[g-(1-\xi)kk/k^2]/k^2$, $a=g^2/16\pi^2$, $L=\ln(-p^2/\mu^2)$, $\overline{\rm MS}$. BM's one-loop counterterms (2004.14398) are used: the singular $-\frac2{3\eps}S_2\bar S_{\rm YM}$, the evanescent $-\frac{S_2}{3\eps}\int\frac12\bar G^a_\mu\hat\partial^2\bar G^{a\mu}$ (BM's Eq.~(SingularCT1Loop), quoted exactly; Feynman rule as in \texttt{gen.py}, \texttt{'Gs'}), and the finite $S_2$ terms, including the transverse $\frac56S_2\bar S_{GG}$, $\frac16S_2$ on $GGG$, the ${\rm Tr}_R[T^4]$ quartic term and $\frac{5+\xi}6C_2$ on the $P_R$ kinetic term. ``Two loops'' means the two-loop graphs plus the one-loop graphs with one one-loop counterterm. So the poles shown are minus the two-loop singular counterterms. All functions are ratios to their tree. Colour units are $C_AS_2$ (and $C_2S_2$). KS's (2504.06080, SU(2)) printed coefficient of $\sum_RS_2(R)$ is $2\times$ the value per $C_AS_2$ given here.
+
+\section{Results in brief}
+\begin{enumerate}
+\item \textbf{Ghost--gluon and $\rho$ vertices \tagS\ (hatted part new for $\xi\ne1$).} The two-loop BMHV $\rho Gc$ function at evanescent external momentum ($p=\pb+\ph$, to $O(\ph^4)$ in the projections) has local poles in two structures, $\bar g^{\alpha\nu}$ and $\hat g^{\alpha\nu}$. In $C_AS_2$:
+\[
+\bar\rho\bar Gc:\ \frac{\xi(5\xi-9)}{96\,\eps},\qquad
+\hat\rho\hat Gc:\ -\frac{\xi(\xi-1)}{144\,\eps^2}+\frac{\xi(79\xi+17)}{1728\,\eps}.
+\]
+The $(\partial\bar c)Gc$ vertex has the same two coefficients for $(\bar\partial\bar c)\bar Gc$ and $(\hat\partial\bar c)\hat Gc$. This holds by the antighost equation, which is exact graph by graph in this model (Sec.~\ref{sec:ghost}), and it is also checked numerically. At $\xi=1$ both reproduce KS: $-\frac1{12\eps}\sum S_2$ and $+\frac1{9\eps}\sum S_2$. The barred pole equals Track L3's two-code $\bar cGc$ pole at all $\xi$. Both coefficients vanish in Landau gauge. The hatted double pole is $\propto\xi(\xi-1)$, so it is absent at $\xi=1$, which is why KS have only a single pole there. Two kinematics, $\rho(p)G(0)c(p)$ and $\rho(p)G(p)c(0)$, give identical poles. The $C_2S_2$ colour is identically zero. The hatted entry is \emph{two-code}: refL9 reproduces it exactly in both kinematics, exact in $\eta$. It does not depend on BM's finite transverse $\frac56S_2\bar S_{GG}$ term (Sec.~\ref{sec:sens}, both codes); the barred entry does.
+\item \textbf{Three-gluon vertex \tagS\ (new for $\xi\ne1$).} The two-loop BMHV $GGG$ function at $(p,-p,0)$ with $d$-dimensional external indices and $p=\pb+\ph$ (to $O(\ph^2)$) has local poles in the four split cubic operators $M_{XY}$ (defined in item 3) and nowhere else. In $C_AS_2$ the three evanescent ones are
+\[
+\begin{aligned}
+M_{\bar{}\hat{}}=(\bar\partial\widetilde{\hat G})\hat G\bar G:&\quad -\frac{16\xi^2-32\xi+289}{576\,\eps^2}+\frac{3200\xi^2-3592\xi+37547}{34560\,\eps},\\
+M_{\hat{}\bar{}}=(\hat\partial\widetilde{\bar G})\bar G\hat G:&\quad -\frac{8\xi^2+4\xi+183}{576\,\eps^2}+\frac{2680\xi^2-10444\xi+17049}{34560\,\eps},\\
+M_{\hat{}\hat{}}=(\hat\partial\widetilde{\hat G})\hat G\hat G:&\quad -\frac{6\xi^2-13\xi-56}{144\,\eps^2}+\frac{186\xi^2+221\xi-1448}{1728\,\eps}.
+\end{aligned}
+\]
+The four-dimensional one, $M_{\bar{}\bar{}}$, is E21's $-\frac{2\xi+3}{4\eps^2}+\frac{18\xi^2-87\xi+136}{288\eps}$, reproduced here. At $\xi=1$ all three reproduce KS's (4.11) $\sum S_2$ entries, double and single poles. In $C_2S_2$ the three evanescent operators have identically zero coefficient (the $\hat g$ structures vanish as full functions, not only in the poles), as argued in L8 \tagP. None of the three $C_AS_2$ coefficients vanishes in Landau gauge, and none is $\propto(\xi-1)$, so the $\xi=1$ values of KS are not special. $M_{\hat{}\hat{}}$ is \emph{two-code} (refL9, exact in $\eta$; its single pole carries BM's transverse finite coefficient, Sec.~\ref{sec:sens}). $M_{\bar{}\hat{}}$ and $M_{\hat{}\bar{}}$ are \emph{single-code}, checked against KS only at $\xi=1$.
+\item \textbf{Structure \tagP.} In four dimensions there is one local $f$-type cubic operator with one derivative. In the $\bar{}/\hat{}$ split it becomes four, $M_{XY}=f^{abc}(\partial_X^\mu G^{a\nu}_Y)G^{b\nu}_YG^{c\mu}_X$ with $X,Y\in\{\bar{},\hat{}\}$. Here $X$ labels the contraction of the derivative and $Y$ the contraction between two fields. At $(p,-p,0)$ the vertex of $M_{XY}$ is $2g_Y^{\mu\nu}p_X^\rho-g_Y^{\nu\rho}p_X^\mu-g_Y^{\rho\mu}p_X^\nu$. Locality of the two-loop poles therefore means that each of the twelve local tensor structures has a pole fixed by only four numbers, and that the eight non-local structures are pole-free. This is tested. For $\rho Gc$ the vertex has no derivative, so only $\bar g$ and $\hat g$ are local. In $C_2S_2$ every hatted $GGG$ structure vanishes identically, by L8's barred-index argument: all external gluons sit on the fermion loop. The computation confirms this.
+\item \textbf{The complete list of two-loop evanescent singular counterterms for a general-$\xi$ three-loop BMHV computation} in this model, except $GGGG$, is now available (Sec.~\ref{sec:j5}):
+\begin{itemize}
+\item $GG$ (E8/L8);
+\item $GGG$ (this note);
+\item $\bar c\hat\Box c$ (E20), and $\hat\rho\hat\partial c$ with the same coefficient by the antighost equation \tagP;
+\item $(\hat\partial\bar c)\hat Gc=\hat\rho\hat Gc$ (this note);
+\item no \emph{evanescent} one in $\zeta cc$, which has no index \tagP. KS's $-\frac1{18\eps}\sum S_2\,\zeta cc$ entry is a four-dimensional singular counterterm, not an evanescent one;
+\item none in the fermion sector (E20).
+\end{itemize}
+The $GGGG$ counterterms are argued in L8 not to be needed for a $\beta$ function extracted from two-point functions and $\bar cGc$ \tagC.
+\end{enumerate}
+
+\section{Method}\label{sec:method}
+\paragraph{Generator \tagS.} \texttt{calc/trackL9/gen.py} is \texttt{calc/trackL8/gen.py} (brute-force Wick contractions, isomorphism classes, explicit SU($N$) colour fitted over $N=2..5$, FORM/Forcer, hat moments with $\ph\ne0$ from L7/L8) with the following changes:
+\begin{itemize}
+\item \texttt{GGGE}: $GGG$ at $(p,-p,0)$ with $d$-dimensional external indices and $p=\pb+\ph$ to $O(\eta)$ ($\eta=\ph^2/p^2$, FORM \texttt{lam(:2)}), projected on 19 of the 20 rank-3 structures, listed below. The colour is $f^{abc}$ (contraction with $f^{abc}/C_AN_A$).
+\item \texttt{RGC}, \texttt{RGC2}, \texttt{CGC}: externals $\bar c$ (or $\rho$), $G$, $c$, with colour $f^{XYZ}$ ($X$ antighost/$\rho$, $Y$ gluon, $Z$ ghost). The $\rho$ graphs are the $\bar cGc$ graphs with the external antighost vertex factor $-f\,p_{\rm out}^\alpha$ replaced by $-f\,g^{\alpha\cdot}$. This is the Feynman rule of $\rho^\mu_a\,g f^{abc}G^b_\mu c^c$ in the same normalisation, since the antighost enters only through $\partial^\mu\bar c\,D_\mu c$. Class \texttt{Q} admits ghost vertices when a ghost line is external. The class then contains the two-loop graphs with one closed fermion loop and the one-loop graphs with one $S_2$ gluon counterterm (\texttt{Gs}, \texttt{3s}). One-loop graphs with a fermion loop and an open ghost line are not 1PI. Graph counts: $\rho Gc$ 5 two-loop graphs (fermion bubble on each internal gluon of the two one-loop topologies, two triangle orientations) and 4 counterterm graphs, in both kinematics; $GGG$ 2 / 36 / 30 as in L8.
+\item BM's finite quartic vertex carries 24 permutations, which give only three ${\rm PBAR}$ pairings. Terms with the same Lorentz structure are merged by adding their exact colour coefficients. This saves CPU only. The merged one-loop-with-counterterm $GGG$ projections at $\ph=0$ are identical to L8's unmerged ones (Sec.~\ref{sec:val}).
+\end{itemize}
+
+\paragraph{$GGG$ tensor decomposition \tagP.} Write $g_{\bar{}}=\bar g$, $g_{\hat{}}=\hat g$, $v_{\bar{}}=\pb$, $v_{\hat{}}=\ph$. The structures are $A_{XY}=g_Y^{\mu\nu}v_X^\rho$, $B_{1,XY}=g_Y^{\mu\rho}v_X^\nu$, $B_{2,XY}=g_Y^{\nu\rho}v_X^\mu$ (12 local) and $V_{abc}=v_a^\mu v_b^\nu v_c^\rho/p^2$ (8 non-local). The exact Gram matrix (\texttt{analysis.py}, $p^2=-1$, ${\rm tr}\,\hat g=m=d-4$) has determinant $729\,\eta^{18}(\eta-1)^{18}(m-1)^6$, so the 20 structures are independent. Structures with odd and even numbers of $\ph$ are orthogonal (reflection of the hat space). The coefficients needed, and from which projections and orders in $\eta$ they come:
+\begin{itemize}
+\item \emph{$\bar g$ sector} $\{A,B_1,B_2\}_{\bar{}\bar{}}$, $V_{\bar{}\bar{}\bar{}}$: closed under contraction, an exact $4\times4$ system without $m$. Solved to $O(\eta)$, which gives a locality test of the four-dimensional part at $O(\ph^2)$.
+\item \emph{$\hat g\pb$ sector} $\{A,B_1,B_2\}_{\bar{}\hat{}}$ (the operator $M_{\bar{}\hat{}}$): at $\eta^0$ from the projections on $V_{\hat{}\hat{}\bar{}}$, $V_{\hat{}\bar{}\hat{}}$, $V_{\bar{}\hat{}\hat{}}$ at $O(\eta)$. The coefficients of these $V$'s enter only at $O(\eta^2)$, so no division by $\eps$ occurs. The direct projections at $\eta^0$, which equal $m\times$coefficient, serve as a machinery check.
+\item \emph{$\ph$ sector} ($M_{\hat{}\bar{}}$, $M_{\hat{}\hat{}}$, and the non-local $V_{\bar{}\bar{}\hat{}}$, $V_{\bar{}\hat{}\bar{}}$, $V_{\hat{}\bar{}\bar{}}$): a $9\times9$ system at $O(\eta)$ whose matrix has determinant $\propto(m-1)^2(m+2)$, so again no division by $\eps$. $V_{\hat{}\hat{}\hat{}}$ enters only at $O(\eta^2)$.
+\end{itemize}
+The ratios to the tree are $F_A^{XY}=c_{A_{XY}}/2$, $F_{B_i}^{XY}=-c_{B_{i,XY}}$.
+
+\paragraph{$\rho Gc$ decomposition \tagP.} $\Gamma^{\alpha\nu}=c_b\bar g+c_h\hat g+d_{bb}\pb\pb+d_{hh}\ph\ph+d_{bh}\pb^\alpha\ph^\nu+d_{hb}\ph^\alpha\pb^\nu$ ($d$'s non-local, $/p^2$). The six projections are those of L8's $GG$. $c_h=(P_{\hat g}-P_{\ph\ph}/\ph^2)/(d-5)$ and $c_h^{(0)}=(P_{\ph\ph}/\ph^2)^{(0)}$, with no division by $\eps$. The identity $P^{(0)}_{\hat g}=(d-4)c_h^{(0)}$ is a machinery check. The tree is $-f g^{\alpha\nu}$, so $F_{\bar{}}=-c_b$ and $F_{\hat{}}=-c_h$. Locality requires $\eta$-independent poles of $c_b$, $c_h$ (tested at $O(\eta)$) and pole-free $d$'s.
+
+\paragraph{All-hat blocks: only dressed one-loop Yang--Mills graphs \tagP.} Consider $\Gamma^{\hat\mu\hat\nu\hat\rho}_{GGG}$ (which contains only $M_{\hat{}\hat{}}$ and $V_{\hat{}\hat{}\hat{}}$) and $\Gamma^{\hat\alpha\hat\nu}_{\rho Gc}$ (only $c_h$ and $d_{hh}$). (i) The fermion--gluon vertex is $\bar\gamma^\mu P_R$, so a gluon with a hatted external index cannot sit on the fermion loop; neither can it sit on BM's $S_2$ cubic or quartic one-loop counterterms, which are barred. (ii) Let a two-loop graph contain a fermion loop with $n$ internal gluon legs and let the rest have $k$ connected components and $L_r$ loops. Then $L=1+(n-k)+L_r=2$. Every component is attached by at least one leg; a component attached by one leg makes the graph one-particle reducible or is a tadpole, so 1PI needs $k=1$, hence $n=2$, $L_r=0$: a one-loop Yang--Mills graph with the fermion bubble on one internal gluon. (iii) A one-loop graph with one one-loop $S_2$ counterterm: a cubic or quartic counterterm vertex in the loop carries an external leg (zero by (i)) unless it is a two-point insertion; the fermion counterterms need external legs on the fermion loop (zero); there is no $S_2$ ghost counterterm. So the only survivor is the $GG$ counterterm on an internal gluon. Hence these blocks are one-loop Yang--Mills graphs with one internal gluon dressed by $\Pi_R$ = bubble $+$ BM's singular, evanescent and finite $S_2$ $GG$ counterterms. Consequences: (a) they are independent of BM's $GGG$, $GGGG$ and fermion counterterms; (b) their $C_2S_2$ part vanishes (no $C_2$ in $\Pi_R$); (c) refL9 evaluates them exactly in $\eta$ and finds the poles of $M_{\hat{}\hat{}}$ and $\hat\rho\hat Gc$ $\eta$-independent and $V_{\hat{}\hat{}\hat{}}$, $d_{hh}$ pole-free at all orders in $\eta$ \tagS\ (my code tests this only at $O(\eta)$). This argument was given by the referee; I have checked each step. It does not cover $M_{\bar{}\hat{}}$, $M_{\hat{}\bar{}}$ or the barred blocks, where a barred external gluon can sit on the fermion loop and the non-factorising two-loop graphs contribute.
+
+\section{Ghost--gluon and $\rho$ vertices}\label{sec:ghost}
+\paragraph{Antighost equation \tagP.} The antighost $\bar c$ enters the action only through $-(\partial^\mu\bar c)\,D_\mu c$ (sign aside). The BRST source enters through $\rho^\mu sG_\mu=\rho^\mu D_\mu c$, which is $d$-dimensional in BMHV. Neither is touched by the $\gamma_5$ prescription. In every two-loop $S_2$ graph of $\bar cGc$ the external antighost sits at a tree ghost vertex: BM's one-loop ghost counterterms carry $C_A$ only, and there is no $S_2$ one-loop ghost counterterm. So $\Gamma^\nu_{\bar cGc}(p,\cdot)=p_\alpha\Gamma^{\alpha\nu}_{\rho Gc}$ holds graph by graph. The $(\partial\bar c)Gc$ and $\rho Gc$ counterterms therefore coincide component by component, $(\bar\partial\bar c)\bar Gc\leftrightarrow\bar\rho\bar Gc$ and $(\hat\partial\bar c)\hat Gc\leftrightarrow\hat\rho\hat Gc$. KS's equal coefficients are an instance. Likewise $\Gamma_{\bar cc}=p_\mu\Gamma^\mu_{\rho c}$, so E20's ghost $\hat p^2$ coefficient $Y$ is also the $\hat\rho\hat\partial c$ counterterm. A non-local component of $\Gamma_\rho$, for example $d_{bh}\pb^\alpha\ph^\nu$, would feed the $\ph^\nu$ part of $\bar cGc$; it is pole-free.
+
+\paragraph{Results \tagS.} In $C_AS_2$ (\texttt{analysis.out} (a)), at $\rho(p)G(0)c(p)$ (k1) and $\rho(p)G(p)c(0)$ (k2):
+\begin{center}\small
+\begin{tabular}{lll}\toprule
+structure & two-loop BMHV pole ($=-$singular counterterm), general $\xi$ & $\xi=1$ (KS units, $2\times$)\\\midrule
+$\bar\rho\bar Gc$, $(\bar\partial\bar c)\bar Gc$ & $\frac{\xi(5\xi-9)}{96\eps}$ & $-\frac1{12\eps}$\\
+$\hat\rho\hat Gc$, $(\hat\partial\bar c)\hat Gc$ & $-\frac{\xi(\xi-1)}{144\eps^2}+\frac{\xi(79\xi+17)}{1728\eps}$ & $+\frac1{9\eps}$\\\bottomrule
+\end{tabular}
+\end{center}
+The poles are the same in k1 and k2, local (no $L$), $\eta$-independent at $O(\eta)$, and the non-local structures are pole-free. The finite parts are kinematics dependent, as they should be for non-local evanescent functions. They are printed in \texttt{analysis.out} and need no counterterm. Examples: k1 $F_{\bar{}}$ fin $=-\frac{41\xi^2-81\xi-144}{1152}$, k1 $F_{\hat{}}$ fin $=\frac{\xi(\xi-1)}{144}L^2-\frac{(\xi-1)(33\xi-4)}{864}L+\frac{923\xi^2-2175\xi+292}{20736}$. The structure is not $O(d)$ covariant: a covariant counterterm $\rho Gc$ would need equal barred and hatted entries. At $\xi=0$ both vanish, as at zero ghost momentum for the barred part (Taylor). The hatted Landau-gauge zero is observed, not derived.
+
+\section{Three-gluon vertex}\label{sec:ggg}
+\paragraph{Results \tagS.} The coefficients are obtained as described in Sec.~\ref{sec:method} from the two-loop graphs (36) plus the one-loop graphs with one one-loop $S_2$ counterterm (30), \texttt{analysis.out} (c). Per $C_AS_2$, poles of $F^{XY}\equiv F_A^{XY}=F_{B_1}^{XY}=F_{B_2}^{XY}$ (equal by locality, checked) and the finite parts at $\eta^0$:
+\begin{center}\small
+\begin{tabular}{lll}\toprule
+operator & pole, general $\xi$ & $\xi=1$, KS units ($2\times$)\\\midrule
+$M_{\bar{}\bar{}}$ (E21) & $-\frac{2\xi+3}{4\eps^2}+\frac{18\xi^2-87\xi+136}{288\eps}$ & $-\frac5{2\eps^2}+\frac{67}{144\eps}$\\
+$M_{\bar{}\hat{}}$ & $-\frac{16\xi^2-32\xi+289}{576\eps^2}+\frac{3200\xi^2-3592\xi+37547}{34560\eps}$ & $-\frac{91}{96\eps^2}+\frac{2477}{1152\eps}$\\
+$M_{\hat{}\bar{}}$ & $-\frac{8\xi^2+4\xi+183}{576\eps^2}+\frac{2680\xi^2-10444\xi+17049}{34560\eps}$ & $-\frac{65}{96\eps^2}+\frac{619}{1152\eps}$\\
+$M_{\hat{}\hat{}}$ & $-\frac{6\xi^2-13\xi-56}{144\eps^2}+\frac{186\xi^2+221\xi-1448}{1728\eps}$ & $\frac7{8\eps^2}-\frac{347}{288\eps}$\\\bottomrule
+\end{tabular}
+\end{center}
+The right column equals KS's printed coefficients of $\sum_RS_2(R)$ in all eight entries. The singular counterterm is minus the pole, i.e.\ $-a^2g\,Y_{XY}\,M_{XY}$ with $Y_{XY}$ the pole in the middle column, in the normalisation where the tree is $\sum_{XY}M_{XY}$ (the sign dictionary is the same as for the barred entries E21 and L3, which match KS in the same way). The double poles carry no $L$ and the single poles no $L$ or $\zeta_3$, as locality requires; the $L/\eps$ terms of the two-loop graphs cancel against those of the counterterm graphs in every structure. Finite parts at $\eta^0$ (evanescent, no counterterm needed):
+\[
+\begin{aligned}
+F^{\bar{}\hat{}}_{\rm fin}&=\tfrac{16\xi^2-32\xi+289}{576}L^2-\tfrac{660\xi^3+660\xi^2-3452\xi+28187}{17280}L+\tfrac{192000\xi^3-137200\xi^2-486272\xi+1898547}{2073600},\\
+F^{\hat{}\bar{}}_{\rm fin}&=\tfrac{8\xi^2+4\xi+183}{576}L^2+\tfrac{20\xi^3+980\xi^2-8016\xi-10729}{17280}L\\&\quad-\tfrac{128800\xi^3+3003960\xi^2-17665052\xi+34206457+(933120\xi^2+9642240\xi+49662720)\zeta_3}{14515200},\\
+F^{\hat{}\hat{}}_{\rm fin}&=\tfrac{6\xi^2-13\xi-56}{144}L^2-\tfrac{28\xi^3+136\xi^2-371\xi-3936}{864}L+\tfrac{7520\xi^3+22550\xi^2-102227\xi-1139528}{103680}.
+\end{aligned}
+\]
+The finite parts are for one kinematic point and the BM one-loop counterterm set; they are given only for a later comparison. At one loop the $S_2$ triangle has no evanescent pole in any $M_{XY}$, consistent with BM, who need no evanescent cubic one-loop counterterm. In $C_2S_2$ the evanescent sectors vanish identically and $M_{\bar{}\bar{}}$ has E21's $(\xi+1)/(6\eps)$.
+
+\paragraph{Non-local structures.} The coefficients of $V_{\bar{}\bar{}\bar{}}$ (at $\eta^0$ and $\eta^1$) and of $V_{\bar{}\bar{}\hat{}}$, $V_{\bar{}\hat{}\bar{}}$, $V_{\hat{}\bar{}\bar{}}$ (at $\eta^0$) are pole-free in both colours. The $O(\eta)$ parts of the $M_{\bar{}\bar{}}$ coefficients are pole-free. The two-loop graphs alone fail all of these tests (non-local poles such as $-\frac{21\xi^3+113\xi^2-441\xi+649}{432\eps}$ in $V_{\bar{}\bar{}\hat{}}$, and $L/\eps$ in every $C_AS_2$ $M_{XY}$); they pass only after the counterterm graphs are added. This is the strongest internal test of the $\ph$ machinery and of the counterterm insertions with $\ph\ne0$.
+
+\section{Sensitivity to BM's one-loop finite choice}\label{sec:sens}
+By the all-hat argument, $\hat\rho\hat Gc$ and $M_{\hat{}\hat{}}$ depend on the one-loop counterterm set only through the $GG$ insertion. Two runs:
+\begin{itemize}
+\item \emph{This code} (\texttt{sens.sh}, \texttt{sens.py}, \texttt{sens.out}; about 4\,min), $\rho Gc$ in both kinematics \tagS. Setting BM's transverse finite coefficient $c_T=\frac56$ to $0$ (keeping the $\frac13\bar g\bar q^2$ restoring part; this is SW's choice) leaves the hatted poles unchanged in both kinematics. The barred pole moves by $+\frac{5\xi}{16\eps}$, to $\frac{\xi(5\xi+21)}{96\eps}$. Switching off the evanescent singular $GG$ counterterm instead leaves $L/\eps$ terms in the hatted pole, kinematics dependent. So that counterterm, with BM's sign, is needed for locality.
+\item \emph{refL9} (\texttt{calc/refL9/sens.out}) \tagS, single-code. $c_T\to0$ leaves $\hat\rho\hat Gc$ unchanged (agreeing with the item above). For $M_{\hat{}\hat{}}$ the double pole is unchanged, and the single pole shifts by exactly $-c_T$: $\frac{186\xi^2+221\xi-1448}{1728\eps}$ at $c_T=\frac56$ becomes $\frac{186\xi^2+221\xi-8}{1728\eps}$ at $c_T=0$, local either way. I did not rerun the $GGG$ case (about 2.5\,h of CPU).
+\end{itemize}
+So a three-loop calculation must use the same one-loop finite set as here (BM's). The $M_{\hat{}\hat{}}$, barred $\rho Gc$ and presumably $M_{\bar{}\hat{}}$, $M_{\hat{}\bar{}}$ single poles are scheme-dependent through $c_T$; the hatted $\rho Gc$ entry is not.
+
+\section{Validation}\label{sec:val}
+All checks are in \texttt{analysis.out} (67 checks, all pass).
+\begin{enumerate}
+\item \emph{Against earlier independent codes.}
+\begin{itemize}
+\item The barred $\rho Gc$ pole $\frac{\xi(5\xi-9)}{96\eps}$ equals \texttt{calc/trackL3/ghostsector.out} (``cGc BMHV F2 poles'', the trackL2 engine; two-code there with trackL5/refL2b) at all $\xi$.
+\item \emph{refL9} (\texttt{calc/refL9/}, own FORM Lorentz algebra and exact one-loop tensor reduction with $\ph$ kept in full, hand-integrated bubble, explicit SU(2)/SU(3) colour; \texttt{analysis.out} 24/24): $\hat\rho\hat Gc$ poles identical in k1 and k2, with identical finite parts at $\eta^0$; $M_{\hat{}\hat{}}$ poles identical, with $F_A=F_{B_1}=F_{B_2}$ in the poles, $F_{B_1}=F_{B_2}$ in full and the $\eta^0$ finite part $F^{\hat{}\hat{}}_{\rm fin}$ identical. It does not reach $M_{\bar{}\hat{}}$, $M_{\hat{}\bar{}}$.
+\item The $GGG$ projections on the barred structures at $\eta^0$ are identical to \texttt{calc/trackL8/res\_GGGBQ.pkl} as full functions (poles, $L$, $\zeta_3$, symbolic $\xi$), for the two-loop graphs plus counterterm graphs and for one loop. This tests the merging of the quartic-vertex terms and the $d$-dimensional external-index extension in the barred sector. The $C_2S_2$ part of L8 is two-code with refL8.
+\end{itemize}
+\item \emph{Literature at $\xi=1$.} The three $GGG$ evanescent poles of KS 2504.06080 (their Eq.\ for the triple gauge boson vertex, $\sum S_2$ part: $-\frac{91}{96\eps^2}+\frac{2477}{1152\eps}$, $-\frac{65}{96\eps^2}+\frac{619}{1152\eps}$, $\frac7{8\eps^2}-\frac{347}{288\eps}$), and their $\hat\rho\hat Gc$, $(\hat\partial\bar c)\hat Gc$ ($\frac1{9\eps}\sum S_2$) and barred ($-\frac1{12\eps}\sum S_2$) entries are all reproduced, double and single poles.
+\item \emph{Internal.}
+\begin{itemize}
+\item Gram matrix non-singular; odd/even $\ph$ sectors orthogonal.
+\item $P^{(0)}_{\hat g}=m\,c^{(0)}$ in $\rho Gc$ (both kinematics) and in the $\hat g\pb$ sector of $GGG$ (through $\eps^0$).
+\item $\Gamma_{\bar cGc}=p\cdot\Gamma_{\rho Gc}$ exactly, as full functions to $O(\eta^2)$.
+\item Bose symmetry $F_{B_1}=F_{B_2}$ in every $GGG$ sector.
+\item Locality: $F_A=F_{B_1}=F_{B_2}$ in the poles of each $M_{XY}$; non-local $V$'s pole-free; the four-dimensional $GGG$ sector and both $\rho Gc$ coefficients $\eta$-independent at $O(\eta)$.
+\item Kinematics independence of the $\rho Gc$ poles.
+\item One-loop $S_2$ $GGG$: no evanescent pole, consistent with BM, who have no evanescent cubic one-loop counterterm.
+\item $C_2S_2$ hatted $GGG$ structures and the whole $C_2S_2$ ghost sector vanish identically.
+\end{itemize}
+\end{enumerate}
+
+\section{What J5 needs, and what is still missing}\label{sec:j5}
+For a general-$\xi$ three-loop BMHV computation of $\beta$ from two-point functions and $\bar cGc$ (or $\bar\psi G\psi$), the two-loop counterterms of this model are now:
+\begin{itemize}
+\item \emph{Four-dimensional singular}: E8/E20/E21 (all colours, general $\xi$).
+\item \emph{Evanescent singular}:
+\begin{itemize}
+\item $GG$: E8/L8;
+\item $GGG$: this note;
+\item ghost two-point $\bar c\hat\Box c\propto(\xi^2-1)$: E20; $\hat\rho\hat\partial c$ has the same coefficient (antighost equation, \tagP);
+\item $\hat\rho\hat Gc=(\hat\partial\bar c)\hat Gc$: this note;
+\item $\zeta cc$: none, since there is no index \tagP;
+\item fermion sector: none (E20, \tagP).
+\end{itemize}
+\item \emph{Finite non-invariant}: $N_{\rm fin}$, $n_3$ (E10, E21), $K$, $B$, $\kappa$ (E11, E14). All of these are four-dimensional; finite evanescent counterterms are not needed (L8, \tagC).
+\item \emph{$GGGG$}: not computed. Its counterterms enter a three-loop two-point function only through scaleless one-loop tadpoles, and they do not enter the one-loop $\bar cGc$ or $\bar\psi G\psi$ graphs (L8, \tagC).
+\end{itemize}
+Still missing: the three-loop calculation itself; second codes for the remaining single-code $C_AS_2$ evanescent entries (GG of L8; $M_{\bar{}\hat{}}$ and $M_{\hat{}\bar{}}$ of this note, ideally also at a second $GGG$ kinematics; $\hat\rho\hat Gc$ and $M_{\hat{}\hat{}}$ are now two-code); $GGGG$ if $\beta$ is to be read from $GGG$ or $GGGG$. A caution for the three-loop step: the $GG$ and $GGG$ evanescent counterterms are not $O(d)$ covariant, and their Feynman rules must be implemented with the $X/Y$ split exactly as defined here, which coincides with KS's notation $(\bar\partial\widetilde{\hat G})\hat G\bar G$ etc.
+
+\section{Weak points}
+\begin{enumerate}
+\item \emph{Single code for $M_{\bar{}\hat{}}$, $M_{\hat{}\bar{}}$.} These two come from one generator. They are tested only by KS at $\xi=1$, by locality and Bose symmetry at $O(\eta)$, and by the reproduction of earlier two-code barred results. Their $\xi$-dependence away from $\xi=1$ is not checked independently. They need a second code before use at three loops. ($\hat\rho\hat Gc$ and $M_{\hat{}\hat{}}$ are two-code, refL9.)
+\item One $GGG$ kinematic point, $(p,-p,0)$. The pole structure is constrained by locality, but there is no second kinematics for $GGG$. For $M_{\hat{}\hat{}}$ this matters less, since refL9's exact-in-$\eta$ locality test covers it.
+\item The $O(\eta)$ hat-moment machinery is L7/L8's (Monte-Carlo-checked second moments; the fourth moments, used only in $\rho Gc$ at $O(\eta^2)$, are not Monte-Carlo checked, as in L8).
+\item All values assume BM's one-loop counterterm set. A different finite one-loop choice shifts some two-loop single poles (Sec.~\ref{sec:sens}). $\hat\rho\hat Gc$ is unaffected by $c_T$, as is L7's ghost $Y$. The barred $\rho Gc$ pole shifts by $\frac{5\xi}{16\eps}$, and the $M_{\hat{}\hat{}}$ single pole by $-c_T$ (refL9).
+\item For $M_{\bar{}\hat{}}$ and $M_{\hat{}\bar{}}$ no sensitivity run was made (about 2.5\,h of CPU). These two also depend on BM's $GGG$ and quartic finite terms, which can sit on the fermion-loop side.
+\item No consistency test of the double poles from one-loop data (an RG/'t~Hooft-type relation including the evanescent mixing) was attempted; the double poles are tested only by KS at $\xi=1$.
+\item Single irreducible anomaly-free representation; the $\gamma_5$-odd half of the fermion loops is dropped (the $f^{abc}$ projection removes the $d^{abc}$ part).
+\end{enumerate}
+
+\paragraph{Files.} \texttt{calc/trackL9/}:
+\begin{itemize}
+\item code: \texttt{gen.py}, \texttt{run.py}, \texttt{run\_all.sh}, \texttt{bg\_ggge.sh} (the $GGG$ run in pieces of at most 1\,h under the shared lock), \texttt{analysis.py}, \texttt{hatmom.h}, \texttt{hatmom.py} (copies from L8); \texttt{sens.sh}, \texttt{sens.py} (sensitivity runs of Sec.~\ref{sec:sens}; \texttt{run.py} tags their outputs \texttt{\_sw}, \texttt{\_nocte});
+\item outputs: \texttt{analysis.out}, \texttt{sens.out}, \texttt{run\_RGC*BQ\_\{sw,nocte\}.out}, \texttt{run\_*.out} (\texttt{run\_GGGEBQ1/2/c.out} are the pieces, \texttt{run\_GGGEBQ.out} the cached recombination), \texttt{res\_*.pkl}, \texttt{results.pkl}, \texttt{runs.log};
+\item FORM scratch in \texttt{fw/}.
+\end{itemize}
+CPU: $\rho Gc$, $\bar cGc$ about 2.5\,min; $GGG$ about 2.5\,h (\texttt{runs.log}; the counterterm graphs with the $S_2$ $GG$ counterterm in the one-loop triangle dominate, up to 0.6\,h per FORM chunk).
+
+\end{document}

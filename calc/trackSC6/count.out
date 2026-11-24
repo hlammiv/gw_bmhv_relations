@@ -1,0 +1,46 @@
+GG   YM1 :   2 graphs (0 scaleless)   reference   2  [PASS]
+       {Cx2}  1 graphs, total weight 1
+       {V3x2}  1 graphs, total weight 1/2
+GG   F1  :   1 graphs (0 scaleless)   reference   1  [PASS]
+       {Fx2}  1 graphs, total weight 1
+GG   CT1 :   8 graphs (1 scaleless)   reference   8  [PASS]
+       {F,Fv}  2 graphs, total weight 2
+       {Fx2,Fk}  2 graphs, total weight 2
+       {Gs,V3x2}  1 graphs, total weight 1
+       {Gs,V4} scaleless  1 graphs, total weight 1/2
+       {V3,V3s}  2 graphs, total weight 1
+GG   S2  :   7 graphs (1 scaleless)   reference   7  [PASS]
+       {Fx2,V3x2}  1 graphs, total weight 1
+       {Fx2,V4} scaleless  1 graphs, total weight 1/2
+       {Fx3,V3}  2 graphs, total weight 2
+       {Fx4}  3 graphs, total weight 3
+GGG  YM1 :   6 graphs (1 scaleless)   reference   6  [PASS]
+       {Cx3}  2 graphs, total weight 2
+       {V3,V4}  2 graphs, total weight 1
+       {V3,V4} scaleless  1 graphs, total weight 1/2
+       {V3x3}  1 graphs, total weight 1
+GGG  F1  :   2 graphs (0 scaleless)   reference   2  [PASS]
+       {Fx3}  2 graphs, total weight 2
+GGG  CT1 :  30 graphs (4 scaleless)   reference  30  [PASS]
+       {Fx2,Fv}  6 graphs, total weight 6
+       {Fx3,Fk}  6 graphs, total weight 6
+       {Gs,V3,V4}  2 graphs, total weight 2
+       {Gs,V3,V4} scaleless  1 graphs, total weight 1
+       {Gs,V3x3}  3 graphs, total weight 3
+       {V3,V4s}  2 graphs, total weight 1
+       {V3,V4s} scaleless  1 graphs, total weight 1/2
+       {V3,V4t}  2 graphs, total weight 1
+       {V3,V4t} scaleless  1 graphs, total weight 1/2
+       {V3s,V4}  2 graphs, total weight 1
+       {V3s,V4} scaleless  1 graphs, total weight 1/2
+       {V3x2,V3s}  3 graphs, total weight 3
+GGG  S2  :  36 graphs (2 scaleless)   reference  36  [PASS]
+       {Fx2,V3,V4}  2 graphs, total weight 2
+       {Fx2,V3,V4} scaleless  1 graphs, total weight 1
+       {Fx2,V3x3}  3 graphs, total weight 3
+       {Fx3,V3x2}  6 graphs, total weight 6
+       {Fx3,V4}  2 graphs, total weight 2
+       {Fx3,V4} scaleless  1 graphs, total weight 1
+       {Fx4,V3}  9 graphs, total weight 9
+       {Fx5}  12 graphs, total weight 12
+census PASS

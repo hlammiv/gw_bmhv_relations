@@ -1,0 +1,200 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,slashed,hyperref}
+\newcommand{\gf}{\gamma_5}
+\newcommand{\gb}{\bar\gamma}
+\newcommand{\gh}{\hat\gamma}
+\newcommand{\as}{a_s}
+\newcommand{\eps}{\epsilon}
+\newcommand{\ox}{\otimes}
+\newcommand{\MS}{\overline{\rm MS}}
+\newcommand{\tagP}{\textbf{[P]}}
+\newcommand{\tagS}[1]{\textbf{[S:\,\texttt{#1}]}}
+\newcommand{\tagL}{\textbf{[L]}}
+\newcommand{\tagM}{\textbf{[M]}}
+\newcommand{\tagO}{\textbf{[open]}}
+\sloppy
+\title{Track K: what the chirally symmetric (Ginsparg--Wilson) viewpoint says about\\
+lattice $\to$ RI-(S)MOM $\to$ $\MS$ matching. Bilinears and four-quark operators at one loop}
+\author{}\date{}
+\begin{document}
+\maketitle
+\noindent\emph{Revised after the referee report} (\texttt{referee\_report.md}, \texttt{calc/refK/}): verdict (b) corrected, Track D's numbers labelled as same-line parts, $B_K$ attribution fixed, verdict (c) restated, minor points m1--m9.
+
+\noindent Tags: \tagP\ argument written out here; \tagS{script} checked by a script in \texttt{calc/trackK/} (\texttt{run\_all.sh}, 30\,s);
+\tagL\ read in the TeX source or ancillary file in \texttt{papers/}; \tagM\ quoted from memory, \emph{not} sourced; \tagO\ not settled.
+$\as=\alpha_s/4\pi=g^2/16\pi^2$, $d=4-2\eps$, $n=d-4$, $C_F=(N^2-1)/2N$.
+
+\section{Summary}
+\begin{enumerate}
+\item The only place where a $\gf$ scheme and an evanescent prescription enter the chain lattice $\to$ RI-(S)MOM $\to\MS$ is the finite part of the $\MS$-renormalized amputated Green function at the subtraction point (Sec.~\ref{sec:chain}). At one loop, on open lines, the $\gf$ dependence sits in the two \emph{same-line} diagrams and the evanescent dependence in the four \emph{cross-line} diagrams \tagP.
+\item Bilinears: HV$-$NDR is $4C_F\as$ (axial), $8C_F\as$ (pseudoscalar), $0$ (vector, scalar, tensor, tensor$\times\gf$), gauge independent, at RI$'$-MOM kinematics; with Larin's $Z_5$, $Z_5^p$ the conversion factors coincide \tagS{k2}.
+\item Four-quark operators: the finite matrix $\Delta r=r^{\rm HV}-r^{\rm NDR}$ is given for VLL, VLR, SLR, SLL, TLL with both colour structures (Sec.~\ref{sec:four}). Its chirality-violating part reproduces all 56 non-zero QCD coefficients of the Naterop--Stoffer symmetry-restoring counterterms for $ud$-type four-quark operators (checked at $N=3$ and again at $N=2$; same-flavour and $B$-violating rules not compared). Its chirality-conserving same-line part is $2C_F\as$ per chiral current and $4C_F\as$ per chiral density, which confirms Track D's two numbers \emph{as same-line parts}; the full $Q_1$ difference is prescription dependent. The cross-line part is prescription against prescription and has no independent source.
+\item The NDR machinery is validated on finite constants: $Z^{(1,0)}_{E_1Q}$, $Z^{(1,0)}_{E_2Q}$ of 2411.19861 and sixteen $N$-dependent Fierz-shift coefficients of 2208.10513.
+\item Verdicts (Sec.~\ref{sec:gw}): (a) ``the chirally symmetric scheme'' is not unique for four-quark operators: chiral Ward identities fix the chirality-violating finite terms and the normalization of symmetry currents, and nothing else. (b) No evanescent prescription mixes operators of different chirality content, and flavour-projected operators with one colour structure never mix across multiplets. One condition remains, a corollary of Buras--Weisz (NPB333 (1990) 66, pp.~89--93; the protection is the four-dimensional Fierz identity plus isospin, not lattice chiral symmetry): the four-dimensional identities that the lattice operators obey exactly (Fierz rearrangements) hold for $\MS$ operators only if Fierz-evanescent operators have zero physical matrix element. Otherwise the $\Delta I=3/2$ operator written with one term in its Fierzed form acquires a pure $(8,1)$ component, $(N+1)\as$ for HV $\tau=0$. (c) NDR with a stated Greek/Fierz-symmetric prescription for open-line operators is what is already done for $B_K$; the Ginsparg--Wilson viewpoint adds no constant and removes none, but it does supply a finite list of continuum scheme artefacts, a recommended chain, and the operator-form caveat of (b).
+\end{enumerate}
+
+\section{The matching problem}\label{sec:chain}
+For a set of operators $O_i$ of fixed chirality and flavour content,
+\begin{equation}
+O_i^{\MS,s}(\nu)=C^{{\rm RI}\to s}_{ij}(\mu,\nu)\;Z^{{\rm RI}}_{jk}(\mu a)\;O_k^{\rm latt}(a),\qquad
+C^{{\rm RI}\to s}=\lambda^{(\MS,s)}\big(\sigma^{(\MS)}\big)^{2}\ \text{(four-quark)},
+\end{equation}
+where $\lambda$, $\sigma$ are the RI-projected four-point and two-point functions computed with $\MS$ renormalization in the scheme $s$; this is Eqs.~(\texttt{eq:COsmom}), (\texttt{eq:COmom}) of 2411.19861 \tagL. Three kinds of constants:
+\begin{center}\small
+\begin{tabular}{p{4.9cm}p{2.2cm}p{2.4cm}p{4.9cm}}
+\toprule
+constant & $\gf$ scheme & evanescent/Fierz & depends on\\
+\midrule
+$Z^{\rm RI}(\mu a)$, nonperturbative & no & no & action, $a$, kinematics, projector, gauge. With GW fermions: $Z_A=Z_V$, $Z_S=Z_P$, block diagonal in chiral multiplets\\
+$\sigma^{(\MS)}$ ($C_q$) & no & no & kinematics, gauge, $n_f$\\
+RI projectors, Eq.~(\texttt{eq:proj}) & no (4D) & no (4D) & choice $\gamma_\mu$ or $\slashed q$\\
+$\lambda^{(\MS,s)}$, same-line diagrams & \textbf{yes} & no$^{*}$ & finite: $-(4-2k)C_F$ per bilinear (below)\\
+$\lambda^{(\MS,s)}$, cross-line diagrams & no$^{\dagger}$ & \textbf{yes} & $\eps$-coefficients of $\gamma\gamma\Gamma\ox\gamma\gamma\Gamma'$\\
+penguin-type diagrams & \textbf{yes} & \textbf{yes} & Sec.~\ref{sec:gw}(a)\\
+\bottomrule
+\end{tabular}
+\end{center}
+$^{*}$ apart from the index range of the tensor ($\sigma$ vs.\ $\bar\sigma$), which has no one-loop effect. $^{\dagger}$ given that structures with a single $\gh$ on each line are evanescent: in HV the projector stays at the right end of every cross-line string except in terms with exactly one $\gh$ on a line \tagP.
+
+\paragraph{How 2411.19861 does it \tagL.} $\MS$ means NDR (``anti-commuting $\gamma^5$'', Sec.~\texttt{sec:Msbar}); $\gf$ is moved to the right end of each line and all traces are $D$-dimensional and free of Levi-Civita symbols (Sec.~\texttt{sec:proje}). Evanescent structures are \emph{defined} by vanishing trace projections $\Pi_i$, Eqs.~(\texttt{eq:4proj})--(\texttt{eq:E3}); the Fierz-evanescent operator is $E_F=\tilde Q-Q$ (App.~\texttt{sec:fbasis}, \texttt{app:olc}); the result is converted to the Brod--Gorbahn basis, which differs at $O(\eps^2)$ of $E_3$, Eqs.~(\texttt{eq:evabasisBG}), (\texttt{eq:QBG}). The RI projectors are four-dimensional, Eq.~(\texttt{eq:proj}). One-loop conversion coefficients: Table~\texttt{tab:twoloop}, e.g.\ $8\ln2-8$ for SMOM$(\gamma_\mu,\slashed q)$ and $8\ln2-\frac{14}3$ for RI-MOM (Landau gauge, $N=3$); I did not recompute these (they need the full momentum dependence).
+I recomputed \tagS{k1}: $\Pi_\mu[\gamma^{\mu\nu\rho}\ox\gamma_{\mu\nu\rho}]/\Pi_\mu[Q]=-(D^2-10D+8)=16-4\eps-4\eps^2$, so $E_1^s=\gamma^3\ox\gamma^3+((D-10)D+8)Q^s$; Eq.~(\texttt{eq:E1}) prints the opposite sign of the last term, a misprint (as printed the four-dimensional limit is $32Q^s$, not $0$); the paper's own $G_3^s$ and $G_2^s$ carry the same structure with $+(D(D-10)+8)$, as the referee pointed out, so the paper is internally consistent with the corrected sign. $E_3^s$ of Eq.~(\texttt{eq:E3}) is reproduced, $256-224\eps+\dots$. So their one-loop scheme is the Greek one: $16-4\eps$, $4-8\eps$, Fierz symmetric.
+
+\section{Machinery and validation}
+\paragraph{Set-up \tagS{kengine.py}.} Zero external momenta, common mass in denominators, Feynman gauge (as in Track D; differences between prescriptions are UV pole times $O(\eps)$ algebra, hence local and regulator independent at one loop). For $(\bar\psi_1\Gamma_A\psi_2)(\bar\psi_3\Gamma_B\psi_4)$ with four distinct flavours every diagram is $\as\times$colour$\times s\times\frac14(\frac1\eps+{\rm const})\times$structure:
+\begin{align*}
+&a_{1,2}:\ \gamma^\alpha\gamma^\rho\Gamma\gamma_\rho\gamma_\alpha\ (s=+),\qquad b:\ \gamma^\alpha\gamma^\rho\Gamma_A\ox\gamma_\alpha\gamma_\rho\Gamma_B,\quad b':\ \Gamma_A\gamma^\rho\gamma^\alpha\ox\Gamma_B\gamma_\rho\gamma_\alpha\ (s=-),\\
+&c_1:\ \gamma^\alpha\gamma^\rho\Gamma_A\ox\Gamma_B\gamma_\rho\gamma_\alpha,\quad c_2:\ \Gamma_A\gamma^\rho\gamma^\alpha\ox\gamma_\alpha\gamma_\rho\Gamma_B\ (s=+);
+\end{align*}
+colour: for $O$ (singlet currents) $a\to C_FO$, $b,b',c\to\frac12(\tilde O-O/N)$; for $\tilde O$ (colour crossed) $a,b,b'\to\frac12(O-\tilde O/N)$, $c\to C_F\tilde O$. These are the ``Feynman rules for divergent parts'' of 2208.10513, App.~\texttt{app:loop} \tagL, except that the appendix prints the same-line rule with the two outer pairs in the same order; the reversed order used here is the physical one and is what that paper's own Greek identity uses. A structure $(c_0+c_1\eps)\times$tree gives the finite scheme term colour$\,\times s\,c_1/4$.
+The Clifford algebra is done combinatorially (products of distinct generators labelled by bitmasks, $\gf=e_0e_1e_2e_3$), independent of Track D's explicit matrices; polynomials in $n$ are interpolated with one point held out. Track D's table of $c_a,c_b,c_{b'},c_c$ is reproduced.
+
+\paragraph{Prescriptions.}
+\emph{NDR}: $d$-dimensional operators $\gamma^\mu P\ox\gamma_\mu P'$, $P\ox P'$, $\sigma^{\mu\nu}P\ox\sigma_{\mu\nu}P$; every $\gf$-free string is decomposed exactly on $B_k=\sum_{\mu_1<\dots<\mu_k}\gamma^{\mu_1}\!\cdots\gamma^{\mu_k}\ox\gamma_{\mu_1}\!\cdots\gamma_{\mu_k}$ ($B_0=S$, $B_1=V$, $B_2=-T/2$). A prescription is the list of $O(\eps)$ terms assigned to $B_{k\geq2}$ in each chirality sector. \emph{BMU}: the Greek identities listed in 2208.10513, App.~\texttt{app:greek} (all constants $=1$) \tagL. They are mutually consistent with exact $d$-dimensional algebra and equivalent to \tagS{k1}
+\begin{equation}
+LL:\ B_3\to(1+\tfrac\eps3)V,\quad B_4\to(1-\tfrac{13}6\eps)S-\tfrac\eps6T;\qquad LR:\ B_3\to(-1+\tfrac53\eps)V,\quad B_2\to3\eps\,S.
+\end{equation}
+(The second TLL identity, $(48-80\eps)S+(12-14\eps)T$, follows from the first.) \emph{AS}: the same with no $O(\eps)$ terms (antisymmetrized basis, 4D duality).\\
+\emph{HV}: operators strictly four-dimensional ($\gb^\mu P$, $\bar\sigma^{\mu\nu}P$), $d$-dimensional gluon vertex and propagators; single-$\gh$ structures evanescent; two-$\gh$ structures
+$\sum_{ab}\gh^a\gh^b\Gamma\ox\gh_a\gh_b\Gamma'=\tau n\,\Gamma\ox\Gamma'+E_\tau$, with $\tau=0$ the convention of 2310.13051, Eq.~(\texttt{eq:EvanescentFourFermionStructures}) \tagL, and $\tau=1$ the antisymmetrized one. The four-dimensional remainder is reduced exactly.
+
+\paragraph{Validation on literature numbers \tagS{k1}.}
+(i) 2411.19861, App.~\texttt{app:olc}: pole structure $(2C_F-3(1-\frac1N))Q-3E_F+\frac1{2N}E_1-\frac12E_2$ at $\xi=1$; and the finite parts of $\langle E_1\rangle$, $\langle E_2\rangle$ on $Q$, printed there as $Z^{(1,0)}_{E_1Q}=24(2C_F+1-\frac1N)$, $Z^{(1,0)}_{E_2Q}=48(1-\frac1N)$ (the paper does not define $E_{1,2}$ at operator level; $E_1$ with the colour of $Q$ and $E_2$ colour crossed is inferred from Eq.~(\texttt{eq:evabasisBG}); insertion of $\gamma^3\ox\gamma^3$ structures, all six classes, five-$\gamma$ reduction). Both reproduced.
+(ii) 2208.10513, Tables \texttt{tab:scalar}, \texttt{tab:tensor}: QCD shifts of the Fierz identities of $S^{LL}$, $\tilde S^{LL}$, $T^{LL}$, $\tilde T^{LL}$ for four distinct quarks, sixteen coefficients such as $\frac{44-14N^2}{N}$, $-30$, $\frac{N^2-6}{8N}$; and the vanishing shifts for VLL (\texttt{tab:V4quark}, first row) and SLR (\texttt{tab:SLR}). All reproduced. This tests the finite parts of cross-line diagrams in NDR in every sector.
+(iii) The LO anomalous dimension matrix of the VLL pair. The LR and SLL/TLL matrices are printed in \texttt{k3\_output.txt}; they agree with the BMU matrices as I remember them \tagM.
+
+\section{Bilinears}\label{sec:bil}
+\paragraph{Closed form \tagP.} With $\gh^a X\gh_a=n\,\gf X\gf$ for four-dimensional $X$, and $L_4[X]=\gb^\rho X\gb_\rho$,
+$\gamma^\alpha\gamma^\rho\bar\Gamma\gamma_\rho\gamma_\alpha=L_4^2[\bar\Gamma]+2n\,\gf L_4[\bar\Gamma]\gf+n^2\bar\Gamma$, so the HV finite part of the same-line diagram is colour$\,\times\Phi[\bar\Gamma]$,
+\begin{equation}
+\Phi[\bar\Gamma]=-\gf\,L_4[\bar\Gamma]\,\gf:\qquad S:-4,\quad V:-2,\quad T:0,\quad A:+2,\quad P:+4 ,
+\end{equation}
+against $-(4-2k)$ for $\Gamma^{(k)}$ and $\Gamma^{(k)}\gf$ alike in NDR. Hence $\Phi[\gb^\mu P_L]=-2\gb^\mu P_R$, $\Phi[P_L]=-4P_R$, $\Phi[\bar\sigma P_L]=0$: in HV a chiral current has \emph{no} diagonal finite term and a pure flip. The divergent part of the vertex integral is $\propto k^\rho k^\sigma/k^6$ for any external momenta, so these differences are independent of the kinematic point (MOM or SMOM) and of the gauge parameter \tagP.
+\paragraph{Computation \tagS{k2}.} Exact in $d$, RI$'$-MOM kinematics, general $\xi$, with the Track D integral engine (independent of the closed form). In units $C_F\as$, pole and $\MS$ finite part: $S$: $(\xi+3;\ 2\xi+4)$, $P_{\rm HV}$: $(\xi+3;\ 2\xi+12)$, $V_\perp$: $(\xi;\xi)$, $A_\perp$: $(\xi;\xi+4)$, $V_\parallel$: $(\xi;-\xi)$, $A_\parallel$: $(\xi;4-\xi)$, $T$ and $T\gf$: $(\xi-1;0)$ for both Lorentz structures. Therefore
+\begin{center}\small
+\begin{tabular}{lccccc}
+\toprule
+$C_\Gamma^{{\rm RI}'\to\MS}=1+c_\Gamma C_F\as$ & $c_V$ & $c_A$ & $c_S$ & $c_P$ & $c_T$\\
+\midrule
+NDR & $0^{\ddagger}$ & $0^{\ddagger}$ & $4+\xi$ & $4+\xi$ & $-\xi$\\
+HV, poles only & 0 & $4$ & $4+\xi$ & $12+\xi$ & $-\xi$\\
+HV with $Z_5=1-4C_F\as$, $Z_5^p=1-8C_F\as$ & 0 & 0 & $4+\xi$ & $4+\xi$ & $-\xi$\\
+\bottomrule
+\end{tabular}
+\end{center}
+$^{\ddagger}$ $c_V=c_A=0$ holds for the projector transverse to $p$ (the one tied to $Z_q$ by the Ward identity at $q=0$). With the $\gamma_\mu$-trace projector $(3\Lambda_\perp+\Lambda_\parallel)/4$ the numbers above give $c_V=-\xi/2$, and $c_A=4-\xi/2$ for HV with poles only; the two projectors agree in Landau gauge. $c_T$ uses the trace projector (equal to each component here). $Z_5$, $Z_5^p$: Larin hep-ph/9302240, Eqs.~(\texttt{z5}), (\texttt{z5p}) \tagL. The Landau-gauge values $C_m=1-4C_F\as$, $C_T=1$ agree with the RI$'$-MOM constants as I remember them \tagM; no source for them is in \texttt{papers/}. SMOM kinematics was not computed; by the argument above the HV$-$NDR entries are the same there.
+
+\section{Four-quark operators}\label{sec:four}
+$\langle O_i\rangle^{(1)}_{\rm scheme\ part}=\as\,r_{ij}\langle O_j\rangle^{\rm tree}$, $\Delta r=r^{\rm HV}-r^{\rm NDR(BMU)}$, $C^{\rm NDR}=(1+\as\Delta r^T)C^{\rm HV}$. Poles are identical in the two schemes for all ten operators \tagS{k3}.
+
+\paragraph{(1) Chirality-violating part (HV only), $\tau$ independent \tagS{k3, k4}.} Only the same-line diagrams contribute:
+$\langle V_{LL}\rangle\ni-2C_F\as(V_{RL}+V_{LR})$, $\langle\tilde V_{LL}\rangle\ni-\as[(V_{RL}+V_{LR})-\frac1N(\tilde V_{RL}+\tilde V_{LR})]$, the same with $-4$ for densities, nothing for tensors. Expanding the flipped operators in the basis of 2310.13051 (explicit Dirac$\ox$colour tensors, which does the 4D Fierz and colour rearrangements numerically) and setting $\delta^\chi_{\rm fin}(L_t)=-\sum_sM_{ts}L_s$:
+\begin{quote}\small
+all $56$ non-zero $g^2$ coefficients of $\delta^\chi$ for $L^{V1,LL}_{ud}$, $L^{V8,LL}_{ud}$, $L^{V1,RR}_{ud}$, $L^{V8,RR}_{ud}$, $L^{V1,LR}_{ud}$, $L^{V8,LR}_{ud}$, $L^{V1,LR}_{du}$, $L^{V8,LR}_{du}$, $L^{V1,LR}_{uddu}$, $L^{V8,LR}_{uddu}$ (sources including $L^{S1,RR}_{ud}$, $L^{S8,RR}_{ud}$, $L^{S1,RR}_{uddu}$, $L^{S8,RR}_{uddu}$ and conjugates) agree at $N=3$, and the same $56$ again at $N=2$ ($ud$-type sector only; same-flavour rules such as $L^{V,LL}_{uu}$ and the $B$-violating rules were not compared); e.g.\ $\delta^\chi(L^{V8,LL}_{ud})\ni4C_F\as L^{V1,LR}_{uddu}$, $\delta^\chi(L^{V1,LR}_{ud})\ni-\frac{2C_F}{N}\as L^{S1,RR}_{uddu}$, $\delta^\chi(L^{V8,LR}_{uddu})\ni-\frac1{N^2}\as L^{S8,RR}_{ud}$. Semileptonic: $2C_F$ (vector), $4C_F$ (scalar), $0$ (tensor).
+\end{quote}
+Source: ancillary file \texttt{finiteCountertermsSymmetryBreakSingleInsertions.txt} of 2310.13051 (the paper prints no equation for them; the semileptonic vector case is Eq.~(\texttt{eq:FiniteCountertermsLVLXnud}) of 2507.08926) \tagL. \textbf{Confirmed.}
+
+\paragraph{(2) Chirality-conserving same-line part \tagS{k3}.} $r^{\rm HV}-r^{\rm NDR}=+2C_F$ per chiral vector current, $+4C_F$ per chiral density, $0$ per tensor, with $C_F\to$ the colour factor of the diagram. For the VLL pair $(Q_2,Q_1)=(O,\tilde O)$ this is $\begin{pmatrix}4C_F&0\\2&-2/N\end{pmatrix}$, i.e.\ Track D's
+$\langle Q_2\rangle^{\rm GW}-\langle Q_2\rangle^{\rm HV}=-4C_F\as Q_2$, $\langle Q_1\rangle^{\rm GW}-\langle Q_1\rangle^{\rm HV}=-2\as(Q_2-Q_1/N)$. These are same-line parts, i.e.\ differences at equal cross-line prescription. The full differences are \tagS{k3}
+\begin{align*}
+\langle Q_2\rangle^{\rm NDR(BMU)}-\langle Q_2\rangle^{{\rm HV}(\tau)}&=-\as\big[\tfrac{2N^2-2-\tau}{N}Q_2+\tau Q_1\big],\\
+\langle Q_1\rangle^{\rm NDR(BMU)}-\langle Q_1\rangle^{{\rm HV}(\tau)}&=-\as\,\tfrac{\tau+2}{2}\big[Q_2+\tfrac{N^2-2}{N}Q_1\big],
+\end{align*}
+so for $Q_2$ at $\tau=0$ the full difference coincides with $-4C_F Q_2$, while for $Q_1$ it is $-(Q_2+\frac{N^2-2}NQ_1)$ at $\tau=0$ and equals Track D's number for no $\tau$.
+Literature: (i) 2310.13051/2507.08926 \emph{do not} contain this term: $\delta^\chi$ has no diagonal entry, and 2507.08926 says after Eq.~(\texttt{eq:FiniteCountertermsLVLXnud}) that ``These finite renormalizations are minimal in the chiral basis, i.e., we do not include finite symmetry-preserving counterterms: \dots\ our finite symmetry-restoring counterterms consist of purely symmetry-breaking contributions'' and ``our renormalized operators in the HV scheme are not in direct correspondence to the properly normalized conserved currents''; it then writes the modified $\tilde\delta^\chi_{\rm fin}(L^{V,LL}_{\nu d})=2\{g^2C_F\}_1(L^{V,LR}_{\nu d}-L^{V,LL}_{\nu d})$, whose diagonal part, $-2C_F\as$ per quark current, is exactly the counterterm that removes our $r^{\rm HV}-r^{\rm NDR}=+2C_F\as$ \tagL. (ii) Di Noi et al.\ 2504.00112, \texttt{shifts.dat} (NDR$-$BMHV, $N=3$): $\alpha_{qq}^{(1)}\ni-\frac{g_3^2}{3\pi^2}C_{qq}^{(1)}=-4C_F\as$ (their shift is $\langle O\rangle^{\rm NDR}-\langle O\rangle^{\rm BMHV}$, i.e.\ $-\Delta r$), octet $\alpha_{qu}^{(8)}\ni+\frac{g_3^2}{24\pi^2}=-4(-\frac1{2N})\as$, scalar $\alpha_{quqd}^{(1)}\ni-\frac{2g_3^2}{3\pi^2}=-8C_F\as$, octet $+\frac{g_3^2}{12\pi^2}$, semileptonic $-2C_F$, $-4C_F$, $0$ \tagL. Their BMHV has a \emph{four-dimensional} gluon vertex (kinetic term Eq.~(\texttt{eq:kin\_term\_ferm}); it is what gives their $\alpha_{Kq}=-C_F\as$), for which the diagonal same-line term is the same but the flip is half, $C_F\as$ per current: thirteen entries (diagonal, octet, flips, Fierz-rearranged flips such as $\frac1{1152}$ and $-\frac1{384}$, leg factors) agree \tagS{k4}. This is a consistency check, not an independent computation: in it the same-line numbers come from the engine with \texttt{gluon\_dim=4}; the colour and symmetrization factors were supplied by hand. \textbf{Track D's two numbers are confirmed as same-line parts}: the value per current by 2507.08926 (semileptonic), the four-quark colour structure by 2504.00112 at $N=3$ in a variant of the scheme.
+
+\paragraph{(3) Cross-line part \tagS{k3}.} With $a_b,a_c$ the $\eps$-coefficients of the same-order and reversed structures, it is the Herrlich--Nierste formula, hep-ph/9412375 Eq.~(\texttt{depma}), $\langle Q\rangle(a')=[1+\as D\cdot(a'-a)]\langle Q\rangle(a)$ \tagL; VLL: $a_b=-2\tau,\ a_c=-2(2-\tau)$ in HV, $-4,-8$ in BMU. The complete $\Delta r$ (rows: operator renormalized; columns $O,\tilde O$ per Dirac structure):
+{\small\begin{align*}
+&\text{VLL:}\quad\tau=0:\ \begin{pmatrix}4C_F&0\\1&\frac{N^2-2}{N}\end{pmatrix},\qquad
+\tau=1:\ \begin{pmatrix}\frac{2N^2-3}{N}&1\\\frac32&\frac{3(N^2-2)}{2N}\end{pmatrix},\qquad
+\frac{d\Delta r}{d\tau}=\begin{pmatrix}-\frac1N&1\\\frac12&\frac{N^2-2}{2N}\end{pmatrix}\ \text{(all)};\\
+&(V_{LR},\tilde V_{LR}),\ \tau=0:\ \begin{pmatrix}\frac{2(N^2-3)}N&4\\3&\frac{3(N^2-2)}N\end{pmatrix};\qquad
+(S_{LR},\tilde S_{LR}),\ \tau=0:\ \begin{pmatrix}\frac{2(2N^2-3)}N&2\\5&\frac{N^2-6}N\end{pmatrix};\\
+&(S_{LL},\tilde S_{LL},T_{LL},\tilde T_{LL}),\ \tau=0:\
+\begin{pmatrix}\frac{4N^2-3}{N}&-1&0&0\\[1pt]\frac72&-\frac{N^2+6}{2N}&0&0\\[1pt]-\frac{40}N&40&-\frac1N&1\\[1pt]20&\frac{20(N^2-2)}N&-\frac32&\frac{5N^2-2}{2N}\end{pmatrix}.
+\end{align*}}
+($d\Delta r/d\tau$ is the same $2\times2$ block for every Dirac structure.)
+VLR and SLR do not mix in $\Delta r$. $\tau=1$ matrices and $r^{\rm HV}(\tau{=}1)-r^{\rm NDR(AS)}$ are in \texttt{k3\_output.txt}.
+For the $\Delta F=2$ basis (colour-singlet VLL, VLR, SLR, SLL, TLL), eliminating $\tilde O=FO$ with Fierz-evanescent operators renormalized to zero in both schemes (\emph{my convention}; $\Delta r_5=\Delta r_{O\to O}+\Delta r_{O\to\tilde O}F$):
+{\small\begin{equation*}
+\Delta r_5(\tau{=}0)=\begin{pmatrix}4C_F&&&&\\&\frac{2(N^2-3)}N&-8&&\\&-1&\frac{2(2N^2-3)}N&&\\&&&\frac{8N^2+N-6}{2N}&\frac18\\&&&-\frac{2(13N+20)}N&-\frac{9N+2}{2N}\end{pmatrix},\quad
+(\Delta r_5)_{\rm VLL}=\tfrac{(N-1)(2N+2+\tau)}{N}.
+\end{equation*}}
+For the $B_K$ operator: $\frac{16}3$, $6$, $\frac{20}3$ at $\tau=0,1,2$ ($N=3$), to be compared with one-loop NDR conversion coefficients between $-2.45$ and $+2.21$ (Table~\texttt{tab:twoloop} of 2411.19861). In general $(\Delta r_5)_{\rm VLL}=4C_F+\tau\frac{N-1}{N}$: same-line normalization plus cross-line. At $\tau=0$ the four cross-line HV$-$BMU terms, $\frac{\tau-2}2,\frac{\tau-2}2,\frac{\tau+2}2,\frac{\tau+2}2$ times $\frac12(\tilde O-O/N)$, cancel in the sum on the colour-singlet operator only; on $\tilde O$ the cross-line remainder is $-O+N\tilde O$. The value $\frac{16}3$ is \emph{not} ``the Naterop--Stoffer scheme'': $\tau=0$ is their reading of the $\gh\gh$ structures, but their Fierz-evanescent operators $E^{(F1)},E^{(F2)}$ (Eq.~(\texttt{eq:FierzEvanescents})) with compensating counterterms $\delta^{\rm ev}_{\rm fin}$ were not used here; $\Delta r_5$ uses my own Fierz convention.
+\textbf{Status: unsourced.} Explicitly: all cross-line HV entries ($a_b=-2\tau$, $a_c=-2(2-\tau)$ and everything built on them); $\Delta r$ for VLR, SLR, SLL, TLL (author only; the referee reproduced VLL); the $5\times5$ matrix and $B_K=\frac{16}3,6,\frac{20}3$; Buras--Weisz $11/7$ and its identification with $\tau=2$; RI$'$ $C_m$, $C_T$ (computed by author and referee, no literature source); LO anomalous dimensions beyond VLL. The cross-line HV numbers rest on the stated prescriptions only; no paper in \texttt{papers/} gives a HV--NDR translation for four-quark operators (2507.08926: ``a dedicated analysis of the scheme translation \dots\ is left for future work''). In 2504.00112 the file has \emph{no} cross-line contribution at all (no singlet--octet mixing beyond the entries above), which requires identical $\eps$-terms for these structures in their NDR and BMHV reductions; with a 4D gluon vertex the BMHV structures are exactly four-dimensional \tagS{k4}, and I could not identify an NDR reduction consistent with $X+X_{\rm rev}=(6d-4)V$ that has none. Their prescription is not stated in the TeX \tagO; the file therefore supports the same-line (and open-penguin) terms only and gives no support for any cross-line number here. One consistency observation \tagM: in the $Q_\pm$ basis, $r^{\rm HV}(\tau{=}2)-r^{\rm NDR}-4C_F=\pm\frac{2(N\mp1)}{N}$, which is the difference between the Buras--Weisz constants $\frac{11}2$ and $\frac72$ in $B_\pm=\pm c\,\frac{N\mp1}{N}$ as I remember them; that paper is not in \texttt{papers/}.
+
+\section{What the Ginsparg--Wilson viewpoint adds}\label{sec:gw}
+\paragraph{(a) Is the Ward-identity-defined scheme well defined for four-quark operators? No, only partly.} A chiral Ward identity normalizes an operator that is a symmetry current (Larin's condition) and forbids admixtures of the wrong chirality. For a four-quark operator the second statement fixes the chirality-violating finite terms, uniquely at one loop: they are item (1), and they are what 2310.13051 subtracts. It says nothing about finite renormalizations that commute with the symmetry. HV$+\delta^\chi$ ($\tau=0$ or $1$), NDR(BMU), NDR(AS), and the lattice operator in RI-SMOM are all chirally symmetric and differ by the block-diagonal matrices of Sec.~\ref{sec:four}; e.g.\ HV$+\delta^\chi$ and NDR differ by $4C_F\as$ on a product of two currents although both are ``symmetric''. For a semileptonic operator the quark bilinear \emph{is} a symmetry current and its normalization is fixed by a Ward identity; that is the case for which 2507.08926 writes $\tilde\delta^\chi$ (``properly normalized conserved currents''). For a four-quark operator, normalizing each current with Larin's constant is a convention, not a Ward identity, since the product is not a current. So ``NDR on open lines'' is one chirally symmetric scheme, not the image of the lattice scheme.
+\emph{Penguins \tagS{k5}, one loop, pole$\times O(\eps)$ algebra with exact $d$-dimensional tensor coefficients.} The $\gf$-odd trace vanishes (one external momentum). The closed insertion is identical in HV and NDR. The open insertion obeys ${\rm NDR}=(1-\eps)\,{\rm HV}$, transverse, and HV open equals the Fierz-related closed one. The factor $(D-2)/2$ is the ratio of the open and closed rules of 2208.10513 App.~\texttt{app:loop}, whose Fierz shift $-\frac13\tilde V+\frac1{3N}V$ (Table~\texttt{tab:V4quark}) is this term \tagL. The open $(V-A)\ox(V+A)$ insertion vanishes in both schemes (referee; not in my script). An external check suggested by the referee: the file of 2504.00112 has an open-contraction term $\alpha_{qu}^{(8)}\ni\frac{g_3^2}{24\pi^2}\delta\,C_{qq}^{(1)}$ and no closed-contraction one; with the LO mixing $\frac43$ of a current-current operator into the octet $(V-A)\ox V$ operator the pole is $-\frac23/\eps$ and ${\rm NDR}-{\rm HV}=+\frac23\as$, as in the file. The mixing value $\frac43$ is from memory \tagM. The penguin scheme difference is therefore chirally symmetric (left current times vector current) and not constrained by a chiral Ward identity. $\gf$-odd traces enter at two loops and for down-mixing; there NDR is not defined without a reading prescription (2507.08926, Sec.~\texttt{Results}) and the covariant hat of Track D does nothing inside a closed loop. Not computed here.
+
+\paragraph{Revision after reading Buras--Weisz (2026-11-18; \texttt{buras\_weisz\_check.md}, code \texttt{calc/refK\_BW/}).}
+Nucl.\ Phys.\ B333 (1990) 66 is now in \texttt{papers\_nonarxiv/}. (i) Sourced there: $B_\pm=\pm11(N\mp1)/2N$ (NDR), $\pm7(N\mp1)/2N$ (HV), eqs.~(5.5), (5.6); their HV scheme is $\tau=2$ (eqs.~(4.11), (4.12) with the single-trace projector (4.21); a double-trace projector would give $\tau=1$, so $\tau$ is the choice of projector); cross-line coefficients at $\tau=2$; two-loop anomalous dimensions (5.2), (5.3), whose difference equals $2\beta_0[\Delta r_\pm(\tau=2)-4C_F]$ with the matrices of this note; the current anomalous dimension (5.1), $2\beta_0\cdot2C_F$; LO VLL anomalous dimensions. Not in the paper: the pseudoscalar $8C_F$, every sector other than VLL, $\tau=0,1$, $B_K=16/3$ and $6$. (ii) The statement that no paper gives an HV--NDR translation for four-quark operators is false for VLL at $\tau=2$. (iii) The constraint of paragraph (b) below is not independent of Buras--Weisz. They state (pp.~89--93) that evanescent operators must be renormalized so that the four-dimensional operators have the correct Fierz symmetry, that otherwise $O_\pm$ mix, and that Fierz-symmetric schemes are a choice, not a necessity. $O_-$ is the $(8,1)$, so ``no $(8,1)$ admixture'' is ``no $O_+\to O_-$ mixing''. What this note adds is the finite one-loop size of the mixing as a function of $\tau$, the remark that the single-colour flavour-projected form never mixes, and the reading for lattice matching. (iv) The protection is the four-dimensional Fierz identity together with isospin ($\Delta I=\frac32\not\to\frac12$), valid for any lattice fermion; ``lattice chiral symmetry'' in (b) below should be read that way, and ``constraint'' as ``condition for the four-dimensional identities to hold in the renormalized scheme''. (v) In a Fierz-symmetric scheme the reversed cross-line coefficient inherits the same-line $\gf$ dependence ($A_3=A_1$).
+
+\paragraph{(b) Does lattice chiral symmetry constrain the evanescent prescription? No; one Fierz/isospin condition, a corollary of Buras--Weisz.}
+\emph{What is unconstrained} \tagS{k3}: every prescription-dependent entry ($\tau$ in HV; BMU versus AS in NDR) connects operators with the same chirality content, VLL$\leftrightarrow$VLL, $\{$VLR, SLR$\}$, $\{$SLL, TLL$\}$. Reason \tagP: an evanescent prescription acts on $\gf$-free strings with the projectors at the ends; a perverse HV convention assigning a physical part to single-$\gh$ structures would be the only exception. So the block-diagonal chirality-preserving constants are free.
+
+\emph{What is constrained.} Fierz-breaking prescriptions mix $Q_+$ and $Q_-$: finite $r_{+-},r_{-+}=\frac{N\pm1}2$ (HV, $\tau=0$), $\frac{N\pm1}4$ ($\tau=1$), $-\frac{N\pm1}4$ (NDR AS), $0$ (BMU; HV $\tau=2$). With flavours $(\bar1 2)(\bar3 4)$ the combination symmetric under $2\leftrightarrow4$ with one colour structure is $O[1234]+O[1432]$, and $\langle O[1234]+O[1432]\rangle=(r_{OO}+r_{O\tilde O})(O+\tilde O)^{\rm tree}$ in every scheme \tagP: flavour-projected operators written with a single colour structure never mix across multiplets. But $Q_+=\frac12(O+\tilde O)[1234]$ equals that combination only up to a Fierz-evanescent operator, and the lattice does not distinguish the two forms. The referee's counterexample, verified here \tagS{k3, item 8}: take the $\Delta I=3/2$, $(27,1)$ operator in two four-dimensionally identical forms,
+\begin{align*}
+Q_{3/2}&=(\bar sd)(\bar uu)+(\bar su)(\bar ud)-(\bar sd)(\bar dd)\quad\text{(singlet currents)},\\
+Q_{3/2}'&=(\bar sd)(\bar uu)+(\bar s_ad_b)(\bar u_bu_a)-(\bar sd)(\bar dd)\quad\text{(middle term Fierzed)}.
+\end{align*}
+With GW fermions they are the same lattice operator. In $\MS$,
+$\langle Q_{3/2}'\rangle-\langle Q_{3/2}\rangle=\as\big[-2r_{-+}\,O^S+2r_{+-}\,O^A\big]$, with $O^{S,A}=\frac12[(\bar sd)(\bar uu)\pm(\bar su)(\bar ud)]$ and $O^A$ pure $(8,1)$, $\Delta I=\frac12$:
+\begin{center}\small
+\begin{tabular}{lcc}
+\toprule
+scheme & coefficient of $O^S$ & coefficient of $O^A$, the $(8,1)$ piece\\
+\midrule
+NDR (BMU); HV $\tau=2$ & 0 & 0\\
+HV $\tau=1$ & $-\frac{N-1}2$ & $\frac{N+1}2$\\
+HV $\tau=0$ & $-(N-1)$ & $N+1$\\
+NDR (AS) & $\frac{N-1}2$ & $-\frac{N+1}2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+So in a Fierz-breaking scheme an operator that is $(27,1)$ on the lattice acquires a finite $(8,1)$ admixture, forbidden by $SU(3)_L\times SU(3)_R$ for the four-dimensional operator, unless its $d$-dimensional form is specified as flavour-projected with one colour structure. The statement of the condition:
+\begin{quote}
+The $\MS$ operators obey the four-dimensional identities that the lattice operators obey exactly (Fierz reduction of operator bases, colour-mixed forms of the $(27,1)$ and $(8,8)$ operators) if and only if Fierz-evanescent operators have zero physical matrix element. Otherwise the matching is defined only for one specified $d$-dimensional form of each operator.
+\end{quote}
+This is a restatement and one-loop corollary of Buras--Weisz (pp.~89--93: evanescent operators must be renormalized so that the four-dimensional operators keep their Fierz symmetry, otherwise $O_\pm$ mix; Fierz-symmetric schemes are a choice). The protection is the four-dimensional Fierz identity together with isospin ($\Delta I=\frac32\not\to\frac12$), valid for any lattice fermion, not lattice chiral symmetry. What it constrains is not the evanescent prescription alone but the pair (operator form, renormalization of Fierz-evanescent operators); what is added here is the size of the mixing as a function of $\tau$, the single-colour remark and the lattice-matching reading. It is not harmless numerically, because the $\Delta I=\frac12$ amplitude is much larger than the $\Delta I=\frac32$ one (a factor of about 20, \tagM), so a coefficient $4\as$ on the wrong form matters. For $\Delta F=2$ the same effect is $\langle\tilde Q-Q\rangle=-2r_{-+}\as Q$, a normalization.
+
+\paragraph{(c) Recommendation.} The GW viewpoint adds no constant and removes none. Three things are still worth stating for practitioners.
+\begin{enumerate}
+\item \emph{The list of scheme artefacts.} With GW fermions the lattice side is exactly chirally and Fierz symmetric, so every scheme artefact of the chain is on the continuum side, and at one loop on open lines the list is finite: Larin-type normalizations ($2C_F\as$ per chiral current, $4C_F\as$ per chiral density in HV); chirality flips (removed by $\delta^\chi$); the $\eps$-coefficients of the cross-line structures; the index range of the operator ($\gamma$ or $\gb$, $\sigma$ or $\bar\sigma$); the treatment of Fierz-evanescent operators; open-penguin constants. Each is an $O(\as)$ effect with coefficient of order $1$ to $10$: the pure normalization artefact $4C_F\as=\frac{16}3\as$ on a current-current operator exceeds every one-loop conversion coefficient in Table~\texttt{tab:twoloop} of 2411.19861 ($-2.45$ to $+2.21$).
+\item \emph{The chain.} Lattice $\to$ RI-(S)MOM with four-dimensional projectors $\to$ NDR $\MS$ with a stated Greek (BMU/Brod--Gorbahn) prescription and Fierz-evanescent operators renormalized to zero. This is what 2411.19861 does for $B_K$ \tagL; that the lattice collaborations it cites do the same was not checked against any source. Use HV only where $\gf$-odd traces force it (closed loops beyond one loop), and then with $\delta^\chi$ plus the current normalization, translated with a block-diagonal matrix such as $\Delta r$; the one-loop translation given here is checked independently only in its same-line part.
+\item \emph{The operator-form caveat of (b)} (a Buras--Weisz corollary). If Fierz-evanescent operators are not renormalized to zero, quote the $d$-dimensional form (Dirac-line topology and colour structure) of every operator; two forms that are identical on the lattice differ in $\MS$ by finite terms that can lie in another chiral multiplet.
+\end{enumerate}
+
+\section{Not done, and weak points}
+\begin{itemize}
+\item One loop, open lines, four distinct flavours. No full momentum dependence: the RI-(S)MOM coefficients of 2411.19861 (e.g.\ $8\ln2-\frac{14}3$) were not recomputed, so the statement ``$C^{{\rm RI}\to\MS,{\rm HV}}=C^{{\rm RI}\to\MS,{\rm NDR}}+\as\Delta r$'' rests on locality of the difference, not on an HV computation at the SMOM point.
+\item The cross-line HV entries of $\Delta r$, the SLL/TLL sector in HV, and $\Delta r_5$ have no independent source. The $\tau=0$ reading of 2310.13051 is taken from its Eq.~(\texttt{eq:EvanescentFourFermionStructures}); their Fierz-evanescent operators (Eq.~(\texttt{eq:FierzEvanescents})) and $\delta^{\rm ev}_{\rm fin}$ were not used or checked.
+\item The comparison with 2504.00112 is at $N=3$ only, in a different BMHV variant, with hand-supplied colour factors, and their vanishing cross-line terms are not understood.
+\item $\Delta r_5$ uses my convention for eliminating colour-crossed operators; BMU's own treatment of Fierz-evanescent operators in $\Delta F=2$ was not read (the original paper is not in \texttt{papers/}); the Greek identities were taken from 2208.10513.
+\item Penguins: only the Dirac algebra of the quark loop; no operator basis, no mixing matrix, no two-loop statement.
+\item From memory, not sourced: RI$'$-MOM $C_m$, $C_T$; Buras--Weisz $11$ and $7$; LO anomalous dimensions beyond VLL.
+\item The sign misprint in Eq.~(\texttt{eq:E1}) of 2411.19861 is confirmed by the paper's own $G_3^s$, $G_2^s$ (referee); the published version was not checked.
+\item Referee-supplied statements not recomputed by me: the vanishing open LR penguin; the Di Noi open-penguin cross-check, which uses an LO mixing value from memory. The $\Delta I=\frac12$ enhancement factor is from memory. Not recomputed by the referee: poles and $\Delta r$ outside VLL.
+\end{itemize}
+\paragraph{Scripts} (\texttt{calc/trackK/}): \texttt{kengine.py} (bitmask Clifford algebra, HV and NDR reductions, colour), \texttt{k1\_validate.py}, \texttt{k2\_bilinears.py} (uses \texttt{calc/trackD/bmhv.py}, \texttt{d1\_currents.py} for the integrals), \texttt{k3\_fourfermi.py}, \texttt{k4\_literature.py}, \texttt{k5\_penguin.py}; outputs \texttt{k?\_output.txt}.
+\end{document}

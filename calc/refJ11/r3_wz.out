@@ -1,0 +1,16 @@
+check BM: (-i)3!Tr[T^a T^[b T^c T^d]] = 1/2 (d f + d f + d f): True
+check:    BS (DabcdRelation) without 1/2 = 2 x BM's D: True
+== BM 2004.14398: kappa = +1
+   commutator closes with c12 = i kappa g [c2, c1]: True
+   WZ-fixed b/a on 3 configs: [0.11666667+0.j 0.11666667+0.j 0.11666667-0.j]   kappa g/6 = 0.11666666666666665
+   printed: b/a = +0.116667; WZ needs +0.116667: consistent
+   with S2(R)=1/2 kept in the d term only: b/a = +0.233333 -> INCONSISTENT
+== BS 2303.09120: kappa = -1
+   commutator closes with c12 = i kappa g [c2, c1]: True
+   WZ-fixed b/a on 3 configs: [-0.11666667+0.j -0.11666667-0.j -0.11666667-0.j]   kappa g/6 = -0.11666666666666665
+   printed: b/a = -0.116667; WZ needs -0.116667: consistent
+   with S2(R)=1/2 kept in the d term only: b/a = -0.233333 -> INCONSISTENT
+   BS (ABJexplicit) with D' = d f + d f + d f (BS DabcdRelation): relative WZ residual = 3.07e-15
+   BS (ABJexplicit) with D' = BM D: relative WZ residual = 1.24e+00
+
+ALL PASS

@@ -1,0 +1,63 @@
+== A. R-only model, parity-even part: is Delta_even = -delta_alpha C with C from 2004.14398 (FiniteCT1Loop)?
+[PASS] A1 trial 0: Delta_even + delta C_pred: |lhs|=1.224e-10  (scale 8.303e+02)
+[PASS] A1 trial 1: Delta_even + delta C_pred: |lhs|=6.004e-11  (scale 1.722e+03)
+[PASS] A1 trial 2: Delta_even + delta C_pred: |lhs|=1.073e-10  (scale 2.522e+03)
+[PASS] A2 delta(tr F^2 combination) = 0: |lhs|=6.165e-10  (scale 1.475e+03)
+   singular values of the fit matrix: [131984.136203  53077.838285   8135.896698   5492.160051      0.      ] (one null direction expected: tr F^2)
+   fitted (a1..a5) with a2 := 0 : [ 0.16666667  0.         -0.66666667 -0.5         0.41666667]  imag max 0.0005635647841340711
+   predicted                   : [ 0.16666667  0.         -0.66666667 -0.5         0.41666667]   fit residual 2.503612857085448e-11
+[PASS] A3 fitted coefficients = prediction (mod tr F^2): |lhs|=5.261e-15  (scale 1.000e+00)
+[PASS] A4 abelian: Delta_even + delta[(1/6) A d^2 A - (1/12)(A^2)^2]: |lhs|=9.948e-13  (scale 2.267e+02)
+   abelian n=1 and n=3 pieces separately: n=1: (103.84837415711658+0j)  n=3: (122.80616342177643-2.842170943040401e-14j)  n=2: (-8.162365530712572e-16+28.23087445246208j) n=4: 0.0
+== B. parity-odd part: consistent anomaly?
+   Delta_odd = c1 eps tr[a dA dA] + sum_w c2w eps tr[a (A A A with d on slot w)]
+   c1 = (-0-0.66666667j)  c2w = [0.33333333+0.j 0.33333333+0.j 0.33333333-0.j]  residual 1.462915488943921e-12
+[PASS] B1 fit residual: |lhs|=1.463e-12  (scale 3.947e+03)
+[PASS] B2 c1 = -2i/3  (i.e. |c1| = 1/(24 pi^2) in absolute units): |lhs|=3.661e-16  (scale 1.000e+00)
+[PASS] B3 cubic term = (i/2) c1 x d(AAA): c2w/c1 = i/2 for all w: |lhs|=7.312e-16  (scale 1.000e+00)
+   vector-like check (known number): Delta_odd[alpha_A; V] / (eps tr[alpha_A dV dV]) abelian = (7.97255081569936e-16-1.9999999999999967j)   [alpha_A = 2 alpha: -2i alpha (1/32pi^2) eps F F, the Fujikawa Jacobian]
+[PASS] B4 abelian vector-like coefficient = -2i (covariant ABJ: (1/8pi^2) eps dV dV per unit alpha_A): |lhs|=3.425e-15  (scale 1.000e+00)
+[PASS] B5 ratio consistent/covariant = 1/3: |lhs|=5.720e-16  (scale 1.000e+00)
+[PASS] B6 vector-like parity-even part vanishes (R=L=V): |lhs|=1.833e-11  (scale 2.147e+04)
+== C. Wess-Zumino consistency: delta_a Delta[b] - delta_b Delta[a] = Delta[-i[a,b]]
+[PASS] C1 R-only (even+odd) trial 0: |lhs|=3.509e-10  (scale 2.634e+04)
+[PASS] C1 R-only (even+odd) trial 1: |lhs|=7.331e-11  (scale 1.590e+04)
+[PASS] C2 general (R,L) trial 0: |lhs|=1.318e-10  (scale 1.772e+05)
+[PASS] C2 general (R,L) trial 1: |lhs|=2.487e-10  (scale 2.545e+05)
+[PASS] C3 vector covariance: delta^V_beta Delta[a_A] = Delta[-i[beta,a_A]]: |lhs|=1.382e-10  (scale 7.656e+04)
+[PASS] C4 Delta[constant alpha] = 0 (R-only): |lhs|=2.750e-14  (scale 6.985e+03)
+== D. abelian, partner of charge Y_L: dependence on charges (Ebert et al. eq. Sfct_YLYR_1-Loop)
+[PASS] D (1,0) even 2pt ~ (YR-YL)^2: |lhs|=0.000e+00  (scale 1.050e+02)
+[PASS] D (1,0) even 4pt ~ (YR-YL)^4: |lhs|=0.000e+00  (scale 2.288e+02)
+[PASS] D (1,0) odd ~ YR^3-YL^3: |lhs|=0.000e+00  (scale 2.072e+02)
+[PASS] D (1,0) even 3pt = 0: |lhs|=1.430e-14  (scale 1.050e+02)
+[PASS] D (2,0) even 2pt ~ (YR-YL)^2: |lhs|=0.000e+00  (scale 1.050e+02)
+[PASS] D (2,0) even 4pt ~ (YR-YL)^4: |lhs|=0.000e+00  (scale 2.288e+02)
+[PASS] D (2,0) odd ~ YR^3-YL^3: |lhs|=2.274e-13  (scale 2.072e+02)
+[PASS] D (2,0) even 3pt = 0: |lhs|=1.144e-13  (scale 1.050e+02)
+[PASS] D (1,1) even 2pt ~ (YR-YL)^2: |lhs|=0.000e+00  (scale 1.050e+02)
+[PASS] D (1,1) even 4pt ~ (YR-YL)^4: |lhs|=0.000e+00  (scale 2.288e+02)
+[PASS] D (1,1) odd ~ YR^3-YL^3: |lhs|=0.000e+00  (scale 2.072e+02)
+[PASS] D (1,1) even 3pt = 0: |lhs|=0.000e+00  (scale 1.050e+02)
+[PASS] D (1,-1) even 2pt ~ (YR-YL)^2: |lhs|=0.000e+00  (scale 1.050e+02)
+[PASS] D (1,-1) even 4pt ~ (YR-YL)^4: |lhs|=4.308e-14  (scale 2.288e+02)
+[PASS] D (1,-1) odd ~ YR^3-YL^3: |lhs|=8.039e-14  (scale 2.072e+02)
+[PASS] D (1,-1) even 3pt = 0: |lhs|=8.528e-14  (scale 1.050e+02)
+[PASS] D (2,1) even 2pt ~ (YR-YL)^2: |lhs|=0.000e+00  (scale 1.050e+02)
+[PASS] D (2,1) even 4pt ~ (YR-YL)^4: |lhs|=5.689e-14  (scale 2.288e+02)
+[PASS] D (2,1) odd ~ YR^3-YL^3: |lhs|=2.274e-13  (scale 2.072e+02)
+[PASS] D (2,1) even 3pt = 0: |lhs|=1.138e-13  (scale 1.050e+02)
+[PASS] D (3,-2) even 2pt ~ (YR-YL)^2: |lhs|=0.000e+00  (scale 1.050e+02)
+[PASS] D (3,-2) even 4pt ~ (YR-YL)^4: |lhs|=5.821e-11  (scale 2.288e+02)
+[PASS] D (3,-2) odd ~ YR^3-YL^3: |lhs|=3.565e-11  (scale 2.072e+02)
+[PASS] D (3,-2) even 3pt = 0: |lhs|=5.235e-13  (scale 1.050e+02)
+[PASS] D (0.7,1.9) even 2pt ~ (YR-YL)^2: |lhs|=2.842e-14  (scale 1.050e+02)
+[PASS] D (0.7,1.9) even 4pt ~ (YR-YL)^4: |lhs|=1.137e-12  (scale 2.288e+02)
+[PASS] D (0.7,1.9) odd ~ YR^3-YL^3: |lhs|=2.933e-13  (scale 2.072e+02)
+[PASS] D (0.7,1.9) even 3pt = 0: |lhs|=1.484e-13  (scale 1.050e+02)
+== E. general (R,L): parity-even part vs counterterm of 2205.10381 eq.(LctA2), non-epsilon terms
+   Delta_even = (24246.851681405962-1.4779288903810084e-12j)   delta C = (-24246.8516814059+1.1641532182693482e-11j)
+[PASS] E trial 0: Delta_even + delta C_Cornella: |lhs|=6.268e-11  (scale 2.425e+04)
+   Delta_even = (-6258.793457996312-3.183231456205249e-12j)   delta C = (6258.793457996264+4.074536263942719e-11j)
+[PASS] E trial 1: Delta_even + delta C_Cornella: |lhs|=6.111e-11  (scale 6.259e+03)
+ALL PASS

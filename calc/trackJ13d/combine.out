@@ -1,0 +1,45 @@
+== gluon self-energy, Z_3
+Q_mu Q_nu projection (must vanish): one loop 0 ; two loops 0
+Z_3 one loop a/ep: cA*(3*eta + 10)/6 - 2*nf/3  (expected C_A(5/3 + xi/2) - 2/3 n_f)
+Z_3 two loops a^2/ep^2: cA**2*(eta**2/4 + 5*eta/24 - 25/12) + cA*(-eta*nf/3 + 5*nf/6)
+Z_3 two loops a^2/ep  : cA**2*(-eta**2/8 + 15*eta/16 + 23/8) - 5*cA*nf/4 - cF*nf
+   (double-pole RG check below via lhs/rhs finiteness)
+== lhs and rhs
+LO: L1(0) = -288*I  R0(0) = 48*I
+lhs a^1: poles 0 ; finite cA*(-eta**2/2 + 2*eta + 6) + 4*cF
+rhs a^1: poles 0 ; finite cA*(-eta**2/2 + 2*eta + 6)
+lhs a^2 C_F^2    1/ep^2 = 0 ; Z_MS^s pole fitted: [0]
+lhs a^2 C_F C_A  1/ep^2 = 0 ; Z_MS^s pole fitted: [22/3]
+lhs a^2 C_A^2    1/ep^2 = 0 ; Z_MS^s pole fitted: [0]
+lhs a^2 C_F n_f  1/ep^2 = 0 ; Z_MS^s pole fitted: [5/3]
+lhs a^2 C_A n_f  1/ep^2 = 0 ; Z_MS^s pole fitted: [0]
+rhs a^2 C_F^2    1/ep^2 = 0 ; 1/ep = 0
+rhs a^2 C_F C_A  1/ep^2 = 0 ; 1/ep = 0
+rhs a^2 C_A^2    1/ep^2 = 0 ; 1/ep = 0
+rhs a^2 C_F n_f  1/ep^2 = 0 ; 1/ep = gF/2 - 6
+rhs a^2 C_A n_f  1/ep^2 = 0 ; 1/ep = gA/2
+Z_GJ fit: C_F part 12  (Larin 12);  C_A part from the C_A n_f pole: [{gA: 0}]  (Larin 0; = 0 is the test of Z_3^(2), Z_GG = Z_a at C_A n_f)
+== finite parts at a^2 (normalized to LO), Q^2 = mu^2
+lhs C_F^2    pole 0 ; finite -6 ; Larin -6 ; diff 0
+rhs C_F^2    pole 0 ; finite 0 ; Larin 0 ; diff 0
+lhs C_F C_A  pole 0 ; finite -2*eta**2 + 8*eta + 323/9 ; Larin -2*eta**2 + 8*eta + 323/9 ; diff 0
+rhs C_F C_A  pole 0 ; finite 0 ; Larin 0 ; diff 0
+lhs C_A^2    pole 0 ; finite 3*eta**4/16 - 7*eta**3/8 + eta**2*(-131/72 - zeta(3)/4) + eta*(3*zeta(3) + 2467/288) + 4*zeta(3) + 4537/48 ; Larin 3*eta**4/16 - 7*eta**3/8 - 131*eta**2/72 - eta**2*zeta(3)/4 + 3*eta*zeta(3) + 2467*eta/288 + 4*zeta(3) + 4537/48 ; diff 0
+rhs C_A^2    pole 0 ; finite 3*eta**4/16 - 7*eta**3/8 + eta**2*(-131/72 - zeta(3)/4) + eta*(3*zeta(3) + 2467/288) + 4*zeta(3) + 4537/48 ; Larin 3*eta**4/16 - 7*eta**3/8 - 131*eta**2/72 - eta**2*zeta(3)/4 + 3*eta*zeta(3) + 2467*eta/288 + 4*zeta(3) + 4537/48 ; diff 0
+lhs C_F n_f  pole 0 ; finite -349/18 + 8*zeta(3) ; Larin -349/18 + 8*zeta(3) ; diff 0
+rhs C_F n_f  pole 0 ; finite -53/3 + 8*zeta(3) ; Larin -53/3 + 8*zeta(3) ; diff 0
+lhs C_A n_f  pole 0 ; finite -5*eta**2/9 + 22*eta/9 - 12*zeta(3) - 343/24 ; Larin -5*eta**2/9 + 22*eta/9 - 12*zeta(3) - 343/24 ; diff 0
+rhs C_A n_f  pole 0 ; finite -5*eta**2/9 + 22*eta/9 - 12*zeta(3) - 343/24 ; Larin -5*eta**2/9 + 22*eta/9 - 12*zeta(3) - 343/24 ; diff 0
+Z_5^s a^1: -4*cF
+Z_5^s a^2 C_F^2    22
+Z_5^s a^2 C_F C_A  -107/9
+Z_5^s a^2 C_A^2    0
+Z_5^s a^2 C_F n_f  31/18
+Z_5^s a^2 C_A n_f  0
+   Larin eq. z5s: 1 - 4 C_F a + a^2 (22 C_F^2 - 107/9 C_A C_F + 31/18 C_F n_f)
+Z_MS^s a^2/ep: {'C_F^2': 0, 'C_F C_A': 22/3, 'C_A^2': 0, 'C_F n_f': 5/3, 'C_A n_f': 0}   Larin: C_F C_A 22/3, C_F n_f 5/3, others 0
+== quark states: (Z^s - Z^ns) at a^2 from the anomalous Ward identity
+P1 : tree 96*(ep - 2)*(ep - 1)*(2*ep - 3)*(2*ep - 1) ; PS/tree -21*cF*nf/2 - 3*cF*nf/ep ; KQ/tree (K units) 3*cF + 2*cF/ep
+   delta = -PS + (n_f/2)(kappa KQ + 12 C_F/ep): 3*cF*nf/2 + 3*cF*nf/ep  ; Larin: Z5^s Z_MS^s - Z5^ns Z_MS^ns = C_F n_f (3/ep + 3/2)
+P2 : tree -48*(ep - 1)*(2*ep - 3)*(2*ep - 1) ; PS/tree -27*cF*nf/2 - 3*cF*nf/ep ; KQ/tree (K units) 4*cF + 2*cF/ep
+   delta = -PS + (n_f/2)(kappa KQ + 12 C_F/ep): 3*cF*nf/2 + 3*cF*nf/ep  ; Larin: Z5^s Z_MS^s - Z5^ns Z_MS^ns = C_F n_f (3/ep + 3/2)

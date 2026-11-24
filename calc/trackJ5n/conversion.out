@@ -1,0 +1,45 @@
+   zT_1_CA = 0
+   zc_1_CA = 0
+   zg_1_CA = 0
+   zT_1_S2 = 5/6
+   zc_1_S2 = 0
+   zg_1_S2 = -5/12
+   zT_2_CAS2 = -(30*xi**2 - 337*xi - 747)/864
+   zc_2_CAS2 = -(63*xi**2 - 1775)/3456
+   zg_2_CAS2 = -(431*xi + 3269)/3456
+   zT_2_C2S2 = -(167*xi - 245)/432
+   zc_2_C2S2 = 0
+   zg_2_C2S2 = (167*xi - 245)/864
+   zT_2_S22 = -25/72
+   zc_2_S22 = 0
+   zg_2_S22 = 25/144
+   zT_3_CAS22 = -(1586718*xi**3 - 45876826*xi**2 + 147905251*xi + 5260791765)/1714608000
+   zc_3_CAS22 = -(22298*xi**3 + 16219*xi**2 + 5361*xi + 9712872)/23328000
+   zg_3_CAS22 = -(54989981*xi**2 - 483805274*xi - 13377167898)/6858432000
+   zT_3_C2S22 = -(56521*xi**2 - 743297*xi + 3728476)/2187000
+   zc_3_C2S22 = 0
+   zg_3_C2S22 = (56521*xi**2 - 743297*xi + 3728476)/4374000
+  [PASS] conversion: T order 1 colour CA, all L-dependence predicted (residual 0)
+  [PASS] conversion: Gt order 1 colour CA, all L-dependence predicted (residual 0)
+  [PASS] conversion: V order 1 colour CA, all L-dependence predicted (residual 0)
+  [PASS] conversion: T order 1 colour S2, all L-dependence predicted (residual 0)
+  [PASS] conversion: Gt order 1 colour S2, all L-dependence predicted (residual 0)
+  [PASS] conversion: V order 1 colour S2, all L-dependence predicted (residual 0)
+  [PASS] conversion: T order 2 colour CA*S2, all L-dependence predicted (residual 0)
+  [PASS] conversion: Gt order 2 colour CA*S2, all L-dependence predicted (residual 0)
+  [PASS] conversion: V order 2 colour CA*S2, all L-dependence predicted (residual 0)
+  [PASS] conversion: T order 2 colour C2*S2, all L-dependence predicted (residual 0)
+  [PASS] conversion: Gt order 2 colour C2*S2, all L-dependence predicted (residual 0)
+  [PASS] conversion: V order 2 colour C2*S2, all L-dependence predicted (residual 0)
+  [PASS] conversion: T order 2 colour S2**2, all L-dependence predicted (residual 0)
+  [PASS] conversion: Gt order 2 colour S2**2, all L-dependence predicted (residual 0)
+  [PASS] conversion: V order 2 colour S2**2, all L-dependence predicted (residual 0)
+  [PASS] conversion: T order 3 colour CA*S2**2, all L-dependence predicted (residual 0)
+  [PASS] conversion: Gt order 3 colour CA*S2**2, all L-dependence predicted (residual 0)
+  [PASS] conversion: V order 3 colour CA*S2**2, all L-dependence predicted (residual 0)
+  [PASS] conversion: T order 3 colour C2*S2**2, all L-dependence predicted (residual 0)
+  [PASS] conversion: Gt order 3 colour C2*S2**2, all L-dependence predicted (residual 0)
+  [PASS] conversion: V order 3 colour C2*S2**2, all L-dependence predicted (residual 0)
+  [PASS] z_g2[CAS2] = E12/E13 longitudinal value -431*xi/3456 - 3269/3456
+  [PASS] z_g2[C2S2] = E12/E13 longitudinal value 167*xi/864 - 245/864
+23 checks, 23 pass

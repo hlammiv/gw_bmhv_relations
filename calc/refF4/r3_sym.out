@@ -1,0 +1,3 @@
+qgq  Feynman: 4*S + 2*x**2    gauge: 24*S**2 + 12*S*x**2 - 12*S*x + 2*S + x**4 - 2*x**3 + x**2
+g  Feynman: -2    gauge: -2*S - x**2 + 2*x - 1
+qq  Feynman: -4*S    gauge: 12*S**2 + 2*S*x**2 - 2*S

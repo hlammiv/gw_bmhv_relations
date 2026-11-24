@@ -1,0 +1,64 @@
+==== scheme N  (4 s)
+one-loop YM {T,N} (C_A): -L*(3*xi - 13)/6 - (9*xi**2 + 18*xi + 97)/36 + (3*xi - 13)/(6*eps) , 0
+one-loop fermion loop {T,N} (S_2): -2*L/3 + 10/9 + 2/(3*eps) , 0
+   V     T = -2*L**2*xi/3 + L*(8*xi + 3)/3 + (-168*xi + 2*pi**2*xi + 144*z3 - 165)/36 + (4*L*xi - 8*xi - 3)/(6*eps) - xi/(3*eps**2)   N = -L*xi/3 + 11*xi/12 + xi/(6*eps)
+   B1    T = L**2*(15*xi - 16)/9 + L*(36*xi**2 - 201*xi + 106)/54 - (792*xi**2 - 3189*xi + 90*pi**2*xi - 96*pi**2 - 422)/648 - (180*L*xi - 192*L + 36*xi**2 - 201*xi + 106)/(108*eps) + (15*xi - 16)/(18*eps**2)   N = -L**2/3 + L*(4*xi + 11)/6 + (-132*xi - 267 + 2*pi**2)/72 + (4*L - 4*xi - 11)/(12*eps) - 1/(6*eps**2)
+   C     T = -L**2*(3*xi - 25)/9 + L*(33*xi - 475)/54 + (-285*xi + 18*pi**2*xi - 150*pi**2 + 9343)/648 + (36*L*xi - 300*L - 33*xi + 475)/(108*eps) - (3*xi - 25)/(18*eps**2)   N = L**2/3 - L*(2*xi + 11)/6 - (-66*xi - 267 + 2*pi**2)/72 - (4*L - 2*xi - 11)/(12*eps) + 1/(6*eps**2)
+   vCT   T = -L**2*(xi + 3)/6 + 5*L*(xi + 3)/9 + (-112 + 3*pi**2)*(xi + 3)/108 + (3*L - 5)*(xi + 3)/(9*eps) - (xi + 3)/(3*eps**2)   N = 0
+   E2s   T = L**2*(3*xi - 25)/18 + L*(9*xi + 89)/27 - (9*pi**2*xi + 216*xi - 75*pi**2 + 2152)/324 - (9*L*xi - 75*L + 9*xi + 89)/(27*eps) + (3*xi - 25)/(9*eps**2)   N = -L**2/6 + 2*L/3 + (-48 + pi**2)/36 + (L - 2)/(3*eps) - 1/(3*eps**2)
+   E2f   T = 0   N = 0
+   E3s   T = -L**2*(6*xi - 25)/18 - L*(9*xi**2 + 18*xi + 89)/27 + (216*xi**2 + 18*pi**2*xi + 432*xi - 75*pi**2 + 2152)/324 + (18*L*xi - 75*L + 9*xi**2 + 18*xi + 89)/(27*eps) - (6*xi - 25)/(9*eps**2)   N = L**2/6 - 2*L/3 - (-48 + pi**2)/36 - (L - 2)/(3*eps) + 1/(3*eps**2)
+   E3f   T = 0   N = 0
+gluon C_A S_2 two loops:  T = L**2*(2*xi + 3)/6 + L*(6*xi**2 - 4*xi - 75)/18 + (-40*xi**2 - 40*xi + 288*z3 + 531)/72 + 5/(4*eps) - (2*xi + 3)/(6*eps**2)    N = 0
+fermion one loop: s = -L*xi + xi + xi/eps   renormalised: -L*xi + xi
+    crossed x(-1/2) : -L**2*xi**2 + 3*L*(3*xi**2 - 1)/4 + (-141*xi**2 + 4*pi**2*xi**2 + 15)/48 + (8*L*xi**2 - 9*xi**2 + 3)/(8*eps) - xi**2/(2*eps**2)
+    gluon loop : -L**2*xi**2/4 + L*(6*xi**2 + 6*xi - 25)/8 + (-114*xi**2 + 2*pi**2*xi**2 - 30*xi + 453)/96 + (4*L*xi**2 - 6*xi**2 - 6*xi + 25)/(16*eps) - xi**2/(8*eps**2)
+    ghost loop : L**2*xi**2/4 - L*(6*xi**2 + 1)/8 - (-132*xi**2 + 2*pi**2*xi**2 - 27)/96 - (4*L*xi**2 - 6*xi**2 - 1)/(16*eps) + xi**2/(8*eps**2)
+    three-gluon : 3*L**2*xi*(xi + 1)/2 - L*(xi + 1)*(14*xi + 9)/4 - (xi + 1)*(-78*xi + 2*pi**2*xi + 48*z3 - 79)/16 - (xi + 1)*(12*L*xi - 14*xi - 9)/(8*eps) + 3*xi*(xi + 1)/(4*eps**2)
+    vertex CT C_A x2 : -L**2*xi*(xi + 3)/4 + L*xi*(xi + 3)/2 + xi*(-24 + pi**2)*(xi + 3)/24 + xi*(L - 1)*(xi + 3)/(2*eps) - xi*(xi + 3)/(2*eps**2)
+    YM gluon CT : 0
+C_2^2 : L**2*xi**2/2 - L*(2*xi**2 - 3)/2 - 5/8 - 3/(4*eps) - xi**2/(2*eps**2)
+C_2S_2: L - 7/4 - 1/(2*eps)
+C_2C_A: L**2*xi*(xi + 3)/4 - L*(3*xi**2 + 14*xi + 25)/4 - (-9*xi**2 + 24*xi*z3 - 52*xi + 24*z3 - 82)/8 + (xi**2 + 8*xi + 25)/(8*eps) - xi*(xi + 3)/(4*eps**2)
+ghost one loop gt1 = -L*(xi - 3)/4 - 1 + (xi - 3)/(4*eps) ;  two loops C_A S_2: gt2 = L**2/4 - 13*L/12 + 95/48 + 5/(24*eps) - 1/(4*eps**2)
+==== scheme B  (9 s)
+one-loop YM {T,N} (C_A): -L*(3*xi - 13)/6 - (9*xi**2 + 18*xi + 97)/36 + (3*xi - 13)/(6*eps) , 0
+one-loop fermion loop {T,N} (S_2): -2*L/3 + 13/9 + 2/(3*eps) , -1/3
+   V     T = -2*L**2*xi/3 + 16*L*(2*xi + 1)/9 + (-29741*xi + 240*pi**2*xi + 17280*z3 - 30469)/4320 + 2*(3*L*xi - 8*xi - 4)/(9*eps) - xi/(3*eps**2)   N = -2*L*xi/3 + (593*xi + 61)/288 + xi/(3*eps)
+   B1    T = L**2*(15*xi - 16)/9 + L*(36*xi**2 - 330*xi + 187)/54 - (19755*xi**2 - 122961*xi + 1800*pi**2*xi - 1920*pi**2 - 34)/12960 - (180*L*xi - 192*L + 36*xi**2 - 330*xi + 187)/(108*eps) + (15*xi - 16)/(18*eps**2)   N = -L**2/3 + L*(21*xi + 52)/18 + (-15501*xi - 30299 + 120*pi**2)/4320 + (12*L - 21*xi - 52)/(36*eps) - 1/(6*eps**2)
+   C     T = -L**2*(3*xi - 25)/9 + L*(9*xi**2 + 135*xi - 1196)/108 + (1740*xi**3 + 285*xi**2 - 18903*xi + 360*pi**2*xi - 3000*pi**2 + 236618)/12960 + (72*L*xi - 600*L - 9*xi**2 - 135*xi + 1196)/(216*eps) - (3*xi - 25)/(18*eps**2)   N = L**2/3 - L*(5*xi + 39)/18 - (-2069*xi - 10386 + 60*pi**2)/2160 - (12*L - 5*xi - 39)/(36*eps) + 1/(6*eps**2)
+   vCT   T = -L**2*(xi + 3)/6 + 13*L*(xi + 3)/18 + (-160 + 3*pi**2)*(xi + 3)/108 + (6*L - 13)*(xi + 3)/(18*eps) - (xi + 3)/(3*eps**2)   N = -L*(xi + 3)/6 + 4*(xi + 3)/9 + (xi + 3)/(6*eps)
+   E2s   T = L**2*(3*xi - 25)/18 + L*(9*xi**2 - 15*xi + 452)/108 - (-21*xi**3 + 39*xi**2 + 78*xi + 18*pi**2*xi - 150*pi**2 + 4946)/648 - (36*L*xi - 300*L + 9*xi**2 - 15*xi + 452)/(108*eps) + (3*xi - 25)/(9*eps**2)   N = -L**2/6 - L*(xi - 15)/18 + (29*xi - 387 + 6*pi**2)/216 + (6*L + xi - 15)/(18*eps) - 1/(3*eps**2)
+   E2f   T = -L*(2*xi**2 - 3*xi + 25)/12 - (12*xi**3 + 2*xi**2 + 9*xi - 269)/72 + (2*xi**2 - 3*xi + 25)/(12*eps)   N = -L/4 - (5*xi - 49)/72 + 1/(4*eps)
+   E3s   T = -L**2*(6*xi - 25)/18 - L*(9*xi**2 + 89)/27 + (216*xi**2 + 18*pi**2*xi - 75*pi**2 + 2008)/324 + (18*L*xi - 75*L + 9*xi**2 + 89)/(27*eps) - (6*xi - 25)/(9*eps**2)   N = L**2/6 - 8*L/9 - (-208 + 3*pi**2)/108 - (3*L - 8)/(9*eps) + 1/(3*eps**2)
+   E3f   T = -L*(6*xi - 25)/36 - (9*xi**2 + 89)/108 + (6*xi - 25)/(36*eps)   N = L/12 - 2/9 - 1/(12*eps)
+gluon C_A S_2 two loops:  T = L**2*(2*xi + 3)/6 + L*(12*xi**2 - 23*xi - 150)/36 + (-870*xi**2 - 503*xi + 3456*z3 + 7119)/864 + (3*xi**2 - xi + 90)/(72*eps) - (2*xi + 3)/(6*eps**2)    N = -(67*xi + 73)/1080 + (4*xi + 13)/(36*eps)
+fermion one loop: s = -L*xi + (5*xi + 1)/3 + xi/eps   renormalised: -L*xi + (11*xi + 7)/6
+    crossed x(-1/2) : -L**2*xi**2 + 3*L*(5*xi**2 + 2*xi - 1)/4 + (-32077*xi**2 + 480*pi**2*xi**2 - 18066*xi + 4783)/5760 + (8*L*xi**2 - 15*xi**2 - 6*xi + 3)/(8*eps) - xi**2/(2*eps**2)
+    gluon loop : -L**2*xi**2/4 + 11*L*(6*xi**2 + 6*xi - 25)/72 + (-1296*xi**2 + 18*pi**2*xi**2 - 630*xi + 6233)/864 + (36*L*xi**2 - 66*xi**2 - 66*xi + 275)/(144*eps) - xi**2/(8*eps**2)
+    ghost loop : L**2*xi**2/4 - 11*L*(6*xi**2 + 1)/72 - (-1494*xi**2 + 18*pi**2*xi**2 - 347)/864 - (36*L*xi**2 - 66*xi**2 - 11)/(144*eps) + xi**2/(8*eps**2)
+    three-gluon : 3*L**2*xi*(xi + 1)/2 - L*(64*xi**2 + 101*xi + 33)/12 - (-1162*xi**2 + 18*pi**2*xi**2 + 432*xi*z3 - 2307*xi + 18*pi**2*xi + 432*z3 - 1193)/144 - (36*L*xi**2 + 36*L*xi - 64*xi**2 - 101*xi - 33)/(24*eps) + 3*xi*(xi + 1)/(4*eps**2)
+    vertex CT C_A x2 : -L**2*xi*(xi + 3)/4 + L*(xi + 3)*(5*xi + 1)/6 + (xi + 3)*(-118*xi + 3*pi**2*xi - 26)/72 + (xi + 3)*(3*L*xi - 5*xi - 1)/(6*eps) - xi*(xi + 3)/(2*eps**2)
+    YM gluon CT : -L*(3*xi - 13)/18 + 13*(3*xi - 13)/108 + (3*xi - 13)/(18*eps)
+C_2^2 : L**2*xi**2/2 - L*(11*xi**2 + 7*xi - 9)/6 + (3279*xi**2 + 6572*xi - 5491)/2880 + (xi - 2)*(5*xi + 9)/(24*eps) - xi**2/(2*eps**2)
+C_2S_2: L - (2679*xi**2 + 1792*xi + 130729)/43200 + (93*xi**2 - 16*xi - 157)/(720*eps)
+C_2C_A: L**2*xi*(xi + 3)/4 - L*(3*xi**2 + 14*xi + 25)/4 - (-18849*xi**2 + 51840*xi*z3 - 125082*xi + 51840*z3 - 243349)/17280 - (3*xi**2 - 36*xi - 181)/(72*eps) - xi*(xi + 3)/(4*eps**2)
+ghost one loop gt1 = -L*(xi - 3)/4 - 1 + (xi - 3)/(4*eps) ;  two loops C_A S_2: gt2 = L**2/4 - 41*L/24 - (63*xi**2 - 11495)/3456 + (9*xi**2 + 175)/(288*eps) - 1/(4*eps**2)
+==== comparison (11 s)
+=== scheme N
+  gamma_psi^(2)  C_2^2    = -3/2                                      (L-coefficient 0)
+  gamma_psi^(2)  C_2 S_2  = -1                                        (L-coefficient 0)
+  gamma_psi^(2)  C_2 C_A  = (xi**2 + 8*xi + 25)/4                     (L-coefficient 0)
+  gamma_G^(2)    C_A S_2  = 5/2                                       (L-coefficient 0)
+  gamma_c^(2)    C_A S_2  = 5/12                                      (L-coefficient 0)
+=== scheme B
+  gamma_psi^(2)  C_2^2    = -3/2                                      (L-coefficient 0)
+  gamma_psi^(2)  C_2 S_2  = -2/9                                      (L-coefficient 0)
+  gamma_psi^(2)  C_2 C_A  = -(6*xi**2 - 27*xi - 71)/36                (L-coefficient 0)
+  gamma_G^(2)    C_A S_2  = 5/4                                       (L-coefficient 0)
+  gamma_c^(2)    C_A S_2  = 25/24                                     (L-coefficient 0)
+=== B - N
+gamma_psi: computed -C_2*(15*C_A*xi**2 + 45*C_A*xi + 154*C_A - 28*S_2)/36    predicted -C_2*(15*C_A*xi**2 + 45*C_A*xi + 154*C_A - 28*S_2)/36
+gamma_G [C_A S_2]: computed -5/4    predicted -5/4
+gamma_c [C_A S_2]: computed 5/8    predicted 5/8
+beta: two-loop coefficient unchanged (c_g xi-independent); not computed from Green functions here

@@ -1,0 +1,47 @@
+==== scheme N (7 s)
+   ab1        [C]  A = -L*xi + xi + xi/eps ;  B = -2*xi
+   ab.loop    [S]  A = L - 7/4 - 1/(2*eps) ;  B = 2
+   ab.Ks      [S]  A = 0 ;  B = 0
+   na1        [A]  A = -3*L*(xi + 1)/4 + 3*(xi + 1)/4 + 3*(xi + 1)/(4*eps) ;  B = -(xi + 1)/2
+   na.loop    [AS]  A = -L**2*(xi + 2)/2 + 17*L*(xi + 2)/12 + (-365*xi + 6*pi**2*xi - 778 + 12*pi**2)/144 + (12*L - 17)*(xi + 2)/(24*eps) - (xi + 2)/(4*eps**2) ;  B = -2*L*(xi + 2)/3 + (13*xi + 50)/18 + (xi + 2)/(3*eps)
+   na.Ks      [AS]  A = L**2*(xi + 2)/4 - L*(xi + 2)/2 - (-24 + pi**2)*(xi + 2)/24 - (L - 1)*(xi + 2)/(2*eps) + (xi + 2)/(2*eps**2) ;  B = L*(xi + 2)/3 - (xi + 2)/3 - (xi + 2)/(3*eps)
+   na.GGGs    [AS]  A = -L**2*(xi + 1)/4 + L*(xi + 1)/2 + (-24 + pi**2)*(xi + 1)/24 + (L - 1)*(xi + 1)/(2*eps) - (xi + 1)/(2*eps**2) ;  B = -L*(xi + 1)/3 + (xi + 1)/3 + (xi + 1)/(3*eps)
+   tri1       [AS]  A = L**2*(xi + 1)/4 - L*(17*xi + 11)/24 - (-365*xi + 6*pi**2*xi - 287 + 6*pi**2)/288 - (12*L*xi + 12*L - 17*xi - 11)/(48*eps) + (xi + 1)/(8*eps**2) ;  B = L*(xi + 1)/3 - (13*xi + 19)/36 - (xi + 1)/(6*eps)
+   tri2       [AS]  A = L**2*(xi + 1)/4 - L*(17*xi + 11)/24 - (-365*xi + 6*pi**2*xi - 287 + 6*pi**2)/288 - (12*L*xi + 12*L - 17*xi - 11)/(48*eps) + (xi + 1)/(8*eps**2) ;  B = L*(xi + 1)/3 - (13*xi + 19)/36 - (xi + 1)/(6*eps)
+  one loop C2    A = -L*xi + xi + xi/eps ; B = -2*xi
+  one loop CA    A = -L*(xi + 3)/4 + (xi + 3)/4 + (xi + 3)/(4*eps) ; B = (xi - 1)/2
+  two loops C2S2  A = L - 7/4 - 1/(2*eps) ; B = 2
+  two loops CAS2  A = -L**2/4 + 11*L/12 - 221/144 - 5/(24*eps) + 1/(4*eps**2) ; B = 7/18 - L/3
+==== scheme B (9 s)
+   ab1        [C]  A = -L*xi + (11*xi + 7)/6 + xi/eps ;  B = -2*xi
+   ab.loop    [S]  A = L*(24*xi**2 - 3*xi + 179)/90 - (7304*xi**2 - 1333*xi + 50029)/10800 - (24*xi**2 - 3*xi + 179)/(180*eps) ;  B = (29*xi**2 - 4*xi + 143)/54
+   ab.Ks      [S]  A = -L + 20/9 + 1/eps ;  B = -8/9
+   ab.Ke      [S]  A = L*(6*xi**2 + 3*xi + 1)/90 - (367*xi**2 + 91*xi + 642)/2700 - (6*xi**2 + 3*xi + 1)/(90*eps) ;  B = (7*xi**2 + 4*xi + 13)/54
+   ab.Kf      [S]  A = -L*xi**2/3 + (137*xi**2 - 24*xi - 138)/180 + xi**2/(3*eps) ;  B = -2*xi**2/3
+   na1        [A]  A = -3*L*(xi + 1)/4 + (7*xi + 8)/6 + 3*(xi + 1)/(4*eps) ;  B = -(xi + 1)/2
+   na.loop    [AS]  A = -L**2*(xi + 2)/2 + L*(129*xi**2 + 1487*xi + 3004)/720 + (-39659*xi**2 - 331457*xi + 3600*pi**2*xi - 719084 + 7200*pi**2)/86400 + (720*L*xi + 1440*L - 129*xi**2 - 1487*xi - 3004)/(1440*eps) - (xi + 2)/(4*eps**2) ;  B = -2*L*(xi + 2)/3 + (157*xi**2 + 1141*xi + 4642)/1080 + (xi + 2)/(3*eps)
+   na.Ks      [AS]  A = L**2*(xi + 2)/4 + L*(-xi - 2) - (-138*xi + 3*pi**2*xi - 292 + 6*pi**2)/72 - (L - 2)*(xi + 2)/(2*eps) + (xi + 2)/(2*eps**2) ;  B = L*(xi + 2)/3 - (5*xi + 18)/9 - (xi + 2)/(3*eps)
+   na.Ke      [AS]  A = L*(51*xi**2 + 73*xi + 116)/720 - (733*xi**2 + 884*xi + 1683)/5400 - (51*xi**2 + 73*xi + 116)/(720*eps) ;  B = (23*xi**2 + 59*xi + 158)/1080
+   na.Kf      [AS]  A = -L*(2*xi**2 - 3*xi - 6)/8 + (127*xi**2 - 189*xi - 358)/240 + (2*xi**2 - 3*xi - 6)/(8*eps) ;  B = -(2*xi**2 - 3*xi - 6)/12
+   na.GGGs    [AS]  A = -L**2*(xi + 1)/4 + L*(3*xi + 2)/3 + (-46*xi + pi**2*xi - 34 + pi**2)/24 + (3*L*xi + 3*L - 6*xi - 4)/(6*eps) - (xi + 1)/(2*eps**2) ;  B = -L*(xi + 1)/3 + (5*xi + 7)/9 + (xi + 1)/(3*eps)
+   na.GGGf    [AS]  A = -L*(xi + 1)/8 + (3*xi + 2)/12 + (xi + 1)/(8*eps) ;  B = -(xi + 1)/12
+   tri1       [AS]  A = L**2*(xi + 1)/4 - L*(29*xi + 19)/24 - (-6*xi**2 - 1648*xi + 15*pi**2*xi - 1126 + 15*pi**2)/720 - (12*L*xi + 12*L - 29*xi - 19)/(48*eps) + (xi + 1)/(8*eps**2) ;  B = L*(xi + 1)/3 - (23*xi + 33)/36 - (xi + 1)/(6*eps)
+   tri2       [AS]  A = L**2*(xi + 1)/4 - L*(29*xi + 19)/24 - (-6*xi**2 - 1648*xi + 15*pi**2*xi - 1126 + 15*pi**2)/720 - (12*L*xi + 12*L - 29*xi - 19)/(48*eps) + (xi + 1)/(8*eps**2) ;  B = L*(xi + 1)/3 - (23*xi + 33)/36 - (xi + 1)/(6*eps)
+  one loop C2    A = -L*xi + (11*xi + 7)/6 + xi/eps ; B = -2*xi
+  one loop CA    A = -L*(xi + 3)/4 + (xi + 3)/4 + (xi + 3)/(4*eps) ; B = (xi - 1)/2
+  two loops C2S2  A = L - (552*xi**2 + 471*xi + 36877)/10800 + (24*xi**2 - 3*xi - 1)/(180*eps) ; B = 2
+  two loops CAS2  A = -L**2/4 + 37*L/24 - (2019*xi**2 - 5363*xi + 214744)/86400 + (33*xi**2 - 241*xi - 1072)/(1440*eps) + 1/(4*eps**2) ; B = 29/36 - L/3
+C2S2  A:  one-loop B-N = (5*xi + 7)/6 ;  NDR two-loop poles -1/(2*eps) ; BMHV poles (24*xi**2 - 3*xi - 1)/(180*eps)
+            B-N = -(552*xi**2 + 471*xi + 17977)/10800 + (24*xi**2 - 3*xi + 89)/(180*eps) ; composition = 0 ; remainder = -(552*xi**2 + 471*xi + 17977)/10800 + (24*xi**2 - 3*xi + 89)/(180*eps)
+C2S2  B:  one-loop B-N = 0 ;  NDR two-loop poles 0 ; BMHV poles 0
+            B-N = 0 ; composition = 0 ; remainder = 0
+CAS2  A:  one-loop B-N = 0 ;  NDR two-loop poles -5/(24*eps) + 1/(4*eps**2) ; BMHV poles (33*xi**2 - 241*xi - 1072)/(1440*eps) + 1/(4*eps**2)
+            B-N = 5*L/8 - (2019*xi**2 - 5363*xi + 82144)/86400 + (33*xi**2 - 241*xi - 772)/(1440*eps) ; composition = 5*L/8 - 5/8 ; remainder = -(2019*xi**2 - 5363*xi + 28144)/86400 + (33*xi**2 - 241*xi - 772)/(1440*eps)
+CAS2  B:  one-loop B-N = 0 ;  NDR two-loop poles 0 ; BMHV poles 0
+            B-N = 5/12 ; composition = 5/12 ; remainder = 0
+==== results: finite local remainders of the vertex (gamma^mu coefficient), units a^2 x colour
+Delta_psiGpsi[C2S2] = -(552*xi**2 + 471*xi + 17977)/10800  ; p^mu pslash part of remainder: 0
+Delta_psiGpsi[CAS2] = -(2019*xi**2 - 5363*xi + 28144)/86400  ; p^mu pslash part of remainder: 0
+kinetic finite counterterm needed (KS form, -K a^2 psibar i dbar-slash P_R psi):
+   K[C2S2] = -(471*xi**2 - 92*xi - 16779)/43200  at xi=1: 41/108   (2504.06080/2610.38618: 41/108)
+   K[CAS2] = (519*xi**2 + 712*xi - 16231)/86400  at xi=1: -25/144   (2504.06080/2610.38618: -25/144)

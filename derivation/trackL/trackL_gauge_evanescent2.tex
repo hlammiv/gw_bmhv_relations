@@ -1,0 +1,119 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref}
+\newcommand{\eps}{\epsilon}
+\newcommand{\tagP}{\textbf{[P]}}
+\newcommand{\tagS}{\textbf{[S]}}
+\newcommand{\tagC}{\textbf{[C]}}
+\newcommand{\pb}{\bar p}
+\newcommand{\ph}{\hat p}
+\sloppy
+\title{Track L10 (GG5): second code for the mixed-index evanescent $GGG$ counterterms $M_{\bar{}\hat{}}$ and $M_{\hat{}\bar{}}$ at general $\xi$, their dependence on BM's $c_T$, and the second-kinematics question}
+\author{}\date{}
+\begin{document}\maketitle
+
+\noindent Tags: \tagP\ proved in the text, \tagS\ computed by \texttt{calc/trackL10/} (\texttt{run\_all.sh}; FORM~4.3.1 + Forcer, one thread, small buffers, all runs local under the shared lock, about 37\,min of CPU in total plus about 7\,min for the revision rerun of the counterterm class; no lenore job was needed), \tagC\ argued or conjectured. The generator is new and imports nothing from \texttt{calc/trackL*} or \texttt{calc/refL*}. I read the L9 code only to fix conventions; see Sec.~\ref{sec:weak} for what is shared. Model, conventions and BM's one-loop counterterm set are those of \texttt{trackL\_gauge\_evanescent.tex} (L9). All numbers are per $C_AS_2$, are poles of the ratio to the tree of the two-loop graphs plus the one-loop graphs with one one-loop counterterm (so minus the singular counterterm), with $a=g^2/16\pi^2$. KS units (2504.06080, SU(2)) are $2\times$.
+
+\section{Results}
+\emph{Revision after the referee report} (\texttt{referee\_report\_gauge\_evanescent2.md}, refL10): referee confirmation of $M_{\bar{}\hat{}}$ recorded (item 1); $c_3$ and $c_4$ made symbolic and checked against BM's source (item 2); weak point 1 corrected; the second-kinematics statement downgraded to \tagC\ with the IR-rearrangement routes listed (item 5, Sec.~\ref{sec:k2}); the $K_2$ $B$-structure entries relabelled as diagnostics (item 4).
+\begin{enumerate}
+\item \textbf{$M_{\bar{}\hat{}}$ and $M_{\hat{}\bar{}}$ confirmed \tagS.} The new code reproduces L9's two single-code entries exactly, both poles, at general $\xi$ and with BM's one-loop set ($c_T=\tfrac56$, BM's evanescent $GG$ counterterm on):
+\[
+\begin{aligned}
+M_{\bar{}\hat{}}=(\bar\partial\widetilde{\hat G})\hat G\bar G:&\quad -\frac{16\xi^2-32\xi+289}{576\,\eps^2}+\frac{3200\xi^2-3592\xi+37547}{34560\,\eps},\\
+M_{\hat{}\bar{}}=(\hat\partial\widetilde{\bar G})\bar G\hat G:&\quad -\frac{8\xi^2+4\xi+183}{576\,\eps^2}+\frac{2680\xi^2-10444\xi+17049}{34560\,\eps}.
+\end{aligned}
+\]
+At $\xi=1$ these are KS (4.11): $-\frac{91}{96\eps^2}+\frac{2477}{1152\eps}$ and $-\frac{65}{96\eps^2}+\frac{619}{1152\eps}$ in KS units. The $\eta^0$ finite part of the $A$ structure is also identical to L9's printed $F^{\bar{}\hat{}}_{\rm fin}$ and $F^{\hat{}\bar{}}_{\rm fin}$, including $L^2$, $L$ and $\zeta_3$ terms. So L9 and L10 agree as full functions there, not only in the poles. The genuine two-loop graphs with a barred external gluon on the fermion loop are included: 3 fermion-triangle graphs (vertex and quartic subgraphs) for $M_{\bar{}\hat{}}$, and 6 triangle and 2 box graphs for $M_{\hat{}\bar{}}$, in addition to the 6 bubble-dressed Yang--Mills graphs.
+
+\emph{Status after refereeing.} $M_{\bar{}\hat{}}$ was recomputed by the referee (refL10, \texttt{calc/refL10/}) with an exact nested one-loop-by-one-loop integration at $(p,-p,0)$, $\ph=0$: Davydychev tensor formula for the inner fermion loop, exact $\bar k^2$ Beta moments and $G(a,b)$ for the outer loop, no Forcer, no hat-moment table, no $\eta$ expansion, own Feynman rules with BM's one-loop set read from BM's eqs.\ (SingularCT1Loop), (FiniteCT1Loop). Both poles, the $\eps^0$ $A$-structure finite part, $\partial/\partial c_T$ and the $c_e$ non-locality coefficient agree with L9 and L10. So $M_{\bar{}\hat{}}$ has three codes. refL10 checks the $A$ structure only; $F_{B_1}=F_{B_2}=F_A$ for $M_{\bar{}\hat{}}$ rests on L10. $M_{\hat{}\bar{}}$ rests on the two worker codes L9 and L10, which share FORM, Forcer and conventions; it was not recomputed by a referee (its triangle and box graphs are not nested).
+\item \textbf{Dependence on BM's transverse finite coefficient $c_T$ \tagS.} $c_T$ (BM: $\tfrac56$; SW-type: 0) is a symbol throughout. Every double pole is $c_T$-independent. The single poles are linear in $c_T$:
+\begin{center}\small
+\begin{tabular}{lll}\toprule
+operator & single pole, general $c_T$ & $\partial/\partial c_T$\\\midrule
+$M_{\bar{}\bar{}}$ & $\frac{18\xi^2+363\xi-404}{288}-\frac{3(5\xi-6)}{8}c_T$ & $-\frac{3(5\xi-6)}{8}$\\
+$M_{\bar{}\hat{}}$ & $\frac{3200\xi^2+18008\xi+1547}{34560}-\frac{3\xi-5}{4}c_T$ & $-\frac{3\xi-5}{4}$\\
+$M_{\hat{}\bar{}}$ & $\frac{2680\xi^2+32756\xi+6249}{34560}-\frac{3(4\xi-1)}{8}c_T$ & $-\frac{3(4\xi-1)}{8}$\\
+$M_{\hat{}\hat{}}$ & $\frac{186\xi^2+221\xi-8}{1728}-c_T$ & $-1$\\\bottomrule
+\end{tabular}
+\end{center}
+The $M_{\hat{}\hat{}}$ row equals refL9's sensitivity run ($-c_T$), so it is now two-code. The other three rows are new. They are local for every $c_T$: $L$-free, with $F_A=F_{B_1}=F_{B_2}$. A three-loop calculation must therefore use exactly BM's finite set, as L9 already concluded from $M_{\hat{}\hat{}}$. This now holds for all four $GGG$ entries, the four-dimensional $M_{\bar{}\bar{}}$ included. The $M_{\bar{}\hat{}}$ row is two-code (refL10 has the same slope); the $M_{\bar{}\bar{}}$ and $M_{\hat{}\bar{}}$ rows are single-code.
+
+\emph{Other finite one-loop inputs (revision).} BM's eq.~(FiniteCT1Loop) (2004.14398, read in the source) is $\frac{S_2}{6}\bigl(5S_{GG}+S_{GGG}-\int G\partial^2G\bigr)+\frac{(T_R)^{abcd}}{3}\int\frac{g^2}{4}G^a_\mu G^{b\mu}G^c_\nu G^{d\nu}+\dots$, with $(T_R)^{abcd}={\rm Tr}[T_R^aT_R^bT_R^cT_R^d]$. This gives $c_T=\tfrac56$, the finite $GGG$ coefficient $c_3=\tfrac16$ (times the barred tree) and the quartic term with coefficient $c_4=1$ in units of $\tfrac{i}{12}\sum_{S_4}{\rm Tr}_R[TTTT]\,\bar g\bar g$. The counterterm-graph class was rerun with $c_3$, $c_4$ symbolic (\texttt{merge\_ct.py}; at $c_3=\tfrac16$, $c_4=1$ every graph-projection equals the earlier run). No double pole depends on $c_3$ or $c_4$. The single poles shift by, per $C_AS_2$, the same in $A$, $B_1$, $B_2$:
+\begin{center}\small
+\begin{tabular}{lll}\toprule
+operator & $\partial/\partial c_3$ & $\partial/\partial c_4$\\\midrule
+$M_{\bar{}\bar{}}$ & $\frac{3(8\xi-1)}{8}$ & $\frac{\xi+5}{48}$\\
+$M_{\bar{}\hat{}}$ & $\frac{3\xi+2}{4}$ & 0\\
+$M_{\hat{}\bar{}}$ & $\frac{12\xi+5}{8}$ & 0\\
+$M_{\hat{}\hat{}}$ & 0 & 0\\\bottomrule
+\end{tabular}
+\end{center}
+\tagS. The $M_{\bar{}\hat{}}$ entry $(3\xi+2)/4$ equals refL10's, so it is two-code; the others are single-code. Why the $c_4$ column vanishes: the quartic term has only barred indices and no momentum, and in a one-loop counterterm graph it is a bubble with two external legs, closed on a cubic vertex carrying the third. The $M_{\bar{}\hat{}}$ and $M_{\hat{}\hat{}}$ projections have at most one barred external leg, so they get nothing \tagP. In $M_{\hat{}\bar{}}$ (legs $(p+te,-p-te,0)$) a bubble on legs 1, 2 has zero external momentum and is scaleless. On legs $(1,3)$ or $(2,3)$ it needs those legs barred, so the hatted index sits on the cubic vertex. In Feynman gauge the only surviving vertex term is then $\bar g^{ab}(2k+q)^{\hat\mu}$ on the internal pair, and $\int d^dk\,(2k+q)^\mu/[k^2(k+q)^2]=0$ \tagP\ at $\xi=1$. At general $\xi$ the longitudinal propagator parts do not drop term by term; the zero there is computed \tagS, not proved. So ${\rm Tr}_R[T^4]$ enters only $M_{\bar{}\bar{}}$ (and the $M_{\bar{}\bar{}}$ value of E21 assumes $c_4=1$).
+\item \textbf{BM's evanescent $GG$ counterterm is needed for locality \tagS.} Its coefficient $c_e$ (BM: 1) is also kept as a symbol. For $c_e\ne1$ the single poles acquire non-local $L/\eps$ terms. Their coefficients are $(c_e-1)(16\xi^2-32\xi-47)/288$ for $M_{\bar{}\hat{}}$, $(c_e-1)(8\xi^2+4\xi-9)/288$ for $M_{\hat{}\bar{}}$ and $(c_e-1)(2\xi+1)(3\xi-8)/72$ for $M_{\hat{}\hat{}}$. $M_{\bar{}\bar{}}$ stays local but its single pole moves. This extends L9's $\rho Gc$ observation to $GGG$.
+\item \textbf{Validation \tagS.} With the same generator, $M_{\bar{}\bar{}}$ reproduces E21 in both colours ($C_AS_2$: $-\frac{2\xi+3}{4\eps^2}+\frac{18\xi^2-87\xi+136}{288\eps}$; $C_2S_2$: $\frac{\xi+1}{6\eps}$). $M_{\hat{}\hat{}}$ reproduces L9/refL9 ($-\frac{6\xi^2-13\xi-56}{144\eps^2}+\frac{186\xi^2+221\xi-1448}{1728\eps}$), so $M_{\hat{}\hat{}}$ now has three codes. Its $A$-structure finite part is also identical to L9's. All $C_2S_2$ hatted blocks vanish identically. The analysis has 111 checks and all pass. A further 22 entries are diagnostics, not tests: the $B_1$, $B_2$ structures of the two-loop $K_2$ runs and of a one-loop $K_2$ test, where the soft-leg Taylor expansion is IR-unsafe by construction (item 5). 12 of them differ from the UV value, as expected, and 10 happen to agree. (The pre-revision \texttt{analysis.out} counted all 133 together as ``121 pass''.) Sec.~\ref{sec:val} lists the checks.
+\item \textbf{Second $GGG$ kinematics: not obtained \tagS/\tagP/\tagC.} I tried a second kinematics, $(p,-p-te,te)$ to first order in $t$, with the evanescent or barred momentum entering through the zero-momentum leg (Sec.~\ref{sec:k2}). It gives no independent result:
+\begin{itemize}
+\item In the structure whose hatted (resp.\ barred) index sits on the soft leg itself, it reproduces $M_{\hat{}\bar{}}$ and $M_{\bar{}\hat{}}$ exactly, finite parts included. Bose symmetry and Lorentz invariance force this: that structure is exactly $\tfrac12$ of the $(p,-p,0)$ one \tagP.
+\item In the other two structures the Taylor expansion in the soft momentum is IR-unsafe. The poles there are non-local, and a one-loop pure Yang--Mills test shows non-UV poles ($-(3\xi^2-12\xi-11)/24$ and $-(3\xi^2-30\xi+23)/48$ instead of $(9\xi-17)/12$) \tagS.
+\end{itemize}
+A genuine second point is open. A different barred point needs two-loop three-point integrals beyond Forcer's propagator class. An IR-safe rearrangement at the same external momenta would also do: for example an auxiliary-mass global expansion that reduces the UV poles to massive two-loop tadpoles, or $R^*$ to subtract the soft-leg IR poles. Neither was attempted \tagC. L9, L10 and refL10 all sit at the same barred point $(p,-p,0)$, so independence from the kinematic point is not yet tested. The locality tests that are available all pass: $F_A=F_{B_1}=F_{B_2}$, which put the hatted index on the hard or on the soft leg of $(p,-p,0)$; pole-free non-local structures for $M_{\hat{}\bar{}}$; $L$-free poles.
+\end{enumerate}
+
+\section{Method (independent of L9)}\label{sec:method}
+L9 expands in $\eta=\ph^2/p^2$ to $O(\eta)$ with $p=\pb+\ph$ throughout. It uses Wishart-type hat moments and recovers the 19 structures from linear systems in which some coefficients are read off at $O(\eta)$. L10 differs at each of these steps:
+\begin{itemize}
+\item \emph{Kinematics.} The external momentum is purely barred, $\ph=0$, so the hat space is exactly isotropic. $M_{\bar{}\hat{}}$ is read off at $\ph=0$ from $\hat g_{\mu\nu}p_\rho\Gamma^{\mu\nu\rho}=m\,p^2c_A$ (and the $B_{1,2}$ analogues). The proof that the projection is $\propto m=d-4$ exactly is checked: it vanishes at $m=0$ identically. $M_{\hat{}\bar{}}$ and $M_{\hat{}\hat{}}$ come from the exact first derivative in an evanescent direction: legs $(p+te,-p-te,0)$ with $e$ a hat vector, $t^2=0$ (FORM \texttt{t(:1)}). Propagators are expanded as $1/(q_0+t\beta e)^2=D(1-2t\beta\,e\cdot q_0D)$. The hatted leg is contracted with $e$ itself, and the pair of $e$'s is averaged exactly, $(e\cdot a)(e\cdot b)\to h\,\hat a\cdot\hat b/m$ \tagP. This is legitimate because the rest of the integrand is hat-isotropic.
+\item \emph{Hat moments.} The loop hat components are integrated by orthogonal Weingarten calculus. $\hat k_i=Px_i$, where $x_i$ is the component orthogonal to $p$ in $D'=d-1$ dimensions and $P$ is the projector onto an $m$-dimensional subspace. $E[P^{\otimes n}]$ is solved exactly from the pairing Gram system, which is indexed by coset types (\texttt{moments.py}, to degree 6). The checks are the closed forms at $n=1,2$ and a Monte Carlo at integer $(m,D')$ for degree-3 monomials (\texttt{moments\_test.out}). $m$ and $n_b=d-m$ remain independent symbols until the analysis sets $m=-2\eps$. The divisions by $m$, $m-1$, $m+2$, $n_b-1$ in the projections are therefore exact.
+\item \emph{Graphs.} Own Wick-contraction generator with node-level canonical forms. Weight = (number of contractions)/($\prod n_t!\prod S_t^{n_t}$). The 1PI test, the fermion loop in Dirac order against the arrow, the routing onto the kite family by search over $GL_2(\mathbb Z)$ shifts and the colour are all own code. The colour is computed by explicit SU($N$) tensor contraction ($N=2..5$) and fitted on $S_2C_A$, $S_2C_2$, with the fit checked on the extra $N$. The counts are 36 two-loop $S_2$ graphs and 30 one-loop counterterm graphs; L9's numbers are the same.
+\item \emph{Fermion loop and algebra.} The fermion loop is $(-1)\times\tfrac12\times$ a $d$-dimensional \texttt{tracen} of $\gamma^j\bar g_{j\mu}$ and $(k\!\!\!/-\hat k\!\!\!/)$, with a barred projector tensor and rules of its own. The expression is multiplied in factor by factor, with contraction after each step (the fermion trace first).
+\item \emph{Counterterms.} BM's one-loop $S_2$ set as quoted in L9 and checked against BM's eq.~(FiniteCT1Loop) (Sec.~\ref{sec:weak}), with $c_T$, $c_e$, $c_3$ and $c_4$ symbolic. The ghost loop is used only in the one-loop pure Yang--Mills check. No $S_2$ graph has a ghost line at this order \tagP: a ghost loop next to a fermion loop costs a third loop, and there is no $S_2$ ghost counterterm.
+\end{itemize}
+
+\section{Validation}\label{sec:val}
+\texttt{analysis.out} (checks), \texttt{finite.out} (finite parts):
+\begin{itemize}
+\item One loop:
+\begin{itemize}
+\item the Yang--Mills $GGG$ pole is $(9\xi-17)/12\,C_A$ in $A$, $B_1$, $B_2$ (with ghosts), cancelled by BM's $(17/12-3\xi/4)C_A/\eps$;
+\item it is identical in the barred and the hatted blocks ($O(d)$ covariance);
+\item the BMHV $S_2$ fermion triangle has pole $+\tfrac{2}{3\eps}$, cancelled by BM's $-\tfrac{2}{3\eps}S_2\bar S_{\rm YM}$.
+\end{itemize}
+These fix the vertex normalisations, symmetry factors and loop signs.
+\item Two loops at $(p,-p,0)$:
+\begin{itemize}
+\item $M_{\bar{}\bar{}}$ (both colours), $M_{\bar{}\hat{}}$, $M_{\hat{}\bar{}}$ and $M_{\hat{}\hat{}}$ equal L9 at general $\xi$, and KS at $\xi=1$;
+\item locality: $F_A=F_{B_1}=F_{B_2}$ in the poles, $L$-free poles, pole-free non-local structures ($V_{\bar{}\bar{}\bar{}}$ for $M_{\bar{}\bar{}}$; $\pb^\mu\pb^\nu\ph^\rho/p^2$ and its permutations for $M_{\hat{}\bar{}}$), for symbolic $c_T$ and $c_e=1$;
+\item exact factor $m$ in the $M_{\bar{}\hat{}}$ projections;
+\item $C_2S_2$ hatted blocks identically zero.
+\end{itemize}
+\item Full functions: the $A$-structure $\eta^0$ finite parts of $M_{\bar{}\hat{}}$, $M_{\hat{}\bar{}}$ and $M_{\hat{}\hat{}}$ are identical to L9's printed ones. The $B_{1,2}$ finite parts differ from $A$, as they may for evanescent non-local functions, and are printed in \texttt{finite.out}.
+\end{itemize}
+
+\section{The second kinematics}\label{sec:k2}
+\paragraph{Symmetry \tagP.} Take $G^\rho=\bar g_{\mu\nu}\Gamma^{\mu\nu\rho}(p_1,p_2,p_3)$, linear in the hat momenta. It has the form $G^\rho=\alpha\,\ph_1^\rho+\beta\,\ph_2^\rho$, with $\alpha,\beta$ functions of the barred invariants. The colour factor $f^{abc}$ and Bose symmetry give $G^\rho(p_1,p_2,p_3)=-G^\rho(p_2,p_1,p_3)$, hence $\alpha(p_1,p_2)=-\beta(p_2,p_1)$. At $(p,-p,0)$ the invariants are symmetric, so $\beta=-\alpha$. With $(\ph_1,\ph_2)=(te,-te)$ ($K_1$) the coefficient is $2\alpha$. With $(0,-te)$ ($K_2$) it is $\alpha$, the same ratio $2:1$ as the tree. So the $K_2$ $A$-structure is not independent of $K_1$. The same argument applies to $\hat g_{\mu\nu}\Gamma^{\mu\nu\rho}$ with a barred $e\perp p$. Numerically, the $K_2$ $A$ structures equal the $K_1$ ones as full functions, which checks the routing and expansion code.
+\paragraph{IR \tagS.} The other two structures of $K_2$ need the derivative in the soft momentum with the soft leg's index barred (resp.\ hatted). Near the region where both lines at the soft vertex are soft, the first-order Taylor term behaves like $q\,d^4k/k^4$, a logarithmic IR divergence. The one-loop pure Yang--Mills test confirms this: $F_A=(9\xi-17)/12$ is correct, but $F_{B_1}=-(3\xi^2-12\xi-11)/24$ and $F_{B_2}=-(3\xi^2-30\xi+23)/48$ are not UV poles. At two loops the same structures carry $L/\eps$ terms, for example $\xi(\xi+5)/12$ in $F_{B_1}$ of $M_{\hat{}\bar{}}$. So the naive soft-leg Taylor expansion gives no clean second point within propagator-type integrals. Two routes remain, neither attempted \tagC: (i) a different barred point, which needs two-loop three-point masters; (ii) an IR rearrangement at the same momenta, by an auxiliary-mass global expansion (massive two-loop tadpoles for the UV poles) or by $R^*$ on the soft-leg IR poles. An auxiliary-mass expansion extracts the local pole polynomial from tadpoles with the external momenta as Taylor variables, so it would fix all structures without choosing a point; it would test independence from $(p,-p,0)$ as well as (i) does. All existing codes (L9, L10, refL10) use $(p,-p,0)$.
+
+\section{Weak points}\label{sec:weak}
+\begin{enumerate}
+\item \emph{Shared inputs.} BM's one-loop counterterm Feynman rules ($GG$: singular, evanescent, $c_T$ and the $\tfrac13\bar g\bar q^2$ restoring term; $GGG$: $-\frac2{3\eps}+c_3$ times the barred tree; $GGGG$: $-\frac2{3\eps}$ times the barred tree, and $c_4\frac1{12}{\rm Tr}_R[T^4]\bar G^2\bar G^2$) were first taken from the L9 note and generator header. In the revision I checked the finite ones against BM's eq.~(FiniteCT1Loop) in the source: $c_T=\tfrac56$, $c_3=\tfrac16$, $c_4=1$ (item 2).
+\begin{itemize}
+\item refL9 verified the $GG$ rule by hand, and refL10 read BM's singular and finite sets in the source.
+\item The reproduction of the one-loop poles checks the singular parts.
+\item $c_3$ and $c_4$ are now symbolic. ${\rm Tr}_R[T^4]$ cannot enter $M_{\bar{}\hat{}}$ or $M_{\hat{}\hat{}}$ at these kinematics \tagP; its contribution to $M_{\hat{}\bar{}}$ (the $B$ structures, barred pair on legs $(1,3)$ or $(2,3)$) vanishes, \tagP\ at $\xi=1$ and \tagS\ at general $\xi$ (item 2). It enters $M_{\bar{}\bar{}}$ only, with single pole $(\xi+5)/48\cdot c_4$ (single-code).
+\end{itemize}
+FORM/Forcer and the Feynman-rule conventions are also shared with L9.
+\item \emph{One kinematic point.} See Sec.~\ref{sec:k2}. The available locality tests pass, but a genuine second point is open.
+\item \emph{Moments.} The Monte Carlo test covers degree 3; higher degrees (to 6) rest on the exact linear solve only.
+\item \emph{The $c_T$ rows} for $M_{\bar{}\bar{}}$ and $M_{\hat{}\bar{}}$ are single-code (L10). For $M_{\bar{}\hat{}}$ (L10, refL10) and $M_{\hat{}\hat{}}$ (L10, refL9) they are two-code. The $c_e$ coefficients are two-code for $M_{\bar{}\hat{}}$ and single-code for $M_{\hat{}\bar{}}$, $M_{\hat{}\hat{}}$.
+\item \emph{$M_{\hat{}\bar{}}$} rests on two worker codes (L9, L10) and has not been recomputed by a referee.
+\item As in L9: one irreducible anomaly-free representation; the $\gamma_5$-odd half of the fermion loop is dropped (its colour is $d^{abc}$ after the two orientations are summed, and it is removed by the $f^{abc}$ projection \tagP).
+\end{enumerate}
+
+\paragraph{Files.} \texttt{calc/trackL10/}:
+\begin{itemize}
+\item code: \texttt{gen.py} (graphs, routing, colour, Feynman rules), \texttt{moments.py} (Weingarten table \texttt{hm.h}), \texttt{run.py} (FORM programs, runs \texttt{bb}, \texttt{bh}, \texttt{hb}, \texttt{hh}, \texttt{hb2}, \texttt{bh2}, one-loop tests \texttt{hb-t1}, \texttt{hb2-t1}), \texttt{runlocal.sh}, \texttt{run\_all.sh}, \texttt{merge\_ct.py} (revision: counterterm class with $c_3$, $c_4$ symbolic, runs \texttt{*-c}), \texttt{analysis.py} (now also the $c_3$, $c_4$ sensitivity, lines \texttt{SENS}), \texttt{finite.py}, \texttt{lenore.py} (queue packing, unused in the end);
+\item outputs: \texttt{analysis.out}, \texttt{finite.out}, \texttt{merge\_ct.out}, \texttt{graphs.out}, \texttt{moments\_test.out}, \texttt{res\_*.pkl}, \texttt{F.pkl};
+\item FORM scratch in \texttt{fw/}.
+\end{itemize}
+\end{document}

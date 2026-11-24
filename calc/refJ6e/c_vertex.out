@@ -1,0 +1,21 @@
+vertex F  BMHV(4)= 1  NDR(4)= 1   BMHV-NDR (x Q1Q2) = 2
+vertex X  BMHV(4)= xi_A - 1  NDR(4)= xi_A - 1   BMHV-NDR (x Q1Q2) = -(c_gamma - 1)*(c_gamma + 5)*(xi_A - 1)/6
+self  F  BMHV(4)= -1  NDR(4)= -1   BMHV-NDR Sigma_L (x Q^2) = (c_gamma - 1)*(c_gamma + 1)
+self  X  BMHV(4)= 1 - xi_A  NDR(4)= 1 - xi_A   BMHV-NDR Sigma_L (x Q^2) = (c_gamma - 1)*(c_gamma + 2)*(xi_A - 1)/3
+P_gamma = Q1**2*c_gamma**2*xi_A/6 + Q1**2*c_gamma**2/3 + Q1**2*c_gamma*xi_A/6 - Q1**2*c_gamma/6 - Q1**2*xi_A/3 - Q1**2/6 + Q1*Q2*(-c_gamma**2*xi_A/6 + c_gamma**2/6 - 2*c_gamma*xi_A/3 + 2*c_gamma/3 + 5*xi_A/6 + 7/6) + Q2**2*c_gamma**2*xi_A/6 + Q2**2*c_gamma**2/3 + Q2**2*c_gamma*xi_A/6 - Q2**2*c_gamma/6 - Q2**2*xi_A/3 - Q2**2/6
+P_gamma - worker formula = 0
+P_gamma at c=1: 2*Q1*Q2
+B_beta = -(4*a - c_gamma**2*tau - c_gamma**2*xi_A - c_gamma**2 - 4*c_gamma*xi_A + 4*c_gamma + 5*xi_A + 7)/6
+B_mu = (12*a - 3*c_gamma**2*tau + c_gamma**2*xi_A + 5*c_gamma**2 + 4*c_gamma*xi_A - 4*c_gamma - 5*xi_A + 5)/6
+B_beta - B_mu = -2*(4*a - c_gamma**2*tau + c_gamma**2 + 3)/3
+  check vs 4(X-2)/3 + 2/3 (c^2-1)(tau-1): 0
+R_DR = -8*a/3 + 2*c_gamma**2*tau/3 - 13*c_gamma**2/27 + 2*c_gamma/27 - xi_A*(-c_gamma**2 + 2*c_gamma - 1)/27 - 49/27
+R_DR - worker = 0
+R_DR(c=1) + (Dr_beta - Dr_mu) = 0
+R_DR(c=0) = -(72*a - xi_A + 49)/27
+  (tau,a)=(1,-3/4): R_DR(c=1)=4/9  -(Dr_b-Dr_mu)=4/9  R_DR(c=0,xi=1)=2/9  R_DR(c=0,xi=0)=5/27
+  (tau,a)=(0,-1): R_DR(c=1)=4/9  -(Dr_b-Dr_mu)=4/9  R_DR(c=0,xi=1)=8/9  R_DR(c=0,xi=0)=23/27
+  (tau,a)=(2,0): R_DR(c=1)=-8/9  -(Dr_b-Dr_mu)=-8/9  R_DR(c=0,xi=1)=-16/9  R_DR(c=0,xi=0)=-49/27
+  (tau,a)=(0,0): R_DR(c=1)=-20/9  -(Dr_b-Dr_mu)=-20/9  R_DR(c=0,xi=1)=-16/9  R_DR(c=0,xi=0)=-49/27
+  (tau,a)=(1,1): R_DR(c=1)=-38/9  -(Dr_b-Dr_mu)=-38/9  R_DR(c=0,xi=1)=-40/9  R_DR(c=0,xi=0)=-121/27
+  (tau,a)=(1/3,5/7): R_DR(c=1)=-82/21  -(Dr_b-Dr_mu)=-82/21  R_DR(c=0,xi=1)=-232/63  R_DR(c=0,xi=0)=-703/189

@@ -1,0 +1,6 @@
+V1N Z1F/Z2 one loop: -CA*(xi + 3)/(4*ep)
+V1N Z1F/Z2 two loops, C2^2 part: 0  C2 CA part: 0
+V1N implied Ztilde1 = 1 + -CA**2*a**2*xi*(ep*xi + 5*ep - 4*xi - 6)/(16*ep**2) - CA*a*xi/(2*ep)
+V2N Z1F/Z2 one loop: -CA*(xi + 3)/(4*ep)
+V2N Z1F/Z2 two loops, C2^2 part: 0  C2 CA part: 0
+V2N implied Ztilde1 = 1 + -CA**2*a**2*xi*(ep*xi + 5*ep - 4*xi - 6)/(16*ep**2) - CA*a*xi/(2*ep)

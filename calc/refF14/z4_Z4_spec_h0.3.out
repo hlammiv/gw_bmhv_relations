@@ -1,0 +1,3 @@
+z4 h=0.3 hT=0.22499999999999998 du=0.2 u=[-18.0,22.0]  reference khat=0: 48pi^2 (c1,c2,c3) per leg = (+1.00000004,1.2e-07,3.3e-07) res 4e-07; (+1.00000026,3.1e-07,9.6e-08) res 1e-06; (+0.99999990,1.3e-07,2.4e-07) res 7e-07; (+0.99999948,6.0e-07,1.8e-07) res 7e-07  [1s]
+RESULT Z4 h=0.3 spec leg 1 contracted, pol [None, 2, None, None]: |Delta|/|Delta4D| = 8.40e-08 (|k.A| 0.099, |khat.U| 0.036, |contact| 0.071)  [38s]
+RESULT Z4 h=0.3 spec leg 3 contracted, pol [0, None, None, None]: |Delta|/|Delta4D| = 3.06e-07 (|k.A| 0.193, |khat.U| 0.012, |contact| 0.188)  [39s]

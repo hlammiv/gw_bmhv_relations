@@ -1,0 +1,13 @@
+  one_after_e1                       x: 1/e^3 0, 1/e^2 0, 1/e 0, L 0, const 0 ;  y: poles [0, 0, 0], const 0
+  one_before_e1                      x: 1/e^3 0, 1/e^2 0, 1/e 0, L 0, const 0 ;  y: poles [0, 0, 0], const 0
+  one_after_e2                       x: 1/e^3 0, 1/e^2 0, 1/e 0, L 0, const 0 ;  y: poles [0, 0, 0], const 0
+  one_before_e2                      x: 1/e^3 0, 1/e^2 0, 1/e 0, L 0, const 0 ;  y: poles [0, 0, 0], const 0
+  one_after_A                        x: 1/e^3 0, 1/e^2 0, 1/e 0, L 0, const 0 ;  y: poles [0, 0, 0], const 0
+  one_before_A                       x: 1/e^3 0, 1/e^2 0, 1/e 0, L 0, const 0 ;  y: poles [0, 0, 0], const 0
+  one_after_B                        x: 1/e^3 0, 1/e^2 0, 1/e 0, L 0, const 0 ;  y: poles [0, 0, 0], const 0
+  one_before_B                       x: 1/e^3 0, 1/e^2 0, 1/e 0, L 0, const 0 ;  y: poles [0, 0, 0], const 0
+  one_after_e3                       x: 1/e^3 0, 1/e^2 0, 1/e -8, L 24, const -58 + 24*zeta(3) ;  y: poles [0, 0, 0], const -16
+  one_before_e3                      x: 1/e^3 0, 1/e^2 0, 1/e -8, L 24, const -58 + 24*zeta(3) ;  y: poles [0, 0, 0], const -16
+  bk4                                x: 1/e^3 0, 1/e^2 0, 1/e 0, L 0, const 0 ;  y: poles [0, 0, 0], const 0
+  bk4after                           x: 1/e^3 0, 1/e^2 0, 1/e 0, L 0, const 0 ;  y: poles [0, 0, 0], const 0
+  bk4before                          x: 1/e^3 0, 1/e^2 0, 1/e 0, L 0, const 0 ;  y: poles [0, 0, 0], const 0

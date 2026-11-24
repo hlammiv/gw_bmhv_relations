@@ -1,0 +1,7 @@
+(1) integrand identity  Lam - Y_R(-dSigma/dp) = Y_R^2 (Y_L - Y_R) [gbar qhat gbar^mu qhat gbar] D/q^4 P_R : max dev 3.0e-16  OK
+    Y_L = Y_R with 4-dim vertex (2411.02543 Sec. 6.1): Lam - Y_R(-dSigma/dp) = 4.8e-19 identically at the integrand level
+(2) n x 1/n:  F(0) = -1,  G(0) = -1/12;   Lam - Y_R(-dSigma/dp) -> (Y_L - Y_R) Y_R^2 * [-xi/6 - 5/6] gbar^mu P_R
+    = (Y_R - Y_L) Y_R^2 (5+xi)/6 gbar^mu P_R   OK   [Y_L=0: (5+xi)/6 Y_R^3;  Y_L=Y_R: 0;  matches 2411.02543 eq. Sfct_YLYR_1-Loop]
+    check at n=-0.3: int khat^2/(k^2 q^4) by proper time = -0.63542866, closed form F/2 = -0.63542866  OK
+
+ALL OK

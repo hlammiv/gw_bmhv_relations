@@ -1,0 +1,23 @@
+PASS F(khat->0) = 1  1.000000000
+PASS anomaly-free: sum Y^3 = 0  -2.3e-16
+
+(a) 4D divergence of the anomaly-free sum at fixed khat (units C_cov):
+   khat = 0.00:  sum Y^3 F_i = -3.330669e-16   (low-momentum form sum Y^3 e^(-khat^2/4w_i) = -2.220446e-16)
+PASS (a) khat -> 0: anomaly-free sum vanishes
+   khat = 0.30:  sum Y^3 F_i = +3.291840e-02   (low-momentum form sum Y^3 e^(-khat^2/4w_i) = +2.888126e-02)
+   khat = 0.70:  sum Y^3 F_i = +1.467221e-01   (low-momentum form sum Y^3 e^(-khat^2/4w_i) = +1.375328e-01)
+PASS (a) khat != 0: sum nonzero (compensated by transverse current)
+   khat = 1.20:  sum Y^3 F_i = +3.042580e-01   (low-momentum form sum Y^3 e^(-khat^2/4w_i) = +2.956657e-01)
+   khat = 2.00:  sum Y^3 F_i = +3.680069e-01   (low-momentum form sum Y^3 e^(-khat^2/4w_i) = +3.671300e-01)
+PASS (c) common w: sum vanishes at khat != 0  -2.2e-16
+
+(b) folded 4D divergence R(n) (units C_cov x tree):
+   n = 0.400:  anomaly-free R = +2.067396e-02 (R/n = +0.05168);  single species R = 0.981606 ((1-R)/n = 0.04599)
+   n = 0.200:  anomaly-free R = +9.515287e-03 (R/n = +0.04758);  single species R = 0.991820 ((1-R)/n = 0.04090)
+   n = 0.100:  anomaly-free R = +4.559238e-03 (R/n = +0.04559);  single species R = 0.996145 ((1-R)/n = 0.03855)
+   n = 0.050:  anomaly-free R = +2.231083e-03 (R/n = +0.04462);  single species R = 0.998129 ((1-R)/n = 0.03743)
+   n = 0.025:  anomaly-free R = +1.103551e-03 (R/n = +0.04414);  single species R = 0.999078 ((1-R)/n = 0.03688)
+PASS (b) anomaly-free: R(n)/n tends to a constant (R = O(n))
+PASS (b) single species: R(n) -> 1
+
+FAILURES: none

@@ -1,0 +1,101 @@
+g021435 s0   subgraphs 2 (overlapping pairs 0)  forest terms 3  kite inner parts 0  soft regions 0  H2 True  D1 ok
+             xi=1: x = (1/6)*ep^-2 + (-19/36)*ep^-1 + (133/216)*ep^0 ; y = 0
+g021435 s1   subgraphs 1 (overlapping pairs 0)  forest terms 2  kite inner parts 0  soft regions 0  H2 True  D1 ok
+             xi=1: x = (8/9)*ep^-1 + (37/54)*ep^0 ; y = 0
+g021435 s2   subgraphs 2 (overlapping pairs 0)  forest terms 4  kite inner parts 0  soft regions 0  H2 True  D1 ok
+             xi=1: x = (1/3)*ep^-2 + (-1/18)*ep^-1 + (-29/108)*ep^0 ; y = 0
+g021435 s3   subgraphs 1 (overlapping pairs 0)  forest terms 2  kite inner parts 0  soft regions 0  H2 True  D1 ok
+             xi=1: x = (8/9)*ep^-1 + (37/54)*ep^0 ; y = 0
+g021435 s4   subgraphs 2 (overlapping pairs 0)  forest terms 3  kite inner parts 0  soft regions 0  H2 True  D1 ok
+             xi=1: x = (1/6)*ep^-2 + (-19/36)*ep^-1 + (133/216)*ep^0 ; y = 0
+g021534 s0   subgraphs 2 (overlapping pairs 0)  forest terms 3  kite inner parts 0  soft regions 0  H2 True  D1 ok
+             xi=1: x = (-1/6)*ep^-2 + (19/144)*ep^-1 + (-737/1728)*ep^0 ; y = 0
+g021534 s1   subgraphs 1 (overlapping pairs 0)  forest terms 2  kite inner parts 0  soft regions 0  H2 True  D1 ok
+             xi=1: x = (-5/6)*ep^-1 + (-5/72)*ep^0 ; y = 0
+g021534 s2   subgraphs 2 (overlapping pairs 0)  forest terms 4  kite inner parts 0  soft regions 0  H2 True  D1 ok
+             xi=1: x = (-2/9)*ep^-2 + (-1/216)*ep^-1 + (743/2592)*ep^0 ; y = 0
+g021534 s3   subgraphs 1 (overlapping pairs 0)  forest terms 2  kite inner parts 0  soft regions 2  H2 True  D1 ok
+             xi=1: x = (-1/6)*ep^-2 + (13/36)*ep^-1 + (-(-108*L**2 + 972*L + 864*z3 - 1691)/216)*ep^0 ; y = (-(-6*L + 24*z3 - 17)/3)*ep^0
+g021534 s4   subgraphs 2 (overlapping pairs 0)  forest terms 4  kite inner parts 0  soft regions 0  H2 True  D1 ok
+             xi=1: x = (-2/9)*ep^-2 + (-1/216)*ep^-1 + (743/2592)*ep^0 ; y = 0
+g031425 s0   subgraphs 1 (overlapping pairs 0)  forest terms 2  kite inner parts 1  soft regions 0  H2 True  D1 ok
+             xi=1: x = (4/3)*ep^-1 + ((228*z3 - 199)/108)*ep^0 ; y = 0
+g031425 s1   subgraphs 0 (overlapping pairs 0)  forest terms 1  kite inner parts 1  soft regions 0  H2 True  D1 ok
+             xi=1: x = (-(132*z3 - 35)/54)*ep^0 ; y = 0
+g031425 s2   subgraphs 0 (overlapping pairs 0)  forest terms 1  kite inner parts 1  soft regions 0  H2 True  D1 ok
+             xi=1: x = (16*(6*z3 + 1)/9)*ep^0 ; y = 0
+g031425 s3   subgraphs 0 (overlapping pairs 0)  forest terms 1  kite inner parts 1  soft regions 0  H2 True  D1 ok
+             xi=1: x = (-(132*z3 - 35)/54)*ep^0 ; y = 0
+g031425 s4   subgraphs 1 (overlapping pairs 0)  forest terms 2  kite inner parts 1  soft regions 0  H2 True  D1 ok
+             xi=1: x = (4/3)*ep^-1 + ((228*z3 - 199)/108)*ep^0 ; y = 0
+g031524 s0   subgraphs 2 (overlapping pairs 0)  forest terms 3  kite inner parts 1  soft regions 0  H2 True  D1 ok
+             xi=1: x = (1/6)*ep^-2 + (-31/36)*ep^-1 + (-(51*z3 - 52)/27)*ep^0 ; y = 0
+g031524 s1   subgraphs 1 (overlapping pairs 0)  forest terms 2  kite inner parts 1  soft regions 0  H2 True  D1 ok
+             xi=1: x = (8/9)*ep^-1 + ((36*z3 - 37)/27)*ep^0 ; y = 0
+g031524 s2   subgraphs 0 (overlapping pairs 0)  forest terms 1  kite inner parts 1  soft regions 0  H2 True  D1 ok
+             xi=1: x = (-(204*z3 - 59)/54)*ep^0 ; y = 0
+g031524 s3   subgraphs 0 (overlapping pairs 0)  forest terms 1  kite inner parts 1  soft regions 0  H2 True  D1 ok
+             xi=1: x = (-(12*z3 - 181)/108)*ep^0 ; y = 0
+g031524 s4   subgraphs 2 (overlapping pairs 0)  forest terms 3  kite inner parts 1  soft regions 0  H2 True  D1 ok
+             xi=1: x = (1/6)*ep^-2 + (-19/36)*ep^-1 + (-(2*z3 + 1)/18)*ep^0 ; y = 0
+g041235 s0   subgraphs 2 (overlapping pairs 0)  forest terms 4  kite inner parts 0  soft regions 0  H2 True  D1 ok
+             xi=1: x = (-2/9)*ep^-2 + (-1/216)*ep^-1 + (743/2592)*ep^0 ; y = 0
+g041235 s1   subgraphs 1 (overlapping pairs 0)  forest terms 2  kite inner parts 0  soft regions 2  H2 True  D1 ok
+             xi=1: x = (-1/6)*ep^-2 + (13/36)*ep^-1 + (-(-108*L**2 + 972*L + 864*z3 - 1691)/216)*ep^0 ; y = (-(-6*L + 24*z3 - 17)/3)*ep^0
+g041235 s2   subgraphs 2 (overlapping pairs 0)  forest terms 4  kite inner parts 0  soft regions 0  H2 True  D1 ok
+             xi=1: x = (-2/9)*ep^-2 + (-1/216)*ep^-1 + (743/2592)*ep^0 ; y = 0
+g041235 s3   subgraphs 1 (overlapping pairs 0)  forest terms 2  kite inner parts 0  soft regions 0  H2 True  D1 ok
+             xi=1: x = (-5/6)*ep^-1 + (-5/72)*ep^0 ; y = 0
+g041235 s4   subgraphs 2 (overlapping pairs 0)  forest terms 3  kite inner parts 0  soft regions 0  H2 True  D1 ok
+             xi=1: x = (-1/6)*ep^-2 + (19/144)*ep^-1 + (-737/1728)*ep^0 ; y = 0
+g041325 s0   subgraphs 2 (overlapping pairs 0)  forest terms 3  kite inner parts 1  soft regions 0  H2 True  D1 ok
+             xi=1: x = (1/6)*ep^-2 + (-19/36)*ep^-1 + (-(2*z3 + 1)/18)*ep^0 ; y = 0
+g041325 s1   subgraphs 0 (overlapping pairs 0)  forest terms 1  kite inner parts 1  soft regions 0  H2 True  D1 ok
+             xi=1: x = (-(12*z3 - 181)/108)*ep^0 ; y = 0
+g041325 s2   subgraphs 0 (overlapping pairs 0)  forest terms 1  kite inner parts 1  soft regions 0  H2 True  D1 ok
+             xi=1: x = (-(204*z3 - 59)/54)*ep^0 ; y = 0
+g041325 s3   subgraphs 1 (overlapping pairs 0)  forest terms 2  kite inner parts 1  soft regions 0  H2 True  D1 ok
+             xi=1: x = (8/9)*ep^-1 + ((36*z3 - 37)/27)*ep^0 ; y = 0
+g041325 s4   subgraphs 2 (overlapping pairs 0)  forest terms 3  kite inner parts 1  soft regions 0  H2 True  D1 ok
+             xi=1: x = (1/6)*ep^-2 + (-31/36)*ep^-1 + (-(51*z3 - 52)/27)*ep^0 ; y = 0
+g041523 s0   subgraphs 2 (overlapping pairs 0)  forest terms 3  kite inner parts 0  soft regions 0  H2 True  D1 ok
+             xi=1: x = (-1/6)*ep^-2 + (1/9)*ep^-1 + (-59/432)*ep^0 ; y = 0
+g041523 s1   subgraphs 1 (overlapping pairs 0)  forest terms 2  kite inner parts 0  soft regions 0  H2 True  D1 ok
+             xi=1: x = (-5/9)*ep^-1 + (55/108)*ep^0 ; y = 0
+g041523 s2   subgraphs 0 (overlapping pairs 0)  forest terms 1  kite inner parts 0  soft regions 1  H2 True  D1 ok
+             xi=1: x = (-4/3)*ep^-1 + ((36*L + 72*z3 - 115)/9)*ep^0 ; y = (16*(3*z3 - 4)/3)*ep^0
+g041523 s3   subgraphs 1 (overlapping pairs 0)  forest terms 2  kite inner parts 0  soft regions 0  H2 True  D1 ok
+             xi=1: x = (-5/9)*ep^-1 + (55/108)*ep^0 ; y = 0
+g041523 s4   subgraphs 2 (overlapping pairs 0)  forest terms 3  kite inner parts 0  soft regions 0  H2 True  D1 ok
+             xi=1: x = (-1/6)*ep^-2 + (1/9)*ep^-1 + (-59/432)*ep^0 ; y = 0
+g051234 s0   subgraphs 2 (overlapping pairs 0)  forest terms 4  kite inner parts 0  soft regions 0  H2 True  D1 ok
+             xi=1: x = (1/6)*ep^-2 + (1/72)*ep^-1 + (-185/864)*ep^0 ; y = 0
+g051234 s1   subgraphs 1 (overlapping pairs 0)  forest terms 2  kite inner parts 0  soft regions 2  H2 True  D1 ok
+             xi=1: x = (1/6)*ep^-2 + (1/72)*ep^-1 + (-(432*L**2 - 3024*L + 5153)/864)*ep^0 ; y = (3 - 2*L)*ep^0
+g051234 s2   subgraphs 2 (overlapping pairs 0)  forest terms 4  kite inner parts 0  soft regions 0  H2 True  D1 ok
+             xi=1: x = (1/6)*ep^-2 + (1/72)*ep^-1 + (-185/864)*ep^0 ; y = 0
+g051234 s3   subgraphs 1 (overlapping pairs 0)  forest terms 2  kite inner parts 0  soft regions 2  H2 True  D1 ok
+             xi=1: x = (1/6)*ep^-2 + (1/72)*ep^-1 + (-(432*L**2 - 3024*L + 5153)/864)*ep^0 ; y = (3 - 2*L)*ep^0
+g051234 s4   subgraphs 2 (overlapping pairs 0)  forest terms 4  kite inner parts 0  soft regions 0  H2 True  D1 ok
+             xi=1: x = (1/6)*ep^-2 + (1/72)*ep^-1 + (-185/864)*ep^0 ; y = 0
+g051324 s0   subgraphs 3 (overlapping pairs 1)  forest terms 4  kite inner parts 1  soft regions 0  H2 True  D1 ok
+             xi=1: x = (-2/9)*ep^-2 + (7/27)*ep^-1 + (-2/81)*ep^0 ; y = 0
+g051324 s1   subgraphs 1 (overlapping pairs 0)  forest terms 2  kite inner parts 1  soft regions 2  H2 True  D1 ok
+             xi=1: x = (-1/3)*ep^-2 + ((9*L - 29)/18)*ep^-1 + ((-27*L**2 + 153*L + 27*z2 + 36*z3 - 358)/108)*ep^0 ; y = (1)*ep^-1 + (-(6*L - 11)/6)*ep^0
+g051324 s2   subgraphs 0 (overlapping pairs 0)  forest terms 1  kite inner parts 1  soft regions 1  H2 True  D1 ok
+             xi=1: x = (-8/9)*ep^-1 + ((144*L + 264*z3 - 677)/54)*ep^0 ; y = (16/3)*ep^0
+g051324 s3   subgraphs 1 (overlapping pairs 0)  forest terms 2  kite inner parts 1  soft regions 2  H2 True  D1 ok
+             xi=1: x = (-1/3)*ep^-2 + ((9*L - 29)/18)*ep^-1 + ((-27*L**2 + 153*L + 27*z2 + 36*z3 - 358)/108)*ep^0 ; y = (1)*ep^-1 + (-(6*L - 11)/6)*ep^0
+g051324 s4   subgraphs 3 (overlapping pairs 1)  forest terms 4  kite inner parts 1  soft regions 0  H2 True  D1 ok
+             xi=1: x = (-2/9)*ep^-2 + (7/27)*ep^-1 + (-2/81)*ep^0 ; y = 0
+g051423 s0   subgraphs 2 (overlapping pairs 0)  forest terms 3  kite inner parts 0  soft regions 0  H2 True  D1 ok
+             xi=1: x = (1/9)*ep^-2 + (-2/27)*ep^-1 + (59/648)*ep^0 ; y = 0
+g051423 s1   subgraphs 1 (overlapping pairs 0)  forest terms 2  kite inner parts 0  soft regions 2  H2 True  D1 ok
+             xi=1: x = (2/9)*ep^-2 + (-(72*L - 241)/216)*ep^-1 + (-(-432*L**2 + 2448*L + 432*z2 - 4069)/2592)*ep^0 ; y = (-2/3)*ep^-1 + ((6*L - 11)/9)*ep^0
+g051423 s2   subgraphs 0 (overlapping pairs 0)  forest terms 1  kite inner parts 0  soft regions 2  H2 True  D1 ok
+             xi=1: x = (1/6)*ep^-2 + (-(18*L - 89)/36)*ep^-1 + (-(-162*L**2 + 1602*L + 54*z2 - 3661)/216)*ep^0 ; y = (-1)*ep^-1 + ((18*L - 35)/6)*ep^0
+g051423 s3   subgraphs 1 (overlapping pairs 0)  forest terms 2  kite inner parts 0  soft regions 2  H2 True  D1 ok
+             xi=1: x = (2/9)*ep^-2 + (-(72*L - 241)/216)*ep^-1 + (-(-432*L**2 + 2448*L + 432*z2 - 4069)/2592)*ep^0 ; y = (-2/3)*ep^-1 + ((6*L - 11)/9)*ep^0
+g051423 s4   subgraphs 2 (overlapping pairs 0)  forest terms 3  kite inner parts 0  soft regions 0  H2 True  D1 ok
+             xi=1: x = (1/9)*ep^-2 + (-2/27)*ep^-1 + (59/648)*ep^0 ; y = 0
+groups with overlapping restricted subgraphs: 2; with a kite inner part: 20; with soft regions: 11 (of 50)

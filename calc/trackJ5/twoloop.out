@@ -1,0 +1,12 @@
+==== BMHV
+  genuine  : [0, -2*(xi - 7)/9, -(535*xi + 3456*z3 - 5485)/432]
+  c.t. ins.: [0, 2*(2*xi - 5)/9, (23*xi - 80)/27]
+  sum, poles: 1/ep^2 0 ; 1/ep 2*(xi + 2)/9
+  renormalized T^(2)/T4: -2*L - (61*xi + 1728*z3 - 2179)/216
+==== NDR
+  genuine  : [0, 1, -(48*z3 - 55)/6]
+  c.t. ins.: [0, 0, 0]
+  sum, poles: 1/ep^2 0 ; 1/ep 1
+  NDR two-loop photon pole (T_ct): -1
+  renormalized T^(2)/T4: -2*L - (48*z3 - 55)/6
+T_B - T_N (two loops, units a^2 T4): -(61*xi - 199)/216   [E5: (199 - 61 xi)/216]

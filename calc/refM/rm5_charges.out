@@ -1,0 +1,7 @@
+SM (Y=Q-T3, 15 Weyl fermions): TrY, TrY^2, TrY^3, TrY^5 = ['0', '10/3', '0', '-5/9']
+  with Y = 2(Q-T3): TrY^5 = -160/9 ; adding nu_R (Y=0) changes nothing; three generations: TrY^2 = 10
+{1,5,-7,-8,9}: TrY, TrY^3, TrY^5 = ['0', '0', '12600']
+identity a^3+b^3+c^3-(a+b+c)^3 = -3(a+b)(b+c)(c+a): True  => <=4 charges with TrY=TrY^3=0 are vector-like pairs (or zero)
+4 integer charges |y|<=12 with TrY=TrY^3=0, TrY^5!=0: 0
+5 integer charges |y|<=9: 2 solutions, e.g. [(-9, -5, -1, 7, 8), (-8, -7, 1, 5, 9)]
+only TrY^3=0: {3,4,5,-6}: TrY^3 = 0 , TrY^5 = -3384 , TrY = 6

@@ -1,0 +1,116 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,slashed,geometry,hyperref,booktabs,graphicx}
+\geometry{margin=1in}
+\newcommand{\sla}[1]{\slashed{#1}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\Y}{\mathcal{Y}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\K}{\mathbf{K}}
+\newcommand{\script}[1]{\texttt{calc/trackJ4e/#1}}
+\newcommand{\tagP}{\textbf{[P]}}
+\newcommand{\tagS}{\textbf{[S]}}
+\newcommand{\tagC}{\textbf{[C]}}
+\title{Track J4e: the three-loop $\Y^4\Tr\Y_R^2$ groups by a second route (crossed groups direct, nested and soft-region groups re-done)}
+\date{2026-11-22}
+\begin{document}
+\sloppy
+\maketitle
+
+\noindent Tags: \tagP\ proved in the text; \tagS\ computed by \texttt{calc/trackJ4e/} (\texttt{run\_all.sh}: one locked single-thread job of about 25 minutes, FORM 4.3.1 + Forcer, sympy, one wolframscript call of seconds); \tagC\ argued. Refereed: \texttt{derivation/trackB/referee\_report\_threeloop\_crossed.md}, referee code \texttt{calc/refJ4e/} (all twelve groups direct, a second rule implementation for R$_i$\,s2 and R$_o$\,s2, and the general-$\xi$ total recomputed; every claim confirmed, nothing refuted). Index entries: B9 (J4d update), B5, J4. Predecessor: \texttt{trackB\_threeloop\_weights.tex} (J4d) and its referee report, \texttt{trackB\_grouping\_rule.tex}. Conventions as in J4d: abelian right-handed model, BMHV, general $\xi$, Minkowski, $d=4-2\eps$, measure $e^{\eps\gamma_E}d^dk/(i\pi^{d/2})$ per loop, $L=\ln(-p^2)$, Ward violation $X^\mu=x\,\bar\gamma^\mu+y\,\bar p^\mu\bar{\sla p}/\bar p^2$ at zero current momentum. Lenore was not used: the whole computation is medium cost (Sec.~\ref{sec:cost}).
+
+\section{Summary}
+\begin{enumerate}
+\item \textbf{Crossed groups, direct} \tagS. The six crossed groups X$_l$\,s1, s2, s3 and X$_k$\,s1, s2, s3 of $x[\Y^4\Tr\Y_R^2]$, which J4d had only through the total, are evaluated directly in $d$ dimensions at $p\neq0$ (graph with $\Pi_R=b-\K b+F$ on the dressed photon, minus the forest counterterm graph for the vertex subgraph that avoids the site, nested or disjoint), FORM + Forcer. Each equals J4d's rule value identically in $\xi$, in $x$ and $y$; each is $L$-free and $y=0$, as the rule predicts (no leading soft region for crossed groups).
+\item \textbf{Single-code groups re-done} \tagS. R$_i$\,s1, s3 (nested forest $b\subset\Sigma_{\rm in}$), R$_i$\,s2 and R$_o$\,s2 (leading soft regions) are evaluated directly by the same independent pipeline: direct $=$ J4d rule identically in $\xi$, including the $L$, $L^2$ and $\zeta_2$ terms of the soft-region groups. The soft regions themselves are re-derived: hard factors in closed form (Mathematica, \script{hardfac.wl}), soft factors from Forcer; soft(R$_i$\,s2) and soft(R$_o$\,s2) equal J4d's, and
+\begin{gather*}
+\text{soft}(\mathrm R_o\,\mathrm s2)+T_1=0,\\ \text{soft}(\mathrm R_i\,\mathrm s2)+T_2=-\frac{\xi(5933\xi^2+9884\xi+192183)}{288000}\quad(y=0),
+\end{gather*}
+through $\eps^0$, both as in J4d. The rainbow groups R$_o$\,s1, s3 (already two codes) agree too. The referee's code (\texttt{calc/refJ4e/}) reproduces all of these, and also recomputes the hard factors $c_1,c_2$ of R$_i$\,s2 and R$_o$\,s2 by a separate rule implementation (no Forcer in the hard region): equal to J4d's, $\zeta_2$ terms included.
+\item \textbf{General-$\xi$ total by a second route} \tagS. Summing the twelve direct groups and the finite / no-site graphs $F_1$, $F_2$ (both segments), $T_1$, $T_2$, all evaluated directly here, gives an $L$-free total with $y=0$:
+\begin{align*}
+x[\Y^4\Tr\Y_R^2]={}&-\frac{\xi(7\xi^2+12\xi+341)}{2160\,\eps^2}-\frac{9397\xi^3+38902\xi^2+16231\xi+543870}{388800\,\eps}\\
+&+\frac{96029\xi^3-2395885\xi^2-4451809\xi-83968335}{81648000},
+\end{align*}
+identical to J4d's rule total at general $\xi$, and $-\frac1{6\eps^2}-\frac{169}{108\eps}-\frac{10}9$ (Paper~II) at $\xi=1$.
+\item \textbf{Validation of the new pipeline} \tagS. $x^{(1)}=\frac{5+\xi}6$; $x^{(2)}[\Y^2\Tr\Y_R^2]=\frac{3\xi^2+4\xi+153}{720\eps}+\frac{471\xi^2-92\xi+1221}{43200}$ (Paper~II, general $\xi$, no $L$); two-loop $x[\Y^4]=-\frac{\xi(3\xi+17)}{24\eps}-\frac{3\xi^2+519\xi+4558}{1440}$ (Paper~II) with all six groups direct, so the two-loop crossed groups Cr\,s1, s2, s3 (rule only in J4c/J4d) are now direct too and equal the rule.
+\item \textbf{A correction of wording in J4d} \tagS. ``soft${}+T_1=0$ to all orders in $\eps$'' is not right as stated: the hard factor of R$_o$\,s2 after the lemma is $H_{\rm eff}=i\,x^{(1)}\big(1-\frac{\zeta_2}2\eps^2+O(\eps^3)\big)$ while $c_f^{(1)}=\frac{5+\xi}6$ is the $\eps^0$ number, so soft${}+T_1=(H_{\rm eff}-ic_f)S_R=-\zeta_2\frac{(\xi+5)(24\xi^2-3\xi-1)}{2160}\,\eps+O(\eps^2)$, with $y=0$ also at $O(\eps)$: zero through $\eps^0$ (which is all that enters $x$), not to all orders. With $c_f$ kept as the full $\eps$-dependent $x^{(1)}$ it would be all orders.
+\end{enumerate}
+
+\section{What is independent of J4d}\label{sec:indep}
+New code in \script{}, nothing imported from \texttt{calc/trackJ4d}. Different from J4d are: the integrand generator (FORM strings written from the Feynman rules of \script{fpipe.py}, not J4d's diagram builder); the bubble (derived again in closed form, below, and inserted through Forcer's \texttt{ex}, not built from the loop); all loop integration (Forcer massless propagators at $d$-dimensional loop momenta with a four-dimensional external $Q$, versus J4d's one-loop-at-a-time Gamma-function engine); the bar projection (own moment table \script{barmom2.py}); the counterterm constants (computed here from the subgraphs); $x^{(1)}$, $x^{(2)}$, $c_f^{(1)}$, $c_f^{(2)}$ (computed here); the soft-region hard factors (Mathematica, closed form). What is shared, by design, is the definition of the objects: Feynman-rule conventions and normalisation of $x,y$, the group/forest assignment (in particular that $\K$ of a nested subgraph acts on the subgraph with $\Pi_R=b-\K b+F$ inserted, $F$ included), and Paper~II's finite-counterterm scheme ($c_f$ at zero momentum, truncation of $x^{(2)}$ at $\eps^0$ in $T_2$, $c_f^{(2)}=[x^{(2)}]_{\eps^0}$). The direct side has no region expansion, no hat-mode lemma and no weights; so direct${}={}$rule group by group is a test of the rule (weights $1,\frac12,\frac13$, mixed soft terms, normalisation $e^{\eps\gamma_E}/\Gamma(1-\eps)$, region list) against an integrand built and integrated by different code.
+
+\section{The pipeline}\label{sec:pipe}
+\paragraph{Integrand.} Vertex $i\bar\gamma^a$, fermion $-i\bar{\sla s}/D_s$ ($D_s=-s^2$), photon $i\bar g/D_K+i(1-\xi)\bar K\bar K/D_K^2$, $i$ per loop, current site on line $v$ (replacing its propagator) $-i\hat v^2\bar\gamma^\mu/(v^2)^2=i\bar\gamma^\mu/D_v+i\bar v^2\bar\gamma^\mu/D_v^2$, projections $P_1=\tr_4[\bar\gamma_\mu A^\mu]/(16i)=x+\frac y4$, $P_2=\tr_4[\bar{\sla p}p_\mu A^\mu]/(4i\bar p^2)=x+y$. Bubble (closed right-handed loop $-\frac12\tr_4$, loop factor $i$), derived with one Feynman parameter \tagP:
+\[
+i\Pi_b^{ab}(K)=-2i\,N(\eps)(-K^2)^{-\eps}\Big[2(\bar g\bar K^2-\bar K\bar K)+\bar g\,\frac{\eps\bar K^2+\hat K^2}{1-\eps}\Big],\]\[ N=\frac{e^{\eps\gamma_E}\Gamma(\eps)\Gamma(2-\eps)^2}{\Gamma(4-2\eps)}=G(1,1)\frac{1-\eps}{2(3-2\eps)},
+\]
+the referee's J4d form; its pole gives $-\K[i\Pi]=\frac{2i}{3\eps}(\bar K^2\bar g-\bar K\bar K)+\frac{i}{3\eps}\hat K^2\bar g$ and the restoring term $\frac i3\bar K^2\bar g$ (Paper~I ratios). With Forcer's insertion $\mathtt{ex}(K)=\eps\,G(1,1)(K_E^2)^{-\eps}$ (checked on one-loop integrals, \texttt{fw/cal.frm}) the bubble is a rational function of $\eps$ times \texttt{ex}. A $\Pi_R$-dressed photon is split into its $b$ part ($n+1$ loops) and counterterm part ($n$ loops), run separately, because the two scale with different powers of $-p^2$.
+\paragraph{Euclidean form.} $k^0=ik^4$ for all momenta, every Minkowski dot product $a\cdot b\to-(a\cdot b)_E$, $p_E=Q$, $Q^2=1$; $L$ is restored from the homogeneity $(-p^2)^{-n\eps}$ of an $n$-loop piece ($n$ counts the \texttt{ex}). Bar dot products: $k=X_kQ+t_k$, $\bar k\cdot\bar l=X_kX_l+\bar t_k\cdot\bar t_l$, and the moments of $\bar t$ over the $(d-1)$-dimensional transverse space, $E[\prod\bar t_a\cdot\bar t_b]=\sum_{\rm matchings}c\,\prod T$, with $c$ from the rank-3 projector equations (\script{barmom2.py}; checked: rank $N$ gives $\prod T$, and the bar table equals $\prod(T-\hat t\cdot\hat t)$ averaged with the rank-$(N-3)$ hat table, degree $\le4$, all monomials; used to degree 6, a FORM check stops the run if a higher moment appears). Forcer expansion depth is chosen so that every piece is exact through the order its coefficient needs ($\eps^2$ for pieces multiplied by counterterm poles).
+\paragraph{Groups.} A group (graph, site) direct is the graph with $\Pi_R$ minus $\kappa\times$(reduced graph), where $\kappa$ is the MS pole of the one fermion subgraph that avoids the site ($\Sigma_{\rm in}$ for rainbow s1, s3; the vertex subgraph across the current-type vertex for crossed s1, s3; none for s2). Nested if the subgraph contains the dressed photon (R$_i$\,s1, s3; X$_l$\,s1, X$_k$\,s3), disjoint otherwise (R$_o$\,s1, s3; X$_l$\,s3, X$_k$\,s1), exactly J4d's table. The subgraph poles are momentum independent (degree $\le1$ polynomials; only $\bar{\sla s}$ resp.\ $\bar\gamma^a$ can occur with four-dimensional numerators) and are computed at four-dimensional external momentum, the vertex at zero photon momentum (IR finite: the doubled line carries a numerator $O((Q-l)^2)$):
+\[
+\K\Sigma_1=\frac{i\xi}{\eps}\bar{\sla s},\quad \K\Sigma_2=\frac{i(93\xi^2-16\xi-157)}{720\eps}\bar{\sla s},\quad \K V_1=\frac{i\xi}{\eps}\bar\gamma^a,\quad \K V_2=\frac{i(24\xi^2-3\xi-1)}{180\eps}\bar\gamma^a
+\]
+(\script{cal.out}) \tagS. Checks: the poles are $L$-free after the inner counterterms (subdivergences cancel), the coefficient of $\bar p^a\bar{\sla p}/\bar p^2$ in the vertex has no pole, $\K\Sigma_1=\K V_1$ (one-loop Ward identity $Z_1=Z_2$), and $\K V_2$, $\K\Sigma_2$ reproduce the two-loop $\Y^2\Tr\Y^2$ vertex and kinetic counterterms used in J5 ($c_v=-\frac{24\xi^2-3\xi-1}{180\eps}$, $c_v+\frac{3\xi^2+4\xi+153}{720\eps}=-\frac{93\xi^2-16\xi-157}{720\eps}$).
+
+\section{Results}\label{sec:res}
+\paragraph{Two loops} \tagS\ (\script{two.out}). Rb\,s1 $=$ Rb\,s3 $=\frac{\xi(3\xi+13)}{48\eps}+\frac{69\xi^2-3\xi-226}{2880}$; Rb\,s2 $=\frac{\xi(\xi+5)}{12\eps}-\frac{60L\xi^2+300L\xi-153\xi^2-769\xi-308}{360}$, $y=-\frac{\xi(\xi+5)}3$; Cr\,s1 $=$ Cr\,s3 $=-\frac{\xi(\xi+5)}{12\eps}+\frac{23\xi^2+834\xi-617}{2880}$; Cr\,s2 $=-\frac{69\xi^2+462\xi+749}{480}$; all identical to J4d's rule values. Total with $c_fF_{\rm def}$, $c_fF_{\rm mis}$: Paper~II, difference $0$, $y=0$.
+
+\paragraph{Three loops, group by group} \tagS\ (\script{three.out}, \script{sum.out}; units $a^3\Y^4\Tr\Y_R^2$). Direct values at general $\xi$ (mirror pairs equal):
+\begin{center}\small
+\resizebox{\textwidth}{!}{\begin{tabular}{lll}\toprule
+group & direct $x$ (here) & status\\\midrule
+X$_l$\,s1 $=$ X$_k$\,s3 (nested) & $-\frac{1985\xi^3+9578\xi^2-7156\xi+5043}{272160\eps}+\frac{124367\xi^3+1720424\xi^2-2501974\xi-996567}{114307200}$ & $=$ rule, two direct codes\\
+X$_l$\,s3 $=$ X$_k$\,s1 (disjoint) & $-\frac{\xi(3\xi^2+4\xi+153)}{1080\eps^2}-\frac{3742\xi^3-544\xi^2+5997\xi+20205}{453600\eps}+\frac{793672\xi^3+2405696\xi^2+34850327\xi-4876695}{190512000}$ & $=$ rule, two direct codes\\
+X$_l$\,s2 $=$ X$_k$\,s2 & $-\frac{26\xi^3+83\xi^2+4607\xi+15024}{45360\eps}-\frac{228514\xi^3+753637\xi^2+2679793\xi+5731356}{19051200}$ & $=$ rule, two direct codes\\
+R$_i$\,s1 $=$ R$_i$\,s3 (nested) & $\frac{947\xi^3+3865\xi^2-6119\xi-22213}{181440\eps}+\frac{321505\xi^3+967751\xi^2+2651879\xi+5702065}{152409600}$ & $=$ rule, third code\\
+R$_i$\,s2 (soft) & Eq.~\eqref{eq:ris2} ($L$, $L^2$, $\zeta_2$) & $=$ rule, third code\\
+R$_o$\,s1 $=$ R$_o$\,s3 (disjoint) & $\frac{\xi(\xi^2+\xi+53)}{540\eps^2}+\frac{1789\xi^3+254\xi^2+13312\xi-3280}{226800\eps}-\frac{89899\xi^3+616664\xi^2+10574642\xi+1513920}{95256000}$ & $=$ rule, fourth code\\
+R$_o$\,s2 (soft) & $\frac{369\xi^3+1721\xi^2+2647\xi-2847}{45360\eps}+\frac{3175200L\xi+15876000L+741\xi^3-821111\xi^2-5489697\xi-35959783}{19051200}$, $y=\frac{\xi+5}3$ & $=$ rule, third code\\\bottomrule
+\end{tabular}}
+\end{center}
+R$_i$\,s2 direct (\script{sum.out}; identical in \texttt{calc/refJ4e/compare.out}, and equal to the referee's own rule evaluation in \texttt{calc/refJ4e/rule.out}):
+\begin{align}
+x={}&\frac{\xi(3\xi^2+4\xi+153)}{1080\,\eps^2}-\frac{1890L\xi^3+2520L\xi^2+96390L\xi-6987\xi^3-7081\xi^2-222337\xi-97495}{453600\,\eps}\nonumber\\
+&+\frac{1}{190512000}\Big[(396900\xi^3+529200\xi^2+20241900\xi)(L^2-\zeta_2)\nonumber\\
+&\qquad-(3532410\xi^3+2460780\xi^2+80839710\xi+47231100)L\nonumber\\
+&\qquad+8799683\xi^3+10702379\xi^2+172076833\xi+62559605\Big],\label{eq:ris2}\\
+y={}&-\frac{\xi(3\xi^2+4\xi+153)}{360\,\eps}+\frac{\xi(180L\xi^2+240L\xi+9180L-831\xi^2-388\xi-19581)}{21600}.\nonumber
+\end{align}
+Every group is a polynomial of degree $\le3$ in $\xi$ (from the graph structure, as noted by the referee, and explicitly in the symbolic results of both codes), so J4d's interpolation from the four nodes $\xi=0,1,2,3$ is exact; the symbolic values here and in \texttt{calc/refJ4e/} agree with it identically.
+Direct $-$ rule (J4d) $=0$ in $x$ and $y$ for all twelve, identically in $\xi$. All six crossed groups have $y=0$ and no $L$; the rule predicts this (no leading soft region, J4d Sec.~3, power counting $w=3$), so the direct $L$-independence of the crossed groups is a direct check of that part of the region list. The mirror equalities come out of the computation (reversal symmetry), not input.
+
+\paragraph{Finite and no-site graphs} \tagS\ (\script{extras.out}): $F_1$ (each segment) $=-\frac{(\xi+5)(\xi^2+\xi+53)}{2160\eps}-\frac{(\xi+5)(227\xi^2+17\xi+1731)}{129600}$; $F_2$ (each) $=-\frac{(3\xi+13)(471\xi^2-92\xi+1221)}{1036800}$; $T_1$, $T_2$ as in J4d's output (identical). Here $c_f^{(1)}$ and $x^{(2)}$ are this pipeline's own.
+
+\paragraph{Total} \tagS: Summary item 3; $L$ cancels between R$_i$\,s2, R$_o$\,s2, $T_1$, $T_2$; $y=0$.
+
+\section{The soft regions by a second route}\label{sec:soft}
+Leading soft region of a rainbow group with the site on the inner line: outer fermions and outer photon soft. It factorises into the hard vertex at zero soft momenta, $H^\mu=h(s)\bar\gamma^\mu$, times the soft graph $S$ with a unit current vertex at $p$. With the hat-mode lemma the region contributes $H_{\rm eff}S$, $H_{\rm eff}=\frac{e^{\eps\gamma_E}}{\Gamma(1-\eps)}(-h_0-\frac12h_1)$ for $h=h_0+h_1s^{-\eps}$ (weights $1$, $\frac12$).
+\paragraph{Hard factors} (\script{hardfac.wl}, closed form) \tagS. $h=\int\frac{d^4\bar q}{i\pi^2}\frac{sW}{D^2}$, $D=s-\bar q^2$, $W=-2A-\frac12\bar q^2B$ for the photon $A\bar g+B\bar q\bar q$ (bare, or $D\,i\Pi_R\,D$ with $(\bar K\bar K)\cdot(\bar g\bar K^2-\bar K\bar K)=0$), using $\bar\gamma_b\bar\gamma^\mu\bar\gamma^b=-2\bar\gamma^\mu$ and the four-dimensional angular average $\bar{\sla q}\bar\gamma^\mu\bar{\sla q}\to-\frac12\bar q^2\bar\gamma^\mu$; radial integrals are Beta functions. Bare inner photon: $h_0=-\frac i6(5+\xi)$, $h_1=0$, $H_{\rm eff}/i=\frac{5+\xi}6(1-\frac{\zeta_2}2\eps^2+\dots)$. Dressed:
+\[
+H_{\rm eff}=i\Big[\frac{3\xi^2+4\xi+153}{720\eps}+\frac{471\xi^2-92\xi+1221}{43200}\Big]-\frac{i(5933\xi^2+9884\xi+192183)}{288000}\eps+O(\eps^2),
+\]
+so $[H_{\rm eff}]_{\le0}=i\,x^{(2)}$ exactly (Paper~II, and this pipeline's direct $x^{(2)}$) and $H_1=[H_{\rm eff}]_{\eps^1}=-\frac{i(5933\xi^2+9884\xi+192183)}{288000}$ ($-\frac{13}{18}i$ at $\xi=1$), J4d's number.
+\paragraph{Soft factors} (Forcer, \script{softcheck.out}). Bare: $x_S=-\frac{i\xi}\eps+\frac{i(6L\xi-11\xi-7)}6+O(\eps)$, $y_S=2i\xi+O(\eps)$; dressed: $x_{S_R}=-\frac{i(24\xi^2-3\xi-1)}{180\eps}+\dots$, $y_{S_R}=-2i$.
+\paragraph{Results} \tagS. soft(R$_i$\,s2) and soft(R$_o$\,s2) equal J4d's soft-region contributions identically (in $x$ and $y$, with $L$, $L^2$, $\zeta_2$). Since $T_2=-ix^{(2)}S$ and $T_1=-ic_f^{(1)}S_R$:
+soft${}+T_2=(H_{\rm eff}-ix^{(2)})S=H_1[x_S]_{\eps^{-1}}\,\eps^0+O(\eps)=-\frac{\xi(5933\xi^2+9884\xi+192183)}{288000}$, $y$: $0$; soft${}+T_1=(H_{\rm eff}^{\rm bare}-ic_f)S_R=0$ at $\eps^0$, $-\zeta_2\frac{(\xi+5)(24\xi^2-3\xi-1)}{2160}\eps$ at $\eps^1$ (Summary item 5). The mechanism statement of J4d (remainder $=[H_{\rm eff}]_{\eps^1}[S]_{\eps^{-1}}$, local, vanishing at $\xi=0$) is therefore confirmed by a second code at general $\xi$, not only by interpolation from four $\xi$ values. Finally direct(Forcer)${}={}$J4d's rule for these two groups and soft(here)${}={}$soft(J4d) together imply that J4d's hard-region parts of R$_i$\,s2 and R$_o$\,s2 are also right; I did not recompute the hard regions separately; the referee did (\texttt{calc/refJ4e/rrule.py}, \texttt{rule.out}), with $c_1,c_2$ equal to J4d's exactly.
+
+\section{Cost}\label{sec:cost}
+Per three-loop group: two Forcer runs (bubble part, three loops counting \texttt{ex}; counterterm part, two loops) of about 30--60\,s each with symbolic $\xi$, plus seconds for the reduced graph. Whole \texttt{run\_all.sh}: about 25 minutes on one core, memory below the 2\,GB \texttt{ulimit} (FORM WorkSpace 100M; 200M fails the \texttt{ulimit} at Forcer's topology loading, MaxTermSize above 300K fails the sort-buffer allocation). The earlier unfinished attempt (\texttt{calc/trackJ4d/prev\_unfinished\_2026-11-21}) failed on a 10\,MB WorkSpace; 100M suffices here. Nothing was sent to lenore. The same pipeline would extend to $\Y^6$ direct (two-loop inner parts without \texttt{ex}; three explicit loops need a three-vector moment table) at similar cost per graph.
+
+\section{Status and weak points}
+\begin{center}\small
+\begin{tabular}{p{0.6\textwidth}p{0.32\textwidth}}\toprule
+statement & status\\\midrule
+crossed $\Y^4\Tr\Y^2$ groups: direct $=$ rule, each, general $\xi$, $L$-free, $y=0$ & \tagS, refereed (direct: J4e and refJ4e; rule: J4d only)\\
+R$_i$\,s1, s3, R$_i$\,s2, R$_o$\,s2: direct $=$ rule & \tagS, refereed, three codes (J4d, J4e, refJ4e)\\
+R$_o$\,s1, s3: direct $=$ rule & \tagS, refereed, four codes (J4d, refJ4d, J4e, refJ4e)\\
+hard $c_1,c_2$ of R$_i$\,s2, R$_o$\,s2 & \tagS, refereed, two rule codes (J4d, refJ4e)\\
+soft(R$_i$\,s2), soft(R$_o$\,s2) $=$ J4d; soft${}+T_1=0$ (through $\eps^0$; $-\zeta_2(\xi+5)(24\xi^2-3\xi-1)\eps/2160$, $y=0$, at $O(\eps)$); soft${}+T_2=-\xi(5933\xi^2+9884\xi+192183)/288000$ & \tagS, refereed, two codes (hard factors Mathematica here, Davydychev/Beta in refJ4e; soft factors Forcer)\\
+general-$\xi$ $x[\Y^4\Tr\Y_R^2]$ & \tagS, refereed, three routes (rule J4d; all-direct J4e; all-direct refJ4e); $\xi=1$ Paper~II\\
+two-loop $x[\Y^4]$ all groups direct, $x^{(2)}[\Y^2\Tr\Y^2]$ general $\xi$ & \tagS, refereed, $=$ Paper~II\\
+region completeness & \tagC\ (now tested group by group for all twelve groups of this class)\\\bottomrule
+\end{tabular}
+\end{center}
+Weak points. (1) Shared definitions (Sec.~\ref{sec:indep}): conventions, the forest assignment with $F$ inside nested $\K$'s, and the finite-counterterm scheme; an error common to both in these definitions would cancel in direct${}={}$rule, but not in the comparison with Paper~II, which holds at $\xi=1$ for the total and at general $\xi$ for $x^{(2)}[\Y^2\Tr\Y^2]$ and $x[\Y^4]$. At $\xi\neq1$ the three-loop total has no external value; it now has two internal routes. (2) The rule side of the crossed and nested groups is still J4d's code only (read here from \texttt{t3\_y4t2.out} as data): their hard-region $c_j$ were not recomputed by a second rule code. For R$_i$\,s2 and R$_o$\,s2 the referee recomputed the hard $c_1,c_2$ by a separate rule implementation (equal to J4d's), and both soft factorisations have two codes. Agreement with an independent direct evaluation tests them, but a second rule implementation would locate an error if one appeared. (3) The subgraph poles are taken at four-dimensional external momentum and, for the vertex, at zero photon momentum; this relies on their being momentum-independent polynomials (argued above, \tagP\ given the numerator structure); the checks ($L$-free poles, no pole in the second vertex structure, $Z_1=Z_2$ at one loop, agreement with the J5 two-loop counterterms) and the final direct${}={}$rule agreement support it. (4) The bar-moment table was checked by two identities to degree 4 and is used to degree 6 (degrees 5, 6 rest on the same code, and on the end results). (5) Overlapping inner subgraphs still untested (first in $\Y^6$). (6) Forcer with the \texttt{ex} insertion and the closed-form bubble are common to both direct codes (J4e, refJ4e); they are checked externally only through $x^{(2)}=$ Paper~II at general $\xi$ and the $\xi=1$ total. A three-loop direct value with the bubble as an explicit loop is still missing.
+\end{document}

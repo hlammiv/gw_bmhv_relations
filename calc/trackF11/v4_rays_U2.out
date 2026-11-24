@@ -1,0 +1,22 @@
+
+adjacent (1,2):
+  khat = 0: |A^00| = 2.4488e-04; d = 2, 3 embeddings vs d = 1: 1.7e-16  [5s]
+PASS adjacent (1,2): khat = 0 value independent of the number of directions  1.7e-16
+  best local eps k k fit leaves relative residual 0.59
+PASS adjacent (1,2): khat = 0 value is not a local eps k k polynomial
+  s = 0.03 : |A^aa - A^00(khat=0)|/|A| = 2.5e-03,  |A^{a!=b}|/|A| = 1.7e-03  [9s]
+  s = 0.01 : |A^aa - A^00(khat=0)|/|A| = 3.5e-04,  |A^{a!=b}|/|A| = 2.4e-04  [10s]
+  s = 0.003: |A^aa - A^00(khat=0)|/|A| = 3.8e-05,  |A^{a!=b}|/|A| = 2.7e-05  [10s]
+PASS adjacent (1,2): ray limit = khat = 0 value, proportional to delta^ab (deviations fall ~ s^2)  dev 2.5e-03 -> 3.8e-05, off-diagonal 1.7e-03 -> 2.7e-05
+
+opposite (1,3):
+  khat = 0: |A^00| = 1.1158e-04; d = 2, 3 embeddings vs d = 1: 0.0e+00  [5s]
+PASS opposite (1,3): khat = 0 value independent of the number of directions  0.0e+00
+  best local eps k k fit leaves relative residual 0.43
+PASS opposite (1,3): khat = 0 value is not a local eps k k polynomial
+  s = 0.03 : |A^aa - A^00(khat=0)|/|A| = 3.2e-04,  |A^{a!=b}|/|A| = 1.8e-06  [11s]
+  s = 0.01 : |A^aa - A^00(khat=0)|/|A| = 3.6e-05,  |A^{a!=b}|/|A| = 2.0e-07  [11s]
+  s = 0.003: |A^aa - A^00(khat=0)|/|A| = 3.2e-06,  |A^{a!=b}|/|A| = 1.8e-08  [11s]
+PASS opposite (1,3): ray limit = khat = 0 value, proportional to delta^ab (deviations fall ~ s^2)  dev 3.2e-04 -> 3.2e-06, off-diagonal 1.8e-06 -> 1.8e-08
+
+FAILURES: none

@@ -1,0 +1,7 @@
+=== sensitivity of the hatted poles to the finite transverse S2 GG counterterm (BM 5/6 -> 0)
+  rho-hat G-hat c poles, BM   : -xi*(xi - 1)/144 /ep^2 + xi*(79*xi + 17)/1728 /ep
+  rho-hat G-hat c poles, T=0  : -xi*(xi - 1)/144 /ep^2 + xi*(79*xi + 17)/1728 /ep
+  shift of single pole (BM - T0): 0  ; local: True
+  M_hh poles, BM  : -(6*xi**2 - 13*xi - 56)/144 /ep^2 + (186*xi**2 + 221*xi - 1448)/1728 /ep
+  M_hh poles, T=0 : -(6*xi**2 - 13*xi - 56)/144 /ep^2 + (186*xi**2 + 221*xi - 8)/1728 /ep
+  shift of single pole (BM - T0): -5/6  ; local: True

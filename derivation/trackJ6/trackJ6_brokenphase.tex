@@ -1,0 +1,145 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,slashed,geometry,hyperref,booktabs}
+\geometry{margin=1in}
+\newcommand{\gf}{\gamma_5}
+\newcommand{\gb}{\bar\gamma}
+\newcommand{\gh}{\hat\gamma}
+\newcommand{\Th}{\hat T}
+\newcommand{\sla}[1]{\slashed{#1}}
+\newcommand{\script}[1]{\texttt{calc/trackJ6b/#1}}
+\newtheorem{prop}{Proposition}
+\title{Track J6b: the broken-phase Standard-Model side of the $\beta$-decay matching in BMHV}
+\date{\today}
+\sloppy
+\begin{document}
+\maketitle
+
+Claim tags: [P] proved, [S] computed, [C] conjectured or argued.
+
+\section{Question}
+Entry E18 of the index gives the LEFT side of the semileptonic matching, $\Delta r=r^{\rm HV}(\tau)-r^{\rm NDR}(a)$, and two candidate HV constants, $B^{\rm HV}_A=\frac\tau{24}-\frac{19}{18}$ and $B^{\rm HV}_B=\frac\tau{24}-\frac76$. Both rest on an argued statement (note \texttt{trackJ6\_electroweak.tex}, Sec.~5.1): after the one-loop BMHV symmetry-restoring counterterms of E16/E17, the SM side of the matching (W exchange with one-loop vertex, self-energy and box corrections at $q^2\ll M_W^2$) is scheme independent up to a symmetric renormalization that cancels in the ratio to muon decay. Here this statement is tested by computation at $O(\alpha_s)$ and $O(\alpha)$, in the broken phase, for the schemes S0--S3 of the first note and a generic $(c_s,c_\gamma,c_Z)$, in background-field and in conventional $R_\xi$ gauge. The comparison with KSW (2611.00141) gives the origin of the $\frac{5+\xi}6g^2\frac{C_A}2$ difference of E16.
+
+\section{What enters the SM side}\label{sec:what}
+External states: $u,d,\nu_e,e$ (and $\nu_\mu,\mu$ for the normalization), massless, at $q^2\to0$. Only $V_{ud}$ multiplies the tree amplitude and drops out of every statement below.
+\begin{enumerate}
+\item \emph{Goldstone and Higgs lines.} Their couplings to first-generation fermions are Yukawa couplings, $m_f/v$. Every one-loop diagram with a $G^\pm$, $G^0$ or $h$ line touching the external fermion line, including the $W^\pm G^\mp\gamma$ and $W^\pm G^\mp Z$ triangles, is $O(m_f^2/M_W^2)$ (or chirality flipping and $O(m_f/M_W)$) and is dropped. The same holds for Higgs tadpoles in the fermion self-energy and for the Yukawa-sector finite counterterms (KSW's $S_{\rm fct,Yukawa}$). No top quark appears inside the $W\bar ud$ vertex at one loop. [P, power counting]
+\item \emph{Fermion-line diagrams that remain.} Self-energies with $g,\gamma,Z,W$; the abelian vertex with $g,\gamma,Z$ (a $W$ cannot be exchanged across a charged-current vertex); the non-abelian triangles $W\gamma$ and $WZ$ through the three-gauge vertex. Ghosts do not enter at this order.
+\item \emph{Boxes} ($\gamma W$, $ZW$). They are ultraviolet finite. With a common infrared regulator (a photon mass, or the masses of the LEFT calculation) the BMHV and NDR integrands differ by evanescent terms that multiply finite integrals, so BMHV$-$NDR vanishes for $D\to4$. The infrared region is the same in the SM and in the LEFT and cancels in the matching for any consistent regulator. No four-fermion counterterm exists at dimension four. [P]
+\item \emph{$W$ two-point function and coupling renormalization.} The $W$ propagator at $q^2\approx0$, $\Pi_{WW}(0)$ with its BMHV counterterm (CFV's $\frac23\frac{g^2}{16\pi^2}D_\mu W^-_\nu D^\mu W^{+\nu}$ is $O(q^2)$ and drops), and the finite renormalization of $g$ are common to $\beta$ and $\mu$ decay and cancel in $C_\beta$, which is normalized to $G_F$ from the muon lifetime.
+\end{enumerate}
+So the scheme dependence of the SM side in the ratio is the difference between the BMHV$-$NDR shifts of the quark and the lepton charged-current vertex, each taken on shell at zero momentum transfer, wave functions included.
+
+\section{Locality and mass independence}\label{sec:mass}
+For a one-loop, logarithmically divergent fermion-line diagram with massless external fermions, the BMHV and NDR numerators differ by terms carrying $\hat k^2$ or an explicit $D-4$ from contractions in the evanescent subspace. After the angular average each such term is $(D-4)\times$ an integral whose pole residue is fixed by the leading ultraviolet behaviour, hence by the massless propagators. Masses and the $R_\xi$ longitudinal denominators $k^2-\xi M^2$ change only ultraviolet-convergent pieces, which give $O(D-4)$. So BMHV$-$NDR is a mass-independent constant (vertex) or a constant times $\sla p$ (self-energy) and equals its value in the symmetric phase with any common infrared mass [P, standard].
+
+Explicitly [P]: after the bar/hat split every term of the numerator difference is a tensor $k^{\mu_1}\cdots k^{\mu_{2n}}$ over $(k^2)^a(k^2-M^2)^b$ (or $(k^2-\xi M^2)$ factors after partial fractions) with $a+b=n+2$ for the logarithmically divergent terms. The tensor integral is the sum over pairings of the metrics times
+\[
+\frac{i}{16\pi^2}\,\frac{(D/2)_{n-a}}{(D/2)_n\,2^n\,\Gamma(b)}\,\Gamma(\epsilon)\,(M^2)^{-\epsilon}+\ldots,
+\]
+whose value at $D=4$, $\frac{(2)_{n-a}}{(2)_n 2^n (b-1)!}=\frac{1}{2^n(n+1)!}$, is the same for every split $a+b=n+2$ with $b\ge1$ and equals the UV residue of the massless integral with any infrared regulator. The difference of the BMHV and NDR numerators is $O(D-4)$ after the pairings (hat-hat pairings give $\hat n(\hat n+2)\cdots$ with $\hat n=D-4$, explicit $D-4$ from contractions), so only the $D=4$ value of the prefactor times the residue $1/\epsilon$ survives; its $D$ dependence, the $\log M^2$ terms and every UV-convergent term ($a+b>n+2$) are multiplied by $O(\epsilon)$ and drop. Infrared: at $q=0$ with massless on-shell fermions and massive bosons the vertex and the self-energy slope are infrared finite (the self-energy is analytic at $p^2=0$). This argument is also the referee's (\texttt{calc/refJ6b}, report Sec.~1).
+
+Check [S] (\script{c3\_massive.frm}, \script{c4\_massive.py}): all eight building blocks below were recomputed with massless fermions, no infrared regulator, and massive bosons with the full $R_\xi$ propagator $-i[g-(1-\xi)kk/(k^2-\xi M^2)]/(k^2-M^2)$; the triangle has two independent masses and gauge parameters. Exact $D$-dimensional integration (partial fractions in $k^2$, scaleless pieces dropped, infrared convergence asserted term by term) at three parameter points, including $\xi=1$, gives BMHV$-$NDR equal to the common-IR-mass blocks, with no pole and no logarithm. The NDR pieces carry the expected logarithms of the masses and the expected poles.
+
+\section{Building blocks [S]}\label{sec:blocks}
+\script{c1\_vertex.frm}, same realization $\gh^\mu=\gf\otimes\hat\Gamma^\mu$ and the same normalization as \texttt{calc/trackJ6/b1\_direct.frm}. Fermion--boson vertex for boson $b$: $\gb^\mu(T_L^bP_L+T_R^bP_R)+\gh^\mu\Th^b$. Units $1/16\pi^2$. Words are read along the line (outgoing on the left).
+\begin{itemize}
+\item Self-energy slope $dS_X$ and abelian vertex $dV_X$: identical to \texttt{b1\_direct.out} (regenerated, with a gauge parameter $\xi_b$ per boson).
+\item Triangle, fermion line $\ldots$vertex $c$, $S(k)$, vertex $b\ldots$, bosons $b,c$ meeting the external $W^a$ at the three-gauge vertex: $\Gamma^\rho_{\rm tri}=i f^{abc}J[N]$. Conventional vertex (Peskin convention), and background-field vertex with the extra terms $-g_{\rho\nu}k_\mu/\xi_b-g_{\rho\mu}k_\nu/\xi_c$ (fixed by the background Ward identity $p^\mu\Gamma_{\mu\nu\lambda}=$ difference of the full inverse propagators). For $\Th=0$ and $T_R=0$ on the line:
+\[
+dT^{\rm conv}_L=\Big(\tfrac76+\tfrac5{12}(\xi_b+\xi_c)\Big)T_L^cT_L^b,\qquad
+dT^{\rm BF}_L=\Big(\tfrac13+\tfrac13(\xi_b+\xi_c)\Big)T_L^cT_L^b,
+\]
+so $dT^{\rm conv}-dT^{\rm BF}=\frac{10+\xi_b+\xi_c}{12}T^cT^b$. The general words with $\Th$ are in \script{c1\_vertex.out}.
+\item Pole checks (NDR): abelian vertex plus wave functions $-\frac\xi2C_A$; adding the conventional triangle gives $\frac{3+\xi}4C_A$, i.e.\ $Z_{1F}/Z_{2F}-1=-\frac{3+\xi}{4}C_A\frac{a}{\epsilon}$; adding the background-field triangle gives $0$, i.e.\ $Z_gZ_A^{1/2}=1$. Both are the textbook values. All BMHV$-$NDR blocks are finite and independent of the infrared scale.
+\end{itemize}
+
+\section{Assembly}
+On-shell LSZ amplitude of $\bar\psi\,\gb^\rho P_X\psi\,W^a_\rho$ at $q=0$, BMHV$-$NDR, with the counterterm of E16 ($16\pi^2K_X=-\kappa_X$, $16\pi^2G_X^a=16\pi^2K_XT_X^a+y_X^a$):
+\begin{equation}
+\Delta^a_X=\sum_b dV_X[b]+i\sum_{b,c}f^{abc}\,dT_X[b,c]+\tfrac12\Big\{\sum_b dS_X[b],T_X^a\Big\}+y_X^a+\tfrac12[K_X,T_X^a]\cdot16\pi^2 .
+\label{eq:Delta}
+\end{equation}
+The last term is $G-\frac12\{K,T\}$: the kinetic counterterm enters the amplitude only through $\frac12(K_u-K_d)$, so the symmetric part of $K$ (field renormalization) drops out, while the non-symmetric $K_q,K_\ell$ of the photon-only scheme do contribute. Bosons in the mass basis $G^{1..8},W^{1,2},Z,A$ with $T^Z_L=\frac g{c_W}(T_3-s_W^2Q)$, $T^Z_R=-\frac g{c_W}s_W^2Q$, $T^A=eQ$, $\Th^G=c_sg_st$, $\Th^A=c_\gamma eQ$, $\Th^Z=-c_Ze\,t_WQ$, $\Th^W=0$; structure constants $f^{W^1W^2Z}=gc_W$, $f^{W^1W^2A}=e$ and the $SU(3)$ ones (Lie algebra checked on $T_L\oplus T_R$). $y$, $\kappa$ are implemented from the equations labelled \texttt{eq:x}, \texttt{eq:y}, \texttt{eq:ct} of \texttt{trackJ6\_electroweak.tex} (own implementation, not the J6 code), with $\xi\to\xi_b$ inside the boson sum. Code \script{c2\_assemble.py}; $8\times8$ matrices, symbolic $g,g_s,s_W,\xi$'s and $c$'s.
+
+\section{Results}
+\subsection{Background-field gauge, common $\xi$ [S]}
+\begin{equation}
+\Delta^{W^{1,2}}_L=\Delta^{W^{1,2}}_R=0
+\end{equation}
+as $8\times8$ matrices, for S0, S1, S2, S3 and for generic $(c_s,c_\gamma,c_Z)$, at general common $\xi$ ($\xi_g=\xi_W=\xi_Z=\xi_A$). So in the gauge in which E16 was derived (background field, one $\xi$) the BMHV quark and lepton charged-current vertices, with the E16/E17 counterterms (including $K_q$, $K_\ell$ and the right-handed counterterm), are equal to NDR on shell at $q=0$: no residual renormalization at all, symmetric or not, and the right-handed $\bar u_RWd_R$ coupling induced by the regulator is removed exactly. This is the on-shell version of the referee's zero-momentum Ward-identity check of J6. It also confirms the ordering $G=KT+y$ and the $\frac12[K,T]$ term.
+
+Split of the regularized difference (without counterterm), ratio to the tree coupling, left-handed:
+\begin{itemize}
+\item $O(\alpha_s)$: $\bar uWd$: $+\frac83g_s^2$ in S1--S3 (the gluon vertex, $2C_F$), $+\frac{2(5+\xi)}9g_s^2$ in S0; the counterterm gives exactly minus this. Right-handed: $\mp$ the same. The total $O(\alpha_s)$ scheme difference vanishes, as required by the conserved quark current.
+\item $O(\alpha)$, S1, $\bar uWd$: photon vertex $-\frac{5\xi+7}{27}e^2$, photon self-energies $-\frac{5(1+2\xi)}{54}e^2$, $W\gamma$ triangle $\frac{1+2\xi}3e^2$, plus the corresponding $Z$ and $W$ terms (\script{c2\_assemble.out}); the sum equals minus the E16 table entry $\frac{5+\xi}6\frac{g^2(9-t_W^2)}{36}$ (electroweak part).
+\item $O(\alpha)$, S2 (photon-only evanescent coupling): photon vertex $-\frac49e^2=2Q_uQ_de^2$ (gauge independent; on the right-handed structure $+\frac49e^2$, removed by the right-handed counterterm), no photon self-energy difference, $W\gamma$ triangle $\frac{1+\xi}2e^2$; the kinetic counterterms contribute $\frac12(K_u-K_d)=\frac{1+2\xi}{18}e^2$ and $\frac12(K_\nu-K_e)=-\frac{1+2\xi}6e^2$, and are needed for $\Delta=0$.
+\end{itemize}
+
+\subsection{Conventional $R_\xi$ gauge, E16 counterterms [S]}
+With the conventional three-gauge vertex and a common $\xi$:
+\begin{equation}
+\frac{\Delta_L(\bar uWd)}{\rm tree}=\frac{\Delta_L(\bar\nu We)}{\rm tree}=\frac{g^2}{6}\Big[(5+\xi)+(c_Z-c_\gamma)(2+\xi)s_W^2\Big],\qquad \Delta_R=0,
+\end{equation}
+proportional to $T^a_L$ on every doublet. This is universal: a finite renormalization of the $W$ coupling, which cancels in the ratio to muon decay. It is $\frac{5+\xi}6g^2$ in S0, S1, S3.
+
+\subsection{The KSW difference traced [S at amplitude level; interpretation C]}
+For $\Th^W=0$ the universal term is $i f^{abc}(dT^{\rm conv}-dT^{\rm BF})=\frac{5+\xi}6\,g^2\frac{C_A}2\,T^a_L$ with $C_A=2$: exactly the difference between the left-handed $W$ coefficients of KSW and of E16. Here $y_{\rm KSW}$ denotes $y_{\rm E16}-\frac{5+\xi}6g^2\frac{C_A}2T^a_L$, i.e.\ E16 minus the $SU(2)$ difference quoted in E16 from the comparison with KSW in the first note; KSW's full counterterm was not re-implemented, so this check inherits E16's reading of KSW. With $y_{\rm KSW}$, $\Delta=0$ in conventional gauge for S0, S1 and S3 (KSW's family) [S]. For S2, outside KSW's family, the same shift leaves the universal $-\frac{2+\xi}6e^2$; for generic $c$'s, $(c_Z-c_\gamma)\frac{2+\xi}6e^2$ [S].
+
+What this does and does not show. The amplitude-level statement is: the E16 counterterm with conventional Feynman rules leaves a residue $\propto T^a_L$ in the $q=0$ charged-current vertex, equal to the BMHV$-$NDR part of the gauge-fixing terms of the background-field three-gauge vertex, and the KSW-shifted coefficient removes it. It is \emph{consistent with} ``both coefficients are correct, each for its own gauge fixing (E16 for background-field rules, KSW for conventional ones)'', but it does not establish it [C]: a universal residue proportional to $T^a_L$ cannot distinguish a genuine breaking of the Slavnov--Taylor identity from a symmetric finite renormalization of $g$ (a $\delta g$-type term, which is allowed and cancels against muon decay). Deciding which counterterm restores the identity in conventional gauge needs a Green function that separates the two, for instance the $WW\gamma$ or $WWZ$ vertex, or the $W$ two-point function together with $\delta g$; not computed here. The identification of the term with ghost diagrams in KSW's $\Delta\cdot\Gamma$ is likewise [C]. For $C_\beta$ the question is immaterial, since the residue is universal.
+
+\subsection{Conventional $R_\xi$ with independent $\xi_g,\xi_W,\xi_Z,\xi_A$ [S]}
+This is the gauge fixing usually taken in the broken phase. With the E16 counterterm and $\xi\to\xi_b$ inside the boson sums:
+\begin{itemize}
+\item S0, S1: universal, $\Delta_L/{\rm tree}=\frac{g^2}{12}\big(10+\xi_W+\xi_Z+s_W^2(\xi_A-\xi_Z)\big)$ for quarks and leptons; $\Delta_R=0$. The ratio to muon decay is scheme independent for any gauge parameters.
+\item S2, S3 and generic $c_\gamma,c_Z$: $\Delta_R=0$, but
+\[
+\frac{\Delta_L(\bar uWd)-\Delta_L(\bar\nu We)}{\rm tree}=\frac{e^2}9\Big[c_\gamma(\xi_A-\xi_W)+c_Z(\xi_W-\xi_Z)\Big],
+\]
+non-universal, vanishing for equal gauge parameters. With $\xi_A=\xi_Z=\xi_W$ the remainder is universal again. [S]
+\item Interpretation [C, conditional on the argued box and $W$-propagator statements of Sec.~\ref{sec:what}]. The conventional $R_\xi$ gauge with separate $\xi_W,\xi_Z,\xi_A$ is a valid ('t~Hooft) BRST gauge. The NDR ratio $\beta/\mu$ is a physical quantity and gauge independent, and the BMHV$-$NDR differences of the boxes and the $W$ propagator vanish or cancel in the ratio. A $\xi$-dependent quark$-$lepton difference therefore means that the BMHV ratio with ``E16, $\xi\to\xi_b$'' is gauge dependent, so this prescription is not a restoring counterterm for S2, S3 in this gauge. The correct counterterm for that gauge must be derived for it; it is not obtained by inserting $\xi_b$ boson by boson.
+\end{itemize}
+
+\subsection{Background-field vertex with independent $\xi$'s [S]}
+For comparison (\script{c2\_assemble.out}, block (3b); also the referee's BF4 rows): the background-field three-gauge vertex with separate $\xi_g,\xi_W,\xi_Z,\xi_A$, E16 with $\xi\to\xi_b$. This setup is not background invariant in the broken phase and E16 was not derived for it. S0, S1: $\Delta_L=\Delta_R=0$. S2, S3, generic $c$'s: $\Delta_R=0$ and, with $X=c_\gamma(\xi_A-\xi_W)+c_Z(\xi_W-\xi_Z)$,
+\[
+\frac{\Delta_L(\bar uWd)}{\rm tree}=-\frac{2e^2}{9}X,\qquad \frac{\Delta_L(\bar\nu We)}{\rm tree}=-\frac{e^2}{3}X,\qquad
+\frac{\Delta_L(\bar uWd)-\Delta_L(\bar\nu We)}{\rm tree}=\frac{e^2}{9}X ,
+\]
+the same non-universal term as in conventional gauge. So the non-universality does not come from the conventional three-gauge vertex; it is a property of the ``E16, $\xi\to\xi_b$'' prescription with unequal electroweak $\xi$'s.
+
+\section{Consequence for $C_\beta^{\rm HV}$}
+\begin{itemize}
+\item \emph{SM side.} The argued statement of the first note holds at one loop: in S0 and S1 (S1 is KSW's recommended scheme) for any gauge parameters, and in every scheme S0--S3 in background-field gauge with a common $\xi$ or conventional gauge with a common $\xi$, the BMHV SM side equals the NDR SM side up to a universal renormalization of $g$ (zero in background-field gauge) which cancels against muon decay [S for the vertex, self-energy and counterterm part; P for the boxes and the common $W$ propagator, Sec.~\ref{sec:what}]. The condition ``SM side argued'' in E18 can therefore be dropped. The remaining conditions are the constant $-\frac34$ in $B(a)$, taken from 2306.03138 and not recomputed, the definition of the LEFT HV scheme, and the muon-decay convention below.
+\item \emph{Muon-decay LEFT convention.} ``Cancels against muon decay'' and $B^{\rm HV}=B(a)-\Delta r/4$ assume that the HV muon-decay operator has the same normalization as in NDR. This holds in the charge-retention form $(\bar e\gb_\rho P_L\mu)(\bar\nu_\mu\gb^\rho P_L\nu_e)$, which is the form of 2306.03138 (the LEFT Lagrangian of its Sec.~3.1 contains $\bar e_L\gamma_\rho\mu_L\,\bar\nu_{\mu L}\gamma^\rho\nu_{eL}$; checked in the arXiv source), \emph{with its same-line HV artefact removed}. That removal is forced, not a convention: $Q_e=Q_\mu$, so $\bar e\gb P_L\mu$ is a current of the $e$--$\mu$ chiral flavour symmetry, which QED preserves, and its Ward identity fixes the normalization (the analogue of Larin's $Z_5^{\rm ns}$, i.e.\ convention (B) is mandatory there). In the charge-exchange form $(\bar\nu_\mu\gb P_L\mu)(\bar e\gb P_L\nu_e)$ the photon connects the two bilinears, Fierz symmetry fails by evanescent terms, and the HV muon operator would pick up $\tau$-dependent cross-line constants; then neither the cancellation against muon decay nor $B^{\rm HV}=B(a)-\Delta r/4$ holds as stated. [P for the Ward-identity argument; the absence of further constants in the charge-retention form rests on E18's LEFT calculation.]
+\item \emph{Which constant.} With the SM side scheme independent, $C^{\rm HV}_\beta=C^{\rm NDR}_\beta(a)-\frac{\alpha}{4\pi}\Delta r+\frac{\alpha}{4\pi}\,c_{\rm fct}$, where $c_{\rm fct}$ is the finite LEFT counterterm that defines the HV operator. The SM side does not see $c_{\rm fct}$; it cannot select a convention. Both $B^{\rm HV}_A=\frac\tau{24}-\frac{19}{18}$ and $B^{\rm HV}_B=\frac\tau{24}-\frac76$ are correct matching coefficients, each for its LEFT scheme, and the LEFT matrix element must be computed in the same scheme. Neither is ``the physical one''.
+\item \emph{Flipped-term convention.} The LEFT same-line artefact has a chirality-flipped piece $-2Q_uQ_d\frac\alpha{4\pi}$ on $O_{RL}=(\bar u\gb P_Rd)(\bar e\gb P_L\nu)$. Removing it by a finite LEFT counterterm (part of convention (A)) or leaving it in a scheme with no finite LEFT counterterm, where it is compensated in the matching by a coefficient $C_{RL}=+2Q_uQ_d\frac{\alpha}{4\pi}C_{LL}$ (the SM side produces no $O_{RL}$ after restoration), gives the same $C_{LL}$: $C_{LL}$ in (A) equals $C_{LL}$ in the pure-$\overline{\rm MS}$ HV scheme. Only the (B)-type removal of the $O_{LL}$ artefact changes $C_{LL}$, so the A/B choice is the only LEFT convention that affects $C_\beta$ at this order. [P, bookkeeping]
+\item \emph{Preferred convention.} The same-line HV artefact of E18 is $+2Q_uQ_d$ on $(\bar u\gb P_Ld)$ and $-2Q_uQ_d$ on $(\bar u\gb P_Rd)$ (recomputed from the blocks of Sec.~\ref{sec:blocks} with $T_L=T_R=\Th=Q$, \script{c2\_assemble.out} block (6); self-energy difference zero), i.e., since $P_L-P_R=-\gf$, $-2Q_uQ_d$ times the axial structure $A=\bar u\gb^\mu\gf d$ alone, with no vector part: it is purely $\gf$-odd, exactly like the gluon artefact $\pm2C_F$ (Larin's $Z_5^f$). Convention (B) removes only this axial artefact and leaves the $\gf$-free vector part as in NDR. Convention (A) removes only the flipped term, $-Q_uQ_d(V+A)$, and so also renormalizes the $\gf$-free vector part. We therefore recommend (B), $B^{\rm HV}=\frac\tau{24}-\frac76$, as the natural (Larin-type) convention, consistent with the treatment of the gluon. This is an argued preference: no Ward identity fixes the normalization for $Q_u\neq Q_d$ [C]. The G6 caveat (relation of $\tau=0$ to the Naterop--Stoffer HV LEFT scheme) applies unchanged.
+\item The $O(\alpha_s)$ conclusion of E18 (no $O(\alpha_s)$ term in $C_\beta$ in either scheme) is confirmed, with a corrected mechanism: each side is restored separately and nothing cancels across the threshold. On the SM side the $O(\alpha_s)$ BMHV$-$NDR shift vanishes within the SM after restoration ($+\frac83g_s^2=2C_Fg_s^2$ regularized, $-\frac83g_s^2$ from the E16 counterterm, in S1--S3; $\pm\frac{2(5+\xi)}9g_s^2$ in S0). On the LEFT side the $\pm2C_F$ artefact is removed within the LEFT by the chiral-symmetry-fixed Larin counterterm. The two counterterms have the same structure, but they do not cancel against each other; E18's wording ``SM counterterms $\mp2C_F$ cancel the LEFT artefacts $\pm2C_F$'' should be read in this sense.
+\item The ``half realized'' remark of the first note (the left-handed photon term $-\frac{3\xi-1}9e^2$ in S2 has no LEFT counterpart) is resolved: the gauge-dependent photon pieces cancel within the SM side and nothing has to match across the threshold. For $\bar uWd$, going from S1 to S2 shifts the counterterm by $-\frac{11\xi+4}{54}e^2$ (E17; in the canonical-$K$ convention the $G$ entry equals the amplitude counterterm $y+\frac12[K,T]$). The regularized difference shifts by $+\frac{11\xi+4}{54}e^2$: photon vertex $\frac{5(\xi-1)}{27}$, photon self-energies $+\frac{5(1+2\xi)}{54}$, $W\gamma$ triangle $\frac{1-\xi}6$ (in units of $e^2$).
+\end{itemize}
+
+\section{Status}
+\begin{center}
+\begin{tabular}{p{0.58\textwidth}p{0.36\textwidth}}
+\toprule
+Statement & Status\\
+\midrule
+BMHV$-$NDR blocks (self-energy, abelian vertex, conventional/BF triangle), pole checks & [S] \script{c1}\\
+Mass and $R_\xi$ independence of the blocks & [P] argument, [S] exact massive check (\script{c3}, \script{c4}), 3 points\\
+Goldstone, Higgs, Yukawa pieces negligible; boxes and $W$ propagator drop out of the ratio & [P] power counting / UV finiteness\\
+BF gauge, common $\xi$: $\Delta=0$ for $\bar uWd$, $\bar\nu We$, $L$ and $R$, S0--S3 and generic $c$'s & [S] \script{c2}\\
+Conventional gauge, common $\xi$: universal $\frac{g^2}6[(5+\xi)+(c_Z-c_\gamma)(2+\xi)s_W^2]$ & [S]\\
+KSW $C_A/2$ difference $=$ conv$-$BF triangle; $y_{\rm KSW}$ ($=y_{\rm E16}$ minus E16's quoted difference) gives $\Delta=0$ in conventional gauge & [S] amplitude level; ``each correct for its gauge'' and ghost-diagram mechanism [C]\\
+Independent $\xi$'s, conventional and BF vertex: universal in S0, S1 (BF: zero); non-universal $\frac{e^2}9[c_\gamma(\xi_A-\xi_W)+c_Z(\xi_W-\xi_Z)]$ in S2, S3 & [S] for the stated prescription; ``not restoring'' [C] given boxes/propagator\\
+$K_q,K_\ell$ enter as $\frac12(K_u-K_d)$, $\frac12(K_\nu-K_e)$ and are needed for $\Delta=0$ & [S]\\
+SM side scheme independent in the ratio (one loop) & [S]+[P] as above\\
+Same-line LEFT artefact $=-2Q_uQ_d\,(\bar u\gb\gf d)$, purely axial & [S] \script{c2} block (6)\\
+Muon operator in charge-retention form, artefact removed (forced by $Q_e=Q_\mu$) & [P] Ward identity\\
+$C^{\rm HV}_\beta$: (A) and (B) both valid matching coefficients for their LEFT schemes; flipped term in a counterterm or in $C_{RL}$ leaves $C_{LL}$ unchanged; (B) recommended & [S] arithmetic and artefact structure; preference [C]; $B(a)$ from 2306.03138\\
+\bottomrule
+\end{tabular}
+\end{center}
+Weak points. (i) The scheme difference is computed for the fermion-line part only; the boxes and the $W$ two-point function are argued (UV finiteness, universality), not computed. (ii) Same $\gh$ realization as the J6 codes and the J6 referee. (iii) The background-field result reproduces, in on-shell form, the referee's Ward-identity check of E16, so it is not independent of E16 at the level of the algebra; what is new is the LSZ form with $\frac12[K,T]$, the mass basis with massive bosons, the conventional-gauge and independent-$\xi$ results, and the KSW trace. The referee's assembly (\texttt{calc/refJ6b}) uses the same E16 formulas, so the two codes are independent in blocks and assembly but not in the counterterm input. (iv) For S2, S3 with $\xi_A\neq\xi_W$ or $\xi_Z\neq\xi_W$ the correct restoring counterterm is not known. (v) Whether E16 or KSW is the restoring counterterm in conventional gauge is not decided (needs $WW\gamma$/$WWZ$ or $\Pi_{WW}$ with $\delta g$). (vi) One loop only; the $O(\alpha\alpha_s)$ matching is not addressed. (vii) The preference for (B) is a convention argument.
+
+Code: \script{run\_all.sh} (about two minutes, one thread), \script{c1\_vertex.frm}, \script{c3\_massive.frm}, \script{c4\_massive.py}, \script{c2\_assemble.py}, with \texttt{.out} files.
+\end{document}

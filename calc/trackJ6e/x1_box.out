@@ -1,0 +1,49 @@
+FORM 4.3.1 (Apr 11 2023, v4.3.1) 64-bits         Run: Sun Nov 22 20:47:18 2026
+    #-
+
+   RTP1 =
+       + 1
+      ;
+
+   RTP2 =
+       + nh
+      ;
+
+   RHP1 =
+       + nh
+      ;
+
+   RHP2 =
+       + 2*nh
+       - nh^2
+      ;
+
+   RB1P1 =
+       + 1
+      ;
+
+   RB1P2 =
+       + nh
+      ;
+
+   RUP1 =
+       + 16
+       + 3*nh
+      ;
+
+   RUP2 =
+       + 22*nh
+       - 3*nh^2
+      ;
+
+   RCP1 =
+       + 4
+       + 3*nh
+      ;
+
+   RCP2 =
+       - 2*nh
+       + 9*nh^2
+      ;
+
+  0.02 sec out of 0.02 sec

@@ -1,0 +1,8 @@
+    [X_l s1b+1 r_2b7863f30ead n=3 depth=5 56.7s]
+X_l s1 b depth+1 difference through ep^0: [0, 0]
+    [X_l s1ct+1 r_bdcd53cccac0 n=2 depth=4 19.0s]
+X_l s1 ct depth+1 difference through ep^0: [0, 0]
+    [X_l s3b+1 r_43e082390719 n=3 depth=5 45.5s]
+X_l s3 b depth+1 difference through ep^0: [0, 0]
+    [X_l s3ct+1 r_630e460d8f90 n=2 depth=4 17.6s]
+X_l s3 ct depth+1 difference through ep^0: [0, 0]

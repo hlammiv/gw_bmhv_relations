@@ -1,0 +1,12 @@
+all5_kre   x: 1/e^3 0, 1/e^2 0, 1/e 0, L 0, const -4*xi/5 - 46/15 + 16*zeta(3)/5 | y: poles [0, 0], const 0
+           blob fhat (x 1/2 P_R incl.), e^-2..e^1: [0, 0, 0, -8*xi/5 - 92/15 + 32*zeta(3)/5]
+--
+bose_kIfar x: 1/e^3 0, 1/e^2 0, 1/e 0, L 0, const -34/9 + 16*zeta(3)/3 | y: poles [0, 0], const 0
+           blob fhat (x 1/2 P_R incl.), e^-2..e^1: [0, 0, 0, -68/9 + 32*zeta(3)/3]
+--
+kreint_A1  x: 1/e^3 0, 1/e^2 0, 1/e 0, L 0, const -2*xi - 2 | y: poles [0, 0], const 0
+           blob fhat (x 1/2 P_R incl.), e^-2..e^1: [0, 0, 0, -4*xi - 4]
+kreint_A2  x: 1/e^3 0, 1/e^2 0, 1/e 0, L 0, const -2*xi - 2 | y: poles [0, 0], const 0
+           blob fhat (x 1/2 P_R incl.), e^-2..e^1: [0, 0, 0, -4*xi - 4]
+
+[exited with code 0]

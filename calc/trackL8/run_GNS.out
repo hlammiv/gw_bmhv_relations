@@ -1,0 +1,9 @@
+one loop: 0 graphs (0s)
+   FORM GNS_l2_0 0.5s
+two loops: 1 graphs (1s)
+   FORM GNS_ct_0 0.4s
+one loop x counterterm: 1 graphs (1s)
+  [2] {Cx2,Fx2} w=1  c:C#0>co[p] c:ci>C#1[p] c:C#1>C#0[k1] g:C#0>F#0[k1+-p] g:C#1>F#1[-k1+p] f:F#0>F#1[k1+-k2] f:F#1>F#0[-k2+p]
+  [2] {Cx2,Gs} w=1  c:C#0>co[p] c:ci>C#1[p] c:C#1>C#0[k1] g:C#0>Gs#0[k1+-p] g:C#1>Gs#0[-k1+p]
+TOTAL GNS two P1 = CA*L**2*S2/4 - 13*CA*L*S2/12 + 95*CA*S2/48 + 5*CA*S2/(24*ep) - CA*S2/(4*ep**2) + ep*(-CA*L**3*S2/4 + 17*CA*L**2*S2/12 + CA*L*S2*z2/4 - 127*CA*L*S2/24 - 7*CA*S2*z2/8 - 8*CA*S2*z3/3 + 351*CA*S2/32)
+total 1s

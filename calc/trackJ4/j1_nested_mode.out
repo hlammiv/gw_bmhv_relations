@@ -1,0 +1,33 @@
+Rr11+Fdef (inner Sigma, insertion outer):
+   c0/16 = -1/12*(xi*(13 + 3*xi))/eps + ((5 + xi)*(13 + 3*xi))/72
+   c1/16 = (xi*(13 + 3*xi))/(12*eps) + (226 + 3*xi - 69*xi^2)/720
+   rule  x = (xi*(13 + 3*xi))/(24*eps) + (-1526 - 563*xi + 9*xi^2)/1440
+   literal x = (-876 - 283*xi + 39*xi^2)/720
+Rr22 (insertion inside Sigma; Fmis dropped):
+   c0/16 = 0
+   c1/16 = (xi*(5 + xi))/(6*eps) + (42 - 149*xi - 43*xi^2)/180
+   rule  x = -1/12*(xi*(5 + xi))/eps + (-42 + 149*xi + 43*xi^2)/360
+   literal x = -1/6*(xi*(5 + xi))/eps + (-42 + 149*xi + 43*xi^2)/180
+Cc11+Cc22+2cs X1 (crossed, outer leg):
+   c0/16 = (xi*(5 + xi))/(3*eps)
+   c1/16 = -1/3*(xi*(5 + xi))/eps + (617 - 834*xi - 23*xi^2)/720
+   rule  x = -1/6*(xi*(5 + xi))/eps + (-617 + 834*xi + 23*xi^2)/1440
+   literal x = (-617 + 834*xi + 23*xi^2)/720
+CcKL (crossed, middle leg):
+   c0/16 = 0
+   c1/16 = (749 + 462*xi + 69*xi^2)/240
+   rule  x = (-749 - 462*xi - 69*xi^2)/480
+   literal x = (-749 - 462*xi - 69*xi^2)/240
+VP+PX (Y^2 TrY^2):
+   c0/16 = (-31 - 3*xi - 6*xi^2)/180 + (-153 - 4*xi - 3*xi^2)/(360*eps)
+   c1/16 = (153 + 4*xi + 3*xi^2)/(360*eps) + (6219 + 812*xi + 969*xi^2)/21600
+   rule  x = (153 + 4*xi + 3*xi^2)/(720*eps) + (1221 - 92*xi + 471*xi^2)/43200
+   literal x = (-2499 - 452*xi - 249*xi^2)/21600
+================ result ================
+Y^4      rule:    x = -1/24*(xi*(17 + 3*xi))/eps + (-4558 - 519*xi - 3*xi^2)/1440
+   target - rule = 0
+Y^2TrY^2 rule:    x = (153 + 4*xi + 3*xi^2)/(720*eps) + (1221 - 92*xi + 471*xi^2)/43200
+   target - rule = 0
+Y^4      literal: x = -1/6*(xi*(5 + xi))/eps + (-3908 - 239*xi + 27*xi^2)/720   target - literal = (xi*(3 + xi))/(24*eps) + (3258 - 41*xi - 57*xi^2)/1440
+Y^2TrY^2 literal: x = (-2499 - 452*xi - 249*xi^2)/21600   target - literal = (153 + 4*xi + 3*xi^2)/(720*eps) + (6219 + 812*xi + 969*xi^2)/43200
+one-loop check (mode lemma, j=0): x1 = (5 + xi)/6   [expected (5+xi)/6]

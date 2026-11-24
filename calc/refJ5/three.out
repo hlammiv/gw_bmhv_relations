@@ -1,0 +1,26 @@
+== BMHV
+  X3 poles: [0, -(3*xi**2 + 4*xi + 873)/1620, (4727*xi**2 - 4144*xi + 1555200*z3 - 2341483)/291600]
+  X2 poles: [0, (3*xi**2 + 4*xi + 513)/540, -(5257*xi**2 - 3434*xi + 518400*z3 - 853073)/97200]
+  X1 poles: [0, -(3*xi**2 + 4*xi + 153)/540, (1929*xi**2 - 908*xi - 25821)/32400]
+  1/ep^3: L-dependent part 0 ; local 0
+  1/ep^2: L-dependent part 0 ; local -(xi + 9)*(3*xi - 23)/1620
+  1/ep^1: L-dependent part 0 ; local (6317*xi**2 - 2014*xi - 14653)/291600
+  logs L^1, L^2, L^3: [-2*(8*z3 - 11)/3, -2/3, 0]
+== NDR
+  X3 poles: [0, -4/9, 16*(9*z3 - 11)/27]
+  X2 poles: [0, 2/3, -(48*z3 - 55)/9]
+  X1 poles: [0, 0, 0]
+  1/ep^3: L-dependent part 0 ; local 0
+  1/ep^2: L-dependent part 0 ; local 2/9
+  1/ep^1: L-dependent part 0 ; local -11/27
+  logs L^1, L^2, L^3: [-2*(8*z3 - 11)/3, -2/3, 0]
+== BMHV - NDR logs: [0, 0, 0]
+  NDR  b2[T2T4] = L1 + b0 t20 = 11/9 ; L2 vs -b0 b1/2: -2/3 -2/3
+  BMHV b2[T2T4] = L1 + b0 t20B - b0 xi d_xi t20B = 197/324
+  BMHV without the beta_xi term: (61*xi + 197)/324
+  xi=1 needed T_ct: [-10/81, 23/648]  2312.11291: -10/81, 23/648
+  longitudinal Q.Pi.Q (units a^3 T2T4; contribution to 'T-like' sign):
+     ep^-3: 0  at xi=1: 0
+     ep^-2: 0  at xi=1: 0
+     ep^-1: -(2*xi**2 + 5*xi + 704)/9720  at xi=1: -79/1080
+     ep^0: -(3994*xi**2 - 2075*xi - 46172)/583200  at xi=1: 1639/21600

@@ -1,0 +1,14 @@
+#-
+#: WorkSpace 10M
+#: MaxTermSize 300K
+#: LargeSize 30M
+#: SmallSize 5M
+#: SmallExtension 10M
+#: TermsInSmall 100K
+#: SubLargeSize 5M
+#: SubSmallSize 1M
+#: SubSmallExtension 2M
+#: SubTermsInSmall 10K
+#: ScratchSize 10M
+#: HideSize 10M
+#: Threads 1

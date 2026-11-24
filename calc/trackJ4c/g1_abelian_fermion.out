@@ -1,0 +1,46 @@
+[1] one-loop fixed-mode heavy-mode constant: x^(1) = -c0 = (xi + 5)/6   -> c_f (zero-momentum placement)  [Paper I: (5+xi)/6]
+    direct d-dim one-loop: x = (xi + 5)/6  y = 0
+    one-loop Sigma (coefficient of pslash-bar, units F1(-p^2)^-eps): (5*xi + 1)/3 + xi/epsilon   pole -> delta_s = -xi /eps  [Paper I/II: -xi/eps]
+
+[2] groups (Gamma, j), forest counterterm = minus the MS pole of the inner loop (automatic):
+  rainbow                j=(1, 0, 1)  c0 = -xi*(3*xi + 13)/(24*epsilon)
+                                       c1 = -(69*xi**2 - 3*xi - 226)/1440 + xi*(3*xi + 13)/(24*epsilon)
+                                       pole(c0+c1) = 0 ; rule x = (69*xi**2 - 3*xi - 226)/2880 + xi*(3*xi + 13)/(48*epsilon) ; delta-res [0, 0, 0]
+  rainbow                j=(1, 1, 1)  c0 = 0
+                                       c1 = -(43*xi**2 + 149*xi - 42)/180 + xi*(xi + 5)/(6*epsilon)
+                                       pole(c0+c1) = xi*(xi + 5)/6 ; rule x = (43*xi**2 + 149*xi - 42)/360 - xi*(xi + 5)/(12*epsilon) ; delta-res [0, 0, 0]
+                                       soft region alpha=-1: x = -L*xi*(xi + 5)/6 + (xi + 5)*(11*xi + 7)/36 + xi*(xi + 5)/(6*epsilon), y = -xi*(xi + 5)/3 ; lower-power pieces []
+  rainbow                j=(1, 0, 1)  c0 = -xi*(3*xi + 13)/(24*epsilon)
+                                       c1 = -(69*xi**2 - 3*xi - 226)/1440 + xi*(3*xi + 13)/(24*epsilon)
+                                       pole(c0+c1) = 0 ; rule x = (69*xi**2 - 3*xi - 226)/2880 + xi*(3*xi + 13)/(48*epsilon) ; delta-res [0, 0, 0]
+  crossed                j=(1, 0, 1)  c0 = xi*(xi + 5)/(6*epsilon)
+                                       c1 = -(23*xi**2 + 834*xi - 617)/1440 - xi*(xi + 5)/(6*epsilon)
+                                       pole(c0+c1) = 0 ; rule x = (23*xi**2 + 834*xi - 617)/2880 - xi*(xi + 5)/(12*epsilon) ; delta-res [0, 0, 0]
+                                       soft region alpha=0: x = 0, y = 0 ; lower-power pieces []
+  crossed                j=(1, 1, 1)  c0 = 0
+                                       c1 = (69*xi**2 + 462*xi + 749)/240
+                                       pole(c0+c1) = 0 ; rule x = -(69*xi**2 + 462*xi + 749)/480 ; delta-res [0, 0, 0]
+                                       soft region alpha=-1: x = 0, y = 0 ; lower-power pieces []
+                                       soft region alpha=0: x = 0, y = 0 ; lower-power pieces []
+  crossed                j=(0, 1, 1)  c0 = xi*(xi + 5)/(6*epsilon)
+                                       c1 = -(23*xi**2 + 834*xi - 617)/1440 - xi*(xi + 5)/(6*epsilon)
+                                       pole(c0+c1) = 0 ; rule x = (23*xi**2 + 834*xi - 617)/2880 - xi*(xi + 5)/(12*epsilon) ; delta-res [0, 0, 0]
+                                       soft region alpha=0: x = 0, y = 0 ; lower-power pieces []
+  vp                     j=(1, 0, 1)  c0 = -(3*xi**2 + 4*xi + 153)/(360*epsilon)
+                                       c1 = (969*xi**2 + 812*xi + 6219)/21600 + (3*xi**2 + 4*xi + 153)/(360*epsilon)
+                                       pole(c0+c1) = 0 ; rule x = -(969*xi**2 + 812*xi + 6219)/43200 + (3*xi**2 + 4*xi + 153)/(720*epsilon) ; delta-res [0, 0, 0]
+   (14s)
+
+[3] finite counterterm (c_f) graphs, direct d-dim one-loop:
+   c_f Fdef: x = -(xi + 5)*(3*xi + 13)/72, y = 0
+   c_f Fmis: x = L*xi*(xi + 5)/6 - (xi + 5)*(11*xi + 7)/36 - xi*(xi + 5)/(6*epsilon), y = xi*(xi + 5)/3
+   one-loop photon N1 = -1/3 (fixed mode) -> finite photon counterterm Pi_fct = 1/3 kbar^2 gbar  [Paper I: -1/6 TrY^2 Abar dbar^2 Abar]
+   finite photon counterterm graph: x = (6*xi**2 + 3*xi + 31)/180, y = 0
+
+[4] soft regions + c_f F_mis:  x = 0   y = 0
+[5] Y^4      rule total: x = -(3*xi**2 + 519*xi + 4558)/1440 - xi*(3*xi + 17)/(24*epsilon)   y = 0
+    Paper II target   x = -(3*xi**2 + 519*xi + 4558)/1440 - xi*(3*xi + 17)/(24*epsilon)  ; target - rule = 0
+    Y^2TrY^2 rule total: x = (471*xi**2 - 92*xi + 1221)/43200 + (3*xi**2 + 4*xi + 153)/(720*epsilon)   y = 0
+    Paper II target   x = (471*xi**2 - 92*xi + 1221)/43200 + (3*xi**2 + 4*xi + 153)/(720*epsilon)  ; target - rule = 0
+    literal (weight 1): Y^4 target - literal = -(57*xi**2 + 41*xi - 3258)/1440 + xi*(xi + 3)/(24*epsilon)  ; Y^2TrY^2 target - literal = (969*xi**2 + 812*xi + 6219)/43200 + (3*xi**2 + 4*xi + 153)/(720*epsilon)
+done in 17s

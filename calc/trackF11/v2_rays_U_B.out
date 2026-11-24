@@ -1,0 +1,88 @@
+
+B1 four bulk legs, 3 dir (F6 random oblique type): w = [0.2381, 0.2593, 0.1799, 0.3228]
+  s = 0.03  : leg 1: perp 8.1e-05, 48pi^2 X = (-5.99396, -0.00055, -5.99284) res 3e-04;  leg 2: perp 9.5e-05, 48pi^2 X = (-5.99351, +0.00016, -5.99325) res 3e-04;  leg 3: perp 1.2e-04, 48pi^2 X = (-5.99365, -0.00056, -5.99374) res 3e-04;  leg 4: perp 1.1e-04, 48pi^2 X = (-5.99296, +0.00090, -5.99287) res 3e-04;  [138s]
+  s = 0.01  : leg 1: perp 9.1e-06, 48pi^2 X = (-5.99918, -0.00007, -5.99904) res 4e-05;  leg 2: perp 1.1e-05, 48pi^2 X = (-5.99912, +0.00002, -5.99910) res 4e-05;  leg 3: perp 1.3e-05, 48pi^2 X = (-5.99914, -0.00008, -5.99917) res 5e-05;  leg 4: perp 1.3e-05, 48pi^2 X = (-5.99905, +0.00012, -5.99905) res 5e-05;  [137s]
+  s = 0.003 : leg 1: perp 8.1e-07, 48pi^2 X = (-5.99991, -0.00001, -5.99990) res 5e-06;  leg 2: perp 9.5e-07, 48pi^2 X = (-5.99990, +0.00000, -5.99990) res 5e-06;  leg 3: perp 1.2e-06, 48pi^2 X = (-5.99991, -0.00001, -5.99991) res 5e-06;  leg 4: perp 1.1e-06, 48pi^2 X = (-5.99990, +0.00001, -5.99990) res 5e-06;  [132s]
+  s = 0.001 : leg 1: perp 9.1e-08, 48pi^2 X = (-5.99999, -0.00000, -5.99999) res 6e-07;  leg 2: perp 1.1e-07, 48pi^2 X = (-5.99999, +0.00000, -5.99999) res 6e-07;  leg 3: perp 1.3e-07, 48pi^2 X = (-5.99999, -0.00000, -5.99999) res 7e-07;  leg 4: perp 1.3e-07, 48pi^2 X = (-5.99999, +0.00000, -5.99999) res 6e-07;  [130s]
+  s = 0.001  (rotated): leg 1: perp 9.1e-08, 48pi^2 X = (-5.99999, -0.00000, -5.99999) res 6e-07;  leg 2: perp 1.1e-07, 48pi^2 X = (-5.99999, +0.00000, -5.99999) res 6e-07;  leg 3: perp 1.3e-07, 48pi^2 X = (-5.99999, -0.00000, -5.99999) res 7e-07;  leg 4: perp 1.3e-07, 48pi^2 X = (-5.99999, +0.00000, -5.99999) res 6e-07;  [124s]
+  WI at s = 0.001: leg 1: 48pi^2 (contact - k.A)/w_j = (-5.99999, +0.00001, -5.99998) res 3e-06  vs X_j (-5.99999, -0.00000, -5.99999)
+PASS B1 four bulk legs, 3 dir (F6 random oblique type) leg 1: WI projection (contact - k.A)/w_j = X_j at s = 0.001  8.6e-06
+  WI at s = 0.001: leg 2: 48pi^2 (contact - k.A)/w_j = (-6.00000, -0.00001, -5.99999) res 2e-06  vs X_j (-5.99999, +0.00000, -5.99999)
+PASS B1 four bulk legs, 3 dir (F6 random oblique type) leg 2: WI projection (contact - k.A)/w_j = X_j at s = 0.001  9.4e-06
+  WI at s = 0.001: leg 3: 48pi^2 (contact - k.A)/w_j = (-5.99999, -0.00001, -6.00000) res 3e-06  vs X_j (-5.99999, -0.00000, -5.99999)
+PASS B1 four bulk legs, 3 dir (F6 random oblique type) leg 3: WI projection (contact - k.A)/w_j = X_j at s = 0.001  9.8e-06
+  WI at s = 0.001: leg 4: 48pi^2 (contact - k.A)/w_j = (-5.99998, +0.00001, -5.99999) res 2e-06  vs X_j (-5.99999, +0.00000, -5.99999)
+PASS B1 four bulk legs, 3 dir (F6 random oblique type) leg 4: WI projection (contact - k.A)/w_j = X_j at s = 0.001  3.9e-06
+PASS B1 four bulk legs, 3 dir (F6 random oblique type) leg 1: perp -> 0 (U longitudinal in transverse space)  perp at s = 0.01, 0.001: 9.1e-06, 9.1e-08
+PASS B1 four bulk legs, 3 dir (F6 random oblique type) leg 1: rotated embedding reproduces the smallest-s X  8.4e-13
+PASS B1 four bulk legs, 3 dir (F6 random oblique type) leg 2: perp -> 0 (U longitudinal in transverse space)  perp at s = 0.01, 0.001: 1.1e-05, 1.1e-07
+PASS B1 four bulk legs, 3 dir (F6 random oblique type) leg 2: rotated embedding reproduces the smallest-s X  3.8e-12
+PASS B1 four bulk legs, 3 dir (F6 random oblique type) leg 3: perp -> 0 (U longitudinal in transverse space)  perp at s = 0.01, 0.001: 1.3e-05, 1.3e-07
+PASS B1 four bulk legs, 3 dir (F6 random oblique type) leg 3: rotated embedding reproduces the smallest-s X  4.7e-12
+PASS B1 four bulk legs, 3 dir (F6 random oblique type) leg 4: perp -> 0 (U longitudinal in transverse space)  perp at s = 0.01, 0.001: 1.3e-05, 1.3e-07
+PASS B1 four bulk legs, 3 dir (F6 random oblique type) leg 4: rotated embedding reproduces the smallest-s X  2.9e-12
+
+B2 two adjacent bulk legs, oblique: w = [0.5735, 0.4265, 0.0, 0.0]
+  s = 0.03  : leg 1: perp 6.5e-05, 48pi^2 X = (-5.99509, -0.00009, -5.99452) res 2e-04;  leg 2: perp 6.5e-05, 48pi^2 X = (-5.99515, -0.00019, -5.99502) res 2e-04;  [19s]
+  s = 0.01  : leg 1: perp 7.2e-06, 48pi^2 X = (-5.99935, -0.00002, -5.99927) res 3e-05;  leg 2: perp 7.2e-06, 48pi^2 X = (-5.99935, -0.00002, -5.99934) res 3e-05;  [20s]
+  s = 0.003 : leg 1: perp 6.5e-07, 48pi^2 X = (-5.99993, -0.00000, -5.99992) res 3e-06;  leg 2: perp 6.5e-07, 48pi^2 X = (-5.99993, -0.00000, -5.99993) res 4e-06;  [19s]
+  s = 0.001 : leg 1: perp 7.2e-08, 48pi^2 X = (-5.99999, -0.00000, -5.99999) res 4e-07;  leg 2: perp 7.2e-08, 48pi^2 X = (-5.99999, -0.00000, -5.99999) res 5e-07;  [19s]
+  s = 0.001  (rotated): leg 1: perp 7.2e-08, 48pi^2 X = (-5.99999, -0.00000, -5.99999) res 4e-07;  leg 2: perp 7.2e-08, 48pi^2 X = (-5.99999, -0.00000, -5.99999) res 5e-07;  [45s]
+  WI at s = 0.001: leg 1: 48pi^2 (contact - k.A)/w_j = (-5.99999, +0.00000, -5.99999) res 1e-06  vs X_j (-5.99999, -0.00000, -5.99999)
+PASS B2 two adjacent bulk legs, oblique leg 1: WI projection (contact - k.A)/w_j = X_j at s = 0.001  3.4e-06
+  WI at s = 0.001: leg 2: 48pi^2 (contact - k.A)/w_j = (-6.00000, -0.00000, -5.99999) res 1e-06  vs X_j (-5.99999, -0.00000, -5.99999)
+PASS B2 two adjacent bulk legs, oblique leg 2: WI projection (contact - k.A)/w_j = X_j at s = 0.001  5.5e-06
+PASS B2 two adjacent bulk legs, oblique leg 1: perp -> 0 (U longitudinal in transverse space)  perp at s = 0.01, 0.001: 7.2e-06, 7.2e-08
+PASS B2 two adjacent bulk legs, oblique leg 1: rotated embedding reproduces the smallest-s X  7.7e-12
+PASS B2 two adjacent bulk legs, oblique leg 2: perp -> 0 (U longitudinal in transverse space)  perp at s = 0.01, 0.001: 7.2e-06, 7.2e-08
+PASS B2 two adjacent bulk legs, oblique leg 2: rotated embedding reproduces the smallest-s X  1.2e-11
+
+B3 two opposite bulk legs, oblique: w = [0.5735, 0.0, 0.4265, 0.0]
+  s = 0.03  : leg 1: perp 7.3e-05, 48pi^2 X = (-5.99525, -0.00030, -5.99490) res 2e-04;  leg 3: perp 7.6e-05, 48pi^2 X = (-5.99522, -0.00036, -5.99566) res 2e-04;  [19s]
+  s = 0.01  : leg 1: perp 8.2e-06, 48pi^2 X = (-5.99937, -0.00004, -5.99932) res 3e-05;  leg 3: perp 8.4e-06, 48pi^2 X = (-5.99936, -0.00005, -5.99942) res 3e-05;  [19s]
+  s = 0.003 : leg 1: perp 7.4e-07, 48pi^2 X = (-5.99993, -0.00000, -5.99993) res 3e-06;  leg 3: perp 7.6e-07, 48pi^2 X = (-5.99993, -0.00001, -5.99994) res 4e-06;  [19s]
+  s = 0.001 : leg 1: perp 8.2e-08, 48pi^2 X = (-5.99999, -0.00000, -5.99999) res 4e-07;  leg 3: perp 8.4e-08, 48pi^2 X = (-5.99999, -0.00000, -5.99999) res 5e-07;  [19s]
+  s = 0.001  (rotated): leg 1: perp 8.2e-08, 48pi^2 X = (-5.99999, -0.00000, -5.99999) res 4e-07;  leg 3: perp 8.4e-08, 48pi^2 X = (-5.99999, -0.00000, -5.99999) res 5e-07;  [45s]
+  WI at s = 0.001: leg 1: 48pi^2 (contact - k.A)/w_j = (-5.99999, +0.00000, -5.99999) res 1e-06  vs X_j (-5.99999, -0.00000, -5.99999)
+PASS B3 two opposite bulk legs, oblique leg 1: WI projection (contact - k.A)/w_j = X_j at s = 0.001  3.6e-06
+  WI at s = 0.001: leg 3: 48pi^2 (contact - k.A)/w_j = (-5.99999, -0.00000, -6.00000) res 1e-06  vs X_j (-5.99999, -0.00000, -5.99999)
+PASS B3 two opposite bulk legs, oblique leg 3: WI projection (contact - k.A)/w_j = X_j at s = 0.001  3.9e-06
+PASS B3 two opposite bulk legs, oblique leg 1: perp -> 0 (U longitudinal in transverse space)  perp at s = 0.01, 0.001: 8.2e-06, 8.2e-08
+PASS B3 two opposite bulk legs, oblique leg 1: rotated embedding reproduces the smallest-s X  3.5e-12
+PASS B3 two opposite bulk legs, oblique leg 3: perp -> 0 (U longitudinal in transverse space)  perp at s = 0.01, 0.001: 8.4e-06, 8.4e-08
+PASS B3 two opposite bulk legs, oblique leg 3: rotated embedding reproduces the smallest-s X  3.0e-12
+
+B4 three bulk legs (1,2,3), collinear-free: w = [0.4602, 0.7699, -0.2301, 0.0]
+  s = 0.03  : leg 1: perp 1.1e-04, 48pi^2 X = (-5.99583, +0.00006, -5.99520) res 2e-04;  leg 2: perp 1.2e-04, 48pi^2 X = (-5.99572, -0.00023, -5.99589) res 2e-04;  leg 3: perp 1.3e-04, 48pi^2 X = (-5.99655, -0.00106, -5.99649) res 2e-04;  [32s]
+  s = 0.01  : leg 1: perp 1.2e-05, 48pi^2 X = (-5.99945, -0.00000, -5.99937) res 3e-05;  leg 2: perp 1.4e-05, 48pi^2 X = (-5.99943, -0.00002, -5.99945) res 3e-05;  leg 3: perp 1.5e-05, 48pi^2 X = (-5.99952, -0.00013, -5.99953) res 3e-05;  [32s]
+  s = 0.003 : leg 1: perp 1.1e-06, 48pi^2 X = (-5.99994, -0.00000, -5.99993) res 3e-06;  leg 2: perp 1.2e-06, 48pi^2 X = (-5.99994, -0.00000, -5.99994) res 3e-06;  leg 3: perp 1.4e-06, 48pi^2 X = (-5.99995, -0.00001, -5.99995) res 3e-06;  [31s]
+  s = 0.001 : leg 1: perp 1.2e-07, 48pi^2 X = (-5.99999, -0.00000, -5.99999) res 4e-07;  leg 2: perp 1.4e-07, 48pi^2 X = (-5.99999, -0.00000, -5.99999) res 4e-07;  leg 3: perp 1.5e-07, 48pi^2 X = (-5.99999, -0.00000, -5.99999) res 4e-07;  [31s]
+  s = 0.001  (rotated): leg 1: perp 1.2e-07, 48pi^2 X = (-5.99999, -0.00000, -5.99999) res 4e-07;  leg 2: perp 1.4e-07, 48pi^2 X = (-5.99999, -0.00000, -5.99999) res 4e-07;  leg 3: perp 1.5e-07, 48pi^2 X = (-5.99999, -0.00000, -5.99999) res 4e-07;  [75s]
+  WI at s = 0.001: leg 1: 48pi^2 (contact - k.A)/w_j = (-5.99999, +0.00000, -5.99999) res 2e-06  vs X_j (-5.99999, -0.00000, -5.99999)
+PASS B4 three bulk legs (1,2,3), collinear-free leg 1: WI projection (contact - k.A)/w_j = X_j at s = 0.001  4.1e-06
+  WI at s = 0.001: leg 2: 48pi^2 (contact - k.A)/w_j = (-6.00000, -0.00000, -5.99999) res 9e-07  vs X_j (-5.99999, -0.00000, -5.99999)
+PASS B4 three bulk legs (1,2,3), collinear-free leg 2: WI projection (contact - k.A)/w_j = X_j at s = 0.001  2.9e-06
+  WI at s = 0.001: leg 3: 48pi^2 (contact - k.A)/w_j = (-5.99999, +0.00001, -5.99999) res 2e-06  vs X_j (-5.99999, -0.00000, -5.99999)
+PASS B4 three bulk legs (1,2,3), collinear-free leg 3: WI projection (contact - k.A)/w_j = X_j at s = 0.001  7.8e-06
+PASS B4 three bulk legs (1,2,3), collinear-free leg 1: perp -> 0 (U longitudinal in transverse space)  perp at s = 0.01, 0.001: 1.2e-05, 1.2e-07
+PASS B4 three bulk legs (1,2,3), collinear-free leg 1: rotated embedding reproduces the smallest-s X  6.1e-12
+PASS B4 three bulk legs (1,2,3), collinear-free leg 2: perp -> 0 (U longitudinal in transverse space)  perp at s = 0.01, 0.001: 1.4e-05, 1.4e-07
+PASS B4 three bulk legs (1,2,3), collinear-free leg 2: rotated embedding reproduces the smallest-s X  4.1e-12
+PASS B4 three bulk legs (1,2,3), collinear-free leg 3: perp -> 0 (U longitudinal in transverse space)  perp at s = 0.01, 0.001: 1.5e-05, 1.5e-07
+PASS B4 three bulk legs (1,2,3), collinear-free leg 3: rotated embedding reproduces the smallest-s X  5.2e-12
+
+X_j over rays (48 pi^2 c, smallest s):
+  B1  leg 1: (-5.99999, -0.00000, -5.99999)
+  B1  leg 2: (-5.99999, +0.00000, -5.99999)
+  B1  leg 3: (-5.99999, -0.00000, -5.99999)
+  B1  leg 4: (-5.99999, +0.00000, -5.99999)
+  B2  leg 1: (-5.99999, -0.00000, -5.99999)
+  B2  leg 2: (-5.99999, -0.00000, -5.99999)
+  B3  leg 1: (-5.99999, -0.00000, -5.99999)
+  B3  leg 3: (-5.99999, -0.00000, -5.99999)
+  B4  leg 1: (-5.99999, -0.00000, -5.99999)
+  B4  leg 2: (-5.99999, -0.00000, -5.99999)
+  B4  leg 3: (-5.99999, -0.00000, -5.99999)
+PASS box: X_j is the same on every ray (ray-independent local tensor)  max spread 5.2e-06
+
+FAILURES: none

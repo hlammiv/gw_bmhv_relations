@@ -1,0 +1,35 @@
+Furry (even part, Q.Q.Q projection, summed over graphs): 0
+bose_kI    x: 1/e^3 0, 1/e^2 0, 1/e 0, L 0, const -34/9 + 16*zeta(3)/3 | y: poles [0, 0], const 0
+           blob fhat (x 1/2 P_R incl.), e^-2..e^1: [0, 0, 0, -68/9 + 32*zeta(3)/3]
+bose_kplus x: 1/e^3 0, 1/e^2 0, 1/e 0, L 0, const -34/9 + 16*zeta(3)/3 | y: poles [0, 0], const 0
+           blob fhat (x 1/2 P_R incl.), e^-2..e^1: [0, 0, 0, -68/9 + 32*zeta(3)/3]
+bose_kre   x: 1/e^3 0, 1/e^2 0, 1/e 0, L 0, const -34/9 + 16*zeta(3)/3 | y: poles [0, 0], const 0
+           blob fhat (x 1/2 P_R incl.), e^-2..e^1: [0, 0, 0, -68/9 + 32*zeta(3)/3]
+bose_vert  x: 1/e^3 0, 1/e^2 0, 1/e -8/3, L 8, const -58/3 + 8*zeta(3) | y: poles [0, 0], const -16/3
+           blob fhat (x 1/2 P_R incl.), e^-2..e^1: [0, 0, -16/3, -100/3 + 16*zeta(3)]
+int        x: 1/e^3 0, 1/e^2 0, 1/e 0, L 0, const 0 | y: poles [0, 0], const 0
+           blob fhat (x 1/2 P_R incl.), e^-2..e^1: [0, 0, 0, 0]
+kI_E       x: 1/e^3 0, 1/e^2 0, 1/e -2, L 6, const 2*xi - 25 + 24*zeta(3) | y: poles [0, 0], const -4
+           blob fhat (x 1/2 P_R incl.), e^-2..e^1: [0, 0, -4, 4*xi - 46 + 48*zeta(3)]
+kI_G1      x: 1/e^3 0, 1/e^2 0, 1/e 1, L -3, const -xi - 4*zeta(3) + 41/6 | y: poles [0, 0], const 2
+           blob fhat (x 1/2 P_R incl.), e^-2..e^1: [0, 0, 2, -2*xi - 8*zeta(3) + 35/3]
+kI_G2      x: 1/e^3 0, 1/e^2 0, 1/e 1, L -3, const -xi - 4*zeta(3) + 41/6 | y: poles [0, 0], const 2
+           blob fhat (x 1/2 P_R incl.), e^-2..e^1: [0, 0, 2, -2*xi - 8*zeta(3) + 35/3]
+kplus_E    x: 1/e^3 0, 1/e^2 0, 1/e -2, L 6, const 2*xi - 25 + 24*zeta(3) | y: poles [0, 0], const -4
+           blob fhat (x 1/2 P_R incl.), e^-2..e^1: [0, 0, -4, 4*xi - 46 + 48*zeta(3)]
+kplus_G1   x: 1/e^3 0, 1/e^2 0, 1/e 1, L -3, const -xi - 4*zeta(3) + 41/6 | y: poles [0, 0], const 2
+           blob fhat (x 1/2 P_R incl.), e^-2..e^1: [0, 0, 2, -2*xi - 8*zeta(3) + 35/3]
+kplus_G2   x: 1/e^3 0, 1/e^2 0, 1/e 1, L -3, const -xi - 4*zeta(3) + 41/6 | y: poles [0, 0], const 2
+           blob fhat (x 1/2 P_R incl.), e^-2..e^1: [0, 0, 2, -2*xi - 8*zeta(3) + 35/3]
+kre_E      x: 1/e^3 0, 1/e^2 0, 1/e -2, L 6, const 2*xi - 25 + 24*zeta(3) | y: poles [0, 0], const -4
+           blob fhat (x 1/2 P_R incl.), e^-2..e^1: [0, 0, -4, 4*xi - 46 + 48*zeta(3)]
+kre_G1     x: 1/e^3 0, 1/e^2 0, 1/e 1, L -3, const -xi - 4*zeta(3) + 41/6 | y: poles [0, 0], const 2
+           blob fhat (x 1/2 P_R incl.), e^-2..e^1: [0, 0, 2, -2*xi - 8*zeta(3) + 35/3]
+kre_G2     x: 1/e^3 0, 1/e^2 0, 1/e 1, L -3, const -xi - 4*zeta(3) + 41/6 | y: poles [0, 0], const 2
+           blob fhat (x 1/2 P_R incl.), e^-2..e^1: [0, 0, 2, -2*xi - 8*zeta(3) + 35/3]
+vert_E     x: 1/e^3 0, 1/e^2 0, 1/e -8, L 24, const -58 + 24*zeta(3) | y: poles [0, 0], const -16
+           blob fhat (x 1/2 P_R incl.), e^-2..e^1: [0, 0, -16, -100 + 48*zeta(3)]
+vert_G1    x: 1/e^3 0, 1/e^2 0, 1/e 0, L 0, const 0 | y: poles [0, 0], const 0
+           blob fhat (x 1/2 P_R incl.), e^-2..e^1: [0, 0, 0, 0]
+vert_G2    x: 1/e^3 0, 1/e^2 0, 1/e 0, L 0, const 0 | y: poles [0, 0], const 0
+           blob fhat (x 1/2 P_R incl.), e^-2..e^1: [0, 0, 0, 0]

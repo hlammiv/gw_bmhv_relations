@@ -1,0 +1,26 @@
+=== (1) photon-exchange vertex + self-energy blocks (photon-mass scheme), BMHV - NDR, left-handed W ===
+  P_gamma(Q_1, Q_2) = Q_1**2*(c_gamma**2*xi_A/6 + c_gamma**2/3 + c_gamma*xi_A/6 - c_gamma/6 - xi_A/3 - 1/6) + Q_1*Q_2*(-c_gamma**2*xi_A/6 + c_gamma**2/6 - 2*c_gamma*xi_A/3 + 2*c_gamma/3 + 5*xi_A/6 + 7/6) + Q_2**2*(c_gamma**2*xi_A/6 + c_gamma**2/3 + c_gamma*xi_A/6 - c_gamma/6 - xi_A/3 - 1/6)
+  quark (u,d): (7*c_gamma**2*xi_A + 8*c_gamma**2 + 13*c_gamma*xi_A - 13*c_gamma - 20*xi_A - 19)/54  ; lepton (nu,e): (c_gamma - 1)*(c_gamma*xi_A + 2*c_gamma + 2*xi_A + 1)/6
+  P_q - P_l = -(c_gamma**2*xi_A + 5*c_gamma**2 - 2*c_gamma*xi_A + 2*c_gamma + xi_A + 5)/27  ; at c_gamma = 1: -4/9 (= 2 Q_u Q_d: the LEFT a1 class Delta r_a1 Q_uQ_d)
+  right-handed W vertex (u,d) at c_gamma = 1, for completeness: -4/9
+
+=== (2) hard boxes (x2_box.pkl): B_beta - B_mu ===
+  B_beta - B_mu = -2*(4*a - c_gamma**2*tau + c_gamma**2 + 3)/3
+
+=== (3) LEFT side: Delta r_beta - Delta r_mu (E18 per-class formulas; mu - e in class c2) ===
+  Delta r_beta - Delta r_mu = 2*(12*a - 3*tau + 10)/9  -> -(...) at (1, -3/4): 4/9
+
+=== (4) dimensional-IR ratio, SM side, with a restoring counterterm (R_lambda = 0) ===
+  R_DR(c_gamma, xi_A, tau, a) = -(72*a - 18*c_gamma**2*tau - c_gamma**2*xi_A + 13*c_gamma**2 + 2*c_gamma*xi_A - 2*c_gamma - xi_A + 49)/27
+     = -8*a/3 + 2*c_gamma**2*tau/3 - 13*c_gamma**2/27 + 2*c_gamma/27 + xi_A*(c_gamma**2/27 - 2*c_gamma/27 + 1/27) - 49/27
+  c_gamma = 1: R_DR = -2*(12*a - 3*tau + 10)/9 ; at (tau, a) = (1, -3/4): 4/9
+  c_gamma = 0: R_DR = -(72*a - xi_A + 49)/27 ; at (tau, a) = (1, -3/4): (xi_A + 5)/27
+  c_gamma = 1: R_DR + (Delta r_beta - Delta r_mu) = 0  for all (tau, a, xi_A)
+  xi_A dependence: (c_gamma - 1)**2/27  (zero only at c_gamma = 1)
+  c_gamma dependence at xi_A = 1: 4*c_gamma*(3*tau - 2)/9
+  => with dimensional IR and a D-dimensional photon coupling (c_gamma = 1, schemes S2, S3) the SM-side BMHV - NDR of
+     the beta/mu ratio is +4/9 + 4(X - 2)/3 (alpha/4pi), X = tau/2 - 2a, gauge independent, equal to -(Delta r_beta -
+     Delta r_mu) of the LEFT for every (tau, a): the matching is IR-regulator independent.  The +4/9 is the vertex
+     (class a1, -2 Q_u Q_d); the 4(X - 2)/3 is the box.  With c_gamma != 1 (S0, S1) dimensional IR regularization of the
+     photon is not consistent with the NDR comparison: the ratio depends on xi_A as (c_gamma - 1)^2 xi_A/27 [computed].
+  With the separate-xi 'E16(xi_b)' counterterm in S2/S3 (not restoring) R_lambda != 0 and is added unchanged.

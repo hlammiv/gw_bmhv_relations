@@ -1,0 +1,92 @@
+=== one loop
+  [PASS] NDR SE one loop = xi/eps + xi(1-L)
+  [PASS] BMHV - NDR SE one loop (with (5+xi)/6) = z_psi = (7+5xi)/6
+  [PASS] NDR vertex one-loop poles xi C2 + (3+xi)/4 CA
+  [PASS] NDR one-loop Ward identity C2: A = s, B = 2 ds/dL
+  [PASS] BMHV-NDR one-loop vertex: C2 part = z_psi, CA part 0, B parts 0
+=== two loops: results (units a^2 x colour; ratios to the tree)
+  N SE C2^2  L**2*xi**2/2 - L*(2*xi**2 - 3)/2 - 5/8 - 3/(4*eps) - xi**2/(2*eps**2)
+  N SE C2CA  L**2*xi*(xi + 3)/4 - L*(3*xi**2 + 14*xi + 25)/4 - (-9*xi**2 + 24*xi*z3 - 52*xi + 24*z3 - 82)/8 + (xi**2 + 8*xi + 25)/(8*eps) - xi*(xi + 3)/(4*eps**2)
+  N SE CA^2  0
+  N V  C2^2  A = L**2*xi**2/2 - L*(2*xi**2 - 3)/2 - 5/8 - 3/(4*eps) - xi**2/(2*eps**2) ;  B = 2*L*xi**2 - 2*xi**2 + 3
+  N V  C2CA  A = L**2*xi*(xi + 3)/2 - 5*L*(xi**2 + 4*xi + 5)/4 - (-27*xi**2 + 72*xi*z3 - 180*xi - 24*z3 - 190)/24 + (xi**2 + 8*xi + 25)/(8*eps) - xi*(xi + 3)/(2*eps**2) ;  B = L*xi*(xi + 5) - (9*xi**2 + 54*xi + 24*z3 + 43)/6
+  N V  CA^2  A = L**2*(3*xi**2 + 12*xi + 53)/32 - L*(15*xi**2 + 69*xi + 254)/48 - (-216*xi**2 + 288*xi*z3 - 933*xi + 3168*z3 - 5897)/576 + (6*xi**2 + 33*xi + 95)/(96*eps) - (3*xi**2 + 12*xi + 53)/(32*eps**2) ;  B = -L*(9*xi**2 + 24*xi - 53)/24 + (45*xi**2 + 36*xi*z3 + 87*xi + 180*z3 - 334)/72
+  B SE C2^2  L**2*xi**2/2 - L*(11*xi**2 + 7*xi - 9)/6 + (3279*xi**2 + 6572*xi - 5491)/2880 + (xi - 2)*(5*xi + 9)/(24*eps) - xi**2/(2*eps**2)
+  B SE C2CA  L**2*xi*(xi + 3)/4 - L*(3*xi**2 + 14*xi + 25)/4 - (-18849*xi**2 + 51840*xi*z3 - 125082*xi + 51840*z3 - 243349)/17280 - (3*xi**2 - 36*xi - 181)/(72*eps) - xi*(xi + 3)/(4*eps**2)
+  B SE CA^2  0
+  B V  C2^2  A = L**2*xi**2/2 - L*(11*xi**2 + 7*xi - 9)/6 + (3273*xi**2 + 5534*xi - 14607)/2880 + (xi**2 - 9*xi - 9)/(12*eps) - xi**2/(2*eps**2) ;  B = 2*L*xi**2 - (11*xi**2 + 7*xi - 9)/3
+  B V  C2CA  A = L**2*xi*(xi + 3)/2 - L*(35*xi**2 + 142*xi + 171)/24 - (-4566*xi**2 + 10368*xi*z3 - 33633*xi - 3456*z3 - 60457)/3456 - (15*xi**2 - 141*xi - 194)/(288*eps) - xi*(xi + 3)/(2*eps**2) ;  B = L*xi*(xi + 5) - (13*xi**2 + 106*xi + 48*z3 + 93)/12
+  B V  CA^2  A = L**2*(3*xi**2 + 12*xi + 53)/32 - L*(15*xi**2 + 69*xi + 254)/48 - (-8421*xi**2 + 11520*xi*z3 - 34338*xi + 126720*z3 - 209321)/23040 + (6*xi**2 + 33*xi + 95)/(96*eps) - (3*xi**2 + 12*xi + 53)/(32*eps**2) ;  B = -L*(9*xi**2 + 24*xi - 53)/24 + (45*xi**2 + 36*xi*z3 + 87*xi + 180*z3 - 334)/72
+=== NDR tests
+  [PASS] SE C2^2, C2CA reproduce calc/trackL2/twoloop.out (NDR)
+  [PASS] SE BMHV C2^2, C2CA reproduce calc/trackL2/twoloop.out
+  [PASS] NDR two-loop Ward identity C2^2: A_vertex = s_SE (incl. finite parts)
+  [PASS] NDR two-loop Ward identity C2^2: B_vertex = 2 ds/dL
+  [PASS] NDR vertex single pole C2^2 = gamma_1^(2)/2 (Larin-Vermaseren)
+  [PASS] NDR vertex single pole C2CA = gamma_1^(2)/2 (Larin-Vermaseren)
+  [PASS] NDR vertex single pole CA^2 = gamma_1^(2)/2 (Larin-Vermaseren)
+  [PASS] NDR vertex double pole C2^2 = RG prediction -xi**2/2
+  [PASS] NDR vertex double pole C2CA = RG prediction -xi*(xi + 3)/2
+  [PASS] NDR vertex double pole CA^2 = RG prediction -(3*xi**2 + 12*xi + 53)/32
+=== BMHV tests (KS 2504.06080 eq. (4.10), two-loop singular counterterms, SU(2), xi = 1)
+  [PASS] BMHV vertex poles C2^2 at xi=1 = KS: -17/(12*eps) - 1/(2*eps**2)
+  [PASS] BMHV vertex poles C2CA at xi=1 = KS: 10/(9*eps) - 2/eps**2
+  [PASS] BMHV vertex poles CA^2 at xi=1 = KS: 67/(48*eps) - 17/(8*eps**2)
+=== remainders after conversion
+  [PASS] C2^2: vertex A remainder free of L, zeta3, pi^2
+  [PASS] C2^2: vertex B (p^mu pslash) remainder = 0
+  [PASS] C2^2: self-energy remainder free of L, zeta3, pi^2
+  C2^2  Delta_psiGpsi = -(127*xi**2 + 626*xi + 14767)/2880 ; Delta_psipsi = -(121*xi**2 - 412*xi + 5651)/2880 ; pole of B-N: vertex xi*(xi - 9)/(12*eps), SE xi*(5*xi - 1)/(24*eps)
+  [PASS] C2CA: vertex A remainder free of L, zeta3, pi^2
+  [PASS] C2CA: vertex B (p^mu pslash) remainder = 0
+  [PASS] C2CA: self-energy remainder free of L, zeta3, pi^2
+  C2CA  Delta_psiGpsi = -(42*xi**2 - 4545*xi - 30073)/3456 ; Delta_psipsi = -(591*xi**2 - 12762*xi - 66229)/17280 ; pole of B-N: vertex -(51*xi**2 + 147*xi + 706)/(288*eps), SE -(3*xi**2 + 9*xi + 11)/(18*eps)
+  [PASS] CA^2: vertex A remainder free of L, zeta3, pi^2
+  [PASS] CA^2: vertex B (p^mu pslash) remainder = 0
+  [PASS] CA^2: self-energy remainder free of L, zeta3, pi^2
+  CA^2  Delta_psiGpsi = -(73*xi**2 + 994*xi + 8853)/7680 ; Delta_psipsi = 0 ; pole of B-N: vertex 0, SE 0
+  [PASS] Delta_psipsi C2^2 = -(121xi^2-412xi+5651)/2880 (trackL_twoloop_conv.tex)
+  [PASS] Delta_psipsi C2CA = (66229+12762xi-591xi^2)/17280 (trackL_twoloop_conv.tex)
+=== kinetic finite counterterm K = Delta_psipsi - Delta_psiGpsi + (z_g + z_G/2)  [z_g + z_G/2 = 0 for these colours]
+  K[C2^2] = (3*xi**2 + 519*xi + 4558)/1440 ;  xi=1: 127/36 ; xi=0: 2279/720 ;  L (2610.38618) K_R at xi=1: 127/36
+  [PASS] K[C2^2](1) = L/KS value 127/36
+  K[C2CA] = -(381*xi**2 + 9963*xi + 84136)/17280 ;  xi=1: -1181/216 ; xi=0: -10517/2160 ;  L (2610.38618) K_R at xi=1: -1181/216
+  [PASS] K[C2CA](1) = L/KS value -1181/216
+  K[CA^2] = (73*xi**2 + 994*xi + 8853)/7680 ;  xi=1: 31/24 ; xi=0: 2951/2560 ;  L (2610.38618) K_R at xi=1: 31/24
+  [PASS] K[CA^2](1) = L/KS value 31/24
+  [PASS] K[C2^2](xi) = 2312.11291 abelian Y^4 coefficient (3xi^2+519xi+4558)/1440 at all xi
+=== Rbar c psi
+  one loop NDR -xi*(L*eps - eps - 1)/(2*eps)  BMHV -xi*(L*eps - eps - 1)/(2*eps)
+  [PASS] NDR one-loop pole = +xi C_A/2 (BM: -xi C_A/2 S_Rcpsi)
+  [PASS] one-loop BMHV - NDR (incl. finite -xi C_A/4) = 0
+  [PASS] one loop proportional to xi (k_c = 0)
+  N two loops C2^2  0
+  N two loops C2CA  -xi**2/2
+  N two loops CA^2  L**2*xi*(2*xi + 3)/8 - L*xi*(5*xi + 11)/8 - xi*(-13*xi + 24*z3 - 45)/16 + xi*(xi + 5)/(16*eps) - xi*(2*xi + 3)/(8*eps**2)
+  N two loops CAS2  0
+  B two loops C2^2  0
+  B two loops C2CA  -xi*(305*xi - 33)/576 + xi*(xi - 5)/(24*eps)
+  B two loops CA^2  L**2*xi*(2*xi + 3)/8 - L*xi*(5*xi + 11)/8 - xi*(-301*xi + 576*z3 - 1107)/384 - xi*(xi - 1)/(8*eps) - xi*(2*xi + 3)/(8*eps**2)
+  B two loops CAS2  -xi*(63*xi + 17)/1728 + xi*(9*xi - 1)/(144*eps)
+  [PASS] no C2^2 in Rbar c psi
+  [PASS] NDR C2CA two-loop: no pole (Ztilde_1 has no C_F at two loops)
+  [PASS] NDR CA^2 single pole = (5xi+xi^2)/16 (Chetyrkin (gamma_1^ccg)_1/2)
+  [PASS] NDR CA^2 double pole = RG prediction -xi*(2*xi + 3)/8
+  [PASS] NDR CAS2: no pole (Ztilde_1 has no n_f at two loops)
+  [PASS] two loops proportional to xi (k_c = 0) in both schemes
+  [PASS] BMHV Rbar c psi poles C2CA at xi=1 = KS (4.6): -1/(6*eps)
+  [PASS] BMHV Rbar c psi poles CA^2 at xi=1 = KS (4.6): -5/(8*eps**2)
+  [PASS] BMHV Rbar c psi poles CAS2 at xi=1 = KS: 1/(18*eps)
+  [PASS] Rbar c psi C2CA remainder free of L, zeta3, pi^2
+  [PASS] Rbar c psi CA^2 remainder free of L, zeta3, pi^2
+  [PASS] Rbar c psi CAS2 remainder free of L, zeta3, pi^2 (composition 0)
+  remainders and the needed Rbar counterterm B = Delta_Rcpsi - (z_g + z_c/2)  [L: -int Rbar B s_d psi]
+  C2CA  Delta_Rcpsi = -xi*(17*xi - 33)/576 ;  B = -xi*(17*xi - 33)/576 ; xi=1: 1/36 (L B_R: 1/36)
+  [PASS] B[C2CA](1) = L/KS 1/36
+  CA^2  Delta_Rcpsi = -xi*(11*xi - 27)/384 ;  B = -xi*(11*xi - 27)/384 ; xi=1: 1/24 (L B_R: 1/24)
+  [PASS] B[CA^2](1) = L/KS 1/24
+  CAS2  Delta_Rcpsi = -xi*(63*xi + 17)/1728 ;  B = -xi*(3*xi + 277)/3456 ; xi=1: -35/432 (L B_R: -35/432)
+  [PASS] B[CAS2](1) = L/KS -35/432
+  CAS2: Delta_Rcpsi - Delta_zetacc = 17*xi*(xi - 1)/1728 ;  B[CAS2] + kappa = 17*xi*(xi - 1)/1728
+  K + B (= K + B + n_cbarc with n_cbarc = 0, convention independent; K - B is not): {'CA^2': -(147*xi**2 - 1534*xi - 8853)/7680, 'C2CA': -(891*xi**2 + 8973*xi + 84136)/17280}
+=== summary: 51 checks, 0 failed

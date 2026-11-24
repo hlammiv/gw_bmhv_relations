@@ -1,0 +1,39 @@
+(0) vertex formulas vs explicit gauged hop, max dev = 1.03e-07
+    Ward identity holds for all operators
+--- N = 16
+  Wilson                       scalar=+0.325983  tadpole(scalar)=+0.310044  Im g4-part=-0.000000  other=3.0e-17  max|integrand scalar|=2.99e+04
+  central branch               scalar=+0.000000  tadpole(scalar)=-0.000000  Im g4-part=-0.000000  other=3.0e-16  max|integrand scalar|=6.13e+01
+  Wilson M=0.5                 scalar=+0.034346  tadpole(scalar)=-0.000000  Im g4-part=-0.000000  other=3.0e-17  max|integrand scalar|=7.97e+04
+  Wilson^2 (1-cos)^2           scalar=+0.217709  tadpole(scalar)=+0.250000  Im g4-part=-0.000000  other=4.2e-17  max|integrand scalar|=9.27e-01
+  hat-Wilson (dirs 3,4 only)   scalar=+0.184942  tadpole(scalar)=+0.155022  Im g4-part=-0.000000  other=2.8e-17  max|integrand scalar|=1.50e+04
+  anisotropic one-link         scalar=+0.110337  tadpole(scalar)=+0.000000  Im g4-part=-0.000000  other=4.0e-17  max|integrand scalar|=1.75e+02
+  Karsten-Wilczek              scalar=+0.000000  tadpole(scalar)=+0.000000  Im g4-part=+0.187070  other=3.3e-17  max|integrand scalar|=0.00e+00
+  naive                        scalar=+0.000000  tadpole(scalar)=+0.000000  Im g4-part=-0.000000  other=1.9e-17  max|integrand scalar|=0.00e+00
+--- N = 24
+  Wilson                       scalar=+0.325742  tadpole(scalar)=+0.309885  Im g4-part=+0.000000  other=2.5e-17  max|integrand scalar|=3.38e+05
+  central branch               scalar=-0.000000  tadpole(scalar)=-0.000000  Im g4-part=-0.000000  other=2.7e-16  max|integrand scalar|=6.46e+02
+  Wilson M=0.5                 scalar=+0.033698  tadpole(scalar)=-0.000000  Im g4-part=-0.000000  other=5.6e-17  max|integrand scalar|=9.01e+05
+  Wilson^2 (1-cos)^2           scalar=+0.217812  tadpole(scalar)=+0.250000  Im g4-part=+0.000000  other=2.8e-17  max|integrand scalar|=9.00e-01
+  hat-Wilson (dirs 3,4 only)   scalar=+0.184819  tadpole(scalar)=+0.154943  Im g4-part=+0.000000  other=2.0e-17  max|integrand scalar|=1.69e+05
+  anisotropic one-link         scalar=+0.109984  tadpole(scalar)=+0.000000  Im g4-part=+0.000000  other=4.1e-17  max|integrand scalar|=1.93e+03
+  Karsten-Wilczek              scalar=+0.000000  tadpole(scalar)=+0.000000  Im g4-part=+0.187019  other=2.6e-17  max|integrand scalar|=0.00e+00
+  naive                        scalar=+0.000000  tadpole(scalar)=+0.000000  Im g4-part=-0.000000  other=1.9e-17  max|integrand scalar|=0.00e+00
+--- N = 32
+  Wilson                       scalar=+0.325719  tadpole(scalar)=+0.309870  Im g4-part=+0.000000  other=2.5e-17  max|integrand scalar|=1.89e+06
+  central branch               scalar=-0.000000  tadpole(scalar)=-0.000000  Im g4-part=+0.000000  other=2.6e-16  max|integrand scalar|=3.53e+03
+  Wilson M=0.5                 scalar=+0.033638  tadpole(scalar)=-0.000000  Im g4-part=-0.000000  other=7.6e-18  max|integrand scalar|=5.05e+06
+  Wilson^2 (1-cos)^2           scalar=+0.217813  tadpole(scalar)=+0.250000  Im g4-part=+0.000000  other=2.8e-17  max|integrand scalar|=9.16e-01
+  hat-Wilson (dirs 3,4 only)   scalar=+0.184808  tadpole(scalar)=+0.154935  Im g4-part=-0.000000  other=2.8e-17  max|integrand scalar|=9.46e+05
+  anisotropic one-link         scalar=+0.109976  tadpole(scalar)=+0.000000  Im g4-part=+0.000000  other=2.2e-17  max|integrand scalar|=1.06e+04
+  Karsten-Wilczek              scalar=+0.000000  tadpole(scalar)=+0.000000  Im g4-part=+0.187016  other=2.3e-17  max|integrand scalar|=0.00e+00
+  naive                        scalar=+0.000000  tadpole(scalar)=+0.000000  Im g4-part=+0.000000  other=2.5e-17  max|integrand scalar|=0.00e+00
+(a) Wilson: Sigma(0)/g^2 = 0.325719; from-memory literature 51.4347/(16 pi^2) = 0.325714; tadpole 0.309870 = 2 Z0, Z0=0.154933
+(b) central branch: max|Sigma(p*)| = 4.1e-16 (full 4x4), integrand not pointwise zero (3.53e+03); at M=0.5: scalar = +0.033638
+(c) Wilson^2 (1-cos)^2: scalar = +0.217813  (N=24: +0.217812)
+(d) hat-Wilson (dirs 3,4 only): scalar = +0.184808  (N=24: +0.184819)
+(e) anisotropic one-link: scalar = +0.109976  (N=24: +0.109984)
+(f) Karsten-Wilczek: Sigma(0) = i g4 c3, c3 = +0.187016 = +29.5324/(16 pi^2); scalar = 0.0e+00, g5-part = 0.0e+00   [from memory: |c3| = 29.53/(16 pi^2) = 0.187014]
+(g) naive: Sigma(0) = 0
+(h) central branch, q=0.3, N=16: kinetic parts a1 = -0.002953, a3 = +0.002953;  scalar parts +0.001963, -0.001963
+ALL CHECKS PASSED
+rc=0

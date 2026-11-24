@@ -1,0 +1,8 @@
+== one loop (split-BMHV engine) ==
+  open VLL HV: A = 2*I/3/ep + 10*I/9 ; r^(1)(->P) = -5/9 ; A+B = 0
+  open VLL NDR: A = 2*I/3/ep + 4*I/9 ; r^(1)(->P) = -2/9 ; A+B = 0
+  open SLR HV: A = 2*I/3/ep + 10*I/9 ; r^(1)(->P) = -5/9 ; A+B = 0
+  open SLR NDR: A = 2*I/3/ep + 10*I/9 ; r^(1)(->P) = -5/9 ; A+B = 0
+  closed (sbar d)(ubar u)_{V-+A} HV, sA symbolic: A = 2*I/3/ep + 10*I/9 (sA-independent: vector loop)
+  (Ciuchini et al. eq. fpfp: F_P^HV = 1 + 5ep/3, F_P^NDR = 1 + 2ep/3; J13b: HV 2i/3(1/ep + 5/3), NDR 2i/3(1/ep + 2/3))
+  Gram matrix of the O(p_s) projections: [[8, 2, 2, 0, 2], [2, 8, 2, 0, 2], [2, 2, 8, 0, 2], [0, 0, 0, 48, 0], [2, 2, 2, 0, 2]]

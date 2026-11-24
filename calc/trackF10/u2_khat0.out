@@ -1,0 +1,47 @@
+PASS (0) khat = 0: Bose-symmetric proper-time triangle, (1, 1, 1) C  c/C = [1. 1. 1.], non-eps residual 7.8e-16  [1s]
+
+  D_j/(C eps k k) on legs (1,2,3);   k.Gamma alone;   |Gamma - Gamma(khat=0)|/|Gamma(khat=0)|
+  two bulk legs (1,2): k w = 0.5 q = 0.4:  D/C = (+1.0000000, +1.0000000, +1.0000000) [im 0e+00, res 1e-15];  k.Gamma/C = (+0.8940, +0.8940, +1.0000);  dGamma = 0.119  [10s]
+  two bulk legs (1,2): k w = 0.5 q = 1.0:  D/C = (+1.0000000, +1.0000000, +1.0000000) [im 0e+00, res 6e-16];  k.Gamma/C = (+0.4873, +0.4873, +1.0000);  dGamma = 0.580  [9s]
+  two bulk legs (1,2): k w = 0.5 q = 2.0:  D/C = (+1.0000000, +1.0000000, +1.0000000) [im 0e+00, res 3e-16];  k.Gamma/C = (-0.0578, -0.0578, +1.0000);  dGamma = 1.223  [10s]
+  two bulk legs (1,2): k w = 1.0 q = 0.4:  D/C = (+1.0000000, +1.0000000, +1.0000000) [im 0e+00, res 1e-15];  k.Gamma/C = (+0.9270, +0.9270, +1.0000);  dGamma = 0.083  [9s]
+  two bulk legs (1,2): k w = 1.0 q = 1.0:  D/C = (+1.0000000, +1.0000000, +1.0000000) [im 0e+00, res 1e-15];  k.Gamma/C = (+0.6107, +0.6107, +1.0000);  dGamma = 0.445  [9s]
+  two bulk legs (1,2): k w = 1.0 q = 2.0:  D/C = (+1.0000000, +1.0000000, +1.0000000) [im 0e+00, res 6e-16];  k.Gamma/C = (+0.0346, +0.0346, +1.0000);  dGamma = 1.117  [8s]
+  two bulk legs (1,2): k w = 2.0 q = 0.4:  D/C = (+1.0000000, +1.0000000, +1.0000000) [im 0e+00, res 9e-16];  k.Gamma/C = (+0.9551, +0.9551, +1.0000);  dGamma = 0.052  [7s]
+  two bulk legs (1,2): k w = 2.0 q = 1.0:  D/C = (+1.0000000, +1.0000000, +1.0000000) [im 0e+00, res 1e-15];  k.Gamma/C = (+0.7434, +0.7434, +1.0000);  dGamma = 0.297  [7s]
+  two bulk legs (1,2): k w = 2.0 q = 2.0:  D/C = (+1.0000000, +1.0000000, +1.0000000) [im 0e+00, res 7e-16];  k.Gamma/C = (+0.2362, +0.2362, +1.0000);  dGamma = 0.890  [9s]
+PASS (b) two bulk legs (1,2): khat, -khat; leg 3 4D: D_j = C eps k k on all three legs for all omega, khat  max |D/C - 1| = 6.7e-10, max non-eps residual 1.3e-15
+  two bulk legs (2,3)    w = 0.5 q = 0.4:  D/C = (+1.0000000, +1.0000000, +1.0000000) [im 0e+00, res 1e-15];  k.Gamma/C = (+1.0000, +0.8923, +0.8923);  dGamma = 0.127  [15s]
+  two bulk legs (2,3)    w = 0.5 q = 1.0:  D/C = (+1.0000000, +1.0000000, +1.0000000) [im 0e+00, res 7e-16];  k.Gamma/C = (+1.0000, +0.4835, +0.4835);  dGamma = 0.615  [14s]
+  two bulk legs (2,3)    w = 0.5 q = 2.0:  D/C = (+1.0000000, +1.0000000, +1.0000000) [im 0e+00, res 4e-16];  k.Gamma/C = (+1.0000, -0.0501, -0.0501);  dGamma = 1.268  [15s]
+  two bulk legs (2,3)    w = 1.0 q = 0.4:  D/C = (+1.0000000, +1.0000000, +1.0000000) [im 0e+00, res 9e-16];  k.Gamma/C = (+1.0000, +0.9271, +0.9271);  dGamma = 0.087  [15s]
+  two bulk legs (2,3)    w = 1.0 q = 1.0:  D/C = (+1.0000000, +1.0000000, +1.0000000) [im 0e+00, res 2e-15];  k.Gamma/C = (+1.0000, +0.6122, +0.6122);  dGamma = 0.465  [15s]
+  two bulk legs (2,3)    w = 1.0 q = 2.0:  D/C = (+1.0000000, +1.0000000, +1.0000000) [im 0e+00, res 5e-16];  k.Gamma/C = (+1.0000, +0.0429, +0.0429);  dGamma = 1.157  [16s]
+  two bulk legs (2,3)    w = 2.0 q = 0.4:  D/C = (+1.0000000, +1.0000000, +1.0000000) [im 0e+00, res 9e-16];  k.Gamma/C = (+1.0000, +0.9556, +0.9556);  dGamma = 0.054  [15s]
+  two bulk legs (2,3)    w = 2.0 q = 1.0:  D/C = (+1.0000000, +1.0000000, +1.0000000) [im 0e+00, res 2e-15];  k.Gamma/C = (+1.0000, +0.7462, +0.7462);  dGamma = 0.307  [15s]
+  two bulk legs (2,3)    w = 2.0 q = 2.0:  D/C = (+1.0000000, +1.0000000, +1.0000000) [im 0e+00, res 4e-16];  k.Gamma/C = (+1.0000, +0.2449, +0.2449);  dGamma = 0.916  [16s]
+PASS (b) two bulk legs (2,3): D_j = C eps k k on all three legs for all omega, khat  max |D/C - 1| = 5.8e-12, max non-eps residual 2.1e-15
+  three bulk legs, plana w = 0.5 q = 0.4:  D/C = (+1.0000000, +1.0000000, +1.0000000) [im 0e+00, res 8e-16];  k.Gamma/C = (+0.8930, +0.9068, +0.8244);  dGamma = 0.178  [24s]
+  three bulk legs, plana w = 0.5 q = 1.0:  D/C = (+1.0000000, +1.0000000, +1.0000000) [im 0e+00, res 6e-16];  k.Gamma/C = (+0.5602, +0.6148, +0.2782);  dGamma = 0.734  [24s]
+  three bulk legs, plana w = 0.5 q = 2.0:  D/C = (+1.0000000, +1.0000000, +1.0000000) [im 0e+00, res 3e-16];  k.Gamma/C = (+0.2831, +0.3670, -0.1744);  dGamma = 1.204  [24s]
+  three bulk legs, plana w = 1.0 q = 0.4:  D/C = (+1.0000000, +1.0000000, +1.0000000) [im 0e+00, res 8e-16];  k.Gamma/C = (+0.9259, +0.9359, +0.8789);  dGamma = 0.123  [24s]
+  three bulk legs, plana w = 1.0 q = 1.0:  D/C = (+1.0000000, +1.0000000, +1.0000000) [im 0e+00, res 7e-16];  k.Gamma/C = (+0.6466, +0.6929, +0.4219);  dGamma = 0.588  [23s]
+  three bulk legs, plana w = 1.0 q = 2.0:  D/C = (+1.0000000, +1.0000000, +1.0000000) [im 0e+00, res 3e-16];  k.Gamma/C = (+0.3078, +0.3928, -0.1327);  dGamma = 1.160  [25s]
+  three bulk legs, plana w = 2.0 q = 0.4:  D/C = (+1.0000000, +1.0000000, +1.0000000) [im 0e+00, res 6e-16];  k.Gamma/C = (+0.9542, +0.9605, +0.9253);  dGamma = 0.076  [24s]
+  three bulk legs, plana w = 2.0 q = 1.0:  D/C = (+1.0000000, +1.0000000, +1.0000000) [im 0e+00, res 1e-15];  k.Gamma/C = (+0.7553, +0.7884, +0.6007);  dGamma = 0.407  [23s]
+  three bulk legs, plana w = 2.0 q = 2.0:  D/C = (+1.0000000, +1.0000000, +1.0000000) [im 0e+00, res 3e-16];  k.Gamma/C = (+0.3939, +0.4728, +0.0100);  dGamma = 1.013  [23s]
+PASS (b) three bulk legs, planar, sum = 0: D_j = C eps k k on all three legs for all omega, khat  max |D/C - 1| = 8.4e-12, max non-eps residual 1.5e-15
+
+  rotation control, planar, w = q = 1 (snapped): k.Gamma/C = (0.646563, 0.692871, 0.421924)
+     rotated 0.7 rad  Khat = [1.11022302e-16 0.00000000e+00]: k.Gamma/C = (0.646563, 0.692871, 0.421924),  D/C - 1 = 9.9e-15,  |d k.Gamma/C| = 0.0e+00
+     reflected        Khat = [0. 0.]: k.Gamma/C = (0.646563, 0.692871, 0.421924),  D/C - 1 = 9.2e-15,  |d k.Gamma/C| = 0.0e+00
+PASS (b) planar Khat = 0: k.Gamma invariant under rotation and reflection of the khat (snapped Khat)  max deviation 0.0e+00
+     KSNAP = 0, unrotated       : k.Gamma/C = (0.647574, 0.689332, 0.424452)  (unstable, for the record)
+     KSNAP = 0, rotated 0.7 rad : k.Gamma/C = (0.650850, 0.687416, 0.423092)  (unstable, for the record)
+
+  one SM generation, omega_i = 0.5..1.6, sum Y^3 = -2.3e-16; two bulk legs khat = (1, -1):
+     |sum_i Y_i^3 Gamma_i| / sum_i |Y_i^3 Gamma_i| = 9.1557e-02   (amplitude sum does not vanish)
+     max |sum_i Y_i^3 D_j,i| / |C eps k k|          = 1.89e-12        (its Ward-identity defect does)
+PASS (b) anomaly-free species sum with unequal omega_i: amplitude nonzero, defect zero
+
+FAILURES: none

@@ -1,0 +1,162 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,slashed,geometry,hyperref,booktabs}
+\geometry{margin=1in}
+\newcommand{\gf}{\gamma_5}
+\newcommand{\sla}[1]{\slashed{#1}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Ub}{\bar{\mathcal U}}
+\newcommand{\script}[1]{\texttt{calc/trackJ/#1}}
+\newtheorem{prop}{Proposition}
+\title{Track J: a dictionary between the one-loop BMHV gauge breaking and a Pauli--Villars Jacobian (revised after referee report)}
+\date{\today}
+\begin{document}
+\maketitle
+
+\section{Result in one paragraph}
+This note gives a \textbf{dictionary, not a regularization}. For one closed fermion loop in strictly four-dimensional external gauge fields, the one-loop BMHV gauge breaking equals \emph{one Laurent coefficient}, the $m^0$ term of the large-$m$ expansion, of a divergent Pauli--Villars Jacobian (the finite part of the Pauli--Villars anomaly of Diaz et al.~\cite{Diaz:1989}, eqs.~(2.9), (2.10), for an inert partner~\cite{EinhornJones:1984,AGG:1984}),
+$J_m=i\,m^2\,\Tr\big[\alpha_A\gf\,(m^2-D_A^2)^{-1}\big]$, $\alpha_A=\alpha_R-\alpha_L$, where $m$ is the mass that pairs the chiral fermion with its sterile (or differently charged) partner. $\lim_{m\to\infty}J_m$ does not exist in four dimensions. Formally $J_m$ is the Jacobian of the Clancy--Kaplan--Singh (CKS, 2309.08542) deformed symmetry for $G=$ gauge transformations with the Pauli--Villars solution $\cD_m=mD_A(D_A+m)^{-1}$; that symmetry is the ordinary covariance of $D_A^{-1}$ in other variables, and the CKS exclusion of chiral gauge theories is \emph{not} evaded. The $m^0$ coefficient, computed here for an arbitrary gauge group and representation, reproduces: the abelian breaking behind $-\frac{e^2Y^2}{6}\bar A\!\cdot\!\bar\partial^2\bar A$ and $+\frac{e^4Y^4}{12}(\bar A^2)^2$ [2109.11042, eq.~(Sfct1L)]; the non-abelian breaking functionals of 2004.14398 [eqs.~(BIMSp1\_BonDeG), (BIMSp1\_BonDeGG), (BIMSp1\_BonDeGGG)] and the gauge part of its eq.~(FiniteCT1Loop); the non-$\epsilon$ part of the general counterterm of 2205.10381 [eq.~(LctA2)]; the consistent anomaly (one third of the covariant coefficient; magnitudes only, see Sec.~\ref{sec:verdict}); and in two dimensions the Jackiw--Rajaraman term $\frac1{8\pi}\tr A^2$ and the consistent anomaly $\frac1{4\pi}$. All numbers were confirmed by the referee (\texttt{calc/refJ/}). The content is Track B's recipe, and the closed formula is the heat-kernel result of 2205.10381, eq.~(anomalyFerm2), with a different regulator. No new number. Nothing is gained for the fermionic counterterm $(5+\xi)/6$; nothing is established at two loops.
+
+Status labels: \textbf{[P]} proven algebraically; \textbf{[S]} verified by a script in \texttt{calc/trackJ/}; \textbf{[C]} conjecture or unchecked argument; \textbf{[Q]} quoted from a paper, not recomputed.
+
+\section{Conventions}
+Euclidean, hermitian $\gamma_\mu$, $\gf=\gamma_1\gamma_2\gamma_3\gamma_4$ ($\tr\gf\gamma_\mu\gamma_\nu\gamma_\rho\gamma_\sigma=4\epsilon_{\mu\nu\rho\sigma}$, $\epsilon_{1234}=1$); in two dimensions $\gf=-i\gamma_1\gamma_2$. $P_{R,L}=\frac12(1\pm\gf)$. Gauge fields are hermitian matrices with the coupling absorbed, $R_\mu=A^a_\mu T^a_R$, $L_\mu=A^a_\mu T^a_L$ ($L=0$: sterile partner; abelian: $R=eY_RA$). Fields are $X(x)=\int_pe^{ipx}X(p)$.
+\begin{equation}
+D_A=\gamma_\mu(\partial_\mu+iR_\mu P_R+iL_\mu P_L),\qquad S=\int\bar\psi D_A\psi,\qquad W=-\ln Z .
+\end{equation}
+Gauge transformation with $u_{R,L}=e^{i\alpha_{R,L}}$, $\alpha_X=\alpha^aT^a_X$:
+\begin{equation}
+\psi\to\U\psi,\ \ \U=u_RP_R+u_LP_L;\qquad \bar\psi\to\bar\psi\,\Ub,\ \ \Ub=P_Lu_R^{-1}+P_Ru_L^{-1};\qquad \delta X_\mu=-\partial_\mu\alpha_X+i[\alpha_X,X_\mu].
+\end{equation}
+Then $D_{A'}=\Ub^{-1}D_A\,\U^{-1}$, $[\delta_\alpha,\delta_\beta]=\delta_{-i[\alpha,\beta]}$. Minkowski results of the papers (mostly minus) are related by $S_E=-\int d^4x_E\,\mathcal L_M$ with every contraction $a\!\cdot\! b\to-a_Eb_E$; the dimension-four bosonic terms used here contain two contractions and keep their form, so a Minkowski counterterm $S_{\rm fct}$ corresponds to the Euclidean $C_E=-S_{\rm fct}|_{\rm Eucl.\ contractions}$. For 2004.14398 ($D=\partial-igG^aT^a$) in addition $A=-gG^aT^a$, $\alpha=gc^aT^a$. The overall sign of the parity-even sector is anchored on the abelian two- and four-point terms; the relative signs of $\epsilon$ terms between Euclidean and Minkowski space were not tracked (magnitudes and internal ratios are compared).
+
+\section{Formulation (Task 1)}
+\paragraph{Mass term and Pauli--Villars solution.} The mass term $m\bar\psi\psi$ pairs $\psi_R$ with its partner $\psi_L$. It is not invariant: $\Ub\,\U=u_L^{-1}u_RP_R+u_R^{-1}u_LP_L\neq1$ unless $u_R=u_L$ (vector subgroup). In the notation of CKS: $\omega=\U^{-1}$, $\bar\omega=\Ub^{-1}$, $m_\omega=\bar\omega m\omega=m(\U\Ub)^{-1}$, and since the symmetry is local the background is transformed along with the fermions (as CKS do for reflections). The CKS Pauli--Villars solution (their eq.~(DPVdef)) with the \emph{chiral} operator is
+\begin{equation}
+\cD_m[A]=m\,\frac{D_A}{D_A+m}=m-\frac{m^2}{D_A+m},\qquad \cD_m[A]^{-1}=D_A^{-1}+\frac1m .
+\end{equation}
+\begin{prop}[\textbf{P}; \textbf{S}: \script{j4\_lattice.py}]\label{prop:gw}
+\begin{align}
+&\cD_m[A']^{-1}-\frac1m=\U\Big(\cD_m[A]^{-1}-\frac1m\Big)\Ub\qquad\text{(GW relation, CKS eq.~(GWgen))},\label{eq:gw}\\
+&\Ub^{-1}\cD_m[A]\,\U^{-1}=Q^{-1}\cD_m[A'],\qquad Q=1-\cD_m[A']X,\quad X=\frac1m\big(1-\U\Ub\big)\qquad\text{(CKS eq.~(GW1))},\\
+&\bar\chi\,\cD_m[A]\chi=\bar\chi'\cD_m[A']\chi',\qquad \chi'=\U\chi,\quad\bar\chi'=\bar\chi\,\Ub\,Q^{-1}\qquad\text{(exact deformed symmetry)},\label{eq:sym}\\
+&W[A']-W[A]=-\ln\det Q+\ln\det(\Ub\,\U)=\ln\det(D_{A'}+m)-\ln\det(D_A+m).\label{eq:jac}
+\end{align}
+\end{prop}
+\noindent Proof: $D_{A'}^{-1}=\U D_A^{-1}\Ub$ and $\cD^{-1}-1/m=D^{-1}$; the rest is CKS's algebra with $\omega,\bar\omega$ as above. The roles are: $\omega\leftrightarrow\U^{-1}$, $m_\omega\leftrightarrow m(\U\Ub)^{-1}$, $X_\omega\leftrightarrow X$ (ultralocal, field independent, a function of $\alpha_R-\alpha_L$ only in the abelian case), $Q_\omega\leftrightarrow Q$, $V\leftrightarrow-(1-D_A/m)(1+D_A/m)^{-1}$ (not unitary here, since $D_A$ is not anti-hermitian up to a similarity for chiral coupling; unitarity of $V$ is not used).
+
+\paragraph{The deformed transformation.} Infinitesimally $\delta\chi=i(\alpha_RP_R+\alpha_LP_L)\chi$ is the ordinary one and
+\begin{equation}
+\delta\bar\chi=-i\bar\chi(\alpha_RP_L+\alpha_LP_R)-\frac im\,\bar\chi\,\cD_m[A]\,\alpha_A\gf,\qquad\alpha_A\equiv\alpha_R-\alpha_L
+\end{equation}
+(from $Q^{-1}\simeq1+\cD_mX$, $X\simeq-i\alpha_A\gf/m$; the first version of this note printed the second term with the wrong sign and ordering, found by the referee; the corrected form agrees with a central difference on the lattice to $3\times10^{-9}$ while the old one is off at $O(1)$; Eq.~\eqref{eq:J} is unaffected). It depends on the gauge field through $\cD_m[A]$, and it is not local: $\cD_m=m-m^2(D_A+m)^{-1}$ has range of order $1/m$ (\textbf{S}; the lattice numbers do not determine the asymptotic rate). In the variables $\bar\chi''=\bar\chi(1+D_A/m)^{-1}$ plus a bosonic ghost it is the ordinary gauge transformation of a massless fermion with an inert ghost of mass $m$ (CKS, Sec.~II C); Eq.~\eqref{eq:jac} says the same: \emph{the Jacobian is the gauge variation of the ghost determinant}.
+
+\paragraph{Jacobian in closed form [P; S].} With $W=-\ln\det\cD_m$, $J_m[\alpha;A]\equiv\delta_\alpha W=-\ln\mathcal J$ ($\mathcal J$ the measure Jacobian of \eqref{eq:sym}):
+\begin{equation}
+\boxed{J_m[\alpha;A]=i\,m\,\Tr\big[\alpha_A\gf\,(D_A+m)^{-1}\big]=i\,m^2\,\Tr\big[\alpha_A\gf\,(m^2-D_A^2)^{-1}\big]}\label{eq:J}
+\end{equation}
+(the second form uses $\gf D_A\gf=-D_A$ and cyclicity). It is Fujikawa's Jacobian with regulator function $(1-D_A^2/m^2)^{-1}$ of the gauge-\emph{non}covariant operator $D_A^2$, and it is proportional to the charge mismatch $\alpha_R-\alpha_L$ at the insertion.
+
+\paragraph{Finite-matrix checks [S].} \script{j4\_lattice.py}: two-dimensional $8\times8$ lattice, naive fermion, rough random $U(1)$ links coupled to $\psi_R$ only, rough finite gauge transformation; every operator at $U'$ is rebuilt from the transformed links. Verified to $10^{-13}$ or better: covariance of $D$, \eqref{eq:gw}--\eqref{eq:jac} (with controls: the relation fails without the $1/m$ subtraction, the naive transformation is not a symmetry of $\bar\chi\cD_m\chi$), $\det(\Ub\U)=1$, and that the massless lattice determinant is exactly invariant so that all of the non-invariance ($W[U']-W[U]=-6.85$ in the sample) is the ghost's. Eq.~\eqref{eq:J} agrees with a central difference of $W$ to $2\times10^{-9}$. $Q$ depends on the links ($|Q[U']-Q[1]|/|Q[1]|=0.47$).
+
+\paragraph{Differences.}
+\emph{L\"uscher's chiral gauge theories} (hep-lat/9811032, hep-lat/0006014): the Dirac operator is a gauge-\emph{covariant} vector-like GW operator, the chiral action $\bar\psi D\hat P_-\psi$ is exactly gauge invariant, the modified chiral symmetry is a \emph{global} symmetry used to define field-dependent projectors, and the non-invariance sits in the measure through the field dependence of $\hat P_-$; for anomaly-free content a local measure current removes it, with no counterterms. Here the operator is not covariant, the action is invariant only under a field-dependent transformation of range $1/m$ that acts on the fermions \emph{and} the gauge field, the measure is the naive one, the Jacobian is nonzero even for anomaly-free content, and its non-anomalous part must be cancelled by a local non-invariant counterterm. \emph{Ordinary chiral GW:} there $\bar\omega\omega=e^{2i\alpha\gf}$ with global $\alpha$, the operator is vector covariant, and the Jacobian is topological (the index). Here $\alpha(x)$ is local and the Jacobian is a local functional with parity-even, non-topological terms, because $D_A^2$ is not covariant. The present structure is the Pauli--Villars row of the project's dictionary, not the overlap row.
+
+\paragraph{What the relation is not (referee, C3).} (i) Since $\cD_m^{-1}-1/m=D_A^{-1}$, relation \eqref{eq:gw} \emph{is} the covariance of the massless propagator; it holds for the Pauli--Villars solution of any covariant operator and fails for any non-covariant one. The deformed symmetry is the ordinary gauge symmetry of a massless fermion with an inert ghost. This is the same emptiness the project found for its step-1 relation. (ii) ``Symmetric action plus Jacobian'' is a change of packaging relative to 2205.10381, which has an invariant measure and a non-invariant evanescent action (its eq.~(anomalyFerm1)); Eq.~\eqref{eq:star} below is the dictionary. (iii) There is no lattice route. The relation needs an $h[U]$ covariant under chiral gauge transformations; the naive operator has this and is doubled (four species in Sec.~4, parity-odd parts cancel, no anomaly). An overlap operator built from a Wilson kernel with an inert partner violates the relation by $0.74$--$0.79$ and its determinant changes at $O(1)$ under a gauge transformation, whichever links the Wilson term uses (referee, \texttt{calc/refJ/r1\_lattice.py}). That is a gauge non-invariant formulation needing counterterms, the class of the gauge-fixing (``Rome'') approach, not L\"uscher's construction and not the Narayanan--Neuberger overlap. (iv) The CKS statement that their class does not include chiral gauge theories is \textbf{not evaded}: the regulator mass breaks the gauge symmetry, the result is not a regularization of the chiral gauge theory (next section), and the construction only organizes the breaking.
+
+\section{Computation (Task 2)}
+\paragraph{Expansion and UV treatment.} $(D_A+m)^{-1}=\sum_n(-1)^nS(VS)^n$, $S(q)=(m-i\sla q)/(q^2+m^2)$, $V=i\gamma_\mu(R_\mu P_R+L_\mu P_L)$:
+\begin{align}
+J^{(n)}_m&=\sum_{\chi}\int_{p_1\ldots p_n}\tr_c\big[\alpha_A(-\textstyle\sum p)\,X^{\chi_1}_{\mu_1}(p_1)\cdots X^{\chi_n}_{\mu_n}(p_n)\big]K^{\chi}_{\mu_1\ldots\mu_n}(p_1,\ldots,p_n;m),\\
+K^{\chi}&=i\,m\,(-i)^n\!\!\int\!\frac{d^4k}{(2\pi)^4}\tr\big[\gf S(k+P_1)\gamma_{\mu_1}P_{\chi_1}S(k+P_2)\cdots\gamma_{\mu_n}P_{\chi_n}S(k)\big],\quad P_j=p_j+\ldots+p_n .
+\end{align}
+Power counting: degree $2-n$. \emph{$J_m$ is not finite}: at $n=1$ (and $n=2$ for $L\neq0$) it is logarithmically divergent, the divergence multiplying $m^2\times$(local, dimension two). The ratio operator regulates only the phase of the determinant (as CKS state); the hypothesis' parenthesis ``should make $J_m$ finite'' is false in four dimensions and true in two. Stated treatment: any mass-independent regulator of the four-dimensional integral (sharp cutoff on $|k|$ with the routing above), removed before $m\to\infty$. Regulator and routing dependence, including the surface term of the linearly divergent $n=1$ integral, is confined to the $m^2$ term (dimensional analysis; checked for two cutoffs below). Example, $n=1$, sterile partner, exact in $p$:
+\begin{equation}
+K^R_\mu=-2i\,p_\mu\,m^2B_0(p^2;m),\qquad16\pi^2K^R_\mu=-2ip_\mu\Big[\underbrace{m^2(\ln\tfrac{\Lambda^2}{m^2}-1)}_{\delta(\text{photon mass term})}-\underbrace{\tfrac{p^2}{6}}_{m^0}+\underbrace{\tfrac{p^4}{60m^2}-\ldots}_{\to0}\Big].
+\end{equation}
+The power term is $m^2(\ln\Lambda^2-\ln m^2-1)$ times the variation of $\frac{1}{16\pi^2}\int\tr A^2$; the scale-free mode measure annihilates it ($\int d^{-2\epsilon}\hat k\,\hat k^2\ln\hat k^2=0$; the referee checked the one integral that matters directly in $d$ dimensions). $J_m\to0$ for $m\to0$ at fixed non-zero momentum. \textbf{$\lim_{m\to\infty}J_m$ does not exist}: the Pauli--Villars theory with this mass needs, besides the finite counterterm, the divergent one $m^2\ln(\Lambda^2/m^2)\tr(R-L)^2$, and it leaves the modulus of the determinant and all open lines unregulated. BMHV is one Laurent coefficient of the Pauli--Villars Jacobian, not the Pauli--Villars regularization.
+
+\paragraph{The $m^0$ term [S].} \script{j1\_kernels.wl} (Mathematica, explicit matrices, Taylor expansion in external momenta $=$ large-mass expansion, symmetric integration; every term kept is individually convergent and $m$ independent, both asserted in the code) gives all colour-ordered kernels for all chirality assignments, $n\le4$. For the sterile partner, in units $1/16\pi^2$ (\script{j2\_structure.py}, fits with residual $<10^{-14}$):
+\begin{align}
+K^R_\mu&=\tfrac i3\,p^2p_\mu,\nonumber\\
+K^{RR}_{\mu\nu}&=\tfrac i3\big[(p_1^2-p_2^2)\delta_{\mu\nu}-2p_{1\mu}p_{1\nu}+2p_{2\mu}p_{2\nu}\big]-\tfrac{2i}3\epsilon_{\mu\nu\rho\sigma}p_{1\rho}p_{2\sigma},\nonumber\\
+K^{RRR}_{\mu\nu\rho}&=\tfrac i3\,q_\sigma\big[\delta_{\mu\nu}\delta_{\rho\sigma}-\delta_{\mu\rho}\delta_{\nu\sigma}+\delta_{\mu\sigma}\delta_{\nu\rho}\big]-\tfrac i3\epsilon_{\mu\nu\rho\sigma}q_\sigma,\quad q=p_1+p_2+p_3,\qquad K^{RRRR}=0.\label{eq:kernels}
+\end{align}
+In position space ($\Delta\equiv[J_m]_{m^0}$), for any group and representation:
+\begin{align}
+\Delta_{\rm even}&=-\delta_\alpha C_E,\qquad C_E=\frac{1}{16\pi^2}\int\tr\Big\{\tfrac16A_\mu\partial^2A_\mu-\tfrac{2i}3\partial_\mu A_\nu[A_\mu,A_\nu]-\tfrac12A_\mu A_\mu A_\nu A_\nu+\tfrac5{12}A_\mu A_\nu A_\mu A_\nu\Big\}\ \ (\mathrm{mod}\ \tr F^2),\label{eq:CE}\\
+\Delta_{\rm odd}&=-\frac{i}{24\pi^2}\int\epsilon_{\mu\nu\rho\sigma}\tr\Big[\alpha\,\partial_\mu\Big(A_\nu\partial_\rho A_\sigma+\tfrac i2A_\nu A_\rho A_\sigma\Big)\Big].\label{eq:odd}
+\end{align}
+
+\paragraph{Independent numerical check of the $m$ dependence [S].} \script{j5\_mdependence.py} integrates the untruncated four-dimensional integrands by quadrature (numpy, a different $\gamma$ representation, no Taylor expansion). (a) $n=1$ with sharp cutoffs $\Lambda=40,80$: the subtracted combination $K_4(P)/P-K_4(P_0)/P_0$ equals $2im^2[f(P^2/m^2)-f(P_0^2/m^2)]$, $f(r)=\int_0^1dx\ln(1+x(1-x)r)$, independent of $\Lambda$, and tends to $\frac i3(P^2-P_0^2)$. (b) $n=3$ at $p_1=p$, $p_2=p_3=0$: five tensor components as functions of $m/|p|$ tend to $(+,+,-,+,-)\frac i3|p|$ for $m\gg|p|$, including the $\epsilon$ component, and to zero for $m\to0$. Numbers in \script{j5\_mdependence.out}.
+
+\paragraph{Tests of the hypothesis [S] (\script{j3\_functional.py}).} $\Delta$ is evaluated from the kernels on random matrix-valued Fourier polynomials ($N\times N$ hermitian, non-commuting, generic momenta); the counterterms are typed in from the papers and varied numerically. Nothing is compared with itself.
+\begin{center}\small\begin{tabular}{p{5.6cm}p{5.0cm}p{4.2cm}}\toprule
+claim & benchmark & result\\\midrule
+abelian: $\Delta_{\rm even}=-\delta[\frac16A\partial^2A-\frac1{12}(A^2)^2]$ & 2109.11042 (Sfct1L): $-\frac{e^2Y^2}6$, $+\frac{e^4Y^4}{12}$; Track B/C & holds (A4)\\
+non-abelian: $\Delta_{\rm even}=-\delta C_E$, Eq.~\eqref{eq:CE} & 2004.14398 (FiniteCT1Loop), gauge part & holds (A1); free fit gives $(\frac16,0,-\frac23,-\frac12,\frac5{12})$ (A3)\\
+kernels \eqref{eq:kernels} $=$ breaking Green functions & 2004.14398 (BIMSp1\_BonDeG), (\ldots BonDeGG), (\ldots BonDeGGG) & same tensors, ratios $1{:}1{:}1$\\
+$\Delta_{\rm odd}$: consistent anomaly, cubic term $\frac i2$ & Bardeen/WZ form & holds (B1--B3)\\
+consistent $=\frac13$ covariant; engine gives ABJ & vector-like run: $-2i\alpha\frac{1}{32\pi^2}\epsilon FF$ & holds (B4, B5)\\
+Wess--Zumino, $R$-only and general $(R,L)$ & $\delta_a\Delta[b]-\delta_b\Delta[a]=\Delta[-i[a,b]]$ & holds (C1--C3)\\
+general $(R,L)$: $\Delta_{\rm even}=-\delta C$ & 2205.10381 (LctA2), non-$\epsilon$ terms & holds (E)\\
+abelian partner charge: $(Y_R-Y_L)^2$, $(Y_R-Y_L)^4$, $Y_R^3-Y_L^3$ & 2411.02543 (Sfct\_YLYR\_1-Loop) & holds (D)\\\bottomrule
+\end{tabular}\end{center}
+Sign of the hypothesis: with the measure Jacobian $\mathcal J=e^{-J_m}$, $\Delta_{\rm BMHV}\equiv\delta_\alpha W_{\rm BMHV}=-[\ln\mathcal J]_{m^0}$ and $\delta_\alpha C_E=-\Delta_{\rm even}$, as conjectured. What is \emph{computed} here is $[J_m]_{m^0}$; that it equals the BMHV breaking is established by Eq.~\eqref{eq:star} of Sec.~\ref{sec:status} under the conditions listed there, and is consistent with the published BMHV results above. Eq.~\eqref{eq:odd} is for the sterile partner; for general non-abelian $(R,L)$ the parity-odd part is the vector-conserving (Bardeen) form, which differs from ``$R$ anomaly minus $L$ anomaly'' by the variation of the $\epsilon$ counterterm of (LctA2); that part was not tested. The magnitudes of the anomaly terms agree with 2004.14398: $\frac13d_R^{abc}$ in (BIMSp1\_BonDeGG) and $\mathcal D_R^{abcd}/(3\cdot3!)$ in (BIMSp1\_BonDeGGG). \emph{Side observation} (confirmed by the referee): their summary eq.~(Anomalies) prints an extra factor $S_2(R)$ in the first term, inconsistent with their own (BIMSp1\_BonDeGG) and with the result here. The review 2303.09120 repeats the expression with the same $S_2(R)$ and a different relative sign between the two terms. No erratum was found on arXiv or INSPIRE; the journal page was not checked. The signs of $\epsilon$ terms relative to the papers remain unverified here, so the relative-sign discrepancy between the two papers is not decided.
+
+\paragraph{Two dimensions [S] (\script{j6\_twodim.py}).} $J_m$ is finite. Kernels in units $1/4\pi$: $K^R_\mu=-ip_\mu-\epsilon_{\mu\nu}p_\nu$, i.e.
+\begin{equation}
+\Delta^{2D}=\frac1{4\pi}\int\tr\big[\alpha(-\partial\!\cdot\!A-i\epsilon_{\mu\nu}\partial_\mu A_\nu)\big],\qquad \Delta_{\rm even}=-\delta_\alpha\Big[\frac1{8\pi}\int\tr A_\mu A_\mu\Big],
+\end{equation}
+the Jackiw--Rajaraman counterterm of Track A (its boxed eq.~(ct), $\frac{e^2}{8\pi}(c_+-c_-)^2\int A^2$; with a charged partner $\frac1{8\pi}\tr(R-L)^2$, also verified), and the consistent anomaly $\frac1{4\pi}$, half the covariant one (the vector-like run gives the covariant $-2i\alpha\frac1{2\pi}F_{12}$). As a second UV treatment the $O(\alpha A)$ Jacobian of the \emph{lattice} operator of Sec.~3 was summed in momentum space: $K_{\rm lat}/p\to-4i$ (four species, parity-odd parts cancel), with deviations $0.32,0.084,0.023,\ldots\propto m^2$ at $m=0.4,0.2,0.1,\ldots$ and $p/m=0.07$.
+
+\section{Does the Jacobian language add anything? (Task 3)}
+\paragraph{(a) Closed formula for any group: yes, but it is in the literature.} From \eqref{eq:J}, $m^2(m^2-D_A^2)^{-1}=\int_0^\infty dt\,m^2e^{-tm^2}e^{tD_A^2}$ (the Laplace step of Diaz et al.~\cite{Diaz:1989}, eq.~(2.19); their eqs.~(2.16)--(2.20) already show that the finite part of a Pauli--Villars ratio equals the Fujikawa heat-kernel coefficient, for a vector-coupled Dirac fermion) and the heat-kernel expansion $e^{tD^2}(x,x)=(4\pi t)^{-2}\sum_nt^na_n(x)$ give $m^2\!\int\!dt\,t^{n-2}e^{-tm^2}=m^{4-2n}\Gamma(n-1)$: $n=0$ vanishes ($\tr\gf=0$), $n=1$ is the divergent $m^2$ term, $n=2$ is $m^0$ with unit weight, $n\ge3$ decouple. Hence
+\begin{equation}
+\Delta[\alpha;A]=\big[J_m\big]_{m^0}=\frac{i}{16\pi^2}\int d^4x\,\tr\big[\alpha_A\gf\,a_2(x;D_A^2)\big]\qquad\textbf{[P, given the expansion; }a_2\textbf{ not evaluated here]}.
+\end{equation}
+\textbf{(Added 2026-11-23, refereed reading notes/reading\_horejsi\_novotny.md:)} for abelian vector and axial backgrounds this whole statement, the evanescent-mass integral of a PV-type Jacobian, its $M^0$ coefficient and its $\zeta$-function form, is already Novotn\'y, IJMPA 6 (1991) 3201, \S7, eqs.~(7.5)--(7.9) and p.~3215; for general $(T_R,T_L)$ it is the following. This is eq.~(anomalyFerm2) of 2205.10381, $\lim_{d\to4}L_a\Gamma^{(d)}_{\rm Gauge}|_{(1)}=\frac{i}{8\pi^2}\tr[T^a_A\gf a_2]$ (their $T_A=\frac12(T_R-T_L)$), which they obtain in BMHV from the $d$-dimensional heat kernel, where $-(d-4)\Gamma(d/2-n)$ survives only at $n=2$ (their eq.~(4dfermionAnomaly1)); they state that the result ``was first obtained in Ref.~[Balachandran:1981cs] via this same method'' (read since from the KEK scan of the Syracuse preprint in \texttt{papers\_nonarxiv/Balachandran1982/}, \texttt{notes/predraft\_checks.md} \S3.3: their eq.~(4.5), $\frac1{16\pi^2}\int\theta_a\tr\lambda^a\gf a_2$, is the formula below in the same normalization, derived as a zeta-function-regularized Fujikawa Jacobian, and their eq.~(4.15) is the local counterterm that removes the non-$\epsilon$ part; no dimensional regularization, $\gf$ prescription or Pauli--Villars mass appears there, so the BMHV statement is 2205.10381's). Stated plainly: \emph{the closed formula is the heat-kernel result of 2205.10381 (and, as a Fujikawa Jacobian with its counterterm, of Balachandran et al.\ 1982) with a different regulator.} By Eq.~\eqref{eq:star}, $-(d-4)\Gamma(d/2-n)$ is $-\int d^{-2\epsilon}\hat k$ of the Pauli--Villars weight, so the two are the same computation mode by mode, in the opposite packaging (theirs: invariant measure, breaking action; the general equivalence of the two packagings, invariant Pauli--Villars measure with anomaly from the mass term versus Fujikawa measure, is Diaz et al.~\cite{Diaz:1989}, p.~3960 and eqs.~(4.26)--(4.27)). The endpoint, the prefactor $T_A$, the validity for any $(T_R,T_L)$ and polynomiality are all there. The referee searched the TeX in \texttt{papers/} and did not find the identification with a Pauli--Villars mass or a Jacobian stated; that is a remark about wording, not a new result. This track adds an independent diagrammatic evaluation. The non-abelian comparison requested: Eq.~\eqref{eq:CE} is the gauge part of (FiniteCT1Loop) of 2004.14398 rewritten with $g^2S_2(R)G^a\partial^2G^a=\tr\mathbb A\partial^2\mathbb A$, $g^2S_2S_{GGG}=i\tr\partial_\mu\mathbb A_\nu[\mathbb A^\mu,\mathbb A^\nu]$, $g^2S_2S_{GGGG}=\frac14\tr[\mathbb A_\mu,\mathbb A_\nu]^2$, modulo the invariant $5(S_{GG}+S_{GGG}+S_{GGGG})$: two-point $-\frac{S_2}{6}G\partial^2G$, three-point $-\frac{4}{6}S_2\,S_{GGG}$, four-point $-\frac56S_2S_{GGGG}+\frac{(T_R)^{abcd}}{12}g^4GGGG$. All five coefficients are reproduced (A1, A3).
+
+\paragraph{(b) Polynomiality and the charge mismatch: an explanation, not new.} Polynomial: the $m^0$ term of the large-mass expansion of a one-loop integral with only massive lines is a Taylor coefficient, hence local, of dimension four. Mismatch: \eqref{eq:J} carries $\alpha_R-\alpha_L$, so $\Delta\equiv0$ when $T_R=T_L$ \textbf{[P]}. The stronger statement ``depends only on the axial combination'' is true for the parity-even part in the abelian case ($\propto(Y_R-Y_L)^2,(Y_R-Y_L)^4$, test D, matching Ebert et al.) and false in general: the anomaly is $\propto Y_R^3-Y_L^3=(Y_R-Y_L)(Y_R^2+Y_RY_L+Y_L^2)$, and in the non-abelian case the vector part enters through $D^{\mathcal V}$ and $[\mathcal V,\mathcal A]$. What holds in general is vector covariance, $\delta^V_\beta\Delta[\alpha_A]=\Delta[-i[\beta,\alpha_A]]$ (test C3).
+
+\paragraph{(c) Fermionic counterterm: no.} \textbf{[P; S: \script{j7\_openline.py}]} The $\chi$ propagator in a background is $\cD_m^{-1}=D_A^{-1}+1/m$, and the contact term drops between chiral vertices ($\gamma_\mu P_R\cdot\gamma_\nu P_R=0$). An open line with photon exchange is therefore the unregulated massless line; $m$ does not enter, the deformed-symmetry Ward identity on it is the ordinary one, and whatever regulates the photon loop decides the result. In BMHV the fermion on the open line \emph{is} the massive mode (not a ratio operator) and the photon in the same loop carries the same $\hat k$. Recomputing the four radial constants: photon with the mode mass gives $(5+\xi)/6$, massless photon $(3+\xi)/2$ (Dirac algebra taken from Track B). This confirms the final referee: $(5+\xi)/6$ is an FDF/$R_2$ rational term, not a property of the fermion determinant and not a Jacobian.
+
+\paragraph{(d) Two loops: not established (an argument, no computation).} $\det\cD_m$ regulates one closed fermion loop with a single common mass; averaged over a dynamical four-dimensional photon it gives products such as $[\Pi(0)-\Pi(m)]^2$ and leaves photon subintegrations unregulated, whereas two-loop BMHV has two independent evanescent momenta, one shared with the photon. Track H found that the literal mode recipe fails at two loops (subdivergences give poles and logarithms); the Jacobian inherits this, since it \emph{is} that recipe for the determinant. All of this is \textbf{[C]}: nothing was computed at two loops in this track, and whether a subtracted version exists is open. The verdict is ``not established'', not ``negative''.
+
+\section{Status of the mode integral (Task 4)}\label{sec:status}
+\begin{itemize}
+\item \emph{Exact [P,S]:} Prop.~\ref{prop:gw} and Eq.~\eqref{eq:J}, for any finite-dimensional (lattice) $D_A$ covariant under $G$; $W_{\rm PV}(m)=g(0)-g(m)$ with $g(m)=-\ln\det(D_A+m)$.
+\item \emph{Exact in the continuum, given a mass-independent 4D regulator [S]:} the $m^0$ coefficient of $J_m$, Eqs.~\eqref{eq:kernels}--\eqref{eq:odd}. Regulator and routing dependence sits in $m^2\times$local.
+\item \emph{The connecting step (referee, M1) [P; S: \texttt{calc/refJ/r4\_bmhv\_link.py}, referee's code].} For four-dimensional external fields and four-dimensional $\alpha$, the BMHV operator at fixed evanescent loop momentum is $D_{\rm BMHV}=\bar D_A+i\hat{\sla k}$. $\hat{\sla k}$ commutes with $\gf$ and with $\alpha(\bar x)$, so it transforms exactly like the sterile-partner mass, $\Ub^{-1}\hat{\sla k}\,\U^{-1}=\hat{\sla k}(1-i\alpha_A\gf+\ldots)$, and $\delta_\alpha W_{\rm BMHV}=-i\Tr[\alpha_A\gf D_{\rm BMHV}^{-1}(i\hat{\sla k})]$. With $\Gamma=\hat{\sla k}/|\hat k|$, $\gamma'_\mu=-i\Gamma\bar\gamma_\mu$ is a hermitian four-dimensional Clifford set with the same $\gf$ and $(\bar D_A+i\mu\Gamma)^{-1}i\mu\Gamma=\mu(D'_A+\mu)^{-1}$. Hence, exactly and mode by mode,
+\begin{equation}
+\boxed{\ \Delta_{\rm BMHV}[\alpha;A]=-\int d^{-2\epsilon}\hat k\;J_{|\hat k|}[\alpha;A]\ }\qquad\Longrightarrow\qquad\Delta_{\rm BMHV}=[J_m]_{m^0}-J_{0^+}\label{eq:star}
+\end{equation}
+by the mode lemma $\int d^{-2\epsilon}\hat k\,g(\hat k^2)=g(0^+)-[g]_{s^0}$ (Track A Lemma ``hat'', Track B Lemma ``measure''). The referee checked the first equality on finite matrices with an explicit six-dimensional Clifford algebra (ten digits). This turns ``matched'' into ``established'', under the conditions:
+\begin{enumerate}
+\item one closed fermion loop in external fields, no photon inside the loop;
+\item external fields, momenta and $\alpha$ strictly four-dimensional, vertices $\bar\gamma P_{R,L}$ only (otherwise the $\partial_{\hat\mu}\alpha$ term of 2205.10381 eq.~(anomalyFerm1) and the divergent evanescent counterterm $\bar A\hat\partial^2\bar A$ appear);
+\item the large-$m$ expansion is $m^2(a+b\ln m^2)+c+O(1/m^2)$ with no $m^0\ln m^2$ term (true here; a logarithm at $m^0$ would be a $1/\epsilon$ pole in the breaking);
+\item $J_{0^+}=0$;
+\item the infrared end is not uniform in the external momenta: $J_m\to0$ holds at fixed non-zero momentum, while for constant fields $W_{\rm PV}$ keeps the $m$-independent quartic term for all $m>|A|/2$ (referee, \texttt{r3\_effpot}). ``Non-exceptional momenta'' is a real condition on the order of limits; it does no harm because $\Delta$ is a polynomial extracted at generic momenta.
+\end{enumerate}
+For the divergent $m^2$ piece the first equality exchanges the cutoff limit with the $\hat k$ integration; the referee verified the one relevant integral in closed form in $d$ dimensions. The attribution of the constant to the heavy mode is regulator dependent (final referee m6); only the difference is meaningful.
+\item \emph{Heat-kernel form of the same statement [P+Q]:} both $[J_m]_{m^0}$ and the BMHV breaking (2205.10381, eq.~(4dfermionAnomaly1), quoted) equal the same $a_2$ coefficient.
+\item \emph{Where it breaks:} open fermion lines and any loop containing a photon (item c); more than one loop (item d); evanescent external momenta; vertices containing $\hat\gamma$.
+\end{itemize}
+
+\section{Verdict and weak points}\label{sec:verdict}
+A rewording; no new number (the referee concurs). Accurate statement: for one fermion loop in four-dimensional external fields the BMHV breaking is one Laurent coefficient of a divergent Pauli--Villars Jacobian, of a symmetry that is the ordinary gauge symmetry in other variables, in a construction that is not a regularization and has no gauge-invariant lattice counterpart. It is Track B's recipe and the heat-kernel formula of 2205.10381 in different words. The one real consequence of the framing is item (c): Ward identities on open lines are the ordinary ones, so $(5+\xi)/6$ cannot come from it. Item (d) is not established.
+
+Weak points: (1) the Euclidean--Minkowski dictionary is anchored on the abelian parity-even terms; signs of $\epsilon$ terms relative to the papers were not established, only magnitudes and internal ratios. (2) $a_2$ of $D_A^2$ was not evaluated; the comparison with 2205.10381 is through its counterterm (LctA2, non-$\epsilon$ part), not through its eqs.~(A21), (A22), and the $\epsilon$ part of (LctA2) was not tested. (3) $\Delta_{\rm BMHV}=[J_m]_{m^0}$ rests on Eq.~\eqref{eq:star}, whose finite-matrix check and $d$-dimensional integral are the referee's; no BMHV integral was computed by the author. (4) The $n=2$ logarithmic divergence for $L\neq0$ and the finite-$m$ dependence of the $n=2$ kernel were not examined numerically (only $n=1$ and one $n=3$ kinematics). (5) Item (c) recomputes radial integrals only. (6) Item (d) is an argument. (7) Scalars and Yukawa couplings of 2004.14398 are outside the scope.
+
+\section{Scripts}
+\texttt{j1\_kernels.wl} (run with argument 4 or 2; writes \texttt{kernels\_d4.json}, \texttt{kernels\_d2.json}), \texttt{jlib.py}, \texttt{j2\_structure.py}, \texttt{j3\_functional.py} (about four minutes), \texttt{j4\_lattice.py}, \texttt{j5\_mdependence.py}, \texttt{j6\_twodim.py}, \texttt{j7\_openline.py}; outputs in the corresponding \texttt{.out} files.
+
+\begin{thebibliography}{9}
+\bibitem{Diaz:1989} A.~Diaz, W.~Troost, P.~van Nieuwenhuizen and A.~Van Proeyen, ``Understanding Fujikawa regulators from Pauli--Villars regularization of ghost loops,'' Int.\ J.\ Mod.\ Phys.\ A \textbf{4} (1989) 3959 (read; see \texttt{notes/nonarxiv\_check\_diaz.md}).
+\bibitem{EinhornJones:1984} M.~B.~Einhorn and D.~R.~T.~Jones, Phys.\ Rev.\ D \textbf{29} (1984) 331 (cited via Diaz et al.\ p.~3961, not read).
+\bibitem{AGG:1984} L.~Alvarez-Gaum\'e and P.~Ginsparg, Nucl.\ Phys.\ B \textbf{243} (1984) 449 (cited via Diaz et al.\ p.~3961, not read).
+\end{thebibliography}
+\end{document}

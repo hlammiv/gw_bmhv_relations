@@ -1,0 +1,52 @@
+== one-loop triangle T
+   H0   ep^0: 4/3
+   H0   ep^1: 26/9
+   H1   ep^1: 4*pq/3
+   H2   ep^0: -2*qq/3
+   H2   ep^1: (8*pq**2 - 5*qq)/9
+   S1   ep^0: 2*qq/3
+   S1   ep^1: -2*qq*(3*Lq - 8)/9
+   tot  ep^0: 4/3
+   tot  ep^1: -(6*Lq*qq - 8*pq**2 - 12*pq - 11*qq - 26)/9
+== kinetic insertions, unit coefficient, sum over lines
+   H0   ep^0: -4
+   H0   ep^1: -10
+   H1   ep^1: -4*pq
+   H2   ep^0: 2*qq
+   H2   ep^1: -(8*pq**2 - 7*qq)/3
+   S1   ep^0: -2*qq
+   S1   ep^1: 2*qq*(Lq - 3)
+   tot  ep^0: -4
+   tot  ep^1: (6*Lq*qq - 8*pq**2 - 12*pq - 11*qq - 30)/3
+== singular counterterms (-xi/ep)(3 vertex + kinetic)
+   H0   ep^0: 4*xi/3
+   H2   ep^0: -2*qq*xi/3
+   S1   ep^0: 2*qq*xi/3
+   tot  ep^0: 4*xi/3
+== finite counterterm (5+xi)/6 kinetic
+   H0   ep^0: -2*(xi + 5)/3
+   H2   ep^0: qq*(xi + 5)/3
+   S1   ep^0: -qq*(xi + 5)/3
+   tot  ep^0: -2*(xi + 5)/3
+== two-loop diagrams, Feynman part
+   H0   ep^0: 8/3
+   H2   ep^0: 19*qq/12
+   S1   ep^0: -4*qq/3
+   S2   ep^0: -qq/4
+   tot  ep^0: 8/3
+== two-loop diagrams, coefficient of (1-xi)
+   H0   ep^0: 2/3
+   H2   ep^0: -13*qq/24
+   S1   ep^0: -qq/9
+   S2   ep^0: 47*qq/72
+   tot  ep^0: 2/3
+== TOTAL k2 = diagrams + singular + finite counterterms
+   H2   ep^0: 5*qq*(xi + 13)/24
+   S1   ep^0: 4*qq*(xi - 7)/9
+   S2   ep^0: -qq*(47*xi - 29)/72
+== diagrams + singular counterterms (no finite counterterm)
+   H0   ep^0: 2*(xi + 5)/3
+   H2   ep^0: -qq*(3*xi - 25)/24
+   S1   ep^0: qq*(7*xi - 13)/9
+   S2   ep^0: -qq*(47*xi - 29)/72
+   tot  ep^0: 2*(xi + 5)/3

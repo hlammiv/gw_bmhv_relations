@@ -1,0 +1,10 @@
+one loop: s_B = 2 + eps^(-1) - Lp   s_N = 1 + eps^(-1) - Lp
+renormalised one loop: s_B^R = 3 - Lp  s_N^R = 1 - Lp   z1 = 2
+Y^4:  s_B^(2) = 109/72 - 1/(2*eps^2) - 7/(12*eps) - (3*Lp)/2 + Lp^2/2
+      s_N^(2) = -5/8 - 1/(2*eps^2) - 3/(4*eps) + Lp/2 + Lp^2/2
+      s_B - s_N = 77/36 + 1/(6*eps) - 2*Lp
+      s_B - s_N - z1*s_N^R(1) = 5/36 + 1/(6*eps)
+Y^2TrY^2:  s_B^(2) = -62/27 - 1/(9*eps) + Lp
+           s_N^(2) = -7/4 - 1/(2*eps) + Lp
+           s_B - s_N = -59/108 + 7/(18*eps)
+paper eq.(2-loop fermion self energy div): BMHV: -(Y^2 TrY^2/(9 eps) + Y^4 (7/(12 eps) + 1/(2 eps^2))) ; QED: -(Y^2 TrY^2/eps + Y^4(3/(4 eps) + 1/(2 eps^2)))  [QED Dirac loop = 2 x NDR chiral loop]

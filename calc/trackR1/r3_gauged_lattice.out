@@ -1,0 +1,44 @@
+A. BMHV per-mode R_A(khat) on L = 96
+   free               mu = 0.4: |R - (-2i mu gh)(-Dslash^2+mu^2)^-1| / |R| = 4.4e-16;  |R(n e,0)| n = 2, 10, 20, 40: 2.92e-01 6.19e-03 8.85e-05 2.57e-08;  rate 0.4101  (asinh mu = 0.3900, CT bound ln(1+mu/4) = 0.0953)
+   ok  exact per-mode formula (free, mu = 0.4)
+   free               mu = 0.2: |R - (-2i mu gh)(-Dslash^2+mu^2)^-1| / |R| = 5.0e-16;  |R(n e,0)| n = 2, 10, 20, 40: 2.90e-01 2.94e-02 2.90e-03 4.04e-05;  rate 0.2160  (asinh mu = 0.1987, CT bound ln(1+mu/4) = 0.0488)
+   ok  exact per-mode formula (free, mu = 0.2)
+   free               mu = 0.1: |R - (-2i mu gh)(-Dslash^2+mu^2)^-1| / |R| = 2.2e-15;  |R(n e,0)| n = 2, 10, 20, 40: 2.28e-01 5.39e-02 1.46e-02 1.68e-03;  rate 0.1116  (asinh mu = 0.0998, CT bound ln(1+mu/4) = 0.0247)
+   ok  exact per-mode formula (free, mu = 0.1)
+   dipole Q=0         mu = 0.4: |R - (-2i mu gh)(-Dslash^2+mu^2)^-1| / |R| = 4.1e-16;  |R(n e,0)| n = 2, 10, 20, 40: 2.92e-01 6.19e-03 8.85e-05 2.57e-08;  rate 0.4101  (asinh mu = 0.3900, CT bound ln(1+mu/4) = 0.0953)
+   ok  exact per-mode formula (dipole Q=0, mu = 0.4)
+   dipole Q=0         mu = 0.2: |R - (-2i mu gh)(-Dslash^2+mu^2)^-1| / |R| = 6.7e-16;  |R(n e,0)| n = 2, 10, 20, 40: 2.90e-01 2.94e-02 2.90e-03 4.04e-05;  rate 0.2160  (asinh mu = 0.1987, CT bound ln(1+mu/4) = 0.0488)
+   ok  exact per-mode formula (dipole Q=0, mu = 0.2)
+   dipole Q=0         mu = 0.1: |R - (-2i mu gh)(-Dslash^2+mu^2)^-1| / |R| = 4.0e-15;  |R(n e,0)| n = 2, 10, 20, 40: 2.28e-01 5.39e-02 1.46e-02 1.68e-03;  rate 0.1117  (asinh mu = 0.0998, CT bound ln(1+mu/4) = 0.0247)
+   ok  exact per-mode formula (dipole Q=0, mu = 0.1)
+   uniform Q=1        mu = 0.4: |R - (-2i mu gh)(-Dslash^2+mu^2)^-1| / |R| = 1.0e-15;  |R(n e,0)| n = 2, 10, 20, 40: 2.92e-01 6.19e-03 8.85e-05 2.57e-08;  rate 0.4102  (asinh mu = 0.3900, CT bound ln(1+mu/4) = 0.0953)
+   ok  exact per-mode formula (uniform Q=1, mu = 0.4)
+   uniform Q=1        mu = 0.2: |R - (-2i mu gh)(-Dslash^2+mu^2)^-1| / |R| = 1.5e-15;  |R(n e,0)| n = 2, 10, 20, 40: 2.90e-01 2.94e-02 2.90e-03 4.02e-05;  rate 0.2162  (asinh mu = 0.1987, CT bound ln(1+mu/4) = 0.0488)
+   ok  exact per-mode formula (uniform Q=1, mu = 0.2)
+   uniform Q=1        mu = 0.1: |R - (-2i mu gh)(-Dslash^2+mu^2)^-1| / |R| = 2.7e-15;  |R(n e,0)| n = 2, 10, 20, 40: 2.28e-01 5.39e-02 1.46e-02 1.66e-03;  rate 0.1120  (asinh mu = 0.0998, CT bound ln(1+mu/4) = 0.0247)
+   ok  exact per-mode formula (uniform Q=1, mu = 0.1)
+   bump Q=1           mu = 0.4: |R - (-2i mu gh)(-Dslash^2+mu^2)^-1| / |R| = 1.8e-15;  |R(n e,0)| n = 2, 10, 20, 40: 2.92e-01 6.19e-03 8.85e-05 2.57e-08;  rate 0.4101  (asinh mu = 0.3900, CT bound ln(1+mu/4) = 0.0953)
+   ok  exact per-mode formula (bump Q=1, mu = 0.4)
+   bump Q=1           mu = 0.2: |R - (-2i mu gh)(-Dslash^2+mu^2)^-1| / |R| = 7.5e-16;  |R(n e,0)| n = 2, 10, 20, 40: 2.90e-01 2.94e-02 2.90e-03 4.04e-05;  rate 0.2160  (asinh mu = 0.1987, CT bound ln(1+mu/4) = 0.0488)
+   ok  exact per-mode formula (bump Q=1, mu = 0.2)
+   bump Q=1           mu = 0.1: |R - (-2i mu gh)(-Dslash^2+mu^2)^-1| / |R| = 5.8e-15;  |R(n e,0)| n = 2, 10, 20, 40: 2.28e-01 5.39e-02 1.46e-02 1.68e-03;  rate 0.1117  (asinh mu = 0.0998, CT bound ln(1+mu/4) = 0.0247)
+   ok  exact per-mode formula (bump Q=1, mu = 0.1)
+   bump Q=1 + noise   mu = 0.4: |R - (-2i mu gh)(-Dslash^2+mu^2)^-1| / |R| = 8.9e-16;  |R(n e,0)| n = 2, 10, 20, 40: 3.09e-01 4.43e-03 4.66e-05 4.88e-09;  rate 0.4550  (asinh mu = 0.3900, CT bound ln(1+mu/4) = 0.0953)
+   ok  exact per-mode formula (bump Q=1 + noise, mu = 0.4)
+   bump Q=1 + noise   mu = 0.2: |R - (-2i mu gh)(-Dslash^2+mu^2)^-1| / |R| = 5.4e-16;  |R(n e,0)| n = 2, 10, 20, 40: 3.19e-01 2.26e-02 1.77e-03 1.12e-05;  rate 0.2508  (asinh mu = 0.1987, CT bound ln(1+mu/4) = 0.0488)
+   ok  exact per-mode formula (bump Q=1 + noise, mu = 0.2)
+   bump Q=1 + noise   mu = 0.1: |R - (-2i mu gh)(-Dslash^2+mu^2)^-1| / |R| = 1.3e-15;  |R(n e,0)| n = 2, 10, 20, 40: 2.59e-01 4.69e-02 1.12e-02 6.65e-04;  rate 0.1381  (asinh mu = 0.0998, CT bound ln(1+mu/4) = 0.0247)
+   ok  exact per-mode formula (bump Q=1 + noise, mu = 0.1)
+   ok  mu = 0.4: rate over all five backgrounds in [0.4101, 0.4550] >= CT bound and >= 0.8 asinh(mu): uniform in U, -> 0 with mu
+   ok  mu = 0.2: rate over all five backgrounds in [0.2160, 0.2508] >= CT bound and >= 0.8 asinh(mu): uniform in U, -> 0 with mu
+   ok  mu = 0.1: rate over all five backgrounds in [0.1116, 0.1381] >= CT bound and >= 0.8 asinh(mu): uniform in U, -> 0 with mu
+B. Wilson R_A = g5{g5, D_W^-1} on L = 96, antiperiodic fermion boundary conditions in both directions (no p = 0 mode)
+   free        : |lambda_min(D_W)| = 4.628e-02;  |R_A(n e,0)| n = 2:2.66e-02 4:4.10e-03 8:1.90e-04 12:2.76e-05 16:7.93e-06 24:1.46e-06 32:4.28e-07;  local power 2.70 4.43 4.76 4.34 4.17 4.27
+   dipole Q=0  : |lambda_min(D_W)| = 2.992e-02;  |R_A(n e,0)| n = 2:2.69e-02 4:4.41e-03 8:5.26e-04 12:3.92e-04 16:4.05e-04 24:4.44e-04 32:4.51e-04;  local power 2.61 3.07 0.72 -0.11 -0.23 -0.06
+   uniform Q=1 : |lambda_min(D_W)| = 3.409e-04;  |R_A(n e,0)| n = 2:2.69e-02 4:4.35e-03 8:3.59e-04 12:1.97e-04 16:1.80e-04 24:1.29e-04 32:8.31e-05;  local power 2.63 3.60 1.48 0.32 0.82 1.53
+   bump Q=1    : |lambda_min(D_W)| = 9.270e-03;  |R_A(n e,0)| n = 2:3.98e-02 4:1.80e-02 8:1.57e-02 12:1.70e-02 16:1.81e-02 24:1.83e-02 32:1.59e-02;  local power 1.14 0.20 -0.20 -0.22 -0.03 0.49
+   ok  free (apbc): |R(24 e)| 24^4 = 0.485 ~ 0.48 (r1 tail |x|^-4)
+   ok  Q = 0 background: R_A tail exceeds the free |x|^-4 tail by > 10 at n = 24, 32 and stops decaying (gauging destroys the C3 tail)
+   ok  uniform Q=1: near-zero real mode (|lambda| = 3.4e-04); R_A(n e,0) > 50-100 x free at n = 24, 32, local power < 2 for n >= 12 (tail destroyed)
+   ok  bump Q=1: near-zero real mode (|lambda| = 9.3e-03); R_A(n e,0) > 50-100 x free at n = 24, 32, local power < 2 for n >= 12 (tail destroyed)
+ALL CHECKS PASSED

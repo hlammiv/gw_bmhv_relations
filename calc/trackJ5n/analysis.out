@@ -1,0 +1,195 @@
+==== scheme B
+  [PASS] B T order 1 CA: non-local poles cancel
+     local poles: (3*xi - 13)/(6*ep)
+     finite     : -L*(3*xi - 13)/6 - (9*xi**2 + 18*xi + 97)/36
+  [PASS] B T order 1 S2: non-local poles cancel
+     local poles: 2/(3*ep)
+     finite     : 35/18 - 2*L/3
+  [PASS] B T order 2 CAS2: non-local poles cancel
+     local poles: (3*xi**2 - xi + 90)/(72*ep) - (2*xi + 3)/(6*ep**2)
+     finite     : L**2*(2*xi + 3)/6 + L*(12*xi**2 - 23*xi - 150)/36 + (-870*xi**2 - 503*xi + 3456*z3 + 7119)/864
+  [PASS] B T order 2 C2S2: non-local poles cancel
+     local poles: 2*(xi + 2)/(9*ep)
+     finite     : -2*L - (167*xi + 3456*z3 - 4205)/432
+  [PASS] B T order 2 S2^2: non-local poles cancel
+     local poles: 0
+     finite     : 0
+  [PASS] B T order 3 CAS2^2: non-local poles cancel
+     local poles: (40698*xi**3 - 11119*xi**2 + 248527*xi - 7996068)/(4082400*ep) - (18*xi**3 + 331*xi**2 - 833*xi - 9203)/(9720*ep**2) - 1/(9*ep**3)
+     finite     : L**3/9 - L**2*(4*xi**2 + 75)/36 + L*(1740*xi**2 - 243*xi + 6912*z3 + 31391)/2592 - (1586718*xi**3 + 1690560674*xi**2 + 3048192000*xi*z3 - 1439363999*xi + 17908128000*z3 + 35040309015)/1714608000
+  [PASS] B T order 3 C2S2^2: non-local poles cancel
+     local poles: (6317*xi**2 - 2014*xi - 176653)/(291600*ep) - (xi + 9)*(3*xi - 23)/(1620*ep**2)
+     finite     : -2*L**2/3 - L*(16*z3 - 27)/3 + (-226084*xi**2 + 155063*xi + 206064000*z3 - 277458529)/8748000
+  [PASS] B Gt order 1 CA: non-local poles cancel
+     local poles: (xi - 3)/(4*ep)
+     finite     : -L*(xi - 3)/4 - 1
+  [PASS] B Gt order 1 S2: non-local poles cancel
+     local poles: 0
+     finite     : 0
+  [PASS] B Gt order 2 CAS2: non-local poles cancel
+     local poles: (9*xi**2 + 175)/(288*ep) - 1/(4*ep**2)
+     finite     : L**2/4 - 41*L/24 - (63*xi**2 - 11495)/3456
+  [PASS] B Gt order 2 C2S2: non-local poles cancel
+     local poles: 0
+     finite     : 0
+  [PASS] B Gt order 2 S2^2: non-local poles cancel
+     local poles: 0
+     finite     : 0
+  [PASS] B Gt order 3 CAS2^2: non-local poles cancel
+     local poles: (2546*xi**3 - 137*xi**2 - 3*xi - 74556)/(388800*ep) - (2*xi**3 + xi**2 - xi - 2132)/(6480*ep**2) - 1/(9*ep**3)
+     finite     : L**3/9 - 41*L**2/36 + 2005*L/432 - (22298*xi**3 + 16219*xi**2 + 5361*xi + 5184000*z3 + 164794872)/23328000
+  [PASS] B Gt order 3 C2S2^2: non-local poles cancel
+     local poles: 0
+     finite     : 0
+  [PASS] B V order 1 CA: non-local poles cancel
+     local poles: xi/(2*ep)
+     finite     : -L*xi/2 + (xi + 3)/4
+  [PASS] B V order 1 S2: non-local poles cancel
+     local poles: 0
+     finite     : 0
+  [PASS] B V order 2 CAS2: non-local poles cancel
+     local poles: xi*(5*xi - 9)/(96*ep)
+     finite     : L/2 - (41*xi**2 - 81*xi + 2112)/1152
+  [PASS] B V order 2 C2S2: non-local poles cancel
+     local poles: 0
+     finite     : 0
+  [PASS] B V order 2 S2^2: non-local poles cancel
+     local poles: 0
+     finite     : 0
+  [PASS] B V order 3 CAS2^2: non-local poles cancel
+     local poles: xi*(8968*xi**2 - 9335*xi + 50592)/(777600*ep) - xi*(16*xi**2 + 25*xi + 479)/(12960*ep**2)
+     finite     : L**2/3 - 22*L/9 - (66184*xi**3 - 217655*xi**2 - 1268154*xi - 239220000)/46656000
+  [PASS] B V order 3 C2S2^2: non-local poles cancel
+     local poles: 0
+     finite     : 0
+  [PASS] B RG consistency T order 1 colour CA (higher logs)
+  [PASS] B RG consistency T order 1 colour S2 (higher logs)
+  [PASS] B RG consistency Gt order 1 colour CA (higher logs)
+  [PASS] B RG consistency Gt order 1 colour S2 (higher logs)
+  [PASS] B RG consistency V order 1 colour CA (higher logs)
+  [PASS] B RG consistency V order 1 colour S2 (higher logs)
+  [PASS] B RG consistency T order 2 colour CA*S2 (higher logs)
+  [PASS] B RG consistency T order 2 colour C2*S2 (higher logs)
+  [PASS] B RG consistency T order 2 colour S2**2 (higher logs)
+  [PASS] B RG consistency Gt order 2 colour CA*S2 (higher logs)
+  [PASS] B RG consistency Gt order 2 colour C2*S2 (higher logs)
+  [PASS] B RG consistency Gt order 2 colour S2**2 (higher logs)
+  [PASS] B RG consistency V order 2 colour CA*S2 (higher logs)
+  [PASS] B RG consistency V order 2 colour C2*S2 (higher logs)
+  [PASS] B RG consistency V order 2 colour S2**2 (higher logs)
+  [PASS] B RG consistency T order 3 colour CA*S2**2 (higher logs)
+  [PASS] B RG consistency T order 3 colour C2*S2**2 (higher logs)
+  [PASS] B RG consistency Gt order 3 colour CA*S2**2 (higher logs)
+  [PASS] B RG consistency Gt order 3 colour C2*S2**2 (higher logs)
+  [PASS] B RG consistency V order 3 colour CA*S2**2 (higher logs)
+  [PASS] B RG consistency V order 3 colour C2*S2**2 (higher logs)
+  gamma_T = -S2**2*a**3*(6508*C2 - 243*CA*xi + 6653*CA)/1296 + S2*a**2*(8*C2 + 5*CA)/2 + a*(3*CA*xi - 13*CA + 4*S2)/3
+  gamma_Gt = -535*CA*S2**2*a**3/1296 + 25*CA*S2*a**2/12 + CA*a*(xi - 3)/2
+  gamma_V = 3*CA*S2**2*a**3*xi/32 + CA*a*xi
+  b0 = 11*CA/3 - 2*S2/3
+  b1 = -2*C2*S2 - 10*CA*S2/3
+  b2 = 1627*C2*S2**2/648 + 7723*CA*S2**2/2592
+==== scheme N
+  [PASS] N T order 1 CA: non-local poles cancel
+     local poles: (3*xi - 13)/(6*ep)
+     finite     : -L*(3*xi - 13)/6 - (9*xi**2 + 18*xi + 97)/36
+  [PASS] N T order 1 S2: non-local poles cancel
+     local poles: 2/(3*ep)
+     finite     : 10/9 - 2*L/3
+  [PASS] N T order 2 CAS2: non-local poles cancel
+     local poles: 5/(4*ep) - (2*xi + 3)/(6*ep**2)
+     finite     : L**2*(2*xi + 3)/6 + L*(6*xi**2 - 4*xi - 75)/18 + (-40*xi**2 - 40*xi + 288*z3 + 531)/72
+  [PASS] N T order 2 C2S2: non-local poles cancel
+     local poles: 1/ep
+     finite     : -2*L - (48*z3 - 55)/6
+  [PASS] N T order 2 S2^2: non-local poles cancel
+     local poles: 0
+     finite     : 0
+  [PASS] N T order 3 CAS2^2: non-local poles cancel
+     local poles: -19/(27*ep) + 25/(54*ep**2) - 1/(9*ep**3)
+     finite     : L**3/9 - L**2*(xi**2 + 15)/9 + L*(40*xi**2 + 288*z3 + 859)/108 - (300*xi**2 + 1728*xi*z3 - 432*xi + 6912*z3 + 10499)/972
+  [PASS] N T order 3 C2S2^2: non-local poles cancel
+     local poles: -11/(27*ep) + 2/(9*ep**2)
+     finite     : -2*L**2/3 - 2*L*(8*z3 - 11)/3 + (2736*z3 - 3701)/162
+  [PASS] N Gt order 1 CA: non-local poles cancel
+     local poles: (xi - 3)/(4*ep)
+     finite     : -L*(xi - 3)/4 - 1
+  [PASS] N Gt order 1 S2: non-local poles cancel
+     local poles: 0
+     finite     : 0
+  [PASS] N Gt order 2 CAS2: non-local poles cancel
+     local poles: 5/(24*ep) - 1/(4*ep**2)
+     finite     : L**2/4 - 13*L/12 + 95/48
+  [PASS] N Gt order 2 C2S2: non-local poles cancel
+     local poles: 0
+     finite     : 0
+  [PASS] N Gt order 2 S2^2: non-local poles cancel
+     local poles: 0
+     finite     : 0
+  [PASS] N Gt order 3 CAS2^2: non-local poles cancel
+     local poles: 35/(324*ep) + 5/(54*ep**2) - 1/(9*ep**3)
+     finite     : L**3/9 - 13*L**2/18 + 125*L/54 - (432*z3 + 5161)/1944
+  [PASS] N Gt order 3 C2S2^2: non-local poles cancel
+     local poles: 0
+     finite     : 0
+  [PASS] N V order 1 CA: non-local poles cancel
+     local poles: xi/(2*ep)
+     finite     : -L*xi/2 + (xi + 3)/4
+  [PASS] N V order 1 S2: non-local poles cancel
+     local poles: 0
+     finite     : 0
+  [PASS] N V order 2 CAS2: non-local poles cancel
+     local poles: 0
+     finite     : L/2 - 29/24
+  [PASS] N V order 2 C2S2: non-local poles cancel
+     local poles: 0
+     finite     : 0
+  [PASS] N V order 2 S2^2: non-local poles cancel
+     local poles: 0
+     finite     : 0
+  [PASS] N V order 3 CAS2^2: non-local poles cancel
+     local poles: 0
+     finite     : L**2/3 - 29*L/18 + 70/27
+  [PASS] N V order 3 C2S2^2: non-local poles cancel
+     local poles: 0
+     finite     : 0
+  [PASS] N RG consistency T order 1 colour CA (higher logs)
+  [PASS] N RG consistency T order 1 colour S2 (higher logs)
+  [PASS] N RG consistency Gt order 1 colour CA (higher logs)
+  [PASS] N RG consistency Gt order 1 colour S2 (higher logs)
+  [PASS] N RG consistency V order 1 colour CA (higher logs)
+  [PASS] N RG consistency V order 1 colour S2 (higher logs)
+  [PASS] N RG consistency T order 2 colour CA*S2 (higher logs)
+  [PASS] N RG consistency T order 2 colour C2*S2 (higher logs)
+  [PASS] N RG consistency T order 2 colour S2**2 (higher logs)
+  [PASS] N RG consistency Gt order 2 colour CA*S2 (higher logs)
+  [PASS] N RG consistency Gt order 2 colour C2*S2 (higher logs)
+  [PASS] N RG consistency Gt order 2 colour S2**2 (higher logs)
+  [PASS] N RG consistency V order 2 colour CA*S2 (higher logs)
+  [PASS] N RG consistency V order 2 colour C2*S2 (higher logs)
+  [PASS] N RG consistency V order 2 colour S2**2 (higher logs)
+  [PASS] N RG consistency T order 3 colour CA*S2**2 (higher logs)
+  [PASS] N RG consistency T order 3 colour C2*S2**2 (higher logs)
+  [PASS] N RG consistency Gt order 3 colour CA*S2**2 (higher logs)
+  [PASS] N RG consistency Gt order 3 colour C2*S2**2 (higher logs)
+  [PASS] N RG consistency V order 3 colour CA*S2**2 (higher logs)
+  [PASS] N RG consistency V order 3 colour C2*S2**2 (higher logs)
+  gamma_T = -2*S2**2*a**3*(11*C2 + 19*CA)/9 + S2*a**2*(4*C2 + 5*CA) + a*(3*CA*xi - 13*CA + 4*S2)/3
+  gamma_Gt = 35*CA*S2**2*a**3/54 + 5*CA*S2*a**2/6 + CA*a*(xi - 3)/2
+  gamma_V = CA*a*xi
+  b0 = 11*CA/3 - 2*S2/3
+  b1 = -2*C2*S2 - 10*CA*S2/3
+  b2 = 11*C2*S2**2/9 + 79*CA*S2**2/54
+==== comparison
+  [PASS] b0 both schemes
+  [PASS] b1 S2 parts both schemes
+  b2[CAS2^2]: BMHV 7723/2592 ; NDR 79/54 ; BMHV - NDR 3931/2592
+  b2[C2S2^2]: BMHV 1627/648 ; NDR 11/9 ; BMHV - NDR 835/648
+  [PASS] NDR b2[CA S2^2] = 158/27 x 1/4 = 79/54 (Tarasov-Vladimirov-Zharkov, Larin-Vermaseren, Weyl = half Dirac)
+  [PASS] NDR b2[C2 S2^2] = 44/9 x 1/4 = 11/9
+  prediction b2B - b2N [CAS2^2] = 3931/2592 ; computed 3931/2592
+  [PASS] b2B - b2N [CAS2^2] = prediction (xi-independent)
+  prediction b2B - b2N [C2S2^2] = 835/648 ; computed 835/648
+  [PASS] b2B - b2N [C2S2^2] = prediction (xi-independent)
+  prediction (other colours, not computed here): -C2*CA*S2*(501*xi**2 + 1503*xi - 5390)/2592 + CA**2*S2*(1293*xi**2 + 3879*xi - 26002)/10368
+90 checks, 90 pass

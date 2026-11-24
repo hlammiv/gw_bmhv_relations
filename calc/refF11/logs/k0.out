@@ -1,0 +1,12 @@
+lam=8.0 th=90 EE k0 rule2g6 w=1.0 dir=[0. 0. 0. 0.]: SE=+6.213607e-02 V=-6.213787e-02 sum=-1.8078286e-06 (maxRe 5.0e-18)  [184s]
+RESULT lam=8.0 th=90 EE k0 rule2g6: average=-1.8078e-06 mean|.|=1.8078e-06 ratio=1.00e+00
+lam=8.0 th=90 cc k0 rule2g6 w=1.0 dir=[0. 0. 0. 0.]: SE=+2.971219e-02 V=-2.971290e-02 sum=-7.1077277e-07 (maxRe 5.5e-19)  [224s]
+RESULT lam=8.0 th=90 cc k0 rule2g6: average=-7.1077e-07 mean|.|=7.1077e-07 ratio=1.00e+00
+lam=16.0 th=90 EE k0 rule2g6 w=1.0 dir=[0. 0. 0. 0.]: SE=+6.116885e-02 V=-6.116386e-02 sum=+4.9900125e-06 (maxRe 7.4e-18)  [176s]
+RESULT lam=16.0 th=90 EE k0 rule2g6: average=+4.9900e-06 mean|.|=4.9900e-06 ratio=1.00e+00
+lam=16.0 th=90 cc k0 rule2g6 w=1.0 dir=[0. 0. 0. 0.]: SE=+3.020803e-02 V=-3.020531e-02 sum=+2.7177513e-06 (maxRe 7.5e-19)  [209s]
+RESULT lam=16.0 th=90 cc k0 rule2g6: average=+2.7178e-06 mean|.|=2.7178e-06 ratio=1.00e+00
+lam=32.0 th=90 EE k0 rule2g6 w=1.0 dir=[0. 0. 0. 0.]: SE=+6.083131e-02 V=-6.091402e-02 sum=-8.2705524e-05 (maxRe 9.8e-18)  [188s]
+RESULT lam=32.0 th=90 EE k0 rule2g6: average=-8.2706e-05 mean|.|=8.2706e-05 ratio=1.00e+00
+lam=32.0 th=90 cc k0 rule2g6 w=1.0 dir=[0. 0. 0. 0.]: SE=+3.031054e-02 V=-3.035185e-02 sum=-4.1307636e-05 (maxRe 9.8e-19)  [225s]
+RESULT lam=32.0 th=90 cc k0 rule2g6: average=-4.1308e-05 mean|.|=4.1308e-05 ratio=1.00e+00

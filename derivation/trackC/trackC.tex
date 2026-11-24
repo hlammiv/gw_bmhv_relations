@@ -1,0 +1,150 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,slashed,geometry,hyperref,booktabs}
+\geometry{margin=1in}
+\newcommand{\gf}{\gamma_5}
+\newcommand{\sla}[1]{\slashed{#1}}
+\newcommand{\bg}{\bar\gamma}
+\newcommand{\hg}{\hat\gamma}
+\newcommand{\PR}{P_R}
+\newcommand{\PL}{P_L}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\LIM}{\mathop{\mathrm{LIM}}_{d\to4}}
+\newtheorem{lemma}{Lemma}
+\title{Track C: test of Conjecture B (revised after referee report)}
+\date{\today}
+\begin{document}
+\maketitle
+
+\section{Result in one paragraph}
+Conjecture B as stated in \texttt{gw\_bmhv.tex} is \textbf{false}: the one-loop finite counterterms of BMHV are not obtained from the Ginsparg--Wilson kernel $R=2\hat{\sla p}/p^2$ and anomaly cancellation. With the BMHV vertex kept, $R$ drops out of all 1PI functions (Lemma~\ref{lem:ii}), and this particular $R$ cannot be field independent in a vector-covariant operator (Lemma~\ref{lem:nogo}). What I can confirm is a \emph{known} equivalence, checked here at one loop: $S_{\rm fct}$ equals (naive anticommuting-$\gf$ scheme) minus (BMHV) up to invariant terms (Jegerlehner hep-th/0005255; Olgoso Ruiz--Vecchi 2406.17013, Sec.~3). Nothing in that check uses the GW relation; the GW language only supplies names ($R$, $W$) and the observation that BMHV is Wilson-like (local $W=i\hat{\sla\partial}$, nonlocal $R$). \textbf{New in this revision} (Sec.~\ref{sec:new}): the referee's loophole. An $R$ built from evanescent derivatives alone is field independent and vector covariant. For $R=0$ the operator is nonlocal with an unregulated ghost and describes a Dirac fermion in dimensional regularization (doubling). For $R=c\,\hat{\sla\partial}/\mu^2$ the one-loop gauge two-point function is transverse with the correct Weyl logarithm and no finite counterterm, and L\"uscher's Jacobian gives the correct anomaly independent of $c$ and $\mu$. It works as a continuous Pauli--Villars regulator in disguise; $D'$ is nonlocal, the regularization lives at $d>4$, and nothing beyond these two one-loop quantities is established.
+
+Status labels: \textbf{[P]} proven algebraically; \textbf{[S]} verified by a script in \texttt{calc/trackC/}; \textbf{[C]} conjecture or unchecked argument.
+
+\section{Conventions and benchmark}
+Minkowski, mostly minus, $d=4-2\epsilon$, $\gf=i\gamma^0\gamma^1\gamma^2\gamma^3$, $P_{R,L}=\tfrac12(1\pm\gf)$, $\{\gf,\bg^\mu\}=0$, $[\gf,\hg^\mu]=0$ (conventions of 2109.11042; the step-1 note is Euclidean, $R=-2i\hat{\sla p}/p^2$ there). $D$ is the operator in $\bar\psi D\psi$, $S=D^{-1}$, the Feynman propagator is $iS$:
+\begin{equation}
+D_0=\sla p,\quad S_0=\frac{\sla p}{p^2}=S_\chi+\tfrac12R,\quad S_\chi=\frac{\bar{\sla p}}{p^2},\quad R\equiv\gf\{\gf,S_0\}=\frac{2\hat{\sla p}}{p^2},\quad W\equiv\tfrac12\gf\{\gf,D_0\}=\hat{\sla p}.
+\end{equation}
+$\{\gf,D\}=D\gf RD$ holds for \emph{any} invertible $D$ with $R\equiv\gf\{\gf,D^{-1}\}$; it has content only if $R$ is restricted.
+
+\paragraph{Model (2109.11042, eq.~(S0Def)).} Right-handed fermions, $\Tr\mathcal Y_R^3=0$, $D_B=D_0+e\mathcal Y_R\PL\bar{\sla A}\PR$; propagator $i\sla k/k^2$, vertex $ie\mathcal Y_R\bg^\mu\PR$, photon $-i[g_{\mu\nu}-(1-\xi)k_\mu k_\nu/k^2]/k^2$; breaking $\widehat\Delta=\int e\mathcal Y_R\,c\,\bar\psi(\overleftarrow{\hat{\sla\partial}}\PR+\overrightarrow{\hat{\sla\partial}}\PL)\psi$. From the paper's TeX (eqs.~(SingularCT1Loop), (Sfct1L)):
+\begin{align}
+S^1_{\rm sct}&=-\frac{e^2}{16\pi^2\epsilon}\Big(\tfrac23\Tr\mathcal Y_R^2\,\overline{S_{AA}}+\xi\sum_j(\mathcal Y_R^j)^2(\overline{S^j_{\bar\psi\psi_R}}+\overline{S^j_{\bar\psi_RA\psi_R}})+\tfrac13\Tr\mathcal Y_R^2\!\int\!\tfrac12\bar A_\mu\hat\partial^2\bar A^\mu\Big),\\
+S^1_{\rm fct}&=\frac{1}{16\pi^2}\int d^4x\Big\{-\frac{e^2\Tr\mathcal Y_R^2}{6}\bar A\!\cdot\!\bar\partial^2\bar A+\frac{e^4\Tr\mathcal Y_R^4}{12}(\bar A^2)^2+\frac{5+\xi}{6}e^2\sum_j(\mathcal Y_R^j)^2\,i\bar\psi_j\bar{\sla\partial}\PR\psi_j\Big\}.\label{eq:fct}
+\end{align}
+
+\section{Reproduction of the benchmark [S]}
+Method (\texttt{bmhv\_engine.py}): explicit $8\times8$ matrices give the exact $d$-dimensional numerator; $d$ enters through the $\hat n$-dimensional angular average, evanescent index sums, and
+$\int\!\frac{d^dl}{(2\pi)^d}\frac{(\bar l^2)^a(\hat l^2)^b}{(l^2-\Delta)^m}=\frac{i(-1)^{s+m}}{(4\pi)^{d/2}}\frac{(a+1)!\,(-\epsilon)_b\,\Gamma(m-s-2+\epsilon)}{\Gamma(m)}\Delta^{2+s-m-\epsilon}$, $s=a+b$. FeynCalc is not installed. The referee recomputed every number below with independent code.
+
+The paper prints neither $\Pi$, $\Sigma$ nor $\Lambda$. What I compared are \textbf{five counterterm coefficients} (units $i/16\pi^2$, per fermion):
+\begin{center}\begin{tabular}{lll}\toprule
+coefficient in 2109.11042 & my computed quantity & agreement\\\midrule
+$\tfrac23$ of $\overline{S_{AA}}$ in $S_{\rm sct}$ & pole of $i\Pi_B$: $\tfrac23(\bar p^\mu\bar p^\nu-\bar p^2\bar g^{\mu\nu})$ & yes\\
+$\tfrac13$ of $\bar A\hat\partial^2\bar A$ in $S_{\rm sct}$ & pole of $i\Pi_B$: $-\tfrac13\hat p^2\bar g^{\mu\nu}$ & yes\\
+$-\tfrac16$ of $\bar A\bar\partial^2\bar A$ in $S_{\rm fct}$ & finite non-transverse part $-\tfrac13\bar p^2\bar g^{\mu\nu}$ & yes\\
+$\tfrac1{12}$ of $(\bar A^2)^2$ in $S_{\rm fct}$ & local four-point difference $\tfrac23(\bar g\bar g+\bar g\bar g+\bar g\bar g)$ & yes\\
+$\tfrac{5+\xi}6$ of $i\bar\psi\bar{\sla\partial}\PR\psi$ in $S_{\rm fct}$ & $\Lambda_B^\rho(p,p)-\partial^\rho\Sigma_B=\tfrac{5+\xi}6\bg^\rho\PR$ & yes\\\bottomrule
+\end{tabular}\end{center}
+The $\xi$ pole of $\Sigma_B$ also agrees. My finite parts $(\tfrac{10}9-\tfrac23L)$ of $\Pi_B$ and $(\tfrac{5\xi+1}3-\xi L)$ of $\Sigma_B$, $L=\ln(-p^2/\mu^2)$, have no counterpart in the paper. Scripts: \texttt{c01} (two integration paths), \texttt{c02}, \texttt{c03}. Scripts label each assertion as [TEST], [identity] (true by algebra) or [QED identity]; only the [TEST] lines above carry weight.
+
+\section{Two lemmas, with their scope}
+\begin{lemma}[\textbf{P}]\label{lem:ii}
+Keep the BMHV vertex $\bg^\mu\PR$ (and projected counterterms) and change only the $\gf$-even part of the free propagator. Then no 1PI function changes, to all orders, because $\bg^\mu\PR S_0\bg^\nu\PR=\bg^\mu\PR S_\chi\bg^\nu\PR$ ($\PR R\PL=0$).
+\end{lemma}
+Scope. This refutes Conjecture B only in the reading ``same vertices, propagator $S_\chi[A]+R/2$''. If the prescription is instead read as \emph{defining the operator} $D'=(S_\chi[A]+R_0/2)^{-1}$ with $S_\chi[A]$ the odd part of $S_B$, the vertices change and the theory is different: the referee's \texttt{ref04} shows that neither its determinant nor its L\"uscher-projected current equals the BMHV one. That reading is not covered by Lemma~\ref{lem:ii}; it is excluded as a covariant scheme by Lemma~\ref{lem:nogo} (its $R_0$ does not commute with $U(\bar x)$), and Track A finds in 2D that it breaks vector gauge invariance. I did not compute it in 4D.
+
+The origin of the BMHV breaking is that $W=i\hat{\sla\partial}$ links the charged $\psi_R$ to the neutral $\psi_L$, as a Wilson term would; integrating out $\psi_L$ gives $\psi_R$ the operator $i\bar{\sla D}+\hat\partial^2(i\bar{\sla\partial})^{-1}$ with an uncovariantized nonlocal term.
+
+\begin{lemma}[\textbf{P}]\label{lem:nogo}
+If $S_A\to US_AU^{-1}$ under vector gauge transformations ($[U,\gf]=0$), its $\gf$-even part transforms as $R_A\to UR_AU^{-1}$. A field-independent $R$ must therefore commute with all $U$. The specific $R_0=2i\hat{\sla\partial}/\partial^2$ does not, even for $U=U(\bar x)$.
+\end{lemma}
+Scope. The lemma says nothing about $R$ built from $\hat\partial$ alone ($R=0$, $R\propto\hat{\sla\partial}$, $R\propto1/\hat{\sla\partial}$), which commute with $U(\bar x)$. My earlier summary (``no covariant $D_A$ can have a field-independent $R$'') was too broad. Sec.~\ref{sec:new} treats two such $R$. Also, covariance here is vector-like (both chiralities charged), as in L\"uscher's construction where chirality enters only through the projectors.
+
+\section{The NDR comparison scheme and the known equivalence}
+Let $D_V=i\sla\partial+e\mathcal Y\sla A$, so $\{\gf,D_V\}=2\gf W$ with $W=i\hat{\sla\partial}$ field independent for $\hat A=0$. With the trivial $R_V\equiv\gf\{\gf,S_V\}$, L\"uscher's projector is $\hat P_R=S_V\PL D_V$, a similarity transform of $\PL$ \textbf{[P; \texttt{c05}]}, and his rules collapse to: vector vertices, full propagators, one projector per open line, one projector at a chosen vertex of each closed loop. \textbf{This is naive dimensional regularization with a fixed reading point} (Kreimer; K\"orner--Kreimer--Schilcher): on an open line anticommuting $\gf$ gives the same string, and in a closed loop the $\gf$-even part is half the Dirac loop. I call it scheme V (or $\bar{\rm V}$ with vertices $\bg^\mu$). It is a Feynman-rule prescription, not an action, and it is not a regularization of the chiral theory in the $\gf$-odd sector:
+\begin{center}\begin{tabular}{lccc}\toprule
+divergence of the full triangle at leg & $\mu$ (reading point) & $\nu$ & $\rho$\\\midrule
+BMHV & $\tfrac43$ & $-\tfrac43$ & $\tfrac43$\\
+scheme V & $4$ & $0$ & $0$\\\bottomrule
+\end{tabular}\end{center}
+(units $i\,e^3Y^3\epsilon^{\cdot\cdot pq}/16\pi^2$; full three-point function, both orientations, poles cancel exactly; \textbf{[S: \texttt{c04\_triangle\_full}]}, agrees with the referee's \texttt{ref03}). V is reading-point dependent and not Bose symmetric; its three-point function is not a third functional derivative. This is harmless at one loop only because the whole $\gf$-odd triangle is $\propto\Tr\mathcal Y^3=0$. Beyond one loop nothing is established, and 2303.09120 notes that reading-point schemes make ``the mathematical consistency of higher orders less transparent''. The Ward identities I verified in V ($\Pi_V=\tfrac12\Pi_{\rm QED}$ transverse; $\Lambda_V=\partial\Sigma_V$) are QED identities and test nothing chiral.
+
+\paragraph{The equivalence.} Jegerlehner (hep-th/0005255) states that restoring the symmetry by counterterms ``precisely amounts to including the extra [anticommutator] terms [\dots] which in turn is nothing but another way of utilizing the naive anticommuting $\gf$''. 2406.17013 (Sec.~3) defines the finite counterterms as what makes the BMHV 1PI action equal to an invariant one, and notes that they vanish for vector-like theories; 2205.10381 states the same organising fact. Scheme V is the special case where the regulated theory is made vector-like by charging the partner. My one-loop check of this known statement \textbf{[S]}:
+\begin{align}
+&\LIM(\Pi_V^{\mu\nu}-\Pi_B^{\mu\nu})=\tfrac13e^2Y^2\bar p^2\bar g^{\mu\nu},\qquad
+\Gamma_V^{\mu\nu\rho\sigma}-\Gamma_B^{\mu\nu\rho\sigma}\to\tfrac23e^4Y^4(\bar g\bar g+\bar g\bar g+\bar g\bar g),\\
+&\Sigma_{\bar V}-\Sigma_B=0,\quad\Lambda^\rho_{\bar V}-\Lambda^\rho_B=-\tfrac{5+\xi}6e^3Y^3\bg^\rho\PR;\qquad
+\Sigma_V-\Sigma_B=-\tfrac{2\xi+1}3,\quad\Lambda_V-\Lambda_B=-\tfrac{5\xi+7}6 .
+\end{align}
+These reproduce \eqref{eq:fct} up to invariant terms. Three remarks the first version did not make plainly. (i) $D_V-D_B=e\mathcal Y\PR\bar{\sla A}\PL$ is the coupling of the partner chirality, and a diagram containing it needs a chirality-preserving propagator block $\PR S\PR=\tfrac12R\PR$ on each side. ``Diagrams with a pair of $R$'s'' is therefore the \emph{definition} of V minus B, and the identity $\PR(S_V-S_B)\PL=-\tfrac{e\mathcal Y}4R_V\PR\bar{\sla A}R_B\PL$ is the resolvent identity in this notation. (ii) Zero invariant remainder for $A^4$ is automatic (there is no invariant local $A^4$ operator without derivatives); for $A^2$ it only says the transverse finite parts coincide. (iii) No property of a GW relation was used.
+
+\section{New calculation: field-independent evanescent $R$}\label{sec:new}
+\paragraph{Definition.} $X\equiv i\bar{\sla D}$ (4-dimensional, vector covariant, $\{\gf,X\}=0$), $K\equiv i\hat{\sla\partial}$ ($[\gf,K]=0$, $\{X,K\}=0$ for $\hat A=0$, $A=A(\bar x)$, $K^2=\hat k^2\equiv-t$, $t>0$). Then $D_V=X+K$, $S_V=(X+K)(X^2-t)^{-1}$, and the $\gf$-odd part of the covariant propagator is $S_{\rm odd}[A]=X(X^2-t)^{-1}$. Define
+\begin{equation}
+S'=S_{\rm odd}[A]+\lambda K,\qquad D'=S'^{-1},\qquad R=2\lambda K\quad\Big(\text{(a) }\lambda=0;\ \text{(b) }\lambda=\frac{c}{2\mu^2},\ R=\frac{c\,i\hat{\sla\partial}}{\mu^2}\Big).
+\end{equation}
+$R$ is field independent, ultralocal, commutes with $U(\bar x)$, and $\{\gf,D'\}=D'\gf RD'$, $D'[UXU^{-1}]=UD'U^{-1}$ \textbf{[P; S: \texttt{c06}]}. The chiral theory is L\"uscher's: $\bar\psi\PL D'\hat P_R\psi$, $\hat\gamma_5=\gf(1-RD')$, propagator $\hat P_RS'\PL=S'\PL$, and
+$\delta\Gamma=\Tr(\delta D'S'\PL)$ plus a measure term. Its $\gf$-even part is $\tfrac12\delta\Tr\ln D'$; its gauge variation is $\tfrac i2\Tr(\omega\gf RD')$.
+
+\paragraph{Exact reduction to four-dimensional massive loops [P; S: \texttt{c06}].} Since $S'^2=X^2(X^2-t)^{-2}-\lambda^2t$ depends on $X^2$ only,
+\begin{equation}
+D'=\frac{X(X^2-t)+\lambda K(X^2-t)^2}{X^2-\lambda^2t(X^2-t)^2},\qquad
+X^2-\lambda^2t(X^2-t)^2=-\lambda^2t\,(X^2-m_+^2)(X^2-m_-^2),
+\end{equation}
+\begin{equation}
+m_\pm^2=t\,w_\pm,\qquad w_\pm=\frac{2g+1\pm\sqrt{4g+1}}{2g},\quad g=\lambda^2t^2,\quad w_+w_-=1 ,
+\end{equation}
+\begin{equation}
+\tfrac12\Tr\ln D'=\int\!\frac{d^{\hat n}\hat k}{(2\pi)^{\hat n}}\Big[\mathcal W(t)-\tfrac12\mathcal W(m_+^2)-\tfrac12\mathcal W(m_-^2)\Big],\qquad
+\mathcal W(m^2)=\tfrac12\Tr_{4}\ln(X^2-m^2),\label{eq:PV}
+\end{equation}
+where $\mathcal W(m^2)$ is one 4-dimensional Dirac loop of mass $m$. For small $t$: $m_-^2\simeq\lambda^2t^3\to0$, $m_+^2\simeq1/(\lambda^2t)\to\infty$; for large $t$: $m_\pm^2\to t$. The weights sum to zero. Free operator: $D'_0=(\bar{\sla p}\,p^2+\lambda\hat{\sla p}\,p^4)/(\bar p^2+\lambda^2\hat p^2p^4)$.
+
+\paragraph{(a) $R=0$. Negative.} $D'=X-t\,X^{-1}$, free $D'_0=\bar{\sla p}\,p^2/\bar p^2$: exactly chirally symmetric, covariant, and nonlocal, with a pole on the whole plane $\bar p=0$, $\hat p\neq0$ (a zero of the propagator). $\det D'=\det(X^2-t)/\det X$ \textbf{[S]}: a regulated Dirac fermion and one massless ghost of weight $-\tfrac12$ that does not depend on $\hat k$. The weights sum to $\tfrac12$, so the 4-dimensional integral at fixed $\hat k$ is unregulated, and the ghost loop is ``(scaleless $\hat k$ integral) $\times$ (divergent 4D integral)''. With the usual rule that scaleless integrals vanish, the theory is a \emph{Dirac} fermion: $\Pi=\Pi_{\rm QED}$, twice the Weyl value (pole $\tfrac43$ instead of $\tfrac23$), transverse, and the Jacobian $-\Tr\gf RD'$ vanishes identically. This is the Nielsen--Ninomiya outcome: exact chirality and covariance cost locality, and the regulator sees a vector-like pair. Track A finds the same in 2D ($\Pi=2\Pi_V$).
+
+\paragraph{(b) $R=c\,i\hat{\sla\partial}/\mu^2$. Qualified positive.}
+\emph{Locality.} $D'$ is rational, not polynomial. In Euclidean momentum space its only singularity is a direction-dependent non-analyticity at $p=0$ ($D'_0\to\hat{\sla p}/(\lambda\hat p^2)$ on $\bar p=0$); in Minkowski space it has ghost poles at $\bar p^2=m_\pm^2$, one of them light. It is nonlocal, but $D'\to X$ at $\hat k=0$: the nonlocality is evanescent. The lattice overlap operator is local; this one is not.
+
+\emph{Regularization and two-point function.} With the evanescent integral $\frac1{\Gamma(a)}\int_0^\infty dt\,t^{a-1}(\dots)$, $a=\hat n/2$, and the textbook 4D vacuum polarization $P(p^2,m^2)=-6\int_0^1dx\,x(1-x)\ln(m^2+x(1-x)p^2)$ (Euclidean $p$; the cutoff cancels because the weights sum to zero), $F(t)=P(t)-\tfrac12P(m_+^2)-\tfrac12P(m_-^2)$ behaves as $-\tfrac12\ln t+\tfrac12(\tfrac53-\ln p^2)-\tfrac12\ln\lambda^2$ for $t\to0$ and as $t^{-3}$ for $t\to\infty$. The integral converges for $a>0$, i.e.\ $d>4$, and
+\begin{equation}
+\boxed{\Pi'^{\mu\nu}=\frac{e^2Y^2}{12\pi^2}(p^2g^{\mu\nu}-p^\mu p^\nu)\Big[\frac1{2a}+\frac12\Big(\frac53-\ln(p^2\lambda^2)\Big)+\frac{\gamma_E}2+O(a)\Big]}\qquad\textbf{[S: \texttt{c07} (A)]}
+\end{equation}
+(up to the usual $4\pi$ and scale factors). The standard Weyl result is the same bracket with $-\frac1{2a}=\frac1{2\epsilon}$ and $\ln\lambda^2\to0$. So: correct coefficient of $\ln p^2$ (one Weyl fermion), the same constant $\tfrac53$, a pole of opposite sign, and the difference from renormalized BMHV$+S_{\rm fct}$ is a transverse local term. No finite non-invariant counterterm is needed. Mechanism: for $a\to0^+$ the evanescent integral localizes at $t\to0$, where the content is Dirac $-\tfrac12$(massless ghost) $-\tfrac12$(ghost of mass $1/\lambda\sqrt t\to\infty$), i.e.\ one Weyl fermion with a Pauli--Villars regulator whose mass is sent to infinity by $\hat k\to0$.
+
+\emph{Transversality.} For $p\neq0$ it follows from pointwise covariance of $D'$ at fixed $\hat k$ and the vanishing sum of weights (4D shift ambiguities are mass independent) \textbf{[C: argued, not computed diagrammatically]}. At $p=0$ the 4D surface term is $Q(x)=x^2H(x)$, $H(x)=\int d^{\hat n}\hat k\,\tfrac12(x-t)/[(x+t)(\lambda^2t(x+t)^2+x)]$, $x=\bar k^2$; numerically $Q(x)=c_1x^{1-a}+c_2x^{a-1}+\dots$ with no $x^0$ term \textbf{[S: \texttt{c07} (C)]}. A photon mass would be the $x^0$ term. The pure powers are dropped by analytic continuation; there is no range of $a$ in which both vanish, so this step is a convention of the same kind as for power divergences in ordinary dimensional regularization.
+
+\emph{Anomaly from the L\"uscher Jacobian.} Using $\Tr\gf=0$ \textbf{[P; S: \texttt{c06} (5)]},
+\begin{equation}
+-\tfrac12\tr[\gf RD'](x,x)=\int\!\frac{d^{\hat n}\hat k}{(2\pi)^{\hat n}}\frac{1}{\sqrt{4g+1}}\Big(-\tr\Big[\gf\frac{m_+^2}{X^2-m_+^2}\Big]+\tr\Big[\gf\frac{m_-^2}{X^2-m_-^2}\Big]\Big)
+=q(x)\!\int\!\frac{d^{\hat n}\hat k}{(2\pi)^{\hat n}}\frac{h(m_+^2)-h(m_-^2)}{\sqrt{4g+1}},
+\end{equation}
+where $q=\frac{e^2}{32\pi^2}\epsilon^{\mu\nu\rho\sigma}F_{\mu\nu}F_{\rho\sigma}$ is the index density and $h(m^2)$ the fraction of the axial anomaly carried by the mass term ($h\to1$ for $m\to\infty$, $h\to0$ for $m\to0$; for on-shell photons $h=-2m^2C_0$). The integrand tends to $1$ at $t\to0$ and to $0$ at $t\to\infty$, so
+\begin{equation}
+\boxed{-\tfrac12\tr[\gf RD'](x,x)\ \xrightarrow{a\to0^+}\ q(x),\quad\text{independent of }c\text{ and }\mu}\qquad\textbf{[S: \texttt{c07} (B), three values of }\lambda\textbf{]}
+\end{equation}
+This is L\"uscher's index density with the correct coefficient; the heavy ghost carries it, as a Pauli--Villars field would. It is the covariant anomaly of the current; the measure term and integrability were not examined.
+
+\paragraph{What this is and is not.} It is a covariant operator obeying a GW relation with an ultralocal field-independent $R$, whose one-loop gauge two-point function needs no symmetry-restoring counterterm and whose Jacobian gives the right anomaly. In that limited sense a version of the structural claim behind Conjecture B survives. It does not derive $S_{\rm fct}$: the BMHV counterterm is again ``invariant scheme minus BMHV''. Limits: (1) the 4D inputs $P$ and $h$ are textbook functions, not recomputed with my engine; the reduction \eqref{eq:PV} to them is exact algebra. (2) Regulated only for $d>4$, with flipped pole. (3) $D'$ is nonlocal with a light ghost pole $m_-\simeq\lambda t^{3/2}$; locality of higher-loop divergences is unknown. (4) $S'$ grows like $\lambda\hat k$, so evanescent power counting is worse than BMHV. (5) Fermion self-energy, vertex, four-point function and anything beyond one loop: not done. (6) $\lambda$ real is assumed; for $\lambda^2<0$ the ghost masses become complex at $4g+1<0$. (7) Track A's 2D version agrees on (a), on the anomaly, and on the light ghost mass; it describes the $\hat k$ integral as a spectator there, whereas in 4D it supplies the regulator. I did not reconcile the two beyond this.
+
+\section{Anomaly, curvature, and the ``measure term'' [C]}
+L\"uscher: $\delta_\eta S_{\rm eff}=-\Tr\{\delta_\eta D\hat P_-D^{-1}P_+\}+i\mathfrak L_\eta$, with integrability condition involving $\Tr\{\hat P_-[\delta_\eta\hat P_-,\delta_\zeta\hat P_-]\}$; the measure vertices start at fifth order in the coupling at one loop and are proportional to positive powers of $a$ (hep-lat/0006014, Sec.~5.6). For scheme V the algebraic identity $\Tr(\hat P[\delta_1\hat P,\delta_2\hat P])=\tfrac12\Tr(a_1S_Va_2\gf R_V)$ holds \textbf{[P; \texttt{c05} checks the algebra only]}. Its perturbative three-point content was not computed. What is established is the table above: in V the current at the reading point is covariant and non-integrable, and a local term $\propto\Tr\mathcal Y^3$ relates it to the consistent one, which is the definition of the Bardeen--Zumino term. Calling that ``the analog of the measure term'' is a dictionary entry, not a result, for the reason the referee gives: with the trivial $R_V$, $\hat P_R$ is a similarity transform of $\PL$, in the basis $v_j=S_Vu_j$ the L\"uscher matrix is field independent, and the whole effective action can be moved into the measure. The split is canonical on the lattice only because $R$ is local, which lets one require a local covariant measure current. Operator (b) of Sec.~\ref{sec:new} has a local $R$ and would be the place to test this; I have not.
+
+\begin{center}\begin{tabular}{ll}\toprule
+lattice & dimensional regularization\\\midrule
+Wilson term, local, $O(a)$ & $W=i\hat{\sla\partial}$, local, evanescent\\
+Wilson operator: $R$ nonlocal & BMHV: $R=2\hat{\sla p}/p^2$ nonlocal\\
+overlap: $R=a$ local, $D$ local & (b): $R\propto\hat{\sla\partial}$ ultralocal, $D'$ nonlocal\\
+exactly chiral, covariant $\Rightarrow$ nonlocal or doubled & (a): nonlocal, Dirac content\\\bottomrule
+\end{tabular}\end{center}
+The first two rows are the observation worth keeping from the GW language. Analogies with the lattice gauge-fixing approach and with the spurion of 2406.17013 are suggestive only; no coefficients were compared.
+
+\section{Verdict}
+\begin{enumerate}
+\item Conjecture B (counterterms from $R_0$ plus anomaly cancellation; counterterms $=$ measure term): false in the reading of Lemma~\ref{lem:ii}; the operator reading is not covariant (Lemma~\ref{lem:nogo}) and was not computed here in 4D.
+\item $S^1_{\rm fct}=$ NDR(reading point) $-$ BMHV up to invariant terms: a known equivalence, confirmed at one loop for five coefficients. Not a consequence of GW.
+\item Evanescent field-independent $R$: $R=0$ fails by doubling/nonlocality. $R\propto\hat{\sla\partial}$ passes the two one-loop tests requested (transverse $\Pi$ with correct logarithm and no finite counterterm; correct, $c$- and $\mu$-independent anomaly) by a Pauli--Villars mechanism, with a nonlocal $D'$. Whether it is a usable regulator is open.
+\end{enumerate}
+Weak points, in order: transversality of $\Pi'$ at $p\neq0$ is argued, not computed; $\Pi'(0)=0$ uses analytic continuation of pure powers; the (b) results rest on textbook 4D functions; only the abelian model, $\hat A=0$, one loop. Reproduce with \texttt{calc/trackC/run\_all.sh}.
+\end{document}

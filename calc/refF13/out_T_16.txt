@@ -1,0 +1,4 @@
+T1 ray, w = [0.6927 0.1376 0.1697]
+  s = 0.1   : leg 1: perp 4.8e-04, X/C = -2.970516 (res 2e-16), WI 1e-15;  leg 2: perp 1.8e-03, X/C = -2.976109 (res 2e-16), WI 6e-15;  leg 3: perp 1.3e-03, X/C = -2.975775 (res 3e-16), WI 5e-15;  [31s]
+  s = 0.01  : leg 1: perp 4.9e-06, X/C = -2.999549 (res 2e-16), WI 5e-14;  leg 2: perp 1.9e-05, X/C = -2.999606 (res 2e-16), WI 5e-13;  leg 3: perp 1.4e-05, X/C = -2.999602 (res 1e-16), WI 6e-13;  [27s]
+  s = 0.001 : leg 1: perp 4.9e-08, X/C = -2.999994 (res 3e-16), WI 2e-13;  leg 2: perp 1.9e-07, X/C = -2.999994 (res 3e-16), WI 4e-11;  leg 3: perp 1.4e-07, X/C = -2.999994 (res 2e-16), WI 3e-11;  [20s]

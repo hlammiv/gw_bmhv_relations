@@ -1,0 +1,9 @@
+A. Boundary term and continuation (w = 1).  raw = integrand before integration by parts, convergent only for n < -2;
+   bp = eq. (m1), convergent for all n < 0.  Claim: raw = bp for n < -2 (so bp IS the analytic continuation).
+   n=-3.0:  raw -1.931441251   bp -1.931441251   rel diff +1.7e-11  OK
+   n=-2.5:  raw -1.440410222   bp -1.440410222   rel diff +1.6e-11  OK
+   n=-2:   raw - bp = +0.625000078;  boundary term (1/4) Dtilde_2(n=-2) = (2 + 1/2w)/4 = 0.625000000  OK
+   => at n=-2 (two bulk dimensions) the dropped term is finite: a delta^{mu nu} x bulk-mass insertion Dtilde_2 with w-independent
+      coefficient (Schwinger-type), not a mass ~ w.  For -2<n<0 it is a pure power T^(-1-n/2) with no finite part.
+
+ALL OK

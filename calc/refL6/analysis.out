@@ -1,0 +1,136 @@
+=== own results, kin 2 (psibar(p) G(p) psi(0)), two-loop order incl. one-loop CT graphs, poles kept
+  V2N A [C2^2] = L**2*xi**2/2 - L*(2*xi**2 - 4*xi - 3)/2 - (16*xi - 67)/8 - 3/(4*ep) - xi**2/(2*ep**2)
+  V2N A [C2CA] = L**2*xi*(xi + 3)/2 + L*(3*xi**3 - 6*xi**2 - 84*xi + 31)/12 - (18*xi**3 - 81*xi**2 + 216*xi*z3 - 774*xi + 216*z3 + 1282)/72 + (xi**2 + 8*xi + 25)/(8*ep) - xi*(xi + 3)/(2*ep**2)
+  V2N A [CA^2] = L**2*(3*xi**2 + 12*xi + 53)/32 + L*(15*xi**3 + 13*xi**2 - 18*xi - 784)/48 - (-36*xi**4 + 36*xi**3 + 36*xi**2*z3 + 392*xi**2 + 792*xi*z3 + 111*xi + 468*z3 - 18597)/576 + (6*xi**2 + 33*xi + 95)/(96*ep) - (3*xi**2 + 12*xi + 53)/(32*ep**2)
+  V2N B [C2^2] = -2*L*xi + 2*xi - 9
+  V2N B [C2CA] = -L*(3*xi**3 + 12*xi**2 - 21*xi + 106)/12 + (9*xi**3 + 18*xi**2 - 117*xi + 1010)/36
+  V2N B [CA^2] = -L*(15*xi**3 + 37*xi**2 + 81*xi - 477)/48 + (-9*xi**4 + 9*xi**3 + 9*xi**2*z3 + 215*xi**2 + 198*xi*z3 + 435*xi - 99*z3 - 3138)/144
+  V2B A [C2^2] = L**2*xi**2/2 - L*(11*xi**2 - 5*xi - 9)/6 + (3273*xi**2 - 5026*xi + 4593)/2880 + (xi**2 - 9*xi - 9)/(12*ep) - xi**2/(2*ep**2)
+  V2B A [C2CA] = L**2*xi*(xi + 3)/2 + L*(6*xi**3 - 17*xi**2 - 190*xi + 41)/24 - (1584*xi**3 - 1398*xi**2 + 10368*xi*z3 - 49041*xi + 10368*z3 + 18359)/3456 - (15*xi**2 - 141*xi - 194)/(288*ep) - xi*(xi + 3)/(2*ep**2)
+  V2B A [CA^2] = L**2*(3*xi**2 + 12*xi + 53)/32 + L*(15*xi**3 + 13*xi**2 - 18*xi - 784)/48 - (-1440*xi**4 + 1440*xi**3 + 1440*xi**2*z3 + 15899*xi**2 + 31680*xi*z3 + 7422*xi + 18720*z3 - 717321)/23040 + (6*xi**2 + 33*xi + 95)/(96*ep) - (3*xi**2 + 12*xi + 53)/(32*ep**2)
+  V2B B [C2^2] = -2*L*xi + (11*xi - 20)/3
+  V2B B [C2CA] = -L*(3*xi**3 + 12*xi**2 - 21*xi + 106)/12 + (33*xi**3 + 117*xi**2 - 285*xi + 1831)/72
+  V2B B [CA^2] = -L*(15*xi**3 + 37*xi**2 + 81*xi - 477)/48 + (-9*xi**4 + 9*xi**3 + 9*xi**2*z3 + 215*xi**2 + 198*xi*z3 + 435*xi - 99*z3 - 3138)/144
+=== (1) kin 1 and self-energy vs calc/trackL4/fvertex4.pkl (independent code)
+  [PASS] SE N C2^2 two-loop full function = trackL4
+  [PASS] V1 N C2^2 A two-loop full function = trackL4
+  [PASS] V1 N C2^2 B two-loop full function = trackL4
+  [PASS] SE N C2CA two-loop full function = trackL4
+  [PASS] V1 N C2CA A two-loop full function = trackL4
+  [PASS] V1 N C2CA B two-loop full function = trackL4
+  [PASS] SE N CA^2 two-loop full function = trackL4
+  [PASS] V1 N CA^2 A two-loop full function = trackL4
+  [PASS] V1 N CA^2 B two-loop full function = trackL4
+  [PASS] V1 N C2 A one loop (ep^<=0) = trackL4
+  [PASS] V1 N C2 B one loop (ep^<=0) = trackL4
+  [PASS] V1 N CA A one loop (ep^<=0) = trackL4
+  [PASS] V1 N CA B one loop (ep^<=0) = trackL4
+  [PASS] SE B C2^2 two-loop full function = trackL4
+  [PASS] V1 B C2^2 A two-loop full function = trackL4
+  [PASS] V1 B C2^2 B two-loop full function = trackL4
+  [PASS] SE B C2CA two-loop full function = trackL4
+  [PASS] V1 B C2CA A two-loop full function = trackL4
+  [PASS] V1 B C2CA B two-loop full function = trackL4
+  [PASS] SE B CA^2 two-loop full function = trackL4
+  [PASS] V1 B CA^2 A two-loop full function = trackL4
+  [PASS] V1 B CA^2 B two-loop full function = trackL4
+  [PASS] V1 B C2 A one loop (ep^<=0) = trackL4
+  [PASS] V1 B C2 B one loop (ep^<=0) = trackL4
+  [PASS] V1 B CA A one loop (ep^<=0) = trackL4
+  [PASS] V1 B CA B one loop (ep^<=0) = trackL4
+=== (2) kin 2 vs worker calc/trackL6/res_V2*.pkl (full functions)
+  [PASS] V2 N A C2^2 two-loop = worker
+  [PASS] V2 N A C2CA two-loop = worker
+  [PASS] V2 N A CA^2 two-loop = worker
+  [PASS] V2 N A C2 one-loop = worker
+  [PASS] V2 N A CA one-loop = worker
+  [PASS] V2 N B C2^2 two-loop = worker
+  [PASS] V2 N B C2CA two-loop = worker
+  [PASS] V2 N B CA^2 two-loop = worker
+  [PASS] V2 N B C2 one-loop = worker
+  [PASS] V2 N B CA one-loop = worker
+  [PASS] V2 B A C2^2 two-loop = worker
+  [PASS] V2 B A C2CA two-loop = worker
+  [PASS] V2 B A CA^2 two-loop = worker
+  [PASS] V2 B A C2 one-loop = worker
+  [PASS] V2 B A CA one-loop = worker
+  [PASS] V2 B B C2^2 two-loop = worker
+  [PASS] V2 B B C2CA two-loop = worker
+  [PASS] V2 B B CA^2 two-loop = worker
+  [PASS] V2 B B C2 one-loop = worker
+  [PASS] V2 B B CA one-loop = worker
+=== (3) one loop
+  [PASS] NDR SE = xi/ep + xi(1-L) + O(ep)
+  [PASS] BMHV - NDR SE finite + (5+xi)/6 = z1
+  [PASS] ghost SE one-loop pole = -(3-xi)/4 CA
+  [PASS] kin 1 N one-loop vertex pole = xi C2 + (3+xi)/4 CA (cancels Z1F)
+  [PASS] kin 1 B one-loop vertex pole = xi C2 + (3+xi)/4 CA (cancels Z1F)
+  [PASS] kin 1 one-loop BMHV-NDR vertex: A[C2] = z1, others 0
+  [PASS] kin 2 N one-loop vertex pole = xi C2 + (3+xi)/4 CA (cancels Z1F)
+  [PASS] kin 2 B one-loop vertex pole = xi C2 + (3+xi)/4 CA (cancels Z1F)
+  [PASS] kin 2 one-loop BMHV-NDR vertex: A[C2] = z1, others 0
+=== (4) remainders at kin 2 (Delta^(2) = [F_B - F_N - z1 F_N^(1)]_fin - z1^2/2)
+  kin 1 C2^2  Delta[A] = -(127*xi**2 + 626*xi + 14767)/2880 ; Delta[A+B] = -(127*xi**2 + 626*xi + 14767)/2880 ; B remainder = 0 ; BMHV-NDR pole(A) = xi*(xi - 9)/(12*ep)
+  [PASS] kin 1 C2^2 remainder local
+  [PASS] kin 1 C2^2 B remainder = 0
+  [PASS] kin 1 C2^2 Delta[A] = E14
+  kin 1 C2CA  Delta[A] = -(42*xi**2 - 4545*xi - 30073)/3456 ; Delta[A+B] = -(42*xi**2 - 4545*xi - 30073)/3456 ; B remainder = 0 ; BMHV-NDR pole(A) = -(51*xi**2 + 147*xi + 706)/(288*ep)
+  [PASS] kin 1 C2CA remainder local
+  [PASS] kin 1 C2CA B remainder = 0
+  [PASS] kin 1 C2CA Delta[A] = E14
+  kin 1 CA^2  Delta[A] = -(73*xi**2 + 994*xi + 8853)/7680 ; Delta[A+B] = -(73*xi**2 + 994*xi + 8853)/7680 ; B remainder = 0 ; BMHV-NDR pole(A) = 0
+  [PASS] kin 1 CA^2 remainder local
+  [PASS] kin 1 CA^2 B remainder = 0
+  [PASS] kin 1 CA^2 Delta[A] = E14
+  kin 2 C2^2  Delta[A] = -(127*xi**2 + 626*xi + 14767)/2880 ; Delta[A+B] = -(127*xi**2 + 626*xi + 14767)/2880 ; B remainder = 0 ; BMHV-NDR pole(A) = xi*(xi - 9)/(12*ep)
+  [PASS] kin 2 C2^2 remainder local
+  [PASS] kin 2 C2^2 B remainder = 0
+  [PASS] kin 2 C2^2 Delta[A] = E14
+  kin 2 C2CA  Delta[A] = -(42*xi**2 - 4545*xi - 30073)/3456 ; Delta[A+B] = -(42*xi**2 - 4545*xi - 30073)/3456 ; B remainder = 0 ; BMHV-NDR pole(A) = -(51*xi**2 + 147*xi + 706)/(288*ep)
+  [PASS] kin 2 C2CA remainder local
+  [PASS] kin 2 C2CA B remainder = 0
+  [PASS] kin 2 C2CA Delta[A] = E14
+  kin 2 CA^2  Delta[A] = -(73*xi**2 + 994*xi + 8853)/7680 ; Delta[A+B] = -(73*xi**2 + 994*xi + 8853)/7680 ; B remainder = 0 ; BMHV-NDR pole(A) = 0
+  [PASS] kin 2 CA^2 remainder local
+  [PASS] kin 2 CA^2 B remainder = 0
+  [PASS] kin 2 CA^2 Delta[A] = E14
+  [PASS] N C2^2 two-loop vertex poles kin1 = kin2, no pole in B
+  [PASS] N C2CA two-loop vertex poles kin1 = kin2, no pole in B
+  [PASS] N CA^2 two-loop vertex poles kin1 = kin2, no pole in B
+  [PASS] B C2^2 two-loop vertex poles kin1 = kin2, no pole in B
+  [PASS] B C2CA two-loop vertex poles kin1 = kin2, no pole in B
+  [PASS] B CA^2 two-loop vertex poles kin1 = kin2, no pole in B
+  [PASS] BMHV kin-2 pole at xi=1 C2^2 = KS (4.10) as quoted by worker: -17/(12*ep) - 1/(2*ep**2)
+  [PASS] BMHV kin-2 pole at xi=1 C2CA = KS (4.10) as quoted by worker: 10/(9*ep) - 2/ep**2
+  [PASS] BMHV kin-2 pole at xi=1 CA^2 = KS (4.10) as quoted by worker: 67/(48*ep) - 17/(8*ep**2)
+  [PASS] SE remainder C2^2 local and = E12 vertex-convention z_psi: -(121*xi**2 - 412*xi + 5651)/2880
+  [PASS] K[C2^2] = Delta_SE - Delta_V(kin2) = (3*xi**2 + 519*xi + 4558)/1440 = E14
+  [PASS] SE remainder C2CA local and = E12 vertex-convention z_psi: -(591*xi**2 - 12762*xi - 66229)/17280
+  [PASS] K[C2CA] = Delta_SE - Delta_V(kin2) = -(381*xi**2 + 9963*xi + 84136)/17280 = E14
+  [PASS] SE remainder CA^2 local and = E12 vertex-convention z_psi: 0
+  [PASS] K[CA^2] = Delta_SE - Delta_V(kin2) = (73*xi**2 + 994*xi + 8853)/7680 = E14
+=== (5) Slavnov-Taylor identity at kin 2 with Rbar c psi from calc/refL4/rc.pkl (c(p) psi(0))
+  [PASS] N one-loop ST C2: W1 + G1 = S1 + R1
+  [PASS] N one-loop ST CA: W1 + G1 = S1 + R1
+  [PASS] NDR two-loop ST identity C2^2 exact (full functions)
+  [PASS] NDR two-loop ST identity C2CA exact (full functions)
+  [PASS] NDR two-loop ST identity CA^2 exact (full functions)
+  [PASS] B one-loop ST C2: W1 + G1 = S1 + R1
+  [PASS] B one-loop ST CA: W1 + G1 = S1 + R1
+  BMHV violation C2^2 = (3*xi**2 + 519*xi + 4558)/1440 (xi=1: 127/36)
+  [PASS] BMHV violation C2^2 local and = K+B of E14
+  BMHV violation C2CA = -(891*xi**2 + 8973*xi + 84136)/17280 (xi=1: -1175/216)
+  [PASS] BMHV violation C2CA local and = K+B of E14
+  BMHV violation CA^2 = -(147*xi**2 - 1534*xi - 8853)/7680 (xi=1: 4/3)
+  [PASS] BMHV violation CA^2 local and = K+B of E14
+=== (6) NDR vertex renormalisation: Landau-gauge identity Z1F = Z2 / Ztilde3 (Ztilde1 = 1 at xi = 0)
+  Z1F^(2)[C2^2] = 3/(4*ep) + xi**2/(2*ep**2)
+  [PASS] xi=0: Z1F^(2) = (Z2/Zt3)^(2) [C2^2]
+    Z1F - Z2/Zt3 at two loops (general xi, = Zt1-type remainder): 0
+  Z1F^(2)[C2CA] = -(xi**2 + 8*xi + 25)/(8*ep) + xi*(xi + 3)/(2*ep**2)
+  [PASS] xi=0: Z1F^(2) = (Z2/Zt3)^(2) [C2CA]
+    Z1F - Z2/Zt3 at two loops (general xi, = Zt1-type remainder): xi**2/(2*ep**2)
+  Z1F^(2)[CA^2] = -(6*xi**2 + 33*xi + 95)/(96*ep) + (3*xi**2 + 12*xi + 53)/(32*ep**2)
+  [PASS] xi=0: Z1F^(2) = (Z2/Zt3)^(2) [CA^2]
+    Z1F - Z2/Zt3 at two loops (general xi, = Zt1-type remainder): -xi*(xi + 5)/(16*ep) + xi*(xi + 6)/(8*ep**2)
+summary: 101 pass, 0 fail

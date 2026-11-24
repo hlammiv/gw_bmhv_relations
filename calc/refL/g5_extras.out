@@ -1,0 +1,3 @@
+(a) per unit delta:  two-point insertion: T = 125/18 + 11/(3*eps) - (11*Lp)/3  N = 4/3 + 1/(2*eps) - Lp/2;   three-gluon insertion: T = -49/9 - 19/(6*eps) + (19*Lp)/6  N = -4/3 - 1/(2*eps) + Lp/2
+    sum: T = 3/2 + 1/(2*eps) - Lp/2   N = 0    (N = 0: the non-transverse part of the two-loop function does not depend on the invariant part of the one-loop finite counterterm; T does)
+(b) one-loop diagram with the finite kinetic counterterm (coefficient 1): P_R only: -7/3 - eps^(-1) + Lp;   extra from a sterile P_L part: -1/3

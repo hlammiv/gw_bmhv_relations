@@ -1,0 +1,8 @@
+one-loop pure YM GGG at (p,-p,0), per C_A, own rules incl. ghosts (run.py tests):
+ A  (ghat_{mu nu} p_rho): pole (54xi-102)/72 = (9xi-17)/12  [BM: -(17-9xi)/12]
+ B1 (p_mu ghat_{nu rho}): pole (27xi-51)/36 = (9xi-17)/12
+ B2 (ghat_{rho mu} p_nu): pole (27xi-51)/36 = (9xi-17)/12
+Davydychev tensor formula vs scalar reductions (test_davy.py): pass
+fermion bubble / triangle vs BM singular S2 counterterms (test_fermion.py -> test_fermion.out): all poles cancel
+note: runA_prefix.log is the run BEFORE fixing a referee-code bug (GGG-counterterm graph counted 4x through a
+duplicated component sum); the corrected numbers are in analysis.out (fix32.py recomputes that graph).

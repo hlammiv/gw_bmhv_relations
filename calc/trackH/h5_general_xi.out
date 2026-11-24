@@ -1,0 +1,25 @@
+=========== photon self-energy, general xi ===========
+QED: Q (must vanish) = 0;  T_NDR = (1/2) G/(mp2 (3-2eps)) -> eps^(-1) - 2*Lp + (55 + 24*PolyGamma[2, 1])/6
+BMHV: N(xi) = (17 + 5*xi)/48    [2312.11291 Eq.(Sfct_2-Loop): S_fct coefficient (5 xi+17)/96 = N/2]   N/2 = (17 + 5*xi)/96
+BMHV: T(xi) = -2*Lp + (2*(2 + xi))/(9*eps) + (4205 - 167*xi + 1728*PolyGamma[2, 1])/432
+   [2312.11291 Eq.(Ssct_2-Loop): pole (2/3)(2+xi)/3]
+T_NDR - T_BMHV = (5 - 2*xi)/(9*eps) + (-245 + 167*xi)/432;  renormalised shift T_B^ren - T_N^ren = N - fin = (199 - 61*xi)/216   [referee: (199-61 xi)/216]
+=========== fermion two-point function, general xi ===========
+one loop renormalised: s_B^R = -(Lp*xi) + (7 + 11*xi)/6   s_N^R = xi - Lp*xi   z1 = (7 + 5*xi)/6
+Y^4:      s_B = -1/2*xi^2/eps^2 + (Lp^2*xi^2)/2 + ((-2 + xi)*(9 + 5*xi))/(24*eps) + (Lp*(9 - 7*xi - 11*xi^2))/6 + (-5491 + 6572*xi + 3279*xi^2)/2880
+          s_N = -5/8 - 3/(4*eps) - xi^2/(2*eps^2) + (Lp^2*xi^2)/2 + (Lp*(3 - 2*xi^2))/2
+          s_B - s_N - z1 s_N^R(1) = (xi*(-1 + 5*xi))/(24*eps) + (-3691 + 3212*xi + 879*xi^2)/2880
+Y^2TrY^2: s_B = Lp + (-94729 - 1792*xi - 2679*xi^2)/43200 + (-157 - 16*xi + 93*xi^2)/(720*eps)
+          s_N = -7/4 - 1/(2*eps) + Lp
+          s_B - s_N = (-19129 - 1792*xi - 2679*xi^2)/43200 + (203 - 16*xi + 93*xi^2)/(720*eps)
+=========== Ward-identity violation, general xi (BMHV) ===========
+one loop: {x,y} = {(5 + xi)/6, 0}   [expected (5+xi)/6, 0]
+Y^4:      x = -1/24*(xi*(17 + 3*xi))/eps + (-4558 - 519*xi - 3*xi^2)/1440   y = 0
+   2312.11291: pole -xi(17+3xi)/(24 eps); finite -(3xi^2+519xi+4558)/1440.   difference: 0
+Y^2TrY^2: x = (153 + 4*xi + 3*xi^2)/(720*eps) + (1221 - 92*xi + 471*xi^2)/43200   y = 0
+   2312.11291: pole +(153+4xi+3xi^2)/(720 eps); finite +(471xi^2-92xi+1221)/43200.   difference: 0
+=========== conversion constants ===========
+z2(Y^4) = (-12807 + 2174*xi + 873*xi^2)/2880    z2(Y^2TrY^2) = (-4477 - 471*xi - 552*xi^2)/10800    (xi=1: -61/18, -55/108)
+gamma_psi^(2)[Y^2 TrY^2]:  BMHV = -2/9   NDR = -1   difference = 7/9
+gamma_psi^(2)[Y^4]:        BMHV = -3/2   NDR = -3/2
+   2208.09006 Eq.(2loopRGE) (xi=1): gamma_psi^(2) = -( (2/9) TrY^2 Y^2 + (3/2) Y^4 );  Machacek-Vaughn (naive gamma5, as quoted there): -1 and -3/2

@@ -1,0 +1,7 @@
+QED one-loop:  G = 4 + 4/eps - 4*Lp   Q = 0
+QED two-loop:  p_mu p_nu Pi^{mu nu} (series, must be 0 to the computed order) = SeriesData[eps, 0, {}, 7, 7, 1]
+QED two-loop T = 55/3 + 2/eps - 4*Lp - 16*z3      literature: 2/eps + 4 (55/12 - 4 z3) - 4 Lp = 2/eps + 55/3 - 16 z3 - 4 Lp
+QED one-loop s = 1 + eps^(-1) - Lp   (Feynman gauge: 1/eps + 1 - Lp)
+QED two-loop s, Y^4 (subrenormalised): -5/8 - 1/(2*eps^2) - 3/(4*eps) + Lp/2 + Lp^2/2     paper QED line: -(3/(4 eps) + 1/(2 eps^2))
+QED two-loop s, Y^2 TrY^2 (Dirac loop): -7/2 - eps^(-1) + 2*Lp     paper QED line: -1/eps
+   genuine two-loop only: Y^4 1/(2*eps^2) + (1/4 - Lp)/eps - Lp/2 + Lp^2 + (33 - 2*Pi^2)/24    Y^2TrY^2 -7/2 - eps^(-1) + 2*Lp

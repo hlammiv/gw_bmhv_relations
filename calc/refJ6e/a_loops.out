@@ -1,0 +1,50 @@
+p = [3, 1, 2, 5]  p^2 = -21
+Z h h  BMHV-NDR: 0   NDR pole (x1/eps): y**2
+Z h G0  BMHV-NDR: 0   NDR pole (x1/eps): 0
+Z h G1  BMHV-NDR: 0   NDR pole (x1/eps): 0
+Z h G2  BMHV-NDR: 0   NDR pole (x1/eps): 0
+Z G0 h  BMHV-NDR: 0   NDR pole (x1/eps): 0
+Z G0 G0  BMHV-NDR: 2*y**2/3   NDR pole (x1/eps): y**2
+Z G0 G1  BMHV-NDR: 0   NDR pole (x1/eps): 0
+Z G0 G2  BMHV-NDR: 0   NDR pole (x1/eps): 0
+Z G1 h  BMHV-NDR: 0   NDR pole (x1/eps): 0
+Z G1 G0  BMHV-NDR: 0   NDR pole (x1/eps): 0
+Z G1 G1  BMHV-NDR: y**2/3   NDR pole (x1/eps): y**2
+Z G1 G2  BMHV-NDR: 0   NDR pole (x1/eps): 0
+Z G2 h  BMHV-NDR: 0   NDR pole (x1/eps): 0
+Z G2 G0  BMHV-NDR: 0   NDR pole (x1/eps): 0
+Z G2 G1  BMHV-NDR: 0   NDR pole (x1/eps): 0
+Z G2 G2  BMHV-NDR: y**2/3   NDR pole (x1/eps): y**2
+M B B  BMHV-NDR: gp**2*m**2/2   NDR pole: gp**2*m**2/2
+M B W1  BMHV-NDR: 0   NDR pole: 0
+M B W2  BMHV-NDR: 0   NDR pole: 0
+M B W3  BMHV-NDR: -g*gp*m**2/2   NDR pole: -g*gp*m**2/2
+M W1 B  BMHV-NDR: 0   NDR pole: 0
+M W1 W1  BMHV-NDR: g**2*m**2/2   NDR pole: g**2*m**2/2
+M W1 W2  BMHV-NDR: 0   NDR pole: 0
+M W1 W3  BMHV-NDR: 0   NDR pole: 0
+M W2 B  BMHV-NDR: 0   NDR pole: 0
+M W2 W1  BMHV-NDR: 0   NDR pole: 0
+M W2 W2  BMHV-NDR: g**2*m**2/2   NDR pole: g**2*m**2/2
+M W2 W3  BMHV-NDR: 0   NDR pole: 0
+M W3 B  BMHV-NDR: -g*gp*m**2/2   NDR pole: -g*gp*m**2/2
+M W3 W1  BMHV-NDR: 0   NDR pole: 0
+M W3 W2  BMHV-NDR: 0   NDR pole: 0
+M W3 W3  BMHV-NDR: g**2*m**2/2   NDR pole: g**2*m**2/2
+X B h  BMHV-NDR: 0  (from sV order: 0 )  NDR pole: 0
+X B G0  BMHV-NDR: 0  (from sV order: 0 )  NDR pole: sqrt(2)*gp*m*y/2
+X B G1  BMHV-NDR: 0  (from sV order: 0 )  NDR pole: 0
+X B G2  BMHV-NDR: 0  (from sV order: 0 )  NDR pole: 0
+X W1 h  BMHV-NDR: 0  (from sV order: 0 )  NDR pole: 0
+X W1 G0  BMHV-NDR: 0  (from sV order: 0 )  NDR pole: 0
+X W1 G1  BMHV-NDR: 0  (from sV order: 0 )  NDR pole: 0
+X W1 G2  BMHV-NDR: 0  (from sV order: 0 )  NDR pole: sqrt(2)*g*m*y/2
+X W2 h  BMHV-NDR: 0  (from sV order: 0 )  NDR pole: 0
+X W2 G0  BMHV-NDR: 0  (from sV order: 0 )  NDR pole: 0
+X W2 G1  BMHV-NDR: 0  (from sV order: 0 )  NDR pole: sqrt(2)*g*m*y/2
+X W2 G2  BMHV-NDR: 0  (from sV order: 0 )  NDR pole: 0
+X W3 h  BMHV-NDR: 0  (from sV order: 0 )  NDR pole: 0
+X W3 G0  BMHV-NDR: 0  (from sV order: 0 )  NDR pole: -sqrt(2)*g*m*y/2
+X W3 G1  BMHV-NDR: 0  (from sV order: 0 )  NDR pole: 0
+X W3 G2  BMHV-NDR: 0  (from sV order: 0 )  NDR pole: 0
+M W1W1 (mu=1,nu=2) = 0

@@ -1,0 +1,14 @@
+k1 BM      Fbar poles xi*(5*xi - 9)/(96*ep) | Fhat poles xi*(79*xi + 17)/(1728*ep) - xi*(xi - 1)/(144*ep**2) | local at O(eta): True
+k1 _sw     Fbar poles xi*(5*xi + 21)/(96*ep) | Fhat poles xi*(79*xi + 17)/(1728*ep) - xi*(xi - 1)/(144*ep**2) | local at O(eta): True
+k1 _nocte  Fbar poles xi*(11*xi - 3)/(96*ep) | Fhat poles -(24*L*xi**2 - 24*L*xi - 203*xi**2 + 19*xi - 8)/(1728*ep) + xi*(xi - 1)/(144*ep**2) | local at O(eta): False
+k2 BM      Fbar poles xi*(5*xi - 9)/(96*ep) | Fhat poles xi*(79*xi + 17)/(1728*ep) - xi*(xi - 1)/(144*ep**2) | local at O(eta): True
+k2 _sw     Fbar poles xi*(5*xi + 21)/(96*ep) | Fhat poles xi*(79*xi + 17)/(1728*ep) - xi*(xi - 1)/(144*ep**2) | local at O(eta): True
+k2 _nocte  Fbar poles xi*(11*xi - 3)/(96*ep) | Fhat poles -xi*(24*L*xi - 24*L - 40*xi**2 - 123*xi - 29)/(1728*ep) + xi*(xi - 1)/(144*ep**2) | local at O(eta): False
+k1 shift _sw    : dFbar 5*xi/(16*ep) ; dFhat 0
+k1 shift _nocte : dFbar xi*(xi + 1)/(16*ep) ; dFhat -(6*L*ep*xi**2 - 6*L*ep*xi - 31*ep*xi**2 + 9*ep*xi - 2*ep - 6*xi**2 + 6*xi)/(432*ep**2)
+k2 shift _sw    : dFbar 5*xi/(16*ep) ; dFhat 0
+k2 shift _nocte : dFbar xi*(xi + 1)/(16*ep) ; dFhat -xi*(6*L*ep*xi - 6*L*ep - 10*ep*xi**2 - 11*ep*xi - 3*ep - 6*xi + 6)/(432*ep**2)
+kinematics independence of poles, _sw: True
+kinematics independence of poles, _nocte: False
+CHECK hatted rho G c poles independent of the transverse finite GG term (both kinematics): True
+9 checks, 9 pass (nocte checks pass when locality FAILS, as expected)

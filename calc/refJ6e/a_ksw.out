@@ -1,0 +1,44 @@
+KSW L real: True
+== tree
+  Z ('h', 'h') 1
+  Z ('G0', 'G0') 1
+  Z ('G1', 'G1') 1
+  Z ('G2', 'G2') 1
+  X ('B', 'G0') gp*v/2
+  X ('W1', 'G2') g*v/2
+  X ('W2', 'G1') g*v/2
+  X ('W3', 'G0') -g*v/2
+  M ('B', 'B') gp**2*v**2/4
+  M ('B', 'W3') -g*gp*v**2/4
+  M ('W1', 'W1') g**2*v**2/4
+  M ('W2', 'W2') g**2*v**2/4
+  M ('W3', 'B') -g*gp*v**2/4
+  M ('W3', 'W3') g**2*v**2/4
+== ksw_Ycons
+  Z ('h', 'h') N_c*y_d*y_u/3
+  Z ('G0', 'G0') N_c*y_d*y_u/3
+  Z ('G1', 'G1') -N_c*y_d*y_u/3
+  Z ('G2', 'G2') -N_c*y_d*y_u/3
+  X ('B', 'G0') gp*v*(-2*N_c*y_d**2 + N_c*y_d*y_u - 2*N_c*y_u**2 - 2*y_l**2)/6
+  X ('W1', 'G2') g*v*(-N_c*y_d**2 + 3*N_c*y_d*y_u - N_c*y_u**2 - y_l**2)/6
+  X ('W2', 'G1') g*v*(-N_c*y_d**2 + 3*N_c*y_d*y_u - N_c*y_u**2 - y_l**2)/6
+  X ('W3', 'G0') g*v*(2*N_c*y_d**2 - N_c*y_d*y_u + 2*N_c*y_u**2 + 2*y_l**2)/6
+  M ('B', 'B') gp**2*v**2*(-5*N_c*y_d**2 + N_c*y_d*y_u - 5*N_c*y_u**2 - 5*y_l**2)/12
+  M ('B', 'W3') g*gp*v**2*(5*N_c*y_d**2 - N_c*y_d*y_u + 5*N_c*y_u**2 + 5*y_l**2)/12
+  M ('W1', 'W1') g**2*v**2*(-N_c*y_d**2/3 + N_c*y_d*y_u/4 - N_c*y_u**2/3 - y_l**2/3)
+  M ('W2', 'W2') g**2*v**2*(-N_c*y_d**2/3 + N_c*y_d*y_u/4 - N_c*y_u**2/3 - y_l**2/3)
+  M ('W3', 'B') g*gp*v**2*(5*N_c*y_d**2 - N_c*y_d*y_u + 5*N_c*y_u**2 + 5*y_l**2)/12
+  M ('W3', 'W3') g**2*v**2*(-5*N_c*y_d**2 + N_c*y_d*y_u - 5*N_c*y_u**2 - 5*y_l**2)/12
+== ksw_Yviol
+  Z ('h', 'h') N_c*y_d**2/3 + N_c*y_u**2/3 + y_l**2/3
+  Z ('G0', 'G0') -N_c*y_d**2/3 - N_c*y_u**2/3 - y_l**2/3
+  X ('B', 'G0') gp*v*(N_c*y_d**2 + N_c*y_u**2 + y_l**2)/2
+  X ('W1', 'G2') g*v*(N_c*y_d**2 - N_c*y_d*y_u + N_c*y_u**2 + y_l**2)/3
+  X ('W2', 'G1') g*v*(N_c*y_d**2 - N_c*y_d*y_u + N_c*y_u**2 + y_l**2)/3
+  X ('W3', 'G0') g*v*(-N_c*y_d**2 - N_c*y_u**2 - y_l**2)/2
+  M ('B', 'B') gp**2*v**2*(N_c*y_d**2 + N_c*y_u**2 + y_l**2)/4
+  M ('B', 'W3') g*gp*v**2*(-N_c*y_d**2 - N_c*y_u**2 - y_l**2)/4
+  M ('W1', 'W1') g**2*v**2*(N_c*y_d**2 - N_c*y_d*y_u + N_c*y_u**2 + y_l**2)/6
+  M ('W2', 'W2') g**2*v**2*(N_c*y_d**2 - N_c*y_d*y_u + N_c*y_u**2 + y_l**2)/6
+  M ('W3', 'B') g*gp*v**2*(-N_c*y_d**2 - N_c*y_u**2 - y_l**2)/4
+  M ('W3', 'W3') g**2*v**2*(N_c*y_d**2 + N_c*y_u**2 + y_l**2)/4

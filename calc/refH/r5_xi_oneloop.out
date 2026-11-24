@@ -1,0 +1,3 @@
+one-loop s_B(xi) = xi/eps - Lp*xi + (1 + 5*xi)/3     s_N(xi) = xi + xi/eps - Lp*xi
+z1(xi) = s_B^R - s_N^R = (7 + 5*xi)/6     z1 - xi z1' = 7/6
+predicted gamma_B - gamma_N = (2/3)(z1 - xi z1') a^2 Y^2 TrY^2 = 7/9     literature: (1 - 2/9) = 7/9

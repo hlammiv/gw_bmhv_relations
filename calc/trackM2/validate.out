@@ -1,0 +1,4 @@
+trace convention ok: True
+K(e,u) = -10*e*u/9 + 26*e/9 - 2*u/3 + 4/3   [Track M at u=0: 4/3 + 26/9 e]
+J(e,u) = 16*e*u**2/9 - 28*e*u/9 + 4*e/3 + 2*u**2/3 - 2*u/3   [Track M at u=0: singular c.t. row 4xi/3 = xi J/e -> J = 4e/3]
+two-loop Y^2 TrY^3 vertex: x = -7/2 - 1/e  y = -4/3   [Track H: x = -1/e - 7/2 + 2L, y = -4/3; Paper I pole -1/e]

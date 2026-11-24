@@ -1,0 +1,19 @@
+(1) det D_m, explicit 4x4 vs closed form: 3.7e-16;  vector coupling gives (m^2+(k+a)^2)^2: 3.6e-15
+    diagram routing, fixed m:  chiral loop 0,  vector loop 1/6,  Delta_4 = chiral - vector/2 = -1/12   [Track B: -1/12]
+    after k -> k - a/2:        chiral loop -7/96,  vector loop 1/96,  difference = -5/64  (the split is only conditionally convergent)
+    Note: with 4D symmetric integration the VECTOR loop has the non-invariant quartic constant 1/6 and the CHIRAL loop has 0,
+    at every m > 0.  'chiral = QED/2 + Delta' attributes -1/12 to Delta only because QED/2 is declared invariant (true in d dim).
+(2) with IR scale mu:  Delta_4(m) = -m**2*(m**2 + 2*mu**2)/(12*(m**2 + mu**2)**2);  m->0: 0,  m->inf: -1/12
+    full chiral loop g_c(m) = mu**4/(12*(m**2 + mu**2)**2);  m->0: 1/12,  m->inf: 0   => g(0+) - g(inf) = 1/12
+    Applied to the whole chiral loop, the heavy mode DECOUPLES (m^0 coefficient 0) and the +1/12 is the m -> 0 surface term;
+    applied to Delta, the m -> 0 limit is 0 and the +1/12 is 'heavy-mode non-decoupling'.  Only g(0+) - g(inf) is meaningful.
+    At exactly mu = 0 both g's are constant in m and the lemma returns 0: non-exceptional momenta (or mu) are required.
+    => W_noninv = +1/12 (Euclid);  S_fct,E = -1/12;  S_fct,M = +(e^4 Y^4/12)(Abar^2)^2/(16 pi^2). Agrees with (Sfct1L).
+(3) cutoff: m^2 B0 - m^2 C_reg + m^2 ln m^2 at m^2 = 1e3, 1e4: ['-0.2166385052', '-0.2166638501']   (-p^2/6 = -0.2166666667)
+(3) PV(fixed): m^2 B0 - m^2 C_reg + m^2 ln m^2 at m^2 = 1e3, 1e4: ['-0.216638505', '-0.2166638479']   (-p^2/6 = -0.2166666667)
+    => Euclid W_noninv = +(e^2Y^2/6) p^2 A.A/(16pi^2); S_fct,E = -that = +(e^2Y^2/6) A.d^2 A; S_fct,M = -(e^2 Y^2/6) Abar.dbar^2 Abar/(16pi^2). Agrees.
+(4) cutoff Lambda^2 = lambda m^2: p^2 coefficient = -lambda**2*(lambda + 3)/(6*(lambda + 1)**3)   (author: -lambda^2(lambda+3)/(6(lambda+1)^3)); lambda->oo: -1/6
+(5) fermion AND photon of mass m: 1/2, 1/3 -> (xi + 5)/6;   photon massless: 1, 1 -> (xi + 3)/2
+    => (5+xi)/6 is NOT a property of 'a tower of 4D fermions with gauge-breaking mass'; it needs the d-dimensional photon.
+(6) -1/6 (box, mu^4), -1/2 (triangle, mu^2), +p^2/6 = -s/6 (bubble, mu^2), -1/3: the mu^2-integrals of Bern-Morgan /
+    FDF (1705.01827 Sec. 3, eq. after (kSqFDF)) / rational terms R2.  The recipe is 'BMHV breaking = R2-type rational terms'.

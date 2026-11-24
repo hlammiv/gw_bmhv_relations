@@ -1,0 +1,4 @@
+L3a C_F^2 / L1(0): ep^-3 0 ; ep^-2 0 ; ep^-1 0 ; ep^0 -6
+    finite at eta=0: -6 ; eta=1: -6
+L3a C_F C_A / L1(0): ep^-3 0 ; ep^-2 0 ; ep^-1 (28*eta - 25)/6 ; ep^0 -(-18*eta**2 + 720*eta*z3 - 1112*eta - 768*z3 + 909)/36
+    finite at eta=0: 64*z3/3 - 101/4 ; eta=1: 4*z3/3 + 221/36

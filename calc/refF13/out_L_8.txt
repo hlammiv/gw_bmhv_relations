@@ -1,0 +1,4 @@
+B2 ray, w = [0.5735 0.4265 0.     0.    ]
+  s = 0.01: A - A4D = c eps, c 16 pi^2 = -0.147055+0.0e+00i (res 6.1e-04), prediction (w2+w4-w1-w3) = -0.147059  [136s]
+  s = 0.003: A - A4D = c eps, c 16 pi^2 = -0.147059+0.0e+00i (res 6.5e-05), prediction (w2+w4-w1-w3) = -0.147059  [69s]
+  s = 0.001: A - A4D = c eps, c 16 pi^2 = -0.147059+0.0e+00i (res 8.2e-06), prediction (w2+w4-w1-w3) = -0.147059  [63s]

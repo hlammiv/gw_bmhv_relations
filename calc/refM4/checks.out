@@ -1,0 +1,4 @@
+one-loop QED vertex check (fw/qedv.frm): P1=Tr[g_mu X^mu], P2=Tr[Qslash Q_mu X^mu]
+P1=+ep^-1*(+16-20*dd+4*dd^2)+ep^-1*xi*(+4*dd)+xi*(-24+8*dd)+ep*(+96-80*dd+16*dd^2-8*z2+10*z2*dd-2*z2*dd^2)+ep*xi*(-32+16*dd-2*z2*dd)+56-40*dd+8*dd^2;P2=+ep^-1*(-8+2*dd)+ep^-1*xi*(+4)+xi*(-4)+ep*(+4*z2-z2*dd)+ep*xi*(-2*z2)+4;1.86secoutof1.87sec
+-> A = (P1-P2)/(4(d-1)): pole (16xi-4xi)/12 = +xi/eps  (expected Lambda pole +xi a/eps, Z1 = 1 - xi a/eps)
+KAP=-3/2*dd+11/4*dd^2-3/2*dd^3+1/4*dd^4;0.00secoutof0.00sec  -> kappa = 6 at d=4

@@ -1,0 +1,37 @@
+=========== scheme N ===========
+one-loop YM (C_A): T = -31/9 - 5/(3*eps) + (5*Lp)/3   N = 0
+   gluon loop alone N = -1/2 - 1/(4*eps) + Lp/4   ghost alone N = 1/2 + 1/(4*eps) - Lp/4
+one-loop fermion loop (S_2): T = 10/9 + 2/(3*eps) - (2*Lp)/3   N = 0
+d/dxi YM at xi=1 (C_A): T' = -1 + 1/(2*eps) - Lp/2   N' = 0
+  (i)  T = -37/4 - 1/(3*eps^2) + (-11/6 + (2*Lp)/3)/eps + (11*Lp)/3 - (2*Lp^2)/3 + Pi^2/18 + 4*z3    N = 11/12 + 1/(6*eps) - Lp/3
+  (ii)  T = -1/18*1/eps^2 + (59/108 + Lp/9)/eps - (59*Lp)/54 - Lp^2/9 + (2819 + 6*Pi^2)/648    N = -1/6*1/eps^2 + (-5/4 + Lp/3)/eps + (5*Lp)/2 - Lp^2/3 + (-399 + 2*Pi^2)/72
+  (iii)  T = 11/(9*eps^2) + (221/54 - (22*Lp)/9)/eps - (221*Lp)/27 + (22*Lp^2)/9 + (4529 - 66*Pi^2)/324    N = 37/8 + 1/(6*eps^2) + (13/12 - Lp/3)/eps - (13*Lp)/6 + Lp^2/3 - Pi^2/36
+  (v)  T = -4/(3*eps^2) + (20*Lp)/9 - (2*Lp^2)/3 + (-20/9 + (4*Lp)/3)/eps + (-112 + 3*Pi^2)/27    N = 0
+  (vi-s)  T = -592/81 - 22/(9*eps^2) + (98*Lp)/27 - (11*Lp^2)/9 + (-98/27 + (22*Lp)/9)/eps + (11*Pi^2)/54    N = -1/3*1/eps^2 + (-2/3 + Lp/3)/eps + (2*Lp)/3 - Lp^2/6 + (-48 + Pi^2)/36
+  (vi-e)  T = 0    N = 0
+  (vi-f)  T = 0    N = 0
+  (vii-s)  T = 19/(9*eps^2) + (116/27 - (19*Lp)/9)/eps - (116*Lp)/27 + (19*Lp^2)/18 + (2800 - 57*Pi^2)/324    N = 4/3 + 1/(3*eps^2) + (2/3 - Lp/3)/eps - (2*Lp)/3 + Lp^2/6 - Pi^2/36
+  (vii-f)  T = 0    N = 0
+TOTAL C_A S_2:  T = 451/72 - 5/(6*eps^2) + 5/(4*eps) - (73*Lp)/18 + (5*Lp^2)/6 + 4*z3     N = 0
+=========== scheme B ===========
+one-loop YM (C_A): T = -31/9 - 5/(3*eps) + (5*Lp)/3   N = 0
+   gluon loop alone N = -1/2 - 1/(4*eps) + Lp/4   ghost alone N = 1/2 + 1/(4*eps) - Lp/4
+one-loop fermion loop (S_2): T = 13/9 + 2/(3*eps) - (2*Lp)/3   N = -1/3
+d/dxi YM at xi=1 (C_A): T' = -1 + 1/(2*eps) - Lp/2   N' = 0
+  (i)  T = -223/16 - 1/(3*eps^2) + (-8/3 + (2*Lp)/3)/eps + (16*Lp)/3 - (2*Lp^2)/3 + Pi^2/18 + 4*z3    N = 109/48 + 1/(3*eps) - (2*Lp)/3
+  (ii)  T = -1/18*1/eps^2 + (107/108 + Lp/9)/eps - (107*Lp)/54 - Lp^2/9 + (2581 + 3*Pi^2)/324    N = -1/6*1/eps^2 + (-73/36 + Lp/3)/eps + (73*Lp)/18 - Lp^2/3 + (-1145 + 3*Pi^2)/108
+  (iii)  T = 11/(9*eps^2) + (263/54 - (22*Lp)/9)/eps - (263*Lp)/27 + (22*Lp^2)/9 + (10987 - 132*Pi^2)/648    N = 1/(6*eps^2) + (11/9 - Lp/3)/eps - (22*Lp)/9 + Lp^2/3 + (2491 - 12*Pi^2)/432
+  (v)  T = -4/(3*eps^2) + (26*Lp)/9 - (2*Lp^2)/3 + (-26/9 + (4*Lp)/3)/eps + (-160 + 3*Pi^2)/27    N = 16/9 + 2/(3*eps) - (2*Lp)/3
+  (vi-s)  T = -700/81 - 22/(9*eps^2) + (125*Lp)/27 - (11*Lp^2)/9 + (-125/27 + (22*Lp)/9)/eps + (11*Pi^2)/54    N = -52/27 - 1/(3*eps^2) + (-8/9 + Lp/3)/eps + (8*Lp)/9 - Lp^2/6 + Pi^2/36
+  (vi-e)  T = 31/36 + 1/(2*eps) - Lp/2    N = 29/108 + 1/(9*eps) - Lp/9
+  (vi-f)  T = 41/12 + 2/eps - 2*Lp    N = 11/18 + 1/(4*eps) - Lp/4
+  (vii-s)  T = 19/(9*eps^2) + (98/27 - (19*Lp)/9)/eps - (98*Lp)/27 + (19*Lp^2)/18 + (2224 - 57*Pi^2)/324    N = 52/27 + 1/(3*eps^2) + (8/9 - Lp/3)/eps - (8*Lp)/9 + Lp^2/6 - Pi^2/36
+  (vii-f)  T = -49/54 - 19/(36*eps) + (19*Lp)/36    N = -2/9 - 1/(12*eps) + Lp/12
+TOTAL C_A S_2:  T = 2873/432 - 5/(6*eps^2) + 23/(18*eps) - (161*Lp)/36 + (5*Lp^2)/6 + 4*z3     N = -7/54 + 17/(36*eps)
+=========== comparison ===========
+T_B - T_N = 167/432 + 1/(36*eps) - (5*Lp)/12     N_B - N_N = -7/54 + 17/(36*eps)
+author: N_B = 17/(36 eps) - 7/54;  T_B pole -5/(6 eps^2) + 23/(18 eps);  T_N pole -5/(6 eps^2) + 5/(4 eps);  T_B - T_N = 1/(36 eps) + 167/432 - (5/12) Lp
+z_G = 5/6 times xi d/dxi T_YM(one loop, xi=1) = -5/6 + 5/(12*eps) - (5*Lp)/12;   L-coefficient of T_B - T_N minus that: 0
+z_G^(2)[C_A S_2] = const(T_B - T_N) + N_fin - (5/6) const(T') = 157/144
+RG check (NDR): gamma_G^(2)[C_A S_2] = 5/2   (L-free; equals -2 x single pole of Z_3: pole of T is 5/4);  Larin-Vermaseren hep-ph/9302208 Eq.(8): gamma_3 = ... + (5/2) C_A n_f a^2, n_f = 2 T n_f = S_2  ->  5/2
+double pole from RG: c22 = c1^2/2 - b0 c1/2 + xi c1 c1'/2 -> C_A S_2: -10/9 + 16/9 + 1/6 = 5/6 = -(double pole of T) : 5/6

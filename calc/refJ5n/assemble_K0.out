@@ -1,0 +1,64 @@
+B two-loop C_AS2 vertex counterterm from three-loop locality: [{u1: -11*xi**2/480 + 241*xi/1440 + 67/90, u2: -1/4}]
+B    lambda2 = -11*xi**2/(480*ep) + 241*xi/(1440*ep) + 67/(90*ep) - 1/(4*ep**2) ; L7 value (BMHV) = -(33*xi**2 - 241*xi - 1072)/(1440*ep) - 1/(4*ep**2) ; diff = 0
+B T order 1 non-local poles: none
+B T order 1 local poles: CA*(3*xi - 13)/(6*ep)
+B T order 2 non-local poles: none
+B T order 2 local poles: CA*S2*(3*xi**2 - xi + 90 - 12*(2*xi + 3)/ep)/(72*ep)
+B T order 3 non-local poles: none
+B T order 3 local poles: CA*S2**2*(40698*xi**3 - 43816*xi**2 + 203671*xi - 6973515 + 420*(-18*xi**3 - 331*xi**2 + 833*xi + 9203)/ep - 453600/ep**2)/(4082400*ep)
+B Gt order 1 non-local poles: none
+B Gt order 1 local poles: CA*(xi - 3)/(4*ep)
+B Gt order 2 non-local poles: none
+B Gt order 2 local poles: CA*S2*(9*xi**2 + 175 - 72/ep)/(288*ep)
+B Gt order 3 non-local poles: none
+B Gt order 3 local poles: CA*S2**2*(2546*xi**3 - 137*xi**2 - 3*xi - 74556 + 60*(-2*xi**3 - xi**2 + xi + 2132)/ep - 43200/ep**2)/(388800*ep)
+B V order 1 non-local poles: none
+B V order 1 local poles: CA*xi/(2*ep)
+B V order 2 non-local poles: none
+B V order 2 local poles: CA*S2*xi*(5*xi - 9)/(96*ep)
+B V order 3 non-local poles: none
+B V order 3 local poles: CA*S2**2*xi*(8968*xi**2 - 9335*xi + 50592 - 60*(16*xi**2 + 25*xi + 479)/ep)/(777600*ep)
+N two-loop C_AS2 vertex counterterm from three-loop locality: [{u1: 5/24, u2: -1/4}]
+N    lambda2 = 5/(24*ep) - 1/(4*ep**2) 
+N T order 1 non-local poles: none
+N T order 1 local poles: CA*(3*xi - 13)/(6*ep)
+N T order 2 non-local poles: none
+N T order 2 local poles: CA*S2*(15 - 2*(2*xi + 3)/ep)/(12*ep)
+N T order 3 non-local poles: none
+N T order 3 local poles: CA*S2**2*(-38 + 25/ep - 6/ep**2)/(54*ep)
+N Gt order 1 non-local poles: none
+N Gt order 1 local poles: CA*(xi - 3)/(4*ep)
+N Gt order 2 non-local poles: none
+N Gt order 2 local poles: CA*S2*(5 - 6/ep)/(24*ep)
+N Gt order 3 non-local poles: none
+N Gt order 3 local poles: CA*S2**2*(35 + 30/ep - 36/ep**2)/(324*ep)
+N V order 1 non-local poles: none
+N V order 1 local poles: CA*xi/(2*ep)
+N V order 2 non-local poles: none
+N V order 2 local poles: 0
+N V order 3 non-local poles: none
+N V order 3 local poles: 0
+compare B Gt 1 CA EQUAL
+compare B Gt 1 S2 EQUAL
+compare B Gt 2 CAS2 EQUAL
+compare B Gt 3 CAS2^2 EQUAL
+compare B T 1 CA EQUAL
+compare B T 1 S2 EQUAL
+compare B T 2 CAS2 EQUAL
+compare B T 3 CAS2^2 DIFF: 173*L*xi**2/21600 + 89*L*xi/8100 - 16231*L/64800 - 173*xi**2/8100 - 178*xi/6075 + 16231/24300
+compare B V 1 CA EQUAL
+compare B V 1 S2 EQUAL
+compare B V 2 CAS2 EQUAL
+compare B V 3 CAS2^2 EQUAL
+compare N Gt 1 CA EQUAL
+compare N Gt 1 S2 EQUAL
+compare N Gt 2 CAS2 EQUAL
+compare N Gt 3 CAS2^2 EQUAL
+compare N T 1 CA EQUAL
+compare N T 1 S2 EQUAL
+compare N T 2 CAS2 EQUAL
+compare N T 3 CAS2^2 EQUAL
+compare N V 1 CA EQUAL
+compare N V 1 S2 EQUAL
+compare N V 2 CAS2 EQUAL
+compare N V 3 CAS2^2 EQUAL

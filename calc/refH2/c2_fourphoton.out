@@ -1,0 +1,13 @@
+---- one loop ----
+one loop: {A1,A2,B1,B2,B3,E} = {-2/3, -2/3, 0, 0, 0, 0}
+   => c1 = -A/8 = 1/12   [2109.11042 eq:Sfct1L and 2312.11291 Eq:Sfct_1-Loop: +1/12]
+---- two loops ----
+genuine, Feynman part      : {A1,A2,B1,B2,B3,E} = {-1/2, -1/2, 0, 0, 0, 0}
+genuine, (1-xi) coefficient: {A1,A2,B1,B2,B3,E} = {-17/36, -17/36, 0, 0, 0, 0}
+singular CT (-xi/eps)(4 vertex + kinetic): {A1,A2,B1,B2,B3,E} = {(-2*xi)/3, (-2*xi)/3, 0, 0, 0, 0}
+finite CT (5+xi)/6 kinetic  : {A1,A2,B1,B2,B3,E} = {(4*(5 + xi))/9, (4*(5 + xi))/9, 0, 0, 0, 0}
+TOTAL {A1,A2,B1,B2,B3,E} = {(5 + xi)/4, (5 + xi)/4, 0, 0, 0, 0}
+   => c2(xi) = -A/8 = (-5 - xi)/32     [2312.11291 Eq:Sfct_2-Loop: -(3/2)(5+xi)/6 (1/8) = (-5 - xi)/32;  2109.11042 eq:Sfct2L (xi=1): +3/8]
+   at xi=1: pieces of c2: genuine 1/16, singular CT 1/12, finite CT -1/3, total -3/16
+raw projections (two-loop total, eps poles and Lp kept): <|pppp -> (3*(5 + xi))/4, g12pp -> (-3*(5 + xi))/2, ppg34 -> (-3*(5 + xi))/2, g13pp -> (-3*(5 + xi))/2, g12g34 -> 6*(5 + xi), g13g24 -> 6*(5 + xi)|>
+raw projections, genuine Feynman part alone: <|pppp -> -3/2, g12pp -> 3, ppg34 -> 3, g13pp -> 3, g12g34 -> -12, g13g24 -> -12|>

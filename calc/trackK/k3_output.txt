@@ -1,0 +1,114 @@
+1. Pole parts (vertex diagrams, Feynman gauge): HV == NDR, chirality conserving
+   [ok] identical in both schemes for all ten operators, tau independent
+   gamma^(0) [('VLL', 'O'), ('VLL', 'Ot')] = [[-6/N, 6], [6, -6/N]]
+   gamma^(0) [('VLR', 'O'), ('VLR', 'Ot'), ('SLR', 'O'), ('SLR', 'Ot')] = [[6/N, -6, 0, 0], [0, -6*N + 6/N, 0, 0], [0, 0, -6*N + 6/N, 0], [0, 0, -6, 6/N]]
+   gamma^(0) [('SLL', 'O'), ('SLL', 'Ot'), ('TLL', 'O'), ('TLL', 'Ot')] = [[-6*N + 6/N, 0, 1/N, -1], [-6, 6/N, -1/2, -N/2 + 1/N], [48/N, -48, 2*N - 2/N, 0], [-24, -24*N + 48/N, 6, -4*N - 2/N]]
+   [ok] VLL block = [[-6/N, 6],[6, -6/N]] (the only LO anomalous dimension checked against a source: Track D / HN)
+
+2. Chirality-violating finite terms of HV (sum over the two same-line diagrams; tau independent)
+   <VLL,O> contains {('VRL', 'O'): -(N - 1)*(N + 1)/N, ('VLR', 'O'): -(N - 1)*(N + 1)/N}
+   <VLL,Ot> contains {('VRL', 'O'): -1, ('VRL', 'Ot'): 1/N, ('VLR', 'O'): -1, ('VLR', 'Ot'): 1/N}
+   <VLR,O> contains {('VRR', 'O'): -(N - 1)*(N + 1)/N, ('VLL', 'O'): -(N - 1)*(N + 1)/N}
+   <VLR,Ot> contains {('VRR', 'O'): -1, ('VRR', 'Ot'): 1/N, ('VLL', 'O'): -1, ('VLL', 'Ot'): 1/N}
+   <SLR,O> contains {('SRR', 'O'): -2*(N - 1)*(N + 1)/N, ('SLL', 'O'): -2*(N - 1)*(N + 1)/N}
+   <SLR,Ot> contains {('SRR', 'O'): -2, ('SRR', 'Ot'): 2/N, ('SLL', 'O'): -2, ('SLL', 'Ot'): 2/N}
+   <SLL,O> contains {('SRL', 'O'): -2*(N - 1)*(N + 1)/N, ('SLR', 'O'): -2*(N - 1)*(N + 1)/N}
+   <SLL,Ot> contains {('SRL', 'O'): -2, ('SRL', 'Ot'): 2/N, ('SLR', 'O'): -2, ('SLR', 'Ot'): 2/N}
+   <TLL,O> contains none
+   <TLL,Ot> contains none
+
+3. Chirality-conserving finite difference  Delta r = r^HV(tau) - r^NDR(BMU)
+   tau=0 (Naterop-Stoffer): rows/cols [('VLL', 'O'), ('VLL', 'Ot')]
+       ['2*(N - 1)*(N + 1)/N', '0']
+       ['1', '(N**2 - 2)/N']
+   tau=1 (antisymmetrized): rows/cols [('VLL', 'O'), ('VLL', 'Ot')]
+       ['(2*N**2 - 3)/N', '1']
+       ['3/2', '3*(N**2 - 2)/(2*N)']
+      d(Delta r)/d tau = [['-1/N', '1'], ['1/2', '(N**2 - 2)/(2*N)']]
+   tau=0 (Naterop-Stoffer): rows/cols [('VLR', 'O'), ('VLR', 'Ot'), ('SLR', 'O'), ('SLR', 'Ot')]
+       ['2*(N**2 - 3)/N', '4', '0', '0']
+       ['3', '3*(N**2 - 2)/N', '0', '0']
+       ['0', '0', '2*(2*N**2 - 3)/N', '2']
+       ['0', '0', '5', '(N**2 - 6)/N']
+   tau=1 (antisymmetrized): rows/cols [('VLR', 'O'), ('VLR', 'Ot'), ('SLR', 'O'), ('SLR', 'Ot')]
+       ['(2*N**2 - 7)/N', '5', '0', '0']
+       ['7/2', '7*(N**2 - 2)/(2*N)', '0', '0']
+       ['0', '0', '(4*N**2 - 7)/N', '3']
+       ['0', '0', '11/2', '(3*N**2 - 14)/(2*N)']
+      d(Delta r)/d tau = [['-1/N', '1', '0', '0'], ['1/2', '(N**2 - 2)/(2*N)', '0', '0'], ['0', '0', '-1/N', '1'], ['0', '0', '1/2', '(N**2 - 2)/(2*N)']]
+   tau=0 (Naterop-Stoffer): rows/cols [('SLL', 'O'), ('SLL', 'Ot'), ('TLL', 'O'), ('TLL', 'Ot')]
+       ['(4*N**2 - 3)/N', '-1', '0', '0']
+       ['7/2', '-(N**2 + 6)/(2*N)', '0', '0']
+       ['-40/N', '40', '-1/N', '1']
+       ['20', '20*(N**2 - 2)/N', '-3/2', '(5*N**2 - 2)/(2*N)']
+   tau=1 (antisymmetrized): rows/cols [('SLL', 'O'), ('SLL', 'Ot'), ('TLL', 'O'), ('TLL', 'Ot')]
+       ['4*(N - 1)*(N + 1)/N', '0', '0', '0']
+       ['4', '-4/N', '0', '0']
+       ['-40/N', '40', '-2/N', '2']
+       ['20', '20*(N**2 - 2)/N', '-1', '(3*N**2 - 2)/N']
+      d(Delta r)/d tau = [['-1/N', '1', '0', '0'], ['1/2', '(N**2 - 2)/(2*N)', '0', '0'], ['0', '0', '-1/N', '1'], ['0', '0', '1/2', '(N**2 - 2)/(2*N)']]
+
+4. Decomposition of Delta r (VLL sector) and Track D's numbers
+   class-a part of r^HV - r^NDR on (Q2=O, Q1=Ot):  [[4 C_F, 0], [2, -2/N]]   (Track D: <Q2>^GW-<Q2>^HV = -4C_F a_s Q2,
+        <Q1>^GW-<Q1>^HV = -2 a_s (Q2 - Q1/N))
+   remainder (cross-line classes b, c; evanescent prescription only): [['-tau/N', 'tau'], ['(tau - 2)/2', '(N**2*tau + 2*N**2 - 2*tau)/(2*N)']]
+   [ok] remainder = Herrlich-Nierste eq. (depma): D.(a'-a), with a_b = -2 tau, a_c = -2(2-tau) (HV) and -4, -8 (BMU)
+   HV tau=0 : finite r in the (Q+, Q-) basis = [['-(N - 1)*(N + 2)/(2*N)', '(N + 1)/2'], ['(N - 1)/2', '-(N - 2)*(N + 1)/(2*N)']]
+   HV tau=1 : finite r in the (Q+, Q-) basis = [['-(N - 1)/4', '(N + 1)/4'], ['(N - 1)/4', '-(N + 1)/4']]
+   HV tau=2 : finite r in the (Q+, Q-) basis = [['(N - 1)/N', '0'], ['0', '-(N + 1)/N']]
+   NDR BMU  : finite r in the (Q+, Q-) basis = [['-(N - 1)*(2*N + 3)/N', '0'], ['0', '-(N + 1)*(2*N - 3)/N']]
+   NDR AS   : finite r in the (Q+, Q-) basis = [['-(N - 1)*(7*N + 8)/(4*N)', '-(N + 1)/4'], ['-(N - 1)/4', '-(N + 1)*(7*N - 8)/(4*N)']]
+
+5. Same for the antisymmetrized NDR prescription:  r^HV(tau=1) - r^NDR(AS)  (pure gamma5 effect)
+    [('VLL', 'O'), ('VLL', 'Ot')]
+       ['2*(N - 1)*(N + 1)/N', '0']
+       ['1', '(N**2 - 2)/N']
+    [('VLR', 'O'), ('VLR', 'Ot'), ('SLR', 'O'), ('SLR', 'Ot')]
+       ['2*(N - 1)*(N + 1)/N', '0', '0', '0']
+       ['1', '(N**2 - 2)/N', '0', '0']
+       ['0', '0', '4*(N - 1)*(N + 1)/N', '0']
+       ['0', '0', '4', '-4/N']
+    [('SLL', 'O'), ('SLL', 'Ot'), ('TLL', 'O'), ('TLL', 'Ot')]
+       ['4*(N - 1)*(N + 1)/N', '0', '0', '0']
+       ['4', '-4/N', '0', '0']
+       ['-14/N', '14', '0', '0']
+       ['7', '7*(N**2 - 2)/N', '-2', '2*N']
+
+6. Delta F = 2 basis (BMU: colour-singlet VLL, VLR, SLR, SLL, TLL), Fierz-evanescent operators
+   E_F = Ot - F.O renormalized to zero in both schemes;  Delta r_5 = Delta r_{O->O} + Delta r_{O->Ot} F
+   tau=0:  Delta r_5 (rows/cols ['VLL', 'VLR', 'SLR', 'SLL', 'TLL']) =
+       ['2*(N - 1)*(N + 1)/N', '0', '0', '0', '0']
+       ['0', '2*(N**2 - 3)/N', '-8', '0', '0']
+       ['0', '-1', '2*(2*N**2 - 3)/N', '0', '0']
+       ['0', '0', '0', '(8*N**2 + N - 6)/(2*N)', '1/8']
+       ['0', '0', '0', '-2*(13*N + 20)/N', '-(9*N + 2)/(2*N)']
+      at N=3: [['16/3', '0', '0', '0', '0'], ['0', '4', '-8', '0', '0'], ['0', '-1', '10', '0', '0'], ['0', '0', '0', '23/2', '1/8'], ['0', '0', '0', '-118/3', '-29/6']]
+   tau=1:  Delta r_5 (rows/cols ['VLL', 'VLR', 'SLR', 'SLL', 'TLL']) =
+       ['(N - 1)*(2*N + 3)/N', '0', '0', '0', '0']
+       ['0', '(2*N**2 - 7)/N', '-10', '0', '0']
+       ['0', '-3/2', '(4*N**2 - 7)/N', '0', '0']
+       ['0', '0', '0', '4*(N - 1)*(N + 1)/N', '0']
+       ['0', '0', '0', '-8*(4*N + 5)/N', '-2*(2*N + 1)/N']
+      at N=3: [['6', '0', '0', '0', '0'], ['0', '11/3', '-10', '0', '0'], ['0', '-3/2', '29/3', '0', '0'], ['0', '0', '0', '32/3', '0'], ['0', '0', '0', '-136/3', '-14/3']]
+   B_K operator (VLL):  r^HV - r^NDR(BMU) = (N - 1)*(2*N + tau + 2)/N  ; N=3: ['16/3', '6'] (tau=0,1)
+
+7. Test of 4(b): which entries do evanescent prescriptions touch?
+   [ok] every prescription-dependent entry (tau in HV; BMU versus AS in NDR) connects operators with the same
+        chirality content: VLL<->VLL, {VLR,SLR}, {SLL,TLL}.  No prescription generates VLL<->VLR, VLL<->SLL etc.
+        The only chirality-changing finite terms are the tau-independent same-line terms of item 2.
+
+8. Operator-form test (referee M1): Delta I = 3/2 operator with one term in its 4D-equivalent Fierzed form
+   Q32  = (sd)(uu) + (su)(ud) - (sd)(dd)   [singlet currents];   Q32' : (su)(ud) -> (s_a d_b)(u_b u_a)
+   <Q32'> - <Q32> = <Ot[1432]> - <O[1234]>, tree-level 4D Fierz O[1432] = Ot[1234], Ot[1432] = O[1234];
+   Q+- = (O +- Ot)/2 in the (su)(ud) topology; Q- is pure (8,1), Delta I = 1/2
+   HV tau=0 : coefficient of Q+ = 1 - N ,  of Q- [(8,1)] = -N - 1   (= -2 r_-+ , -2 r_+-)
+   HV tau=1 : coefficient of Q+ = -(N - 1)/2 ,  of Q- [(8,1)] = -(N + 1)/2   (= -2 r_-+ , -2 r_+-)
+   HV tau=2 : coefficient of Q+ = 0 ,  of Q- [(8,1)] = 0   (= -2 r_-+ , -2 r_+-)
+   NDR BMU  : coefficient of Q+ = 0 ,  of Q- [(8,1)] = 0   (= -2 r_-+ , -2 r_+-)
+   NDR AS   : coefficient of Q+ = (N - 1)/2 ,  of Q- [(8,1)] = (N + 1)/2   (= -2 r_-+ , -2 r_+-)
+   flavour-projected, single colour structure (argument, not a check): <O[1234] + O[1432]> = (r_OO + r_OOt)(O + Ot), no (8,1) part
+
+9. Full differences behind Track D's numbers:  <Q_i>^NDR(BMU) - <Q_i>^HV(tau), (Q2, Q1) = (O, Ot)
+   Q2: -(2*N**2 - tau - 2)/N Q2 + -tau Q1 ;  tau=0: -2*(N - 1)*(N + 1)/N Q2 + 0 Q1
+   Q1: -(tau + 2)/2 Q2 + -(N**2 - 2)*(tau + 2)/(2*N) Q1 ;  tau=0: -1 Q2 + -(N**2 - 2)/N Q1
+   B_K: Delta r_VLL - 4 C_F = tau*(N - 1)/N  (cross-line; vanishes at tau=0 only in the sum of the four diagrams)

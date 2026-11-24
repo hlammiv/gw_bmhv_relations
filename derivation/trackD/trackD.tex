@@ -1,0 +1,417 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,slashed,geometry,hyperref,booktabs}
+\geometry{margin=1in}
+\newcommand{\gf}{\gamma_5}
+\newcommand{\ghf}{\hat\gamma_5}
+\newcommand{\gcf}{\check\gamma_5}
+\newcommand{\sla}[1]{\slashed{#1}}
+\newcommand{\kb}{\bar{\sla k}}
+\newcommand{\kh}{\hat{\sla k}}
+\newcommand{\gb}{\bar\gamma}
+\newcommand{\gh}{\hat\gamma}
+\newcommand{\as}{a_s}
+\newcommand{\eps}{\epsilon}
+\newcommand{\ox}{\otimes}
+\newcommand{\status}[1]{\textbf{[#1]}}
+\title{Track D: operators with Ginsparg--Wilson hatted $\gamma_5$ in BMHV.\\
+Axial current, pseudoscalar density, and $(V-A)\otimes(V-A)$ at one loop}
+\date{\today}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Summary.}
+(i) The standard BMHV numbers $Z_5=1-4C_F\as$ and $Z_5^p=1-8C_F\as$ are reproduced, in a general covariant gauge.
+(ii) Currents built with the \emph{free} hatted $\ghf$ of the step-1 note are not correctly normalized. For the pair
+$(V_{\rm GW},A_{\rm sym})$ built with $1-\tfrac12RD$ the mismatch is exactly half the HV one ($2$ of $4$; $4$ of $8$ for the densities); only this pair ratio is gauge independent. Reading it as ``the
+propagator half is removed, the half due to the evanescent gluon coupling survives'' is a Feynman-gauge statement: the split of the HV defect into propagator and gluon-vertex parts is gauge dependent ($2+2$ in Feynman gauge; $\frac32+\frac12$ in Landau gauge in Aoyama--Tonin, NPB179 (1981) 293, App.~2, same total). The free-hat Noether current itself has $\delta=1+\xi$ and is gauge dependent.
+(iii) For \emph{flavour non-singlet} bilinears on open fermion lines the \emph{gauge-covariant} hat $\ghf[A]=-S_A\gf D_A$ gives $Z_5=Z_5^p=1$ to all orders,
+by a two-line algebraic identity. This is the same identity that gives $Z_A=Z_V$ for GW fermions on the lattice, but in dimensional regularization
+the operator is nonlocal and the statement is equivalent to Larin's non-singlet normalization condition. It renames the finite
+renormalization; it does not compute it. In closed loops the hat does nothing: the singlet current is \emph{not} correctly normalized by it.
+(iv) Nothing else works: no local dimension-3 current can remove $\delta=4$ at one loop; a covariant but non-exact hat
+($R'=2\hat{\sla D}_A(D_A^2)^{-1}$) gives a nonlocal, Lorentz-structure-dependent result ($\delta'=1$ or $7$); a local evanescent
+$R=c\,\hat{\sla D}_A/\mu^2$ with the standard action leaves $\delta=4$ and adds only a gauge-dependent dimension-5 term.
+(v) For four-quark operators without closed loops the covariant hats move every $\gf$ to the external legs, which removes the
+chirality-violating finite terms of the HV scheme, again by renaming (the result is ``NDR on open lines'').
+The $\eps$-dependence of the $\gf$-free Dirac algebra is untouched, so no evanescent convention is selected. The two
+conventions that are natural in BMHV both differ from the standard NDR (Greek) one and both break the Fierz symmetry at
+$O(\as\eps^0)$.
+(vi) For lattice-to-$\overline{\rm MS}$ matching of non-singlet, open-line operators the construction removes no matching constant that NDR had not already removed.
+Singlet currents, closed loops, penguins and the anomaly are not covered by this note.
+
+Statements are tagged \status{proven} (algebra written out here), \status{script} (checked by a script in
+\texttt{calc/trackD/}), or \status{conjecture/open}.
+
+\section{Conventions}
+Euclidean signature, $d=4-2\eps$, massless quarks in the fundamental representation of $SU(N)$, $\as\equiv g^2/(16\pi^2)=\alpha_s/(4\pi)$.
+BMHV algebra: $\gamma^\mu=\gb^\mu+\gh^\mu$, $\{\gf,\gb^\mu\}=0$, $[\gf,\gh^\mu]=0$, $\gf^2=1$, $P_\pm=\tfrac12(1\pm\gf)$ ($P_-=P_L$).
+Action and Feynman rules:
+\begin{equation}
+S=\int\bar\psi D_A\psi+\ldots,\quad D_A=\gamma^\mu(\partial_\mu-igA_\mu^aT^a),\quad D(p)=i\sla p,\quad S(p)=\frac{-i\sla p}{p^2},\quad
+\text{vertex }+ig\gamma^\alpha T^a ,
+\end{equation}
+gluon propagator $\delta^{ab}[\delta_{\alpha\beta}-(1-\xi)l_\alpha l_\beta/l^2]/l^2$. The gauge coupling is the standard $d$-dimensional
+one ($\gamma^\alpha$, not $\gb^\alpha$): vector gauge invariance is exact in $d$ dimensions.
+External momenta and polarizations are 4-dimensional.
+
+From the step-1 note (\texttt{derivation/gw\_bmhv.tex}): $R=-2i\hat{\sla p}/p^2$, $\ghf=\gf(1-RD)$, $D\ghf=-\gf D$. We also use
+the mirror object acting on $\bar\psi$,
+\begin{equation}
+\gcf\equiv(1-DR)\gf,\qquad \gcf D=-D\gf,\qquad \gcf^{\,2}=1 .
+\end{equation}
+Two elementary facts are used throughout.
+
+\paragraph{Fact 1 (uniqueness) \status{proven}.} For a given invertible $D$ the GW relation $\{\gf,D\}=D\gf RD$ has the unique solution
+$R=\gf\{\gf,D^{-1}\}$, and then
+\begin{equation}
+\ghf=-D^{-1}\gf D,\qquad \gcf=-D\gf D^{-1},\qquad \ghf D^{-1}=-D^{-1}\gf,\qquad D^{-1}\gcf=-\gf D^{-1}.
+\label{eq:fact1}
+\end{equation}
+This holds for the free BMHV operator, for $D_A$ in any background, and equally for the lattice overlap operator
+(where $-D^{-1}\gf D=\gf(1-aD)$ happens to be local).
+In loop numerators, with $S\propto\sla k/k^2$: $\ \sla k\,\ghf(k)\,\sla k=-k^2\gf$, $\ \sla k\,\gcf(k)\,\sla k=-\gf k^2$, and
+$(1-\tfrac12RD)\sla k=\kb$, i.e.\ $(1-\tfrac12 RD)S=S_\chi=-i\kb/k^2$.
+\status{script: \texttt{d1\_currents.py} (free case), \texttt{check\_cov.py} (random $D_A$)}
+
+\paragraph{Fact 2 (covariant hat) \status{proven}.} Define $\ghf[A]\equiv-S_A\gf D_A$ with $S_A=D_A^{-1}$ in a fixed gauge background.
+For any matrix/kernel $\Gamma$, the fermion two-point function with an insertion of $\bar\psi\,\Gamma\,\ghf[A]\psi$ is
+\begin{equation}
+S_A\,\Gamma\,\ghf[A]\,S_A=-\,S_A\,\Gamma\,S_A\,\gf ,
+\label{eq:fact2}
+\end{equation}
+that is, the insertion of $\bar\psi\Gamma\psi$ with $-\gf$ on the incoming external leg. This is true before the gauge average,
+hence to all orders and nonperturbatively, for any number of such lines in a Green function, as long as the line is open.
+Writing $D_A=D+V$,
+\begin{equation}
+\ghf[A]=\ghf-S(\gf V+V\ghf)+SVS(\gf V+V\ghf)+O(V^3),
+\label{eq:hatexp}
+\end{equation}
+so on a 4-dimensional external leg (where $\ghf\to\gf$) the $O(g)$ vertex is $-S\{\gf,V\}=-2S\gf\hat V$: a nonlocal
+``seagull'' in which only the evanescent gluon components $\hat A$ appear. \status{script: \texttt{check\_cov.py}}
+
+\section{Part 1: axial current and pseudoscalar density}
+\subsection{Setup}
+Amputated one-loop vertex of $\bar\psi\,\Gamma\,\psi$ at zero momentum transfer, off-shell 4-dimensional quark momentum $p$:
+\begin{equation}
+\Lambda[\Gamma]=\as C_F(4\pi)^{\eps}(p^2)^{-\eps}\!\int\!\frac{d^dk}{\pi^{d/2}}\,
+\frac{\gamma^\alpha\,\sla k\,\Gamma\,\sla k\,\gamma^\beta}{k^4}\,
+\frac{1}{l^2}\Big[\delta_{\alpha\beta}-(1-\xi)\frac{l_\alpha l_\beta}{l^2}\Big],\qquad l=k-p,\ p^2\to1 .
+\end{equation}
+The integrals are done exactly in $d$ (rank $\le4$ tensor reduction, $\Gamma$-function master formula). The BMHV algebra is
+evaluated with explicit matrices in $4+n$ dimensions for $n=0,2,4,6$ and interpolated in $n=d-4$ ($n=8$ is an independent check).
+Sanity checks \status{script}: the vector vertex has pole $\xi/\eps$ and the scalar vertex $(3+\xi)/\eps$, as required by $Z_2=1-\xi C_F\as/\eps$ and $Z_m$.
+
+For an axial-type operator $X$ we define $\delta_X$ by
+\begin{equation}
+\Lambda[X]=\Lambda[\gamma^\mu]\gf+\delta_X\,\as C_F\,\gamma^\mu\gf+O(\eps),\qquad\text{so that}\quad Z_X=1-\delta_X C_F\as
+\end{equation}
+is the finite renormalization that restores $\Lambda_A=\Lambda_V\gf$ (Larin's condition, hep-ph/9302240; Larin defines the current with the $\epsilon$ tensor and $d$-dimensional contractions, which equals $\gb^\mu\gf$ up to $O(\eps)$ terms that do not affect the one-loop constant), and likewise
+for densities relative to $\Lambda[1]\gf$. Both Lorentz structures of the vertex ($\mu\perp p$ and $\mu\parallel p$) were computed
+and give the same $\delta_X$.
+
+\subsection{Operators}
+All operators below reduce to $\gb^\mu\gf$ (resp.\ $\gf$) on 4-dimensional on-shell legs at tree level ($\mu$ is a 4-dimensional index).
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+name & vertex $\Gamma$ & loop numerator $\sla k\,\Gamma\,\sla k$ \\
+\midrule
+$V$ & $\gamma^\mu$ & $\sla k\gamma^\mu\sla k$\\
+$A_{\rm HV}$ & $\gb^\mu\gf=\tfrac12[\gamma^\mu,\gf]$ & $\sla k\gamma^\mu\gf\sla k$\\
+$A_R$ & $\gamma^\mu\ghf(k)$ (free hat; Noether current of $\delta\psi=\ghf\psi$) & $-\sla k\gamma^\mu\sla k\gf$\\
+$A_L$ & $-\gcf(k)\gamma^\mu$ (mirror) & $\gf\sla k\gamma^\mu\sla k$\\
+$A_{\rm sym}$ & $\gamma^\mu\gf(1-\tfrac12RD)=\tfrac12\gamma^\mu(\gf+\ghf)$ (factor on $\psi$ only) & $\sla k\gamma^\mu\gf\kb$\\
+$V_{\rm GW}$ & $\gamma^\mu(1-\tfrac12RD)$ (vector partner of $A_{\rm sym}$) & $\sla k\gamma^\mu\kb$\\
+$A_{\rm cov}$ & $\gamma^\mu\ghf[A]$ (Noether current of $\delta\psi=\ghf[A]\psi$) & $A_R$ + seagull of \eqref{eq:hatexp}\\
+\midrule
+$S$, $P_{\rm HV}$ & $1$, $\gf$ & $k^2$, $\sla k\gf\sla k$\\
+$P_R$, $P_L$ & $\ghf(k)$, $\gcf(k)$ & $-k^2\gf$, $-\gf k^2$\\
+$S_{\rm GW}$, $P_{\rm GW}$ & $1-\tfrac12RD$, $\gf(1-\tfrac12RD)$ (GW-type densities) & $\sla k\kb$, $\sla k\gf\kb$\\
+$P_{\rm cov}$ & $\ghf[A]$ & $P_R$ + seagull\\
+\bottomrule
+\end{tabular}
+\end{center}
+That the Noether current of the deformed symmetry is $\bar\psi\gamma^\mu\ghf\psi$ follows from
+$\delta S=\bar\psi(\alpha\gf D_A+D_A\alpha\ghf)\psi=\bar\psi\gamma^\mu(\partial_\mu\alpha)\ghf\psi+\bar\psi\alpha(\gf D_A+D_A\ghf)\psi$:
+the last term vanishes identically for $\ghf=\ghf[A]$, and for the free $\ghf$ it equals
+$g\,\bar\psi\alpha(\gf\sla A+\sla A\ghf)\psi\neq0$. \status{proven}
+
+The diagrams in which the seagull gluon ends on the \emph{incoming} leg (one from the $O(g)$ and one from the $O(g^2)$ term of
+\eqref{eq:hatexp}) sum to $S[\gf\tilde\Sigma+\tilde\Sigma\gf]$ with $\tilde\Sigma\propto\sla p$ the one-loop self-energy, which vanishes for
+4-dimensional $p$; so $A_{\rm cov}$ at one loop is $A_R$ plus the single seagull diagram with the gluon ending on the outgoing leg. \status{proven}
+
+\subsection{Results \status{script: \texttt{d1\_currents.py}}}
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+operator $X$ & $\delta_X$ & comment\\
+\midrule
+$A_{\rm HV}$ & $4$ & $Z_5=1-4C_F\as$; gauge independent; agrees with Larin\\
+$A_R$, $A_L$ & $1+\xi$ & gauge dependent\\
+$A_{\rm sym}$ (vs.\ $V$) & $\tfrac12(5+\xi)$ & $=\tfrac12(\delta_{\rm HV}+\delta_R)$\\
+$A_{\rm sym}$ vs.\ $V_{\rm GW}$ & $2$ & only this ratio is gauge independent; $V_{\rm GW}-V\to\tfrac12(1+\xi)$\\
+$A_{\rm cov}$ & $0$ & exact in $d$; seagull alone $=-(1+\xi)$\\
+\midrule
+$P_{\rm HV}$ & $8$ & $Z_5^p=1-8C_F\as$; gauge independent; agrees with Larin\\
+$P_R$, $P_L$ & $3+\xi$ & gauge dependent\\
+$P_{\rm GW}$ vs.\ $S_{\rm GW}$ & $4$ & only this ratio is gauge independent; $S_{\rm GW}-S\to\tfrac12(3+\xi)$\\
+$P_{\rm cov}$ & $0$ & exact in $d$; seagull alone $=-(3+\xi)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The differences are available in closed form, e.g.\ for $\mu\perp p$
+\begin{equation}
+\frac{\Lambda[A_{\rm HV}]-\Lambda[V]\gf}{\as C_F\gamma^\mu\gf}=-(d-4)\big[(d-4)\xi-4\big]c(d),\qquad
+\frac{\Lambda[A_R]-\Lambda[V]\gf}{\as C_F\gamma^\mu\gf}=(d-4)(1+\xi)c(d),
+\end{equation}
+with $c(d)=4\pi^{3/2}/[2^d\sin(\pi d/2)\Gamma(\tfrac{d-1}2)]\to1/(d-4)$: an explicit evanescent factor $(d-4)$ times the UV pole.
+
+\subsection{Reading of the results}
+\paragraph{(a) Where the HV breaking sits \status{proven + script}.}
+Moving $\gf$ to the right in $\gamma^\alpha S\,\gb^\mu\gf\,S\gamma^\beta$ produces two evanescent remainders:
+one from the propagator ($\gf S=-S\gf+\gf R$, the free GW relation) and one from the gluon vertex
+($\gf\gamma^\beta=-\gamma^\beta\gf+2\gh^\beta\gf$). The free hat removes the first by construction. The second is the statement
+that the interacting operator does \emph{not} satisfy the GW relation with the free $R$:
+\begin{equation}
+\{\gf,D_A\}-D_A\gf RD_A\neq0,\qquad \gf D_A+D_A\ghf=\gf V+V\ghf\ \to\ 2\gf\hat V\ \text{on external legs}.
+\end{equation}
+In a gauge-independent comparison (the pairs $(V_{\rm GW},A_{\rm sym})$ and $(S_{\rm GW},P_{\rm GW})$, which differ only by
+$-2\gamma^\alpha\sla k\,\Gamma\,\kb\,\gh^\beta\gf$) the surviving piece is exactly half of the HV value: $2$ of $4$, and $4$ of $8$. Only this pair ratio is gauge independent. The attribution of the two halves to the propagator and to the gluon vertex is not: it is $2+2$ in Feynman gauge, while Aoyama--Tonin (App.~2; their graph 2a is the insertion on the propagator, 2b$+$2c the operator's gauge vertex) find $\frac32+\frac12$ in Landau gauge for the same total. (Consistent with this, the single-chirality $A_R$ removes $3-\xi$ and leaves $1+\xi$; that this reproduces Aoyama--Tonin's $3{:}1$ at $\xi=0$ is our inference, not a computed split.) No gauge-independent split was computed.
+On the lattice the same pairs have $Z_A=Z_V$, $Z_P=Z_S$ because the overlap operator obeys GW with a field-independent $R$ for every
+gauge field. Standard BMHV QCD does not. This is the operator-level face of Conjecture~B.
+(L\"uscher's hep-lat/9802011 uses the symmetric form $\delta\psi=\gf(1-\tfrac12aD)\psi$, $\delta\bar\psi=\bar\psi(1-\tfrac12aD)\gf$; the operators here carry the factor on $\psi$ only. For $A_R$ alone the amount removed relative to HV is $3-\xi$, not half.)
+
+\emph{4-dimensional gluon vertex} \status{script: \texttt{d1b\_extra.py}; found by the referee, reproduced}. If the gluon is coupled through $\gb^\alpha$ only, the second remainder is absent
+and $A_{\rm sym}-V_{\rm GW}\gf=0$ exactly in $d$. But then $d$-dimensional gauge invariance is lost: $\Lambda[A_{\rm HV}]-\Lambda[V]\gf\to\tfrac13(5+\xi)$,
+$V_{\rm GW}-V\to\tfrac16(5+\xi)$, and the vector vertex has the finite part $-\gamma_E\xi+\tfrac53\xi+\tfrac13$ ($\mu\perp p$) instead of $\xi(1-\gamma_E)$.
+The axial problem is traded for gauge-dependent finite defects in the vector sector, i.e.\ for the gauge-restoring counterterms of BMHV chiral gauge theories.
+
+\paragraph{(b) Free-hat currents are not acceptable operators \status{script}.}
+$\bar\psi\gamma^\mu\ghf(\partial)\psi$ contains the nonlocal, non-covariant kernel $\hat{\sla\partial}\,\bar{\sla\partial}/\partial^2$; its
+one-loop normalization $1-(1+\xi)C_F\as$ depends on the gauge parameter. It is neither correctly normalized nor a gauge-invariant
+operator.
+
+\paragraph{(c) The covariant hat is correctly normalized on open lines, for a trivial reason \status{proven; one loop also script}.}
+By \eqref{eq:fact2}, for a flavour non-singlet insertion on an open quark line, $\Lambda[\gamma^\mu\ghf[A]]=\Lambda[\gamma^\mu]\gf$ and
+$\Lambda[\ghf[A]]=\Lambda[1]\gf$ exactly, at any momentum transfer and to all orders (the amputation uses only $\{\gf,\Sigma(p)\}=0$ for massless
+4-dimensional $p$). So $Z_5^{ns}=Z_5^p=1$. But:
+\begin{itemize}
+\item By Fact~1 this is not a consequence of a restricted $R$. Every invertible $D_A$ has the ``symmetry'' $\delta\psi=-S_A\gf D_A\psi$, including
+$D_A+m$, for which the Noether current $\bar\psi\gamma^\mu\ghf\psi$ is still conserved although the axial current is not. The symmetry carries no chiral
+information. On the lattice the information enters through locality of $\ghf$ (which fails for $D+m$ and for Wilson fermions). Here it enters only in the last
+step, $\{\gf,S(p)\}=0$ on massless 4-dimensional external legs. That is the precise sense of ``$\gf$ carried to the external leg'' and of ``NDR on open lines''.
+Also, the lattice Jacobian of the deformed symmetry is an integer index, while here the integrated Jacobian vanishes; its local density
+$\mathrm{tr}[\gf R_AD_A](x,x)=\mathrm{tr}[S_A\{\gf,D_A\}](x,x)$ is the closed-loop expectation value of the usual BMHV evanescent operator. Not computed here.
+\item Hence the non-singlet $A_{\rm cov}$ is Larin's renormalized non-singlet current on quark states: his condition $Z_5^{ns}\Lambda[A_{\rm HV}]=\Lambda[V]\gf$ is
+$[A_{\rm cov}]=Z_5^{ns}[A_{\rm HV}]_{\overline{\rm MS}}$. In operator form
+\begin{equation}
+A_{\rm cov}^\mu-A_{\rm naive}^\mu=-\bar\psi\gamma^\mu S_A\{\gf,D_A\}\psi=-2\,\bar\psi\gamma^\mu S_A\,\gf\,\hat{\sla D}_A\psi ,
+\label{eq:difference}
+\end{equation}
+($A_{\rm naive}=\bar\psi\gamma^\mu\gf\psi$), whose one-loop quark matrix element is the local term $-4C_F\as\gamma^\mu\gf$.
+\item \emph{Locality, stated precisely.} For the exact $\ghf[A]$ the open-line Green functions are local multiples of the HV ones \emph{because of Fact~2}
+(they are vector-current Green functions), not because a nonlocal evanescent kernel generally has a local $\eps\to0$ limit. It does not: see (f) below, where a
+kernel that differs from $R_A$ only by the $\sigma F$ term gives $p^\mu\sla p/p^2$. The statement ``an insertion of $R$ contributes only a local term''
+(Conjecture~A of the step-1 note) is true when the $1/p^2$ of the kernel carries loop momentum, and false when it sits on an external leg. For Green functions
+other than open-line ones (two hatted insertions on one loop, closed loops) locality of the covariant-hat operators is \status{open}.
+\item The lattice has the same triviality ($\ghf=-D^{-1}\gf D$ there too). What the lattice adds is that $\ghf$ is local at finite cutoff, with $R=a$.
+With the standard $D=i\sla p$ a local $R$ is impossible: $D\gf RD=2i\gf\hat{\sla p}$ has degree 1 in $p$, while the left side has degree $\ge2$ for polynomial $R$;
+this holds whether or not one allows the renormalization scale $\mu$ in $R$. A local evanescent $R=c\,\hat{\sla D}/\mu^2$ is possible only together with a
+modified $D$ (action level; Tracks A and C). Its operator-level test with the standard action is (g) below.
+\end{itemize}
+So the answer to ``does a GW-motivated current come out correctly normalized without a finite $Z_5$?'' is: only the non-singlet $A_{\rm cov}$, and
+it is $\gb^\mu\gf$ plus the counterterm written as a nonlocal evanescent operator. No current built from the
+field-independent free $R$ is correctly normalized in standard BMHV QCD.
+
+\paragraph{(d) Singlet current and closed loops: not covered, and a definite mismatch \status{proven identity; mismatch inferred from Larin, not computed}.}
+Inside a closed fermion loop $\mathrm{tr}[\gamma^\mu\ghf[A]S_A]=-\mathrm{tr}[\gamma^\mu S_A\gf]$ by \eqref{eq:fact1}: the hat does nothing, and the insertion is the
+bare $\bar\psi\gamma^\mu\gf\psi$ with the usual BMHV trace. The singlet $A_{\rm cov}$ therefore has its open-line diagrams normalized as with $Z_5^{ns}$ and its
+light-by-light-type (closed-loop) diagrams unrenormalized. Larin gives
+$Z_5^{s}-Z_5^{ns}=(\tfrac{31}{18}-\tfrac29)C_Fn_f\,\as^2=\tfrac32C_Fn_f\as^2$ and attributes it to exactly those diagrams. So the singlet $A_{\rm cov}$ is \emph{not}
+Larin's singlet current at $O(\as^2)$; it still needs a finite renormalization. I did not compute a two-loop diagram; this is an inference from the identity above
+and Larin's numbers (read from the source). The singlet sector, closed loops, penguins and the anomaly are outside what this note establishes.
+
+\paragraph{(e) No local fix \status{proven (one loop); arithmetic in \texttt{d1b\_extra.py}; due to the referee}.}
+A local, gauge-invariant, $SO(4)\times SO(d-4)$-covariant, dimension-3 quark bilinear with one 4-dimensional vector index and odd under $\gf$ is
+$c(d)\,\bar\psi\gb^\mu\gf\psi$ (extra contracted $\gamma$ matrices only produce polynomials in $d-4$). With $c(d)=1+c_1(d-4)+\ldots$ coupling independent, the factor
+multiplies a matrix element whose vertex-plus-wave-function pole vanishes at one loop, so $\delta_A=4$ for every local current. Removing it needs an explicit
+$O(\as)$ counterterm or a nonlocal operator. For the density the pole is $3C_F\as/\eps$, so $(1+\tfrac43(d-4))\bar\psi\gf\psi$ has $\delta=8-6c_1=0$ at one loop: a finite
+counterterm written as an $\eps$-dependent normalization, with no reason to persist at two loops (not checked).
+
+\paragraph{(f) A covariant hat that is not the exact one is nonlocal \status{script: \texttt{d1b\_extra.py}; found by the referee, rederived and reproduced}.}
+Covariantize the free $R$ with the scalar Laplacian: $R'=2\hat{\sla D}_A(D_A^2)^{-1}$, $\ghf'=\gf(1-R'\sla D_A)$. It differs from $R_A$ only through
+$\sla D_A^2=D_A^2+\tfrac12\sigma F$. From $S_A\Gamma(\ghf'-\ghf[A])S_A=S_A\Gamma\gf(R_A-R')$ and the $O(g)$ expansion
+($D_A^2\to-p^2+g(2k+l)\!\cdot\!A$; $q=k+l$)
+\begin{equation}
+(R_A-R')^{(1)}_\beta=\frac{-2ig}{q^2k^2}E_\beta,\qquad E_\beta=[\sla q\gamma_\beta\sla k]_{\gf\text{-even}}-\hat{\sla q}\,(q+k)_\beta+\gh_\beta\,q^2,\qquad E_\beta l_\beta=0 ,
+\end{equation}
+the only one-loop contribution is $\Lambda'-\Lambda_V\gf=2\as C_F\!\int\gamma^\alpha\sla q\,\Gamma\gf E_\beta\,\sla p\,D_{\alpha\beta}(l)/(q^4p^2)$ with $k=p$ external
+(the $O(g^2)$ self-contractions vanish: no evanescent vector is available). Result:
+\begin{equation}
+\Lambda'[\gamma^\mu\ghf']-\Lambda_V\gf=\Big[\gamma^\mu+6\,\frac{p^\mu\sla p}{p^2}\Big]\gf\,C_F\as,\qquad\text{i.e. }\delta'=1\ (\mu\perp p),\quad 7\ (\mu\parallel p);\qquad \delta'_P=5 ,
+\end{equation}
+gauge independent (the vertex is transverse). The script's control (dropping the last two terms of $E$ and adding the $\gf R_0V$ vertex) returns $1+\xi$ and $3+\xi$.
+The two Lorentz structures disagree, so the $\eps\to0$ limit is not a local operator and no finite $Z$ repairs it. Among covariant constructions, $\delta=0$ with a
+local limit is obtained only with the exact $R_A$, where it is an identity.
+
+\paragraph{(g) A local evanescent $R$ with the renormalization scale \status{script: \texttt{d1b\_extra.py}}.}
+$R_{\rm loc}=c\,\hat{\sla D}_A/\mu^2$ is local, evanescent and gauge covariant; define $\ghf^{\rm loc}=\gf(1-R_{\rm loc}\sla D_A)$ and the current
+$\gamma^\mu\ghf^{\rm loc}$, with the \emph{standard} action. (This $R$ does not solve the GW relation for the standard $D$, so $\ghf^{\rm loc}$ is not a symmetry
+of the action used here; whether a modified action exists for which it is, is the question of Tracks A and C.) The one-loop vertex is well defined. The free piece with
+gluon exchange cancels against half of the local seagull, the incoming-leg and tadpole diagrams are scaleless, and what remains is
+$-(c/\mu^2)\int\gh^\alpha\sla k\,\Gamma\gf\,\gh^\beta\sla p\,D_{\alpha\beta}/(k^2l^2)$:
+\begin{equation}
+\delta_{\rm loc}=4\pm\frac{c(1+\xi)}{2}\frac{p^2}{\mu^2}\quad(\mu\perp p\ /\ \mu\parallel p),\qquad\text{i.e.}\quad
+\Lambda-\Lambda_V\gf=\Big[4\gamma^\mu-\frac{c(1+\xi)}{2\mu^2}\sla p\gamma^\mu\sla p\Big]\gf\,C_F\as ,
+\end{equation}
+and $\delta_{\rm loc}^P=8+\tfrac12c(1+\xi)p^2/\mu^2$. The dimension-3 normalization is unchanged; the new term is a local, gauge-dependent, dimension-5 structure
+of equation-of-motion type ($\bar\psi\overleftarrow{\sla D}\gamma^\mu\gf\sla D\psi/\mu^2$). This is forced by dimensional analysis: with massless standard propagators the
+$1/\mu^2$ in $R_{\rm loc}$ can only be compensated by external momenta. A local $R$ can affect $Z_5$ only if the propagator itself carries $\mu$, which is an
+action-level change and outside this track.
+
+\section{Part 2: $(V-A)\otimes(V-A)$ four-quark operators}
+\subsection{Operators}
+Four distinct flavours, so there are no closed loops or penguins. Colour structures:
+$Q_2=(\bar\psi_1^i\Gamma\psi_2^i)(\bar\psi_3^j\Gamma'\psi_4^j)$, $Q_1=(\bar\psi_1^i\Gamma\psi_2^j)(\bar\psi_3^j\Gamma'\psi_4^i)$, $Q_\pm=\tfrac12(Q_2\pm Q_1)$.
+\begin{align}
+Q^{\rm HV}&:\ \Gamma\ox\Gamma'=\gb^\mu P_-\ox\gb_\mu P_- &&\text{(standard BMHV, $P$-based)}\\
+Q^{\rm GW}_\lambda&:\ (\bar\psi\gamma^\mu\hat P_-[A]\psi)(\bar\psi\gamma_\mu\hat P_-[A]\psi),\quad \gamma^\mu\ox\gamma_\mu\to\gb^\mu\ox\gb_\mu+\lambda\,\gh^\mu\ox\gh_\mu
+&&\text{($\hat P$-based)}\\
+Q^{\rm L}_\lambda&:\ (\bar\psi P_+\gamma^\mu\hat P_-[A]\psi)(\bar\psi P_+\gamma_\mu\hat P_-[A]\psi)&&\text{($\bar\psi_L\gamma\psi_L$ with $\bar\psi_L=\bar\psi P_+$)}
+\end{align}
+with $\hat P_\pm[A]=\tfrac12(1\pm\ghf[A])$. $Q^{\rm GW}$ is the product of the Noether currents $\tfrac12(V-A_{\rm cov})$ of Part~1; $\lambda=1$ is the
+$d$-dimensional contraction, $\lambda=0$ the 4-dimensional one. By Fact~2 ($\hat P_-[A]S_A=S_AP_+$, and $S(p)P_+=P_-S(p)$ on the amputated 4-dimensional leg):
+
+\paragraph{Lemma \status{proven, all orders, open lines only}.} Every amputated Green function of $Q^{\rm GW}_\lambda$ equals that of the $\gf$-free operator
+$(\bar\psi\gamma^\mu\psi)(\bar\psi\gamma_\mu\psi)$ with $P_-$ on the two incoming external legs. Using $\gcf$ on $\bar\psi$ as well puts $P_+$ on the outgoing
+legs and changes nothing after projection \status{script}. Since anticommuting $\gf$ to the external legs of open lines is all that NDR does,
+\begin{equation}
+Q^{\rm GW}_{\lambda=1}\ \equiv\ \text{the NDR operator }(\bar\psi\gamma^\mu P_L\psi)(\bar\psi\gamma_\mu P_L\psi)\ \text{on open lines, before any evanescent convention is chosen.}
+\end{equation}
+No chirality-violating structure can be generated, and the vertex correction is that of the conserved vector current.
+The asymmetric $Q^{\rm L}$ is \emph{not} of this type: $\bar\psi P_+\gamma^\mu\hat P_-\psi$ differs from the Noether current by $\bar\psi P_-\gamma^\mu\hat P_-\psi$, which
+vanishes on shell at tree level but not in loops.
+
+\subsection{One-loop set-up}
+Feynman gauge, all external momenta zero, IR regulated by a common mass in every propagator denominator (numerators massless).
+Then every diagram is (sign)$\times$(colour)$\times\as\,I(d)\times$(Dirac structure) with the same integral
+$I=\frac{16\pi^2}{d}\int\!\frac{d^dk}{(2\pi)^d}\frac{k^2}{(k^2+m^2)^3}=\frac14(\frac1\eps+{\rm const})$, and the structures are
+\begin{align}
+&a:\ \gamma^\alpha\gamma^\rho\Gamma\gamma_\rho\gamma_\alpha\ox\Gamma'\ (s=+1),&
+&b:\ \gamma^\alpha\gamma^\rho\Gamma\ox\gamma_\alpha\gamma_\rho\Gamma'\ (s=-1),\nonumber\\
+&b':\ \Gamma\gamma^\rho\gamma^\alpha\ox\Gamma'\gamma_\rho\gamma_\alpha\ (s=-1),&
+&c:\ \gamma^\alpha\gamma^\rho\Gamma\ox\Gamma'\gamma_\rho\gamma_\alpha\ (s=+1).
+\end{align}
+Writing the projection of each structure on the tree structure as $c_x=c_{x}^{(0)}+c_x^{(1)}\eps$ with $c^{(0)}=(4,16,16,4)$,
+\begin{align}
+\langle Q_2\rangle^{(1)}&=\as\Big[2C_F\tfrac{c_a}{4}Q_2+\tfrac{-c_b-c_{b'}+2c_c}{4}\cdot\tfrac12\big(Q_1-\tfrac1NQ_2\big)\Big]\Big(\tfrac1\eps+{\rm const}\Big)+\text{w.f.},\nonumber\\
+\langle Q_1\rangle^{(1)}&=\as\Big[\tfrac{2c_a-c_b-c_{b'}}{4}\cdot\tfrac12\big(Q_2-\tfrac1NQ_1\big)+2C_F\tfrac{c_c}{4}Q_1\Big]\Big(\tfrac1\eps+{\rm const}\Big)+\text{w.f.}
+\label{eq:Qme}
+\end{align}
+The pole parts reproduce $\gamma^{(0)}=\begin{pmatrix}-6/N&6\\6&-6/N\end{pmatrix}$ \status{script}.
+The prescription dependence is entirely in $c_x^{(1)}/4$; differences of $c^{(1)}$ between prescriptions are (UV pole)$\times$($O(\eps)$ algebra), hence
+local and independent of the IR regulator. The $(1-\xi)$ part of the gluon propagator gives $\sla k\sla k=k^2$ next to each vertex and so
+exactly the tree structure for every definition; the differences below are gauge independent. \status{one-loop argument}
+Fierz symmetry of the one-loop matrix elements (no finite $Q_+$--$Q_-$ mixing) is equivalent to $c_a=c_c$ in \eqref{eq:Qme}, the
+condition noted by Herrlich--Nierste (hep-ph/9412375, remark after their $(4-8\varepsilon)$ example). \status{proven}
+
+\subsection{Physical projection: the convention that is left over}
+After the loop, two-hat structures appear whose indices are contracted across the two Dirac lines. Their physical content is a convention:
+\begin{equation}
+\textstyle\sum_{ab}\gh^a\gh^b\gb^\nu P_-\ox\gh_a\gh_b\gb_\nu P_-\;=\;\tau\,(d-4)\;\gb^\nu P_-\ox\gb_\nu P_-\;+\;E_\tau .
+\label{eq:tau}
+\end{equation}
+$\tau=1$: only the antisymmetrized $\gh^{[a}\gh^{b]}$ is evanescent (Dugan--Grinstein-like; in the tensor-product realization
+$\gb=\gamma\ox1$, $\gh=\gf\ox\Gamma$ this is the partial trace over the extra factor on each line).
+$\tau=0$: the unsymmetrized ordered structure is evanescent (Naterop--Stoffer 2310.13051, $B$-conserving sector).
+The same structure with reversed order on the second line then projects with $(2-\tau)$. Only $\lambda=1$ is the NDR operator (the Lemma); $\lambda=0$ is a different tree-level operator, differing by the evanescent $\gh\ox\gh$. At $\lambda=1$, $\tau$ is Herrlich--Nierste's parameter $a$ in $\gamma\gamma\gamma\ox\gamma\gamma\gamma|_{\rm reversed}=(4+a\eps)Q+E$ through $a=-6(2-\tau)$ ($a=-8$ at $\tau=\tfrac23$). That the $\gf$ placement does not select $\tau$ is thus the known independence of $\gf$ scheme and evanescent convention.
+The NDR ``Greek'' projection gives $c_b=16-4\eps$, $c_c=4-8\eps$ \status{script; $4-8\eps$ agrees with Herrlich--Nierste hep-ph/9412375, and $4(4-\eps)$, $4(1-2\eps)$ for classes $b$, $a$, $c$ with the Greek identities in the appendix of Aebischer--Pesut 2208.10513 at $a_i=1$}.
+
+\subsection{Results \status{script: \texttt{d2\_fourfermi.py}}}
+With $n\equiv d-4=-2\eps$ (exact polynomials in $n$):
+\begin{center}\small
+\begin{tabular}{lcccc}
+\toprule
+ & $c_a$ & $c_b$ & $c_{b'}$ & $c_c$\\
+\midrule
+NDR (Greek) & $(2+n)^2$ & $16+2n$ & $16+2n$ & $4+4n$\\
+$Q^{\rm HV}$ & $4+n^2$, and $4n\,[\gb P_+\ox\gb P_-]$ & $16+\tau n$ & $16+\tau n$ & $4+(2-\tau)n$\\
+$Q^{\rm GW}_\lambda$ & $(2+n)^2$ & $16+(1+2\lambda)\tau n$ & $16+(1+2\lambda)\tau n$ & $4+(1+2\lambda)(2-\tau)n$\\
+$Q^{\rm L}_\lambda$ & $4+n^2$ & $16+\tau n$ & $16+(1+2\lambda)\tau n$ & $4+(2-\tau)n$\\
+\bottomrule
+\end{tabular}
+\end{center}
+(NDR entries to $O(n)$.) Consequences:
+\begin{enumerate}
+\item \textbf{$P$- versus $\hat P$-based definition} (same index contraction $\lambda=0$, any $\tau$): only class $a$ differs,
+$c_a^{\rm GW}-c_a^{\rm HV}=4n$, so
+\begin{equation}
+\langle Q_2\rangle^{\rm GW}-\langle Q_2\rangle^{\rm HV}=-4C_F\as\,Q_2,\qquad
+\langle Q_1\rangle^{\rm GW}-\langle Q_1\rangle^{\rm HV}=-2\as\big(Q_2-\tfrac1NQ_1\big)
+\end{equation}
+in the $LL$ sector, and in addition $Q^{\rm HV}$ has the chirality-violating admixture $-2\as\times$colour$\times(\gb P_+\ox\gb P_-+\gb P_-\ox\gb P_+)$ that
+$Q^{\rm GW}$ does not have. This is the current renormalization of Part~1 ($2C_F\as$ per chiral current) and nothing else. For $\lambda=1$
+there are in addition $\Delta c_b=2\tau n$, $\Delta c_c=2(2-\tau)n$ from the evanescent tree-level piece $\gh^\mu\ox\gh_\mu$.
+\item \textbf{The asymmetric current} $\bar\psi P_+\gamma^\mu\hat P_-[A]\psi$ (the form used for Weyl fermions in the lattice chiral-gauge-theory papers) has $c_a=4+n^2$: it differs by $1+2C_F\as$ from the
+Noether current, like the $LL$ part of HV. This is no criticism of the lattice construction, where only Noether currents are claimed to have $Z=1$; it shows that $P_+$ next to $\gamma^\mu$ matters here.
+\item \textbf{Agreement with NDR.} $Q^{\rm GW}_\lambda$ reproduces all Greek-projection coefficients iff $(\lambda,\tau)=(1,\tfrac23)$. So the Greek projection is the
+member $\tau=\tfrac23$ of the family \eqref{eq:tau}; it is neither of the two conventions that the BMHV split suggests. With $\lambda=1$ the sum
+$c_b+c_c=20+6n$ is $\tau$ independent and equals the NDR value, as it must by the Lemma.
+\item \textbf{Fierz.} $c_c=c_a$ requires $(1+2\lambda)(2-\tau)=4$ for $Q^{\rm GW}$ and $\tau=2$ for $Q^{\rm HV}$. None of the natural choices
+$\lambda\in\{0,1\}$, $\tau\in\{0,1\}$ satisfies it. For example, relative to NDR with the Greek projection, in units of $\as$:
+\begin{align}
+\lambda=1,\tau=1:&\quad\Delta\langle Q_\pm\rangle=\Big[\tfrac{N\pm3}{4}-\tfrac1N\Big]Q_\pm-\tfrac{N\pm1}{4}Q_\mp,\nonumber\\
+\lambda=1,\tau=0:&\quad\Delta\langle Q_\pm\rangle=\Big[-\tfrac{N\pm3}{2}+\tfrac2N\Big]Q_\pm+\tfrac{N\pm1}{2}Q_\mp,\nonumber\\
+\lambda=0,\tau=0:&\quad\Delta\langle Q_\pm\rangle=\tfrac{N\mp1}{2}Q_\pm-\tfrac{N\pm1}{2}Q_\mp .
+\end{align}
+The off-diagonal terms are finite $Q_+$--$Q_-$ mixing that a Fierz-symmetric scheme does not have.
+\end{enumerate}
+
+\subsection{Answer to the question asked}
+Does defining the operator with hatted projectors fix a canonical evanescent prescription? \textbf{No.} The covariant hats fix where $\gf$ sits (on the
+external legs), which removes the symmetry-restoring finite terms of HV on open lines; that part is exact and all-orders, and it is NDR.
+The evanescent prescription concerns the $\eps$-dependence of $\gamma\gamma\gamma\ox\gamma\gamma\gamma$ with no $\gf$ in it, about which the GW structure says nothing.
+The BMHV split offers ``hat $=$ evanescent'', but that phrase has at least the one-parameter ambiguity $\tau$ (and $\lambda$), the two existing conventions
+$\tau=0,1$ differ from each other at $O(\as\eps^0)$, and neither is Fierz symmetric nor equal to the Greek projection.
+Do the one-loop finite parts agree with a chirally symmetric scheme without separate finite counterterms? The chirality-related ones do (trivially);
+the Fierz/evanescent ones only after tuning $(\lambda,\tau)=(1,\tfrac23)$, which is a finite counterterm by another name.
+
+\section{Part 3: lattice $\to\overline{\rm MS}$ matching}
+A matching constant between a 4D scheme (GW lattice operators, RI-(S)MOM, gradient flow) and $\overline{\rm MS}$ has three sources:
+(1) the genuine regulator difference (lattice or flowed integrals versus DR integrals);
+(2) on the DR side, the $\gf$ prescription: $Z_5$, $Z_5^p$, $LR$ admixtures;
+(3) on the DR side, the evanescent conventions ($\tau$, $\lambda$, Herrlich--Nierste's $a$, Fierz-evanescent shifts of Aebischer--Buras--Kumar).
+
+A ``GW-covariant'' DR scheme does exist in the following limited sense: define every chiral operator with $\ghf[A]$, $\gcf[A]$. For flavour non-singlet operators on open fermion lines it removes
+class (2) to all orders. But it does so by being identical to NDR there, which is how class (2) is already avoided in practice, and for bilinears it is
+Larin's condition. It does not touch (1), and Part~2 shows it does not touch (3): the lattice has no class (3) because it is four-dimensional, not because of GW, and the
+BMHV split does not supply a unique 4D-like projection. So for matching of non-singlet, open-line operators the idea renames constants. \status{proven for (2) on open lines; script at one loop for (3)} For singlet currents, penguin contractions and anything involving the anomaly no statement is made; by (d) of Part~1 the covariant hat does not even reproduce Larin's singlet constant there.
+
+What could still be new, and is \emph{not} established here: (i) closed fermion loops, where NDR is ambiguous but $\ghf[A]$ is a definite BMHV object
+(though by cyclicity it reduces to the plain BMHV trace, so no gain is visible), and the singlet Ward identity, whose anomaly term is the Jacobian density of (c); (ii) an action-level construction with field-independent $R$
+(Conjecture~B, other tracks), in which the free-hat operators of Part~1 would be symmetric operators in a nontrivial way; the factor-of-two results of Part~1
+quantify what such a construction has to remove, namely the $\hat A$ coupling.
+
+\section{Status and weak points}
+\begin{itemize}
+\item \textbf{Proven (algebra in this note):} Facts 1--2; Noether current; all-orders $Z=1$ for non-singlet covariant-hat bilinears on open quark lines; the no-local-fix statement (e) at one loop; the Lemma; Fierz criterion $c_a=c_c$.
+\item \textbf{Verified by script:} every number in the two tables; $Z_5$, $Z_5^p$ in general covariant gauge and for both Lorentz structures; gauge dependence of free-hat
+currents; LO anomalous dimension matrix; Greek-projection coefficients; equality of the both-legs and incoming-legs-only definitions; the $R'$ counterexample, the 4-dimensional gluon vertex and the local-$R$ test (\texttt{d1b\_extra.py}). The referee reproduced the Part~1 numbers with independent code (\texttt{calc/refD/}).
+\item \textbf{Not verified / conjectural:}
+\begin{enumerate}
+\item That $\gamma^\mu\ghf[A]$ and $Q^{\rm GW}$ are, after $\eps\to0$, \emph{local} renormalized operators beyond the one-loop Green functions computed here.
+In particular for two hatted insertions on one closed loop, $\langle A_{\rm cov}A_{\rm cov}\rangle=-\mathrm{tr}[\gamma^\mu S_A\gf\gamma^\nu S_A\gf]$ is not obviously $Z_5^2\langle A_{\rm HV}A_{\rm HV}\rangle$ up to contact terms. Not checked.
+\item Part 2 uses one kinematic point and a mass regulator in denominators. The claim that prescription \emph{differences} are regulator independent is an argument (UV pole times $O(\eps)$), cross-checked only for class $a$ against the off-shell, general-gauge computation of Part~1 ($4n/(4\eps)\leftrightarrow\delta_{\rm HV}=4$).
+\item The family \eqref{eq:tau} is one-parameter; more general evanescent redefinitions exist (different $\tau$ per structure, $\eps$-dependent tree operators). ``No natural choice works'' is a statement about $\lambda,\tau\in\{0,1\}$ only.
+\item Penguin-type contractions, singlet operators and the anomaly were not studied; the singlet mismatch in (d) is an inference, not a two-loop computation.
+\item Literature numbers used: Larin's $Z_5^{ns}$, $Z_5^p$, $Z_5^s$; $4-8\eps$ (Herrlich--Nierste); Greek identities (Aebischer--Pesut); the $\tau=0,1$ conventions (Naterop--Stoffer; Dugan--Grinstein only as described there). All read from the TeX sources in \texttt{papers/}. The original Buras--Weisz paper is not in the repository and no number is taken from it. The $y$ coefficient in \texttt{d2\_fourfermi.py} is fitted as a degree-1 polynomial through $n=2,4$ and checked at $n=6$.
+\item A referee could object that ``$A_{\rm cov}$ is trivial'' undersells it: on the lattice the same identity is the whole content of $Z_A=Z_V$. The claim here is only that in DR it adds no computational content beyond Larin's condition, because locality is lost.
+\end{enumerate}
+\end{itemize}
+
+\paragraph{Scripts} (\texttt{calc/trackD/}; run with \texttt{python3}):
+\texttt{bmhv.py} (matrix BMHV algebra, tensor reduction, master integral),
+\texttt{check\_cov.py} (Facts 1--2 on random matrices),
+\texttt{d1\_currents.py} (Part~1; output in \texttt{d1\_output.txt}), \texttt{d1b\_extra.py} (Part~1 (a), (e)--(g); output in \texttt{d1b\_output.txt}),
+\texttt{d2\_fourfermi.py} (Part~2; output in \texttt{d2\_output.txt}).
+\end{document}

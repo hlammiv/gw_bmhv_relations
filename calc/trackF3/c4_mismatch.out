@@ -1,0 +1,50 @@
+(a) finite n = -1, p' = p, khat_e = 0: full integration vs b4's 1D integrals
+   R_F gamma^mu coefficient = +0.414948127,  b4: (Y_L-Y_R)[Y_R^2 l_F4 + Y_LR^2 l_XT] = +0.414948127
+   Feynman remainder at n = -1 agrees with b4 (1e-6): OK
+   R_G (Y_LR = 0) gamma^mu coefficient = +0.053608856,  b4: (Y_L-Y_R) Y_R^2 l_xi = +0.053608857
+   gauge remainder (Y_LR = 0) at n = -1 agrees with b4 (1e-6): OK
+
+(b) khat_e = 0, off-forward: remainder = n x (...) exactly; n -> 0 limit from the UV coefficient
+   kin (1.0, 1.3, 0.8) w=0.3: max|h0| at rho = 0.3, 2: 0.0e+00
+      Feynman: coefficients of (Y_R-Y_L) x [Y_R^2, Y_R Y_LR, Y_LR^2]: gamma^mu +1.0000000 +0.0000000 +1.0000000;  other structures max 3.3e-09
+      gauge (per -(1-xi)): coefficients of (Y_R-Y_L) x [Y_R^2, Y_R Y_LR, Y_LR^2]: gamma^mu +0.1666667 -0.3333333 +0.1666667;  other structures max 8.3e-10
+   Y_LR = 0: R -> [1 - (1-xi)/6] (Y_R-Y_L) Y_R^2 gamma^mu = (5+xi)/6 (Y_R-Y_L) Y_R^2 gamma^mu, all structures: OK
+   general Y_LR: R -> (Y_R-Y_L)[Y_R^2 + Y_LR^2 - (1-xi)(Y_R-Y_LR)^2/6] gamma^mu: OK
+   kin (1.0, 1.3, 0.8) w=1.0: max|h0| at rho = 0.3, 2: 0.0e+00
+      Feynman: coefficients of (Y_R-Y_L) x [Y_R^2, Y_R Y_LR, Y_LR^2]: gamma^mu +1.0000000 +0.0000000 +1.0000000;  other structures max 3.3e-09
+      gauge (per -(1-xi)): coefficients of (Y_R-Y_L) x [Y_R^2, Y_R Y_LR, Y_LR^2]: gamma^mu +0.1666667 -0.3333333 +0.1666667;  other structures max 8.3e-10
+   Y_LR = 0: R -> [1 - (1-xi)/6] (Y_R-Y_L) Y_R^2 gamma^mu = (5+xi)/6 (Y_R-Y_L) Y_R^2 gamma^mu, all structures: OK
+   general Y_LR: R -> (Y_R-Y_L)[Y_R^2 + Y_LR^2 - (1-xi)(Y_R-Y_LR)^2/6] gamma^mu: OK
+   kin (1.0, 1.3, 0.8) w=5.0: max|h0| at rho = 0.3, 2: 0.0e+00
+      Feynman: coefficients of (Y_R-Y_L) x [Y_R^2, Y_R Y_LR, Y_LR^2]: gamma^mu +1.0000000 +0.0000000 +0.9999999;  other structures max 3.3e-09
+      gauge (per -(1-xi)): coefficients of (Y_R-Y_L) x [Y_R^2, Y_R Y_LR, Y_LR^2]: gamma^mu +0.1666667 -0.3333333 +0.1666667;  other structures max 8.3e-10
+   Y_LR = 0: R -> [1 - (1-xi)/6] (Y_R-Y_L) Y_R^2 gamma^mu = (5+xi)/6 (Y_R-Y_L) Y_R^2 gamma^mu, all structures: OK
+   general Y_LR: R -> (Y_R-Y_L)[Y_R^2 + Y_LR^2 - (1-xi)(Y_R-Y_LR)^2/6] gamma^mu: OK
+   kin (1.0, 2.0, 0.3) w=0.3: max|h0| at rho = 0.3, 2: 0.0e+00
+      Feynman: coefficients of (Y_R-Y_L) x [Y_R^2, Y_R Y_LR, Y_LR^2]: gamma^mu +1.0000000 +0.0000000 +1.0000000;  other structures max 3.3e-09
+      gauge (per -(1-xi)): coefficients of (Y_R-Y_L) x [Y_R^2, Y_R Y_LR, Y_LR^2]: gamma^mu +0.1666667 -0.3333333 +0.1666667;  other structures max 8.3e-10
+   Y_LR = 0: R -> [1 - (1-xi)/6] (Y_R-Y_L) Y_R^2 gamma^mu = (5+xi)/6 (Y_R-Y_L) Y_R^2 gamma^mu, all structures: OK
+   general Y_LR: R -> (Y_R-Y_L)[Y_R^2 + Y_LR^2 - (1-xi)(Y_R-Y_LR)^2/6] gamma^mu: OK
+   kin (1.0, 2.0, 0.3) w=1.0: max|h0| at rho = 0.3, 2: 0.0e+00
+      Feynman: coefficients of (Y_R-Y_L) x [Y_R^2, Y_R Y_LR, Y_LR^2]: gamma^mu +1.0000000 +0.0000000 +1.0000000;  other structures max 3.3e-09
+      gauge (per -(1-xi)): coefficients of (Y_R-Y_L) x [Y_R^2, Y_R Y_LR, Y_LR^2]: gamma^mu +0.1666667 -0.3333333 +0.1666667;  other structures max 8.3e-10
+   Y_LR = 0: R -> [1 - (1-xi)/6] (Y_R-Y_L) Y_R^2 gamma^mu = (5+xi)/6 (Y_R-Y_L) Y_R^2 gamma^mu, all structures: OK
+   general Y_LR: R -> (Y_R-Y_L)[Y_R^2 + Y_LR^2 - (1-xi)(Y_R-Y_LR)^2/6] gamma^mu: OK
+   kin (1.0, 2.0, 0.3) w=5.0: max|h0| at rho = 0.3, 2: 0.0e+00
+      Feynman: coefficients of (Y_R-Y_L) x [Y_R^2, Y_R Y_LR, Y_LR^2]: gamma^mu +1.0000000 +0.0000000 +0.9999999;  other structures max 3.3e-09
+      gauge (per -(1-xi)): coefficients of (Y_R-Y_L) x [Y_R^2, Y_R Y_LR, Y_LR^2]: gamma^mu +0.1666667 -0.3333333 +0.1666667;  other structures max 8.3e-10
+   Y_LR = 0: R -> [1 - (1-xi)/6] (Y_R-Y_L) Y_R^2 gamma^mu = (5+xi)/6 (Y_R-Y_L) Y_R^2 gamma^mu, all structures: OK
+   general Y_LR: R -> (Y_R-Y_L)[Y_R^2 + Y_LR^2 - (1-xi)(Y_R-Y_LR)^2/6] gamma^mu: OK
+
+(c) khat_e != 0 (exploratory, outside BMHV kinematics)
+   w=1.0 kk=1.0: h0(rho->0) F [-0.000000 -0.000000 +0.000000 +0.000000 -0.000000 -0.000000] G [-0.000000 +0.000000 +0.000000 +0.000000 +0.000000 +0.000000];  -2 h1 e^{kk/2}: F [+0.488060 +0.000000 -0.000000 -0.000000 +0.000000 -0.000000] G [+0.003711 -0.000000 -0.000000 -0.000000 -0.000000 -0.000000]
+      h0 at rho = 0.5 (F, gamma^mu): -0.002955  -> the remainder is no longer pure n x 1/n
+      n = 0 integral of the h0 part (non-local, finite): F [-0.007856 -0.000000 +0.000000 +0.000000 -0.000000 -0.000000]  G [-0.000130 +0.000062 +0.000002 +0.000002 +0.000060 +0.000292]
+   no pole in the remainder at khat_e != 0 (h0 -> 0 at rho -> 0): OK
+   w=5.0 kk=2.0: h0(rho->0) F [-0.000000 -0.000000 +0.000000 -0.000000 -0.000000 -0.000000] G [-0.000000 +0.000000 +0.000000 +0.000000 +0.000000 +0.000000];  -2 h1 e^{kk/2}: F [+0.488060 +0.000000 -0.000000 -0.000000 +0.000000 -0.000000] G [+0.003711 -0.000000 -0.000000 -0.000000 -0.000000 -0.000000]
+      h0 at rho = 0.5 (F, gamma^mu): -0.000390  -> the remainder is no longer pure n x 1/n
+      n = 0 integral of the h0 part (non-local, finite): F [-0.010836 -0.000000 +0.000000 +0.000000 -0.000000 -0.000000]  G [-0.000105 +0.000019 +0.000001 +0.000001 +0.000019 +0.000094]
+   no pole in the remainder at khat_e != 0 (h0 -> 0 at rho -> 0): OK
+
+ALL OK
+exit 0

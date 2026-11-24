@@ -1,0 +1,7 @@
+K     = DcGc - Dcc - DpGp + Dpp - n_cc + n_rho
+B     = DR - DcGc - n_rho
+K + B = DR - Dcc - DpGp + Dpp - n_cc
+K - B = -DR + 2*DcGc - Dcc - DpGp + Dpp - n_cc + 2*n_rho
+CA^2 K+B = -(147*xi**2 - 1534*xi - 8853)/7680   K-B = (293*xi**2 + 454*xi + 8853)/7680
+C2CA K+B = -(891*xi**2 + 8973*xi + 84136)/17280   K-B = (129*xi**2 - 10953*xi - 84136)/17280
+C_A S_2: KS/L form K-B = (594*xi**2 + 7637*xi - 16231)/86400 ; rho-form K-B = -(331*xi**2 - 1562*xi + 16231)/86400 ; difference xi*(37*xi + 243)/3456 = -kappa? False

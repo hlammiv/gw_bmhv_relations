@@ -1,0 +1,10 @@
+(A) vector                 max|scalar| = 0.00e+00  max|g5| = 0.00e+00  max|kin_bar| = 4.46e+01  max|kin_hat| = 9.55e+01
+(B) chiral P_L gbar P_R    max|scalar| = 0.00e+00  max|g5| = 0.00e+00  max|kin_bar| = 0.00e+00  max|kin_hat| = 0.00e+00
+(B') Alt gamma^M P_R       max|scalar| = 0.00e+00  max|g5| = 0.00e+00  max|kin_bar| = 0.00e+00  max|kin_hat| = 2.39e+01
+    Alt: cutoff-integrated coefficient of ghat_1 (per unit ball volume) = +0.0298i +- 0.0016
+(C) grading-even evanescent term  D = i pbar-slash + phat^2/Lam,  vector vertex, p = 0
+   Lam = 1.0: scalar part = +8.5760e-04   (pointwise sign fixed: True)
+   Lam = 2.0: scalar part = +6.7601e-03   (pointwise sign fixed: True)
+   Lam = 4.0: scalar part = +5.3836e-02   (pointwise sign fixed: True)
+   ratios 7.88, 7.96  (Lam^3 -> 8)
+ALL CHECKS PASSED

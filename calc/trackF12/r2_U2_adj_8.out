@@ -1,0 +1,4 @@
+RESULT U2 adj n=8 khat=0: |A^00| = 2.449101e-04; d = 2,3 vs d = 1: 9.9e-16; local eps k k fit residual 0.586  [50s]
+RESULT U2 adj n=8 s=0.01 : |A^aa - A^00(khat=0)|/|A| = 3.45e-04, |A^(a!=b)|/|A| = 2.42e-04  [260s]
+RESULT U2 adj n=8 s=0.003: |A^aa - A^00(khat=0)|/|A| = 3.82e-05, |A^(a!=b)|/|A| = 2.72e-05  [206s]
+RESULT U2 adj n=8 s=0.001: |A^aa - A^00(khat=0)|/|A| = 4.96e-06, |A^(a!=b)|/|A| = 3.57e-06  [158s]

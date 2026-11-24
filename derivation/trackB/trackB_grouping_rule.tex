@@ -1,0 +1,173 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,slashed,geometry,hyperref,booktabs,graphicx}
+\geometry{margin=1in}
+\newcommand{\sla}[1]{\slashed{#1}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\Y}{\mathcal{Y}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\K}{\mathbf{K}}
+\newcommand{\script}[1]{\texttt{calc/trackJ4c/#1}}
+\newcommand{\tagP}{\textbf{[P]}}
+\newcommand{\tagS}{\textbf{[S]}}
+\newcommand{\tagC}{\textbf{[C]}}
+\newtheorem{prop}{Proposition}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{defn}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\title{Track J4c: an algorithmic grouping rule for the subtracted two-loop mode rule}
+\date{2026-11-21}
+\begin{document}
+\sloppy
+\maketitle
+
+\noindent Tags: \tagP\ proved in the text; \tagS\ computed by \texttt{calc/trackJ4c/} (\texttt{run\_all.sh}, one locked job, about 25~min); \tagC\ argued, not proved. Process: the production run is one locked job; during development a few short (about 40~s each) debug runs of \texttt{g3} were made without the lock (disclosed in the worker report of 2026-11-21). Referee: \texttt{referee\_report\_grouping\_rule.md}, independent code \texttt{calc/refJ4c/}. Index entries: B5, B9, J4. Predecessors: \texttt{trackB\_twoloop\_rule.tex} (the rule, the lemma, hand grouping), \texttt{trackB\_photon\_secondcode.tex} (photon, $G=P+G'$) and their referee reports. Conventions as there: right-handed fermions, BMHV, general $\xi$, Minkowski, $d=4-2\eps$, $n=-2\eps$, measure $e^{\eps\gamma_E}d^dk/(i\pi^{d/2})$ per loop, $s=\mu^2=-\hat q^2$.
+
+\section{Summary}
+\begin{enumerate}
+\item \textbf{The prescription} (Sec.~\ref{sec:rule}). Every term of a BMHV Ward violation carries one hat factor at a \emph{site} $j$: a fermion line (open lines, $P_R\sla q\bar\gamma^\mu P_L\sla qP_L=-\hat q^2\bar\gamma^\mu P_L$) or the external vertex with its two neighbouring lines (closed loops, defect identity). The group of a graph $\Gamma$ and a site $j$ is
+\[
+G_{\Gamma,j}=\int\! d^4\bar q\;\mathcal O_j\,\Big[\prod_{\gamma\in F}(-\K_\gamma)\Big]_{F\in\mathcal F_j(\Gamma)}\!\!\mathcal I_{\Gamma\setminus j},
+\]
+a forest formula restricted to forests $\mathcal F_j(\Gamma)$ of UV-divergent 1PI subgraphs that do \emph{not} contain $j$; $q$ is the loop momentum through $j$, $\mathcal O_j$ the lines that depend on $q$ only (they carry mass $\mu$), $\K$ the MS pole operator acting on the $d$-dimensional subgraph at fixed $d$-dimensional external momenta. At two loops $\mathcal F_j(\Gamma)$ has at most one element, the inner loop $\gamma_j$, which is the unique one-loop subgraph that avoids $j$. Finite counterterm graphs (one loop at two-loop order) are computed directly in $d$ dimensions. Soft regions are found by a scan, not chosen.
+\item \textbf{What is proved} (Sec.~\ref{sec:proof}) \tagP. (a) $-\K_\gamma$ is exactly the BMHV singular counterterm of $\gamma$, evanescent parts included, and every singular counterterm graph with a hat factor is used exactly once (bijection). (b) At two loops each group is finite at every $\mu/p$ (hypothesis H2 of the lemma), provided the Ward-violation amplitude has fixed-mode outer degree $\omega'<0$; for $\omega'\ge0$ (photon, $\omega'=0$) the outer divergence is an exact power $P$ of $s$ with exponent $\ge1-\kappa$, which never touches the $s^0$ coefficient the lemma needs. (c) H1 holds at non-exceptional momenta. At exceptional kinematics ($p=0$) single groups are not finite (the rainbow inner-site group keeps $\frac{\xi(5+\xi)}{6\eps}$ in the hard region), so the rule must not be applied at zero momentum, e.g.\ to E14-type kinematics, without the soft regions. (d) The grouping is unique up to finite counterterms: any other assignment of a singular counterterm graph leaves a $1/\eps$ at finite $\mu$ in two groups. Region completeness at two loops rests on the large-momentum/large-mass expansion theorem and is \tagC\ here (argued, checked by the totals).
+\item \textbf{Tests, no hand intervention} \tagS. The code takes only the two-loop graphs (and, for the photon, the defect form of the external vertex). Routing, inner loop, its counterterm ($-\K$ of its own integral), soft-region scan, finite counterterm $c_f$ (from the one-loop fixed-mode constant) and the finite-counterterm graphs are generated.
+\begin{itemize}
+\item abelian fermion: $x[\Y^4]$ and $x[\Y^2\Tr\Y_R^2]$ of Paper~II, general $\xi$, poles and finite parts: reproduced exactly, $x[\Y^4]=-\frac{\xi(17+3\xi)}{24\eps}-\frac{3\xi^2+519\xi+4558}{1440}$, $x[\Y^2\Tr\Y_R^2]=\frac{153+4\xi+3\xi^2}{720\eps}+\frac{471\xi^2-92\xi+1221}{43200}$, $y=0$, no logarithm \tagS
+\item photon: $N=\frac{17+5\xi}{48}$: reproduced exactly; literal recipe $\frac{31+11\xi}{72}$ as in J4 \tagS
+\item new: non-abelian $C_FC_A$ fermion Ward violation (Sec.~\ref{sec:na}): \[x[C_FC_A]=-\frac{3\xi^2+9\xi+110}{72\eps}+\frac{4913+369\xi-12\xi^2}{2160}\quad(\xi=1:\ -\tfrac{61}{36\eps}+\tfrac{527}{216}),\] checked against a direct massless two-loop evaluation of each new group with the Track~H engine: direct $=$ rule in each of the three new groups, identically in $\xi$, poles and finite parts, $y=0$, no logarithm \tagS. Scheme: MS singular counterterms at $d$-dimensional external momenta, MS-bar with $e^{\eps\gamma_E}$ per loop, the finite counterterm $c_fC_F$ only, no finite gauge-vertex counterterm ($n_V=0$); see Sec.~\ref{sec:na}. Referee (\texttt{calc/refJ4c}, own integrand, FORM/Forcer) reproduces the total and every new group.
+\end{itemize}
+\item \textbf{What changes in B9.} The ``grouped by hand'' clause can be replaced by the restricted forest formula. The soft-region step is now a scan, and the pair soft${}+c_fF_{\rm mis}$ is computed, not dropped (it cancels, as before). The three-loop weights $1,\frac12,\frac13$ remain untested \tagC.
+\end{enumerate}
+
+\section{The prescription}\label{sec:rule}
+\subsection{Sites}
+Write the Ward violation (or any BMHV breaking that has an insertion identity) as a sum of integrands, each with one hat factor:
+\begin{itemize}
+\item open fermion line, external current at zero momentum: the insertion $-i\hat q_j^2\bar\gamma^\mu/(q_j^2)^2$ on line $j$ (B5);
+\item closed fermion loop, $p_\mu$ contracted at the external vertex: $\bar{\sla k}\sla p(\bar{\sla k}+\sla p)/(k^2(k+p)^2)=S(k)-S(k+p)+\hat k^2\sla p/(k^2(k+p)^2)$; the site is the vertex together with its two neighbouring lines (both carry $\hat k$); the telescoping terms cancel between graphs (J4b, verified end to end in \texttt{calc/refJ4b}).
+\end{itemize}
+Counterterm graphs carry sites too. Two kinds of hat terms appear in them: (i) a hat factor on a line or vertex of $\Gamma/\gamma$ that is not the counterterm vertex; (ii) the counterterm's own Ward violation at its vertex (the missing-vertex term $F_{\rm mis}$ of a kinetic counterterm without vertex partner; for closed loops the telescoping leftovers of the $K\cdot S=c(1-\hat k^2/k^2)$ factors together with the counterterm at the external vertex).
+
+\subsection{The rule $R_j$}
+\begin{defn}
+Let $\Gamma$ be an $L$-loop graph and $j$ a site of $\Gamma$. Route one loop momentum $q$ through $j$ and only through the lines of $j$. Let $\mathcal O_j$ be the lines that depend on $q$ alone (outer lines) and $\Gamma\setminus j$ the rest (inner part, $L-1$ loops, $d$-dimensional, external momenta $q$ (with $\hat q\ne0$) and $p$). Define
+\[
+G_{\Gamma,j}(\mu,p)=\int\frac{d^4\bar q}{i\pi^2}\;\mathcal O_j(q,p)\;\bar R_j\big[\mathcal I_{\Gamma\setminus j}(q,p)\big],\qquad
+\bar R_j=\sum_{F\in\mathcal F_j(\Gamma)}\prod_{\gamma\in F}(-\K_\gamma),
+\]
+where $\mathcal F_j(\Gamma)$ is the set of forests (including $\emptyset$) of superficially divergent 1PI subgraphs $\gamma$ with $j\notin\gamma$, and $\K_\gamma$ is the MS pole part of $\gamma$ at fixed $d$-dimensional external momenta, with Zimmermann's nesting.
+\end{defn}
+\noindent At two loops: the graph has three chains (theta topology) or is a self-energy insertion (two chains, one of them a one-loop blob); the site lies on one chain; $\Gamma\setminus j$ is the one-loop cycle formed by the other chains; $\mathcal F_j$ is $\{\emptyset,\{\gamma_j\}\}$ if $\gamma_j$ is divergent and $\{\emptyset\}$ otherwise. In the code (\texttt{gr\_lib.uv\_residue}) $\K_{\gamma_j}$ is the UV pole of the inner integrand at the point where the inner integral is evaluated: the degree $-4$ term of its large-$r$ expansion, averaged over $d$-dimensional directions (bar and hat parts), with $\eps$-dependent tensor-projector coefficients of the subgraph taken at $\eps=0$. No counterterm value is typed in. It must be the \emph{UV} pole: in the hard region at $p=0$ the inner loop can have IR poles (the rainbow with the site on the inner line, Rr22, has $\frac{\xi(5+\xi)}{6\eps}$), and these cancel against the UV poles of the soft regions; they are not subdivergences. A first version of the code subtracted the full pole of the inner integral and got $x[\Y^4]$ wrong by exactly $-\frac{\xi(5+\xi)}{6\eps}$; a second version that split by monomial degree failed in the gauge-loop graph, where after the Feynman shift the IR region sits at the other denominator.
+
+\paragraph{Finite counterterms.} One-loop finite counterterm graphs ($c_f$ insertions, $F_{\rm def}$, $F_{\rm mis}$, the photon $c_f$ graphs) are ordinary one-loop $d$-dimensional integrals at $p\ne0$. They are computed directly (\texttt{gr\_lib.direct\_oneloop}); with the mode rule they would give the same value (one-loop B1, the integrands are 4D-convergent at fixed mode). Placing them in any group does not affect pointwise finiteness, because they are finite.
+
+\paragraph{Large mode mass.} $G_{\Gamma,j}=\sum_jc_j(\eps)s^{-j\eps}+O(1/s)$ is computed by regions:
+\begin{itemize}
+\item hard: inner momentum $\sim\mu$, Taylor expansion in $p$ to the order $D_X$ that gives the $s^0$ term ($D_X=0$ for the open-line $x$, $4$ for $p\cdot\Pi\cdot p$); the inner loop exact in $\eps$ at $d$-dimensional $q$ gives $c_1$; $-\K_{\gamma_j}$ gives $c_0$;
+\item soft: for each shift $r\to r-\alpha q$ of the inner momentum that makes a set of inner lines $q$-independent with at least two distinct $p$-offsets, expand the remaining (hard) lines in $(r,p)\sim\lambda$ and keep $\lambda^{D_X}$; the soft loop is a $d$-dimensional bubble at $p$, the hard factor a 4D fixed-mode integral; this is a $j=0$ term with $(-p^2)^{-\eps}$; lower powers of $\lambda$ are computed and must vanish (they do).
+\end{itemize}
+Then the lemma: contribution $-c_0-\frac12c_1$ (times $e^{\eps\gamma_E}/\Gamma(1-\eps)$).
+
+\section{Proofs}\label{sec:proof}
+\begin{prop}[counterterm bookkeeping]\tagP
+(a) For a one-loop 1PI subgraph $\gamma$ of BMHV type, $-\K_\gamma$ at $d$-dimensional external momenta is a polynomial of degree $\omega_\gamma$ in the $d$-dimensional external momenta (bar and hat parts) and equals the BMHV singular counterterm vertex of $\gamma$, evanescent parts included. (b) If the Lagrangian counterterm of a given field structure is written as $\delta=\sum_\gamma(-\K_\gamma)$ over the one-loop graphs $\gamma$ of that structure, then every type-(i) hat term of a singular counterterm graph occurs in exactly one group $G_{\Gamma,j}$.
+\end{prop}
+\begin{proof}
+(a) A one-loop integral with polynomial numerator has a UV pole that is a polynomial in its external momenta and masses (Feynman parameters; the pole comes only from the $\Gamma(N-m-d/2)$ factor, whose residue multiplies a polynomial). Nothing in the argument uses four-dimensional external momenta, so $\hat q$ is allowed. BMHV defines the singular counterterms as minus these poles, with the same hat dependence. (b) A singular counterterm graph with a type-(i) site is $\Gamma'=\Gamma/\gamma$ with $\delta$ at the vertex $v_\gamma$ and the site $j$ on $\Gamma'\setminus v_\gamma$. Expanding $\delta=\sum_\gamma(-\K_\gamma)$, each term has a unique parent $\Gamma$ (re-insert $\gamma$ at $v_\gamma$) and $j\notin\gamma$. Conversely each pair $(\Gamma,\gamma)$ with $j\notin\gamma$ gives one such term. In the non-abelian case the vertex counterterm splits into the abelian-type vertex graph (colour $C_F-\frac{C_A}2$) and the three-gluon graph ($\frac{C_A}2$), and each piece goes to its own parent.
+\end{proof}
+\begin{remark}[type-(ii) terms]\tagP\ for the cases treated.
+For the singular counterterms the own Ward violation vanishes: open line, the kinetic counterterm $\delta_2\bar\psi i\bar{\sla\partial}\psi$ and the current-vertex counterterm $\delta_2\bar\psi\bar{\sla B}\psi$ form a pair whose Ward identity holds exactly with 4D numerators ($\bar{\sla q}-(\bar{\sla q}-\bar{\sla p})=\bar{\sla p}$, no hat); closed loop, the counterterm at the external vertex ($+\delta$) cancels the telescoping leftover $-\delta\,\hat k^2\sla p/(k^2(k+p)^2)$ of the two kinetic insertions ($Z_1=Z_2$). This is the decomposition $c_s(-1+\frac{\hat k^2}A+\frac{\hat k^2}B)=c_s[(+1)+(-1+\frac{\hat k^2}B)+(-1+\frac{\hat k^2}A)]$ of J4b: the three brackets are exactly the forest terms of V, Sa and Sb \tagS. For the finite kinetic counterterm $c_f$ (no vertex partner) the own violation is $F_{\rm mis}$ (open line) or $-c_f\hat k^2\sla p/(AB)$ (closed loop). These are finite and are part of the directly computed finite-counterterm graphs. A model in which a \emph{singular} counterterm has an own violation (a singular breaking counterterm) would need it added as a separate $j=0$ term; this does not occur at one loop in the models here.
+\end{remark}
+
+\begin{prop}[pointwise finiteness at two loops]\tagP
+Let $\Gamma$ be a two-loop graph of the Ward violation, $j$ a site, $p$ non-exceptional ($p^2\ne0$, Euclidean after rotation). Assume further that no external leg of the inner subgraph $\gamma_j$ carries zero momentum. Then $G_{\Gamma,j}(\mu,p)$ is finite for $\eps\to0$ at every $\mu>0$, provided the fixed-mode outer degree $\omega'=\omega(X)-2$ is negative. If $\omega'\ge0$, $G_{\Gamma,j}=P+G'$ with $G'$ finite and $P=\sum_\kappa a_\kappa\,\phi(p)\,s^{\omega'/2+1-\kappa}$ a finite sum of exact powers.
+\end{prop}
+\begin{proof}
+Inner part: $\bar R_j\mathcal I_{\gamma_j}=\mathcal I_{\gamma_j}-\K\mathcal I_{\gamma_j}$ is UV finite by (a). It is IR finite: its external legs carry $q$, $q\pm p$ or $p$ (the zero-momentum current sits at the site, and $j\notin\gamma_j$), so its external invariants $q^2=-(Q^2+\mu^2)$, $(q+p)^2$, $p^2$ are non-zero for Euclidean $q$ and non-exceptional $p$, and a one-loop massless integral with off-shell legs is IR finite at $d=4$; the $1/l^4$ gauge terms carry two powers of $l$ in the numerator. (The hypothesis on the legs of $\gamma_j$ is satisfied by every graph treated here; it is not automatic for the gauge-vertex Slavnov--Taylor object at zero gluon momentum mentioned in J4, where a zero-momentum gluon can attach inside $\gamma_j$.) Outer part: the outer lines all carry mass $\mu$, so there is no IR problem at $Q\to0$; at large $Q$ the integrand behaves as $Q^{\omega'-4}$ times logarithms, because the site trades $S\,\Gamma\,S$ (degree $-2$) for $\hat q^2/(q^2)^2$ with $\hat q^2=-\mu^2$ fixed (degree $-4$). For the open-line Ward violation at zero current momentum $\omega(X)=0$, so $\omega'=-2$. For $p_\mu p_\nu\Pi^{\mu\nu}$, $\omega(X)=2$ and $\omega'=0$. Sub-regions (Weinberg's theorem): besides the inner UV region ($r\to\infty$ at fixed $q$, removed by $-\K_{\gamma_j}$) and the overall region ($q,r\to\infty$ together, degree $\omega'$ for both terms of $\bar R_j$), there are the regions $\bar q\to\infty$ with the complement of a 1PI subgraph $\gamma\ni j$ soft (after a shift $r\to r-\alpha q$ some inner lines stay finite). The large-momentum lines then form $\gamma$, whose fixed-mode degree is $\omega_\gamma-2$, because the site lowers the degree by two exactly as for the full graph. For the open-line Ward violation $\gamma$ contains the site with its zero-momentum current and two fermion legs, so $\omega_\gamma\le0$ (vertex type; self-energy type $\gamma$ with $\omega_\gamma=1$ appear only without the current) and $\omega_\gamma-2<0$; in the counterterm term $-\K_{\gamma_j}$ the same holds with $\gamma_j$ shrunk to a point. Subgraphs $\gamma\ni j$ are never subtracted, and they need not be: at two loops none has $\omega_\gamma\ge2$ in the fermion Ward violation. For the photon ($\omega(X)=2$) the only $\gamma\ni j$ with $\omega_\gamma\ge2$ is $\Gamma$ itself, handled by $P$ below; a proper photon-type subgraph through the site first appears at three loops (Sec.~\ref{sec:three}). When $\omega'\ge0$, subtract at integrand level the large-$Q$ asymptote of degree $\omega'$ written with massive denominators (J4b, referee argument); its integral is a sum of exact powers $s^{\omega'/2+1-\kappa}$ (inner $(-q^2)^{-\eps}$ factors give $\kappa=\eps$, the outer regulator gives $\kappa=\delta$), with coefficients that may be singular; the remainder converges.
+\end{proof}
+\noindent Consequences. (i) $P$ starts at $s^{1-\kappa}$, so the $s^0$ coefficients $c_j$ of $G$ and $G'$ coincide and $\int d^n\hat q\,P=0$; the rule never needs $P$, and the code computes only the $s^0$ order (Taylor order $D_X$). (ii) H1: every term carries $\hat q^2=-s$; the remaining $s\to0$ limit is the massless 4D outer integral with the double propagator of the site, at most logarithmically IR divergent at non-exceptional $p$; hence $G-G(0)=O(s\ln s)$, $G(0)=0$. (iii) Uniqueness: a singular counterterm graph assigned to a group other than its parent leaves $\delta\times$(finite fixed-mode function) $\propto1/\eps$ at finite $\mu$ in that group, and its parent group keeps the uncancelled inner pole; finite pieces can be moved freely. So, up to finite counterterms, the restricted forest assignment is the only one that satisfies H2 group by group.
+
+\paragraph{Regions} \tagC. At large $\mu$ and fixed $p$ the outer momentum is hard. For the inner momentum, the expansion by subgraphs (large-momentum/large-mass expansion of Euclidean integrals) gives one term per asymptotically irreducible subgraph containing all lines through which $\mu$ flows. At two loops these are $\Gamma$ itself (hard) and $\Gamma$ minus a set of inner lines that are $q$-independent after a shift $r\to r-\alpha q$; a set with only one $p$-offset gives a scaleless soft integral. The scan enumerates exactly these sets. I have not written the theorem out for the BMHV integrand with $d$-dimensional external $q$; the totals below are the check.
+
+\paragraph{Soft regions and finite counterterms} \tagP\tagS. A leading soft region of $(\Gamma,j)$ with hard subgraph $H\ni j$ factorizes into $\Gamma/H$ with $H$ replaced by its 4D fixed-mode value at zero soft momenta, i.e.\ by the one-loop heavy-mode constant of $H$. With the lemma weight $1$ it inserts $x^{(1)}$ times the tree structure of $H$ into the soft graph. The finite counterterm's own violation inserts $-c_f$ times the same structure. With the zero-momentum placement $c_f=x^{(1)}$ they cancel identically in $\eps$ and $p$. This is the B9 statement ``soft $+\,c_fF_{\rm mis}=0$'' and its photon analogue (soft of V $=c_f/3$, own violation $-c_f\cdot\frac13$); here both sides are computed and the cancellation is a check.
+
+\section{Results}\label{sec:results}
+All runs: \texttt{run\_all.sh}; outputs \script{g1\_abelian\_fermion.out}, \script{g2\_photon.out}, \script{g3\_nonabelian.out}, \script{g4\_direct.out}. Coefficients $c_0$, $c_1$ are those of the projector $P_1=\frac1{16i}\tr\bar\gamma_\mu(\cdot)^\mu=x+\frac y4$ at $p=0$ (the $y$-term needs $p\ne0$ and enters only through the soft regions, where both $P_1$ and $P_2=\frac1{4i\bar p^2}\tr\bar{\sla p}p_\mu(\cdot)^\mu=x+y$ are computed).
+
+\paragraph{Abelian fermion} \tagS\ (\script{g1}). Inputs generated: $c_f=x^{(1)}=\frac{5+\xi}6$ (one-loop fixed-mode constant; direct $d$-dimensional one loop gives the same, $y=0$), $\delta_s=-\frac\xi\eps$ (pole of $\Sigma$, printed as a check only; the code does not use it), one-loop photon $N_1=-\frac13$, hence the finite photon counterterm $\Pi_{\rm fct}=\frac13\bar k^2\bar g$ (Paper~I's $-\frac16\Tr\Y^2\bar A\bar\partial^2\bar A$). Groups, one per site (so each J4 class with two outer sites appears twice with half its value):
+\begin{center}\scriptsize
+\begin{tabular}{llll}\toprule
+group $(\Gamma,j)$ & $c_0$ (forest ct) & $c_1$ & soft regions\\\midrule
+rainbow, outer line (each of 2) & $-\frac{\xi(13+3\xi)}{24\eps}$ & $\frac{\xi(13+3\xi)}{24\eps}+\frac{226+3\xi-69\xi^2}{1440}$ & none (scaleless)\\
+rainbow, inner line & $0$ & $\frac{\xi(5+\xi)}{6\eps}+\frac{42-149\xi-43\xi^2}{180}$ & one: $x=\frac{\xi(5+\xi)}{6\eps}-\frac{\xi(5+\xi)}6L+\frac{(5+\xi)(7+11\xi)}{36}$, $y=-\frac{\xi(5+\xi)}3$\\
+crossed, outer line (each of 2) & $\frac{\xi(5+\xi)}{6\eps}$ & $-\frac{\xi(5+\xi)}{6\eps}+\frac{617-834\xi-23\xi^2}{1440}$ & found, power suppressed ($0$)\\
+crossed, middle line & $0$ & $\frac{749+462\xi+69\xi^2}{240}$ & found, $0$\\
+VP insertion & $-\frac{153+4\xi+3\xi^2}{360\eps}$ & $\frac{153+4\xi+3\xi^2}{360\eps}+\frac{6219+812\xi+969\xi^2}{21600}$ & none\\\bottomrule
+\end{tabular}
+\end{center}
+$\mathrm{pole}(c_0+c_1)=0$ for every group except the rainbow with the inner site, whose hard IR pole $\frac{\xi(5+\xi)}6$ is cancelled by the soft region. The $c_0$ are exactly the singular parts of J4's hand groups ($c_sF_{\rm def}$, $2c_sX_1$, the photon counterterms with their evanescent part); the finite parts of J4's $c_0$ (from $c_f$ and the finite photon counterterm) are now in the direct graphs: $c_fF_{\rm def}$: $x=-\frac{(5+\xi)(13+3\xi)}{72}$; $c_fF_{\rm mis}$: $x=-\frac{\xi(5+\xi)}{6\eps}+\frac{\xi(5+\xi)}6L-\frac{(5+\xi)(7+11\xi)}{36}$, $y=\frac{\xi(5+\xi)}3$; finite photon counterterm graph: $x=\frac{31+3\xi+6\xi^2}{180}$. Soft region${}+c_fF_{\rm mis}=0$ in $x$ and $y$, identically. Totals: $x[\Y^4]$ and $x[\Y^2\Tr\Y_R^2]$ equal Paper~II, difference $0$ identically in $\xi$, $y=0$, no $L$. Literal recipe: off by $\frac{\xi(3+\xi)}{24\eps}+\frac{3258-41\xi-57\xi^2}{1440}$ and $\frac{153+4\xi+3\xi^2}{720\eps}+\frac{6219+812\xi+969\xi^2}{43200}$, as in J4.
+
+\paragraph{Photon} \tagS\ (\script{g2}). One loop: fixed-mode $c_0=\frac13$ and direct $d$-dimensional one loop (no defect identity) both give $N_1=-\frac13$, which fixes the normalization. Groups (site: the external vertex $\mu$; outer lines $k$, $k+p$):
+\begin{center}\small
+\begin{tabular}{llll}\toprule
+group & $c_0$ (forest ct) & $c_1$ & soft\\\midrule
+V & $-\frac\xi{3\eps}$ & $\frac\xi{3\eps}+\frac{43\xi-23}{360}$ & one, $c_0=\frac{5+\xi}{18}$\\
+Sa & $\frac\xi{6\eps}$ & $-\frac\xi{6\eps}-\frac{16+39\xi}{360}$ & none\\
+Sb & $\frac\xi{6\eps}$ & $-\frac\xi{6\eps}-\frac{16+39\xi}{360}$ & none\\\bottomrule
+\end{tabular}
+\end{center}
+Each group is pole free. The $c_0$ are the three brackets of J4b's $c_s(-1+\frac{\hat k^2}A+\frac{\hat k^2}B)$ (their sum $0$), now separately in the groups where they cancel the subdivergence. The $c_f$ graphs, computed directly without the defect identity, give $\frac{5+\xi}9$. Total $N=\frac{17+5\xi}{48}$, difference $0$; literal $\frac{31+11\xi}{72}$. Only the $p^4$ order is computed, so the power term $P$ never appears.
+
+
+\section{The non-abelian test}\label{sec:na}
+\paragraph{Object.} Right-handed fermions in a representation $R$ of $SU(N)$, BMHV, general $\xi$; add an external colour-singlet abelian current $B$ coupled as $\bar B_\mu\bar\psi\bar\gamma^\mu P_R\psi$ (a spectator $U(1)_R$ that couples only to the open fermion line). Its Ward violation at zero $B$ momentum, $X^\mu=-\partial\Sigma/\partial p_\mu+\Gamma_B^\mu(p,p)=x\,\bar\gamma^\mu P_R+y\,\bar p^\mu\bar{\sla p}P_R/\bar p^2$, is a sum of hat insertions on the fermion lines exactly as in the abelian model, so the rule applies unchanged. The gauge vertex itself is not used, because its zero-momentum Ward identity involves the ghost sector. \paragraph{Scheme of $x[C_FC_A]$.} (i) Singular counterterms: MS at $d$-dimensional external momenta, all generated as $-\K_\gamma$: the bar chiral kinetic counterterm $\delta_2\bar\psi i\bar{\sla\partial}P_R\psi$ with its $B$-vertex partner $\delta_2\bar\psi\bar{\sla B}P_R\psi$ ($\delta_2=-\xi C_F/\eps$), the gauge-vertex counterterm $\delta_1$ with $C_A$ part $-\frac{3+\xi}{4\eps}C_A$ (split into its $C_F-\frac{C_A}2$ and $\frac{C_A}2$ graphs), and the $d$-dimensional covariant gauge-loop counterterm $\delta_3\ni-\frac{13-3\xi}{6\eps}C_A$. (ii) Finite counterterms: only $c_fC_F\bar\psi i\bar{\sla\partial}P_R\psi$, $c_f=\frac{5+\xi}6$ (zero-momentum placement); no finite gauge-vertex counterterm ($n_V=0$ in the index convention). (iii) MS-bar normalization $e^{\eps\gamma_E}$ per loop. The value depends on (ii): a finite vertex counterterm $n_VC_A\,g\bar\psi\bar\gamma^\mu t^aP_RA^a_\mu\psi$ rescales the gauge coupling of the bare one-loop graphs by $1+n_VC_A$ and shifts $x[C_FC_A]$ by $2n_V\,x^{(1)}=2n_V\frac{5+\xi}6$ (scaling argument, not computed). 
+
+\paragraph{Colour.} Rainbow $C_F^2$, crossed $C_F^2-\frac12C_FC_A$, gauge loop $C_FC_A$, three-gluon graph $\frac i2C_AC_F$. The sign of the last refers to the orientation used in \texttt{g3}: the three gluons attach to the fermion chain at vertices $a_0,a_1,a_2$ in matrix order $t^{a_0}t^{a_1}t^{a_2}$, the three-gluon vertex is $gf^{a_0a_1a_2}[g_{01}(k_0-k_1)_2+\text{cyclic}]$ (P\&S) with incoming momenta $(k_0,k_1,k_2)=(l,k-l,-k)$, and $f^{a_0a_1a_2}t^{a_0}t^{a_1}t^{a_2}=\frac i2C_AC_F$. Reversing the leg order (the referee's convention, chain $t^ct^bt^a$) gives $-\frac i2C_FC_A$ and flips the sign of the Lorentz structure too, so the product is the same. At two-loop order the $c_f$ graphs are $C_F^2$ only.
+
+\paragraph{One-loop checks of the Feynman rules} \tagS\ (\script{g3} [1]). $\delta_2=-\xi C_F/\eps$; vertex poles (coefficient of $ig\bar\gamma t$): abelian-type graph $\xi(C_F-\frac{C_A}2)/\eps$, three-gluon graph $\frac34(1+\xi)C_A/\eps$, so the $C_A$ part of $Z_{1F}-1$ is $-\frac{3+\xi}{4\eps}$ (standard); gauge loop: the ghost normalization $\kappa=-1$ is the unique value that makes $v_\mu v_\nu\Pi^{\mu\nu}=0$, and then it vanishes through $O(\eps^2)$; its pole relative to the chiral fermion loop is $-\frac{13-3\xi}4$, i.e.\ $Z_3\ni(\frac{13}6-\frac\xi2)C_A$ (standard).
+
+\paragraph{Groups} \tagS\ (coefficients of $C_FC_A$):
+\begin{center}\small
+\begin{tabular}{llll}\toprule
+group & $c_0$ (forest ct) & $c_1$ & rule $x$\\\midrule
+three-gluon, site on either fermion line (each) & $\frac{(1+\xi)(5+\xi)}{8\eps}$ & $-\frac{(1+\xi)(5+\xi)}{8\eps}+\frac{25\xi^2+76\xi-209}{144}$ & $-\frac{(1+\xi)(5+\xi)}{16\eps}+\frac{209-76\xi-25\xi^2}{288}$\\
+gauge loop on the gluon line & $\frac{5(13-3\xi)}{36\eps}$ & $-\frac{5(13-3\xi)}{36\eps}-\frac{45\xi^2+219\xi-74}{216}$ & $-\frac{5(13-3\xi)}{72\eps}+\frac{45\xi^2+219\xi-74}{432}$\\
+crossed ($-\frac12\times$ abelian groups) & & & $\frac{\xi(5+\xi)}{12\eps}+\frac{23\xi^2+69\xi+358}{360}$\\\bottomrule
+\end{tabular}
+\end{center}
+All groups are pole free ($c_0+c_1$), the soft-region scan finds regions only in the three-gluon and crossed groups and they are power suppressed (the lower-power pieces vanish). The forest counterterms are the Lagrangian ones: three-gluon $c_0=\delta_{NA}\,c_0^{(1)}$ with $\delta_{NA}=-\frac{3(1+\xi)}{4\eps}C_A$ and the one-loop fixed-mode constant $c_0^{(1)}=-\frac{5+\xi}6$; gauge loop $c_0$ equals the graph with the Lagrangian gauge counterterm $-\frac{13-3\xi}{6\eps}C_A(v^2g-vv)$ (checked separately). Total:
+\[
+x[C_FC_A]=-\frac{3\xi^2+9\xi+110}{72\eps}+\frac{4913+369\xi-12\xi^2}{2160}.
+\]
+
+\paragraph{Direct check} \tagS\ (\script{g4\_direct.wl}). For each new group the two-loop Ward-insertion integrand (both projections) and the one-loop graph with the \emph{Lagrangian} counterterm (vertex $\delta_{NA}$, gauge counterterm from the one-loop pole) are evaluated at $p\ne0$, exactly, with the massless two-loop engine of \texttt{calc/trackH} (\texttt{wick2}, \texttt{wick1}; Schwinger parameters, Tarasov shifts, triangle rule), which has nothing in common with the rule's Feynman-parameter bubbles and fixed-mode tadpoles. Result: three-gluon groups $-\frac{(1+\xi)(5+\xi)}{16\eps}+\frac{209-76\xi-25\xi^2}{288}$ each, gauge-loop group $-\frac{5(13-3\xi)}{72\eps}+\frac{45\xi^2+219\xi-74}{432}$, each with $y=0$ and no $L$; direct $-$ rule $=0$ for every group, identically in $\xi$. Since the direct side uses the Lagrangian counterterms and the rule uses $-\K_\gamma$, this also checks the counterterm bookkeeping. The crossed $C_A$ part is $-\frac12$ of the abelian crossed groups, whose direct values are J4's class check (Track~H engine).
+
+\paragraph{Comparison with E10/E14.} This $x$ is not E14's $K$: $K$ restores the gauge Slavnov--Taylor identity, which involves the ghost sector and the $\bar R c\psi$ counterterm $B$; $x$ restores the Ward identity of a spectator current, which sees only fermion lines. In the abelian limit the two coincide ($x_{\rm fin}[C_F^2]=-K[C_2^2]=-\frac{3\xi^2+519\xi+4558}{1440}$, reproduced in g1). For $C_FC_A$ they differ: at $\xi=1$, $x_{\rm fin}=\frac{527}{216}$ against $-K=\frac{1181}{216}$ and $-(K+B)=\frac{1175}{216}$. No literature value for $x[C_FC_A]$ is known to me, so the test is rule versus direct dimensional regularization, group by group.
+
+\section{Three loops}\label{sec:three}
+The definition of $R_j$ is valid at any loop order. At $L$ loops, Zimmermann's forest formula restricted to $\mathcal F_j$ makes the inner $(L-1)$-loop part finite at fixed $q$ (BPHZ in dimensional regularization with MS, which holds for $d$-dimensional external momenta). Subgraphs containing $j$ are not subtracted; at fixed $\mu$ their degree is lowered by two, so only those with $\omega_\gamma\ge2$ (a photon self-energy subgraph through the site) produce outer divergences, and these are again exact powers in $s$ \tagC. The hard regions now give $s^{-j\eps}$ with $j$ the number of hard $d$-dimensional loops ($j=0,1,2$, weights $1,\frac12,\frac13$), and the soft regions give mixed terms $s^{-j\eps}(p^2)^{-j'\eps}$, weighted by $1/(1+j)$. The lemma covers these as long as the coefficients have at most simple poles, which is no longer automatic at three loops ($1/\eps^2$ in single regions); the normalization $e^{\eps\gamma_E}/\Gamma(1-\eps)$ then matters at $O(\eps^0)$ and must be kept. None of this is tested here \tagC; the $\Tr\Y^7$-type three-loop test was not attempted (the non-abelian case was cheaper with the existing machinery).
+
+\section{Status and weak points}
+\begin{center}\small
+\begin{tabular}{p{0.6\textwidth}p{0.32\textwidth}}\toprule
+statement & status\\\midrule
+restricted forest rule $R_j$; $-\K_\gamma$ = BMHV singular counterterm; bijection & \tagP\\
+H2 group by group at two loops ($\omega'<0$); $P$ for $\omega'\ge0$; H1; uniqueness up to finite parts & \tagP\\
+region completeness by the scan & \tagC\ (totals agree)\\
+type-(ii) terms of singular counterterms vanish & \tagP\ in the models here; an assumption in general\\
+abelian fermion and photon reproduced, no hand grouping & \tagS\\
+non-abelian $C_FC_A$ Ward violation, rule $=$ direct, group by group & \tagS; independent integrand and direct evaluation in \texttt{calc/refJ4c}\\
+rule at exceptional momenta ($p=0$) & not valid group by group\\
+three loops & \tagC, untested\\\bottomrule
+\end{tabular}
+\end{center}
+Weak points.
+(1) In this note the integrands of the new case are generated once (\texttt{gr\_lib.build}, FORM traces) and shared by the rule and the direct check; the two sides share nothing else (python Feynman-parameter bubbles and 4D tadpoles versus the Track~H Schwinger/IBP engine in Mathematica). The Feynman rules are checked through $Z_2$, $Z_{1F}$ (both colour structures), the transversality and pole of the gauge loop ($Z_3$), all against standard values. The referee's independent integrand (\texttt{calc/refJ4c}: own BMHV Dirac algebra in FORM, Ward violation built from $V_B-\partial\Sigma/\partial p$, own Feynman rules and generated counterterms, Forcer at $p\ne0$) reproduces the total $x[C_FC_A]$ and every new group (three-gluon, gauge loop, crossed $C_A$ part), and $x[C_F^2]$, identically in $\xi$; the referee re-implemented the rule itself for the gauge-loop group only. The rule for the soft-region groups (three-gluon, Rr22) has not been re-implemented independently.
+(2) The non-abelian object is the Ward violation of a spectator abelian current. It is not E14's $K$ (which restores the gauge Slavnov--Taylor identity and needs the ghost sector), so there is no literature value to compare with; the test is rule versus direct DR.
+(3) The photon test uses the defect form of the external vertex as input (the identity is \tagP\ and verified end to end in J4b).
+(4) Region completeness is argued, not proved.
+(5) Three loops untested.
+\end{document}

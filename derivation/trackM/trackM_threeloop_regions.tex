@@ -1,0 +1,111 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\Y}{\mathcal{Y}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\veps}{\varepsilon}
+\newcommand{\script}[1]{\texttt{calc/trackM6/#1}}
+\newcommand{\tagP}{\textbf{[P]}}
+\newcommand{\tagS}{\textbf{[S]}}
+\newcommand{\tagC}{\textbf{[C]}}
+\sloppy
+\title{Track M6: regions of the three-loop $\gamma_5$-odd three-photon function at $q\to0$.\\ $\mathcal K_3=\mathcal A_3$ (index F9) and the $q\neq0$ wording of F8}
+\author{}\date{}
+\begin{document}\maketitle
+
+\noindent Tags: \tagP\ proved in the text (given the stated inputs); \tagS\ computed by a script in \texttt{calc/trackM6/} (\texttt{run\_all.sh}; python/numpy/scipy/sympy, no FORM, one process $<0.6$\,GB); \tagC\ argued or assumed, not computed. Conventions of \texttt{trackM\_twomom.tex} (M5) and \texttt{trackM\_structures.tex} (M3): $q$ at leg $E_2$, $p_1=p$ at $E_1$, $p_3=-p-q$ at $E_3$, $q_\nu i\Gamma^{\mu_1\nu\mu_3}=F(p_1^2,p_3^2,q^2)\,\veps^{\mu_1\mu_3p_1p_3}$, $\mathcal K_3$ the $(k,-k,0)$, $u=0$ coefficient of F9.
+
+\paragraph{Referee changes} (\texttt{referee\_report\_threeloop\_regions.md}, code \texttt{calc/refM6/}). The referee's independent polytope code (Laplacian $U,F$, Lee--Pomeransky polynomial, box scan and LP envelope, no hull code) reproduced the region sets and powers on 7 T7, 2 V8 and 4 V8CT graphs. It refuted my claim that the F8 vertex is non-analytic at $O(q)$: the leading coefficient of the $\omega=1$ region vanishes by Bose symmetry (\S5, which I have checked and agree with). Other changes: only 8 of the V8CT graphs belong to F8 (R2); $c_{\rm tot}=0$ is F9's $L=0$ restated (R3); the referee's polytope is cited (R4, R5); the hard-subgraph criterion is stated as ``connected, containing $E_1,E_3$, 1PI after $E_1\sim E_3$'' (R6). The code now imposes connectedness explicitly, and \script{regions3.out} is unchanged.
+
+\section{Question and answer}
+F9 states $\mathcal K_3[\Tr\Y_R^7]=\mathcal K_3[\Tr\Y_R^5\Tr\Y_R^2]=0$ for the Taylor coefficient at $(k,-k,0)$. Reading this as a zero of the three-loop breaking $\mathcal A_3$ needs the three-loop analogue of F6: $\lim_{q\to0}F=\mathcal K_3$, i.e.\ no non-analytic soft contribution at the order that fixes the breaking. Until now this was argued (\texttt{trackM\_threeloop.tex}, MAJOR~3), and tested at two loops only (M5).
+
+\paragraph{Choice of test.} Of the options (a) region enumeration, (b) explicit soft regions, (c) numerics, (a) is decisive for the leading order and cheap. It settles which soft regions exist and at which power. If none is unsuppressed, then (b) at leading order is empty: there is nothing to compute. The full analogue of M5 is the $O(q^2)$ cancellation $H_2+\sum S=0$. That needs three-loop hard Taylor terms at second order for 90 orderings plus all counterterm graphs, and three new soft-region codes. At $q=0$ one ordering takes 15--30\,s in Forcer (\texttt{calc/trackM3/trY7\_gen\_*.log}). Second order in $q$ raises the numerator rank by two and adds $p\cdot q$, $q_\perp$ averages. My estimate is tens of hours of single-core FORM time plus several hundred lines of new code, so it exceeds the resource rules and was not attempted. What was done instead:
+\begin{enumerate}
+\item[(a1)] \tagS\ subgraph enumeration of the regions of every graph class at $O(a^3)$ (genuine $\Tr\Y^7$ and $\Tr\Y^5\Tr\Y^2$ graphs, all counterterm-graph topologies), and of the F8 vertex graphs;
+\item[(a2)] \tagS\ independent Newton-polytope (asy-type) check on the Symanzik polynomials, complete for all classes except T7 and V8CT (see below);
+\item[(b1)] \tagP+\tagS\ the $O(q)$ term of $F$ at three loops, which is \emph{not} fixed by the region bound alone. It follows exactly from Bose symmetry and dimensional analysis in terms of the $q=0$ pieces of F9, and vanishes in the total.
+\end{enumerate}
+
+\textbf{Answer.} At three loops every non-hard region of every graph contributing to $F$ scales as $q^{2-2j\eps}$ or higher ($j=1,2,3$). No region is unsuppressed or suppressed by only one power. Through $O(q)$ only the hard region contributes. Its $O(q^0)$ term is $\mathcal K_3$, and its $O(q)$ term $c\,p\cdot q$ obeys $c=\eps\sum_jjX_j$. This vanishes at $\eps^0$ in the total, while the individual rows have $c\neq0$. The vanishing of the total is equivalent to F9's absence of $\ln k^2$ and is not independent evidence. Hence
+\[
+F(p^2,(p+q)^2,q^2)=\mathcal K_3+O(q^2,\;q^{2-2j\eps})\quad(\eps^0),\qquad \lim_{q\to0}F=\mathcal K_3=0 .
+\]
+With locality of the renormalized three-loop breaking (quantum action principle; \tagC, standard), $\mathcal A_3=\lim_{q\to0}F=\mathcal K_3=0$. So F9's zeros are zeros of the breaking, at the same level as F6 at two loops (leading order), except for the $O(q^2)$ constancy check, which is not done at three loops. For F8, the three-loop vertex has a soft region at $q^{1-6\eps}$ ($q^{1-4\eps}$ in its counterterm graphs). Its leading coefficient vanishes exactly by Bose symmetry of the soft blob, for BMHV and for every reading rule symmetric in the two internal-photon legs (\S5). For these rows $\Gamma^\mu(p+q,p)$ is analytic through $O(q)$, so F8's ``analyticity'' wording follows from the region expansion and is no longer an assumption. In every row the Ward-identity violation is $q_\mu[\Gamma^\mu(p,p,0)-\Y\partial^\mu\Sigma]+O(q^{2-\dots})$, so the $q=0$ violation of F8 is the leading small-$q$ violation.
+
+\section{Graph classes \tagP}
+All $O(a^3)$ contributions to the odd $AAA$ function (\texttt{trackM\_structures.tex} \S1):
+\begin{center}\small\begin{tabular}{lp{0.62\textwidth}l}\toprule
+class & graphs & enters\\\midrule
+T7 & one closed loop, 7 vertices, two internal photons: 90 orderings (27 scalar-graph classes) & $X_3[\Tr\Y^7]$\\
+T52 & 12 two-loop orderings, photon dressed by a fermion bubble (4 classes) & $X_3[\Tr\Y^5\Tr\Y^2]$\\
+CT2 & two-loop graphs with one two-point counterterm on a fermion line (kinetic, numerator degree 1) & $X_2[\Tr\Y^7]$\\
+ & \quad or on the internal photon (degree 2): 72 (20 classes) & $X_2[\Tr\Y^5\Tr\Y^2]$\\
+CT1 & triangles with one or two kinetic insertions: 18 (6 classes) & $X_1$ (both)\\
+D2, T1 & two-loop graphs and triangles (vertex counterterms do not change the topology) & $X_2,X_1$\\\bottomrule
+\end{tabular}\end{center}
+For F8 (the $\Y^2\Tr\Y^5$ vertex $\Gamma^\mu(p+q,p)$, large momentum along the open line, $q$ at the closed loop): V8, closed loop $E_2,A,B,P_a,P_b$, photons $A$--$E_1$, $B$--$E_3$, open-line propagator $E_1$--$E_3$ (12 orderings, 4 classes); V8CT, a superset of the counterterm graphs (two-loop blob with one two-point counterterm, triangle blob with 0, 1, 2 kinetic insertions; 92 graphs, 27 classes). Only 8 of them carry $\Y^2\Tr\Y^5$ at $O(a^3)$: the triangle blobs $E_2AB$, $E_2BA$ bare (vertex counterterm) or with one one-loop kinetic insertion (\texttt{trackM\_threeloop.tex}, topology). Their regions are $q^{1-4\eps}$ (8) and $q^{2-2\eps}$ (8). The other 84 graphs are a harmless superset for the bounds. External vertices: $E_1,E_3$ (fermion legs, $p$ in, $p+q$ out), $E_2$ (photon $q$).
+
+\section{Regions}
+\paragraph{Subgraph enumeration \tagS} (\script{regions3.py}, \script{regions3.out}). The criteria are those of M5 (confirmed at two loops by the referee's polytope code). The hard subgraph is connected, contains $E_1,E_3$ and not $E_2$, and is 1PI after $E_1\sim E_3$. The co-graph plus the edge $E_2$--$*$ is biconnected without self-loops. Power $q^{\omega-2L_s\eps}$ with $\omega=4L_s-n_f-2n_g+\sum(\text{degrees of soft counterterm vertices})$. A two-point counterterm vertex adjacent to a hard line is excluded automatically (the line would be a bridge). Brute force over all $2^{9}$ line subsets:
+\begin{center}\small\begin{tabular}{lp{0.66\textwidth}l}\toprule
+class & non-hard regions (number of graphs having it) & minimal power\\\midrule
+T7 & $q^{2-2\eps}$ (60), $q^{2-4\eps}$ (24), $q^{2-6\eps}$ (30), $q^{3-4\eps}$ (48), $q^{3-6\eps}$ (24), $q^{4-6\eps}$ (12), $q^{5-6\eps}$ (16) & $q^{2-\dots}$\\
+T52 & $q^{2-2\eps}$ (8), $q^{2-6\eps}$ (6), $q^{3-6\eps}$ (4) & $q^{2-\dots}$\\
+CT2 & $q^{2-2\eps}$ (48), $q^{2-4\eps}$ (36), $q^{3-4\eps}$ (24) & $q^{2-\dots}$\\
+CT1, T1 & $q^{2-2\eps}$ (18, 2) & $q^{2-\dots}$\\
+D2 & $q^{2-2\eps}$ (8), $q^{2-4\eps}$ (6), $q^{3-4\eps}$ (4) $=$ M5 & $q^{2-\dots}$\\\midrule
+V8 & $q^{1-6\eps}$ (12), $q^{2-2\eps}$ (8), $q^{2-4\eps}$ (6), $q^{3-4\eps}$ (4) & $q^{1-6\eps}$\\
+V8CT & $q^{1-4\eps}$ (20), $q^{1-6\eps}$ (72), $q^{2-2\eps}$ (68), $q^{2-4\eps}$ (36), $q^{3-4\eps}$ (24) & $q^{1-\dots}$\\
+\ F8 (8) & $q^{1-4\eps}$ (8), $q^{2-2\eps}$ (8) & $q^{1-4\eps}$\\\bottomrule
+\end{tabular}\end{center}
+The $q^2$-order regions of $AAA$ are of three types. S1: the two fermion lines at $E_2$ (one soft loop). S2: two soft loops, four fermion lines and one photon. S3: everything except a single hard fermion line $E_1$--$E_3$ (three soft loops, six fermion lines, two photons; exists when $E_1,E_3$ are adjacent). The last is new at three loops. In T52 there is no $q^{2-4\eps}$ region, because a hard bubble with soft photons is not a region (it would be a hard component without large momentum). The D2 row reproduces M5's count (S1 in 8, S2 in 6, $q^{3-4\eps}$ in 4 of 12 orderings).
+
+\paragraph{Why the minimum is $q^{2-2\eps}$ (and $q^{1-6\eps}$ for the vertex) \tagP.} Every line at a vertex outside $\gamma$ is soft. Let the outside vertices be $V_3$ three-point vertices (two fermion lines and one photon; $E_2$ has the external photon instead) and $V_2$ two-point counterterm vertices (two lines of the same kind, degree $\ge1$; for photon insertions read ``photon'' for ``fermion'' below, with the same result). Let $f_*$, $g_*$ be the numbers of soft fermion and photon line ends at the contracted hard vertex $*$. Counting line ends: $2n_f=2(V_3+V_2^f)+f_*$ and $2n_g=(V_3-1)+2V_2^g+g_*$. With $L_s=n_f+n_g-(V_3+V_2)$:
+\[
+\omega=3n_f+2n_g-4(V_3+V_2)+\textstyle\sum\deg=\tfrac32f_*+g_*-1+\big(\textstyle\sum\deg-V_2^f-2V_2^g\big)=\tfrac32f_*+g_*-1 ,
+\]
+since a kinetic vertex has degree $1$ and a photon insertion degree $2$ (two-point counterterms never change the power, as the M5 kinetic rows showed at one loop). The formula reproduces every entry of the table. In the closed-loop $AAA$ graphs the fermion loop through $E_2$ also passes through the hard vertices $E_1,E_3$, so the soft chain of fermion lines through $E_2$ ends at $*$ on both sides: $f_*\ge2$, $\omega\ge2$. The minimum is attained by S1, S2, S3. In the vertex graphs the loop through $E_2$ can be entirely soft ($f_*=0$). It is then attached to the hard open line only through the photons to $E_1$, $E_3$, so $g_*=2$ and $\omega\ge1$. $\omega=1$ forces this uniquely: the soft set is the closed loop with all photons, and the hard part is the open-line propagator alone.
+
+\paragraph{Newton polytope \tagS} (\script{polytope3.py}, \script{polytope3.out}). This check is independent of the subgraph criteria. A second, independent polytope code by the referee (\texttt{calc/refM6}: Laplacian $U,F$, Lee--Pomeransky $U+F$ at a generic point, box scan of normals with $r\in\{0,-1,-2,-4\}^N$ and LP envelope, no hull code) gives identical region sets and powers on 7 T7 orderings (including non-planar and S3 ones), 2 V8 and 4 V8CT graphs. $U$ and $F$ are built directly from spanning trees and 2-forests (no momentum routing), and $F$-terms are weighted by $t^2$ (cut separating $E_2$ from $E_1,E_3$) or $t^0$ (cut separating $E_1$ from $E_3$). Regions are the lower facets of the Newton polytope of $UF$ (qhull, one coordinate dropped by homogeneity). Graphs with identical scalar graph (internal vertices unlabelled, $E_1\leftrightarrow E_3$ allowed) are computed once. Result (\script{polytope3.out}, cache \script{polytope3\_cache.json}): for T1, CT1, D2, CT2, T52 and V8 (all graphs; 1, 6, 4, 20, 4, 4 scalar classes) the lower facets are exactly the subgraph regions, and every region vector has $r_e\in\{0,-2\}$. So only hard and soft ($k^2\sim q^2$) scalings occur; there are no $k^2\sim p\cdot q$ or ultrasoft regions. \emph{Not completed:} T7 (27 classes) and V8CT (27 classes). A three-loop class has 300--1200 points and $10^5$--$1.4\times10^6$ facets in 9 dimensions, so qhull takes 2--15\,min and up to 0.7\,GB per class. The shared compute lock was queued for hours behind other jobs, and the run was stopped. Three T7 classes ($E_1E_2E_3P_aP_bQ_aQ_b$, $E_1E_2E_3P_aQ_aP_bQ_b$, $E_1E_2E_3P_aQ_aQ_bP_b$) matched in a first run whose log was overwritten, so they are not part of the saved output. The command to finish the check is \texttt{python3 -I polytope3.py T7 V8CT} (resumable). It is queued by the referee, with output in \texttt{calc/refM6/polytope3\_T7\_V8CT.out}; the referee's full box run goes to \texttt{calc/refM6/lp\_regions.out}. For T7 the region \emph{powers} do not depend on this check: the line-end identity below gives $\omega$ exactly for any hard/soft region. The polytope check adds only the absence of other scalings, which is established for T52, V8 and all two-loop topologies, but not yet for T7.
+
+\section{What follows for F9}
+\paragraph{Leading order \tagP\ (given (a1), (a2) and the Euclidean expansion theorem \tagC; for T7 the absence of non-hard/soft scalings is \tagC\ until the polytope run is finished).} $F=\sum_R F_R$ with $F_H=\sum_nH_n$ (Taylor) and $F_{\rm soft}=O(q^{2-2j\eps})$ coefficient by coefficient in $\eps$, i.e.\ $q^2\ln^kq^2$ at fixed order in $\eps$. Since no region has $\omega=0$ or $1$, $H_0$ and $H_1$ have no IR poles that soft regions would have to cancel. $H_0$ is the dimensionally regularized $q=0$ value computed in F9 (Forcer at $(k,-k,0)$; by Bose symmetry the zero-momentum leg can be taken at $E_2$), so $H_0=\mathcal K_3$.
+
+\paragraph{The $O(q)$ term \tagP, numbers \tagS} (\script{oq.py}, \script{oq.out}). $F$ is symmetric under $p_1\leftrightarrow p_3$ (Bose symmetry $1\leftrightarrow3$ together with the antisymmetry of $\veps^{\mu_1\mu_3p_1p_3}$). Through $O(q)$, $F=F_0(p^2)+c(p^2)\,p\cdot q$. The symmetry maps $p\to-p-q$, $p^2\to p^2+2p\cdot q+q^2$, $p\cdot q\to-p\cdot q-q^2$, and so it gives $c=dF_0/dp^2$ exactly in $\eps$. With $F_0=\sum_jX_j(-p^2)^{-j\eps}$ this is $c=\eps\sum_jjX_j$ at $-p^2=1$ (Minkowski). \emph{Check against M5:} at one loop this predicts the $O(\eps)$ coefficient of $p\cdot q$ to be $\frac43$ (triangle) and $-4$ (kinetic row). These are exactly the $H_1$ entries of \texttt{calc/trackM5/assemble.out}. At two loops every row is pole-free, so $c=0$ at $\eps^0$ row by row, as M5 found. \emph{Three loops:} $c$ at $\eps^0$ is $\sum_jjX_j^{(-1)}$:
+\begin{center}\small\begin{tabular}{lcccc}\toprule
+ & $X_3$ & $X_2$ & $X_1$ & total\\\midrule
+$\Tr\Y^7$ & $-\frac12\xi(\xi+3)$ & $\frac23\xi(\xi+3)$ & $-\frac16\xi(\xi+3)$ & $0$\\
+$\Tr\Y^5\Tr\Y^2$ & $-\frac1{60}(3\xi^2+4\xi+153)$ & $\frac1{45}(3\xi^2+4\xi+153)$ & $-\frac1{180}(3\xi^2+4\xi+153)$ & $0$\\\bottomrule
+\end{tabular}\end{center}
+Unlike at two loops, the individual three-loop rows have an $O(q)$, $p\cdot q$-dependent and hence non-local term. The total has none, by the same pole relations $X_2^{(-1)}=-2X_1^{(-1)}$, $X_3^{(-1)}=X_1^{(-1)}$ that make the $q=0$ total free of $\ln k^2$. This is not independent evidence. $\sum_jjX_j^{(-1)}$ is minus the coefficient of $\ln(-p^2)$ in $F_0$ at $\eps^0$, so $c_{\rm tot}=0$ is F9's statement $L=0$ restated. The new content is the formula $c=dF_0/dp^2$ (checked at one loop on M5): through $O(q)$ the three-loop $F$ is fixed by its $q=0$ value, and it is constant exactly when that value is log-free.
+
+\paragraph{Conclusion for F9.} $\lim_{q\to0}F=\mathcal K_3=0$ for both structures, identically in $\xi$, with no $O(q)$ term \tagP\ (inputs \tagS). The renormalized three-loop breaking is local (quantum action principle; the one- and two-loop breakings are restored by the Papers~I/II counterterms used in F9) \tagC. A local breaking of $q_\nu\Gamma_{AAA}$ is a constant times $\veps^{\mu_1\mu_3p_1p_3}$ (no $AAA$ counterterm exists), so $\mathcal A_3=\mathcal K_3=0$. \emph{Not done at three loops:} the $O(q^2)$ constancy (hard $H_2$ cancelled by S1, S2, S3), which at two loops was the non-trivial check of the region structure and of locality.
+
+\section{What follows for F8}
+\paragraph{The $\omega=1$ region has vanishing leading coefficient \tagP\ (referee's argument; checked).} By \S3 the only $\omega=1$ region has the closed loop, $G_p$, $G_A$, $G_B$ soft and the open-line propagator hard. This gives $q^{1-6\eps}$ in V8 and $q^{1-4\eps}$ in the 8 F8 counterterm graphs; no two-loop-blob counterterm graph belongs to F8. At leading order the hard factor $\bar\gamma^\alpha S(p)\bar\gamma^\beta$ does not depend on the soft momenta, and the soft factor is
+\[
+I^{\alpha\mu\beta}(q)=\int_k D^{\alpha\alpha'}(k)\,D^{\beta\beta'}(-k-q)\,\Gamma_{\alpha'\mu\beta'}(k,q,-k-q),
+\]
+with $\Gamma$ the full photon-amputated blob (all orderings, or all counterterm insertions). $I$ is $\gamma_5$-odd and depends on $q$ alone, so it is $c\,\bar\veps^{\alpha\mu\beta\sigma}q_\sigma$. No other pseudotensor exists: a $\hat g$ or $q^\alpha$ factor leaves $\bar\veps$ with too few indices. Bose symmetry gives $\Gamma^{a\mu b}(k_1,q,k_3)=\Gamma^{b\mu a}(k_3,q,k_1)$ and $D$ is even, so $k\to-k-q$ gives $I^{\alpha\mu\beta}=I^{\beta\mu\alpha}$. Hence $c=0$ exactly in $\eps$. The first non-zero term needs the $O(k)$ Taylor term of the hard line, so these regions start at $q^{2-6\eps}$ and $q^{2-4\eps}$. I checked each step: the hard factor's index order is irrelevant because $I$ itself vanishes; gauge parts $kk/k^4$ are inside $D$; the external momenta and indices are four-dimensional. I agree with the argument. Validity: BMHV (cyclic trace), the fixed reading point at the external-photon vertex $E_2$, Larin's factor at $E_2$, and every Bose-averaged row (including the Kreimer row, provided its graph-dependent rule is invariant under the $A\leftrightarrow B$ relabelling). For single-leg readings at $A$ or $B$, or any rule that distinguishes the leg attached at $E_1$ from the one at $E_3$, the coefficient is not shown to vanish \tagC. (The earlier remark that this soft term is the two-loop $AAA$ breaking is superseded: it vanishes by symmetry, independently of F2.)
+
+\paragraph{Consequence \tagP\ given (a1), (a2).} For BMHV and the symmetric rows, $\Gamma^\mu(p+q,p)=\Gamma^\mu(p,p,0)+H_1^\mu+O(q^{2-\dots})$, analytic through $O(q)$. $\Sigma$ has no small scale, so it is analytic. The Ward-identity violation is
+\[
+W(p,q)=q_\mu\Gamma^\mu(p+q,p)-\Y[\Sigma(p+q)-\Sigma(p)]=q_\mu\big[\Gamma^\mu(p,p,0)-\Y\,\partial^\mu\Sigma(p)\big]+O(q^2,\;q^{3-6\eps},\;q^{3-4\eps}) .
+\]
+For any row, including the leg-asymmetric ones, only $\omega>0$ is needed, and the remainder is $O(q^2,q^{2-6\eps},q^{2-4\eps})$. So a non-zero $q=0$ violation, F8's $x\neq0$, is the leading violation at small $q\neq0$. For the symmetric rows F8's ``analyticity'' wording should read ``follows from the region expansion (leading order)''. It is not an assumption, and it is not wrong.
+
+\section{Status}
+\begin{center}\small\begin{tabular}{p{0.6\textwidth}p{0.33\textwidth}}\toprule
+statement & status\\\midrule
+regions of all $O(a^3)$ $AAA$ graph classes at $q\to0$: H and soft $q^{\omega-2L_s\eps}$ with $\omega\ge2$; $q^2$-order types S1, S2, S3 & \tagS\ (subgraphs, all graphs); polytope: T1, CT1, D2, CT2, T52, V8 complete; T7, V8CT not run to completion; independent referee polytope identical on 7 T7, 2 V8, 4 V8CT graphs. (The assertion of $\omega=\frac32f_*+g_*-1$ in \script{regions3.py} is an internal check only.)\\
+only hard and soft ($k^2\sim q^2$) scalings & \tagS\ (polytope; referee box scan admits $r=-1,-4$, none found)\\
+$\lim_{q\to0}F=\mathcal K_3$ (leading order) & \tagP\ given the above and the Euclidean expansion theorem \tagC\\
+$O(q)$ term $c=dF_0/dp^2=\eps\sum_jjX_j$; non-zero per row; $0$ in the total, equivalent to F9's $L=0$ & \tagP; numbers from F9 \tagS; formula checked on M5 one-loop rows\\
+$\mathcal A_3=\mathcal K_3=0$ (F9 zeros are zeros of the breaking) & \tagP\ $+$ locality of the renormalized breaking (QAP) \tagC\\
+$O(q^2)$ constancy at three loops (analogue of M5) & not computed (cost estimate above)\\
+F8 vertex: soft regions from $q^{1-6\eps}$ (V8) and $q^{1-4\eps}$ (8 c.t.\ graphs); leading coefficient $=0$ by Bose symmetry for BMHV and leg-symmetric rows, so analytic through $O(q)$; $W=q\cdot(\text{zero-momentum violation})+O(q^{2-\dots})$ for all rows & \tagS\ regions; \tagP\ vanishing (referee, checked) and consequence; leg-asymmetric readings \tagC\\\bottomrule
+\end{tabular}\end{center}
+\paragraph{Weak points.} (1) The expansion-by-regions theorem for Euclidean small-momentum limits is used for BMHV numerators (polynomials in the bar and hat components of the loop momenta). This is the same assumption as at two loops, where the explicit $O(q^2)$ check supported it. (2) Region completeness rests on two methods that share only the graph lists (\script{graphs.py}). The polytope code uses the scalar graph only (numerators can only raise powers). For T7 and V8CT my polytope run is not finished. The T7 subgraph criteria were independently confirmed by the referee's polytope on 7 orderings, including non-planar and S3 ones, with no $r$ outside $\{0,-2\}$ in a box admitting $-1$ and $-4$. The remaining orderings rest on the subgraph criteria, which both polytope codes confirmed wherever they were run. (3) The $O(q)$ argument uses that $F$ is a function of $p_1^2,p_3^2,q^2$ only. That requires the single-pseudotensor decomposition of M5 (four-dimensional external momenta and indices); the hard region's linear term is a function of $p^2$ times $p\cdot q$. (4) Powers are upper bounds: a region's leading coefficient may vanish (e.g.\ by the vector Ward identity at $E_2$ in the four-dimensional part), which only strengthens the statements.
+\end{document}

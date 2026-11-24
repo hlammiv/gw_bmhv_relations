@@ -1,0 +1,46 @@
+ n=1, khat=[0.276], u=0.578, v=0.215
+   W_EE even / closed form: +1.000000000000 vs +1.000000000000  OK
+   W_cc even / closed form: +1.000000000000 vs +1.000000000000  OK
+   W_EE odd (Str) / exp[...] (F7): +1.000000000000 vs +1.000000000000  OK
+   |W_cc odd| / [n|v-u|/(1-uv) W_EE odd] (F7, modulus): +1.000000000000 vs +1.000000000000  OK
+ n=1, khat=[-1.043], u=0.290, v=0.340
+   W_EE even / closed form: +1.000000000000 vs +1.000000000000  OK
+   W_cc even / closed form: +1.000000000000 vs +1.000000000000  OK
+   W_EE odd (Str) / exp[...] (F7): +1.000000000000 vs +1.000000000000  OK
+   |W_cc odd| / [n|v-u|/(1-uv) W_EE odd] (F7, modulus): +1.000000000000 vs +1.000000000000  OK
+ n=1, khat=[-0.43], u=0.334, v=0.397
+   W_EE even / closed form: +1.000000000000 vs +1.000000000000  OK
+   W_cc even / closed form: +1.000000000000 vs +1.000000000000  OK
+   W_EE odd (Str) / exp[...] (F7): +1.000000000000 vs +1.000000000000  OK
+   |W_cc odd| / [n|v-u|/(1-uv) W_EE odd] (F7, modulus): +1.000000000000 vs +1.000000000000  OK
+ n=2, khat=[ 0.151 -0.418], u=0.516, v=0.191
+   W_EE even / closed form: +1.000000000000 vs +1.000000000000  OK
+   W_cc even / closed form: +1.000000000000 vs +1.000000000000  OK
+   W_EE odd (Str) / exp[...] (F7): +1.000000000000 vs +1.000000000000  OK
+   |W_cc odd| / [n|v-u|/(1-uv) W_EE odd] (F7, modulus): +1.000000000000 vs +1.000000000000  OK
+ n=2, khat=[1.44  0.915], u=0.235, v=0.175
+   W_EE even / closed form: +1.000000000000 vs +1.000000000000  OK
+   W_cc even / closed form: +1.000000000000 vs +1.000000000000  OK
+   W_EE odd (Str) / exp[...] (F7): +1.000000000000 vs +1.000000000000  OK
+   |W_cc odd| / [n|v-u|/(1-uv) W_EE odd] (F7, modulus): +1.000000000000 vs +1.000000000000  OK
+ n=2, khat=[ 0.225 -0.443], u=0.403, v=0.218
+   W_EE even / closed form: +1.000000000000 vs +1.000000000000  OK
+   W_cc even / closed form: +1.000000000000 vs +1.000000000000  OK
+   W_EE odd (Str) / exp[...] (F7): +1.000000000000 vs +1.000000000000  OK
+   |W_cc odd| / [n|v-u|/(1-uv) W_EE odd] (F7, modulus): +1.000000000000 vs +1.000000000000  OK
+
+(b) T -> 0 (t_A = x T, t_B = (1-x) T): (wT)^n W_EE -> 1 and W_EE -> 0 for n < 0; odd W_EE -> 1
+   n=-0.5 T=1e-02:  (wT)^n W_EE = 0.99394121   W_EE = 9.939e-02   W_odd = 0.99395778
+   n=-0.5 T=1e-04:  (wT)^n W_EE = 0.99993939   W_EE = 9.999e-03   W_odd = 0.99993940
+   n=-0.5 T=1e-06:  (wT)^n W_EE = 0.99999939   W_EE = 1.000e-03   W_odd = 0.99999939
+   (wT)^n W_EE at T=1e-6, n=-0.5: +0.999999393937 vs +1.000000000000  OK
+   n=-0.1 T=1e-02:  (wT)^n W_EE = 0.99395446   W_EE = 6.271e-01   W_odd = 0.99395778
+   n=-0.1 T=1e-04:  (wT)^n W_EE = 0.99993940   W_EE = 3.981e-01   W_odd = 0.99993940
+   n=-0.1 T=1e-06:  (wT)^n W_EE = 0.99999939   W_EE = 2.512e-01   W_odd = 0.99999939
+   (wT)^n W_EE at T=1e-6, n=-0.1: +0.999999393940 vs +1.000000000000  OK
+   n=+0.3 T=1e-02:  (wT)^n W_EE = 0.99396771   W_EE = 3.957e+00   W_odd = 0.99395778
+   n=+0.3 T=1e-04:  (wT)^n W_EE = 0.99993940   W_EE = 1.585e+01   W_odd = 0.99993940
+   n=+0.3 T=1e-06:  (wT)^n W_EE = 0.99999939   W_EE = 6.310e+01   W_odd = 0.99999939
+   (wT)^n W_EE at T=1e-6, n=0.3: +0.999999393942 vs +1.000000000000  OK
+
+ALL OK

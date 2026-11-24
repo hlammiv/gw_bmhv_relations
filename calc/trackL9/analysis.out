@@ -1,0 +1,114 @@
+=== Track L9 (GG4) analysis: two-loop BMHV evanescent singular counterterms, S2 colours, general xi
+
+=== (0) Gram matrix of the 20 rank-3 structures (exact): sectors by number of phat
+  [PASS] structures with odd and even numbers of phat are orthogonal (hat-space parity)
+   det Gram = 729*eta**18*(eta - 1)**18*(m - 1)**6
+  [PASS] Gram matrix non-singular at generic m, eta (20 structures independent)
+
+=== (a) rho G c vertex: two kinematics (k1: rho(p) G(0) c(p); k2: rho(p) G(p) c(0))
+  k1 C2S2: Fb poles 0 | fin 0
+  k1 C2S2: Fh poles 0 | fin 0
+  [PASS] k1 C2S2 machinery: Pgh(0) = (d-4) (Phh/phat^2)(0) through ep^0
+  [PASS] k1 C2S2 machinery: (Phh/phat^2 - ch)(eta^0) = 0
+  [PASS] k1 C2S2 poles local: no L in Fb, Fh poles
+  [PASS] k1 C2S2 locality at O(eta): poles of cb, ch eta-independent; non-local dbb, dhh, dbh, dhb pole free
+  k1 CAS2: Fb poles xi*(5*xi - 9)/(96*ep) | fin -(41*xi**2 - 81*xi - 144)/1152
+  k1 CAS2: Fh poles xi*(79*xi + 17)/(1728*ep) - xi*(xi - 1)/(144*ep**2) | fin L**2*xi*(xi - 1)/144 - L*(xi - 1)*(33*xi - 4)/864 + (923*xi**2 - 2175*xi + 292)/20736
+  [PASS] k1 CAS2 machinery: Pgh(0) = (d-4) (Phh/phat^2)(0) through ep^0
+  [PASS] k1 CAS2 machinery: (Phh/phat^2 - ch)(eta^0) = 0
+  [PASS] k1 CAS2 poles local: no L in Fb, Fh poles
+  [PASS] k1 CAS2 locality at O(eta): poles of cb, ch eta-independent; non-local dbb, dhh, dbh, dhb pole free
+  k2 C2S2: Fb poles 0 | fin 0
+  k2 C2S2: Fh poles 0 | fin 0
+  [PASS] k2 C2S2 machinery: Pgh(0) = (d-4) (Phh/phat^2)(0) through ep^0
+  [PASS] k2 C2S2 machinery: (Phh/phat^2 - ch)(eta^0) = 0
+  [PASS] k2 C2S2 poles local: no L in Fb, Fh poles
+  [PASS] k2 C2S2 locality at O(eta): poles of cb, ch eta-independent; non-local dbb, dhh, dbh, dhb pole free
+  k2 CAS2: Fb poles xi*(5*xi - 9)/(96*ep) | fin L*xi**2/6 - xi*(601*xi - 81)/1152
+  k2 CAS2: Fh poles xi*(79*xi + 17)/(1728*ep) - xi*(xi - 1)/(144*ep**2) | fin L**2*xi*(xi - 1)/144 - L*xi*(xi - 1)*(20*xi + 13)/864 + xi*(1280*xi**2 - 1937*xi - 303)/20736
+  [PASS] k2 CAS2 machinery: Pgh(0) = (d-4) (Phh/phat^2)(0) through ep^0
+  [PASS] k2 CAS2 machinery: (Phh/phat^2 - ch)(eta^0) = 0
+  [PASS] k2 CAS2 poles local: no L in Fb, Fh poles
+  [PASS] k2 CAS2 locality at O(eta): poles of cb, ch eta-independent; non-local dbb, dhh, dbh, dhb pole free
+  [PASS] C2S2 rho G c poles kinematics independent (Fb, Fh)
+  [PASS] CAS2 rho G c poles kinematics independent (Fb, Fh)
+  [PASS] C2S2 rho G c identically zero (no C2S2 ghost graph)
+  [PASS] CAS2 Fb pole = Track L3 cbar G c BMHV pole xi(5xi-9)/(96ep) (independent engine)
+  [PASS] CAS2 xi=1: Fb pole = KS -1/(12ep) sum S2 -> -1/(24ep)
+  [PASS] CAS2 xi=1: Fh pole = KS +1/(9ep) sum S2 -> 1/(18ep) (rho-hat G-hat c and (dhat cbar) Ghat c)
+  RESULT rho G c, C_A S2: Fbar poles xi*(5*xi - 9)/(96*ep) ; Fhat poles xi*(79*ep*xi + 17*ep - 12*xi + 12)/(1728*ep**2)
+  finite parts (k1): Fbar -(41*xi**2 - 81*xi - 144)/1152 ; Fhat L**2*xi*(xi - 1)/144 - L*(xi - 1)*(33*xi - 4)/864 + (923*xi**2 - 2175*xi + 292)/20736
+  finite parts (k2): Fbar L*xi**2/6 - xi*(601*xi - 81)/1152 ; Fhat L**2*xi*(xi - 1)/144 - L*xi*(xi - 1)*(20*xi + 13)/864 + xi*(1280*xi**2 - 1937*xi - 303)/20736
+
+=== (b) cbar(p) G(0) c(p): identity with rho G c, and the cbar G c evanescent pole
+  [PASS] C2S2 cbarGc = p.Gamma_rho (projections, all orders kept)
+  [PASS] CAS2 cbarGc = p.Gamma_rho (projections, all orders kept)
+  [PASS] CAS2 cbarGc (dhat cbar) Ghat c pole = rho-hat pole (+ non-local dbh, pole free)
+
+=== (c) GGG at (p,-p,0), d-dim external indices, p = pbar + phat to O(eta)
+  [PASS] C2S2 machinery: P_Abh(eta^0) = m c(eta^0) (no division by ep elsewhere) through ep^0
+  [PASS] C2S2 machinery: P_B1bh(eta^0) = m c(eta^0) (no division by ep elsewhere) through ep^0
+  [PASS] C2S2 machinery: P_B2bh(eta^0) = m c(eta^0) (no division by ep elsewhere) through ep^0
+  C2S2 F_bb poles: FA (xi + 1)/(6*ep) | FB1 (xi + 1)/(6*ep) | FB2 (xi + 1)/(6*ep)
+  [PASS] C2S2 bb Bose symmetry FB1 = FB2 (poles and finite)
+  [PASS] C2S2 bb local: FA = FB1 = FB2 in the poles (single operator M_bb), no L
+  C2S2 F_bh poles: FA 0 | FB1 0 | FB2 0
+  [PASS] C2S2 bh Bose symmetry FB1 = FB2 (poles and finite)
+  [PASS] C2S2 bh local: FA = FB1 = FB2 in the poles (single operator M_bh), no L
+  [PASS] C2S2 bh identically zero (barred-index argument)
+  C2S2 F_hb poles: FA 0 | FB1 0 | FB2 0
+  [PASS] C2S2 hb Bose symmetry FB1 = FB2 (poles and finite)
+  [PASS] C2S2 hb local: FA = FB1 = FB2 in the poles (single operator M_hb), no L
+  [PASS] C2S2 hb identically zero (barred-index argument)
+  C2S2 F_hh poles: FA 0 | FB1 0 | FB2 0
+  [PASS] C2S2 hh Bose symmetry FB1 = FB2 (poles and finite)
+  [PASS] C2S2 hh local: FA = FB1 = FB2 in the poles (single operator M_hh), no L
+  [PASS] C2S2 hh identically zero (barred-index argument)
+  [PASS] C2S2 non-local V_bbh, V_bhb, V_hbb (eta^0) pole free
+  [PASS] C2S2 non-local V_bbb (eta^0) pole free
+  [PASS] C2S2 4-dim sector eta-independent at O(eta): poles of c_bb^(1) vanish, V_bbb^(1) pole free
+  [PASS] CAS2 machinery: P_Abh(eta^0) = m c(eta^0) (no division by ep elsewhere) through ep^0
+  [PASS] CAS2 machinery: P_B1bh(eta^0) = m c(eta^0) (no division by ep elsewhere) through ep^0
+  [PASS] CAS2 machinery: P_B2bh(eta^0) = m c(eta^0) (no division by ep elsewhere) through ep^0
+  CAS2 F_bb poles: FA (18*xi**2 - 87*xi + 136)/(288*ep) - (2*xi + 3)/(4*ep**2) | FB1 (18*xi**2 - 87*xi + 136)/(288*ep) - (2*xi + 3)/(4*ep**2) | FB2 (18*xi**2 - 87*xi + 136)/(288*ep) - (2*xi + 3)/(4*ep**2)
+  [PASS] CAS2 bb Bose symmetry FB1 = FB2 (poles and finite)
+  [PASS] CAS2 bb local: FA = FB1 = FB2 in the poles (single operator M_bb), no L
+  CAS2 F_bh poles: FA (3200*xi**2 - 3592*xi + 37547)/(34560*ep) - (16*xi**2 - 32*xi + 289)/(576*ep**2) | FB1 (3200*xi**2 - 3592*xi + 37547)/(34560*ep) - (16*xi**2 - 32*xi + 289)/(576*ep**2) | FB2 (3200*xi**2 - 3592*xi + 37547)/(34560*ep) - (16*xi**2 - 32*xi + 289)/(576*ep**2)
+  [PASS] CAS2 bh Bose symmetry FB1 = FB2 (poles and finite)
+  [PASS] CAS2 bh local: FA = FB1 = FB2 in the poles (single operator M_bh), no L
+  CAS2 F_hb poles: FA (2680*xi**2 - 10444*xi + 17049)/(34560*ep) - (8*xi**2 + 4*xi + 183)/(576*ep**2) | FB1 (2680*xi**2 - 10444*xi + 17049)/(34560*ep) - (8*xi**2 + 4*xi + 183)/(576*ep**2) | FB2 (2680*xi**2 - 10444*xi + 17049)/(34560*ep) - (8*xi**2 + 4*xi + 183)/(576*ep**2)
+  [PASS] CAS2 hb Bose symmetry FB1 = FB2 (poles and finite)
+  [PASS] CAS2 hb local: FA = FB1 = FB2 in the poles (single operator M_hb), no L
+  CAS2 F_hh poles: FA (186*xi**2 + 221*xi - 1448)/(1728*ep) - (6*xi**2 - 13*xi - 56)/(144*ep**2) | FB1 (186*xi**2 + 221*xi - 1448)/(1728*ep) - (6*xi**2 - 13*xi - 56)/(144*ep**2) | FB2 (186*xi**2 + 221*xi - 1448)/(1728*ep) - (6*xi**2 - 13*xi - 56)/(144*ep**2)
+  [PASS] CAS2 hh Bose symmetry FB1 = FB2 (poles and finite)
+  [PASS] CAS2 hh local: FA = FB1 = FB2 in the poles (single operator M_hh), no L
+  [PASS] CAS2 non-local V_bbh, V_bhb, V_hbb (eta^0) pole free
+  [PASS] CAS2 non-local V_bbb (eta^0) pole free
+  [PASS] CAS2 4-dim sector eta-independent at O(eta): poles of c_bb^(1) vanish, V_bbb^(1) pole free
+  [PASS] eta^0 barred projections (two loops + ct graphs, full functions incl. L, z3) = calc/trackL8 res_GGGBQ.pkl
+  [PASS] eta^0 barred projections, one loop = calc/trackL8
+  [PASS] C2S2 F_bb pole = Track L8 barred GGG pole (E21)
+  [PASS] CAS2 F_bb pole = Track L8 barred GGG pole (E21)
+  [PASS] CAS2 bh poles at xi=1 = KS 2504.06080 (4.11) / 2
+  RESULT GGG C_A S2 M_bh: poles (3200*xi**2 - 3592*xi + 37547)/(34560*ep) - (16*xi**2 - 32*xi + 289)/(576*ep**2) | finite (eta^0) L**2*(16*xi**2 - 32*xi + 289)/576 - L*(660*xi**3 + 660*xi**2 - 3452*xi + 28187)/17280 + (192000*xi**3 - 137200*xi**2 - 486272*xi + 1898547)/2073600
+  [PASS] CAS2 hb poles at xi=1 = KS 2504.06080 (4.11) / 2
+  RESULT GGG C_A S2 M_hb: poles (2680*xi**2 - 10444*xi + 17049)/(34560*ep) - (8*xi**2 + 4*xi + 183)/(576*ep**2) | finite (eta^0) L**2*(8*xi**2 + 4*xi + 183)/576 + L*(20*xi**3 + 980*xi**2 - 8016*xi - 10729)/17280 - (128800*xi**3 + 933120*xi**2*z3 + 3003960*xi**2 + 9642240*xi*z3 - 17665052*xi + 49662720*z3 + 34206457)/14515200
+  [PASS] CAS2 hh poles at xi=1 = KS 2504.06080 (4.11) / 2
+  RESULT GGG C_A S2 M_hh: poles (186*xi**2 + 221*xi - 1448)/(1728*ep) - (6*xi**2 - 13*xi - 56)/(144*ep**2) | finite (eta^0) L**2*(6*xi**2 - 13*xi - 56)/144 - L*(28*xi**3 + 136*xi**2 - 371*xi - 3936)/864 + (7520*xi**3 + 22550*xi**2 - 102227*xi - 1139528)/103680
+  one loop S2 bh: FA 0
+  one loop S2 hb: FA 0
+  one loop S2 hh: FA 0
+  [PASS] one loop S2: evanescent GGG structures pole free (BM: no evanescent one-loop cubic counterterm)
+  [PASS] one loop S2: F_bb pole = -2/(3ep) x tree... (BM singular -2/(3 ep) S2 Sbar_YM cancels +2/(3ep))
+
+=== (d) two-loop evanescent singular counterterms in KS units
+   Y = function pole per C_A S2 (two-loop graphs + one-loop ct graphs; the counterterm vertex is -Y x vertex of M).
+   KS 2504.06080 print 2Y as the coefficient of sum_R S2 (SU(2), C_A = 2); the sign dictionary is fixed by the
+   barred entries (L8/E21 GGG, L3 cbar G c), which match KS the same way.
+   GGG (dbar Gtilde-hat) Ghat Gbar: Y = (3200*ep*xi**2 - 3592*ep*xi + 37547*ep - 960*xi**2 + 1920*xi - 17340)/(34560*ep**2) ; KS-printed 2Y = (3200*ep*xi**2 - 3592*ep*xi + 37547*ep - 960*xi**2 + 1920*xi - 17340)/(17280*ep**2)
+   GGG (dhat Gtilde-bar) Gbar Ghat: Y = (2680*ep*xi**2 - 10444*ep*xi + 17049*ep - 480*xi**2 - 240*xi - 10980)/(34560*ep**2) ; KS-printed 2Y = (2680*ep*xi**2 - 10444*ep*xi + 17049*ep - 480*xi**2 - 240*xi - 10980)/(17280*ep**2)
+   GGG (dhat Gtilde-hat) Ghat Ghat: Y = (186*ep*xi**2 + 221*ep*xi - 1448*ep - 72*xi**2 + 156*xi + 672)/(1728*ep**2) ; KS-printed 2Y = (186*ep*xi**2 + 221*ep*xi - 1448*ep - 72*xi**2 + 156*xi + 672)/(864*ep**2)
+   rho-hat G-hat c = (dhat cbar) Ghat c: Y = xi*(79*ep*xi + 17*ep - 12*xi + 12)/(1728*ep**2) ; 2Y = xi*(79*ep*xi + 17*ep - 12*xi + 12)/(864*ep**2)
+   rho-bar G-bar c = (dbar cbar) Gbar c: Y = xi*(5*xi - 9)/(96*ep) ; 2Y = xi*(5*xi - 9)/(48*ep)
+
+67 checks, 67 pass, 0 FAIL

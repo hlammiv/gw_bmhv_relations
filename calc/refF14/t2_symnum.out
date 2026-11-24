@@ -1,0 +1,4 @@
+RESULT t2 z-polynomial vs plain numeric worst 9.9e-14
+T=e^-18 S=(0, 1): max|TF_sym| T^1 = 4.00e-09, |sym - num| T^.. = 6.76e-09
+T=e^-18 S=(0, 2): max|TF_sym| T^1 = 4.11e-09, |sym - num| T^.. = 8.33e-09
+T=e^-18 S=(0, 1, 2, 3): max|TF_sym| T^2 = 2.51e-09, |sym - num| T^.. = 2.24e+00

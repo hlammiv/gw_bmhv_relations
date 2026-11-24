@@ -1,0 +1,4 @@
+tree-photon weights through the dressed.py wrapper (u=0):
+  F : -12*e*zeta(3) + 31*e/2 + 8/3   [twoloop.out: 8/3 + e(31/2 - 12 zeta3)]
+  G : 143*e/36 + 2/3   [twoloop.out: 2/3 + 143 e/36]
+time 59s

@@ -1,0 +1,5 @@
+Clifford check: {True}
+right-handed loop (P_R after each vertex): {x,y} = {-7/2 - eps^(-1) + 2*Lp, -4/3}
+left-handed loop  (P_L after each vertex): {x,y} = {7/2 + eps^(-1) - 2*Lp, 4/3}
+gamma5-even part (R+L)/2 = {0, 0}  (Furry: must vanish);   gamma5-odd part (R-L)/2 = {-7/2 - eps^(-1) + 2*Lp, -4/3}
+paper 2109.11042, two-loop vertex divergence: -(i e^5/(256 pi^4)) (Y^2)^{ij} Tr(Y^3)/eps gammabar^mu P_R, i.e. x_div = -1/eps

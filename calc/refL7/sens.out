@@ -1,0 +1,4 @@
+psibar psi C2S2 O(eta) poles (1/ep, 1/ep^2) without evanescent ct: (-(7*xi**2 + 6*xi + 7)/180, 0)
+Rbar c(p)psi(0) CAS2 O(eta) poles without evanescent ct: (-(2*xi + 1)/216, 0)
+ghost CAS2 O(eta) coefficient poles without evanescent ct (1/ep, 1/ep^2): (-(77*xi**2 + 48*xi + 691)/1728, -(xi**2 - 37)/144)
+   ... its L-dependence cannot be seen at Q^2=1; worker sens.out claims non-local

@@ -1,0 +1,28 @@
+
+
+== 1. projection (4.21) with 4-dimensional Gamma_+ ==
+  tree                       n: 1                      eps: 1
+  Xa                         n: 2*n**2 + 8             eps: 8*epsilon**2 + 8
+  Xb                         n: -2*n**2 + 4*n + 32     eps: -8*epsilon**2 - 8*epsilon + 32
+  Xc                         n: 2*n**2 + 8             eps: 8*epsilon**2 + 8
+  flip                       n: 0                      eps: 0
+  H417                       n: 0                      eps: 0
+  HHb                        n: -n**2 + 2*n            eps: -4*epsilon**2 - 4*epsilon
+  HHc                        n: n**2                   eps: 4*epsilon**2
+  H1b                        n: 0                      eps: 0
+  Xb_unprimed                n: -n**2 + 2*n + 16       eps: -4*epsilon**2 - 4*epsilon + 16
+  Xb_primed                  n: -n**2 + 2*n + 16       eps: -4*epsilon**2 - 4*epsilon + 16
+  Xb_unprimed [D-dim G+]     n: -n**2 + 2*n + 16       eps: -4*epsilon**2 - 4*epsilon + 16
+  Xb_primed [D-dim G+]       n: -3*n**2 + 6*n + 16     eps: -12*epsilon**2 - 12*epsilon + 16
+
+== 2. C_2 remainder: Q = -Xb/2 - A2*tree + 4 eps*flip + (Xa-Xc)/2  (should equal -4*[last bracket of (4.17)]) ==
+  D=6 (eps=-1.0): fit residual 4.3e-14
+      -0.1176  bb h g5 (x) bb h g5 [same order]
+      -3.8824  bb h (x) bb h
+      -0.4706  h (x) h
+      +0.4706  h g5 (x) h g5
+  D=8 (eps=-2.0): fit residual 7.1e-15
+      -0.1176  bb h g5 (x) bb h g5 [same order]
+      -3.8824  bb h (x) bb h
+      -0.4706  h (x) h
+      +0.4706  h g5 (x) h g5

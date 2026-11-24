@@ -1,0 +1,163 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref}
+\newcommand{\eps}{\epsilon}
+\newcommand{\tagP}{\textbf{[P]}}
+\newcommand{\tagS}{\textbf{[S]}}
+\newcommand{\tagC}{\textbf{[C]}}
+\sloppy
+\title{J5n: the non-abelian three-loop gauge $\beta$ function in BMHV vs NDR,\\ the $C_AS_2^2$ (and $C_2S_2^2$) colours at general $\xi$}
+\author{}\date{}
+\begin{document}\maketitle
+
+\noindent Tags: \tagP\ derived here; \tagS\ computed by \texttt{calc/trackJ5n/} (outputs \texttt{*.out}); \tagC\ argued or estimated, not checked by a computation.
+Code status: the $C_AS_2^2$ colour is TWO-CODE: this code (\texttt{calc/trackJ5n/gen.py} = \texttt{calc/trackL9/gen.py} plus line dressing) and the referee's independent recomputation (\texttt{calc/refJ5n/}: explicit fermion loops as genuine three-loop Forcer integrals, own Feynman rules, graph enumeration, colour factors, BMHV algebra and hat moments, stock Forcer, no dressing). The two agree class by class and for all 24 renormalized functions (orders 1--3 of $T$, $\tilde G$, $V$, both schemes, symbolic $\xi$), for $b_2$ and for the $z^{(3)}$ (referee report \texttt{referee\_report\_J5\_nonabelian.md}). The $C_2S_2^2$ renormalized functions are SINGLE-CODE: the referee's classes D and F agree, but class G in $C_2S_2$ (two-loop $C_2S_2$ kinetic and vertex counterterms) and the renormalization of $T[C_2S_2^2]$ were not redone; the independent check there is the abelian limit against E15 (Sec.~\ref{sec:val}).
+Model and conventions as in \texttt{trackL\_gauge\_sector.tex}: right-handed fermions in one irreducible anomaly-free representation, $a=g^2/16\pi^2$, $\mu\,da/d\mu=-2a^2(b_0+b_1a+b_2a^2)$, $L=\ln(-p^2/\mu^2)$, BM's one-loop counterterm set (2004.14398) with the $P_R$ kinetic term, $\overline{\rm MS}$.
+Weyl normalisation: $b_0=\frac{11}3C_A-\frac23S_2$, so a Dirac $T_Fn_f$ is $S_2/2$ here.
+
+\section{Results in brief}
+\begin{enumerate}
+\item \textbf{Computed: the complete $C_AS_2^2$ and $C_2S_2^2$ parts of the three-loop gauge $\beta$ function in BMHV (BM's one-loop finite set, minimal two-loop finite counterterms) and in NDR, at symbolic $\xi$ \tagS.} Three-loop gluon, ghost and ghost-vertex functions in these colours, all graphs and all counterterm graphs, both schemes. With $\mu\,da/d\mu=-2a^2(b_0+b_1a+b_2a^2)$:
+\[
+b_2^{\rm B}=\frac{7723}{2592}\,C_AS_2^2+\frac{1627}{648}\,C_2S_2^2,\qquad
+b_2^{\rm N}=\frac{79}{54}\,C_AS_2^2+\frac{11}{9}\,C_2S_2^2 ,
+\]
+both at every $\xi$. The NDR numbers are the literature values ($\frac14\times\frac{158}{27}C_AT_F^2n_f^2$ and $\frac14\times\frac{44}9C_FT_F^2n_f^2$ of the three-loop QCD $\beta$, Weyl $=$ half Dirac), obtained here from scratch. $b_0$ and the $S_2$ parts of $b_1$ come out equal in both schemes.
+\item \textbf{The difference is exactly the predicted coupling redefinition \tagS\tagP.} $b_2^{\rm B}-b_2^{\rm N}=\frac{3931}{2592}C_AS_2^2+\frac{835}{648}C_2S_2^2$, which is what the two-coupling RG formula gives from the two-loop conversion constant $z_g^{(2)}(\xi)$ alone (Sec.~\ref{sec:pred}). The $\xi$-dependence of $z_g^{(2)}[C_AS_2]=-\frac{431\xi+3269}{3456}$ drops out of $b_2$, exactly as in the abelian case: in these colours the non-abelian BMHV $\beta$ differs from NDR's only by an ordinary, $\xi$-independent three-loop scheme constant.
+\item \textbf{Stronger than the $\beta$ value: every logarithm is predicted \tagS.} BMHV $=$ NDR followed by a finite conversion ($a_{\rm N}=ae^{2z_g}$, $\xi_{\rm N}=\xi e^{z_T}$, field factors) holds for all three functions through three loops in these colours. The conversion constants are fitted from the $L^0$ terms; all $L$, $L^2$, $L^3$ terms of all three BMHV functions then follow from NDR (23/23 checks). New three-loop constants, longitudinal convention:
+$z_g^{(3)}=-\frac{54989981\xi^2-483805274\xi-13377167898}{6858432000}C_AS_2^2+\frac{56521\xi^2-743297\xi+3728476}{4374000}C_2S_2^2$; $\zeta_3$ and $\zeta_2$ cancel.
+\item \textbf{Locality at three loops \tagS.} In both schemes the non-local poles cancel in all three functions and both colours. This tests BM's one-loop set at second order, including the evanescent $\frac{S_2}{3\eps}\bar G\hat\partial^2\bar G$ and the $S_2$ cubic counterterm, and the two-loop fermion counterterms in $C_2S_2$ and $C_AS_2$ (L7 poles, E11 $K$). Three-loop locality alone fixes the two-loop $C_AS_2$ $\bar\psi G\psi$ pole (referee, treating it as unknown) and returns exactly the L7 value in both schemes; $K[C_AS_2](\xi)$ enters the $L^1$ term of $T^{(3)}$ and $b_2$ ($\delta b_2=-\frac43K$) and is tested by the $\xi$-independence of $b_2^{\rm B}$ and the log test (Sec.~\ref{sec:classes}). The BMHV ghost vertex poles vanish in Landau gauge; the NDR ghost vertex has no $S_2^2$ pole at all.
+\item \textbf{Not computed: the $\xi(\xi+3)$ term.} It lives only in $C_A^2S_2$ and $C_2C_AS_2$ (Sec.~\ref{sec:pred}). Those colours need genuine three-loop topologies with one fermion loop and gauge self-interactions, plus every two-loop $C_AS_2$ gauge-sector counterterm, and a new generator. The pipeline here does not cover them; the cost estimate is in Sec.~\ref{sec:cost}.
+\end{enumerate}
+
+\section{What is predicted, and in which colours \tagP}\label{sec:pred}
+The RG bookkeeping of \texttt{trackJ5\_beta3.tex} (E15) gives, for $a_{\rm N}=ae^{2z_g}$ with $z_g=c_1a+c_2(\xi)a^2$,
+\[
+b_2^{\rm B}-b_2^{\rm N}=2b_1c_1+2b_0c_1^2-2b_0c_2(\xi)-2\gamma^{(1)}_G\,\xi\,\partial_\xi c_2 ,
+\qquad \gamma_G^{(1)}=\big(-\tfrac{13}6+\tfrac\xi2\big)C_A+\tfrac23S_2 .
+\]
+Normalisation: here $\gamma_G=\frac12\mu\,d\ln Z_3/d\mu$, which is half of the $\gamma_T=\mu\,d\ln Z_T/d\mu$ used in the RG extraction of Secs.~\ref{sec:method} and \ref{sec:res}: $\gamma_G^{(1)}=\frac12\gamma_T^{(1)}$, $\gamma_T^{(1)}=(\xi-\frac{13}3)C_A+\frac43S_2$. In terms of $\gamma_T$ the last term reads $-\gamma_T^{(1)}\xi\,\partial_\xi c_2$.
+With BM's one-loop set $c_1=z_g^{(1)}=-\frac5{12}S_2$ (E9), which is not zero, unlike the abelian Papers~I/II case.
+In the longitudinal convention for the two-loop $GG$ finite counterterm (the only non-invariant $GG$ term is $\bar G\bar\partial\bar\partial\bar G$, no transverse finite term; this is what the three-loop computation below uses),
+\[
+c_2=z_g^{(2)}=-\frac{431\xi+3269}{3456}\,C_AS_2+\frac{167\xi-245}{864}\,C_2S_2+\frac{25}{144}S_2^2
+\]
+(E12/E13; reproduced from scratch by this code, Sec.~\ref{sec:val}). Writing $c_2=A+B\xi$ the formula is $-2b_0A-C_A\xi(\xi+3)B+2b_1c_1+2b_0c_1^2$: the $S_2$ part of $b_0+\gamma_G^{(1)}$ cancels.
+Sorting by colour of $b_2$:
+\begin{itemize}
+\item $C_A^2S_2$ and $C_2C_AS_2$: carry the $\xi(\xi+3)$ term, $\xi(\xi+3)[\frac{431}{3456}C_A^2S_2-\frac{167}{864}C_2C_AS_2]$, plus constants. \emph{Not computed here} (Sec.~\ref{sec:cost}).
+\item $C_AS_2^2$: $2b_1c_1\to\frac{25}9$, $2b_0c_1^2\to\frac{275}{216}$, $-2b_0c_2\to-\frac{22}3\cdot\frac{25}{144}+\frac43(A+B\xi)$, $-2\gamma_G\xi c_2'\to-\frac43B\xi$. The $\xi$-dependence of $z_g^{(2)}[C_AS_2]$ enters and cancels exactly as in the abelian $T_2T_4$ case, and
+\[
+b_2^{\rm B}-b_2^{\rm N}\big|_{C_AS_2^2}=\frac{25}9+\frac43A[C_AS_2]=\frac{25}{9}-\frac{3269}{2592}=\frac{3931}{2592},\qquad b_2^{\rm N}\big|_{C_AS_2^2}=\frac{79}{54}\ (=\tfrac14\cdot\tfrac{158}{27}),\qquad b_2^{\rm B}\big|_{C_AS_2^2}=\frac{7723}{2592}.
+\]
+\item $C_2S_2^2$: $2b_1c_1\to\frac53$, and $-2b_0c_2-2\gamma_G\xi c_2'\to\frac43A[C_2S_2]=-\frac{245}{648}$: $b_2^{\rm B}-b_2^{\rm N}=\frac{835}{648}$, $b_2^{\rm N}=\frac{11}9$. (This is the abelian $T_2T_4$ structure, but with BM's one-loop set, which has $c_1\ne0$; the abelian E15 number $-\frac{199}{324}$ belongs to Papers~I/II's set.)
+\item $S_2^3$: no three-loop graph.
+\end{itemize}
+So the $C_AS_2^2$ colour is the non-abelian analogue of the abelian test: a $\xi$-dependent two-loop conversion constant whose $\xi$-dependence must drop out of $b_2$. It is not the $\xi(\xi+3)$ term. That term is a legitimate consequence of a $\xi$-dependent coupling redefinition (it vanishes at the fixed points $\xi=0,-3$ of the one-loop flow of $\xi$) but it lives only in $C_A^2S_2$ and $C_2C_AS_2$.
+
+\section{Method}\label{sec:method}
+\paragraph{Functions.} Three two-point-type functions at four-dimensional external momentum ($\hat p=0$), as ratios to the tree: the transverse gluon form factor $T$ (projection $(\bar g+\bar p\bar p)/3$ in BMHV, $(g+pp)/(d-1)$ in NDR), the ghost two-point function $\tilde G$, and the ghost vertex $V$ at $\bar c(p)G(0)c(p)$. $\beta$ follows from $Z_g=\tilde Z_1\tilde Z_3^{-1}Z_3^{-1/2}$ (the $\bar cGc$ + $GG$ route of E21; $GGGG$ is not needed, Sec.~\ref{sec:classes}).
+
+\paragraph{Dressing \tagP\tagS.} Every three-loop graph in the $S_2^2$ colours except one is a one- or two-loop graph with fermion-bubble insertions on gluon lines (Sec.~\ref{sec:classes}). The insertion is done analytically. In BMHV the renormalization-free right-handed bubble is
+\[
+X^{\alpha\beta}_b(q)=-iS_2\,G_r\,\frac{(2-d)\,\bar q^\alpha\bar q^\beta+\bar g^{\alpha\beta}\big(\tfrac d2\bar q^2+\hat q^2\big)}{d-1},\qquad G_r=G(1,1)(-q^2)^{-\eps}=\mathrm{ex}(q)/\eps ,
+\]
+exact in $d$ (derived from the barred trace and the one-loop tensor integrals), with Forcer's line insertion $\mathrm{ex}$. In NDR $X_b=-iS_2G_r\frac{d-2}{d-1}(q^2g-qq)$. BM's one-loop $S_2$ $GG$ counterterm is a second insertion $X_s$ (the \texttt{Gs} rule of L7/L8, including the evanescent $\frac{S_2}{3\eps}\bar G\hat\partial^2\bar G$ and the finite $\frac56$ transverse and $\frac13$ restoring terms). A dressed line is $D\,X_{t_1}D\,X_{t_2}D\cdots$ with $D$ the full $d$-dimensional gluon propagator at general $\xi$; the hat parts $\hat q^2$ of internal lines are handled by the hat-moment tables of L6--L8. The relative normalisation of $X_b$ and $X_s$ is fixed by their pole cancellation; the absolute one is tested against explicit two-loop graphs (Sec.~\ref{sec:val}).
+
+\paragraph{Configurations (\texttt{j5n.py}) \tagP.}\label{sec:classes}
+Contract every closed fermion loop to a vertex. A three-loop graph with two fermion loops ($S_2^2$) becomes a one-loop graph, so the fermion loops are either two-point insertions or sit on the single cycle. With BM's $S_2$ counterterms acting like vertices, the complete list of three-loop $S_2^2$ contributions to $T$, $\tilde G$, $V$ is:
+\begin{itemize}
+\item[A] one-loop pure-gauge graphs with two insertions $X_b$ or $X_s$ on gluon lines (all ordered assignments; chains on one line included);
+\item[B] one-loop pure-gauge graphs with one three-gluon vertex replaced by BM's $S_2$ cubic counterterm (\texttt{3s}), plus one insertion;
+\item[C] one-loop graphs with both three-gluon vertices replaced by \texttt{3s};
+\item[D] two-loop ``skeleton'' graphs with one fermion loop that is not a two-point insertion, with one insertion;
+\item[E] skeleton graphs with the three-gluon vertex replaced by \texttt{3s};
+\item[F] the gluon two-point graph with two fermion triangles joined by two gluons, the only genuine three-loop topology (\texttt{ftri.py}, explicit three-loop Forcer integrals with a three-momentum hat-moment table);
+\item[G] the one-loop fermion bubble with one two-loop fermion counterterm: kinetic $C_2S_2$ singular (minus the L7 pole) and finite $-K$ (E11, KS/L convention), $C_AS_2$ finite $-K[C_AS_2]=-\frac{519\xi^2+712\xi-16231}{86400}$; vertex singular $C_2S_2$, $C_AS_2$ (minus the L7 poles $\frac{24\xi^2-3\xi-1}{180\eps}$, $\frac1{4\eps^2}+\frac{33\xi^2-241\xi-1072}{1440\eps}$), no finite vertex term. NDR: minus the L7 NDR poles. These inputs are tested, not only used: treating the two-loop $C_AS_2$ vertex counterterm as unknown, three-loop locality of $T[C_AS_2^2]$ fixes it to $-\frac1{4\eps^2}-\frac{33\xi^2-241\xi-1072}{1440\eps}$ (BMHV) and $-\frac1{4\eps^2}+\frac5{24\eps}$ (NDR), exactly minus the L7 poles (referee code \texttt{calc/refJ5n}, \tagS); the L7 BMHV $C_AS_2$ vertex pole ($\eta^0$, $\gamma^\mu$ part), single-code per E20, is thereby reproduced independently. The finite $K$ enters as $K$ times a one-loop bubble, i.e.\ $\propto K(\frac1\eps-L+\dots)$: it shifts the $L^1$ term of $T^{(3)}$ and $b_2^{\rm B}$ by $\delta b_2=-\frac43K$. With $K[C_AS_2]\to0$, $b_2^{\rm B}[C_AS_2^2]=\frac{519\xi^2+712\xi+176844}{64800}$ is $\xi$-dependent and the conversion log test fails (residual $L\frac{-519\xi^2-712\xi+16231}{64800}$ in $T^{(3)}$; \texttt{calc/refJ5n/rg\_own\_K0.out}), so E11's $K[C_AS_2](\xi)$ is tested at all $\xi$.
+\end{itemize}
+Four-gluon vertices and the quartic counterterms (\texttt{4s}, \texttt{4t}) only occur in scaleless graphs here; the two-loop $C_AS_2$ gauge-sector counterterms ($GG$, $GGG$, ghost, evanescent ones) enter the three-loop two-point functions only in $C_A^2S_2$, never in $S_2^2$; the one-loop fermion counterterms carry $C_2$ or $C_A$ and so cannot give $S_2^2$; the $\gamma_5$-odd half of every fermion loop is dropped (each triangle then gives its $f^{abc}$ part; the $d^{abc}$ part is absent for an anomaly-free representation, and a single $\epsilon$ tensor cannot survive in a two-point function).
+Graph counts (configurations): $T$: A 12, B 8, C 1, D 14, E 2, F 4 orientation pairs (weight $\frac12$), G 4; $\tilde G$: A 4; $V$: A 16, B 4, D 8.
+The two-loop finite counterterms at tree level: none affect $T$, $\tilde G$, $V$ in the longitudinal convention with $n_{\bar cc}=n_\rho=0$; the one-loop finite $GG$ term adds $\frac56-\frac13=\frac12S_2$ to $T^{(1)}$.
+
+\paragraph{Renormalized functions and RG \tagP.} The bare sum of all graphs and counterterm graphs at a given order has local poles only (tested); removing them is the three-loop $\overline{\rm MS}$ counterterm, and ${\rm LIM}_{d\to4}$ gives the renormalized function. Two independent analyses:
+\begin{enumerate}
+\item \emph{Conversion test.} $T_{\rm B}=e^{z_T}T_{\rm N}(ae^{2z_g},\xi e^{z_T})$, $\tilde G_{\rm B}=e^{z_c}\tilde G_{\rm N}(\dots)$, $V_{\rm B}=e^{z_c+z_T/2+z_g}V_{\rm N}(\dots)$. The constants $z$ are fitted from the $L^0$ terms order by order (three per colour); every $L$-dependent term is then predicted.
+\item \emph{Direct RG extraction}, separately in each scheme: $[-2\partial_L+\beta_a\partial_a+\beta_\xi\partial_\xi-\gamma_X]R_X=0$ with $\beta_\xi=-\xi\gamma_T$ (longitudinal part tree level) and $\beta_a/2a=\gamma_{\tilde G}+\frac12\gamma_T-\gamma_V$. The $L^0$ terms give the $\gamma$'s, the higher logs are consistency checks, and $b_2$ follows. Nothing is assumed about the BMHV RG functions beyond this form.
+\end{enumerate}
+
+\section{Validation}\label{sec:val}
+\begin{enumerate}
+\item \emph{Dressing vs explicit two-loop graphs} (\texttt{check\_dress.py}, \texttt{check\_dress.out}, 10/10). The dressed one-loop graphs ($X_b$ and $X_s$ separately) equal the explicit two-loop fermion-bubble graphs and the \texttt{Gs} counterterm graphs of \texttt{calc/trackL8} ($GG$, both schemes), \texttt{calc/trackL7} (ghost, both schemes) and \texttt{calc/trackL9} ($\bar cGc$, BMHV), as full functions (poles, $L$, $\zeta_3$, symbolic $\xi$) through $\eps^0$. This fixes the absolute normalisation of $X_b$ and the Forcer insertion.
+\item \emph{Compact vs chain form of the dressed line.} The production code multiplies out $DX_tD\cdots$ analytically into five tensor structures ($g$, $\bar g$, $kk$, $k\bar k$, $\bar kk$, $\bar k\bar k$) before FORM; without this the BMHV class-A expressions blow up to $\sim10^7$ terms. The compact form reproduces the explicit chain (option \texttt{J5N\_CHAIN=1}) exactly for all NDR class-A configurations (\texttt{validate\_compact.out}) and for the BMHV class-D configurations 10--13 (lenore rerun with the chain, item 7); the compact two-loop dressings pass item 1.
+\item \emph{Forcer patch.} A one-loop topology with an insertion on each line leaves a lone \texttt{GschemeConstants(1,1)}, which Forcer's MS-bar expansion does not reduce. \texttt{forcer\_j5n/forcer.h} adds the exact identity $GC(1,1)=\eps\,GC(1,0)GC(2,0)\frac{1-3\eps}{1-2\eps}$ (derived from the $\Gamma$-function form of $G(a,b)$; it is Forcer's own $GC(0,0)GC(1,1)$ rule with $GC(0,0)=1/\eps$). Nothing else in Forcer is changed.
+\item \emph{Two loops, from scratch in this code} (\texttt{conversion.out}). One-loop conversion $z_T=\frac56S_2$, $z_g=-\frac5{12}S_2$ (E9); two-loop $z_T[C_AS_2]=\frac{747+337\xi-30\xi^2}{864}=\Delta_T$ (E10/E12), $z_T[C_2S_2]=\frac{245-167\xi}{432}$, and $z_g^{(2)}$ equal to the E12/E13 longitudinal values in both colours; $S_2^2$ entries $-\frac{25}{72}$, $\frac{25}{144}$ (the exponential-form artefacts of E12). NDR two-loop poles and constants of $T$ reproduce E4/E8 ($C_2S_2$: $\frac1\eps$, $\frac{55}6-8\zeta_3$).
+\item \emph{Abelian limit against E15} (\texttt{abelian\_check.py}, \texttt{abelian\_check.out}). With Papers~I/II's one-loop gauge finite term (no transverse $\frac56$) and Paper~II's kinetic finite counterterm, the $C_2S_2^2$ part of the three-loop BMHV $T$ must be the abelian $T_2T_4$ photon of E15, which is two-code (\texttt{calc/trackJ5}, \texttt{calc/refJ5}). It is: the classes D($X_b$), D($X_s$) and G reproduce the referee's $X_3$, $X_2$, $X_1$ poles exactly at symbolic $\xi$; the sum has no non-local poles, the local poles $-\frac{(\xi+9)(3\xi-23)}{1620\eps^2}+\frac{6317\xi^2-2014\xi-14653}{291600\eps}$ and the logs $\frac{22}3-\frac{16}3\zeta_3$, $-\frac23$, $0$ of E15; the two-loop constant equals E5's $\frac{55}6-8\zeta_3+\frac{199-61\xi}{216}$ once Paper~II's form $\frac12\bar A\bar\partial^2\bar A$ of the two-loop restoring counterterm is used (it shifts the transverse coefficient by $N_{\rm fin}[C_2S_2]=\frac{17+5\xi}{48}$); and the RG gives $b_2^{\rm B}[T_2T_4]=\frac{197}{324}$ (8/8 checks). This is the main independent check of the three-loop machinery (dressing, $\mathrm{ex}$ insertions at two-loop topologies, two-loop counterterm insertions, renormalization, RG).
+\item \emph{Reruns.} The BMHV classes A, D and F were also run on lenore (same code, different machine and FORM build; class D configurations 10--13 there with the explicit chain, not the compact line); all 40 configurations agree exactly with the local results.
+\item \emph{RG consistency.} In the direct RG extraction all higher-log coefficients are consistent at every order in both schemes (42 checks per scheme); the extracted $\gamma$'s and $\beta$ are the unique solution.
+\item \emph{Fermion-loop colour.} In the two-triangle graph the $C_2S_2^2$ parts of the four orientation pairs cancel in the sum, as Furry's theorem requires for the even part (the abelian analogue is $(\mathrm{Tr}\,\mathcal Y^3)^2=0$).
+\end{enumerate}
+
+\section{Results}\label{sec:res}
+\paragraph{Renormalized three-loop functions \tagS\ (\texttt{analysis.out}).} Units $a^3\times$colour, ratios to the tree.
+\begin{center}\small\begin{tabular}{llll}\toprule
+ & colour & local poles & logs $L^3,\ L^2,\ L^1$\\\midrule
+$T$ BMHV & $C_AS_2^2$ & $-\frac1{9\eps^3}-\frac{18\xi^3+331\xi^2-833\xi-9203}{9720\eps^2}+\frac{40698\xi^3-11119\xi^2+248527\xi-7996068}{4082400\eps}$ & $\frac19,\ -\frac{4\xi^2+75}{36},\ \frac{1740\xi^2-243\xi+6912\zeta_3+31391}{2592}$\\
+$T$ NDR & $C_AS_2^2$ & $-\frac1{9\eps^3}+\frac{25}{54\eps^2}-\frac{19}{27\eps}$ & $\frac19,\ -\frac{\xi^2+15}9,\ \frac{40\xi^2+288\zeta_3+859}{108}$\\
+$T$ BMHV & $C_2S_2^2$ & $-\frac{(\xi+9)(3\xi-23)}{1620\eps^2}+\frac{6317\xi^2-2014\xi-176653}{291600\eps}$ & $0,\ -\frac23,\ 9-\frac{16}3\zeta_3$\\
+$T$ NDR & $C_2S_2^2$ & $\frac2{9\eps^2}-\frac{11}{27\eps}$ & $0,\ -\frac23,\ \frac{22}3-\frac{16}3\zeta_3$\\
+$\tilde G$ BMHV & $C_AS_2^2$ & $-\frac1{9\eps^3}-\frac{2\xi^3+\xi^2-\xi-2132}{6480\eps^2}+\frac{2546\xi^3-137\xi^2-3\xi-74556}{388800\eps}$ & $\frac19,\ -\frac{41}{36},\ \frac{2005}{432}$\\
+$\tilde G$ NDR & $C_AS_2^2$ & $-\frac1{9\eps^3}+\frac5{54\eps^2}+\frac{35}{324\eps}$ & $\frac19,\ -\frac{13}{18},\ \frac{125}{54}$\\
+$V$ BMHV & $C_AS_2^2$ & $-\frac{\xi(16\xi^2+25\xi+479)}{12960\eps^2}+\frac{\xi(8968\xi^2-9335\xi+50592)}{777600\eps}$ & $0,\ \frac13,\ -\frac{22}9$\\
+$V$ NDR & $C_AS_2^2$ & $0$ & $0,\ \frac13,\ -\frac{29}{18}$\\\bottomrule
+\end{tabular}\end{center}
+$\tilde G$ and $V$ have no $C_2S_2^2$ part. The BMHV poles depend on $\xi$ up to $\xi^3$; this is what makes the log test non-trivial. The NDR $T[C_2S_2^2]$ poles and logs are the abelian E15 NDR column. The BMHV $T[C_2S_2^2]$ single pole differs from E15's $\frac{6317\xi^2-2014\xi-14653}{291600\eps}$ (reproduced in the abelian check with Papers~I/II's inputs) by $-\frac5{9\eps}$, because the inputs differ: BM's transverse one-loop finite term $\frac56S_2$ in the $X_s$ insertions of class D gives $-\frac{10}{9\eps}$, and the KS/L kinetic finite counterterm ($-K$, which differs from Paper~II's by the $\xi$-independent $\frac5{12}$) in class G gives $+\frac5{9\eps}$ (bare class sums, \texttt{res3\_GGB\_D}, \texttt{res3\_GGB\_G} vs their \texttt{\_sw} versions). The $L^1$ terms ($9$ vs $\frac{22}3$, both $-\frac{16}3\zeta_3$) differ by $\frac{20}9-\frac59=\frac53$ for the same reason. The NDR $V$ has no $S_2^2$ pole at any $\xi$, and the BMHV one vanishes at $\xi=0$ (Taylor). The finite constants are in \texttt{analysis.out}.
+
+\paragraph{RG functions \tagS.} Direct extraction, separately in each scheme ($\gamma_X=\mu\,d\ln Z_X/d\mu$, $S_2^2$ three-loop parts):
+\[
+\begin{aligned}
+&\text{BMHV: } \gamma_T^{(3)}=-\tfrac{6508C_2+(6653-243\xi)C_A}{1296}S_2^2,\quad \gamma_{\tilde G}^{(3)}=-\tfrac{535}{1296}C_AS_2^2,\quad \gamma_V^{(3)}=\tfrac{3\xi}{32}C_AS_2^2;\\
+&\text{NDR: } \gamma_T^{(3)}=-\tfrac29(11C_2+19C_A)S_2^2,\quad \gamma_{\tilde G}^{(3)}=\tfrac{35}{54}C_AS_2^2,\quad \gamma_V^{(3)}=0 .
+\end{aligned}
+\]
+The BMHV $\gamma$'s are $\xi$-dependent and differ from NDR's; the combination $\beta_a/2a=\gamma_{\tilde G}+\frac12\gamma_T-\gamma_V$ is $\xi$-independent and gives the $b_2$ of Sec.~1. Two-loop: $\gamma_T^{(2)}$ BMHV $\frac{8C_2+5C_A}2S_2$ vs NDR $(4C_2+5C_A)S_2$, and $\gamma_{\tilde G}^{(2)}$ BMHV $\frac{25}{12}C_AS_2$ vs NDR $\frac56C_AS_2$. E10's $\gamma_G$ ($\frac54$ vs $\frac52$) and $\gamma_c$ ($\frac{25}{24}$ vs $\frac5{12}$) are half of these ($\gamma_G=\frac12\mu\,d\ln Z_3/d\mu$); they agree.
+
+\paragraph{Three-loop conversion constants \tagS\ (\texttt{conversion.out}, longitudinal convention, BM's one-loop set).}
+$z_T^{(3)}[C_AS_2^2]=-\frac{1586718\xi^3-45876826\xi^2+147905251\xi+5260791765}{1714608000}$,
+$z_T^{(3)}[C_2S_2^2]=-\frac{56521\xi^2-743297\xi+3728476}{2187000}$,
+$z_c^{(3)}[C_AS_2^2]=-\frac{22298\xi^3+16219\xi^2+5361\xi+9712872}{23328000}$,
+$z_g^{(3)}$ as in Sec.~1, with $z_g^{(3)}[C_2S_2^2]=-\frac12z_T^{(3)}[C_2S_2^2]$ (the abelian Ward identity, not imposed). $z_g^{(3)}[C_AS_2^2]$ is quadratic in $\xi$; it would enter $b_3$, not $b_2$. These constants depend on the convention for the three-loop finite counterterms (none added here) and are not physical.
+
+\section{The $C_A^2S_2$ and $C_2C_AS_2$ colours: cost \tagC}\label{sec:cost}
+What is missing for the $\xi(\xi+3)$ term (colours $C_A^2S_2$, $C_2C_AS_2$), and what it would cost:
+\begin{itemize}
+\item \emph{Dressing-type pieces} (cheap with this code): two-loop pure-gauge graphs dressed once by the fermion bubble (14 $GG$, 5 ghost, 28 $\bar cGc$ graphs, 41/13/88 gluon lines; minutes each); two-loop $S_2$ skeletons with the one-loop gluon, ghost or fermion self-energy inserted (one new insertion type each, covariant in $d$).
+\item \emph{Genuine three-loop topologies} with one fermion loop and gauge self-interactions (vertex corrections inside the skeletons, non-planar fermion-loop graphs with two internal gluons, fermion loops with three or four gluon attachments). These are not insertions. They need a three-loop graph generator (the brute-force Wick enumeration of \texttt{gen.py} does not scale to three loops), three-loop routing to Forcer topologies, and the three-momentum hat-moment table (exists, used in \texttt{ftri.py}). Estimate: 100--300 graphs per function, each comparable to the abelian $T_6$ graphs (about 1\,min each in \texttt{calc/refJ5}), so 10--50 CPU hours, i.e.\ within the lenore budget. The cost is development time: a new generator and its validation (several days of agent work), not compute.
+\item \emph{Counterterm insertions at $\hat p\ne0$ inside loops}: all two-loop $C_AS_2$ gauge-sector counterterms (the seven $GG$ structures of L8 incl.\ five evanescent ones, the four $GGG$ operators $M_{XY}$ of L9, of which $M_{\bar{}\hat{}}$, $M_{\hat{}\bar{}}$ are single-code, the ghost $X,Y$, the $\bar cGc$/$\rho$ barred and hatted ones, $N_{\rm fin}$, $n_3$), the one-loop pure-gauge counterterms in two-loop $S_2$ graphs, the $C_A$ part of the one-loop fermion vertex counterterm in two-loop $S_2$ graphs, and products of one-loop counterterms. Each is a new Feynman rule with split indices, and each needs its own two-loop pole input.
+\end{itemize}
+So the $C_A^2S_2$ and $C_2C_AS_2$ parts are a separate project. This note does not attempt them. The same pipeline would test whether the $\xi(\xi+3)C_A$ term is exactly the RG prediction; the colour-by-colour structure of Sec.~\ref{sec:pred} shows that, if the conversion holds (as it does here in $S_2^2$), that term is a consequence of $\partial_\xi z_g^{(2)}\ne0$ and not an extra BMHV defect.
+
+\section{Weak points}
+\begin{enumerate}
+\item \emph{Code status.} The $C_AS_2^2$ numbers ($T$, $\tilde G$, $V$ poles and functions, $b_2$, $z^{(3)}$) are reproduced by the referee's independent code \texttt{calc/refJ5n} (explicit fermion loops, stock Forcer, own hat moments); shared inputs are Forcer itself, BM's one-loop counterterm set and E11's $K[C_AS_2]$ (now tested, item 2). The $C_2S_2^2$ renormalized functions remain single-code: classes D and F are two-code, class G in $C_2S_2$ and the assembled $T[C_2S_2^2]$ are not; the independent checks there are the abelian limit against the two-code E15 computation (item 5 of Sec.~\ref{sec:val}), the NDR literature value, locality and the conversion test; the referee re-derived $b_2[C_2S_2^2]$ and the conversion from these tables (RG algebra two-code).
+\item \emph{Inputs taken from earlier work:} the two-loop BMHV and NDR fermion poles (L7: $\bar\psi\psi$ $C_2S_2$ two-code; $\bar\psi G\psi$ $C_AS_2$ single-code per E20 before this note, now reproduced by three-loop locality; only its $\eta^0$ $\gamma^\mu$ part enters here) and $K[C_2S_2]$, $K[C_AS_2]$ (E11, KS/L convention, kinetic placement). A wrong $C_AS_2$ vertex pole would show up as non-local three-loop poles in $T$; none appear, and three-loop locality alone fixes this pole to the L7 value (Sec.~\ref{sec:classes}). $K$ multiplies a one-loop bubble, $\propto K(\frac1\eps-L)$, so it enters the $L^1$ term of $T^{(3)}$ and $b_2$ ($\delta b_2=-\frac43K$): the $\xi$-independence of $b_2^{\rm B}[C_AS_2^2]$ and the log test both check $K[C_AS_2](\xi)$. (An earlier version of this note said the opposite; that was wrong.) $K[C_2S_2]$ enters $C_2S_2^2$ the same way, but there only through the single-code class G.
+\item \emph{Convention.} The values of $b_2^{\rm B}$ and the $z^{(3)}$ hold for the longitudinal convention of the two-loop $GG$ finite counterterm, BM's one-loop set, $n_{\bar cc}=n_\rho=0$. A symmetric $\lambda\bar F^2$ term shifts $b_2^{\rm B}$ by $b_0\lambda$-type constants, as in the abelian case. For example, in KS's form ($c\,\bar G\bar\Box\bar G$, transverse part $N_{\rm fin}$) the RG formula gives $b_2^{\rm B}=\frac{7723}{2592}+\frac{73}{1620}$ in $C_AS_2^2$ and $\frac{1627}{648}-\frac{17}{72}=\frac{737}{324}$ in $C_2S_2^2$ \tagP\ (derived from the formula, not recomputed; the $C_2S_2^2$ shift is the one verified in the abelian check). The statement ``$\xi$-independent and equal to the conversion prediction'' does not depend on the convention.
+\item \emph{$\gamma_5$-odd parts dropped} in every fermion loop. This is exact for an anomaly-free single representation: single $\epsilon$ tensors vanish in two-point functions, and the $d^{abc}$ parts of the triangles vanish. A model with $d_R^{abc}\ne0$ cancelled between representations is not covered.
+\item \emph{External momentum four-dimensional.} The evanescent three-loop structures (hatted external indices or $\hat p^2$) are not computed; they do not enter $\beta$.
+\item \emph{Forcer patch} and the compact dressing are new technical steps (validated, Sec.~\ref{sec:val}).
+\end{enumerate}
+
+\section{Files}
+\texttt{calc/trackJ5n/}: \texttt{gen.py} (L9 generator + dressing, \texttt{3s} substitution, counterterm override, compact dressed line), \texttt{j5n.py} (configurations, FORM driver), \texttt{ftri.py} (two-triangle graph, three-loop), \texttt{analysis.py} (renormalized functions, RG extraction, conversion test), \texttt{check\_dress.py}, \texttt{abelian\_check.py}, \texttt{validate\_compact.sh}, \texttt{run\_all.sh} (steps \texttt{runs}, \texttt{check}, \texttt{analysis}), \texttt{lenore\_submit.sh}, \texttt{forcer\_j5n/forcer.h} (patched copy), \texttt{hatmom.h}, \texttt{hatmom.py} (copies from L9; \texttt{ftri.py} imports \texttt{calc/refJ5/hatmom.py} for the three-momentum table). Outputs: \texttt{analysis.out}, \texttt{conversion.out}, \texttt{check\_dress.out}, \texttt{abelian\_check.out}, \texttt{validate\_compact.out}, \texttt{res3\_*.pkl}, \texttt{log\_*.txt}. Second code (referee): \texttt{calc/refJ5n/} (\texttt{run\_all.sh}; key outputs \texttt{assemble.out}, \texttt{rg\_own.out}, \texttt{rg\_own\_K0.out}, \texttt{compare\_classes.out}). CPU: all runs about 30\,min single core (BMHV $GG$ two-triangle graph 9\,min, classes A and D about 2.5\,min each), $<300$\,MB.
+
+\section{Proposed index changes}
+\begin{itemize}
+\item \textbf{New entry E22 (J5n). Non-abelian three-loop $\beta$, $C_AS_2^2$ and $C_2S_2^2$ colours, BMHV (BM's one-loop set, minimal two-loop finite counterterms, longitudinal $GG$ convention) vs NDR, general $\xi$.} $b_2^{\rm B}=\frac{7723}{2592}C_AS_2^2+\frac{1627}{648}C_2S_2^2$, $b_2^{\rm N}=\frac{79}{54}C_AS_2^2+\frac{11}9C_2S_2^2$ (= literature), at every $\xi$. The difference equals the RG prediction from $z_g^{(2)}(\xi)$; the $\xi$-dependence of $z_g^{(2)}[C_AS_2]$ drops out as in the abelian case. All $L$-dependence of the three-loop $T$, $\tilde G$, $V$ (both colours) is predicted by NDR plus a finite conversion; new $z^{(3)}$. Non-local poles cancel in both schemes. Abelian limit (Papers~I/II set) reproduces E15's $T_2T_4$ classes. Three-loop locality fixes the two-loop $C_AS_2$ $\bar\psi G\psi$ pole to the L7 value; $K[C_AS_2](\xi)$ is tested ($\delta b_2=-\frac43K$). Status: $C_AS_2^2$ part ESTABLISHED (two codes: calc/trackJ5n, calc/refJ5n; shared: Forcer, BM's one-loop set, E11's $K$, the latter now tested); $C_2S_2^2$ part SINGLE-CODE for the renormalized functions (classes D, F and the RG algebra two-code; abelian limit via E15). N: derivation/trackH/trackJ5\_nonabelian.tex. C: calc/trackJ5n/. R: derivation/trackH/referee\_report\_J5\_nonabelian.md (calc/refJ5n/).
+\item \textbf{J5}: replace ``the three-loop calculation itself'' by ``three-loop computed for the $S_2^2$ colours (E22: $\xi$-independent, equal to the predicted redefinition); the $\xi(\xi+3)$ term ($C_A^2S_2$, $C_2C_AS_2$) still untested; needs genuine three-loop topologies, a new generator and all two-loop $C_AS_2$ gauge-sector counterterms inside loops (estimate in the note: 10--50 CPU h, development-limited)''. GGGG: still not needed (confirmed for $S_2^2$, where it only enters scaleless graphs).
+\item \textbf{E15}: add ``non-abelian $S_2^2$ analogue: E22''. Also note that the E15 abelian $b_2$ value is tied to Papers~I/II's one-loop photon counterterm; with BM's set (transverse $\frac56$, $c_1=-\frac5{12}S_2\ne0$) the $C_2S_2^2$ value is $\frac{1627}{648}$, not $\frac{11}9-\frac{199}{324}$.
+\item \textbf{E13}: add ``the $\xi(\xi+3)$ term is confined to $C_A^2S_2$, $C_2C_AS_2$; in $C_AS_2^2$ the $\xi$-dependence of $z_g^{(2)}$ cancels (E22, computed, two-code)''.
+\item \textbf{E11}: add ``$K[C_AS_2](\xi)$ tested at three loops: the $\xi$-independence of $b_2^{\rm B}[C_AS_2^2]$ and the conversion log test require it, $\delta b_2=-\frac43K$ (E22)''.
+\item \textbf{E20}: add ``$\bar\psi G\psi$ $C_AS_2$ two-loop BMHV pole ($\eta^0$, $\gamma^\mu$ part) reproduced independently from three-loop locality (E22, calc/refJ5n)''; that part becomes two-code.
+\item \textbf{E12}: the $S_2^2$ artefacts $-\frac{25}{72}$, $\frac{25}{144}$ are needed (and sufficient) for the three-loop conversion test of E22.
+\end{itemize}
+
+\end{document}

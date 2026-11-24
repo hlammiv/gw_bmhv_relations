@@ -1,0 +1,158 @@
+T1 E1 E2 E3                                  points     7 facets       8 lower  2  subgraph regions  2  match True
+T1 E1 E3 E2                                  isomorphic (as a scalar graph) to T1 E1 E2 E3
+-- class T1: 2/2 graphs (1 scalar-graph classes computed): polytope regions = subgraph regions, all r in {0,-2}  (0s)
+CT1 E1 E2 E3 ins@S1                          points    14 facets      25 lower  2  subgraph regions  2  match True
+CT1 E1 E2 E3 ins@S2                          isomorphic (as a scalar graph) to CT1 E1 E2 E3 ins@S1
+CT1 E1 E2 E3 ins@S3                          points    14 facets      25 lower  2  subgraph regions  2  match True
+CT1 E1 E2 E3 ins@S1,S1                       points    23 facets      62 lower  2  subgraph regions  2  match True
+CT1 E1 E2 E3 ins@S1,S2                       points    26 facets     102 lower  2  subgraph regions  2  match True
+CT1 E1 E2 E3 ins@S1,S3                       points    26 facets      88 lower  2  subgraph regions  2  match True
+CT1 E1 E2 E3 ins@S2,S2                       isomorphic (as a scalar graph) to CT1 E1 E2 E3 ins@S1,S1
+CT1 E1 E2 E3 ins@S2,S3                       isomorphic (as a scalar graph) to CT1 E1 E2 E3 ins@S1,S3
+CT1 E1 E2 E3 ins@S3,S3                       points    23 facets      62 lower  2  subgraph regions  2  match True
+CT1 E1 E3 E2 ins@S1                          isomorphic (as a scalar graph) to CT1 E1 E2 E3 ins@S3
+CT1 E1 E3 E2 ins@S2                          isomorphic (as a scalar graph) to CT1 E1 E2 E3 ins@S1
+CT1 E1 E3 E2 ins@S3                          isomorphic (as a scalar graph) to CT1 E1 E2 E3 ins@S1
+CT1 E1 E3 E2 ins@S1,S1                       isomorphic (as a scalar graph) to CT1 E1 E2 E3 ins@S3,S3
+CT1 E1 E3 E2 ins@S1,S2                       isomorphic (as a scalar graph) to CT1 E1 E2 E3 ins@S1,S3
+CT1 E1 E3 E2 ins@S1,S3                       isomorphic (as a scalar graph) to CT1 E1 E2 E3 ins@S1,S3
+CT1 E1 E3 E2 ins@S2,S2                       isomorphic (as a scalar graph) to CT1 E1 E2 E3 ins@S1,S1
+CT1 E1 E3 E2 ins@S2,S3                       isomorphic (as a scalar graph) to CT1 E1 E2 E3 ins@S1,S2
+CT1 E1 E3 E2 ins@S3,S3                       isomorphic (as a scalar graph) to CT1 E1 E2 E3 ins@S1,S1
+-- class CT1: 18/18 graphs (6 scalar-graph classes computed): polytope regions = subgraph regions, all r in {0,-2}  (0s)
+D2 E1 E2 E3 Pa Pb                            points    58 facets     362 lower  2  subgraph regions  2  match True
+D2 E1 E2 Pa E3 Pb                            points    95 facets     905 lower  3  subgraph regions  3  match True
+D2 E1 E2 Pa Pb E3                            points    58 facets     294 lower  2  subgraph regions  2  match True
+D2 E1 E3 E2 Pa Pb                            isomorphic (as a scalar graph) to D2 E1 E2 Pa Pb E3
+D2 E1 E3 Pa E2 Pb                            points    95 facets     998 lower  3  subgraph regions  3  match True
+D2 E1 E3 Pa Pb E2                            isomorphic (as a scalar graph) to D2 E1 E2 Pa Pb E3
+D2 E1 Pa E2 E3 Pb                            isomorphic (as a scalar graph) to D2 E1 E2 Pa E3 Pb
+D2 E1 Pa E2 Pb E3                            isomorphic (as a scalar graph) to D2 E1 E3 Pa E2 Pb
+D2 E1 Pa E3 E2 Pb                            isomorphic (as a scalar graph) to D2 E1 E2 Pa E3 Pb
+D2 E1 Pa E3 Pb E2                            isomorphic (as a scalar graph) to D2 E1 E2 Pa E3 Pb
+D2 E1 Pa Pb E2 E3                            isomorphic (as a scalar graph) to D2 E1 E2 Pa Pb E3
+D2 E1 Pa Pb E3 E2                            isomorphic (as a scalar graph) to D2 E1 E2 E3 Pa Pb
+-- class D2: 12/12 graphs (4 scalar-graph classes computed): polytope regions = subgraph regions, all r in {0,-2}  (0s)
+CT2 E1 E2 E3 Pa Pb ins@S1                    points   105 facets    3660 lower  2  subgraph regions  2  match True
+CT2 E1 E2 E3 Pa Pb ins@S2                    isomorphic (as a scalar graph) to CT2 E1 E2 E3 Pa Pb ins@S1
+CT2 E1 E2 E3 Pa Pb ins@S3                    points    89 facets    1936 lower  2  subgraph regions  2  match True
+CT2 E1 E2 E3 Pa Pb ins@S4                    points   125 facets    3642 lower  2  subgraph regions  2  match True
+CT2 E1 E2 E3 Pa Pb ins@S5                    isomorphic (as a scalar graph) to CT2 E1 E2 E3 Pa Pb ins@S3
+CT2 E1 E2 E3 Pa Pb ins@Gp                    points   125 facets    3016 lower  2  subgraph regions  2  match True
+CT2 E1 E2 Pa E3 Pb ins@S1                    points   170 facets    9152 lower  3  subgraph regions  3  match True
+CT2 E1 E2 Pa E3 Pb ins@S2                    points   165 facets    5410 lower  3  subgraph regions  3  match True
+CT2 E1 E2 Pa E3 Pb ins@S3                    points   181 facets   13008 lower  3  subgraph regions  3  match True
+CT2 E1 E2 Pa E3 Pb ins@S4                    points   181 facets    8136 lower  3  subgraph regions  3  match True
+CT2 E1 E2 Pa E3 Pb ins@S5                    points   165 facets    5368 lower  3  subgraph regions  3  match True
+CT2 E1 E2 Pa E3 Pb ins@Gp                    points   183 facets    9656 lower  3  subgraph regions  3  match True
+CT2 E1 E2 Pa Pb E3 ins@S1                    points   105 facets    2644 lower  2  subgraph regions  2  match True
+CT2 E1 E2 Pa Pb E3 ins@S2                    points    89 facets    1440 lower  2  subgraph regions  2  match True
+CT2 E1 E2 Pa Pb E3 ins@S3                    points   125 facets    3484 lower  2  subgraph regions  2  match True
+CT2 E1 E2 Pa Pb E3 ins@S4                    points    89 facets    1594 lower  2  subgraph regions  2  match True
+CT2 E1 E2 Pa Pb E3 ins@S5                    points   105 facets    2386 lower  2  subgraph regions  2  match True
+CT2 E1 E2 Pa Pb E3 ins@Gp                    points   125 facets    3164 lower  2  subgraph regions  2  match True
+CT2 E1 E3 E2 Pa Pb ins@S1                    isomorphic (as a scalar graph) to CT2 E1 E2 Pa Pb E3 ins@S5
+CT2 E1 E3 E2 Pa Pb ins@S2                    isomorphic (as a scalar graph) to CT2 E1 E2 Pa Pb E3 ins@S1
+CT2 E1 E3 E2 Pa Pb ins@S3                    isomorphic (as a scalar graph) to CT2 E1 E2 Pa Pb E3 ins@S2
+CT2 E1 E3 E2 Pa Pb ins@S4                    isomorphic (as a scalar graph) to CT2 E1 E2 Pa Pb E3 ins@S3
+CT2 E1 E3 E2 Pa Pb ins@S5                    isomorphic (as a scalar graph) to CT2 E1 E2 Pa Pb E3 ins@S4
+CT2 E1 E3 E2 Pa Pb ins@Gp                    isomorphic (as a scalar graph) to CT2 E1 E2 Pa Pb E3 ins@Gp
+CT2 E1 E3 Pa E2 Pb ins@S1                    points   170 facets    8464 lower  3  subgraph regions  3  match True
+CT2 E1 E3 Pa E2 Pb ins@S2                    points   165 facets    8236 lower  3  subgraph regions  3  match True
+CT2 E1 E3 Pa E2 Pb ins@S3                    points   181 facets    9482 lower  3  subgraph regions  3  match True
+CT2 E1 E3 Pa E2 Pb ins@S4                    isomorphic (as a scalar graph) to CT2 E1 E3 Pa E2 Pb ins@S3
+CT2 E1 E3 Pa E2 Pb ins@S5                    isomorphic (as a scalar graph) to CT2 E1 E3 Pa E2 Pb ins@S2
+CT2 E1 E3 Pa E2 Pb ins@Gp                    points   183 facets    9698 lower  3  subgraph regions  3  match True
+CT2 E1 E3 Pa Pb E2 ins@S1                    isomorphic (as a scalar graph) to CT2 E1 E2 Pa Pb E3 ins@S5
+CT2 E1 E3 Pa Pb E2 ins@S2                    isomorphic (as a scalar graph) to CT2 E1 E2 Pa Pb E3 ins@S4
+CT2 E1 E3 Pa Pb E2 ins@S3                    isomorphic (as a scalar graph) to CT2 E1 E2 Pa Pb E3 ins@S3
+CT2 E1 E3 Pa Pb E2 ins@S4                    isomorphic (as a scalar graph) to CT2 E1 E2 Pa Pb E3 ins@S2
+CT2 E1 E3 Pa Pb E2 ins@S5                    isomorphic (as a scalar graph) to CT2 E1 E2 Pa Pb E3 ins@S1
+CT2 E1 E3 Pa Pb E2 ins@Gp                    isomorphic (as a scalar graph) to CT2 E1 E2 Pa Pb E3 ins@Gp
+CT2 E1 Pa E2 E3 Pb ins@S1                    isomorphic (as a scalar graph) to CT2 E1 E2 Pa E3 Pb ins@S3
+CT2 E1 Pa E2 E3 Pb ins@S2                    isomorphic (as a scalar graph) to CT2 E1 E2 Pa E3 Pb ins@S2
+CT2 E1 Pa E2 E3 Pb ins@S3                    isomorphic (as a scalar graph) to CT2 E1 E2 Pa E3 Pb ins@S1
+CT2 E1 Pa E2 E3 Pb ins@S4                    isomorphic (as a scalar graph) to CT2 E1 E2 Pa E3 Pb ins@S5
+CT2 E1 Pa E2 E3 Pb ins@S5                    isomorphic (as a scalar graph) to CT2 E1 E2 Pa E3 Pb ins@S4
+CT2 E1 Pa E2 E3 Pb ins@Gp                    isomorphic (as a scalar graph) to CT2 E1 E2 Pa E3 Pb ins@Gp
+CT2 E1 Pa E2 Pb E3 ins@S1                    isomorphic (as a scalar graph) to CT2 E1 E3 Pa E2 Pb ins@S2
+CT2 E1 Pa E2 Pb E3 ins@S2                    isomorphic (as a scalar graph) to CT2 E1 E3 Pa E2 Pb ins@S3
+CT2 E1 Pa E2 Pb E3 ins@S3                    isomorphic (as a scalar graph) to CT2 E1 E3 Pa E2 Pb ins@S3
+CT2 E1 Pa E2 Pb E3 ins@S4                    isomorphic (as a scalar graph) to CT2 E1 E3 Pa E2 Pb ins@S2
+CT2 E1 Pa E2 Pb E3 ins@S5                    isomorphic (as a scalar graph) to CT2 E1 E3 Pa E2 Pb ins@S1
+CT2 E1 Pa E2 Pb E3 ins@Gp                    isomorphic (as a scalar graph) to CT2 E1 E3 Pa E2 Pb ins@Gp
+CT2 E1 Pa E3 E2 Pb ins@S1                    isomorphic (as a scalar graph) to CT2 E1 E2 Pa E3 Pb ins@S4
+CT2 E1 Pa E3 E2 Pb ins@S2                    isomorphic (as a scalar graph) to CT2 E1 E2 Pa E3 Pb ins@S5
+CT2 E1 Pa E3 E2 Pb ins@S3                    isomorphic (as a scalar graph) to CT2 E1 E2 Pa E3 Pb ins@S1
+CT2 E1 Pa E3 E2 Pb ins@S4                    isomorphic (as a scalar graph) to CT2 E1 E2 Pa E3 Pb ins@S2
+CT2 E1 Pa E3 E2 Pb ins@S5                    isomorphic (as a scalar graph) to CT2 E1 E2 Pa E3 Pb ins@S3
+CT2 E1 Pa E3 E2 Pb ins@Gp                    isomorphic (as a scalar graph) to CT2 E1 E2 Pa E3 Pb ins@Gp
+CT2 E1 Pa E3 Pb E2 ins@S1                    isomorphic (as a scalar graph) to CT2 E1 E2 Pa E3 Pb ins@S5
+CT2 E1 Pa E3 Pb E2 ins@S2                    isomorphic (as a scalar graph) to CT2 E1 E2 Pa E3 Pb ins@S4
+CT2 E1 Pa E3 Pb E2 ins@S3                    isomorphic (as a scalar graph) to CT2 E1 E2 Pa E3 Pb ins@S3
+CT2 E1 Pa E3 Pb E2 ins@S4                    isomorphic (as a scalar graph) to CT2 E1 E2 Pa E3 Pb ins@S2
+CT2 E1 Pa E3 Pb E2 ins@S5                    isomorphic (as a scalar graph) to CT2 E1 E2 Pa E3 Pb ins@S1
+CT2 E1 Pa E3 Pb E2 ins@Gp                    isomorphic (as a scalar graph) to CT2 E1 E2 Pa E3 Pb ins@Gp
+CT2 E1 Pa Pb E2 E3 ins@S1                    isomorphic (as a scalar graph) to CT2 E1 E2 Pa Pb E3 ins@S4
+CT2 E1 Pa Pb E2 E3 ins@S2                    isomorphic (as a scalar graph) to CT2 E1 E2 Pa Pb E3 ins@S3
+CT2 E1 Pa Pb E2 E3 ins@S3                    isomorphic (as a scalar graph) to CT2 E1 E2 Pa Pb E3 ins@S2
+CT2 E1 Pa Pb E2 E3 ins@S4                    isomorphic (as a scalar graph) to CT2 E1 E2 Pa Pb E3 ins@S1
+CT2 E1 Pa Pb E2 E3 ins@S5                    isomorphic (as a scalar graph) to CT2 E1 E2 Pa Pb E3 ins@S5
+CT2 E1 Pa Pb E2 E3 ins@Gp                    isomorphic (as a scalar graph) to CT2 E1 E2 Pa Pb E3 ins@Gp
+CT2 E1 Pa Pb E3 E2 ins@S1                    isomorphic (as a scalar graph) to CT2 E1 E2 E3 Pa Pb ins@S3
+CT2 E1 Pa Pb E3 E2 ins@S2                    isomorphic (as a scalar graph) to CT2 E1 E2 E3 Pa Pb ins@S4
+CT2 E1 Pa Pb E3 E2 ins@S3                    isomorphic (as a scalar graph) to CT2 E1 E2 E3 Pa Pb ins@S3
+CT2 E1 Pa Pb E3 E2 ins@S4                    isomorphic (as a scalar graph) to CT2 E1 E2 E3 Pa Pb ins@S1
+CT2 E1 Pa Pb E3 E2 ins@S5                    isomorphic (as a scalar graph) to CT2 E1 E2 E3 Pa Pb ins@S1
+CT2 E1 Pa Pb E3 E2 ins@Gp                    isomorphic (as a scalar graph) to CT2 E1 E2 E3 Pa Pb ins@Gp
+-- class CT2: 72/72 graphs (20 scalar-graph classes computed): polytope regions = subgraph regions, all r in {0,-2}  (0s)
+T52 E1 E2 E3 Pa Pb                           points   532 facets  161050 lower  2  subgraph regions  2  match True
+T52 E1 E2 Pa E3 Pb                           points   751 facets  509070 lower  3  subgraph regions  3  match True
+T52 E1 E2 Pa Pb E3                           points   532 facets  109752 lower  2  subgraph regions  2  match True
+T52 E1 E3 E2 Pa Pb                           isomorphic (as a scalar graph) to T52 E1 E2 Pa Pb E3
+T52 E1 E3 Pa E2 Pb                           points   751 facets  586604 lower  3  subgraph regions  3  match True
+T52 E1 E3 Pa Pb E2                           isomorphic (as a scalar graph) to T52 E1 E2 Pa Pb E3
+T52 E1 Pa E2 E3 Pb                           isomorphic (as a scalar graph) to T52 E1 E2 Pa E3 Pb
+T52 E1 Pa E2 Pb E3                           isomorphic (as a scalar graph) to T52 E1 E3 Pa E2 Pb
+T52 E1 Pa E3 E2 Pb                           isomorphic (as a scalar graph) to T52 E1 E2 Pa E3 Pb
+T52 E1 Pa E3 Pb E2                           isomorphic (as a scalar graph) to T52 E1 E2 Pa E3 Pb
+T52 E1 Pa Pb E2 E3                           isomorphic (as a scalar graph) to T52 E1 E2 Pa Pb E3
+T52 E1 Pa Pb E3 E2                           isomorphic (as a scalar graph) to T52 E1 E2 E3 Pa Pb
+-- class T52: 12/12 graphs (4 scalar-graph classes computed): polytope regions = subgraph regions, all r in {0,-2}  (0s)
+V8 E2 A B Pa Pb                              points   739 facets  508006 lower  3  subgraph regions  3  match True
+V8 E2 A Pa B Pb                              points  1202 facets 1326728 lower  4  subgraph regions  4  match True
+V8 E2 A Pa Pb B                              points   751 facets  623390 lower  3  subgraph regions  3  match True
+V8 E2 B A Pa Pb                              isomorphic (as a scalar graph) to V8 E2 A B Pa Pb
+V8 E2 B Pa A Pb                              isomorphic (as a scalar graph) to V8 E2 A Pa B Pb
+V8 E2 B Pa Pb A                              isomorphic (as a scalar graph) to V8 E2 A Pa Pb B
+V8 E2 Pa A B Pb                              points  1163 facets 1411156 lower  4  subgraph regions  4  match True
+V8 E2 Pa A Pb B                              isomorphic (as a scalar graph) to V8 E2 A Pa B Pb
+V8 E2 Pa B A Pb                              isomorphic (as a scalar graph) to V8 E2 Pa A B Pb
+V8 E2 Pa B Pb A                              isomorphic (as a scalar graph) to V8 E2 A Pa B Pb
+V8 E2 Pa Pb A B                              isomorphic (as a scalar graph) to V8 E2 A B Pa Pb
+V8 E2 Pa Pb B A                              isomorphic (as a scalar graph) to V8 E2 A B Pa Pb
+-- class V8: 12/12 graphs (4 scalar-graph classes computed): polytope regions = subgraph regions, all r in {0,-2}  (2332s)
+Command terminated by signal 15
+	Command being timed: "python3 -I polytope3.py T1 CT1 D2 CT2 T52 V8 V8CT T7"
+	User time (seconds): 2342.20
+	System time (seconds): 7.81
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 39:13.24
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1449328
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1032
+	Minor (reclaiming a frame) page faults: 885194
+	Voluntary context switches: 1269
+	Involuntary context switches: 43970
+	Swaps: 0
+	File system inputs: 17432
+	File system outputs: 128
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

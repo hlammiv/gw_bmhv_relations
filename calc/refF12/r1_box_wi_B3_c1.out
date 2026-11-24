@@ -1,0 +1,3 @@
+B3: khat = [[0.8, 0.3], [0.0, 0.0], [-0.2, 0.7], [0.0, 0.0]]  Khat = [0.6000000000000001, 1.0]  omega = 1.0
+  leg 1 pol [None, None, 1, None] n=14: |k.A| = 2.1754e-03  |khat.U| = 2.3768e-05  |contact| = 2.1965e-03  WI rel dev = 5.5e-06  [728s]
+  leg 1 pol [None, None, 1, None] n=18: |k.A| = 2.1754e-03  |khat.U| = 2.3768e-05  |contact| = 2.1965e-03  WI rel dev = 1.6e-07  change of k.A vs previous n: 5.4e-06  [1525s]

@@ -1,0 +1,5 @@
+SW C2C2: A+B-F poles 0 -xi*(3*xi + 17)/24 ; finite -(3*xi**2 + 519*xi + 4558)/1440
+SW C2S2: A+B-F poles 0 (3*xi**2 + 4*xi + 153)/720 ; finite (471*xi**2 - 92*xi + 1221)/43200
+BM C2S2: A+B-F poles 0 (3*xi**2 + 4*xi + 153)/720 ; finite (471*xi**2 - 92*xi - 16779)/43200
+2312.11291 S2_fct: kinetic ct = -(3xi^2+519xi+4558)/1440 Y^4 + (471xi^2-92xi+1221)/43200 TrY^2 Y^2  (same sign convention as A+B-F)
+worker/E11 (BM convention, violation): C2S2 -(471xi^2-92xi-16779)/43200

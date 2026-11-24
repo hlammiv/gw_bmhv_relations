@@ -1,0 +1,20 @@
+PASS (1) n = 1, N = 3, generic: 28 (c, DD) assignments (28 non-zero) vs explicit Fock matrices  max abs dev 2.8e-16 (max |value| 0.64)
+PASS (1) n = 1, N = 3, Khat=0: 28 (c, DD) assignments (28 non-zero) vs explicit Fock matrices  max abs dev 3.3e-16 (max |value| 0.82)
+PASS (1) n = 1, N = 4, generic: 88 (c, DD) assignments (88 non-zero) vs explicit Fock matrices  max abs dev 3.3e-16 (max |value| 0.73)
+PASS (1) n = 1, N = 4, Khat=0: 88 (c, DD) assignments (88 non-zero) vs explicit Fock matrices  max abs dev 1.2e-16 (max |value| 0.57)
+PASS (1) n = 2, N = 3, generic: 76 (c, DD) assignments (70 non-zero) vs explicit Fock matrices  max abs dev 2.2e-16 (max |value| 0.72)
+PASS (1) n = 2, N = 3, Khat=0: 76 (c, DD) assignments (70 non-zero) vs explicit Fock matrices  max abs dev 3.1e-16 (max |value| 0.96)
+PASS (1) n = 2, N = 4, generic: 70 (c, DD) assignments (70 non-zero) vs explicit Fock matrices  max abs dev 2.5e-16 (max |value| 0.24)
+PASS (1) n = 2, N = 4, Khat=0: 70 (c, DD) assignments (68 non-zero) vs explicit Fock matrices  max abs dev 5.6e-17 (max |value| 0.13)
+PASS (1) n = 2, N = 4, three and four c vertices: 60 random assignments (59 non-zero)  max abs dev 3.5e-17
+PASS (2) N = 3, d = 3, generic: m0 and all even-S ratios vs tf6_gram closed forms  max rel dev 1.8e-14
+PASS (2) N = 3, d = 3, Khat=0: m0 and all even-S ratios vs tf6_gram closed forms  max rel dev 8.9e-16
+PASS (2) N = 4, d = 3, generic: m0 and all even-S ratios vs tf6_gram closed forms  max rel dev 1.3e-15
+PASS (2) N = 4, d = 3, Khat=0: m0 and all even-S ratios vs tf6_gram closed forms  max rel dev 5.1e-15
+PASS (3) one insertion: Str[(-1)^F c_a E DD e^{-TH}] = -2i khat_a S'/khat^2 (F4 eq. (R))
+PASS (3) N = 3: khat_1.Str[c E_1 Y] = -i Str[(DD E_1 - E_1 DD) Y] = i (P_[S+N] + P_[S+1]) m0, odd S without slots 1, N  max abs dev 4.4e-16
+PASS (3) N = 4: khat_1.Str[c E_1 Y] = -i Str[(DD E_1 - E_1 DD) Y] = i (P_[S+N] + P_[S+1]) m0, odd S without slots 1, N  max abs dev 6.7e-16
+PASS (4) c-vertex factors contracted with khat's: same in d = 2 and rotated d = 3 embedding (Gram-only)  1.6e-15
+    (info) sum_a Str[c_a E_1 c_a E_2 ...]/m0 at one grid point: d = 2: -0.169651+0.000000j, d = 3: -0.254477+0.000000j  (differs: delta_aa counts the orthogonal directions, as W^cc in F7)
+
+FAILURES: none

@@ -1,0 +1,14 @@
+(d) 4D: |R1(t e, p)| (max over mu), cut (0.5,2)
+   p=[ 0.63  1.99  1.38 -1.37]  R0(p)=0.240  t|R1| at t=0.1,0.01,0.001: 0.1863 0.1859 0.1858
+   p=[ 1.49 -0.16 -0.98 -1.11]  R0(p)=0.309  t|R1| at t=0.1,0.01,0.001: 0.2564 0.2540 0.2538
+   p=[2.48 1.46 0.61 2.44]  R0(p)=0.197  t|R1| at t=0.1,0.01,0.001: 0.1558 0.1546 0.1545
+(d') 2D L=32 antiperiodic, R[U] = 1/2 g5 D^-1 {g5,D} D^-1, cut (0.5,2); smooth background A_1 = eps cos(2 pi x2/L)
+   eps=0.02: max|R[U]-R[1]| at |x-y|_1 = 2,4,8,12,16,24,32: 9.3e-04 4.2e-04 2.6e-04 1.6e-04 8.0e-05 1.3e-05 8.1e-06
+   eps=0.04: max|R[U]-R[1]| at |x-y|_1 = 2,4,8,12,16,24,32: 1.9e-03 8.5e-04 5.3e-04 3.3e-04 1.6e-04 2.6e-05 1.6e-05
+   free  : max|R[1]|        at |x-y|_1 = 2,4,8,12,16,24,32: 4.8e-02 9.4e-03 3.0e-03 1.2e-03 4.9e-04 4.8e-05 1.8e-16
+(e) 2D U(1), periodic, Wilson r=1, overlap mass 1, R' = r(-Delta[U]), r=0 below 0.8, 1/2 above 3
+   L=8 Q=+0 noise=0.3: GW 5.8e-15, g5herm 1.1e-15, s_min(A)=0.725, zero modes 0 (n+=0, n-=0), -Tr g5 R'D' = +0.000000, -Tr g5 Dov/2 = +0.000000, |D'^-1 - (Dov^-1 + R' - 1/2)| = 2.2e-15
+   L=8 Q=+1 noise=0.0: GW 8.0e-15, g5herm 8.4e-16, s_min(A)=0.740, zero modes 1 (n+=0, n-=1), -Tr g5 R'D' = -1.000000, -Tr g5 Dov/2 = -1.000000
+   L=8 Q=+2 noise=0.1: GW 8.4e-15, g5herm 1.3e-15, s_min(A)=0.687, zero modes 2 (n+=0, n-=2), -Tr g5 R'D' = -2.000000, -Tr g5 Dov/2 = -2.000000
+   L=12 Q=-1 noise=0.15: GW 6.2e-15, g5herm 9.5e-16, s_min(A)=0.733, zero modes 1 (n+=1, n-=0), -Tr g5 R'D' = +1.000000, -Tr g5 Dov/2 = +1.000000
+   L=12 Q=+3 noise=0.05: GW 7.6e-15, g5herm 1.1e-15, s_min(A)=0.721, zero modes 3 (n+=0, n-=3), -Tr g5 R'D' = -3.000000, -Tr g5 Dov/2 = -3.000000

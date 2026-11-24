@@ -1,0 +1,98 @@
+[Y2T22] 1 groups, 6 jobs built (6s)
+      load-topologies-2 Bytes used      =     451092
+
+Time =       0.19 sec    Generated terms =          7
+      EY2T22P1e2         Terms in output =          7
+       load-topologies-3 Bytes used      =       9668
+
+Time =       0.19 sec    Generated terms =          7
+      EY2T22P1e2         Terms in output =          7
+           recognition-1 Bytes used      =      10248
+
+Time =       0.20 sec    Generated terms =          7
+      EY2T22P1e2         Terms in output =          7
+          recognition-2a Bytes used      =      11724
+
+Time =       0.20 sec    Generated terms =          7
+      EY2T22P1e2         Terms in output =          7
+          recognition-2b Bytes used      =       9708
+
+Time =       0.20 sec    Generated terms =          7
+      EY2T22P1e2         Terms in output =          7
+             set signs-1 Bytes used      =       9836
+
+Time =       0.20 sec    Generated terms =          7
+      EY2T22P1e2         Terms in output =          7
+             set signs-2 Bytes used      =       9836
+
+Time =       0.20 sec    Generated terms =          7
+      EY2T22P1e2         Terms in output =          7
+            DotRewrite-1 Bytes used      =       9596
+
+Time =       0.21 sec    Generated terms =          7
+      EY2T22P1e2         Terms in output =          7
+            DotRewrite-2 Bytes used      =       9624
+
+Time =       0.21 sec    Generated terms =          7
+           DRMd6         Terms in output =          7
+            DotRewrite-2 Bytes used      =       9624
+
+Time =       0.21 sec    Generated terms =         49
+           DRMd6         Terms in output =         49
+        momrewrite-Md6-1 Bytes used      =      12768
+
+Time =       0.21 sec    Generated terms =         49
+           DRMd6         Terms in output =         49
+ dotrewrite-d6-0-prepare Bytes used      =      12032
+
+Time =       0.22 sec    Generated terms =         63
+           DRMd6         Terms in output =         53
+       dotrewrite-d6-0-9 Bytes used      =      12016
+
+Time =       0.22 sec    Generated terms =        155
+           DRMd6         Terms in output =         65
+       dotrewrite-d6-0-5 Bytes used      =      12024
+
+Time =       0.22 sec    Generated terms =        351
+           DRMd6         Terms in output =         85
+       dotrewrite-d6-0-1 Bytes used      =      12200
+
+Time =       0.25 sec    Generated terms =        205
+           DRMd6         Terms in output =         91
+          DotRewrite-Md6 Bytes used      =      12148
+
+Time =       0.26 sec    Generated terms =         91
+      EY2T22P1e2         Terms in output =         91
+            DotRewrite-4 Bytes used      =      12148
+
+Time =       0.26 sec    Generated terms =         91
+      EY2T22P1e2         Terms in output =         91
+               topocount Bytes used      =      12148
+
+Time =       0.29 sec    Generated terms =         91
+      EY2T22P1e2         Terms in output =         25
+   starting with 2 edges Bytes used      =      37804
+
+Time =       0.29 sec    Generated terms =         25
+    EY2T22P1e2d6         Terms in output =         25
+                begin d6 Bytes used      =      37816
+Prepared6 Line 7 --> Warning: &Undefined $-variable in module statement
+Prepared6 Line 7 --> Warning: &Undefined $-variable in module statement
+Prepared6 Line 7 --> Warning: &Undefined $-variable in module statement
+
+Time =       0.29 sec    Generated terms =         25
+    EY2T22P1e2d6         Terms in output =         25
+        Zd6 automorphism Bytes used      =      37816
+
+Time =       0.29 sec    Generated terms =         25
+    EY2T22P1e2d6         Terms in output =         25
+              relabel-d6 Bytes used      =      37816
+
+Time =       0.29 sec    Generated terms =         25
+    EY2T22P1e2d6         Terms in output =         25
+        insertionS-Md6-1 Bytes used      =      39392
+=== Workspace overflow. 10000000 bytes is not enough.
+=== Change parameter WorkSpace in form.set
+Program terminating at insertionS Line 112 --> 
+ 
+FORM failed Y2T22 one

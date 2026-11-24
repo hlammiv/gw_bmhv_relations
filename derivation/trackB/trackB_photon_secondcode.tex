@@ -1,0 +1,101 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,slashed,geometry,hyperref,booktabs}
+\geometry{margin=1in}
+\newcommand{\sla}[1]{\slashed{#1}}
+\newcommand{\tagP}{\textbf{[P]}}
+\newcommand{\tagS}{\textbf{[S]}}
+\newcommand{\tagC}{\textbf{[C]}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\Y}{\mathcal{Y}}
+\newcommand{\tr}{\mathrm{tr}}
+\title{Track J4b: second code for the photon mode rule (claim B9)}
+\date{2026-11-19}
+\begin{document}
+\sloppy
+\maketitle
+\noindent Tags: \tagP\ derived here; \tagS\ verified by \texttt{calc/trackJ4b/} (\texttt{run\_all.sh}, about 4 min); \tagC\ argued. Subject: the photon section of \texttt{trackB\_twoloop\_rule.tex} (Sec.~\texttt{sec:photon}), whose result rested on one code (\texttt{calc/trackJ4/j3\_photon.wl}; referee report items (b3), 7 and ``Required revisions'' 7). Conventions as there: abelian right-handed model, BMHV, general $\xi$, Minkowski, $d=4-2\eps$, measure $e^{\eps\gamma_E}d^dk/(i\pi^{d/2})$, $a=e^2/16\pi^2$, $N=p_\mu p_\nu\Pi^{\mu\nu}/\bar p^4$.
+
+\section{Result}
+Every target is reproduced exactly, identically in $\xi$ \tagS:
+\begin{center}\small
+\begin{tabular}{lll}\toprule
+quantity & J4b (this code) & J4 (\texttt{j3\_photon.out})\\\midrule
+V hard, $c_1$ & $\frac{\xi}{3\eps}+\frac{43\xi-23}{360}$ & same\\
+Sa hard and Sb hard, $c_1$ (each) & $-\frac{\xi}{6\eps}-\frac{16+39\xi}{360}$ (sum $-\frac{\xi}{3\eps}-\frac{16+39\xi}{180}$) & same\\
+V soft ($l\sim p$), $c_0$ & $\frac{5+\xi}{18}=\frac{c_f}{3}$ & same\\
+counterterm defects, $c_0$ & $-\frac{5+\xi}9$ ($c_s$ part $0$, $c_f$ part $-\frac{5+\xi}9$) & same\\
+rule $N=-\sum c_0-\frac12\sum c_1$ & $\frac{17+5\xi}{48}$ & same; Paper II $S_{\rm fct}=\frac{5\xi+17}{96}$\\
+literal recipe (weight 1) & $\frac{31+11\xi}{72}$ & same\\
+one-loop ct defects, direct massless & $\frac{5-2\xi}9$ ($c_s$: $-\frac\xi3$, $c_f$: $\frac{5+\xi}9$) & same\\\bottomrule
+\end{tabular}
+\end{center}
+No $1/\eps^2$ in $\sum c_1$, no $\zeta_2$ in $N$, no $\delta$-pole (outer regulator) in any $p^4$ coefficient. The two-loop defect diagrams contribute $-\frac{29+\xi}{144}$ by the rule. Their direct value $\frac{47\xi-29}{144}$ was obtained in this code only as $N_{\rm direct}-\frac{5-2\xi}9$, with $N_{\rm direct}=\frac{17+5\xi}{48}$ from the existing direct calculations (\texttt{calc/trackH/h5\_general\_xi.out}; \texttt{calc/trackL5/gluonS2.out}, $C_2S_2$; refL5 FORM/Forcer).
+
+\paragraph{Direct values (referee, \texttt{calc/refJ4b/r7\_sum.out}, revision 2026-11-19).} The referee computed the defect diagrams directly in massless $d$ dimensions with Forcer. The hat monomials are replaced by their exact conditional moments (\texttt{r2\_hatmom.py}, an independent projector-pairing derivation). Per diagram:
+\[
+\mathrm V=-\frac{241\xi+59}{240}-\frac{\xi}{6\eps},\qquad \mathrm{Sa}=\mathrm{Sb}=\frac{479\xi+16}{720}+\frac{\xi}{12\eps},\qquad \mathrm{V+Sa+Sb}=\frac{47\xi-29}{144}.
+\]
+The direct one-loop counterterm defects give $\frac{5-2\xi}9$ ($c_s$: $-\frac\xi3$, $c_f$: $\frac{5+\xi}9$), hence $N_{\rm direct}=\frac{17+5\xi}{48}$. The full two-loop $p_\mu p_\nu\Pi^{\mu\nu}$, computed \emph{without} the defect identity (\texttt{r4\_full.frm}), also gives $\frac{47\xi-29}{144}$, and the full counterterm diagrams give $\frac{5-2\xi}9$. So the closed-loop defect identity, telescoping included, is verified end to end \tagS\textbf{[R]}. The rule$-$direct difference of the two-loop pieces, $-\frac\xi3$, is exactly the $c_s$ term of the direct counterterm defects: the $c_s\times O(\eps)$ tail that the lemma places in $-\eps R$.
+
+One-loop inputs, derived in the code, not typed in \tagS: $c_s=-\xi/\eps$ (pole of $\Sigma$), $c_f=(5+\xi)/6=-y$ (fixed-mode Ward defect with the photon at mass $\mu$, $y=-(5+\xi)/6$), and the one-loop photon $N_1=-\frac13$, both from the fixed-mode constant ($c_0^\gamma=\frac13$) and from the massless bubble ($\int\hat l^2/(l^2(l+p)^2)=\bar p^2/6$). This is Paper~I's $-\frac16\Tr\Y^2\bar A\bar\partial^2\bar A$ (with the factor 2 between $N$ and the counterterm coefficient). It fixes the overall normalization independently.
+
+\section{Setup, derived independently}
+\paragraph{Feynman rules} \tagP. Vertex $ie\bar\gamma^\mu P_R$, propagator $i\sla k/k^2$ (numerator $\bar{\sla k}$ in the chiral model), photon $-i[\bar g-(1-\xi)\bar q\bar q/q^2]/q^2$. Then $\Pi^{(1)}=-\frac a2\int\tr[\dots]$ and $\Pi^{(2)}=-\frac{a^2}2\int\!\!\int\tr[\dots]$ (each extra loop gives $+a$, the $\frac12$ comes from $P_R$). A kinetic counterterm $c\,\bar\psi i\bar{\sla\partial}P_R\psi$ multiplies a propagator by $-c\bar k^2/k^2$, and a vertex counterterm multiplies the vertex by $1+c$. This reproduces the J4 sign conventions, and the photon gauge term enters with $-(1-\xi)$.
+\paragraph{Defect identity} \tagP. $\bar{\sla k}\sla p(\bar{\sla k}+\sla p)/(AB)=S(k)-S(k+p)+\hat k^2\sla p/(AB)$, re-derived. The telescoping terms of V, Sa, Sb cancel because these are the three insertions of the $\mu$ vertex into the three lines of the single reduced loop; the end terms are equal after shifting $k,l\to k+p,l+p$. For the counterterms I derived $c_s\hat k^2\frac{4\bar p^2}{AB}(-1+\frac{\hat k^2}A+\frac{\hat k^2}B)$ and $c_f\hat k^2\frac{4\bar p^2}{AB}(-3+\frac{\hat k^2}A+\frac{\hat k^2}B)$, where the telescoping of the $\hat k^2/A$, $\hat k^2/B$ pieces leaves an extra $-1$. These agree with J4.
+\paragraph{Integrands} (own list, $q=k-l$, $h=\hat k^2$): V: $h[-2\tr(\sla p(\sla l+\sla p)\sla p\sla l)-(1-\xi)\tr(\sla q\sla p\sla q(\sla l+\sla p)\sla p\sla l)/q^2]/(k^2(k+p)^2l^2(l+p)^2q^2)$; Sa: $h[-2\tr(\sla p\sla l\sla k\sla p)-(1-\xi)\tr(\sla p\sla q\sla l\sla q\sla k\sla p)/q^2]/(k^4(k+p)^2l^2q^2)$; Sb: $h\bar p^2[-2\tr((\sla k+\sla p)(\sla l+\sla p))-(1-\xi)\tr((\sla k+\sla p)\sla q(\sla l+\sla p)\sla q)/q^2]/(k^2(k+p)^4(l+p)^2q^2)$.
+
+\section{What is independent}
+\begin{itemize}
+\item \emph{Independent:} language and engine (python/sympy, versus Mathematica); Feynman rules, normalization and counterterm signs, derived from scratch; the integrand list above (no Track~H term lists); the 4D traces (own recursion, cross-checked against FORM \texttt{trace4} in \texttt{k0\_compare.out}); the Taylor expansion in $p$ (explicit binomial series of $(k+p)^{-2a}$, $(l+p)^{-2a}$); the inner $d$-dimensional bubble (Feynman parameters plus a Laplacian average in the invariants $\bar l\cdot p$, $\bar l\cdot\bar k$, $\bar l^2$, exact in $\eps$); the fixed-mode outer integral (Euclidean radial formula, with the angular average and an auxiliary regulator $D=4-2\delta$ applied consistently to both); the soft region (inner bubble at external $-p$, hard lines at $l=p=0$); the one-loop inputs $c_s$, $c_f$.
+\item \emph{Shared:} the method itself (routing with outer loop $k$, the grouping, the choice of the single soft region, the lemma weights $1/(1+j)$), which I took from the J4 note and re-checked rather than re-invented. I also used the J4 output to know the target decomposition. The region analysis was checked by power counting only: Sa and Sb have no $p$ in the inner loop, so their soft regions are scaleless; in V the photon-soft region is scaleless, and the only leading region is $l\sim p$. The direct value of $N$ is not recomputed in this code (the referee's Forcer calculation is above). The direct one-loop counterterm value [7] runs in the same \texttt{pj\_lib}.
+\end{itemize}
+
+\section{The referee's (H2) point} \tagS\
+The inner UV poles at finite $\mu/p$ are computed exactly. For V the subloop gives $4\xi\bar p^2/\eps\cdot h/(k^2(k+p)^2)$. For Sa and Sb the poles come from exact bubbles at external $k$ and $k+p$. The sum V${}+{}$Sa${}+{}$Sb leaves
+\[
+-\frac{4\xi\,\bar p^2\,h}{\eps}\,\frac{k^2(k+p)^2-h\,k^2-h\,(k+p)^2}{k^4(k+p)^4}\neq0 ,
+\]
+a residual $\propto\delta_s\hat k^2/k^2$. It is cancelled identically by the $c_s$ part of the counterterm defects, whose $p^4\mu^0$ coefficient is exactly $0$. The referee's statement is confirmed: the $c_s$ terms must stay in the group although they contribute nothing to $c_0$.
+
+\paragraph{Next order, $p^6/\mu^2$ (referee, \texttt{calc/refJ4b/r5\_power.out}, \texttt{r6\_softsub.out}).} Hard V carries a pole $\frac{33\xi+7}{900\eps}$, Sa and Sb carry none, and the $c_s$ counterterm defects give $-\frac{\xi}{30\eps}$. The remainder $\frac{3\xi+7}{900\eps}$ is cancelled exactly by the subleading ($p^6/\mu^2$) soft region of V. Without the $c_s$ terms a pole $\frac{\xi}{30\eps}$ would survive. This checks pointwise finiteness and the region list beyond leading power \tagS\textbf{[R]}. The subleading soft region needs the $\hat k\cdot\hat l$ term of $(k-l)^2$. A Taylor expansion of the hard lines in the 4D components only misses it and gives a wrong, pole-free soft $p^6$ term. Hence ``the hard factor is a 4D one-loop constant'' (Sec.~5) is a leading-power statement. This code did not do the $p^6$ check.
+
+\paragraph{The $\mu^2p^2$ power term and the restated hypothesis} \tagP\tagS\textbf{[R]} (revised 2026-11-19 after \texttt{referee\_report\_photon\_secondcode.md}). The statement ``the whole integrand is finite at every $\mu/p$'' holds for the inner subdivergences and for the $p^4$ coefficient. It does \emph{not} hold for the $\mu^2\bar p^2$ term of $G$, whose 4D outer integral at fixed $\mu$ diverges logarithmically. In the two-loop hard terms the divergence is regulated by the inner $(\mu^2-\bar k^2)^{-\eps}$; normalized with $-\frac12$, per $\bar p^2$, at $\mu=1$, the coefficients are
+\[
+\mathrm V:\ \frac{2\xi}{\eps^2}+\frac{2\xi+7}{3\eps}+\frac{32\xi+7}6,\qquad \mathrm{Sa},\mathrm{Sb}\text{ each}:\ -\frac{2\xi}{\eps^2}-\frac{\xi+2}{3\eps}-\frac{31\xi+2}6 .
+\]
+They do \emph{not} cancel in the sum: V${}+{}$Sa${}+{}$Sb $=-\frac{2\xi}{\eps^2}+\frac1\eps-\frac{10\xi-1}2$, with no $\delta$-pole. In the one-loop counterterm defects the divergence is a $\delta$-pole (\texttt{k2\_power\_term.out}): residue $2\xi/\eps$ for $c_s$, with finite part $-2\xi/\eps$, and residue $-(5+\xi)$ for $c_f$, with finite part $(5+\xi)/3$. The $\delta$-residues vanish at $p^4$, and at $p^6$ (referee). The two-loop $1/\eps^2$ pairs with the counterterm $1/(\eps\delta)$ as $r(1/\eps^2-1/(\eps\delta))$, $r=-2\xi$. So $G$ is not finite at fixed $\mu$, and the lemma does not apply to $G$ literally: (H2) fails, and $G$ grows like $s$.
+
+\emph{Dropping the power term is a theorem, not an assumption} (argument of the referee, which I have checked and agree with):
+\begin{enumerate}
+\item Regulate the outer integral by $D=4-2\delta$ and take $\delta\to0$ before $n\to0$.
+\item Every term of the integrand carries the explicit factor $h=-s$. At large $\bar K$ the only non-integrable term is therefore $\bar p^2 s/\bar K^4$, which has a pure-number coefficient; the $p^4$ term goes like $s\bar p^4/\bar K^6$ and converges.
+\item Subtract this asymptote at integrand level with massive denominators: $\Phi_{\rm as}=\bar p^2s[\varphi(\eps)(-k^2)^{-\eps}+\chi(\eps)]/(k^2)^2$. Its integral is an exact power for every $s$, $\propto\bar p^2s^{1-\eps-\delta}$ and $\bar p^2s^{1-\delta}$, with coefficients that may be singular.
+\item The rest is finite at every $\mu/p$, since the inner poles cancel pointwise (above).
+\end{enumerate}
+Hence
+\[
+G=P+G',\qquad P=\sum_\kappa a_\kappa\,\bar p^2s^{1-\kappa},
+\]
+a finite sum of exact powers. The coefficients $a_\kappa$ may be singular and are regulated by $\eps$ (two-loop terms) or $\delta$ (counterterms), with $\delta\to0$ first. Each power vanishes under $\int d^n\hat k$ by continuation in $n$, whatever its coefficient. $G'$ satisfies (H1) and (H2), and
+\[
+G'=\sum_jd'_j\,\bar p^2s^{1-j\eps}+\sum_jc_js^{-j\eps}+O(1/s),
+\]
+with $\sum_jd'_js^{-j\eps}$ finite and the same $p^4$ coefficients $c_j$ as $G$. The finite $d'_j$ terms contribute only $\eps\sum_jd'_j/(1-(1+j)\eps)=O(\eps)$, so $N$ follows from the $c_j$ alone. The one-loop counterterm group is the explicit case: there the $\delta$-pole multiplies $\bar p^2s^{1-\delta}$ exactly.
+
+\emph{The drop is necessary.} Treating the $\mu^2p^2$ terms as ordinary asymptotic terms of the lemma would add a term of size $\eps\,d_1/(1-2\eps)=-\frac{2\xi}\eps+(1-4\xi)+O(\eps)$ from the two-loop part ($d_1$ the sum above). The counterterm part would also diverge as $\delta\to0$. Both contradict the direct $N$. The lemma's photon application should therefore be stated for $G'$, as above, not for $G$. No number changes. This replaces my earlier \tagC\ ``assumption beyond the lemma''; the tag is now \tagP\ (argument) and \tagS\ (\texttt{k1} [6], \texttt{k2}; referee \texttt{r1}, \texttt{r5}, \texttt{r6}). I have no point of dispute.
+
+\section{The open [C]: the $\frac13$ in the soft term} \tagP\tagS\
+The soft region of V factorizes exactly. The hard factor at $l=p=0$ is the one-loop fermion fixed-mode Ward defect with the photon also at mass $\mu$, $y\,\sla p$ with $y=-c_f$. The soft factor is the $d$-dimensional one-loop photon defect bubble $\int(\sla l+\sla p)\sla p\sla l/(l^2(l+p)^2)=\sla p\int\hat l^2/(l^2(l+p)^2)$, whose trace normalized as $N$ is $N_1$. Hence soft $c_0=y\,N_1=(-c_f)(-\frac13)=\frac{c_f}{3}$. The code checks this numerically: $yN_1=\frac{5+\xi}{18}=$ the directly computed soft $c_0$. The soft bubble is finite, so $(-p^2)^{-\eps}$ drops out at $O(\eps^0)$.
+
+So the $\frac13$ is exactly $-N_1$, the one-loop photon breaking in these units. Equivalently it is $c_0^\gamma=\frac13$, the one-loop photon heavy-mode constant (fixed-mode, $p^4$ term), since $N_1=-c_0^\gamma$ by the one-loop lemma; the code verifies both forms. The J4 note's \tagC\ can be replaced by \tagP\tagS: soft $=(-c_f)\,N_1=c_f\,c_0^\gamma$.
+
+\section{Status}
+Photon $N=\frac{17+5\xi}{48}$ by the mode rule has three implementations: J4 (Mathematica), J4b (python, this note) and refJ4b (python${}+{}$FORM, referee). They share the method only. All pieces and the literal value agree. The direct side is now computed as well: the defect diagrams $\frac{47\xi-29}{144}$ by Forcer, both with and without the defect identity, giving $N_{\rm direct}=\frac{17+5\xi}{48}$. Other results:
+\begin{itemize}
+\item The (H2) cancellation by the $c_s$ counterterm defects is confirmed at $p^4$ (here, exactly at finite $\mu/p$) and at $p^6$ (referee).
+\item The soft-term $\frac13$ is settled: it is $-N_1=c_0^\gamma$.
+\item The $\mu^2p^2$ power term is not pointwise finite. Dropping it is justified by $G=P+G'$ \tagP\tagS.
+\end{itemize}
+Remaining caveats: the grouping is done by hand, and the region analysis rests on power counting plus agreement of the totals (checked to $p^6$).
+\end{document}

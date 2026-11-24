@@ -1,0 +1,10 @@
+== 2D, units 1/(4 pi); kernel j*_mu = K_{mu nu} A_nu
+j*  K_{mu nu} = Matrix([[-(yL - yR)**2, -I*(yL - yR)*(yL + yR)], [I*(yL - yR)*(yL + yR), -(yL - yR)**2]])
+  delta part: -(yL - yR)**2    eps part (coefficient of eps_{mu nu}): -I*(yL - yR)*(yL + yR)
+[PASS] j*_even = -(yR-yL)^2 delta_(mu nu) A_nu  (1/4pi)  <=> j*_even = -delta/delta A [(1/8pi)(yR-yL)^2 int A^2]
+[PASS] j*_odd = +-i (yR^2-yL^2) eps_(mu nu) A_nu (1/4pi): proportional to the 2D anomaly polynomial
+antisymmetric part of j_F kernel, K^F_{mu nu}-K^F_{nu mu} = Matrix([[0, 2*I*(yL - yR)*(yL + yR)], [-2*I*(yL - yR)*(yL + yR), 0]])
+  curvature F(eta,zeta) = int eta_mu zeta_nu (K^F_{nu mu} - K^F_{mu nu}) ; coefficient of eps_{mu nu}: -2*I*(yL - yR)*(yL + yR)
+[PASS] antisym(j*) = -antisym(j_F): j_BMHV = j_F + j* has a symmetric (integrable) kernel
+== summary 2D: j* = -(1/4pi)(yR-yL)^2 A_mu  +  (eps part) ; Track A: counterterm (e^2/8pi) sum (c+ - c-)^2 int A^2,
+   antisymmetric K = -(i e^2/4pi) eps per Weyl fermion (Track A sec. Luscher form).

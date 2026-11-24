@@ -1,0 +1,5 @@
+   FORM GGN_E_d0t0PT 1.1s
+   FORM GGN_E_d1t0PT 1.2s
+[3] {3,Fx3} w=1  g:eg>3#0[p] g:eg2>F#0[-p] g:3#0>F#1[k1] g:3#0>F#2[-k1+p] f:F#0>F#1[-k2] f:F#2>F#0[-k2+p] f:F#1>F#2[k1+-k2] dress={} ct3s=['3#0']
+[3] {3,Fx3} w=1  g:eg>F#0[p] g:eg2>3#0[-p] g:3#0>F#1[-k1] g:3#0>F#2[k1+-p] f:F#0>F#1[k2] f:F#2>F#0[k2+-p] f:F#1>F#2[-k1+k2] dress={} ct3s=['3#0']
+configs 2, total 3s

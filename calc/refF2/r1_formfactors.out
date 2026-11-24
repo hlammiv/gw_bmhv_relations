@@ -1,0 +1,6 @@
+n=1 (5D wall, K=90): Poisson dev 1.1e-16; 4D-polarisation integrand dev 2.5e-16; transverse dev 3.9e-17; transverse/(i qslash S1) = 1.0000000000 (claim n=1)
+n=2 (6D vortex, K=16): Poisson dev 1.1e-16; 4D-pol dev 1.0e-15; transverse dev 4.0e-16; transverse/(i qslash S1) = 2.0000000000 (claim n=2)
+n=2 (6D vortex, K=22): Poisson dev 1.1e-16; 4D-pol dev 5.6e-16; transverse dev 3.6e-16; transverse/(i qslash S1) = 2.0000000000 (claim n=2)
+n=2: rotating khat by 0.83 rad changes the integrand by 7.0e-16
+R-spinor output (NOT a zero-mode matrix element: in the gamma-matrix language it is the overlap with the first massive level, profile phi_0 on the other chirality): odd in khat: n=1 |M(k)+M(-k)| = 0.0e+00, n=2 0.0e+00; size 1.09
+ALL OK

@@ -1,0 +1,9 @@
+   FORM CGCN_B_d0t0Pb 0.7s
+   FORM CGCN_B_d1t0Pb 0.6s
+   FORM CGCN_B_d2t0Pb 0.6s
+   FORM CGCN_B_d3t0Pb 0.5s
+[3] {3,Cx2} w=1  c:C#0>co[p] g:eg>3#0[0] c:ci>C#1[p] g:3#0>C#0[k1] g:3#0>C#1[-k1] c:C#1>C#0[-k1+p] dress={4: ('b',)} ct3s=['3#0']
+[3] {3,Cx2} w=1  c:C#0>co[p] g:eg>3#0[0] c:ci>C#1[p] g:3#0>C#0[k1] g:3#0>C#1[-k1] c:C#1>C#0[-k1+p] dress={4: ('s',)} ct3s=['3#0']
+[3] {3,Cx2} w=1  c:C#0>co[p] g:eg>3#0[0] c:ci>C#1[p] g:3#0>C#0[k1] g:3#0>C#1[-k1] c:C#1>C#0[-k1+p] dress={3: ('b',)} ct3s=['3#0']
+[3] {3,Cx2} w=1  c:C#0>co[p] g:eg>3#0[0] c:ci>C#1[p] g:3#0>C#0[k1] g:3#0>C#1[-k1] c:C#1>C#0[-k1+p] dress={3: ('s',)} ct3s=['3#0']
+configs 4, total 3s

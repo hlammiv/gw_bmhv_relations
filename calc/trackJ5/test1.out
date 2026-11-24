@@ -1,0 +1,4 @@
+BMHV F_T = ep*(80/27 - z2/3) + 13/9 + 2/(3*ep)
+   closed form check at ep = 1e-3: rel. diff -5.3884e-18
+NDR F_T = ep*(56/27 - z2/3) + 10/9 + 2/(3*ep)
+   closed form check at ep = 1e-3: rel. diff -1.1076e-19

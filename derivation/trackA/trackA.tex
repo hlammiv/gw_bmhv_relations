@@ -1,0 +1,459 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,slashed,geometry,hyperref,booktabs}
+\geometry{margin=1in}
+\newcommand{\gf}{\gamma_5}
+\newcommand{\ghf}{\hat\gamma_5}
+\newcommand{\sla}[1]{\slashed{#1}}
+\newcommand{\Db}{\mathcal{D}}            % 2D covariant Dirac operator
+\newcommand{\hd}{\hat{\sla\partial}}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\qt}{\tilde q}
+\newcommand{\cA}{\mathcal{A}}
+\newtheorem{lemma}{Lemma}
+\newtheorem{prop}{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\title{Track A: the 2D warm-up for GW--BMHV\\ \large (vector and chiral Schwinger models in $d=2-2\epsilon$)}
+\date{\today}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Status labels.} \textsc{[P]} proven in the text; \textsc{[S]} verified by a script in
+\texttt{calc/trackA/}; \textsc{[C]} conjecture or heuristic. Scripts: \texttt{check\_gw\_2d.py} (finite-matrix operator
+identities), \texttt{oneloop.py} (exact symbolic one-loop integrals, engine in \texttt{bmhv2d.py}),
+\texttt{hat\_measure.py} (the evanescent-measure lemma and independent numerical 2D integrations),
+\texttt{gw\_variants.py} (the field-independent covariant choices $R=0$ and $R\propto\hd/\mu^2$, Sec.~\ref{sec:variants}).
+All four end with \texttt{ALL CHECKS PASSED}. This version is revised after the referee report
+(\texttt{referee\_report.md}); the referee's independent code reproduced every one-loop number of the first version.
+
+\section*{Summary of results}
+\begin{enumerate}
+\item Step 1 holds in 2D and extends exactly to a background gauge field: the vector-like BMHV operator
+$D_A$ obeys a GW relation with the closed-form, gauge-covariant, evanescent
+$R_A=2\hd\,(\Db^2+\hat\partial^2)^{-1}$ (\textsc{[P,S]}). This is the trivial GW relation of a fermion with a $\gf$-commuting mass $|\hat k|$.
+The specific field-independent $R_0$ of the free theory is incompatible with vector gauge covariance (\textsc{[P]}); other field-independent choices are not
+(item 7).
+\item The local Ward identity of the GW-deformed symmetry is, term by term, the ordinary anomalous Ward identity:
+$\gf RD=S\{\gf,D\}$ is an operator identity. \textbf{This is a tautology} (\textsc{[P]}), already implicit in Sec.~3 of \texttt{gw\_bmhv.tex}.
+How the anomaly is split between ``Jacobian'' and ``current'' depends on how the symmetry is localised; in no localisation we examined does it
+appear as the matrix element of a local evanescent current difference.
+\item Evanescent-measure lemma: $\int d^{-2\epsilon}\hat k\,g(\hat k^2)=g(0^+)-g(\infty)$. \emph{For one-loop amplitudes with 2D external fields whose
+fixed-$|\hat k|$ sub-integral is UV finite, at non-exceptional momenta}, BMHV equals the 2D integral minus its infinite-mass limit (\textsc{[P,S]}).
+This is weaker than Conjecture~A of \texttt{gw\_bmhv.tex}, which concerns $\hat k^2\times\frac1\epsilon$ with a divergent sub-integral; that case does not occur here.
+With the lemma the Jacobian is a Fujikawa trace and $\partial_\mu\langle j_5^\mu\rangle=-\tfrac{e}{\pi}\epsilon^{\mu\nu}\partial_\mu A_\nu$.
+\item Chiral Schwinger model, standard BMHV coupling: Jackiw--Rajaraman $a=0$ exactly (\textsc{[P]}, integrand-level), outside the unitary window $a>1$.
+The symmetry-restoring counterterm for an anomaly-free set is $\frac{e^2}{8\pi}\sum_f(c_+^f-c_-^f)^2\!\int\! A^2$ (\textsc{[S]}).
+\item Conjecture~B with $R_0$ and the reading $S_\chi[A]=S_{\rm std}^{\rm odd}$ fails: no change of $a$ in the chiral model, and the vector model
+loses gauge invariance by $-\frac{e^2}{6\pi}\delta^{\mu\nu}$ (\textsc{[S]}).
+\item L\"uscher form with the covariant $R_A$: covariant current $K=\frac12(\delta-i\epsilon)\Pi_V$; \emph{assigning} the measure term to be purely
+antisymmetric (Bardeen--Zumino) gives $a=1$ (\textsc{[S]} for $K$; the value of $a$ is an assignment). The 2D test has little discriminating power: any scheme with a gauge-invariant modulus gives $a=1$.
+\item \textbf{New (Sec.~\ref{sec:variants}).} Field-independent, vector-covariant $R$ exist. (a) $R=0$: $D'=\Db+\hat\partial^2\Db^{-1}$ is exactly chirally symmetric and covariant but
+nonlocal (pole at $\bar p=0$), and gives $\Pi=2\Pi_V$: an unregulated massless ghost, SLAC/Rebbi-like. \textbf{Negative.}
+(b) $R=c\,\hd/\mu^2$, ultralocal in $\bar x$ and evanescent: an honest GW relation; one-loop vacuum polarization $\Pi_V$ and L\"uscher Jacobian
+$\cA'=+\frac e\pi F_{12}$ are correct and independent of $c,\mu$. \textbf{But} it is one-loop equivalent to standard BMHV ($a=0$ unchanged, no counterterm generated), $D'$
+has a ghost pole at $M_1\simeq c|\hat k|^3/2\mu^2\to0$ so it is not uniformly local, and the $\hat k$-integral is a spectator. \textbf{A consistent rewriting, not a new tool.}
+\end{enumerate}
+
+\section{Conventions}
+Euclidean signature, $d=2-2\epsilon$. Hermitian $\gamma^\mu=\bar\gamma^\mu+\hat\gamma^\mu$, $\{\gamma^\mu,\gamma^\nu\}=2\delta^{\mu\nu}$,
+$\tr\,1=2$,
+\begin{equation}
+\gf=-i\bar\gamma^1\bar\gamma^2,\quad \{\gf,\bar\gamma^\mu\}=0,\quad[\gf,\hat\gamma^\mu]=0,\quad
+\bar\gamma^\mu\gf=-i\epsilon^{\mu\nu}\bar\gamma_\nu,\quad \tr[\gf\bar\gamma^\mu\bar\gamma^\nu]=2i\epsilon^{\mu\nu},\quad\epsilon^{12}=1 .
+\end{equation}
+The gauge field is purely two-dimensional, $A_\mu=\bar A_\mu(\bar x)$. The vector-like action and operators are
+\begin{equation}
+S=\int\bar\psi D_A\psi,\qquad D_A=\Db+\hd,\qquad \Db\equiv\bar\gamma^\mu(\partial_\mu+ieA_\mu),\qquad D_0=i\sla p,\quad S_0=-i\sla p/p^2 .
+\end{equation}
+$Z=\int d\bar\psi d\psi\,e^{-S}=\det D$, $W=\ln Z$, $\langle\psi(x)\bar\psi(y)\rangle=S_A(x,y)$,
+$\langle\bar\psi M\psi\rangle=-\tr[MS_A]$. The vacuum polarization is defined by
+$W=-\tfrac12\int_qA_\mu(-q)\Pi^{\mu\nu}(q)A_\nu(q)+O(A^3)$, so $\Pi$ adds to the photon kinetic operator.
+Currents: $j^\mu=\bar\psi\bar\gamma^\mu\psi$, $j_5^\mu=\bar\psi\bar\gamma^\mu\gf\psi=-i\epsilon^{\mu\nu}j_\nu$ (exact operator identity in BMHV),
+$\langle j^\mu\rangle=-(i/e)\Pi_V^{\mu\nu}A_\nu$. We write $\qt^\mu=\epsilon^{\mu\nu}q_\nu$ and $P_\pm=\frac12(1\pm\gf)$.
+The Jackiw--Rajaraman (JR) form of a Weyl vacuum polarization is
+\begin{equation}
+\Pi^{\mu\nu}_{\rm JR}(a,s)=\frac{e^2}{4\pi}\Big[a\,\delta^{\mu\nu}-\frac{(q+is\qt)^\mu(q+is\qt)^\nu}{q^2}\Big],\qquad s=\pm1\ \text{(chirality)} .
+\label{eq:JR}
+\end{equation}
+
+\section{Step 1 in 2D, and its exact gauged extension}
+\paragraph{Free fermion \textsc{[P,S]}.} The algebra of \texttt{gw\_bmhv.tex} is dimension-independent:
+$\{\gf,D_0\}=D_0\gf R_0D_0$ with $R_0=-2i\hat{\sla p}/p^2$, $\ghf=\gf(1-R_0D_0)$, $\ghf^2=1$, $D_0\ghf=-\gf D_0$,
+$S_0=S_\chi+\frac12R_0$. Verified in $2+\hat n$ dimensions, $\hat n=2,4$, to $10^{-15}$ (\texttt{check\_gw\_2d.py}, part I).
+
+\paragraph{Gauged vector-like operator \textsc{[P,S]}.} Since $A$ is two-dimensional, $\{\Db,\hd\}=0$, $[\hd,\Db^2]=0$, and
+$D_A^2=\Db^2+\hat\partial^2$ commutes with $\gf$ ($\Db^2=\bar D^2-eF_{12}\gf$). Hence
+\begin{equation}
+S_A=D_A^{-1}=\underbrace{\Db\,(\Db^2+\hat\partial^2)^{-1}}_{S_\chi[A],\ \gf\text{-odd}}
++\underbrace{\hd\,(\Db^2+\hat\partial^2)^{-1}}_{\frac12R_A,\ \gf\text{-even}},\qquad
+\boxed{\{\gf,D_A\}=D_A\gf R_AD_A,\quad R_A=2\hd\,(\Db^2+\hat\partial^2)^{-1}} .
+\label{eq:RA}
+\end{equation}
+$R_A$ is gauge covariant, commutes with $\gf$, is proportional to $\hd$ (evanescent), and reduces to $R_0$ at $A=0$.
+With $\ghf\equiv\gf(1-R_AD_A)$ one has
+\begin{equation}
+\ghf=-S_A\gf D_A,\qquad \ghf^2=1,\qquad D_A\ghf=-\gf D_A,\qquad \hat P_\pm S_A=S_AP_\mp .
+\label{eq:proj}
+\end{equation}
+All of this is verified in a finite matrix model that uses only $\{\gf,\Db\}=0$, $\Db^\dagger=-\Db$,
+$\hd\to im\hat\gamma$ with $m=|\hat k|$ (\texttt{check\_gw\_2d.py}, part II).
+
+\paragraph{Which $R$ once $A$ is on? \textsc{[P]}} GW with $[R,\gf]=0$ is equivalent to: the $\gf$-even part of $S'=D'^{-1}$ equals $\frac12R$.
+\begin{prop}\label{prop:cov}
+Let $D'$ be covariant under vector gauge transformations $g(\bar x)$ and satisfy GW with a field-independent $R$. Then $[g(\bar x),R]=0$ for all $g$.
+In particular the free-theory $R_0=2\hd/(\bar\partial^2+\hat\partial^2)$ is excluded.
+\end{prop}
+\begin{proof}
+A vector gauge transformation commutes with $\gf$, so if $S'\to gS'g^{-1}$ the even part transforms the same way; field independence then requires $gRg^{-1}=R$.
+$R_0$ is not ultralocal in $\bar x$, so $[g(\bar x),R_0]\ne0$.
+\end{proof}
+\noindent The proposition does \emph{not} exclude field-independent $R$ that are ultralocal in $\bar x$ (the first version of this note overstated it; the referee's
+counterexamples are $R=0$ and $R\propto\hd/\mu^2$). They are analysed in Sec.~\ref{sec:variants}. For the covariant BMHV operator $D_A$ itself, $R$ is fixed to be $R_A$ of
+\eqref{eq:RA}: ``$R_0$ with $\bar\partial\to\bar D$ plus a Pauli term''. For a \emph{chiral} gauge transformation ($\psi\to(gP_++P_-)\psi$, $\bar\psi\to\bar\psi(P_-g^{-1}+P_+)$) the even blocks
+transform as $P_+SP_+\to gP_+SP_+$, $P_-SP_-\to P_-SP_-g^{-1}$, so no nonzero field-independent even part is covariant, ultralocal or not; but the
+standard chiral coupling is not covariant either, so this is not a selection criterion there.
+
+\section{The evanescent-measure lemma}
+\begin{lemma}\label{lem:hat}
+Let $g(t)$ have a finite limit $g(0)\equiv g(0^+)$ with $g(t)-g(0)=O(t^{\delta'})$, and $g(t)=g_\infty+O(t^{-\delta})$ as $t\to\infty$ ($\delta,\delta'>0$). Then, by analytic continuation in $n=d-2$,
+\begin{equation}
+\lim_{n\to0}\int\!\frac{d^n\hat k}{(2\pi)^n}\,g(\hat k^2)=g(0)-g_\infty .
+\end{equation}
+\end{lemma}
+\begin{proof}
+$\int d^n\hat k/(2\pi)^n\,g=\frac{\pi^{n/2}}{(2\pi)^n\Gamma(n/2)}\int_0^\infty dt\,t^{n/2-1}g(t)$. Write
+$g=g_\infty\frac{t}{t+\mu^2}+h$. The first piece gives $g_\infty\mu^n\Gamma(1+\frac n2)\Gamma(-\frac n2)/\Gamma(\frac n2)\to-g_\infty$.
+For $h$ the integral converges for $0<n/2<\min(1,\delta)$, and $\frac{1}{\Gamma(n/2)}\int_0^\infty dt\,t^{n/2-1}h(t)\to h(0)=g(0)$.
+\end{proof}
+\noindent\textsc{[S]}: by quadrature inside the convergence strips for $g=\mu^2/(t+\mu^2)$ ($n>0$) and $t/(t+\mu^2)$ ($n<0$), for a generic smooth $g$, and for the
+referee's non-smooth $g=(2+\sqrt t)/(1+\sqrt t)$ (\texttt{hat\_measure.py}, A).
+
+\paragraph{Consequence and its conditions.} A one-loop BMHV amplitude with two-dimensional external momenta and indices is
+$\int d^n\hat k\,g(\hat k^2)$ with $g$ the \emph{two-dimensional} loop integral in which $|\hat k|=m$ appears as a
+($\gf$-commuting) mass. \emph{If} (i) that 2D integral is absolutely convergent and tends to a constant as $m\to\infty$, and (ii) the limit $m\to0^+$ exists,
+the BMHV result is $g(0^+)-g(\infty)$; $g(\infty)$ is local. Restrictions:
+\begin{itemize}
+\item \emph{UV-finite sub-integral only.} If $g$ grows like $\log m$ or $m^2$ the hat integral is a pole, not $g(0)-g(\infty)$ (for $g=\log(1+t)$ it is $\sim2/n$).
+Conjecture~A of \texttt{gw\_bmhv.tex} is about exactly that case ($\hat k^2\times\frac1\epsilon$ in 4D with a divergent sub-integral). \textbf{It is not tested by anything in this note.}
+\item \emph{$g(0^+)$ is a limit, not the integrand at $\hat k=0$.} An explicit factor $\hat k^2$ does not imply $g(0^+)=0$. Referee's counterexample: at $q=0$ the anomaly integrand gives
+$g(m)=\int\frac{d^2k}{(2\pi)^2}\frac{m^2}{(k^2+m^2)^2}=\frac1{4\pi}$ for every $m$, so $g(0^+)=g(\infty)$ and the DR value is $0$, against $-\frac1{4\pi}$ at any $q\neq0$
+(\texttt{hat\_measure.py}, B). ``Evanescent $\Rightarrow$ local'' therefore holds only at non-exceptional momenta. Wherever we use $g(0^+)=0$ below it is checked by
+evaluating the 2D integral at small $m$ and $q\ne0$ (\texttt{hat\_measure.py}, C$'$, D$'$), in agreement with the referee's table.
+\item Conditionally convergent sub-integrals (the vector bubble itself) and multi-loop integrals are not covered.
+\end{itemize}
+In this restricted setting BMHV acts as a Pauli--Villars subtraction at infinite mass; this is presumably known and we do not claim novelty.
+
+\section{Vector Schwinger model: axial Ward identity}
+\subsection{Standard BMHV derivation \textsc{[P,S]}}
+Under $\delta\psi=\alpha\gf\psi$, $\delta\bar\psi=\bar\psi\gf\alpha$ with $\alpha=\alpha(\bar x)$:
+$\delta S=\int[\partial_\mu\alpha\,j_5^\mu+\alpha\,\Delta_5]$, $\Delta_5\equiv\bar\psi\{\gf,D_A\}\psi=2\bar\psi\gf\hd\psi$.
+The Jacobian vanishes in DR, so
+\begin{equation}
+\partial_\mu\langle j_5^\mu\rangle=\langle\Delta_5\rangle .
+\end{equation}
+At $O(A)$, using $\tr[\gf\hat{\sla k}\sla k\bar\gamma^\nu(\sla k-\sla q)]=-\hat k^2\,\tr[\gf\bar\gamma^\nu\sla q]$,
+\begin{equation}
+\langle\Delta_5\rangle(q)=2e\,A_\nu\!\int\!\frac{d^dk}{(2\pi)^d}\frac{\tr[\gf\hat{\sla k}\sla k\bar\gamma^\nu(\sla k-\sla q)]}{k^2(k-q)^2},
+\qquad \int\!\frac{d^dk}{(2\pi)^d}\frac{\hat k^2}{k^2(k+q)^2}=-\frac1{4\pi}+O(\epsilon),
+\label{eq:evint}
+\end{equation}
+the second integral being $\epsilon\times\frac1\epsilon$, $q$-independent and local. Therefore
+\begin{equation}
+\boxed{\partial_\mu\langle j_5^\mu\rangle=-\frac{e}{\pi}\,\epsilon^{\mu\nu}\partial_\mu A_\nu=-\frac{e}{2\pi}\epsilon^{\mu\nu}F_{\mu\nu}}
+\qquad(\text{Euclidean, }D=\partial+ieA,\ \gf=-i\bar\gamma^1\bar\gamma^2).
+\label{eq:anom}
+\end{equation}
+The magnitude $e/\pi$ is the standard Schwinger-model anomaly; the sign is fixed by the conventions stated.
+\textsc{[S]} (\texttt{oneloop.py}, 1--2): the direct evaluation of \eqref{eq:evint} agrees with the independent route
+$j_5^\mu=-i\epsilon^{\mu\nu}j_\nu$ and $\Pi_V^{\mu\nu}=\frac{e^2}{\pi}(\delta^{\mu\nu}-q^\mu q^\nu/q^2)$, which is also computed
+in BMHV and is transverse with photon mass$^2$ $e^2/\pi$. Via Lemma~\ref{lem:hat}: $g(m^2)=\frac{1}{4\pi}\int_0^1dx\,\frac{m^2}{m^2+x(1-x)q^2}$, $g(0)=0$, $g(\infty)=\frac1{4\pi}$
+(\texttt{hat\_measure.py}, B). Insertions of $\Delta_5$ with two or more photons are $\hat k^2\times$(UV-convergent) and vanish as $\epsilon\to0$ by power counting
+(\textsc{[P]} at the level of power counting, not computed).
+
+\subsection{The GW-deformed symmetry in the gauge background}
+Take $D=D_A$, $R=R_A$. The global transformation $\delta\psi=\ghf\psi$, $\delta\bar\psi=\bar\psi\gf$ leaves $\bar\psi D_A\psi$
+invariant. For the local version there is an ordering choice; the cleanest is
+\begin{equation}
+\delta\psi=\ghf(\alpha\psi),\qquad\delta\bar\psi=\bar\psi\gf\alpha .
+\end{equation}
+Using $D_A\ghf=-\gf D_A$: $\delta S=\int[\bar\psi\alpha\gf D_A\psi-\bar\psi\gf D_A(\alpha\psi)]=-\int\bar\psi\gf\gamma^\mu\psi\,\partial_\mu\alpha
+=\int\partial_\mu\alpha\,j_5^\mu$. So \textbf{the Noether current of the deformed symmetry is exactly the ordinary local $j_5^\mu$}, with no
+explicit breaking term. For Grassmann variables $\langle\delta S\rangle=-(\Tr K+\Tr\bar K)$ for $\delta\psi=K\psi$,
+$\delta\bar\psi=\bar\psi\bar K$, and $\Tr[\alpha\gf]=0$ in DR, so
+\begin{equation}
+\partial_\mu\langle j_5^\mu\rangle(x)=-\cA(x),\qquad \cA(x)\equiv\tr\big[\gf R_AD_A\big](x,x) .
+\label{eq:defWI}
+\end{equation}
+(With the ordering $\delta\psi=\alpha\ghf\psi$ the current is the nonlocal $\bar\psi\bar\gamma^\mu\ghf\psi=j_5^\mu-\bar\psi\bar\gamma^\mu\gf R_AD_A\psi$;
+the extra piece is proportional to the equation of motion and has vanishing expectation value, $\tr[\bar\gamma^\mu\gf R_A]=0$, because
+$\bar\gamma^\mu\gf$ is $\gf$-odd and $R_A$ is $\gf$-even. It is not an evanescent operator whose matrix element is the anomaly.)
+
+\begin{prop}[Tautology]\label{prop:taut}
+For any invertible $D$ and $R\equiv\gf\{\gf,D^{-1}\}$, one has the operator identity $\gf RD=S\{\gf,D\}$. Hence the Jacobian
+density of L\"uscher's transformation is identically minus the expectation value of the explicit breaking operator:
+$-\tr[\gf RD](x,x)=\langle\bar\psi\{\gf,D\}\psi\rangle(x)$.
+\end{prop}
+\begin{proof}
+$\gf RD=\{\gf,S\}D=\gf+S\gf D=\gf+S\{\gf,D\}-SD\gf=S\{\gf,D\}$; and $\langle\bar\psi M\psi\rangle=-\tr[MS]$.
+\end{proof}
+\noindent So \eqref{eq:defWI} is \emph{literally} $\partial\langle j_5\rangle=\langle\Delta_5\rangle$: same current, same trace, same loop integral.
+Equivalently, the deformed transformation is the naive one plus $\delta\psi=-\gf R_A(\ldots)D_A\psi$, a transformation proportional to
+the equation of motion, whose Ward identity is a Schwinger--Dyson equation. \textbf{The deformed Ward identity contains no
+information beyond the standard BMHV one.} The same proposition applies to the lattice in the zero-topology sector: there
+$a\,\tr[\gf D](x,x)=\tr[S\{\gf,D\}](x,x)$ too. What the lattice adds is that $R=a$ makes the left-hand side a \emph{manifestly local}
+functional that needs no propagator. Here $R_A$ is nonlocal and that advantage is absent \emph{a priori}.
+
+\paragraph{Localisation dependence; corrections to \texttt{gw\_bmhv.tex}, Step 2.} The split between ``Jacobian'' and ``current'' is not canonical.
+(i) With $\delta\psi=\ghf(\alpha\psi)$ the current is the local $j_5^\mu$ and the anomaly is in the Jacobian density $\cA(x)$, a total derivative.
+(ii) With $\delta\psi=\alpha\ghf\psi$ the current is nonlocal and has the same expectation value. (iii) With $\delta\psi=-S_A\gf\alpha D_A\psi$, $\delta\bar\psi=\bar\psi\gf\alpha$
+(referee) both $\delta S$ and the Jacobian vanish identically: a local version with zero Jacobian exists, and it is vacuous. Even in (i), rewriting $\Tr K$ with $[D_A,\alpha]$ reduces
+the identity to $0=0$; all content is in \emph{evaluating} the density. So the Step-2 statement ``the Jacobian vanishes by cyclicity'' is neither right nor wrong without specifying the localisation,
+and the Step-2 expectation that the anomaly is the matrix element of a local evanescent operator $j_5^{\rm def}-j_5$ is not realised in any of (i)--(iii).
+We have not proven that no other localisation realises it.
+
+\subsection{What survives: the Jacobian is a Fujikawa trace \textsc{[P,S]}}
+From \eqref{eq:RA}, $\gf R_AD_A=2\gf(\hd\Db+\hat\partial^2)(\Db^2+\hat\partial^2)^{-1}$; the term odd in $\hat k$ drops out, so in
+$\hat k$-space
+\begin{equation}
+\cA(x)=\int\!\frac{d^{-2\epsilon}\hat k}{(2\pi)^{-2\epsilon}}\;g(\hat k^2),\qquad
+g(m^2)=2\,\tr\Big[\gf\,\frac{m^2}{m^2-\Db^2}\Big](\bar x,\bar x)=2\,\tr\big[\gf f(-\Db^2/m^2)\big],\quad f(z)=\frac1{1+z}.
+\end{equation}
+This is Fujikawa's regulated trace with a Pauli--Villars-type regulator function and regulator mass $|\hat k|$. By Lemma~\ref{lem:hat},
+$\cA=g(0^+)-g(\infty)$ (at non-exceptional momenta). The heat-kernel limit with $\Db^2=\bar D^2-eF_{12}\gf$ is
+$g(\infty)=2\,\tr[\gf(-eF_{12}\gf)]\int\frac{d^2k}{(2\pi)^2}\frac{m^2}{(k^2+m^2)^2}=-\frac e\pi F_{12}$, and $g(0)=0$ in perturbation theory, so
+\begin{equation}
+\cA(x)=+\frac{e}{\pi}F_{12},\qquad\partial_\mu\langle j_5^\mu\rangle=-\frac e\pi F_{12},
+\end{equation}
+in agreement with \eqref{eq:anom}, now to all orders in the background field (given the heat-kernel expansion). This is the DR
+counterpart of the Fujikawa/Hasenfratz--Laliena--Niedermayer statement, with ``$R$ local'' replaced by ``$R\propto\hd$ and Lemma~\ref{lem:hat}''.
+It is a legitimate derivation of the anomaly, but by Proposition~\ref{prop:taut} it is the standard evanescent-operator computation
+rewritten.
+
+\begin{remark}[zero modes \textsc{[C]}]
+$g(0^+)=2\sum_{\rm zero\ modes}\phi^\dagger\gf\phi(x)$. For constant $F_{12}$ (Landau levels) one finds $g(m^2)=-\frac e\pi F_{12}$ for all $m>0$
+(telescoping sum; \texttt{hat\_measure.py}, E), so $g(0^+)=g(\infty)$ and $\cA=0$: the zero-mode density cancels the anomaly,
+as it must since $\partial\langle j_5\rangle=0$ in a homogeneous background. Formally $\int\cA=2(n_+-n_-)+\frac e\pi\int F_{12}=0$, with
+$n_+-n_-=-\frac{e}{2\pi}\int F_{12}$ in our conventions (for $eF_{12}>0$ the zero modes have $\gf=-1$), is
+the index theorem written as $\Tr[\gf R_AD_A]=0$. DR is only defined perturbatively, so this is heuristic.
+\end{remark}
+
+\paragraph{Verdict on item 2.} The GW-deformed symmetry with the covariant $R_A$ reproduces the anomaly with the right
+coefficient, but as a tautology. The non-tautological inputs are the closed form \eqref{eq:RA} ($R_A\propto\hd$, covariant) and Lemma~\ref{lem:hat}, which together make
+$\tr[\gf R_AD_A](x,x)$ a local functional \emph{under the conditions of Sec.~3}. This is not a proof of Conjecture~A. Nothing here constrains a counterterm, because the vector
+Schwinger model needs none.
+
+\section{Chiral Schwinger model}
+\subsection{Standard BMHV coupling \textsc{[P,S]}}
+One Dirac field with the full $d$-dimensional kinetic term, $D_{\rm std}=\sla\partial+ie\bar{\sla A}\,(c_+P_++c_-P_-)$; the chiral
+Schwinger model is $c_+=1,c_-=0$ (the $P_-$ component is a free spectator, coupled only through $\hd$). For $c_-=0$ the bubble contains
+only $P_+S_0P_-=S_\chi P_-$, so the $R$-part of the propagator never enters, and
+(\texttt{oneloop.py}, 3; exact in $q$)
+\begin{equation}
+\boxed{\Pi_{\rm std}^{\mu\nu}=\Pi_{\rm JR}^{\mu\nu}(a=0,\,s=-1)=-\frac{e^2}{4\pi}\frac{(q-i\qt)^\mu(q-i\qt)^\nu}{q^2}},\qquad
+q_\mu\Pi_{\rm std}^{\mu\nu}=-\frac{e^2}{4\pi}(q-i\qt)^\nu .
+\end{equation}
+\emph{Proof that $a=0$ exactly} (referee): $\bar\gamma^\mu\bar{\sla k}\bar\gamma_\mu=0$ in two dimensions, so the integrand of $\Pi^{\mu\mu}_{\rm std}$ vanishes identically, while
+$\Pi^{\mu\mu}_{\rm JR}=\frac{e^2}{4\pi}2a$. (In the vector model the trace integrand is $4\hat k^2/k^2(k+q)^2$: the whole photon mass is evanescent.) Equivalently
+$\Pi_{\rm std}=P\,\Pi_VP^T$, $P=\frac12(\delta-i\epsilon)$: the holomorphically factorised determinant with no $A_+A_-$ contact term.
+With our normalisation $\det[q^2\delta-qq+\Pi_{\rm JR}(a)]=\frac{e^2}{4\pi}[(a-1)q^2+\frac{e^2}{4\pi}a^2]$, i.e.\ a pole at $m^2=\frac{e^2}{4\pi}\frac{a^2}{a-1}$: $a>1$ is the unitary window,
+$a=1$ is degenerate, and $a=0$ gives a massless pole with wrong-sign residue. \textbf{BMHV without a finite counterterm is not the unitary Jackiw--Rajaraman theory.} This is not an
+inconsistency ($a$ is a free local counterterm in the anomalous model). All three statements are checked in \texttt{oneloop.py}, 3a. For general couplings
+(\texttt{oneloop.py}, 3b)
+\begin{equation}
+\Pi_{\rm std}=c_+^2\,\Pi_{\rm JR}(0,-1)+c_-^2\,\Pi_{\rm JR}(0,+1)+c_+c_-\,\frac{e^2}{2\pi}\,\delta^{\mu\nu} .
+\label{eq:gen}
+\end{equation}
+The left--right term comes entirely from the $\frac12R_0$ parts of the two propagators ($\hat k^2\times\frac1\epsilon$; independently
+confirmed with Lemma~\ref{lem:hat} in \texttt{hat\_measure.py}, C). For $c_+=c_-$ it is exactly what makes $\Pi_V$ transverse.
+
+\paragraph{The symmetry-restoring counterterm.} A single Weyl fermion is anomalous and $a$ is a free parameter; nothing can fix it.
+For an anomaly-free set, $\sum_f(c_+^f)^2=\sum_f(c_-^f)^2$, the $\epsilon$-odd parts cancel and gauge invariance requires $a=1$ for every Weyl
+component. Comparing with \eqref{eq:gen}, the finite counterterm to add to $\Gamma=-W$ is
+\begin{equation}
+\boxed{\Gamma_{\rm ct}=\frac{e^2}{8\pi}\sum_f\big(c_+^f-c_-^f\big)^2\int d^2x\,A_\mu A_\mu} ,
+\label{eq:ct}
+\end{equation}
+which depends on how Weyl fermions are paired into BMHV Dirac fields. This is the 2D analogue of the BMHV photon-mass
+counterterm of 2004.14398.
+
+\subsection{Conjecture B with $R_0$ and $S_\chi[A]=S_{\rm std}^{\rm odd}$ \textsc{[S]}}\label{sec:literal}
+Literal implementation: keep the $\gf$-odd part of the standard propagator and replace its even part by the free one,
+$S'=S_{\rm std}^{\rm odd}[A]+\frac12R_0$, $D'=S'^{-1}$, which satisfies GW with $R_0$ for every $A$. To second order,
+$W'=-\Tr\ln S'\supset-\Tr[D_0s_2]+\frac12\Tr[D_0s_1D_0s_1]$ with $s_n$ the odd part of the $O(A^n)$ term of $S_{\rm std}$. Result:
+\begin{equation}
+\boxed{\Pi'^{\mu\nu}-\Pi_{\rm std}^{\mu\nu}=-\frac{e^2}{6\pi}\,c_+c_-\,\delta^{\mu\nu}} .
+\end{equation}
+Computed for vector $(1,1)$, chiral $(1,0)$, axial $(1,-1)$ couplings; bilinearity and parity fix the general form.
+Two independent evaluations agree: Feynman-parameter DR (\texttt{oneloop.py}, 5) and direct numerical 2D integration at $q=0$, $|\hat k|=1$ using
+Lemma~\ref{lem:hat} (\texttt{hat\_measure.py}, D, D$'$: $g(\infty)$ at $q=0$ to $10^{-10}$, and $g(m\to0^+)\to0$, $g(m\to\infty)$ at $q\neq0$ for all three couplings and
+all components, so no nonlocal $q^\mu q^\nu/q^2$ piece hides in the doubled propagators); the referee's symbolic computation gives the same for general $c_\pm$. But:
+\begin{itemize}
+\item in the chiral model it vanishes: $a$ stays $0$; the GW form with field-independent $R$ does \emph{not} generate the counterterm;
+\item in the vector model it \emph{destroys} transversality, $q_\mu\Pi'^{\mu\nu}_V=-\frac{e^2}{6\pi}q^\nu$, as Proposition~\ref{prop:cov} requires.
+\end{itemize}
+\textbf{With $R=R_0$ and $S_\chi[A]=$ odd part of the standard propagator, Conjecture~B fails in 2D.} This refutes one reading only. In the chiral model the $A$-dependence of
+the $\gf$-even propagator does not contribute to $\Pi_{\rm std}$ at all, and in the gauge-invariant vector model the even part of the BMHV propagator \emph{does} depend on $A$
+(it is $\frac12R_A$). Other field-independent even parts are treated in Sec.~\ref{sec:variants}.
+
+\subsection{L\"uscher form with the covariant $R_A$ \textsc{[S]}; partly formal}
+Take the gauge-covariant vector-like $D_A$ and the projectors \eqref{eq:proj}. A Weyl fermion with the same chirality as the $P_+$-coupled one above is
+$\psi=\hat P_+\psi$, $\bar\psi=\bar\psi P_-$, action $\bar\psi P_-D_A\hat P_+\psi$. Following L\"uscher (hep-lat/9811032, eq.~(3.8)),
+\begin{equation}
+\delta W_{\rm GW}=\Tr\big[\delta D_A\,\hat P_+S_A\big]-i\mathfrak L_\delta=\Tr\big[\delta D_A\,S_AP_-\big]-i\mathfrak L_\delta
+=-ie\!\int\!\delta A_\mu\,\big\langle\bar\psi\bar\gamma^\mu P_+\psi\big\rangle_{\!V}-i\mathfrak L_\delta ,
+\end{equation}
+where $\langle\cdot\rangle_V$ is the vector-like BMHV theory and $\mathfrak L$ is the measure term. So the fermionic part of the GW current is the
+chiral projection of the gauge-invariantly regulated vector current, the \emph{covariant} current. Writing $\delta W=-\int\delta A_\mu K^{\mu\rho}A_\rho$
+(\texttt{oneloop.py}, 4):
+\begin{equation}
+K^{\mu\rho}=\tfrac12(\delta^{\mu\nu}-i\epsilon^{\mu\nu})\Pi_V^{\nu\rho}
+=\underbrace{\Pi_{\rm JR}^{\mu\rho}(a=1,s=-1)}_{\text{symmetric}}\;-\;\underbrace{\frac{ie^2}{4\pi}\epsilon^{\mu\rho}}_{\text{antisymmetric, local}},
+\qquad K^{\mu\rho}q_\rho=0 .
+\end{equation}
+\begin{itemize}
+\item $K$ is a non-integrable current, not a vacuum polarization. \emph{If} the measure term is assigned to be purely antisymmetric, the resulting $\Pi$ is $K_{\rm sym}$, which has $a=1$,
+and $K_{\rm sym}-\Pi_{\rm std}=\frac{e^2}{4\pi}\delta^{\mu\nu}$ is the counterterm \eqref{eq:ct} per Weyl fermion, independent of how fermions are paired. For a single (anomalous) Weyl fermion a
+symmetric local piece $c\,\delta^{\mu\rho}$ in the measure term is equally allowed, so \textbf{$a=1$ is an assignment, not a derivation}; it is forced only for anomaly-free sets, by gauge invariance.
+\item The antisymmetric part is non-integrable (L\"uscher's curvature) and local; it must be cancelled by the measure term
+$\mathfrak L$, a Bardeen--Zumino term $\propto\epsilon^{\mu\rho}A_\rho$. For one Weyl fermion that current cannot be gauge invariant: this is the anomaly.
+Its coefficient flips sign with chirality, so it cancels in the sum iff $\sum(c_+^2-c_-^2)=0$; then $\mathfrak L=0$ and the result is gauge invariant with no counterterm.
+\item $q_\mu K^{\mu\rho}=2\,q_\mu\Pi_{\rm JR}^{\mu\rho}(1,-1)=\frac{ie^2}{2\pi}\qt^\rho$: covariant anomaly $=2\times$ consistent anomaly ($\frac{e^2}{4\pi}$).
+\item $|\det(P_-D_A\hat P_+)|^2=|\det D_A|$ (matrix model, \texttt{check\_gw\_2d.py}): the modulus is half the vector-like effective action; all chirality-specific information is in the phase/measure.
+\end{itemize}
+Formal aspects: the constrained integral over $\psi=\hat P_+\psi$ is not defined in DR beyond this variational formula, and $\mathfrak L$ is supplied by hand
+(only its antisymmetric local part is forced; a symmetric local part $c\,\delta^{\mu\rho}$, i.e.\ a shift of $a$, is allowed for the anomalous theory and excluded by
+gauge invariance of the measure current for anomaly-free ones).
+
+\paragraph{Revision (J3, 2026-11-19).} \emph{This supersedes the statements above that a symmetric piece $c\,\delta^{\mu\rho}$ of the measure term is ``equally allowed'' and that ``$a=1$ is an assignment''.} The original text is kept for the record. In L\"uscher's construction the measure term $\mathfrak L_\eta=i\sum_j(v_j,\delta_\eta v_j)$ is real and enters $\delta S_{\rm eff}$ as $i\mathfrak L_\eta$, and its current transforms as an axial vector (hep-lat/9811032 eqs.~(3.8)--(3.9), \S4 item (4), Theorem~5.1(b); hep-lat/0006014 \S5.1). It can therefore change only the phase, and only by parity-odd terms. A real symmetric $c\,\delta^{\mu\rho}$ would change the modulus and is excluded for any charges. The modulus is that of the fermion part, $\frac12W_V$, and ${\rm Re}\,\Pi_{\rm JR}(a)=\frac12\Pi_V$ forces $a=1$. The measure term supplies only the antisymmetric, imaginary $\frac{ie^2}{4\pi}\epsilon^{\mu\rho}$. Checked in \texttt{calc/trackJ3/j3\_a5\_check.py}; see \texttt{derivation/trackJ3/trackJ3\_measure.tex}, Sec.~``The Jackiw--Rajaraman parameter''. The entry ``$1$ (assigned; + BZ term)'' in the table below should accordingly read ``$1$ (forced by reality/parity of the measure term; + BZ term)''. The remark under B$'$ that any regularization with a gauge-invariant modulus gives $a=1$ stands.
+
+\paragraph{Comparison with the lattice.} The only explicit 2D overlap perturbation theory in \texttt{papers/} is Narayanan--Neuberger hep-lat/9307006 (Secs.~3.5--3.7):
+the imaginary part of the overlap effective action is the nonlocal JR-type term giving the consistent anomaly $\frac{1}{4\pi}F_{12}$, the covariant anomaly
+is $\frac{1}{2\pi}F_{12}$ and ``is contained in the curvature'' of the phase connection, and the ambiguous (local) terms are confined to the phase, the real part being
+unambiguous. Since the modulus of an overlap/GW Weyl determinant is the square root of the Dirac one, we infer $a=1$ there. Our GW-form result has the same structure and the same factor of two. We did not find an explicit quotation of ``$a$'' for the overlap
+in the folder; $a=1$ is inferred from $|\det|^2=\det D$.
+
+\subsection{Verdict on item 3}
+\begin{center}\begin{tabular}{lcc}
+\toprule
+formulation & $a$ & vector-model gauge invariance\\\midrule
+standard BMHV ($\bar\gamma^\mu P_+$, $d$-dim kinetic term) & $0$ & yes ($\Pi_V$ transverse)\\
+$R_0$, $S_\chi=S^{\rm odd}_{\rm std}$ (Sec.~\ref{sec:literal}) & $0$ & \textbf{broken}, $-\frac{e^2}{6\pi}\delta^{\mu\nu}$\\
+$R=0$ (Sec.~\ref{sec:variants}a) & $0$, $\Pi$ doubled; or anomaly lost & covariant, but $2\Pi_V$\\
+$R\propto\hd/\mu^2$ (Sec.~\ref{sec:variants}b) & $0$ (same as standard) & yes, $\Pi_V$\\
+L\"uscher form, covariant $R_A$ & $1$ (assigned; + BZ term) & yes\\
+standard $+$ counterterm \eqref{eq:ct} & $1$ & yes\\\bottomrule
+\end{tabular}\end{center}
+The replacement that survives is
+\emph{Conjecture B$'$}: the BMHV symmetry-restoring counterterms equal (L\"uscher-form effective action built from the vector-like $D_A$ and the covariant, field-dependent
+$R_A$, with a local measure term) minus (standard BMHV effective action). In 2D at $O(A^2)$ B$'$ holds. \textbf{However, this is close to a tautology as well:} the L\"uscher form reduces to
+``take the covariant current of the gauge-invariantly regulated vector-like theory and add the Bardeen--Zumino term'', a known continuum construction, and in 2D
+the only available local terms are $\delta^{\mu\nu}$ and $\epsilon^{\mu\nu}$, so \emph{any} regularization with a gauge-invariant modulus gives $a=1$. The 2D test cannot distinguish
+B$'$ from that generic statement. The GW language organizes the answer (modulus from $D_A$, phase from the measure) but did not \emph{derive} a counterterm that was not
+already fixed by gauge invariance.
+
+\section{Field-independent, covariant $R$: the cases $R=0$ and $R\propto\hd/\mu^2$}\label{sec:variants}
+\paragraph{Setting.} Let $\Db$ be any $\gf$-odd 2D operator that anticommutes with $\hd$ (vector coupling, or the standard chiral coupling $\bar\gamma^\mu P_+$). Then
+$(\Db+\hd)^2=\Db^2+\hat\partial^2$ is $\gf$-even and $S^{\rm odd}=\Db(\Db^2+\hat\partial^2)^{-1}$. Consider
+\begin{equation}
+S'=S^{\rm odd}+E,\qquad D'=S'^{-1},\qquad E\ \text{field independent},\ [E,\gf]=0 ,
+\end{equation}
+which satisfies GW with $R=2E$ for every $A$. The family contains standard BMHV ($E=\frac12R_A$, field dependent), Sec.~\ref{sec:literal} ($E=\frac12R_0$),
+(a) $E=0$ and (b) $E=i\rho\hat{\sla k}$, i.e.\ $R=c\,\hd/\mu^2$ with $\rho=c/2\mu^2$. In the vector model (a) and (b) are gauge covariant because $E$ commutes with $g(\bar x)$.
+All operator identities below are checked in a matrix model (\texttt{gw\_variants.py}, Part~1; algebra only), loop statements in Parts~3--4. We write $m=|\hat k|$ and $W(M)$ for the
+standard BMHV effective action at fixed $|\hat k|=M$, so $W_{\rm BMHV}=\int d^n\hat k\,W(|\hat k|)$.
+
+\subsection{(a) $R=0$: exactly chiral, covariant, and wrong}
+\begin{equation}
+D'_a=(\Db^2+\hat\partial^2)\Db^{-1}=\Db+\hat\partial^2\Db^{-1}=D_A\,\Db^{-1}\tilde D_A,\quad\tilde D_A=\Db-\hd;\qquad D'_{a,0}=i\bar{\sla p}\,\frac{p^2}{\bar p^2} .
+\end{equation}
+$\{\gf,D'_a\}=0$ exactly, $D'_a$ is vector covariant, and the propagator $-i\bar{\sla p}/p^2$ is regulated. By Nielsen--Ninomiya-type reasoning something must give, and it is \textbf{locality}:
+$D'_a$ has a pole at $\bar p=0$ for every $\hat k\neq0$ (a \emph{zero} of the propagator); it is a SLAC/Rebbi-type operator. The consequence is explicit:
+\begin{equation}
+W'_a=\Tr\ln D_A+\Tr\ln\tilde D_A-\Tr\ln\Db=2W_{\rm BMHV}[A]-\int\! d^n\hat k\;\underbrace{\ln\det\nolimits_{2D}\Db}_{\hat k\text{-independent}}\;=\;2W_{\rm BMHV}[A]\quad\text{in DR}.
+\end{equation}
+The propagator zero is a massless 2D ghost that carries no $\hat k$ dependence, so DR does not regulate it; it sets it to zero as a scaleless integral.
+\begin{itemize}
+\item Vector model: $\boxed{\Pi'_a=2\Pi_V=\frac{2e^2}{\pi}(\delta^{\mu\nu}-q^\mu q^\nu/q^2)}$: transverse, but twice the Schwinger mass$^2$. In the language of Lemma~\ref{lem:hat},
+$g(m)=\frac{e^2}{\pi}T^{\mu\nu}[1-2h(m)]$ with $h(M)=\int_0^1dx\,\frac{M^2}{M^2+x(1-x)q^2}$: $g(0^+)=+1$, $g(\infty)=-1$ (\texttt{gw\_variants.py}, Part~4). One massless fermion at $m\to0$
+plus a ghost that fails to decouple at $m\to\infty$. A gauge-invariantly regulated ghost would instead give $2-1=1$; the answer depends on a regulator the construction does not supply.
+\item Axial symmetry: the action is exactly invariant, the Jacobian is zero ($R=0$), and the conserved Noether current is nonlocal. The local bilinear $j_5^\mu$ has the same expectation value as in
+BMHV (it only sees $S^{\rm odd}$) and keeps the standard anomaly; but the current that couples to $A$ is no longer the local $j^\mu$ (its response is doubled).
+\item Chiral model, reading $S_\chi=S^{\rm odd}_{\rm std}$: the same identity gives $\Pi=2\Pi_{\rm std}$, i.e.\ $a=0$ and doubled.
+\item Chiral model, L\"uscher reading ($\ghf=\gf$, action $\bar\psi P_-D'_aP_+\psi$): $\det(P_-D'_aP_+)=\det_-(\Db^2+\hat\partial^2)\,/\det\Db_{+-}$. The first factor is real and equals the full
+\emph{vector-like} $W_{\rm BMHV}$ (nonzero modes of $\Db^2$ pair between chiralities); the second is the inverse of the unregulated 2D Weyl determinant, $\hat k$-independent, zero in DR.
+Result: $\Pi=\Pi_V$, no $\epsilon$-odd part: \textbf{the anomaly is lost}, together with the chiral nature of the fermion.
+\end{itemize}
+\textbf{Verdict (a): negative.} $R=0$ is the DR analogue of ``$D^{-1}-a/2$ is chirally symmetric'', and like its lattice counterpart it is nonlocal; the price is an unregulated ghost and
+a wrong determinant.
+
+\subsection{(b) $R=c\,\hd/\mu^2$: an honest GW relation, equivalent to BMHV at one loop}
+With $X=(\Db^2+\hat\partial^2)^{-1}$ and $(\Db X+i\rho\hat{\sla k})^2=\Db^2X^2-\rho^2\hat k^2$,
+\begin{equation}
+D'_b=\big(\Db X+i\rho\hat{\sla k}\big)\big(\Db^2X^2-\rho^2\hat k^2\big)^{-1},\qquad
+D'_{b,0}=i\,\frac{\bar{\sla p}\,p^2-\rho\,\hat{\sla k}\,p^4}{\bar p^2+\rho^2\hat k^2p^4},\qquad
+\bar p^2+\rho^2m^2p^4=\rho^2m^2(\bar p^2+M_1^2)(\bar p^2+M_2^2),
+\end{equation}
+\begin{equation}
+M_{1,2}=\frac{\sqrt{1+4\rho^2m^4}\mp1}{2\rho m},\qquad M_1M_2=m^2,\qquad M_1\simeq\rho m^3,\quad M_2\simeq\frac1{\rho m}\quad(\rho m^2\ll1).
+\end{equation}
+\emph{Structure.} $R$ is field independent, evanescent, polynomial in $\hat k$ and ultralocal in $\bar x$; $D'_b$ is vector covariant; $\ghf=\gf(1-RD'_b)$ squares to one and $\hat P_\pm S'=S'P_\mp$.
+$D'_{b,0}$ is analytic at real $\bar p$ and bounded, $|D'_{b,0}|\to1/\rho m$ at large $\bar p$, like the overlap operator, with $2\rho|\hat k|$ in the role of $a$. Differences from the overlap: $D'_b$ is anti-Hermitian, not
+$\gf$-Hermitian, $R^2=-4\rho^2\hat k^2\le0$, and $D'_b$ has poles at $\bar p^2=-M_{1}^2,-M_2^2$.
+
+\emph{Is it regulated?} Exactly, for any coupling,
+\begin{equation}
+\boxed{W'_b(m)=2W(m)-W(M_1)-W(M_2)+{\rm const}} ,
+\label{eq:PV}
+\end{equation}
+two fermions of mass $m$ and two ghosts of masses $M_1,M_2$: at fixed $\hat k$ the theory is Pauli--Villars regulated ($2-1-1=0$), so the fixed-$m$ one-loop integrals are absolutely convergent and Lemma~\ref{lem:hat} applies.
+\textsc{[S]}: \eqref{eq:PV} holds for $\ln|\det|$ in the matrix model, and at $O(A^2)$ the 2D integral of the vacuum polarization computed from $W'=-\Tr\ln S'$ equals that of
+$2B_m-B_{M_1}-B_{M_2}$ to $10^{-15}$ for vector and chiral couplings at three $(m,\rho)$ and $q\neq0$.
+
+\emph{Vector vacuum polarization.} $g(m)=\frac{e^2}{\pi}T^{\mu\nu}\,[h(M_1)+h(M_2)-2h(m)]$, transverse at every $m$ (closed form confirmed by the 2D quadrature). $g(0^+)=1$ ($M_1\to0$, $M_2\to\infty$), $g(\infty)=0$ (all masses heavy), so
+\begin{equation}
+\boxed{\Pi'_b=\Pi_V=\frac{e^2}{\pi}\Big(\delta^{\mu\nu}-\frac{q^\mu q^\nu}{q^2}\Big)},\qquad\text{independent of } c,\mu .
+\end{equation}
+\emph{Anomaly from L\"uscher's Jacobian with a local $R$.} $\cA'(x)=\tr[\gf RD'_b](x,x)=\int d^n\hat k\,g_J$, and at $O(A)$
+\begin{equation}
+g_J(m)=2\,\tr\Big[\gf\Big(1-\frac{\Lambda}{\rho^2m^2(\Lambda+M_1^2)(\Lambda+M_2^2)}\Big)\Big]_{\Lambda=-\Db^2}=\frac e\pi F_{12}(q)\,\frac{h(M_2)-h(M_1)}{\sqrt{1+4\rho^2m^4}}
+\end{equation}
+(confirmed by direct 2D quadrature of $\tr[\gf RD'_{b,1}]$, to $10^{-10}$). $g_J(0^+)=\frac e\pi F_{12}$, $g_J(\infty)=0$, hence
+\begin{equation}
+\boxed{\cA'=+\frac e\pi F_{12},\qquad\partial_\mu\langle j_5^\mu\rangle=-\frac e\pi\,\epsilon^{\mu\nu}\partial_\mu A_\nu},
+\end{equation}
+the correct coefficient, independent of $c$ and $\mu$. Here the mechanism is that of Fujikawa/L\"uscher: a local, field-independent $R$, and a regulator mass $M_2=1/\rho|\hat k|\to\infty$.
+
+\emph{Chiral model.} Reading $S_\chi=S^{\rm odd}_{\rm std}$: by \eqref{eq:PV} and the lemma, $\Pi'_b=[2g_{\rm std}(0^+)-g_{\rm std}(0^+)-g_{\rm std}(\infty)]-0=\Pi_{\rm std}$ for any coupling, so
+$\boxed{a=0}$, unchanged (2D quadrature: $g(m{=}0.02)=\Pi_{\rm JR}(0,-1)$ to $1.5\times10^{-3}$, $g(m{=}40)=0$; the trace vanishes at every $m$). L\"uscher reading on the vector $D'_b$:
+the variation $\Tr[\delta D'\hat P_+S']$ has symmetric part from $\frac12\delta\ln\det D'_b\to\frac12\Pi_V$, is transverse on the second index by covariance, and has divergence $\frac i2\int\omega\cA'$; in 2D these three
+facts fix $K=\frac12(\delta-i\epsilon)\Pi_V$, the same covariant current as with $R_A$ (\textsc{[P]} given the boxed results; not separately computed).
+
+\textbf{Verdict (b).} It \emph{is} an honest continuum GW fermion at the level tested: covariant, regulated at one loop, correct $\Pi_V$, and the correct anomaly from $-\Tr[\alpha\gf RD']$ with a genuinely local $R$, with no $c$ or $\mu$ dependence.
+It is \emph{not} a new tool, for these reasons.
+\begin{enumerate}
+\item At one loop it is \emph{equivalent} to standard BMHV: $W'_b=W_{\rm BMHV}$ at $O(A^2)$ for vector and chiral couplings. It neither changes $a$ nor generates the counterterm \eqref{eq:ct};
+in the L\"uscher form it gives the same $K$ as $R_A$. Proposition~\ref{prop:taut} applies unchanged: $\cA'=-\langle\bar\psi\{\gf,D'\}\psi\rangle$.
+\item $D'_b$ is not uniformly local: the ghost pole $M_1\simeq\rho|\hat k|^3$ gives a range $1/M_1\to\infty$ exactly in the region $\hat k\to0$ from which the DR value comes. The limits do not commute: $\rho\to0$ first gives case (a) and $2\Pi_V$.
+\item The $\hat k$ integral is a spectator ($g(\infty)=0$): all regulation is done by $R$ acting as a Pauli--Villars mass $1/\rho|\hat k|$. Evanescence of $R$ plays no role beyond supplying a $\gf$-commuting matrix; the same construction
+exists in strictly two dimensions with a flavour doublet, $\hat{\sla k}\to m\gf\tau_1$.
+\item At fixed $\hat k$ it is a higher-derivative system with two ghosts; nothing is known beyond one loop with external $A$ (dynamical photons, $\mu$-independence at higher order, unitarity).
+\end{enumerate}
+\emph{Relation to Sec.~\ref{sec:literal}.} That computation is the member $E=\frac12R_0$ of the same family and fails because $R_0$ does not commute with $g(\bar x)$. With a covariant field-independent $E$, Conjecture~B
+(``field-independent $R$ reproduces the finite counterterms'') has two further outcomes: $E=0$ gives a wrong theory, and $E\propto\hat{\sla k}$ gives standard BMHV back with $a=0$. In no reading tested does a field-independent $R$ produce the counterterm.
+
+\section{What is proven, verified, conjectured; weak points}
+\begin{itemize}
+\item \textsc{[P,S]} Eqs.~\eqref{eq:RA}, \eqref{eq:proj}; Propositions~\ref{prop:cov} (for $R$ with $[g,R]\neq0$ only), \ref{prop:taut}; Lemma~\ref{lem:hat}; local Ward identity \eqref{eq:defWI}; $a=0$; Eq.~\eqref{eq:PV} and the operator forms of Sec.~\ref{sec:variants}.
+\item \textsc{[S]} All one-loop numbers: $\Pi_V$, anomaly coefficient, $a=0$, Eq.~\eqref{eq:gen}, $-\frac{e^2}{6\pi}c_+c_-$, $K^{\mu\rho}$. Exact in $q$, $O(A^2)$ (resp.\ $O(A)$) only.
+\item \textsc{[S]} Sec.~\ref{sec:variants}: closed forms for $g(m)$ in case (b) by 2D quadrature at $q\ne0$; limits $m\to0^+,\infty$.
+\item \textsc{[C]} Conjecture~A proper (divergent sub-integrals); vanishing of higher-point evanescent contributions (power counting only); zero-mode remark; extension of Lemma~\ref{lem:hat} beyond one loop;
+Conjecture B$'$ beyond 2D/$O(A^2)$.
+\end{itemize}
+Weakest points: (1) Everything is one loop with external gauge fields; dynamical photons and multi-loop evanescent structure are untouched.
+(2) Lemma~\ref{lem:hat} is applied to integrals whose 2D versions converge absolutely; conditionally convergent cases were always evaluated by the Feynman-parameter engine instead,
+and the two methods were cross-checked only where both apply. (3) The L\"uscher form in DR is defined only through its variation; the measure term is not constructed, only constrained.
+(4) The 2D test of B$'$ is weak for the reason given above; the real test is 4D, where $\bar A^4$ and fermion--gauge counterterms exist and the pairing-independence of the
+covariant-current result is a nontrivial prediction. (5) Conjecture~B was tested in four members of the family $S^{\rm odd}+E$ only; the statement ``no field-independent $R$ generates the counterterm'' is not a theorem. (6) Signs in \eqref{eq:anom} and of $s$ in \eqref{eq:JR} are convention dependent; only magnitudes
+were compared with the literature. (7) In case (a) the result $2\Pi_V$ rests on the DR rule that a $\hat k$-independent determinant integrates to zero.
+\end{document}

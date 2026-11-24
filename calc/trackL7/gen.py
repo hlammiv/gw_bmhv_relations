@@ -1,0 +1,975 @@
+"""Track L7 (J9b): copy of calc/trackL6/gen.py extended to
+  (i)  an external momentum with an evanescent part, p = pbar + phat, eta = phat^2/p^2, expanded to O(eta)
+       (BMHV only; NDR is O(d) covariant and does not see phat), see FORM program below and hat-moment notes;
+  (ii) the S2 colours (one closed fermion loop at two loops; BM's one-loop S2 counterterms 'Gs' (GG) and '3s'
+       (GGG), copied from calc/refL5/gen.py, which reproduced E10/E11), class cls = 'S'; cls = 'P' is the
+       pure-gauge set of Track L6 (no closed fermion loop).
+Closed fermion loop: (-1) x Tr, P_R -> 1/2 (gamma5-odd half dropped: the two orientations of the triangle then give
+exactly the f^{abc} part, the d^{abc} part is the anomaly and is absent for an anomaly-free representation).
+
+Original L6 header:
+diagram generator (brute-force Wick contractions) + FORM/Forcer emitter for one- and two-loop
+propagator-type functions of a chiral non-abelian gauge theory in the pure-gauge colours (no closed fermion loop):
+  psibar psi,  psibar G psi (two kinematics),  cbar c.
+Schemes: NDR (d-dim algebra, anticommuting gamma5: P_R drops out of the open line) and BMHV with barred gamma P_R
+fermion vertices (open line = 4-dim algebra with barred momenta) and d-dimensional Yang-Mills vertices.
+
+Nothing is imported from calc/trackL*, calc/refL*.  The diagram list, symmetry factors and signs are NOT put in by
+hand: all Wick pairings of the vertex legs are enumerated, classified by graph isomorphism, and the weight of a
+class is (#pairings)/(prod n_type! x prod leg-symmetry); 1PI and connectedness are tested on the graph.
+
+Feynman rules (Peskin, Minkowski; g stripped; colour separately):
+  fermion propagator  i qslash/q^2              fermion vertex   i gamma^mu T^a
+  gluon propagator    -i [g - (1-xi) q q/q^2]/q^2
+  three-gluon vertex  f^{abc}[g^{mu nu}(k-p)^rho + g^{nu rho}(p-q)^mu + g^{rho mu}(q-k)^nu]   (all incoming)
+  four-gluon vertex   -i [f^{abe}f^{cde}(g^{mu rho}g^{nu sigma}-g^{mu sigma}g^{nu rho}) + (b<->c) + (b<->d)-type]
+  ghost propagator    i/q^2                     ghost vertex     -f^{abc} p_out^mu (a out-ghost, b gluon, c in-ghost)
+  closed ghost loop   -1;   each loop  i x (Euclidean MSbar integral),  a = g^2/16pi^2
+  one-loop counterterm vertices = coefficient x tree vertex (BM 2004.14398, pure-gauge colours):
+     Fk  psibar psi   -xi C2/eps  [+ (5+xi)/6 C2 finite in BMHV]         (barred, P_R in BMHV)
+     Fv  psibar G psi -xi C2/eps - (3+xi)/4 CA/eps
+     Gg  GG           (13/6 - xi/2) CA/eps  x i(-q^2 g + q q)             (d-dim)
+     3c  GGG          (17/12 - 3xi/4) CA/eps                              (d-dim)
+     Ck  cbar c       (3/4 - xi/4) CA/eps   x i q^2
+     Cv  cbar G c     -xi/2 CA/eps
+"""
+import os, sys, re, itertools, subprocess
+from fractions import Fraction as Fr
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FORM = os.path.expanduser('~/opt/form/bin/form')
+FORCER = os.path.expanduser('~/opt/src/forcer')
+FW = os.path.join(HERE, 'fw')
+
+# ------------------------------------------------------------------ vertex types
+#          legs                      coupling  leg-symmetry
+VT = {'F':  (['fb', 'f', 'g'],        1, 1),
+      '3':  (['g', 'g', 'g'],         1, 6),
+      '4':  (['g', 'g', 'g', 'g'],    2, 24),
+      'C':  (['cb', 'c', 'g'],        1, 1),
+      'Fk': (['fb', 'f'],             0, 1),
+      'Fv': (['fb', 'f', 'g'],        1, 1),
+      'Gg': (['g', 'g'],              0, 2),
+      '3c': (['g', 'g', 'g'],         1, 6),
+      'Ck': (['cb', 'c'],             0, 1),
+      'Cv': (['cb', 'c', 'g'],        1, 1),
+      'R':  (['f', 'c'],              1, 1),      # Rbar s psi source vertex (Rbar external, momentum leaves there)
+      'Rv': (['f', 'c'],              1, 1),
+      'Gs': (['g', 'g'],              0, 2),      # S2 part of BM's one-loop GG counterterm (singular, evanescent, finite)
+      '3s': (['g', 'g', 'g'],         1, 6)}      # S2 part of BM's one-loop GGG counterterm
+CTP = ('Fk', 'Fv', 'Gg', '3c', 'Ck', 'Cv', 'Rv')
+CTS = ('Gs', '3s')
+CT = CTP + CTS
+SRC = ('R', 'Rv')
+EXT = {'eo': 'f', 'ei': 'fb', 'eg': 'g', 'co': 'c', 'ci': 'cb'}     # leg type carried by the external node
+MATCH = {'f': 'fb', 'fb': 'f', 'g': 'g', 'c': 'cb', 'cb': 'c'}
+
+
+def contents(extern, loops, nct, cls='P'):
+    """all multisets of vertices with the right power of g, exactly nct counterterm vertices
+    (cls 'P': pure-gauge counterterms; cls 'S': only the S2 counterterms)"""
+    ctset = CTP if cls == 'P' else CTS
+    E = len(extern)
+    rfun = 'eo' not in extern and 'ei' in extern          # Rbar c psi: exactly one source vertex
+    gpow = E - 2 + 2 * (loops + nct)      # a counterterm vertex counts like its tree vertex + one loop
+    if rfun:
+        gpow += 1
+    tree = ['F', '3', '4', 'C']
+    out = []
+    for nf in range(0, gpow + 1):
+        for n3 in range(0, gpow + 1):
+            for n4 in range(0, gpow // 2 + 1):
+                for ncg in range(0, gpow + 1):
+                    base = {'F': nf, '3': n3, '4': n4, 'C': ncg}
+                    w = nf + n3 + 2 * n4 + ncg
+                    if 'ei' not in extern and nf and cls == 'P':
+                        continue
+                    for cts in itertools.combinations_with_replacement(ctset, nct):
+                        wc = sum(VT[c][1] for c in cts)
+                        if 'eo' in extern and nf + cts.count('Fv') < 2:
+                            continue
+                        if 'ei' not in extern and ('Fv' in cts or 'Fk' in cts):
+                            continue
+                        nsrc = 1 if (rfun and 'Rv' not in cts) else 0
+                        if rfun and cts.count('Rv') > 1:
+                            continue
+                        if not rfun and 'Rv' in cts:
+                            continue
+                        if w + nsrc + wc + 2 * nct != gpow:
+                            continue
+                        c = dict(base)
+                        if nsrc:
+                            c['R'] = 1
+                        for t in cts:
+                            c[t] = c.get(t, 0) + 1
+                        out.append({k: v for k, v in c.items() if v})
+    return out
+
+
+class Graph:
+    pass
+
+
+def enumerate_graphs(extern, content, loops, cls='P'):
+    """returns list of Graph (one representative pairing per isomorphism class, with weight)"""
+    nodes = [(e, e) for e in extern]
+    for t in sorted(content):
+        for n in range(content[t]):
+            nodes.append(('%s#%d' % (t, n), t))
+    names = [n for n, _ in nodes]
+    ntype = dict(nodes)
+    legs = []
+    for n, t in nodes:
+        if t in EXT:
+            legs.append((n, 0, EXT[t]))
+        else:
+            for li, lt in enumerate(VT[t][0]):
+                legs.append((n, li, lt))
+    nint = len(nodes) - len(extern)
+    if len(legs) % 2:
+        return []
+    I = len(legs) // 2 - len(extern)
+    if I - nint + 1 != loops:
+        return []
+    for typ in ('f', 'c'):
+        if sum(1 for l in legs if l[2] == typ) != sum(1 for l in legs if l[2] == MATCH[typ]):
+            return []
+    # permutation group of identical internal vertices
+    groups = {}
+    for n, t in nodes:
+        if t not in EXT:
+            groups.setdefault(t, []).append(n)
+    gl = [groups[t] for t in sorted(groups)]
+    perms = []
+    for combo in itertools.product(*[itertools.permutations(g) for g in gl]):
+        mp = {e: e for e in extern}
+        for g, pm in zip(gl, combo):
+            for a, b in zip(g, pm):
+                mp[a] = b
+        perms.append(mp)
+
+    def key_of(pairs):
+        best = None
+        for mp in perms:
+            ed = []
+            for (a, b) in pairs:
+                la, lb = legs[a], legs[b]
+                if la[2] == 'g':
+                    x, y = sorted((mp[la[0]], mp[lb[0]]))
+                    ed.append(('g', x, y))
+                else:
+                    if la[2] in ('f', 'c'):          # orient from the bar leg to the unbarred one
+                        la, lb = lb, la
+                    ed.append((lb[2], mp[la[0]], mp[lb[0]]))
+            ed = tuple(sorted(ed))
+            if best is None or ed < best:
+                best = ed
+        return best
+
+    classes = {}
+
+    def rec(free, pairs):
+        if not free:
+            k = key_of(pairs)
+            if k in classes:
+                classes[k][0] += 1
+            else:
+                classes[k] = [1, list(pairs)]
+            return
+        a = free[0]
+        for b in free[1:]:
+            if legs[b][2] != MATCH[legs[a][2]] or legs[b][0] == legs[a][0]:
+                continue
+            if legs[a][0] in extern and legs[b][0] in extern:
+                continue
+            rest = [x for x in free if x != a and x != b]
+            pairs.append((a, b))
+            rec(rest, pairs)
+            pairs.pop()
+
+    rec(list(range(len(legs))), [])
+    norm = Fr(1)
+    for t, g in groups.items():
+        f = 1
+        for i in range(2, len(g) + 1):
+            f *= i
+        norm *= f * VT[t][2] ** len(g)
+    out = []
+    for k, (cnt, pairs) in sorted(classes.items()):
+        G = Graph()
+        G.extern, G.content, G.loops, G.key = list(extern), dict(content), loops, k
+        G.ntype = ntype
+        G.weight = Fr(cnt) / norm
+        G.edges = []
+        for (a, b) in pairs:
+            la, lb = legs[a], legs[b]
+            kind = 'g' if la[2] == 'g' else ('f' if la[2] in ('f', 'fb') else 'c')
+            if la[2] in ('f', 'c'):
+                la, lb = lb, la            # a = bar-leg side: arrow a -> b
+            if kind == 'g' and lb[0] in extern:
+                la, lb = lb, la            # external gluon: a = eg
+            G.edges.append(dict(kind=kind, a=(la[0], la[1]), b=(lb[0], lb[1])))
+        G.cls = cls
+        if good(G, cls):
+            out.append(G)
+    return out
+
+
+def internal_edges(G):
+    return [e for e in G.edges if e['a'][0] not in G.extern and e['b'][0] not in G.extern]
+
+
+def connected(nodes, edges):
+    nodes = list(nodes)
+    if not nodes:
+        return True
+    seen = {nodes[0]}
+    stack = [nodes[0]]
+    while stack:
+        x = stack.pop()
+        for e in edges:
+            for u, v in ((e['a'][0], e['b'][0]), (e['b'][0], e['a'][0])):
+                if u == x and v not in seen:
+                    seen.add(v)
+                    stack.append(v)
+    return len(seen) == len(nodes)
+
+
+def good(G, cls='P'):
+    allnodes = list(G.ntype)
+    if not connected(allnodes, G.edges):
+        return False
+    for e in internal_edges(G):                      # 1PI
+        if not connected(allnodes, [x for x in G.edges if x is not e]):
+            return False
+    nfv = sum(1 for n, t in G.ntype.items() if t in ('F', 'Fk', 'Fv'))
+    online = [n for n in fermion_line(G) if G.ntype[n] not in SRC] if 'ei' in G.extern else []
+    if cls == 'P':
+        # no closed fermion loop: every fermionic vertex must lie on the open line
+        if nfv:
+            if 'ei' not in G.extern:
+                return False
+            if len(online) != nfv:
+                return False
+        return True
+    # cls 'S': exactly one closed fermion loop (no counterterm) or none (one S2 counterterm vertex)
+    if 'ei' in G.extern and not fermion_line(G):
+        return False
+    loops_f = fermion_loops(G)
+    if loops_f and loops_f[0] == ['bad']:
+        return False
+    if sum(len(l) for l in loops_f) + len(online) != nfv:
+        return False
+    nct = sum(1 for t in G.ntype.values() if t in CT)
+    if nct == 0:
+        return len(loops_f) == 1 and all(G.ntype[n] == 'F' for n in loops_f[0])
+    return len(loops_f) == 0
+
+
+def fermion_loops(G):
+    """closed fermion loops: lists of nodes in Dirac order (same walking rule as fermion_line)"""
+    online = set(fermion_line(G)) if 'ei' in G.extern else set()
+    nxt = {}
+    for e in G.edges:
+        if e['kind'] == 'f':
+            nxt[e['b'][0]] = e['a'][0]
+    seen = set()
+    out = []
+    for n, t in G.ntype.items():
+        if t not in ('F', 'Fk', 'Fv') or n in online or n in seen:
+            continue
+        cyc = [n]
+        cur = nxt.get(n)
+        while cur is not None and cur != n and cur not in G.extern and len(cyc) < 20:
+            cyc.append(cur)
+            cur = nxt.get(cur)
+        if cur != n:
+            return [['bad']]
+        seen.update(cyc)
+        out.append(cyc)
+    return out
+
+
+def source_node(G):
+    s = [n for n, t in G.ntype.items() if t in SRC]
+    return s[0] if s else None
+
+
+def fermion_line(G):
+    """list of (node, momentum-edge leaving towards the next node) from the psibar end (eo) to the psi end (ei)"""
+    line = []
+    cur = 'eo'
+    if 'eo' not in G.extern:
+        cur = source_node(G)
+        line.append(cur)
+    while True:
+        e = [x for x in G.edges if x['kind'] == 'f' and x['b'][0] == cur]
+        if not e:
+            return []
+        n = e[0]['a'][0]
+        if n == 'ei':
+            return line
+        line.append(n)
+        cur = n
+        if len(line) > 20:
+            return []
+
+
+def ghost_loops(G):
+    nxt = {}
+    for e in G.edges:
+        if e['kind'] == 'c':
+            nxt[e['a'][0]] = e['b'][0]
+    n = 0
+    seen = set()
+    for s in list(nxt):
+        if s in seen or s in G.extern:
+            continue
+        cur = s
+        path = []
+        while cur in nxt and cur not in path and cur not in G.extern:
+            path.append(cur)
+            cur = nxt[cur]
+        if cur == s:
+            n += 1
+            seen.update(path)
+    return n
+
+
+# ------------------------------------------------------------------ momenta
+def V(**kw):
+    return {k: Fr(v) for k, v in kw.items() if v != 0}
+
+
+def vadd(*vs):
+    out = {}
+    for v in vs:
+        for k, c in v.items():
+            out[k] = out.get(k, 0) + c
+    return {k: c for k, c in out.items() if c != 0}
+
+
+def vneg(v):
+    return {k: -c for k, c in v.items()}
+
+
+def vsub(a, b):
+    return vadd(a, vneg(b))
+
+
+P = V(p=1)
+FAM = {2: [V(k1=1), V(p=1, k1=-1), V(k2=1), V(p=1, k2=-1), V(k1=1, k2=-1)], 1: [V(k1=1), V(p=1, k1=-1)]}
+
+
+def fam_index(v, loops):
+    for i, f in enumerate(FAM[loops]):
+        if v == f or v == vneg(f):
+            return i + 1
+    return None
+
+
+def route(G, extmom):
+    """assign momenta (flowing a -> b) to all edges; internal ones inside the propagator family"""
+    mom = {}
+    for i, e in enumerate(G.edges):
+        for end in ('a', 'b'):
+            if e[end][0] in G.extern:
+                mom[i] = extmom[e[end][0]]
+    ie = [i for i, e in enumerate(G.edges) if i not in mom]
+    inodes = [n for n in G.ntype if n not in G.extern]
+    src = source_node(G)
+    sink = {src: extmom['src']} if src else {}
+    cands = FAM[G.loops] + [vneg(f) for f in FAM[G.loops]]
+    for chords in itertools.combinations(ie, G.loops):
+        tree = [G.edges[i] for i in ie if i not in chords]
+        if len(tree) != len(inodes) - 1 or not connected(inodes, tree):
+            continue
+        for assign in itertools.product(cands, repeat=G.loops):
+            if G.loops == 2:      # the two chord momenta must be independent loop momenta
+                det = assign[0].get('k1', 0) * assign[1].get('k2', 0) - assign[0].get('k2', 0) * assign[1].get('k1', 0)
+                if det == 0:
+                    continue
+            m = dict(mom)
+            for c, a in zip(chords, assign):
+                m[c] = a
+            ok = True
+            while len(m) < len(G.edges) and ok:
+                progress = False
+                for n in inodes:
+                    unk = [i for i, e in enumerate(G.edges) if i not in m and n in (e['a'][0], e['b'][0])]
+                    if len(unk) != 1:
+                        continue
+                    tot = vneg(sink.get(n, {}))
+                    for i, e in enumerate(G.edges):
+                        if i in m:
+                            if e['b'][0] == n:
+                                tot = vadd(tot, m[i])
+                            if e['a'][0] == n:
+                                tot = vsub(tot, m[i])
+                    u = unk[0]
+                    m[u] = vneg(tot) if G.edges[u]['b'][0] == n else tot
+                    if fam_index(m[u], G.loops) is None:
+                        ok = False
+                    progress = True
+                    break
+                if not progress:
+                    ok = False
+            if not ok:
+                continue
+            # verify conservation everywhere
+            for n in inodes:
+                tot = vneg(sink.get(n, {}))
+                for i, e in enumerate(G.edges):
+                    if e['b'][0] == n:
+                        tot = vadd(tot, m[i])
+                    if e['a'][0] == n:
+                        tot = vsub(tot, m[i])
+                assert tot == {}, (n, tot)
+            if all(fam_index(m[i], G.loops) is not None for i in ie):
+                return m
+    raise RuntimeError('no routing for %s' % (G.key,))
+
+
+# ------------------------------------------------------------------ colour
+def _contract(traces, N, memo):
+    """product of traces of fundamental generators, every adjoint label occurring exactly twice; exact Fierz
+    reduction  T^a_ij T^a_kl = (d_il d_jk - d_ij d_kl / N)/2.  traces: tuple of tuples of labels."""
+    traces = tuple(sorted(traces))
+    if traces in memo:
+        return memo[traces]
+    pos = None
+    for ti, t in enumerate(traces):
+        if t:
+            pos = (ti, 0)
+            break
+    if pos is None:
+        val = Fr(N) ** len(traces)
+        memo[traces] = val
+        return val
+    ti, _ = pos
+    t = traces[ti]
+    a = t[0]
+    rest = [x for k, x in enumerate(traces) if k != ti]
+    if a in t[1:]:
+        k = t.index(a, 1)
+        A, B = t[1:k], t[k + 1:]
+        val = Fr(1, 2) * (_contract(tuple(rest + [A, B]), N, memo) - _contract(tuple(rest + [A + B]), N, memo) / N)
+    else:
+        tj = [k for k, x in enumerate(rest) if a in x][0]
+        u = rest[tj]
+        k = u.index(a)
+        Bm = u[k + 1:] + u[:k]
+        A = t[1:]
+        rest2 = [x for kk, x in enumerate(rest) if kk != tj]
+        val = Fr(1, 2) * (_contract(tuple(rest2 + [A + Bm]), N, memo) - _contract(tuple(rest2 + [A, Bm]), N, memo) / N)
+    memo[traces] = val
+    return val
+
+
+def colour_value(chain, fs, mode, N, loopchains=()):
+    """exact colour factor (re, im) as Fractions.  mode 'V','R': X^X = c T^X (external label 'X'); 'S': X = c 1;
+    'G': X^{ab} = c delta^{ab}.  f^{abc} = -2i (Tr[T^a T^b T^c] - Tr[T^b T^a T^c])."""
+    nadj = N * N - 1
+    seq = tuple((['X'] if mode in ('V', 'R') else []) + list(chain))
+    base = [seq] if (seq or mode != 'G') else []
+    base += [tuple(lc) for lc in loopchains]          # closed fermion loops: one fundamental trace each
+    memo = {}
+    tot = Fr(0)
+    nf = len(fs)
+    for mask in range(2 ** nf):
+        tr = list(base)
+        sign = 1
+        for n, (a, b, c) in enumerate(fs):
+            if mask >> n & 1:
+                tr.append((b, a, c))
+                sign = -sign
+            else:
+                tr.append((a, b, c))
+        tot += sign * _contract(tuple(tr), N, memo)
+    tot *= Fr(2) ** nf                      # (-2i)^nf = 2^nf (-i)^nf
+    ph = [(1, 0), (0, -1), (-1, 0), (0, 1)][nf % 4]
+    if mode in ('V', 'R'):
+        tot /= Fr(nadj, 2)
+    elif mode == 'S':
+        tot /= N
+    else:
+        tot /= nadj
+    return (tot * ph[0], tot * ph[1])
+
+
+def basis_vals(N, deg, mode):
+    C2, CA = Fr(N * N - 1, 2 * N), Fr(N)
+    if mode == 'G':
+        return [CA ** deg]
+    return [C2 ** (deg - k) * CA ** k for k in range(deg + 1)]
+
+
+def basis_names(deg, mode):
+    if mode == 'G':
+        return ['CA^%d' % deg]
+    return ['C2^%d*CA^%d' % (deg - k, k) for k in range(deg + 1)]
+
+
+def fit_colour(chain, fs, mode, deg, loopchains=()):
+    """exact coefficients (re, im) over the basis C2^(deg-k) CA^k (mode 'G': CA^deg), from N = 2..5 (over-determined).
+    With a closed fermion loop (one fundamental flavour, S2 = 1/2) the value is divided by S2 and fitted with degree
+    deg-1; the basis names then carry '*S2'."""
+    Ns = (2, 3, 4, 5)
+    vals = [colour_value(chain, fs, mode, N, loopchains) for N in Ns]
+    if loopchains:
+        assert len(loopchains) == 1
+        vals = [(2 * a, 2 * b) for a, b in vals]
+        deg -= 1
+    import sympy as sp
+    out = []
+    for part in (0, 1):
+        nb = len(basis_vals(2, deg, mode))
+        M = sp.Matrix([[sp.Rational(b.numerator, b.denominator) for b in basis_vals(N, deg, mode)] for N in Ns])
+        y = sp.Matrix([sp.Rational(v[part].numerator, v[part].denominator) for v in vals])
+        c = M[:nb, :].LUsolve(y[:nb, :])
+        assert (M * c - y) == sp.zeros(len(Ns), 1), ('colour fit failed', chain, fs, vals)
+        out.append([Fr(int(x.p), int(x.q)) for x in c])
+    return list(zip(out[0], out[1]))      # (re, im) per basis element
+
+
+# ------------------------------------------------------------------ FORM strings
+def cs(c):
+    c = Fr(c)
+    return '(%d)' % c.numerator if c.denominator == 1 else '(%d/%d)' % (c.numerator, c.denominator)
+
+
+FULL = {'k1': 'KK1', 'k2': 'KK2', 'p': 'p'}
+BAR = {'k1': 'kb1', 'k2': 'kb2', 'p': 'pb'}
+
+
+def vidx(v, i):
+    if not v:
+        return '0'
+    return '(' + '+'.join('%s*%s(%s)' % (cs(c), FULL[k], i) for k, c in sorted(v.items())) + ')'
+
+
+def vslash(v, bm, line=1):
+    names = BAR if bm else FULL
+    if not v:
+        return '0'
+    return '(' + '+'.join('%s*g_(%d,%s)' % (cs(c), line, names[k]) for k, c in sorted(v.items())) + ')'
+
+
+def vbidx(v, i):
+    """barred momentum with a d-dim index: PBAR(i, full vector)"""
+    if not v:
+        return '0'
+    return '(' + '+'.join('%s*PBAR(%s,%s)' % (cs(c), i, FULL[k]) for k, c in sorted(v.items())) + ')'
+
+
+def vbdot(a, b):
+    t = ['%s*%s.%s' % (cs(ca * cb), BAR[ka], BAR[kb]) for ka, ca in a.items() for kb, cb in b.items()]
+    return '(' + '+'.join(t) + ')' if t else '0'
+
+
+def vdot(a, b):
+    t = ['%s*%s.%s' % (cs(ca * cb), FULL[ka], FULL[kb]) for ka, ca in a.items() for kb, cb in b.items()]
+    return '(' + '+'.join(t) + ')' if t else '0'
+
+
+def ct_coeff(t, bm):
+    if t == 'Fk':
+        return '(cC2*(-xi*epi%s))' % ('+5/6+xi/6' if bm else '')
+    if t == 'Fv':
+        return '(cC2*(-xi*epi)+cCA*(-3/4-xi/4)*epi)'
+    if t == 'Gg':
+        return '(cCA*(13/6-xi/2)*epi)'
+    if t == '3c':
+        return '(cCA*(17/12-3/4*xi)*epi)'
+    if t == 'Ck':
+        return '(cCA*(3/4-xi/4)*epi)'
+    if t == 'Cv':
+        return '(cCA*(-xi/2)*epi)'
+    if t == 'Rv':
+        return '(cCA*(-xi/2*epi%s))' % ('-xi/4' if bm else '')
+    if t == '3s':          # refL5 ggg_ct: times f V (NDR) or f Vbar (BMHV)
+        return '(cS2*((-2/3)*epi%s))' % ('+1/6' if bm else '')
+    raise ValueError(t)
+
+
+class Built:
+    pass
+
+
+def build(G, scheme, extmom, func):
+    """func: 'V' vertex, 'S' fermion self-energy, 'G' ghost self-energy.  Returns Built with a list of terms
+    (colour coefficient list over the basis, FORM numerator string without projector) and den powers."""
+    bm = (scheme == 'B')
+    mom = route(G, extmom)
+    cnt = [0]
+
+    def new(pref):
+        cnt[0] += 1
+        return '%s%d' % (pref, cnt[0])
+
+    # indices of gluon legs, colour labels of edges
+    gidx = {}
+    col = {}
+    for i, e in enumerate(G.edges):
+        lab = 'E%d' % i
+        if e['a'][0] in ('eg', 'ci', 'co') or e['b'][0] in ('eg', 'ci', 'co'):
+            lab = 'X'
+        for end in ('a', 'b'):
+            col[e[end]] = lab
+        if e['kind'] == 'g':
+            if e['a'][0] == 'eg':
+                gidx[e['b']] = 'muext'
+            else:
+                gidx[e['a']] = new('ix')
+                gidx[e['b']] = new('ix')
+    # two-point counterterm vertices are colour-diagonal: identify the labels of their two edges
+    for n, t in G.ntype.items():
+        if t in ('Gg', 'Ck', 'Gs'):
+            l0, l1 = col[(n, 0)], col[(n, 1)]
+            keep, drop = (l0, l1) if l0 == 'X' else (l1, l0)
+            for k in col:
+                if col[k] == drop:
+                    col[k] = keep
+    dens = {}
+    fac = ['i_^%d' % G.loops]
+    nprop = 0
+    for i, e in enumerate(G.edges):
+        if e['a'][0] in G.extern or e['b'][0] in G.extern:
+            continue
+        r = mom[i]
+        di = fam_index(r, G.loops)
+        nprop += 1
+        if e['kind'] == 'g':
+            ia, ib = gidx[e['a']], gidx[e['b']]
+            fac.append('(-i_)*(d_(%s,%s)-(1-xi)*%s*%s*den%d)*den%d' % (ia, ib, vidx(r, ia), vidx(r, ib), di, di))
+        elif e['kind'] == 'c':
+            fac.append('i_*den%d' % di)
+        # fermion propagators are put on the line below
+
+    def edge_of(node, leg):
+        for i, e in enumerate(G.edges):
+            if e['a'] == (node, leg):
+                return i, 'a'
+            if e['b'] == (node, leg):
+                return i, 'b'
+        raise KeyError((node, leg))
+
+    def incoming(node, leg):
+        i, end = edge_of(node, leg)
+        return mom[i] if end == 'b' else vneg(mom[i])
+
+    fs = []                 # colour f-triples common to all terms
+    terms4 = None           # four-gluon vertex: list of (extra f-triples, lorentz string)
+    for n, t in G.ntype.items():
+        if t in ('3', '3c'):
+            ids = [gidx[(n, l)] for l in range(3)]
+            ks = [incoming(n, l) for l in range(3)]
+            fs.append(tuple(col[(n, l)] for l in range(3)))
+            fac.append('(d_(%s,%s)*%s+d_(%s,%s)*%s+d_(%s,%s)*%s)' % (
+                ids[0], ids[1], vidx(vsub(ks[0], ks[1]), ids[2]),
+                ids[1], ids[2], vidx(vsub(ks[1], ks[2]), ids[0]),
+                ids[2], ids[0], vidx(vsub(ks[2], ks[0]), ids[1])))
+            if t == '3c':
+                fac.append(ct_coeff(t, bm))
+        elif t == '3s':
+            ids = [gidx[(n, l)] for l in range(3)]
+            ks = [incoming(n, l) for l in range(3)]
+            fs.append(tuple(col[(n, l)] for l in range(3)))
+            if bm:     # barred tree structure (refL5: f Vbar)
+                fac.append('(PBAR(%s,%s)*%s+PBAR(%s,%s)*%s+PBAR(%s,%s)*%s)' % (
+                    ids[0], ids[1], vbidx(vsub(ks[0], ks[1]), ids[2]),
+                    ids[1], ids[2], vbidx(vsub(ks[1], ks[2]), ids[0]),
+                    ids[2], ids[0], vbidx(vsub(ks[2], ks[0]), ids[1])))
+            else:
+                fac.append('(d_(%s,%s)*%s+d_(%s,%s)*%s+d_(%s,%s)*%s)' % (
+                    ids[0], ids[1], vidx(vsub(ks[0], ks[1]), ids[2]),
+                    ids[1], ids[2], vidx(vsub(ks[1], ks[2]), ids[0]),
+                    ids[2], ids[0], vidx(vsub(ks[2], ks[0]), ids[1])))
+            fac.append(ct_coeff(t, bm))
+        elif t == 'Gs':
+            # S2 part of BM's one-loop GG counterterm (refL5 gg_ct), units a S2:
+            #   NDR  i (2/3)/ep T,  T = g q^2 - q q
+            #   BMHV i [ (2/3/ep - 5/6) Tbar + (1/3)/ep gbar qhat^2 + (1/3) gbar qbar^2 ]
+            i0, e0 = edge_of(n, 0)
+            q = mom[i0]
+            ia, ib = gidx[(n, 0)], gidx[(n, 1)]
+            if bm:
+                Tb = '(PBAR(%s,%s)*%s-%s*%s)' % (ia, ib, vbdot(q, q), vbidx(q, ia), vbidx(q, ib))
+                ce = '0' if os.environ.get('L7_NO_CTE') else '(1/3)'      # sensitivity test: evanescent ct off
+                tf = '0' if os.environ.get('L7_SW') else '5/6'    # SW (2312.11291) convention: no transverse finite term
+                fac.append('i_*cS2*((2/3*epi-%s)*%s+%s*epi*PBAR(%s,%s)*(%s-%s)+(1/3)*PBAR(%s,%s)*%s)' % (tf,
+                    Tb, ce, ia, ib, vdot(q, q), vbdot(q, q), ia, ib, vbdot(q, q)))
+            else:
+                fac.append('i_*cS2*(2/3)*epi*(%s*d_(%s,%s)-%s*%s)' % (vdot(q, q), ia, ib, vidx(q, ia), vidx(q, ib)))
+        elif t == '4':
+            assert terms4 is None
+            m_, n_, r_, s_ = [gidx[(n, l)] for l in range(4)]
+            a_, b_, c_, d_ = [col[(n, l)] for l in range(4)]
+            ee = 'Q%s' % n
+            g = lambda x, y: 'd_(%s,%s)' % (x, y)
+            terms4 = [([(a_, b_, ee), (c_, d_, ee)], '(-i_)*(%s*%s-%s*%s)' % (g(m_, r_), g(n_, s_), g(m_, s_), g(n_, r_))),
+                      ([(a_, c_, ee), (b_, d_, ee)], '(-i_)*(%s*%s-%s*%s)' % (g(m_, n_), g(r_, s_), g(m_, s_), g(n_, r_))),
+                      ([(a_, d_, ee), (b_, c_, ee)], '(-i_)*(%s*%s-%s*%s)' % (g(m_, n_), g(r_, s_), g(m_, r_), g(n_, s_)))]
+        elif t in ('C', 'Cv'):
+            # legs: 0 cb (ghost leaves), 1 c (ghost enters), 2 gluon
+            i0, end0 = edge_of(n, 0)
+            assert end0 == 'a'
+            pout = mom[i0]
+            fs.append((col[(n, 0)], col[(n, 2)], col[(n, 1)]))
+            fac.append('(-1)*%s' % vidx(pout, gidx[(n, 2)]))
+            if t == 'Cv':
+                fac.append(ct_coeff(t, bm))
+        elif t == 'Ck':
+            i0, _ = edge_of(n, 0)
+            q = mom[i0]
+            fac.append('i_*%s*%s' % (vdot(q, q), ct_coeff(t, bm)))
+        elif t == 'Gg':
+            i0, e0 = edge_of(n, 0)
+            q = mom[i0]
+            ia, ib = gidx[(n, 0)], gidx[(n, 1)]
+            fac.append('i_*(-%s*d_(%s,%s)+%s*%s)*%s' % (vdot(q, q), ia, ib, vidx(q, ia), vidx(q, ib), ct_coeff(t, bm)))
+    # fermion line
+    chain = []
+    line = []
+    lidx = []
+    if 'ei' in G.extern:
+        nodes = fermion_line(G)
+        for pos, n in enumerate(nodes):
+            t = G.ntype[n]
+            i_in, _ = edge_of(n, 0 if t in SRC else 1)   # edge entering through the psi leg (momentum along the arrow)
+            if t in SRC:
+                chain.append(col[(n, 1)])
+                line.append('gi_(1)' + ('*' + ct_coeff(t, bm) if t == 'Rv' else ''))
+            elif t in ('F', 'Fv'):
+                gi = gidx[(n, 2)]
+                if bm:
+                    m = new('lm')
+                    lidx.append(m)
+                    line.append('i_*g_(1,%s)*PBAR(%s,%s)' % (m, m, gi))
+                else:
+                    line.append('i_*g_(1,%s)' % gi)
+                chain.append(col[(n, 2)])
+                if t == 'Fv':
+                    line.append(ct_coeff(t, bm))
+            elif t == 'Fk':
+                line.append('i_*%s*%s' % (vslash(mom[i_in], bm), ct_coeff(t, bm)))
+            if pos < len(nodes) - 1:
+                q = mom[i_in]
+                line.append('i_*%s*den%d' % (vslash(q, bm), fam_index(q, G.loops)))
+    # closed fermion loops (cls 'S'): Dirac line 2, (-1) x (1/2) [P_R, odd part dropped]
+    loopchains = []
+    lfac = []
+    for lp in (fermion_loops(G) if getattr(G, 'cls', 'P') == 'S' else []):
+        lc = []
+        for n in lp:
+            assert G.ntype[n] == 'F'
+            gi = gidx[(n, 2)]
+            if bm:
+                m = new('lm')
+                lfac.append('i_*g_(2,%s)*PBAR(%s,%s)' % (m, m, gi))
+            else:
+                lfac.append('i_*g_(2,%s)' % gi)
+            lc.append(col[(n, 2)])
+            i_in, _ = edge_of(n, 1)
+            q = mom[i_in]
+            lfac.append('i_*%s*den%d' % (vslash(q, bm, 2), fam_index(q, G.loops)))
+        lfac.append('(-1/2)')
+        loopchains.append(lc)
+    if lfac:
+        line.append('*'.join(lfac))
+    sign = (-1) ** ghost_loops(G)
+    B = Built()
+    B.G = G
+    B.mom = mom
+    B.nloops = G.loops
+    B.pref = '(%s)*(%s)' % (cs(G.weight * sign), '*'.join(fac))
+    B.line = '*'.join(line) if line else '1'
+    nct = sum(1 for t in G.ntype.values() if t in CT)
+    deg = G.loops                      # colour degree of the diagram itself (counterterm scalars via cC2, cCA)
+    B.terms = []
+    for extra_f, lor in (terms4 or [([], '1')]):
+        cf = fit_colour(chain, fs + extra_f, func, deg, loopchains)
+        B.terms.append((cf, lor))
+    B.basis = basis_names(deg - (1 if loopchains else 0), func)
+    if loopchains:
+        B.basis = [b + '*S2' for b in B.basis]
+    B.nct = nct
+    B.label = describe(G, mom)
+    return B
+
+
+def describe(G, mom):
+    def vs(v):
+        return '+'.join('%s%s' % ('' if c == 1 else ('-' if c == -1 else str(c)), k) for k, c in sorted(v.items())) or '0'
+    cont = ','.join('%s%s' % (t, '' if n == 1 else 'x%d' % n) for t, n in sorted(G.content.items()))
+    ed = ' '.join('%s:%s>%s[%s]' % (e['kind'], e['a'][0], e['b'][0], vs(mom[i])) for i, e in enumerate(G.edges))
+    return '{%s} w=%s  %s' % (cont, G.weight, ed)
+
+
+# ------------------------------------------------------------------ FORM program
+HDR = open(os.path.join(HERE, '..', 'trackM4', 'form_hdr.txt')).read()
+
+
+def form_program(exprs, scheme, nloops, outfile, hdr=HDR):
+    """exprs: list of (name, string).
+    BMHV with p = pbar + phat (L7).  Euclidean dot products (p^2 = 1): F_ij = k_i.k_j, F_ip = k_i.p = alpha_i,
+    eta = lam^2 = phat^2/p^2.  Write k_i = alpha_i p + x_i, x_i orthogonal to p, isotropic in the (d-1)-dim
+    complement with Gram G_ij = F_ij - F_ip F_jp.  Inside that complement the m = d-4 dimensional subspace
+    H_old = H' + w (w = unit vector in the (pbar, phat) plane orthogonal to p, H' = hat space orthogonal to phat)
+    plays the role of the old hat space: h_ij = x_i.x_j restricted to H_old has the Track-L5/L6 conditional moments
+    HM (hatmom.h).  With t_i = x_i.w,  w.uhat = sqrt(1-eta):
+        khat_i.khat_j = h_ij - eta t_i t_j + eta a_i a_j + sqrt(eta(1-eta)) (a_i t_j + a_j t_i)
+        khat_i.phat   = eta a_i + sqrt(eta(1-eta)) t_i ,   phat^2 = eta,   pbar^2 = 1 - eta
+    and, given h, x restricted to H_old is isotropic there:  E[t_i t_j | h] = h_ij / m  (odd moments vanish).
+    Truncation at O(eta): lam(:2) with sqrt(eta(1-eta)) -> lam (the correction is O(lam^3))."""
+    bm = (scheme == 'B')
+    body = '\n'.join('L %s = %s;' % (nm, s) for nm, s in exprs)
+    js = sorted(set(re.findall(r'\bix\d+\b', body)), key=lambda s: int(s[2:]))
+    ms = sorted(set(re.findall(r'\blm\d+\b', body)), key=lambda s: int(s[2:]))
+    L = [hdr.rstrip(), '#include- forcer.h',
+         'S xi,epi,dd,cC2,cCA,cS2,F11,F12,F22,F1p,F2p,G11,G12,G22,h11,h12,h22,H11,H12,H22,Hp1,Hp2,t1,t2;',
+         'S lam(:2);',
+         '#include- hatmom.h', 'S den1,...,den5;', 'V KK1,KK2,kb1,kb2,p,pb,ph;', 'CF PBAR;',
+         'I wq1,wq2,wq3;', 'I muext=dd%s;' % ''.join(',%s=dd' % j for j in js)]
+    if bm:
+        L.append('I muprj=4%s;' % ''.join(',%s=4' % m for m in ms))
+        L.append('Set L4: muprj%s;' % ''.join(',%s' % m for m in ms))
+    else:
+        L.append('I muprj=dd;')
+    L.append(body)
+    if bm:
+        bar = {'KK1': 'kb1', 'KK2': 'kb2', 'p': 'pb', 'ph': None}
+        vv = []
+        for x, bx in bar.items():
+            for y, by in bar.items():
+                vv.append('id PBAR(%s,%s) = %s;' % (x, y, '0' if (bx is None or by is None) else '%s.%s' % (bx, by)))
+        vi = []
+        for x, bx in bar.items():
+            vi.append('id PBAR(wq1?L4,%s) = %s;' % (x, '0' if bx is None else '%s(wq1)' % bx))
+            vi.append('id PBAR(%s,wq1?L4) = %s;' % (x, '0' if bx is None else '%s(wq1)' % bx))
+        L.append('repeat;\n id PBAR(wq1?,wq3?)*PBAR(wq2?,wq3?) = PBAR(wq1,wq2);\n'
+                 ' id PBAR(wq1?,wq3?)*PBAR(wq3?,wq2?) = PBAR(wq1,wq2);\n'
+                 ' id PBAR(wq3?,wq1?)*PBAR(wq3?,wq2?) = PBAR(wq1,wq2);\n'
+                 ' id PBAR(wq1?,wq1?) = 4;\nendrepeat;')
+        L.append('\n'.join(vv))
+        L.append('id PBAR(wq1?L4,wq2?L4) = d_(wq1,wq2);')
+        L.append('\n'.join(vi))
+        L.append('.sort')
+        L.append('#$bad = 0;\nif (count(PBAR,1)) $bad = 1;\n.sort\n#if `$bad\' != 0\n#message LEFTOVERPBAR\n#terminate\n#endif')
+        L.append('trace4,1;\ntrace4,2;')
+    else:
+        L.append('tracen,1;\ntracen,2;')
+    L.append('.sort')
+    if bm:
+        L.append('id KK1.kb1 = kb1.kb1; id KK1.kb2 = kb1.kb2; id KK2.kb1 = kb1.kb2; id KK2.kb2 = kb2.kb2;\n'
+                 'id KK1.pb = kb1.pb; id KK2.pb = kb2.pb; id p.kb1 = kb1.pb; id p.kb2 = kb2.pb; id p.pb = pb.pb;\n'
+                 'id ph.kb1 = 0; id ph.kb2 = 0; id ph.pb = 0;')
+        L.append('id kb1.kb1 = -(F11-H11); id kb1.kb2 = -(F12-H12); id kb2.kb2 = -(F22-H22); '
+                 'id kb1.pb = -(F1p-Hp1); id kb2.pb = -(F2p-Hp2); id pb.pb = -(1-lam^2);')
+        L.append('id KK1.ph = -Hp1; id KK2.ph = -Hp2; id p.ph = -lam^2; id ph.ph = -lam^2;')
+    L.append('id KK1.KK1 = -F11; id KK1.KK2 = -F12; id KK2.KK2 = -F22; id KK1.p = -F1p; id KK2.p = -F2p; id p.p = -1;')
+    L.append('id dd = 4-2*ep;')
+    L.append('.sort')
+    if bm:
+        L.append('id H11 = h11 + lam^2*(F1p^2-t1^2) + 2*lam*F1p*t1;\n'
+                 'id H12 = h12 + lam^2*(F1p*F2p-t1*t2) + lam*(F1p*t2+F2p*t1);\n'
+                 'id H22 = h22 + lam^2*(F2p^2-t2^2) + 2*lam*F2p*t2;\n'
+                 'id Hp1 = lam^2*F1p + lam*t1;\nid Hp2 = lam^2*F2p + lam*t2;\n.sort')
+        L.append('id t1^2 = h11*rat(-1,2*ep);\nid t2^2 = h22*rat(-1,2*ep);\nid t1*t2 = h12*rat(-1,2*ep);\n'
+                 'id t1 = 0;\nid t2 = 0;\n.sort')
+    L.append('Multiply h11*h12*h22;\nid h11^n1?*h12^n2?*h22^n3? = HM(n1-1,n2-1,n3-1);')
+    L.append('id G11 = F11 - F1p^2; id G12 = F12 - F1p*F2p; id G22 = F22 - F2p^2;\n.sort')
+    if nloops == 2:
+        L.append('id F11 = p1.p1; id F12 = p1.p3; id F22 = p3.p3; id F1p = p1.Q; id F2p = p3.Q;')
+        L.append('id den1^n? = (-1)^n*p1.p1^-n; id den2^n? = (-1)^n*p2.p2^-n; id den3^n? = (-1)^n*p3.p3^-n; '
+                 'id den4^n? = (-1)^n*p4.p4^-n; id den5^n? = (-1)^n*p5.p5^-n;')
+        L.append('Multiply vx(Q,-p1,-p2)*vx(p1,-p3,-p5)*vx(p2,p5,-p4)*vx(p3,p4,-Q);')
+    else:
+        L.append('id F11 = p1.p1; id F1p = p1.Q;')
+        L.append('id den1^n? = (-1)^n*p1.p1^-n; id den2^n? = (-1)^n*p2.p2^-n;')
+        L.append('Multiply vx(Q,-p1,-p2)*vx(p1,p2,-Q);')
+    L.append('.sort')
+    L.append('#$bad = 0;\nif (match(HM(?a))||count(KK1,1,KK2,1,kb1,1,kb2,1,p,1,pb,1,ph,1,h11,1,h12,1,h22,1,G11,1,G12,1,G22,1,'
+             'H11,1,H12,1,H22,1,Hp1,1,Hp2,1,t1,1,t2,1,'
+             'F11,1,F12,1,F22,1,F1p,1,F2p,1,den1,1,den2,1,den3,1,den4,1,den5,1)) $bad = 1;\n.sort\n'
+             '#if `$bad\' != 0\n#message LEFTOVER\n#terminate\n#endif')
+    L.append('#call Forcer(msbarexpand=4,keepzeta2)\nB ep;\n.sort\nFormat nospaces;\nFormat 250;')
+    for nm, _ in exprs:
+        L.append('#write <%s> "%s=%%E;", %s' % (outfile, nm, nm))
+    L.append('.end')
+    return '\n'.join(L) + '\n'
+
+
+def run_form(prog, tag):
+    os.makedirs(FW, exist_ok=True)
+    fn = os.path.join(FW, tag + '.frm')
+    open(fn, 'w').write(prog)
+    out = os.path.join(FW, tag + '.res')
+    if os.path.exists(out):
+        os.remove(out)
+    env = dict(os.environ, OMP_NUM_THREADS='1')
+    r = subprocess.run([FORM, '-q', '-p', FORCER + ':' + HERE, tag + '.frm'], cwd=FW, capture_output=True, text=True,
+                       env=env)
+    open(os.path.join(FW, tag + '.log'), 'w').write(r.stdout + r.stderr)
+    if r.returncode != 0 or not os.path.exists(out):
+        sys.stderr.write(r.stdout[-3000:] + r.stderr[-2000:])
+        raise RuntimeError('FORM failed: ' + tag)
+    return open(out).read()
+
+
+def truncate_ep(ex, nmax):
+    """drop the top-level brackets ep^n*(...) with n > nmax from a FORM expression printed with 'B ep'"""
+    terms, depth, start = [], 0, 0
+    for i, ch in enumerate(ex):
+        if ch == '(':
+            depth += 1
+        elif ch == ')':
+            depth -= 1
+        elif ch in '+-' and depth == 0 and i > start and ex[i - 1] not in '^*(':
+            terms.append(ex[start:i])
+            start = i
+    terms.append(ex[start:])
+    keep = []
+    for t in terms:
+        mm = re.match(r'^[+-]?ep(\^(-?\d+))?\*', t)
+        power = 0
+        if mm:
+            power = int(mm.group(2)) if mm.group(2) else 1
+        elif re.match(r'^[+-]?ep(\^(-?\d+))?$', t):
+            mm2 = re.match(r'^[+-]?ep(\^(-?\d+))?$', t)
+            power = int(mm2.group(2)) if mm2.group(2) else 1
+        if power <= nmax:
+            keep.append(t)
+    return ''.join(keep) if keep else '0'
+
+
+def parse(res):
+    import sympy as sp
+    loc = {s: sp.Symbol(s) for s in ('ep', 'xi', 'z2', 'z3', 'z4', 'z5', 'epi', 'cC2', 'cCA', 'cS2', 'lam')}
+    out = {}
+    for stmt in res.replace('\n', '').replace(' ', '').split(';'):
+        if not stmt:
+            continue
+        nm, ex = stmt.split('=', 1)
+        ex = truncate_ep(ex, 1)
+        out[nm] = sp.sympify(ex.replace('^', '**').replace('i_', 'I'), locals=loc)
+    return out
+
+
+PROJ = {'V': {'P1': '(1/i_)*(1/4)*g_(1,muprj)*%s', 'P2': '(1/i_)*(-1/4)*g_(1,%P)*p(muext)',
+              'P3': '(1/i_)*(-1/4)*g_(1,%P)*ph(muext)'},
+        'S': {'P1': '(i_/4)*g_(1,%P)'},
+        'G': {'P1': '(i_)'},
+        'R': {'P1': '(1/4)*gi_(1)'}}
+
+
+def projector(func, pn, scheme):
+    """BMHV: the external Dirac structure is barred (pbar); P3 projects on phat^mu pbar-slash (BMHV only)"""
+    s = PROJ[func][pn]
+    if '%s' in s:
+        s = s % ('PBAR(muprj,muext)' if scheme == 'B' else 'd_(muprj,muext)')
+    return s.replace('%P', 'pb' if scheme == 'B' else 'p')
+
+
+def projs(func, scheme):
+    return [k for k in PROJ[func] if scheme == 'B' or k != 'P3']

@@ -1,0 +1,55 @@
+
+Time =       0.00 sec    Generated terms =        135
+               F         Terms in output =        126
+                         Bytes used      =       7644
+
+Time =       0.00 sec    Generated terms =         82
+               F         Terms in output =         71
+                         Bytes used      =       3568
+
+Time =       0.00 sec    Generated terms =         44
+               F         Terms in output =         28
+                         Bytes used      =       1332
+
+Time =       0.00 sec    Generated terms =         21
+               F         Terms in output =         21
+                         Bytes used      =       1088
+
+Time =       0.00 sec    Generated terms =         21
+               F         Terms in output =         21
+                         Bytes used      =       1128
+
+   F =
+
+       + dB^2 * (
+          - 24*c11*c21*pp
+          - 24*c11^2*pp
+          - 4*mu2*mu4*pp^2
+          - 4*mu2*mu3*pp^2
+          - 4*mu1*mu2*pp^2
+          )
+
+       + dA*dB * (
+          - 4*mu3*mu4*pp^2
+          - 4*mu1*mu4*pp^2
+          - 4*mu1*mu3*pp^2
+          )
+
+       + dA*dB^3 * (
+          + 4*pp
+          )
+
+       - 48*c11^3*c21*pp
+          - 48*c11^4*pp
+          + 16*mu3*mu4*c11*c21*pp^2
+          + 16*mu3*mu4*c11^2*pp^2
+          - 8*mu2*mu4*c11^2*pp^2
+          - 8*mu2*mu3*c11^2*pp^2
+          + 16*mu1*mu4*c11*c21*pp^2
+          + 16*mu1*mu4*c11^2*pp^2
+          + 16*mu1*mu3*c11*c21*pp^2
+          + 16*mu1*mu3*c11^2*pp^2
+          - 8*mu1*mu2*c11^2*pp^2
+          + 4*mu1*mu2*mu3*mu4*pp^3
+         ;
+

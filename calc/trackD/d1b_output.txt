@@ -1,0 +1,19 @@
+[ok] E_be l_be = 0 (transversality of the R' - R_A vertex): 2.1e-15
+
+(N2) covariant non-exact hat R' = 2 Dhat_A (D_A^2)^-1:
+  axial, mu perp p: control (free R) -> xi + 1 [must be 1+xi];  delta' -> 1   [exact in d: -4*pi**(3/2)*(d - 5)*(d - 4)/(2**d*sin(pi*d/2)*gamma(d/2 - 1/2))]
+  axial, mu || p: control (free R) -> xi + 1 [must be 1+xi];  delta' -> 7   [exact in d: 4*pi**(3/2)*(d - 4)*(d + 3)/(2**d*sin(pi*d/2)*gamma(d/2 - 1/2))]
+  pseudoscalar: control -> xi + 3 [must be 3+xi];  delta' -> 5
+  => axial delta' differs between the two Lorentz structures: 1 vs 7: nonlocal remainder (1 g^mu + 6 p^mu pslash/p^2) g5
+
+(N3) gluon coupled through gbar^al only:
+  mu perp p: V pole xi, finite -EulerGamma*xi + 5*xi/3 + 1/3;  A_HV - V g5 -> xi/3 + 5/3;  V_GW - V -> xi/6 + 5/6;  A_sym - V_GW g5 -> 0
+  mu || p: V pole xi, finite -EulerGamma*xi - xi/3 + 1/3;  A_HV - V g5 -> xi/3 + 5/3;  V_GW - V -> xi/6 + 5/6;  A_sym - V_GW g5 -> 0
+
+(L) local evanescent R_loc = c Dhat_A/mu^2 (units: p^2/mu^2 -> 1):
+  axial, mu perp p: delta_loc - delta_HV -> c*(xi + 1)/2  x p^2/mu^2
+  axial, mu || p: delta_loc - delta_HV -> -c*(xi + 1)/2  x p^2/mu^2
+  pseudoscalar: delta_loc - delta_HV -> c*(xi + 1)/2  x p^2/mu^2
+
+(N1) pseudoscalar with normalization 1 + c1 (d-4): delta = 8 - 6 c1 (pole of S vertex 3+xi minus w.f. xi, times -2 c1)
+done

@@ -1,0 +1,6 @@
+DD = M + i p c : 1.7763568394002505e-15
+Str[(-1)^F X e^{-tH}] = 0.00e+00
+Str[(-1)^F X DD e^{-tH}] = -2.78e-17
+Str[(-1)^F X DD^2 e^{-tH}] = 0.00e+00
+Str[(-1)^F X (1+DD) e^{-tH}(2-DD)e^{-sH}] = -2.78e-17
+all passed

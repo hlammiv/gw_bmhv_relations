@@ -1,0 +1,5 @@
+genuine three-loop Tr Y^7 graphs, X3 (coefficient of -a^3 e TrY^7 eps kbar, -k^2=1, u=0):
+  ep^-3: 0
+  ep^-2: 0
+  ep^-1: -xi**2/6 - xi/2
+  ep^0: -263*xi**2/540 + xi*(24*z3/35 - 6577/945) - 449/180

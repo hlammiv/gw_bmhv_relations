@@ -1,0 +1,120 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref}
+\newcommand{\eps}{\epsilon}
+\newcommand{\sla}[1]{#1\!\!\!/}
+\newcommand{\tagD}{\textbf{[derived]}}
+\newcommand{\tagC}{\textbf{[computed]}}
+\newcommand{\tagJ}{\textbf{[conjectured]}}
+\sloppy
+\title{Track L2: general gauge parameter, one-loop vertices, and two-loop anomalous dimensions\\ for the NDR$\to$BMHV conversion in a chiral non-abelian gauge theory}
+\author{}\date{}
+\begin{document}\maketitle
+
+\noindent Labels: \tagD\ argued in the text; \tagC\ produced by \texttt{calc/trackL2/} (\texttt{run\_all.sh}: python3 with \texttt{python-flint} and \texttt{sympy}, foreground, 30\,s, 100\,MB; outputs \texttt{oneloop.out}, \texttt{twoloop.out}, \texttt{rg.out}); \tagJ\ not checked. Papers read as TeX: BM = 2004.14398, KS = 2504.06080, L = 2610.38618. Conventions as in \texttt{trackL.tex}: right-handed fermions in a representation $R$ with $C_2$, $S_2$ (per Weyl multiplet), adjoint $C_A$, $a=g^2/16\pi^2$, $d=4-2\eps$, $L=\ln(-p^2/\mu^2)$, gluon propagator $-i[g-(1-\xi)kk/k^2]/k^2$ (BM's $\frac\xi2B^2+B\partial G$), $\hat p=0$. BMHV is always taken with BM's one-loop finite counterterms, except that the fermion kinetic term is $\bar\psi i\bar{\sla\partial}P_R\psi$ (KS, L) rather than BM's both-chirality $S_{\bar\psi\psi}$. $\gamma_5$-odd parts are not kept anywhere; in the functions treated here they multiply $d_R^{abc}$ or $\mathcal D_R^{abcd}=\frac12(d_R f+\dots)$, and for one irreducible anomaly-free $R$ of a simple group $d_R^{abc}=A(R)d^{abc}=0$ identically, so they vanish \tagD.
+
+\section{What was open}
+\texttt{trackL.tex} (status table, ``weakest points'') and its referee report leave open: (a) general $\xi$ (everything was Feynman gauge; the $\xi$ shift was tested only through first derivatives at $\xi=1$); (b) the one-loop conversion for vertices: $\Gamma_{\bar\psi\psi G}$, $\Gamma_{\bar Rc\psi}$, $\Gamma_{GGG}$ beyond $(p,-p,0)$, $\Gamma_{GGGG}$ (``quartic not checked''), and with them the fermion Slavnov--Taylor identity and a common $z_g$; (c) any statement about $\beta$ and $\gamma$ at two loops in the non-abelian case; (d) two-loop vertices, sources and two-loop conversion constants.
+
+\section{The symmetric finite renormalisations}
+Write the conversion as $\Gamma_{\rm B}[\phi,K;g,\xi]=\Gamma_{\rm N}[\phi',K';g(1+z_g),\xi(1+z_\xi)]$ with $G'=(1+\frac{z_G}2)G$, $\psi'=(1+\frac{z_\psi}2)\psi$, $c'=(1+\frac{z_c}2)c$, and sources and $\bar c$ rescaled canonically (each source by the inverse of its field; $\bar c$ like $\rho$, as the ghost equation requires). With the gauge-fixing term unrenormalised, $z_\xi=z_G$. The cohomology of the linear-gauge Slavnov--Taylor operator in four dimensions (one simple group, one irreducible $R$) has no other invariant of dimension $\le4$ and ghost number 0, so this is the general symmetric local conversion \tagD. $z_\psi$ may depend on $\xi$ (extended BRST with $s\xi=\chi$ allows $\xi$-dependent field renormalisations), $z_g$ may not; it is found not to. Its effect on tree vertices (shift in units of the tree vertex):
+\begin{center}\footnotesize
+\begin{tabular}{ll@{\quad}ll}\toprule
+$\bar\psi\psi$ & $z_\psi$ & $\bar\psi G\psi$ & $z_\psi+z_g+\frac12z_G$\\
+$GG$ transverse & $z_G$ & $GG$ longitudinal & $z_G-z_\xi=0$\\
+$GGG$ & $z_g+\frac32z_G$ & $GGGG$ & $2z_g+2z_G$\\
+$\bar cc$ & $\frac12(z_c-z_G)$ & $\bar cGc$, $\rho Gc$, $\zeta cc$, $\bar Rc\psi$ & $z_g+\frac12z_c$\\\bottomrule
+\end{tabular}\end{center}
+The choice $z_c=z_G$, $z_g=-\frac12z_G$ is the rescaling $G\to\lambda G$, $c\to\lambda c$, $g\to g/\lambda$ that leaves $gG$, $gc$ and the ghost kinetic term fixed; it is what ``no ghost constant'' meant in \texttt{trackL.tex}.
+
+\section{One loop, general $\xi$, all divergent functions with a fermion (items 1 and 2)}
+\paragraph{Method \tagC.} \texttt{oneloop.py}. Each diagram is Taylor-expanded in the external momenta to its superficial degree $\omega$, keeping only terms of exactly that order, with a common auxiliary mass in all denominators (numerators massless). All integrals are then logarithmic tadpoles; their pole is the UV pole of the massless function and the BMHV$-$NDR difference of each coefficient is rational ($\eps\times\frac1\eps$) and regulator independent \tagD. BMHV: Dirac algebra, external indices and all loop-momentum components contracted with them four-dimensional (between two $P_R$ only $\bar{\sla k}$ survives); $\hat k$ enters only through $k^2$, via $\langle(\bar k^2)^a(\hat k^2)^b\rangle=(k^2)^{a+b}(2)_a(-\eps)_b/(2-\eps)_{a+b}$. NDR: everything $d$-dimensional, a chiral loop is half a vector loop. Validation: the NDR poles of every function below equal minus BM's singular counterterms, including their $\xi$ dependence: $\xi C_2$ ($\bar\psi\psi$), $\xi C_2+\frac{3+\xi}4C_A$ ($\bar\psi G\psi$, the two diagram classes separately $\xi(C_2-\frac{C_A}2)$ and $\frac34(1+\xi)C_A$), $\frac\xi2C_A$ ($\bar Rc\psi$), $\frac23S_2\times$tree ($GG$, $GGG$ at general momenta, $GGGG$ in all 18 colour--Lorentz structures). The known differences are reproduced: $\bar\psi\psi$ $\frac{1+2\xi}3$ (Track H), $GG$ $T=\frac13$, $N=-\frac13$, $GGG$ $\frac23\times$tree (Track L, there only at $(p,-p,0)$).
+
+\paragraph{Result \tagC.} $\Delta$ = (BMHV + BM finite counterterm) $-$ NDR, units $a\times$tree:
+\begin{center}\footnotesize
+\begin{tabular}{lllll}\toprule
+function & BMHV$-$NDR & BM finite counterterm & $\Delta$ & conversion predicts\\\midrule
+$\bar\psi\psi$ & $\frac{1+2\xi}3C_2$ & $(1+\frac{\xi-1}6)C_2$ & $\frac{7+5\xi}6C_2$ & $z_\psi$\\
+$\bar\psi G\psi$ & $\frac{7+5\xi}6C_2+0\cdot C_A$ & none & $\frac{7+5\xi}6C_2$ & $z_\psi+z_g+\frac12z_G$\\
+$\bar Rc\psi$ (and h.c.) & $\frac\xi4C_A$ & $-\frac\xi4C_A$ & $0$ & $z_g+\frac12z_c$\\
+$GG$ & $T=\frac13$, $N=-\frac13$ ($S_2$) & $\frac{S_2}6(5S_{GG}-G\partial^2G)$ & $T=\frac56S_2$, $N=0$ & $z_G$, $0$\\
+$GGG$ (general momenta) & $\frac23S_2$ & $\frac{S_2}6S_{GGG}$ & $\frac56S_2$ & $z_g+\frac32z_G$\\
+$GGGG$ (zero momenta) & see \texttt{oneloop.out} & $\frac{(T_R)^{abcd}}{12}g^2G^4$ & $\frac56S_2\times$tree & $2z_g+2z_G$\\
+ghost, source$^*$ & 0 (no fermion) & none & 0 & $\frac12(z_c-z_G)$, $z_g+\frac12z_c$\\\bottomrule
+\end{tabular}\end{center}
+$^*$ $\bar cc$, $\bar cGc$, $\rho c$, $\rho Gc$, $\zeta cc$.  All rows are solved by one set, for every $\xi$:
+\[
+z_\psi=\tfrac{7+5\xi}6\,aC_2,\qquad z_G=z_\xi=z_c=\tfrac56\,aS_2,\qquad z_g=-\tfrac5{12}\,aS_2 .
+\]
+So at one loop, for every power-counting divergent 1PI function with a fermion ($\bar\psi\psi$, $\bar\psi G\psi$, $\bar Rc\psi$, $\bar\psi cR$, $GG$, $GGG$, $GGGG$; those without a fermion are identical in the two schemes), renormalised BMHV equals NDR $\overline{\rm MS}$ after a finite symmetric renormalisation with a single common coupling shift \tagC. Equivalently, BMHV with BM's finite counterterms satisfies the NDR Slavnov--Taylor identities after this conversion. Remarks:
+\begin{itemize}
+\item The $C_A$ part of the vertex difference vanishes because the abelian-type diagram ($-\frac{C_A}2\times\frac{7+5\xi}6$) and the three-gluon diagram ($+\frac{C_A}2\times\frac{7+5\xi}6$) cancel. Hence the fermion conversion constant has no $C_A$ part, and the $\xi$-dependent source counterterm $-\frac{\xi C_A}4S_{\bar Rc\psi}$ of BM is exactly the BMHV$-$NDR rational term of $\Gamma_{\bar Rc\psi}$: it is needed so that the source function is unchanged by the conversion, not to convert anything.
+\item The quartic finite counterterm of BM, which is not of $F^2$ form, combines with the box rational terms into exactly $\frac56S_2S_{GGGG}$. This closes the item ``quartic not checked'' of \texttt{trackL.tex}. $z_G$ is ``$\frac56$'' only in BM's choice of the invariant part of the finite counterterm (L's own choice gives $\frac23$, Track L referee); the test of symmetry does not depend on that choice.
+\item Comparison with BM: every finite counterterm of Eq.~(\texttt{eq:FiniteCT1Loop}) in the scalar-free sector is reproduced as ``minus the non-symmetric part of BMHV$-$NDR''. BM's counterterms are not tested beyond this sector (scalars, Yukawas).
+\end{itemize}
+
+\section{Two-point functions at two loops, general $\xi$ (item 1)}
+\paragraph{Method \tagC.} \texttt{twoloop.py} ports the Track L diagram set (gluon $C_AS_2$ classes (i)--(vii), fermion $C_2^2$, $C_2S_2$, $C_2C_A$, ghost $C_AS_2$ of the Track L referee) to python on the Schwinger-parameter engine \texttt{engine.py} left by the previous attempt (now validated), with every gluon propagator numerator $g^{\mu\nu}\to g^{\mu\nu}+(1-\xi)q^\mu q^\nu/D_q$ and all one-loop counterterms at general $\xi$ (BM: $\frac{13-3\xi}6C_AS_{GG}$, $-\frac{3+\xi}4C_A$ and $-\xi C_2$ on the vertex, $-\xi C_2$ kinetic, finite $(1+\frac{\xi-1}6)C_2$). Validation: at $\xi=1$ every class and every total of \texttt{trackL.tex} and of \texttt{calc/refL/g4\_ghost.out} is reproduced; at general $\xi$ the NDR gluon function is exactly transverse ($N=0$), its double pole is $-\frac{3+2\xi}6$ (RG value $\frac12+\frac\xi3$), the NDR $C_2C_A$ fermion single pole is $\frac{25+8\xi+\xi^2}8$, i.e.\ $\gamma_\psi^{(2)}\supset(\frac{25}4+2\xi+\frac{\xi^2}4)C_2C_A$ as quoted from Chetyrkin--Retey in the Track L referee report, and the one-loop Yang--Mills pole is $-\frac{13-3\xi}6$.
+
+\paragraph{Result \tagC.} Independence: the fermion $C_2S_2$ and ghost $C_AS_2$ rows are confirmed at general $\xi$ by the referee's independent code (\texttt{calc/refL2/twoloop\_nested.py}); the gluon $C_AS_2$ rows (including $N_{\rm fin}(\xi)$) and the fermion $C_2^2$ and $C_2C_A$ rows at general $\xi$ are confirmed exactly by a second independent code (\texttt{calc/refL2b}, \texttt{notes/refL2b\_report.md}), whose NDR fermion functions agree with Chetyrkin--Retey (hep-ph/9910332) including finite parts. With the one-loop constants of Sec.~3 the composition predicts the logarithms
+\begin{align*}
+&T_{\rm B}-T_{\rm N}\supset z_\xi\,\xi\partial_\xi T^{R(1)}_{\rm YM},\qquad \tilde g_{\rm B}-\tilde g_{\rm N}\supset(2z_g+z_\xi\xi\partial_\xi)\tilde g^{R(1)}_{\rm N},\\
+&s_{\rm B}-s_{\rm N}\supset z_\psi s^{R(1)}_{\rm N}\ (C_2^2),\quad (2z_g+z_\xi\xi\partial_\xi)s^{R(1)}_{\rm N}\ (C_2S_2),\quad 0\ (C_2C_A).
+\end{align*}
+Computed differences (units $a^2$ and colour; $L$ coefficient in brackets, predicted in braces):
+\begin{center}\footnotesize
+\begin{tabular}{lll}\toprule
+function & BMHV$-$NDR & local remainder after the predicted part\\\midrule
+gluon $T$, $C_AS_2$ & $[-\frac5{12}\xi L]\ \{-\frac5{12}\xi L\}$ & $\frac{\xi(3\xi-1)}{72\eps}+\frac{747+337\xi-30\xi^2}{864}$\\
+gluon $N$, $C_AS_2$ & no $L$ & $\frac{13+4\xi}{36\eps}-\frac{73+67\xi}{1080}$\\
+fermion $C_2^2$ & $[-\frac{\xi(7+5\xi)}6L]\ \{\text{same}\}$ & $\frac{\xi(5\xi-1)}{24\eps}+\frac{879\xi^2+3212\xi-3691}{2880}$\\
+fermion $C_2S_2$ & no $L$ $\{0\}$ & $\frac{93\xi^2-16\xi+203}{720\eps}-\frac{2679\xi^2+1792\xi+55129}{43200}$\\
+fermion $C_2C_A$ & no $L$ $\{0\}$ & $-\frac{3\xi^2+9\xi+11}{18\eps}+\frac{66229+12762\xi-591\xi^2}{17280}$\\
+ghost $C_AS_2$ & $[-\frac58L]\ \{-\frac58L\}$ & $\frac{9\xi^2+115}{288\eps}+\frac{1775-63\xi^2}{3456}$\\\bottomrule
+\end{tabular}\end{center}
+$L^2$, $\zeta_3$ and $\pi^2$ cancel in every row for all $\xi$. At $\xi=1$ the remainders are those of \texttt{trackL.tex} ($\frac{527}{432}$ is $\frac{167}{432}+\frac56$, the gluon constant there being quoted before subtracting the predicted $-\frac56$). The gluon prediction $-\frac5{12}\xi L$ is linear in $\xi$; it tests $z_\xi=z_G$ (and $z_G+2z_g=0$) at all $\xi$, not only through a derivative at $\xi=1$. In the ghost function the $\xi$-dependence of $z_\xi\xi\partial_\xi$ and $2z_g$ cancels so that the prediction is $\xi$ independent, as computed. A by-product: the two-loop non-transverse gluon coefficient that fixes the two-loop finite counterterm is $N_{\rm fin}=-\frac{73+67\xi}{1080}C_AS_2$ ($-\frac7{54}$ at $\xi=1$, KS and L); KS and L are Feynman gauge only, so the $\xi$ dependence has no literature comparison.
+
+\section{Two-loop $\beta$ and $\gamma$ (item 3)}
+Neither KS nor L gives RG functions; they give counterterms. So the comparison is internal plus the abelian limit.
+\paragraph{Scheme-change formula \tagD.} From $\Gamma_{\rm B}(\phi;a,\xi)=\Gamma_{\rm N}(Z^{1/2}\phi;a(1+2c_ga),\xi(1+c_Ga))$, $Z=1+c(\xi)a$, with $\mu\frac{da}{d\mu}=-2\beta_0a^2+\dots$, $\gamma_\phi=\frac12\mu\frac{d\ln Z_\phi}{d\mu}$, $\mu\frac{d\xi}{d\mu}=b_\xi a\xi$, $b_\xi=-2\gamma_G^{(1)}$:
+\[
+\gamma^{(2)}_{\rm B}-\gamma^{(2)}_{\rm N}=2c_g\gamma^{(1)}+c_G\,\xi\partial_\xi\gamma^{(1)}-\beta_0c+\tfrac12b_\xi\,\xi\partial_\xi c,\qquad \beta^{(2)}_{\rm B}=\beta^{(2)}_{\rm N},
+\]
+the latter because $c_g$ is a number (no $\xi$): two-loop $\beta$ is unchanged. With $\beta_0=\frac{11}3C_A-\frac23S_2$, $\gamma_\psi^{(1)}=\xi C_2$, $\gamma_G^{(1)}=-\frac{13-3\xi}6C_A+\frac23S_2$, $\gamma_c^{(1)}=\frac{\xi-3}4C_A$:
+\[
+\gamma_\psi^{\rm B}-\gamma_\psi^{\rm N}=\tfrac79C_2S_2-\tfrac{154+45\xi+15\xi^2}{36}C_2C_A+0\cdot C_2^2,\qquad
+\gamma_G^{\rm B}-\gamma_G^{\rm N}=-\tfrac54C_AS_2,\qquad \gamma_c^{\rm B}-\gamma_c^{\rm N}=\tfrac58C_AS_2 .
+\]
+The $C_2S_2$ term is $\xi$ independent and equals Track H's abelian $\frac79$; the $C_2C_A$ term is not $\xi$ independent (the fermion $\gamma$ is gauge dependent in both schemes).
+\paragraph{Direct extraction \tagC.} \texttt{rg.py} obtains $\gamma^{(2)}$ in each scheme from the RG equation $[-2\partial_L+\beta_a\partial_a+\beta_\xi\partial_\xi-2\gamma](1+f)=0$ applied to the renormalised two-point functions (all $L$ dependence cancels in each scheme, a consistency check). Results:
+\begin{center}\footnotesize
+\begin{tabular}{llll}\toprule
+ & NDR & BMHV & B$-$N\\\midrule
+$\gamma_\psi^{(2)}$: $C_2^2$ & $-\frac32$ & $-\frac32$ & 0\\
+$C_2S_2$ & $-1$ & $-\frac29$ & $\frac79$\\
+$C_2C_A$ & $\frac{25+8\xi+\xi^2}4$ & $\frac{71+27\xi-6\xi^2}{36}$ & $-\frac{154+45\xi+15\xi^2}{36}$\\
+$\gamma_G^{(2)}$: $C_AS_2$ & $\frac52$ & $\frac54$ & $-\frac54$\\
+$\gamma_c^{(2)}$: $C_AS_2$ & $\frac5{12}$ & $\frac{25}{24}$ & $\frac58$\\\bottomrule
+\end{tabular}\end{center}
+BMHV $\gamma_G=\frac54$ and BMHV $\gamma_\psi[C_2C_A]=\frac{71+27\xi-6\xi^2}{36}$ were recomputed in \texttt{calc/refL2b}; BMHV $C_2S_2=-\frac29$, $\gamma_c=\frac{25}{24}$ and the NDR $C_2S_2$, $\gamma_G$, $\gamma_c$ values were recomputed by the referee. They agree with the formula. This is not independent evidence: once the BMHV$-$NDR logarithms of Sec.~4 equal the composition prediction, the $\gamma$ difference extracted from the RG equation must equal the formula. The tests are the log checks of Sec.~4. NDR values: $-\frac32$, $-1$, $\frac{25}4+2\xi+\frac{\xi^2}4$ and $\frac52$ are the QCD values (Larin--Vermaseren, Chetyrkin--Retey, as quoted in the Track L referee report; $n_f\to S_2$ for a chiral loop); $\frac5{12}$ for the ghost follows from the Landau-gauge Taylor relation $2\gamma_c+\gamma_G=-\beta$ (no renormalisation of the ghost vertex): its $C_AS_2$ part with $\beta_1\supset-\frac{10}3C_AS_2$ and $\gamma_G=\frac52$ gives $\gamma_c=\frac5{12}$; both fermion-loop parts are $\xi$ independent at two loops (transverse insertion), so the Landau-gauge check applies (referee). BMHV $C_2S_2=-\frac29$ is 2208.09006's abelian value. The BMHV numbers are those that govern renormalised Green functions (Schubert's condition); the ``pole-only'' value read from KS's single pole would be $2\times\frac{93\xi^2-16\xi-157}{720}$ for $C_2S_2$, $\xi$ dependent and equal to $-\frac29$ at $\xi=1$ and at $\xi=-\frac{77}{93}$ ($93\xi^2-16\xi-77=(\xi-1)(93\xi+77)$) \tagC. The Feynman-gauge agreement is accidental. Referee's explanation: the pole-only number is $2\times$ the total two-loop simple pole, which gives the one-loop diagrams with finite-counterterm insertions weight 2 instead of 1 in the RG analysis of 2208.09006 (its $R_3$ vs $R_4$; for the ${\rm Tr}Y^2$ part $R_3+R_4=\frac13-\frac89$, with $R_2$ and the $W$ terms giving $-\frac29$); $-2(\frac49-\frac13)=-\frac29$ at $\xi=1$ is a coincidence.
+\paragraph{Not done.} Two-loop vertices were not needed for these numbers. Three-loop $\beta$ and three-loop $\gamma$ differences need the two-loop constants $z_g^{(2)}$, $z_\psi^{(2)}$, $z_c^{(2)}$, which need two-loop $\Gamma_{\bar\psi G\psi}$, $\Gamma_{GGG}$ or $\Gamma_{\bar cGc}$, and source functions, in both schemes. With this engine (two-point integrals only) that requires the IR-rearranged two-loop vertex machinery (massive tadpoles at two loops, as in L), which I judged too costly here and did not attempt.
+
+\section{Scope of the claim (item 4)}
+Established, for right-handed fermions in one irreducible anomaly-free representation of a simple group, BM/KS one-loop counterterms, $\hat p=0$, $\gamma_5$-even parts:
+\begin{enumerate}
+\item One loop, general $\xi$, all power-counting divergent 1PI functions: renormalised BMHV $=$ NDR $\overline{\rm MS}$ $+$ a finite symmetric renormalisation ($z_\psi$, $z_G=z_\xi=z_c$, $z_g=-\frac12z_G$), with a single $z_g$ in all vertices \tagC.
+\item Two loops, general $\xi$: for the gluon ($C_AS_2$), fermion ($C_2^2$, $C_2S_2$, $C_2C_A$) and ghost ($C_AS_2$) two-point functions, BMHV$-$NDR is local after composing the one-loop conversion \tagC; the gluon remainder is transverse after the two-loop finite counterterm $N_{\rm fin}(\xi)$. Pure Yang--Mills parts are identical in the two schemes \tagD; there is no $S_2^2$ two-loop two-point structure; $C_2S_2$ of the gluon is Track H's abelian result.
+\item Two-loop $\beta$ equal; two-loop $\gamma_\psi$, $\gamma_G$ ($C_AS_2$), $\gamma_c$ ($C_AS_2$) differ by the scheme-change formula with the one-loop conversion \tagD\tagC; this is a restatement of item 2, not further evidence.
+\end{enumerate}
+Not established: (i) the two-loop conversion constants and the two-loop Slavnov--Taylor identity after conversion; KS state that a non-invariant two-loop $\zeta$/$\rho$ counterterm is unavoidable and L gives a $\bar cGc$/$\rho cG$ pole and a finite $\frac{35}{432}C_A\sum C(R)\int\zeta\,s_dc$ (coordinator's summary; I did not read these lines). In the parametrisation of Sec.~2 this is room for an independent $z_c^{(2)}\ne z_G^{(2)}$ (still a symmetric conversion) and is consistent with the two-point results, which do not fix $z_c^{(2)}$; whether it suffices is untested \tagJ. The Sarno--Sisto $f\bar c\partial(Wc)$ structure has the form of the tree ghost vertex; at one loop there is no fermion in $\bar cGc$ and $\Delta=0$; at two loops I computed nothing for it. (ii) Scalars and Yukawa couplings; reducible representations, where $z_\psi$ becomes a matrix and only $\sum_Rd_R^{abc}$ vanishes (the two-loop $d^{abc}T^bT^c$ triangle in $\bar\psi G\psi$ still cancels in the sum over the loop; what changes is the finite-counterterm structure). Within the stated class (one irreducible anomaly-free $R$) no $\gamma_5$-odd sector is open: $d_R^{abc}=\mathcal D_R^{abcd}=0$ identically. (iii), $\hat p\neq0$ (not needed for physical external states); three loops.
+
+\section{Revision after referee}
+The referee (\texttt{referee\_report\_vertices.md}, code \texttt{calc/refL2/}, written independently: explicit Clifford matrices in integer $D$ for one loop, nested analytic two-loop integrals at general $\xi$) confirmed every number recomputed: the Sec.~2 table, all one-loop rational terms and $\Delta$'s, the common solution, the IR rearrangement (another mass placement gives identical rational terms), the general-$\xi$ fermion $C_2S_2$ and ghost $C_AS_2$ two-loop functions, the scheme-change formula, and the NDR and BMHV $\gamma$'s that could be rebuilt from those. Changes made: the pole-only $C_2S_2$ value also equals $-\frac29$ at $\xi=-\frac{77}{93}$, with the referee's explanation of the coincidence; agreement of the extracted $\gamma$'s with the scheme-change formula is presented as a consequence of the log checks; the $\gamma_5$-odd $\bar\psi G\psi$ triangle is removed from ``not established'' ($d_R^{abc}=\mathcal D_R^{abcd}=0$ for one irreducible anomaly-free $R$); single-code results are labelled; the NDR ghost value $\frac5{12}$ is tied to the Taylor relation; a remark on $\xi$-dependent $z_\psi$ is added to Sec.~2. The entries previously left single-code (gluon $C_AS_2$, fermion $C_2^2$, $C_2C_A$ at $\xi\ne1$, BMHV $\gamma_G$, $\gamma_\psi[C_2C_A]$) were later confirmed by a second independent code (\texttt{calc/refL2b}), which also fetched and matched Larin--Vermaseren and Chetyrkin--Retey.
+
+\section{What a referee should attack first}
+\begin{enumerate}
+\item The parametrisation of symmetric conversions (Sec.~2), in particular the source and ghost rows ($\bar Rc\psi$: $z_g+\frac12z_c$, $\bar cc$: $\frac12(z_c-z_G)$). The one-loop ``$\Delta_{\bar Rc\psi}=0$'' and the ghost two-loop log test both rest on it.
+\item The one-loop IR rearrangement (Taylor to degree $\omega$, common mass in denominators only, longitudinal $kk/(k^2-m^2)$): an independent massless computation of $\Gamma_{\bar Rc\psi}$ and of the $C_A$ vertex rational term would remove the dependence on it.
+\item (Settled: the general-$\xi$ gluon $C_AS_2$, fermion $C_2^2$ and $C_2C_A$ functions are confirmed by \texttt{calc/refL2b}.) The gluon $C_2S_2$ function was not recomputed. The previous items 1 (conversion table) and 2 (IR rearrangement) were confirmed by the referee.
+\end{enumerate}
+\end{document}

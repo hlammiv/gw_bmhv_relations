@@ -1,0 +1,14 @@
+E[h11] - (m/n)G: 0
+E[h12] - (m/n)G: 0
+E[h22] - (m/n)G: 0
+E[h11 h11] - projector average: 0
+E[h11 h12] - projector average: 0
+E[h11 h22] - projector average: 0
+E[h12 h11] - projector average: 0
+E[h12 h12] - projector average: 0
+E[h12 h22] - projector average: 0
+E[h22 h11] - projector average: 0
+E[h22 h12] - projector average: 0
+E[h22 h22] - projector average: 0
+hatmom.h identical to calc/refL5/hatmom.h: True
+summary: PASS

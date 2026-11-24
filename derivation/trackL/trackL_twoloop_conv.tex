@@ -1,0 +1,170 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref}
+\newcommand{\eps}{\epsilon}
+\newcommand{\tagD}{\textbf{[derived]}}
+\newcommand{\tagC}{\textbf{[computed]}}
+\newcommand{\tagJ}{\textbf{[conjectured]}}
+\sloppy
+\title{Track L3: two-loop NDR$\leftrightarrow$BMHV conversion constants and the two-loop Slavnov--Taylor identity\\ in a chiral non-abelian gauge theory (ghost sector, $S_2$ parts of the fermion--gluon vertex)}
+\author{}\date{}
+\begin{document}\maketitle
+
+\noindent Labels: \tagD\ argued in the text; \tagC\ produced by \texttt{calc/trackL3/} (\texttt{run\_all.sh}: \texttt{python -I} with \texttt{python-flint} and \texttt{sympy}, foreground, 1\,min, $<200$\,MB; outputs \texttt{ghostsector.out}, \texttt{gluon.out}, \texttt{fvertex.out}, \texttt{zconv.out}); \tagJ\ not checked. Conventions are those of \texttt{trackL\_vertices.tex}: right-handed fermions in one irreducible anomaly-free representation, $a=g^2/16\pi^2$, $d=4-2\eps$, $L=\ln(-p^2/\mu^2)$, gluon propagator $-i[g-(1-\xi)kk/k^2]/k^2$, $\hat p=0$, $\gamma_5$-odd parts dropped ($d_R^{abc}=0$). ``BMHV'' always means BMHV with BM's one-loop counterterms (2004.14398, with the $P_R$ kinetic term of KS = 2504.06080 and L = 2610.38618) and $\overline{\rm MS}$ subtraction of the remaining two-loop poles. KS is SU(2), Feynman gauge; L is SU($N$), Feynman gauge at two loops. All numbers below are exact.
+
+\section{Results in brief}
+\begin{enumerate}
+\item \textbf{Two-loop Slavnov--Taylor identity, ghost/source sector \tagC.} At two loops BMHV gives $\Delta_{\zeta cc}\neq\Delta_{\bar cGc}$, whereas every symmetric conversion shifts both by the same $z_g+\frac12z_c$. The mismatch is
+\[
+\delta(\xi)\equiv\Delta_{\zeta cc}-\Delta_{\bar cGc}=-\frac{\xi(37\xi+243)}{3456}\,a^2C_AS_2,\qquad \delta(1)=-\frac{35}{432}.
+\]
+A $z_c^{(2)}$ cannot absorb it. A non-invariant finite counterterm $+\kappa\,a^2C_AS_2\int\zeta\,s c$ with $\kappa=-\delta$ is needed (or the equivalent $\tilde\rho$-form). At $\xi=1$ this is \emph{exactly} the counterterm $\frac{35}{432}C_A\sum C(R)\int\zeta s_dc$ of L and the $\frac{35}{432}$ $\zeta cc$ term of KS. The two calculations are independent: ours compares Green functions (BMHV$-$NDR), theirs uses $\hat\Delta$ insertions. $\kappa(\xi)$ at $\xi\neq1$ is new. It vanishes in Landau gauge, as the antighost equation requires.
+\item \textbf{$z_c^{(2)}\neq z_G^{(2)}$ \tagC.} $z_c^{(2)}-z_G^{(2)}=2\Delta_{\bar cc}=\frac{1775-63\xi^2}{1728}C_AS_2$ ($\zeta$-form of the counterterm). This is a symmetric conversion and is allowed, but it is not the non-invariant counterterm of item 1.
+\item \textbf{Fermion sector, $S_2$ parts \tagC.} The two-loop $\bar\psi G\psi$ vertex was computed at zero gluon momentum (colour $C_2S_2$ and $C_AS_2$, general $\xi$). Together with $z_g+\frac12z_G$ from the ghost sector, the Slavnov--Taylor identity requires a kinetic finite counterterm $-K a^2\bar\psi i\bar{\partial\!\!\!/}P_R\psi$ with
+$K[C_2S_2]=\frac{16779+92\xi-471\xi^2}{43200}$ and $K[C_AS_2]=\frac{519\xi^2+712\xi-16231}{86400}$. At $\xi=1$ these are $\frac{41}{108}$ and $-\frac{25}{144}$, \emph{exactly} the KS/L values. The $C_AS_2$ agreement is a cross-sector test: the coupling shift is taken from the ghost vertex and must also fit the fermion vertex.
+\item \textbf{Conversion constants} (Sec.~\ref{sec:z}) for $C_AS_2$, $C_2S_2$, $S_2^2$ ($z_G=z_\xi$, $z_c$, $z_g$) and for $z_\psi$ ($C_2^2$, $C_2S_2$, $C_2C_A$, $C_AS_2$), for two stated choices of the non-symmetric gluon counterterm.
+\item \textbf{Gauge-parameter identity \tagC\tagD.} Minimal fixed-$\xi$ restoration keeps only the non-invariant finite counterterms that the Slavnov--Taylor identity fixes, with $\xi$-independent symmetric parts. With either such convention, $\partial_\xi z_g^{(2)}\neq0$, already in the abelian-like $C_2S_2$ structure. This convention therefore violates the gauge-parameter ($s\xi=\chi$) Slavnov--Taylor identity at two loops. That identity forces $\partial_\xi z_g=0$ (Sec.~\ref{sec:rg}). It fixes one extra symmetric finite counterterm $\lambda(\xi)\,(-\frac14)\int\bar F^2$ up to a $\xi$-independent constant. Without it, observables expressed through $a_{\rm B}$ depend on $\xi$. The $\xi(\xi+3)$ term predicted for $b_2^{\rm BMHV}$ belongs to the minimal convention only. The property belongs to the convention, not to BMHV.
+\end{enumerate}
+
+\section{Set-up}
+\paragraph{Conversion, exponential form \tagD.} $\Gamma_{\rm B}[\phi,K;a,\xi]=\Gamma_{\rm N}[\phi',K';a e^{2z_g},\xi e^{z_\xi}]$ with $G'=e^{z_G/2}G$, $c'=e^{z_c/2}c$, $\psi'=e^{z_\psi/2}\psi$. Each source and $\bar c$ scale by the inverse of their partner ($\bar c$ like $\rho$). The tree coefficient of every monomial is then multiplied by $e^{\ell}$, with $\ell$ the linear combinations of \texttt{trackL\_vertices.tex}, Sec.~2: $\bar\psi\psi$: $z_\psi$; $\bar\psi G\psi$: $z_\psi+z_g+\frac12z_G$; $GG_T$: $z_G$; $GG_L$: $z_G-z_\xi$; $\bar cc$, $\tilde\rho c$: $\frac12(z_c-z_G)$; $\bar cGc$, $\tilde\rho Gc$, $\zeta cc$, $\bar Rc\psi$: $z_g+\frac12z_c$. With the exponential form, products of one-loop constants do not appear explicitly at two loops. For a function $F$ (normalised to its tree) we define
+\[
+\Delta_F^{(2)}=\Big[F_{\rm B}^{(2)}-F_{\rm N}^{(2)}-\big(2z_g^{(1)}+z_\xi^{(1)}\xi\partial_\xi+\Delta_F^{(1)}\big)F_{\rm N}^{(1)}\Big]_{\rm finite}-\tfrac12\big(\Delta_F^{(1)}\big)^2 ,
+\]
+with $\overline{\rm MS}$ subtraction in both schemes. The one-loop constants are $z_\psi^{(1)}=\frac{7+5\xi}6C_2$, $z_G^{(1)}=z_\xi^{(1)}=z_c^{(1)}=\frac56S_2$, $z_g^{(1)}=-\frac5{12}S_2$. The composition term $(2z_g^{(1)}+z_\xi^{(1)}\xi\partial_\xi)F_{\rm N}^{(1)}$ is nonzero in general: it is $-\frac{5L}8+\frac56$ for $\bar cc$, $\frac{5L}8-\frac58$ ($A$) and $\frac5{12}$ ($B$) for $\bar\psi G\psi[C_AS_2]$, and $-\frac58$ for $\bar cGc$ and $\zeta cc$ at the second kinematics. It vanishes only for $\bar cGc$ and $\zeta cc$ at $k_c=0$, where $F_{\rm N}^{(1)}\propto\xi$, and for the $C_2S_2$ parts. $\Delta^{(1)}_F$ is zero for every $C_AS_2$ and $C_2S_2$ function treated here; the $-\frac12(\Delta^{(1)})^2$ term enters only $C_2^2$ (through $z_\psi^{(1)}$) and $S_2^2$. Two remarks:
+\begin{itemize}
+\item $\Delta^{(2)}_F$ must be a constant times the tree structure: no $L$, no $p^\mu{p\!\!\!/}/p^2$. This is the two-loop content of the scheme-change formula with one-loop constants.
+\item $z_\psi$, $z_G=z_\xi$ and $z_c$ may depend on $\xi$; $z_g$ may not, if the gauge-parameter (extended BRST) identity holds.
+\end{itemize}
+
+\paragraph{Functions and kinematics \tagC.} Everything reduces to the massless two-loop propagator family of \texttt{calc/trackL2/engine.py}, so no IR rearrangement is used and the finite parts are exact:
+\begin{itemize}
+\item ghost self-energy;
+\item $\bar c^a(p)G^b_\mu(p)c^c(0)$ (Taylor kinematics), and as a check $\bar c(p)G(0)c(p)$;
+\item $\zeta(-p)c(p)c(0)$, and as a check $\zeta(0)c(p)c(-p)$;
+\item $\bar\psi(p)G_\mu(0)\psi(p)$, projected on $\bar\gamma^\mu A+p^\mu{p\!\!\!/}B$;
+\item the gluon self-energy (independent re-assembly; $C_2S_2$ added).
+\end{itemize}
+Each diagram is built from explicit Feynman rules (Peskin conventions, $i$'s and $SU(2)$ colour factors multiplied out). Two-loop $S_2$ contributions come from three classes, plus counterterms:
+\begin{itemize}
+\item fermion-loop dressing of a gluon line, $P/D\to(P/D)\,aS_2X\,(P/D)$, with $X$ = loop $-$ the BM counterterms (singular, evanescent $\frac13\hat k^2\bar g$, finite $\frac56{\rm tr}_4+\frac13\bar k^2\bar g$), as in \texttt{calc/trackL2};
+\item the fermion triangle replacing a three-gluon vertex, $V\to\frac12(t_1-t_2)$, both orientations with colour $\pm\frac i2S_2f$;
+\item fermion self-energy insertions (gluon $C_2S_2$ only);
+\item counterterms: three-gluon $V\to(-\frac2{3\eps}+[{\rm B}]\frac16)\bar V$; kinetic and vertex counterterms.
+\end{itemize}
+In the gluon self-energy a full triangle insertion keeps the symmetry factor $\frac12$ of the YM loop, because exchanging the two internal gluons maps one orientation onto the other. In the vertices the two gluons end at different points, so no such factor arises. In \texttt{ghostsector.py} the $\zeta cc$ overall sign (Grassmann ordering) was fixed by the one-loop pole $+\frac{\xi}{2\eps}C_A$ of L. The referee derived it from the Feynman rules ($\mathcal L\supset+\zeta sc$, Peskin ghost rules) and found the same sign with nothing fitted (\texttt{calc/refL3}). The $\bar cGc$ one-loop pole $+\frac\xi{2\eps}C_A$ ($\tilde Z_1=1-\frac{\xi}{2\eps}aC_A$) comes out of the Feynman rules without fitting.
+
+\paragraph{Validation \tagC.}
+\begin{enumerate}
+\item Ghost self-energy (my Feynman rules): reproduces \texttt{calc/trackL2} $g_{t1}$, $g_{t2}$ in both schemes; this function was confirmed independently by the Track L2 referee.
+\item Gluon $C_AS_2$ (my assembly): identical to \texttt{calc/trackL2} at all $\xi$ in both schemes, $T$ and $N$.
+\item Gluon $C_2S_2$: NDR $T=-2L+\frac{55}6-8\zeta_3+\frac1\eps$, i.e.\ half the QED value. BMHV $N=\frac{17+5\xi}{48}$ and BMHV $T$ are identical to the independent Mathematica engine of Track H (\texttt{calc/trackH/h5\_general\_xi.out}) and to 2312.11291 at all $\xi$.
+\item NDR: $\bar cGc$ and $\zeta cc$ have no $C_AS_2$ pole at two loops, in either kinematics. This is $\tilde Z_1^{(2)}[C_AS_2]=0$, which follows from $2\gamma_c+\gamma_G+\beta=0$ ($C_AS_2$: $\frac56+\frac52-\frac{10}3=0$) and $\tilde\gamma_1^{(1)}\propto\xi$.
+\item NDR: the $L$-dependence of $\bar cGc$ and $\zeta cc$ ($\frac L2$ at $q=0$, none at $k_c=0$) and of $\bar\psi G\psi$ ($C_AS_2$: $-\frac{L^2}4+\frac{11L}{12}$; $C_2S_2$: $L$) agrees with the RG equation $[-2\partial_L+\beta_a\partial_a+\beta_\xi\partial_\xi]F=(2\gamma+\gamma_G-\beta_g/g)F$, using $\gamma_G^{(2)}[C_AS_2]=\frac52$ and $\gamma_\psi^{(2)}[C_2S_2]=-1$. This check found a bookkeeping bug (one dressed line overwritten), now fixed.
+\item The one-loop NDR $\bar\psi G\psi$ poles $\xi C_2+\frac{3+\xi}4C_A$ are reproduced.
+\item BMHV poles at $\xi=1$ against KS's two-loop singular counterterms (SU(2), translated to $C_AS_2$ units of the tree): $\bar cc$ $\frac{23}{36\eps}-\frac1{4\eps^2}$; $\bar cGc$ $-\frac1{24\eps}$ (KS: $-\frac1{12\eps}\sum S_2$ for $\bar\partial\bar c\bar Gc$); $\zeta cc$ $+\frac1{18\eps}$ (KS: $-\frac1{18\eps}\sum S_2\,\widetilde{\zeta cc}$). All three agree, including signs.
+\item Every BMHV$-$NDR remainder is free of $L$, $\zeta_3$ and $\pi^2$ at all $\xi$, and the $p^\mu{p\!\!\!/}$ part of the vertex remainder vanishes.
+\item The $\bar cGc$ and $\zeta cc$ remainders are identical in the two kinematics, although the composition term is $0$ in one and $-\frac58$ in the other.
+\end{enumerate}
+
+\section{Ghost sector, $C_AS_2$, general $\xi$}
+Remainders \tagC\ (finite parts, units $a^2C_AS_2$; the poles are listed in \texttt{ghostsector.out}):
+\[
+\Delta_{\bar cc}=\frac{1775-63\xi^2}{3456},\qquad \Delta_{\bar cGc}=\frac{\xi(81-41\xi)}{1152},\qquad \Delta_{\zeta cc}=-\frac{5\xi^2}{108}.
+\]
+At $\xi=1$: $\frac{107}{216}$, $\frac5{144}$, $-\frac5{108}$. In Landau gauge $\Delta_{\bar cGc}=\Delta_{\zeta cc}=0$ identically: at zero ghost momentum every diagram has the zero-momentum ghost on a vertex contracted with a gluon propagator, which is longitudinal and vanishes at $\xi=0$. This is Taylor's theorem and the antighost equation, which hold in both schemes, and it is not a test.
+
+\paragraph{Slavnov--Taylor test \tagD\tagC.} $\bar cGc$ (equivalently $\tilde\rho Gc$, by the ghost equation, which BMHV respects) and $\zeta cc$ must both equal $z_g+\frac12z_c$. No symmetric local conversion separates them. The only $b$-closed ghost-number-zero terms that touch $\zeta cc$ are $b(\int\zeta c)$, which moves $\tilde\rho\partial c$, $\tilde\rho Gc$, $\zeta cc$ and $\bar Rc\psi$ together, and invariants without $\zeta$. So $\delta=\Delta_{\zeta cc}-\Delta_{\bar cGc}$ measures the violation of the Slavnov--Taylor identity by BMHV with one-loop counterterms and $\overline{\rm MS}$ poles. The computed value is $\delta=-\xi(37\xi+243)/3456$ ($-35/432$ at $\xi=1$). Restoring the identity needs $\kappa=-\delta$ in $\int\zeta sc$; L and KS chose this form and found $\frac{35}{432}$. The alternative $-\kappa\int\tilde\rho\, sG$ differs from it by $\kappa\, b(\int\zeta c)$ plus a $\tilde\rho\partial c$ term. With that form the combination $z_g+\frac12z_G=\Delta_{\bar cGc}-\Delta_{\bar cc}$ is unchanged, and only $z_c-z_G$ moves by $-2\kappa$.
+
+\paragraph{Answer to the $z_c^{(2)}$ question.} A non-zero $z_c^{(2)}-z_G^{(2)}=2\Delta_{\bar cc}$ is needed (it is $\frac{1775}{1728}$ even at $\xi=0$). It is a legitimate symmetric conversion. It does not replace the non-invariant ghost/source counterterm. The two-loop Slavnov--Taylor identity holds after conversion if and only if that counterterm, $\kappa(\xi)$, is included. With it, the ghost sector is consistent: $z_g+\frac12z_c=\Delta_{\bar cGc}$ and $\frac12(z_c-z_G)=\Delta_{\bar cc}$ solve all four functions.
+
+\section{Fermion--gluon vertex, $S_2$ parts}
+At $\bar\psi(p)G_\mu(0)\psi(p)$, BMHV ($\bar\gamma P_R$ vertices, open line with barred momenta) \tagC:
+\[
+\Delta_{\bar\psi G\psi}[C_2S_2]=-\frac{552\xi^2+471\xi+17977}{10800},\qquad
+\Delta_{\bar\psi G\psi}[C_AS_2]=-\frac{2019\xi^2-5363\xi+28144}{86400}.
+\]
+The $C_AS_2$ composition ($\frac{5L}8-\frac58$ for $A$, $\frac5{12}$ for $B$) cancels the $L$ and the $B$ structure exactly. Diagrams: abelian-type with a dressed gluon (colour $C_2-\frac{C_A}2$); non-abelian with either gluon dressed; fermion triangle; three-gluon counterterm.
+
+\paragraph{Kinetic counterterm \tagD\tagC.} With the non-symmetric fermion counterterm placed on the kinetic term as in KS/L, $-Ka^2\bar\psi i\bar\partial\!\!\!/P_R\psi$, the identity $\Delta_{\bar\psi G\psi}-(\Delta_{\bar\psi\psi}-K)=z_g+\frac12z_G$ gives
+\[
+K=\Delta_{\bar\psi\psi}-\Delta_{\bar\psi G\psi}+\big(z_g+\tfrac12z_G\big).
+\]
+Here $\Delta_{\bar\psi\psi}[C_2S_2]=-\frac{2679\xi^2+1792\xi+55129}{43200}$ (Track L2; independently confirmed by the Track L2 referee), and $\Delta_{\bar\psi\psi}[C_AS_2]=0$. From the ghost sector, $z_g+\frac12z_G=0$ for $C_2S_2$ (no ghost diagrams carry $C_2S_2$) and $\Delta_{\bar cGc}-\Delta_{\bar cc}=-\frac{60\xi^2-243\xi+1775}{3456}$ for $C_AS_2$. The results are $K[C_2S_2]=\frac{16779+92\xi-471\xi^2}{43200}$ ($\frac{41}{108}$ at $\xi=1$) and $K[C_AS_2]=\frac{519\xi^2+712\xi-16231}{86400}$ ($-\frac{25}{144}$ at $\xi=1$). Both $\xi=1$ values are those of L's $\mathcal K_{\mathcal R}$ ($\frac{41}{108}\sum C(R)C_2(R)$, $-\frac{25}{144}C_2(G)\sum C(R)$) and of KS ($\frac{41}{108}C_2\sum S_2$, $-\frac{25}{72}\sum S_2$ with $C_A=2$).
+
+Abelian cross-check: Track H's abelian $z_2(Y^2{\rm Tr}Y^2)$ and kinetic counterterm (2109.11042, 2312.11291 at general $\xi$) have the same $\xi$ dependence as $\Delta_{\bar\psi G\psi}[C_2S_2]$ and $K[C_2S_2]$. The constants differ by $\frac54$ and $\frac5{12}=\frac12z_G^{(1)}$. That is BM's extra symmetric one-loop counterterm $\frac56S_2\bar F^2$, which explains $\frac{41}{108}$ (non-abelian, KS) against $-\frac1{27}=-\frac4{108}$ (abelian). Not tested here: the $C_2^2$, $C_2C_A$ and $C_A^2$ parts of $K$, and L's $\bar R$ counterterm $\mathcal B_{\mathcal R}$. The two-loop $\bar Rc\psi$ function was not computed.
+
+\section{Two-loop conversion constants}\label{sec:z}
+Units $a^2$, exponential form, BMHV as above plus the non-invariant finite counterterms $\kappa$ ($\zeta$-form) and $N_{\rm fin}$. The gluon remainders are $T[C_AS_2]=\frac{747+337\xi-30\xi^2}{864}$ and $T[C_2S_2]=\frac{245-167\xi}{432}$, with non-transverse parts $N_{\rm fin}[C_AS_2]=-\frac{73+67\xi}{1080}$ and $N_{\rm fin}[C_2S_2]=\frac{17+5\xi}{48}$. The \emph{longitudinal choice} removes $N_{\rm fin}$ with a purely longitudinal $\bar G\bar\partial\bar\partial\bar G$ counterterm. No paper uses this convention. The \emph{KS choice} uses $\bar G\bar\Box\bar G$, which adds $N_{\rm fin}$ to $T$; at $\xi=1$ it is KS's counterterm. In the units of this note $N_{\rm fin}(1)=-\frac7{54}C_AS_2$ and $+\frac{11}{24}C_2S_2$; KS print $N_{\rm fin}/2$ ($\frac7{54}\sum S_2$ with $C_A=2$, and $\frac{11}{48}$). L's actual counterterm is neither of these. It contains both $\bar G\bar\partial^2\bar G$ and $\bar G\bar\partial\bar\partial\bar G$, with $N_{\rm ct}=+\frac7{54}C_AS_2-\frac{11}{24}C_2S_2$ (cancelling $N_{\rm fin}(1)$) and a transverse part $T_{\rm ct}=-\frac{271}{1152}C_AS_2+\frac5{36}C_2S_2$. L states that it differs from KS by a gauge-invariant $\bar F^2$ term (referee; arithmetic rechecked). \tagC:
+\begin{center}\small
+\begin{tabular}{llll}\toprule
+ & $z_G=z_\xi$ & $z_c$ & $z_g$\\\midrule
+long., $C_AS_2$ & $\frac{747+337\xi-30\xi^2}{864}$ & $\frac{3269+674\xi-123\xi^2}{1728}$ & $-\frac{3269+431\xi}{3456}$\\
+long., $C_2S_2$ & $\frac{245-167\xi}{432}$ & $=z_G$ & $-\frac12z_G$\\
+KS, $C_AS_2$ & $\frac{3443+1417\xi-150\xi^2}{4320}$ & $\frac{15761+2834\xi-615\xi^2}{8640}$ & $-\frac{15761+1619\xi}{17280}$\\
+KS, $C_2S_2$ & $\frac{199-61\xi}{216}$ & $=z_G$ & $-\frac12z_G$\\
+both, $S_2^2$ & $-\frac{25}{72}$ & $-\frac{25}{72}$ & $\frac{25}{144}$\\
+L (2610.38618), $\xi=1$, $C_AS_2$ & $\frac{3403}{3456}$ & $\frac{3403}{3456}+\frac{107}{108}$ & $-\frac{6587}{6912}$\\
+L, $\xi=1$, $C_2S_2$ & $\frac{23}{72}$ & $=z_G$ & $-\frac{23}{144}$\\\bottomrule
+\end{tabular}\end{center}
+The $S_2^2$ entries are $-\frac12(z^{(1)})^2$ artefacts of the exponential form; no two-loop diagram carries $S_2^2$. The combination $z_g+\frac12z_G=-\frac{60\xi^2-243\xi+1775}{3456}C_AS_2$ does not depend on the choice. $z_\psi^{(2)}$ does not depend on the gluon choice. With the fermion non-symmetric counterterm on the vertex, $z_\psi=\Delta_{\bar\psi\psi}$:
+\[
+C_2^2: -\tfrac{121\xi^2-412\xi+5651}{2880},\quad C_2S_2: -\tfrac{2679\xi^2+1792\xi+55129}{43200},\quad C_2C_A: \tfrac{66229+12762\xi-591\xi^2}{17280},\quad C_AS_2: 0 .
+\]
+In KS form, $z_\psi=\Delta_{\bar\psi\psi}-K$: $C_2S_2$ $-\frac{552\xi^2+471\xi+17977}{10800}$ and $C_AS_2$ $-\frac{519\xi^2+712\xi-16231}{86400}$. The $C_2^2$, $C_2C_A$ and $C_A^2$ parts need the corresponding vertex parts, which were not computed. The $C_2^2$, $C_2C_A$ self-energy rows at $\xi\neq1$ (Track L2) are confirmed by a second independent code (\texttt{calc/refL2b}, \texttt{notes/refL2b\_report.md}); as conversion constants they still need the vertex parts. The KS and L rows at $\xi=1$ differ by a symmetric $\bar F^2$ term ($z_G$: $\frac{157}{144}$ vs $\frac{3403}{3456}$). In the KS choice the symmetric part $N_{\rm fin}(\xi)$ is itself $\xi$ dependent.
+
+What is fixed and what is free \tagD. $z_G$, $z_c$, $z_g$ and $z_\psi$ are fits: one function each. They depend on choices that the fixed-$\xi$ Slavnov--Taylor identity cannot decide: the symmetric part of each finite counterterm, and where the non-invariant ones are placed. The tests are listed in Sec.~\ref{sec:tests}.
+
+\section{Gauge-parameter dependence and the scheme-change formulas}\label{sec:rg}
+\paragraph{$\partial_\xi z_g\neq0$ in the minimal conventions \tagC.} $\partial_\xi z_g^{(2)}=-\frac{431}{3456}C_AS_2+\frac{167}{864}C_2S_2$ (longitudinal choice), or $-\frac{1619}{17280}C_AS_2+\frac{61}{432}C_2S_2$ (KS choice). The $\xi^2$ terms of the ghost vertex and of the gluon $T$ cancel exactly in $z_g$. The $C_2S_2$ term is abelian. In chiral QED the transverse two-loop photon remainder $T_{\rm B}-T_{\rm N}=\frac{245-167\xi}{432}$ is $\xi$ dependent, while NDR is exactly $\xi$ independent: the $d$-dimensional Ward identity decouples the longitudinal internal photon. BMHV violates that identity by $\hat k\!\!\!/$ terms. The slope $-\frac{167}{432}$ splits into $-\frac{256}{432}$ from the two insertions of the $\xi$-dependent one-loop counterterm $\frac{5+\xi}6\bar\psi i\bar\partial\!\!\!/P_R\psi$ and $+\frac{89}{432}$ from the bare graphs with singular counterterms (referee). Even the pole is $\xi$ dependent: BMHV $T$ has $\frac{2(2+\xi)}{9\eps}$ against $\frac1\eps$ in NDR, which is the $\bar F^2$ term of 2312.11291's $S^2_{\rm sct}$.
+
+\paragraph{The gauge-parameter identity forces $\partial_\xi z_g=0$ \tagD.} The fixed-$\xi$ Slavnov--Taylor identity fixes the finite counterterms only up to symmetric ones. These include $\lambda(\xi)(-\frac14)\int\bar F^2$ with arbitrary $\lambda(\xi)$, which shifts $z_G$ by $+\lambda$ and $z_g$ by $-\lambda/2$. The extended identity ($s\xi=\chi$) requires $\partial_\xi\Gamma_{\rm B}$ at fixed renormalised coupling to be exact under the linearised operator. Write $\Gamma_{\rm B}=\Gamma_{\rm N}\circ(\text{field rescalings},\,ae^{2z_g},\,\xi e^{z_\xi})$. Then
+\[
+\partial_\xi\Gamma_{\rm B}=(\text{exact})+2a\,\partial_\xi z_g\,\partial_a\Gamma_{\rm N}.
+\]
+Here $\partial_\xi\Gamma_{\rm N}$ is exact in NDR, the $\partial_\xi z_{G,c,\psi}$ terms multiply field-counting operators (which are $b$-exact), and $\partial_\xi z_\xi$ multiplies $\xi\partial_\xi\Gamma_{\rm N}$. But $\partial_a\Gamma_{\rm N}$, the $F^2$ insertion, is a nontrivial class. Counterterms in the $\chi$ sector only add exact pieces. Hence the extended identity holds iff $\partial_\xi z_g=0$. I checked this argument; it is the referee's. It fixes $\lambda$ up to a constant:
+\begin{itemize}
+\item longitudinal choice: $\lambda=-\frac{431}{1728}\xi\,C_AS_2+\frac{167}{432}\xi\,C_2S_2$;
+\item KS choice: $\lambda=-\frac{1619}{8640}\xi\,C_AS_2+\frac{61}{216}\xi\,C_2S_2$.
+\end{itemize}
+Without $\lambda$, observables expressed through $a_{\rm B}$ depend on $\xi$: in the abelian case the effective charge $a/F_T(p^2)$ is $\xi$ independent in NDR and so varies like $e^{-z_A(\xi)}$ at fixed $a_{\rm B}$. The theory is still consistent at each fixed $\xi$, but $a_{\rm B}$ is then a $\xi$-dependent parametrisation rather than a gauge-independent coupling. One loop is unaffected, because $z_g^{(1)}$ is a constant. With $\lambda$ included, $z_g^{(2)}$ and $b_2^{\rm BMHV}$ are $\xi$ independent.
+
+\paragraph{Scheme change, all orders \tagD\tagC.} Write $Z_{\rm B}=Z_{\rm N}e^{z}$. Then
+\[
+\gamma_{\rm B}(a,\xi)=\gamma_{\rm N}(ae^{2z_g},\xi e^{z_\xi})+\tfrac12(\beta_a\partial_a+\beta_\xi\partial_\xi)z,
+\]
+which reduces to the Track L2 formula at two loops. The three-loop expansion is printed in \texttt{zconv.out}. For $\mu\,da/d\mu=-2a^2(b_0+b_1a+b_2a^2)$ and $z_g=c_1a+c_2(\xi)a^2$,
+\[
+b_2^{\rm B}-b_2^{\rm N}=2b_1c_1+2b_0c_1^2-2b_0c_2-2\gamma_G^{(1)}\xi\,\partial_\xi c_2 .
+\]
+$b_1$ is unchanged because $c_1$ is $\xi$ independent. With the constants above, the $\xi$-dependent part of $b_2^{\rm B}$ is $\xi(\xi+3)\big[\frac{431}{3456}C_A^2S_2-\frac{167}{864}C_2C_AS_2\big]$ (longitudinal choice) or $\xi(\xi+3)\big[\frac{1619}{17280}C_A^2S_2-\frac{61}{432}C_2C_AS_2\big]$ (KS choice); the full expressions are in \texttt{zconv.out}. This is a prediction for a general-$\xi$ three-loop BMHV $\beta$ in the minimal conventions only; it is absent once $\lambda(\xi)$ is added. such a calculation exists only at $\xi=1$ (2312.11291, abelian). The two-loop content of the formula (no $L$ in any $\Delta^{(2)}$) passes for every function computed here. That is a test of the composition and of locality. The formula with $z^{(2)}$ makes three-loop predictions, which are not tested here.
+
+\section{Tests and fits}\label{sec:tests}
+\begin{center}\small
+\begin{tabular}{p{7.2cm}p{7.6cm}}\toprule
+fit (one function, one constant) & test\\\midrule
+$z_G^{(2)}$ ($GG_T$), $N_{\rm fin}$ ($GG_L$), $z_c^{(2)}$ ($\bar cc$), $z_g^{(2)}$ ($\bar cGc$), $z_\psi^{(2)}$ ($\bar\psi\psi$), $\kappa(\xi)$ ($\zeta cc$ vs $\bar cGc$), $K(\xi)$ ($\bar\psi G\psi$ vs $\bar\psi\psi$) &
+$\kappa(1)=\frac{35}{432}$ = KS = L; $K(1)=\frac{41}{108},-\frac{25}{144}$ = KS = L (the $C_AS_2$ one uses $z_g$ from the ghost vertex); BMHV poles of $\bar cc$, $\bar cGc$, $\zeta cc$ at $\xi=1$ = KS; locality (no $L$, no $p^\mu{p\!\!\!/}$) of all remainders at all $\xi$; same remainder in two kinematics; NDR $\tilde Z_1[C_AS_2]=0$ and RG; gluon two assemblies; gluon $C_2S_2$ = Track H Mathematica = 2312.11291\\\bottomrule
+\end{tabular}\end{center}
+Literature tests exist only at $\xi=1$. At general $\xi$ the following are now two-code: $\kappa(\xi)$, $K[C_2S_2](\xi)$, $K[C_AS_2](\xi)$, the ghost remainders $\Delta_{\bar cc}$, $\Delta_{\bar cGc}$, $\Delta_{\zeta cc}$, $\Delta_{\bar\psi G\psi}$ and $T[C_2S_2](\xi)$, $N_{\rm fin}[C_2S_2](\xi)$. The second code is the referee's \texttt{calc/refL3}: a separate engine (copied from \texttt{calc/refL2b}), new diagrams, and nothing fitted. The second-kinematics checks remain single-code.
+
+\section{Referee changes}
+The referee (\texttt{referee\_report\_twoloop\_conv.md}, independent code \texttt{calc/refL3}) confirmed every number at general $\xi$. Changes made:
+\begin{itemize}
+\item ``BMHV coupling gauge dependent'' is replaced by the precise statement. Minimal fixed-$\xi$ restoration violates the $s\xi=\chi$ identity at two loops; that identity forces $\partial_\xi z_g=0$ and fixes $\lambda(\xi)$ (now \tagD, argument checked); the $b_2$ term is convention-specific.
+\item ``Choice L'' is renamed the longitudinal choice. L's actual $\xi=1$ row is added. The KS normalisation ($N_{\rm fin}/2$) is corrected.
+\item The Sec.~2 statement on composition terms is corrected (the numbers already used the correct subtraction).
+\item The $\zeta cc$ sign is no longer described as a fit.
+\item Two-code status at general $\xi$ is recorded.
+\item Added: the slope decomposition, the $\frac{2(2+\xi)}9$ pole, and NDR exact $\xi$-independence.
+\end{itemize}
+No disagreement.
+
+\section{What a referee should attack first}
+\begin{enumerate}
+\item The claim that a symmetric conversion cannot separate $\zeta cc$ from $\tilde\rho Gc$ (Sec.~3). It rests on the ghost-number-zero cohomology with sources and on $\bar c$ entering only through $\tilde\rho$. Also check that the $\zeta$-form and the $\tilde\rho$-form leave $z_g+\frac12z_G$ unchanged.
+\item The fermion-vertex and $\bar cGc$ diagram assembly, in particular the triangle rule $V\to\frac12(t_1-t_2)$ without a symmetry factor, and the zero-gluon-momentum projection in BMHV ($A=(P_1-P_2)/12$). An independent engine at one $\xi\neq1$ would settle the general-$\xi$ $\kappa$ and $K$.
+\item The exactness argument of Sec.~\ref{sec:rg}: that $\partial_a\Gamma_{\rm N}$ is a nontrivial class, and that no $\chi$-sector counterterm can compensate, so that $\partial_\xi z_g=0$ is forced and $\lambda(\xi)$ is fixed.
+\item The one-loop input. KS and L were matched assuming their one-loop counterterms coincide with BM's in the sectors used. The agreement of $K(1)$ and $\kappa(1)$ supports this, but a different symmetric one-loop choice would shift the $z^{(2)}$ table, though not $\kappa$.
+\end{enumerate}
+\end{document}

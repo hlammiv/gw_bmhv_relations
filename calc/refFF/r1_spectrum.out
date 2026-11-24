@@ -1,0 +1,47 @@
+A. brute force, sinc-DVR, second-order operators
+ n=1 lam=0.0: R [-0.  2.  4.  6.  8. 10.]
+              L [ 2.  4.  6.  8. 10. 12.]
+   -> R: one zero mode then levels of multiplicity 1; L: the same levels without the zero mode: one Dirac fermion per level, ONE Kaplan wall fermion. OK  gap 2.000000
+ n=2 lam=0.0: forms R [0. 2. 2. 4. 4. 4. 4. 6. 6.]
+              forms L [2. 2. 4. 4. 4. 4. 6. 6. 6.]
+   gamma hedgehog, orientation s: (dev from forms, dev from forms with R<->L):  s=+1 (4.0e+00, 3.8e-12);  s=-1 (3.8e-12, 4.0e+00)
+   max dev of the first 13 R levels from integers: 7.1e-07
+   multiplicities at m^2=0,2,4,6: R [1, 2, 4, 6] L [0, 2, 4, 6] OK
+ n=1 lam=0.15: R [ 0.        2.341939  5.257173  8.593112 12.282547 16.283041]
+              L [ 2.341939  5.257173  8.593112 12.282547 16.283041 20.564616]
+   -> R: one zero mode then levels of multiplicity 1; L: the same levels without the zero mode: one Dirac fermion per level, ONE Kaplan wall fermion. OK  gap 2.341939
+ n=2 lam=0.15: forms R [-0.       2.4417   2.4417   4.85989  5.22359  5.22359  5.63581  7.99775
+  7.99775]
+              forms L [2.4417  2.4417  4.85989 5.22359 5.22359 5.63581 7.99775 7.99775 8.29092]
+   gamma hedgehog, orientation s: (dev from forms, dev from forms with R<->L):  s=+1 (4.9e+00, 1.5e-11);  s=-1 (1.5e-11, 4.9e+00)
+   zero mode -3.1e-12, gap 2.44170, pairing R\0 = L: OK
+ components: n=1: 4D Weyl_R x 1 + Weyl_L x 1 = 4 = one 5D Dirac spinor.  n=2: 2+2 internal -> 8 = one 6D Dirac spinor.
+ n>=3: internal 2^(n-1) per chirality vs irreducible 2^floor(n/2): flavours = [1, 1, 2, 2, 4, 4, 8, 8] for n=1..8
+
+B. degeneracies
+  k=0: g_k = 1;  R part = 1;  g_k'(0) = 0  OK
+  k=1: g_k = 2*n;  R part = n;  g_k'(0) = 2  OK
+  k=2: g_k = 2*n**2;  R part = n**2;  g_k'(0) = 0  OK
+  k=3: g_k = 2*n*(2*n**2 + 1)/3;  R part = n*(2*n**2 + 1)/3;  g_k'(0) = 2/3  OK
+  k=4: g_k = 2*n**2*(n**2 + 2)/3;  R part = n**2*(n**2 + 2)/3;  g_k'(0) = 0  OK
+  g_1=2n, g_2=2n^2, g_3=(4n^3+2n)/3: OK ; R/L split exactly half for k>=1 (k<8), symbolic in n
+  n=-0.30: sum_k g_k q^k = 0.6234046200  coth^n = 0.6234046200  g_1..5 = [-0.6     0.18   -0.236   0.1254 -0.1566] OK
+  n=-1.00: sum_k g_k q^k = 0.2069664997  coth^n = 0.2069664997  g_1..5 = [-2.  2. -2.  2. -2.] OK
+  n=-1.70: sum_k g_k q^k = 0.0687116050  coth^n = 0.0687116050  g_1..5 = [ -3.4      5.78    -7.684    9.4214 -11.017 ] OK
+  n=+0.37: sum_k g_k q^k = 1.7910882290  coth^n = 1.7910882290  g_1..5 = [0.74   0.2738 0.3142 0.195  0.2174] OK
+  n=-2.00: sum_k g_k q^k = 0.0428351320  coth^n = 0.0428351320  g_1..5 = [ -4.   8. -12.  16. -20.] OK
+  n=-1: g_k = 2(-1)^k exactly -> tower = alternating-sign (Pauli-Villars statistics) Dirac fermions, m_k^2 = 2 w k.
+  n=-0.5: g_20000 = 5.641825e-03, asymptotic (-1)^k k^(-n-1) 2^(-n)/Gamma(-n) + k^(n-1) 2^n/Gamma(n) = 5.641825e-03
+  n=-1.5: g_20000 = 4.513517e+02, asymptotic (-1)^k k^(-n-1) 2^(-n)/Gamma(-n) + k^(n-1) 2^n/Gamma(n) = 4.513517e+02
+  => for n<0 the weights alternate and decay like k^(|n|-1) (grow for n<-1): level sums are conditionally convergent
+     for -1<n<0 and need Abel summation for n<-1.
+
+C. sector sum for 0-forms at symbolic n:  sum_l h_l(n) q^l /(1-q^2) = (1-q)^(-n)
+   identity through q^9, polynomial in n (hence all real n incl. negative): OK
+   h_l(0) = [1, 0, -1, 0, 0, 0]   (l=0 and l=2 cancel except for one state)
+   non-uniformity: coth^n(wt)-1 at n=-0.01 for wt = 1, 1e-2, 1e-10, 1e-100: [-0.0027, -0.045, -0.2057, -0.9]
+
+D. bubble n=2, m = r^2-4
+   lowest masses [0.264  0.264  0.7862 0.7862 1.2949 1.2949]  max|R-L| = 0.0e+00  no zero mode, vector-like: OK
+
+ALL OK

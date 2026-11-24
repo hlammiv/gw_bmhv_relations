@@ -1,0 +1,38 @@
+== gluon self-energy
+QQ projection one loop: 0 ; two loops (n_f graphs): 0
+Pi_T one-loop pole: (3*CA*eta + 10*CA - 4*nf)/6
+Z_3 one loop a/ep: (3*CA*eta + 10*CA - 4*nf)/6
+Z_3 two loops, n_f part: -CA*nf*(15*ep + 4*eta - 10)/(12*ep**2) - CF*nf/ep
+   (Pi_T C_F n_f two-loop pole check: residual [0, 0, 0, 0] )
+   double pole computed (n_f part): -CA*nf*(2*eta - 5)/6
+== lhs; L1(0) = -144*I
+L1/L1(0) = -ep**2*z2/2 + 4*ep**2/3 + ep/3 + 1
+L2/L1(0): poles [0, -CA*(eta - 4)/2] finite -(3*CA*eta**2 - 11*CA*eta - 40*CA - 24*CF)/6
+  bare L3 class J2Y2G2   [0, -28*CA*nf/9, -182*CA*nf/9, 2*CA*nf*(7*z2 - 144)/3]  eta-degree 1
+  bare L3 class J2Y3G1   [0, 20*CA*nf/9, 106*CA*nf/9, -2*CA*nf*(15*z2 + 36*z3 - 218)/9]  eta-degree 1
+  bare L3 class J3Y2G1   [0, 13*CA*nf/18, 35*CA*nf/12, -CA*nf*(78*z2 + 576*z3 - 947)/72]  eta-degree 1
+  bare L3 class J2Y4G0   [0, 0, nf*(2*CA - 9*CF)/3, -nf*(72*CA*z3 - 112*CA - 144*CF*z3 + 363*CF)/18]  eta-degree 0
+  bare L3 class J3Y3G0   [0, -CA*nf/3, -13*CA*nf/9, CA*nf*(9*z2 + 72*z3 - 67)/18]  eta-degree 2
+  bare L3 class J4Y2G0   [0, 0, nf*(7*CA - 24*CF)/18, -nf*(144*CA*z3 - 157*CA - 288*CF*z3 + 432*CF)/36]  eta-degree 0
+lhs a^1: Z_MS^s a/ep fitted {y1: 0, y2: 0}  finite: -CA*(eta - 6)*(eta + 2)/2 + 4*CF
+lhs a^2 C_F n_f: 1/ep^3 0 ; Z_MS^s 1/ep^2 fitted 0 ; Z_MS^s 1/ep fitted 5/3 (as function of xi) ; finite 8*z3 - 349/18
+lhs a^2 C_A n_f: 1/ep^3 0 ; Z_MS^s 1/ep^2 fitted 0 ; Z_MS^s 1/ep fitted 0 (as function of xi) ; finite -5*eta**2/9 + 22*eta/9 - 12*z3 - 343/24
+   Larin lhs C_F n_f: 8*z3 - 349/18 ; diff 0
+   Larin lhs C_A n_f: -5*eta**2/9 + 22*eta/9 - 12*z3 - 343/24 ; diff 0
+== rhs; R0 = 16*I*(ep - 1)*(2*ep - 3)
+R1/R0: poles [0, -CA*(eta - 4)/2] finite -CA*(3*eta**2 - 17*eta - 16)/6
+  bare R2 class K2Y2G2   [-14*CA*nf/3, -49*CA*nf/3, CA*nf*(28*z2 - 303)/6]
+  bare R2 class K2Y3G1   [10*CA*nf/3, 8*CA*nf, -2*CA*nf*(5*z2 + 12*z3 - 29)/3]
+  bare R2 class K2Y4G0   [0, nf*(CA - 6*CF), -nf*(24*CA*z3 - 31*CA - 48*CF*z3 + 118*CF)/6]
+  bare R2 class K3Y2G1   [11*CA*nf/6, 17*CA*nf/4, -CA*nf*(44*z2 - 377)/24]
+  bare R2 class K3Y3G0   [-CA*nf, -11*CA*nf/6, CA*nf*(12*z2 - 49)/12]
+rhs a^1: poles 0  finite -CA*(eta - 6)*(eta + 2)/2
+rhs a^2 C_F n_f: 1/ep^2 0 ; 1/ep (gF - 12)/2
+   fitted Z_GJ coefficient gF = [12]
+   finite 8*z3 - 53/3
+rhs a^2 C_A n_f: 1/ep^2 0 ; 1/ep gA/2
+   fitted Z_GJ coefficient gA = [0]
+   finite -5*eta**2/9 + 22*eta/9 - 12*z3 - 343/24
+   Larin rhs C_F n_f: diff 0 ; Z_5^s C_F n_f = rhs - lhs = 31/18
+   Larin rhs C_A n_f: diff 0 ; Z_5^s C_A n_f = rhs - lhs = 0
+missing graphs: 0 []

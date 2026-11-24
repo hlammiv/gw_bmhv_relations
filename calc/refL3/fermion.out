@@ -1,0 +1,30 @@
+NDR one-loop vertex A (colour C2-CA/2): -L*xi + xi + xi/ep
+NDR photon se_k T: -2*L**2*xi/3 + 8*L*xi/3 + xi*z2/3 - 14*xi/3 + (2*L*xi/3 - 4*xi/3)/ep - xi/(3*ep**2)
+NDR photon se_kp T: -2*L**2*xi/3 + 8*L*xi/3 + xi*z2/3 - 14*xi/3 + (2*L*xi/3 - 4*xi/3)/ep - xi/(3*ep**2)
+NDR photon vx T: 4*L**2*xi/3 + L*(-16*xi/3 - 2) - 2*xi*z2/3 + 28*xi/3 - 8*z3 + 55/6 + (-4*L*xi/3 + 8*xi/3 + 1)/ep + 2*xi/(3*ep**2)
+NDR photon CT kinK sing T: L**2*xi/3 - 10*L*xi/9 - xi*z2/3 + 56*xi/27 + (-2*L*xi/3 + 10*xi/9)/ep + 2*xi/(3*ep**2)  N: 0
+NDR photon CT kinKP sing T: L**2*xi/3 - 10*L*xi/9 - xi*z2/3 + 56*xi/27 + (-2*L*xi/3 + 10*xi/9)/ep + 2*xi/(3*ep**2)  N: 0
+NDR photon CT vtx sing T: -2*L**2*xi/3 + 20*L*xi/9 + 2*xi*z2/3 - 112*xi/27 + (4*L*xi/3 - 20*xi/9)/ep - 4*xi/(3*ep**2)  N: 0
+NDR se : L - 7/4 - 1/(2*ep)
+NDR vA : L - 7/4 - 1/(2*ep)
+NDR vB : 2
+NDR T : -2*L - 8*z3 + 55/6 + 1/ep
+NDR N : 0
+BMHV photon se_k T: -2*L**2*xi/3 + L*(34*xi/9 + 2/9) + xi*z2/3 - 1013*xi/135 - 761/1080 + (2*L*xi/3 - 17*xi/9 - 1/9)/ep - xi/(3*ep**2)
+BMHV photon se_kp T: -2*L**2*xi/3 + L*(34*xi/9 + 2/9) + xi*z2/3 - 1013*xi/135 - 761/1080 + (2*L*xi/3 - 17*xi/9 - 1/9)/ep - xi/(3*ep**2)
+BMHV photon vx T: 4*L**2*xi/3 + L*(-64*xi/9 - 32/9) - 2*xi*z2/3 + 29741*xi/2160 - 8*z3 + 30469/2160 + (-4*L*xi/3 + 32*xi/9 + 16/9)/ep + 2*xi/(3*ep**2)
+BMHV photon CT kinK sing T: L**2*xi/3 - 16*L*xi/9 - xi*z2/3 + 199*xi/54 + (-2*L*xi/3 + 16*xi/9)/ep + 2*xi/(3*ep**2)  N: L*xi/3 - 19*xi/18 - xi/(3*ep)
+BMHV photon CT kinKP sing T: L**2*xi/3 - 16*L*xi/9 - xi*z2/3 + 199*xi/54 + (-2*L*xi/3 + 16*xi/9)/ep + 2*xi/(3*ep**2)  N: L*xi/3 - 19*xi/18 - xi/(3*ep)
+BMHV photon CT vtx sing T: -2*L**2*xi/3 + 26*L*xi/9 + 2*xi*z2/3 - 160*xi/27 + (4*L*xi/3 - 26*xi/9)/ep - 4*xi/(3*ep**2)  N: -2*L*xi/3 + 16*xi/9 + 2*xi/(3*ep)
+BMHV photon CT kinK fin T: L*(xi/9 + 5/9) - 8*xi/27 - 40/27 + (-xi/9 - 5/9)/ep  N: xi/18 + 5/18
+BMHV photon CT kinKP fin T: L*(xi/9 + 5/9) - 8*xi/27 - 40/27 + (-xi/9 - 5/9)/ep  N: xi/18 + 5/18
+BMHV se : L - 893*xi**2/14400 - 28*xi/675 - 130729/43200 + (31*xi**2/240 - xi/45 - 157/720)/ep
+BMHV vA : L - 23*xi**2/450 - 157*xi/3600 - 36877/10800 + (2*xi**2/15 - xi/60 - 1/180)/ep
+BMHV vB : 2
+BMHV T : -2*L - 167*xi/432 - 8*z3 + 4205/432 + (2*xi/9 + 4/9)/ep
+BMHV N : 5*xi/48 + 17/48
+B-N finite se : -(2679*xi**2 + 1792*xi + 55129)/43200
+B-N finite vA : -(552*xi**2 + 471*xi + 17977)/10800
+B-N finite vB : 0
+B-N finite T : -(167*xi - 245)/432
+B-N finite N : (5*xi + 17)/48

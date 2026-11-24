@@ -1,0 +1,7 @@
+nh/D * int l^2/(l^2-Delta)^2 = (-I) * Delta / 16pi^2  [finite, no log]
+Pi_BMHV - Pi_NDR (units g_W^2/16pi^2, times gbar^{mu nu}):
+  massless doublet      : -pbar2/3
+  degenerate doublet m  : 2*m1**2 - pbar2/3
+  t-b (m_b = 0), p = 0  : m_t**2   [x N_c; g_W^2 = g^2/2 -> N_c g^2 m_t^2/(32 pi^2)]
+  massless, per doublet in g^2/16pi^2:  -pbar2/6 * gbar
+  KSW counterterm per doublet (g^2/16pi^2): pbar2/6 ; sum with BMHV - NDR: 0

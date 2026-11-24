@@ -1,0 +1,98 @@
+    [g051324 s4 M=[] dxi_042fc754d8d796 663.5s]
+    [g051324 s4 M=[(1, 3)] dxi_291003d0ae629a 1.4s]
+    [g051324 s4 M=[(1, 4)] dxi_b9f8b8154c63e7 0.6s]
+    [g051324 s4 M=[(2, 4)] dxi_258a5987bffdf2 1.4s]
+g051324 s4 direct: x = (-xi**2*(3*xi + 13)/72)*ep^-2 + ((81*xi**3 + 953*xi**2 + 1256*xi - 1170)/4320)*ep^-1 + ((51552*xi**3*z3 + 2303283*xi**3 + 579168*xi**2*z3 + 9254075*xi**2 + 1396512*xi*z3 - 6094947*xi - 2027232*z3 - 6716811)/50803200)*ep^0 ; y = 0
+   subgraphs avoiding the site: [(1, 3, ('V', 2)), (1, 4, 'S'), (2, 4, ('V', 3))] overlapping pairs: 1 forest terms: [[], [(1, 3)], [(1, 4)], [(2, 4)]]
+    [g051324 s1 M=[] dxi_43328b8b37f8e0 1033.9s]
+    [g051324 s1 M=[(2, 4)] dxi_cd20e9abe9088d 1.8s]
+g051324 s1 direct: x = (-xi**2*(xi + 5)/18)*ep^-2 + (xi*(720*L*xi**2 + 3600*L*xi - 1641*xi**2 - 7798*xi - 4481)/8640)*ep^-1 + ((-1058400*L**2*xi**3 - 5292000*L**2*xi**2 + 3677940*L*xi**3 + 14517720*L*xi**2 + 17789940*L*xi + 1058400*xi**3*z2 - 900000*xi**3*z3 - 7628163*xi**3 + 5292000*xi**2*z2 - 10805184*xi**2*z3 - 29175316*xi**2 - 2191968*xi*z3 - 16533207*xi + 22364352*z3 - 30864914)/25401600)*ep^0 ; y = (xi**2*(xi + 5)/6)*ep^-1 + (-xi*(240*L*xi**2 + 1200*L*xi - 457*xi**2 - 1566*xi - 617)/1440)*ep^0
+   subgraphs avoiding the site: [(2, 4, ('V', 3))] overlapping pairs: 0 forest terms: [[], [(2, 4)]]
+Traceback (most recent call last):
+  File "/home/hlamm/Desktop/Ideas/contin_gw/calc/refJ4f/y6.py", line 52, in <module>
+    x, y, segs, info = gr.group(G3[g], s, '%s s%d' % (g, s))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hlamm/Desktop/Ideas/contin_gw/calc/refJ4f/gr.py", line 159, in group
+    res = rp.direct(ch, acc=acc + k, name='%s M=%s' % (name, [(a, b) for a, b, _ in M]))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hlamm/Desktop/Ideas/contin_gw/calc/refJ4f/rp.py", line 316, in direct
+    raw = formrun(prog, tag, projs, name)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hlamm/Desktop/Ideas/contin_gw/calc/refJ4f/rp.py", line 279, in formrun
+    raise RuntimeError('FORM failed %s %s\n%s\n%s' % (name, tag, r.stdout[-3000:], r.stderr[-1000:]))
+RuntimeError: FORM failed g041523 s2 M=[] dxi_725ecb345a25b3
+ Terms in output =       1724
+         reduce t1star05 Bytes used      =     995912
+
+Time =     821.98 sec    Generated terms =       1724
+              P1         Terms in output =       1724
+ term merge with 5 edges Bytes used      =    1016600
+
+Time =     822.01 sec    Generated terms =       1724
+              P1         Terms in output =       1724
+   starting with 4 edges Bytes used      =     989580
+
+Time =     822.04 sec    Generated terms =       1720
+           P1d15         Terms in output =       1720
+               begin d15 Bytes used      =     992944
+
+Time =     822.04 sec    Generated terms =       1720
+           P1d15         Terms in output =       1720
+       Zd15 automorphism Bytes used      =     992944
+
+Time =     822.04 sec    Generated terms =       1720
+           P1d15         Terms in output =       1720
+             relabel-d15 Bytes used      =     992944
+
+Time =     822.10 sec    Generated terms =       2964
+           P1d15         Terms in output =       2964
+       insertionS-Md15-1 Bytes used      =    1688820
+
+Time =     822.22 sec    Generated terms =       2964
+           P1d15         Terms in output =       1196
+       insertionS-Md15-2 Bytes used      =     923596
+
+Time =     822.25 sec    Generated terms =       1196
+           P1d15         Terms in output =        464
+   dotmapMd15cR1-prepare Bytes used      =     414900
+
+Time =     822.26 sec    Generated terms =        600
+           P1d15         Terms in output =        404
+         dotmapMd15cR1-5 Bytes used      =     367060
+
+Time =     822.31 sec    Generated terms =       1260
+           P1d15         Terms in output =        160
+         dotmapMd15cR1-1 Bytes used      =     166156
+
+Time =     822.32 sec    Generated terms =        288
+           P1d15         Terms in output =         92
+           end insertion Bytes used      =     101356
+
+Time =     822.32 sec    Generated terms =         96
+              P1         Terms in output =         96
+ term merge with 4 edges Bytes used      =     105480
+
+Time =     822.33 sec    Generated terms =         96
+              P1         Terms in output =         96
+   starting with 2 edges Bytes used      =     104232
+
+Time =     822.33 sec    Generated terms =         92
+            P1d6         Terms in output =         92
+                begin d6 Bytes used      =     101356
+
+Time =     822.33 sec    Generated terms =         92
+            P1d6         Terms in output =         92
+        Zd6 automorphism Bytes used      =     101356
+
+Time =     822.33 sec    Generated terms =         92
+            P1d6         Terms in output =         92
+              relabel-d6 Bytes used      =     101356
+
+Time =     822.33 sec    Generated terms =         92
+            P1d6         Terms in output =         92
+        insertionS-Md6-1 Bytes used      =     103676
+=== Workspace overflow. 10000000 bytes is not enough.
+=== Change parameter WorkSpace in form.set
+Program terminating at insertionS Line 112 --> 
+
+

@@ -1,0 +1,23 @@
+PASS (a) n=3 widths (1.0, 1.0, 1.0): E[w_i] = eps_i^2/sum eps^2  MC [0.3335 0.3331 0.3335] +- [0.0003 0.0003 0.0003], pred [0.3333 0.3333 0.3333]
+PASS (a) n=3 widths (1.0, 0.5, 2.0): E[w_i] = eps_i^2/sum eps^2  MC [0.1905 0.0479 0.7616] +- [0.0003 0.0001 0.0003], pred [0.1905 0.0476 0.7619]
+PASS (a) n=3 widths (0.1, 0.1, 1.0): E[w_i] = eps_i^2/sum eps^2  MC [0.0098 0.0097 0.9805] +- [0.0001 0.0001 0.0001], pred [0.0098 0.0098 0.9804]
+PASS (a) n=4 widths (1.0, 1.0, 1.0): E[w_i] = eps_i^2/sum eps^2  MC [0.3334 0.3328 0.3338] +- [0.0002 0.0002 0.0002], pred [0.3333 0.3333 0.3333]
+PASS (a) n=4 widths (1.0, 0.5, 2.0): E[w_i] = eps_i^2/sum eps^2  MC [0.1904 0.0477 0.7619] +- [0.0002 0.0001 0.0002], pred [0.1905 0.0476 0.7619]
+PASS (a) n=4 widths (0.1, 0.1, 1.0): E[w_i] = eps_i^2/sum eps^2  MC [0.0098 0.0099 0.9803] +- [0.     0.     0.0001], pred [0.0098 0.0098 0.9804]
+PASS (b) d_VVV = d_VAA = 0, d_VVA = d_AAA = 2
+   VVA leg anomalies / Csym: [-0.       0.       5.99999]    AAA: [1.99999 1.99999 1.99999]
+PASS (b) VVA: both vector legs conserved
+PASS (b) VVA: axial leg 6 Csym = i/2pi^2 (Dirac AVV)  0.9999990
+PASS (b) AAA: 2 Csym on every leg
+PASS (b) Bardeen ratio cVV : cAA = 3 : 1  3.000019
+PASS (b) Bardeen-prescription minus symmetric = vertex of local eps V A dV  c = -1.688684e-02+0.000000e+00j (= -2 Csym/i: -1.688686e-02), residual 4.2e-07
+   SM: d_YYY = +0.000, d_YYB = +0.500, d_YBB = +0.000, d_BBB = +0.000
+PASS (c) d_YYY = 0, d_YYB = 1/2, d_YBB = d_BBB = 0
+   YYB leg anomalies / Csym, q_Y = 0: [-0.   0.   1.5]   symmetric prescription: [0.5 0.5 0.5]
+PASS (c) q_Y = 0: hypercharge legs conserved, B leg 3 d_YYB Csym
+PASS (c) symmetric prescription would put d_YYB Csym on the Y legs (gauge anomaly)
+PASS (d)(i) root grading is a Lie-algebra grading (q_[a,b] = q_a + q_b)
+PASS (d)(i) every non-vanishing tr(T T T), tr(T T T T) has Khat = sum of weights = 0  40 cubic and 170 quartic traces
+PASS (d)(ii) odd part of orientation (1,2,3) = orientation (1,3,2), at khat = 0 and at generic khat  5.1e-15
+
+FAILURES: none

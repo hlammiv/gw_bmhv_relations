@@ -1,0 +1,191 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,slashed,geometry,hyperref,booktabs}
+\geometry{margin=1in}
+\newcommand{\gf}{\gamma_5}
+\newcommand{\sla}[1]{\slashed{#1}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\F}{\mathfrak F}
+\newcommand{\Lm}{\mathfrak L}
+\newcommand{\dY}{\Delta_Y}
+\newcommand{\script}[1]{\texttt{calc/trackJ3/#1}}
+\newtheorem{prop}{Proposition}
+\title{Track J3: the continuum analogue of L\"uscher's measure term in BMHV, and its curvature\\(revised after referee report)}
+\date{\today}
+\begin{document}
+\maketitle
+
+\section{Result}
+Item J3 of \texttt{notes/results\_index.md} asks whether the BMHV finite symmetry-restoring counterterms of an anomaly-free set are the continuum analogue of the Bardeen--Zumino/L\"uscher measure term. \textbf{They are not.} This conclusion is already in Hamada--Kawai--Sakai, 1806.00349 (introduction and its footnote): naive DR or Pauli--Villars needs finite counterterms ``even when the theory is free from anomaly''. A covariant regularization needs none, because the Bardeen--Zumino current vanishes for anomaly-free sets. What follows restates that conclusion in L\"uscher's language and checks it explicitly.
+
+For one Dirac field with charges $Y_R$ on $P_R$ and $Y_L$ on $P_L$ (abelian, four dimensions, one loop, external field), split the BMHV current into L\"uscher's ``fermion part'' $j_F$ and a remainder,
+\begin{equation}
+j_{\rm BMHV}=j_F+j^\star .
+\end{equation}
+Here $j_F$ is the covariant current, i.e.\ the continuum limit of $-\Tr\{\delta D\hat P D^{-1}P\}$. The remainder $j^\star$ is the measure current that BMHV supplies implicitly. Its value is (Euclidean; units and signs in Sec.~\ref{sec:conv})
+\begin{equation}
+\boxed{\;j^\star_\mu=-\frac{\delta C_E}{\delta A_\mu}-P^{\rm BZ}_\mu,\qquad
+C_E=\frac{1}{16\pi^2}\!\int\!\Big[\tfrac16\dY^2\,A\!\cdot\!\partial^2\!A-\tfrac1{12}\dY^4(A^2)^2\Big],\qquad
+P^{\rm BZ}_\mu=-\frac{i\,(Y_R^3-Y_L^3)}{24\pi^2}\,\epsilon_{\mu\nu\rho\sigma}A_\nu F_{\rho\sigma}\;}
+\label{eq:main}
+\end{equation}
+with $\dY=Y_R-Y_L$. $C_E$ is the BMHV finite counterterm (Euclidean form of 2109.11042 and 2411.02543; Track J eq.~(CE), $\Delta_{\rm even}=-\delta_\alpha C_E$). $P^{\rm BZ}=j_{\rm cov}-j_{\rm cons}$ is the Bardeen--Zumino polynomial. In this scheme no gauge-invariant ($\partial_\nu F_{\nu\mu}$) remainder appears; that statement is scheme dependent. The curvature of the fermion-measure bundle, i.e.\ the non-integrability of $j_F$, is
+\begin{equation}
+\boxed{\;\F_F(\eta,\zeta)\equiv\delta_\eta\Lm^F_\zeta-\delta_\zeta\Lm^F_\eta=\frac{i\,(Y_R^3-Y_L^3)}{8\pi^2}\int d^4x\,\epsilon_{\mu\nu\rho\sigma}\,\eta_\mu\zeta_\nu F_{\rho\sigma},\qquad \Lm^F_\eta=\int\eta\cdot j_F\;}
+\label{eq:curv}
+\end{equation}
+and $j^\star$ carries exactly $-\F_F$.
+
+\textbf{Nothing in \eqref{eq:main}--\eqref{eq:curv} is new information.}
+\begin{itemize}
+\item In 4D a local current of dimension three is fixed by its divergence up to $c\,\partial_\nu F_{\nu\mu}$, which has zero curl (referee, \texttt{calc/refJ3/r3\_divergence\_fixes\_current.py}). So $j^\star$, $P^{\rm BZ}$ and $\F_F$ follow from B7 together with the covariant anomaly (Sec.~\ref{sec:b7}).
+\item The split itself is forced. The even part of $j^\star$ is the definition of $C_E$, up to gauge-invariant terms. The odd part is the unique Bose-symmetric Bardeen--Zumino polynomial. Mixed-charge odd terms cannot occur.
+\end{itemize}
+The computation below is a consistency check of the mode formula, Eq.~\eqref{eq:mode}. All its numbers were reproduced by the referee with a direct $d$-dimensional BMHV calculation (\texttt{calc/refJ3/r1\_direct\_dr.py}, \texttt{r2\_direct\_dr\_2d.py}) that shares no method with ours.
+
+\paragraph{Why the answer is ``no''.} The sharpest criterion is L\"uscher's own. The measure term $\Lm_\eta=i\sum_j(v_j,\delta_\eta v_j)$ is \emph{real}, it enters $\delta S_{\rm eff}$ multiplied by $i$, and its current must transform as an axial vector (pseudoscalar ${\rm Im}\,S_{\rm eff}$). See hep-lat/9811032 eqs.~(3.8)--(3.9), \S4 item (4) and Theorem~5.1(b); hep-lat/0006014 eq.~(2.15) and \S5.1. So the measure term can change only the phase of the determinant, and only by parity-odd terms. The modulus is fixed by $D$ alone and is gauge invariant ($|\det M|^2$ is the vector-like determinant). In Euclidean signature $C_E$ is real and parity even: it lives in the modulus. It is therefore excluded \emph{for any charges}, before anomaly cancellation or gauge covariance is used. The ``no'' is equivalent to the known fact that BMHV's modulus is not gauge invariant, which is exactly why $C_E$ exists. The only phase-type piece of $j^\star$ is $-P^{\rm BZ}$, which cancels over anomaly-free sets. Counterexample at the level of charges, readable directly off B7: two Dirac fields with $(Y_R,Y_L)=(1,0)$ and $(0,1)$ have $\sum(Y_R^3-Y_L^3)=0$ but $\sum\dY^2=2$.
+
+\paragraph{Answers to J3.}
+\begin{itemize}
+\item Does the curvature vanish iff the anomaly cancels? \textbf{Yes} (known; coefficient \eqref{eq:curv}).
+\item Are the BMHV counterterms the integrated L\"uscher current up to gauge-invariant terms? \textbf{No}.
+\end{itemize}
+
+\paragraph{2D.} $j^\star=\frac1{4\pi}[-\dY^2A_\mu+i(Y_R^2-Y_L^2)\epsilon_{\mu\nu}A_\nu]$ and $\F_F=\frac{i}{2\pi}(Y_R^2-Y_L^2)\int\epsilon_{\mu\nu}\eta_\mu\zeta_\nu$. The even part is Track A's counterterm (A5). The same criterion settles a point that Track A left open (Sec.~\ref{sec:A5}): in L\"uscher's form the Jackiw--Rajaraman parameter is \emph{forced} to $a=1$, not assigned.
+
+Status labels: \textbf{[P]} algebra; \textbf{[S]} script in \texttt{calc/trackJ3/}; \textbf{[R]} referee code in \texttt{calc/refJ3/}; \textbf{[A]} argued; \textbf{[Q]} quoted.
+
+\section{Conventions}\label{sec:conv}
+These are Track J's conventions.
+\begin{itemize}
+\item Euclidean space, hermitian $\gamma_\mu$, $\gf=\gamma_1\gamma_2\gamma_3\gamma_4$, $\tr\gf\gamma_1\gamma_2\gamma_3\gamma_4=4$; in 2D, $\gf=-i\gamma_1\gamma_2$.
+\item $P_{R,L}=\frac12(1\pm\gf)$, $Q=Y_RP_R+Y_LP_L$, $D_A=\gamma_\mu(\partial_\mu+iA_\mu Q)$, $W=-\ln\det D_A$, $j_\mu=\delta W/\delta A_\mu$.
+\item Gauge variation $\delta A_\mu=-\partial_\mu\alpha$, so $\delta_\alpha W=\int\alpha\,\partial\!\cdot\! j$.
+\item With $A(x)=\int_pe^{ipx}A(p)$, a current at order $A^r$ has the kernel $j_\mu=\frac1{r!}\int e^{i\sum p\cdot x}K_{\mu;\nu_1\ldots\nu_r}A_{\nu_1}(p_1)\cdots A_{\nu_r}(p_r)$, with $K$ summed over the orderings of the legs.
+\item The normalization is anchored to Track J. The two-point term reproduces its $K^R_\mu=\frac i3p^2p_\mu$ and the three-point term its $K^{RR}_{\rm odd}=-\frac{2i}3\epsilon_{\mu\nu\rho\sigma}p_{1\rho}p_{2\sigma}$, both with sign (\script{j3\_position.py}, test 4b).
+\end{itemize}
+
+\section{Formulation}
+\paragraph{L\"uscher's split.} On the lattice (hep-lat/9811032 eqs.~(3.8)--(3.12); hep-lat/0006014 eqs.~(2.15)--(2.17)) the variation of the effective action is
+\begin{equation}
+\delta_\eta S_{\rm eff}=-\Tr\{\delta_\eta D\,\hat P_-D^{-1}P_+\}+i\Lm_\eta .
+\end{equation}
+Here $D$ is a gauge-covariant GW operator, the first term is the fermion part, and $\Lm_\eta=\sum\eta\cdot j^\star_{\rm L}$ is the measure term. The conditions on $j^\star_{\rm L}$ are labelled differently in the two papers.
+\begin{itemize}
+\item \emph{Locality and gauge covariance}: (a) in hep-lat/0006014 \S2.4. In hep-lat/9811032 it is part of Theorem~5.1(b), and \S4 item (3) notes that it follows from (4.2) together with (3.12).
+\item \emph{Integrability}: $\delta_\eta\Lm_\zeta-\delta_\zeta\Lm_\eta+a\Lm_{[\eta,\zeta]}=\F_{\eta\zeta}\equiv i\Tr\{\hat P_-[\delta_\eta\hat P_-,\delta_\zeta\hat P_-]\}$. This is (b) in 0006014 and Theorem~5.1(c) in 9811032.
+\item \emph{Anomalous conservation}: $\partial^*\!\cdot j^\star_{\rm L}=\mathcal A$ (9811032 eq.~(4.2), Theorem~5.1(d)), which is equivalent to gauge invariance of $S_{\rm eff}$.
+\item \emph{Reality and axial-vector transformation} of $j^\star_{\rm L}$ (9811032 eq.~(3.9), \S4 item (4), Theorem~5.1(b); 0006014 \S5.1).
+\end{itemize}
+
+\paragraph{$j_F$ is the covariant current [A] (argument from the referee report).} In the abelian lattice theory the fermion part is exactly gauge invariant ($D$ and $\hat P$ are covariant; $\eta$ does not transform). Its continuum limit and $j_{\rm cov}$ regularize the same massless loop, so their difference is local, gauge invariant and of dimension three. In 4D the only such current is $\partial_\nu F_{\nu\mu}$, because $\epsilon_{\mu\nu\rho\sigma}\partial_\nu F_{\rho\sigma}\equiv0$; in 2D there is none. Hence $j_F=j_{\rm cov}+c\,\partial F$. The continuum covariant anomaly $\mathcal A$ (hep-th/0102028 eq.~(6.18) \textbf{[Q]}) is consistent with this.
+
+L\"uscher notes the continuum parallel in hep-lat/9811032 \S3.4: Leutwyler's construction (PLB 152 (1985) 78) needs a local counterterm to restore integrability. Read (\texttt{papers\_nonarxiv/Leutwyler1985}): $J_\mu=L_\mu+l_\mu$ (p.~81), with $L$ the covariant finite part, its curvature $C$ (eqs.~(7), (10), (12)) and the local polynomial $l$ of (17)--(19). With $A^{\rm Leut}=iYA$, $j=\delta W/\delta A$ and ${\rm sign}(\sigma)=+1\leftrightarrow R$ (fixed by matching (23) to $G_{\rm cov}$), $l_\mu=-P^{\rm BZ}$ and $C(\eta,\zeta)=\F_F(\eta,\zeta)$ with the normalizations of \eqref{eq:main}, \eqref{eq:curv} [hand check]. Leutwyler also reports (p.~81, from Gasser--Leutwyler) that for the Dirac-operator prescription of Alvarez-Gaum\'e--Ginsparg the modulus fails to be gauge invariant by a removable local term without $\epsilon$-tensor.
+
+\paragraph{Continuum definitions.} For each chirality $\chi$, $j_F$ is the current $Y_\chi\bar\psi\gamma_\mu P_\chi\psi$ in a \emph{vector-like} Dirac theory of charge $Y_\chi$, regulated gauge invariantly. We use Pauli--Villars; the referee used vector-like DR; the two agree. Then
+\begin{equation}
+j_F=\sum_\chi j_{\rm cov}[Y_\chi],\qquad j^\star\equiv j_{\rm BMHV}-j_F,\qquad \F_F(\eta,\zeta)=\delta_\eta\Lm^F_\zeta-\delta_\zeta\Lm^F_\eta .
+\end{equation}
+$j_F$ is gauge invariant and independent of how Weyl fermions are paired. Since $j_{\rm BMHV}$ is integrable (as is any regularized $\delta W/\delta A$), $\delta_\eta\Lm^\star_\zeta-\delta_\zeta\Lm^\star_\eta=-\F_F$ holds trivially.
+
+\paragraph{B7 language, and what it fixes.}\label{sec:b7} Contracting with a gauge direction and using $\partial\cdot j_F=G_{\rm cov}$ gives
+\begin{equation}
+\int\alpha\,\partial\!\cdot\! j^\star=\Delta_{\rm BMHV}[\alpha]-\int\alpha\,G_{\rm cov}=[J_m]_{m^0}-\int\alpha\,G_{\rm cov}\qquad\text{(B7, eq.~star)}.
+\label{eq:div}
+\end{equation}
+The divergence determines $j^\star$ completely, up to $c\,\partial_\nu F_{\nu\mu}$. In 4D, at one loop and in the abelian case, the conserved local currents of dimension three are only $c\,\partial F$ at $O(A)$, none at $O(A^2)$ (all eight Bose-symmetric tensors, even and odd, checked) and none at $O(A^3)$ (referee \textbf{[R]}, \texttt{r3\_divergence\_fixes\_current.py}). The term $c\,\partial F$ has zero curl.
+\begin{itemize}
+\item \textbf{Correction.} The first version said that B7 fixes only the longitudinal part of $j^\star$ and that the curvature is not determined by B7. That was wrong. B7 together with $G_{\rm cov}$ determines $j^\star$, $P^{\rm BZ}$ and $\F_F$.
+\item L\"uscher's condition (4.2) asks instead for $\partial\cdot j^\star_{\rm L}=G_{\rm cov}$, i.e.\ for the total gauge variation to vanish.
+\end{itemize}
+
+\paragraph{Mode formula.} At fixed evanescent momentum the BMHV operator is a four-dimensional Dirac fermion of mass $m=|\hat k|$ that pairs $\psi_R$ (charge $Y_R$) with $\psi_L$ (charge $Y_L$) (Track J, Clifford rotation, same $\gf$). Let $I_{\rm ch}(k;m)$ be this loop integrand of the current. Let $I_{\rm vec}(k;m)$ be the sum over $\chi$ of vector-like loops of charge $Y_\chi$ with $P_\chi$ on the current vertex. At $m=0$ the two integrands coincide: $\gamma P_R\,\sla k\,\gamma P_L=0$, and $P_\chi$ can be moved to the current vertex. Then
+\begin{equation}
+j^\star=\int\! d^dk\,\big[I_{\rm ch}-I_{\rm vec}\big](\bar k;|\hat k|)=\big[I_{\rm vec}\big]_{m^0}-\big[I_{\rm ch}\big]_{m^0}
+\label{eq:mode}
+\end{equation}
+by the mode lemma (B1) applied to the difference integrand. The $m^0$ Taylor coefficients used are convergent four-dimensional integrals; the script raises an error otherwise. The $m^2$ pieces are scaleless in $\hat k$ and drop. This step was argued in the first version. The referee's direct $d$-dimensional BMHV integral now confirms it at every order computed (Sec.~\ref{sec:comp}).
+
+\paragraph{Bardeen--Zumino route (no BMHV input).} Let $T^{s}$ be the Pauli--Villars amplitude with $\gf$ at vertex $s$ of the triangle. By Bose symmetry and the vector Ward identities, $j_{\rm cons}=\frac13\sum_sT^s$; a single-U(1) Bose-symmetric odd triangle has no local ambiguity. So $j_{\rm cons}-j_{\rm cov}=\frac13[(T^\nu-T^\mu)+(T^\rho-T^\mu)]$. With a common routing the slot differences are local: $T^s-T^\mu=-[H^s_{\rm vec}-H^\mu_{\rm vec}]_{m^0}$, where $H$ is the heavy integrand. The curvature kernel of $j_F$ is $C_{\mu\nu\rho}(p,q)=K^F_{\mu;\nu\rho}(p,q)-K^F_{\nu;\mu\rho}(-p-q,q)=-[H^\mu-H^\nu]_{m^0}$.
+
+\section{Computation}\label{sec:comp}
+\paragraph{Engine [S] (\script{j3lib.py}).} The engine uses explicit $4\times4$ (or $2\times2$) gamma matrices and exact Gaussian-rational arithmetic in a sparse polynomial ring in $k_\mu$, $u=1/(k^2+1)$, the external momenta and $Y_{R,L}$.
+\begin{itemize}
+\item It Taylor-expands the propagators to the degree of the $m^0$ term.
+\item It averages over angles exactly and does the radial integral on the summed integrand.
+\item Every result is a difference of heavy integrands; no massless integral is evaluated.
+\end{itemize}
+\paragraph{Independent check [R] (\texttt{calc/refJ3/r1\_direct\_dr.py}, \texttt{r2\_direct\_dr\_2d.py}).} The referee computed the full $d$-dimensional BMHV loop directly: $S=-i\sla k/k^2$, BMHV $\gf$, Feynman parameters, $d$-dimensional tensor reduction, exact limit $\epsilon\to0$. No mode lemma and no heavy-mass expansion are used. Every entry of the table below is reproduced, component by component.
+
+\paragraph{Four dimensions [S, R] (\script{j3\_4d.py}).} Units $1/16\pi^2$:
+\begin{center}\small\begin{tabular}{p{3.2cm}p{6.0cm}p{5.6cm}}\toprule
+order & result & comparison\\\midrule
+$A^1$ (degree 2) & $K^\star_{\mu\nu}=\frac13\dY^2\,p^2\delta_{\mu\nu}$; no $p_\mu p_\nu$, no odd part & $=-\delta C_E/\delta A$ with $\frac16\dY^2$ (2109.11042, 2411.02543 via B7)\\
+$A^2$ (degree 1) & $K^\star_{\mu\nu\rho}=a\,\epsilon_{\mu\nu\rho\sigma}(p-q)_\sigma$, $a=-\frac43(Y_R^3-Y_L^3)$; no even part, no mixed charges & equals the slot formula (vector PV only); $|a|=\frac43$ is the covariant/consistent ratio 3\\
+curvature & $C_{\mu\nu\rho}=3a\,\epsilon_{\mu\nu\rho\sigma}q_\sigma$ (depends only on $F$) & $\mathrm{curl}\,j^\star=-\F_F$\\
+$A^3$ (constant fields) & $K^\star=\frac23\dY^4(\delta\delta+\delta\delta+\delta\delta)$, no $\epsilon$ part & $=-\delta C_E/\delta A$ with $-\frac1{12}\dY^4$\\\bottomrule
+\end{tabular}\end{center}
+
+\paragraph{Position space and further checks (\script{j3\_position.py}, plane waves).}
+\begin{itemize}
+\item The three-point kernel corresponds to $c\,\epsilon AF$ with $c=-ia/2=\frac{2i}3(Y_R^3-Y_L^3)$.
+\item The curl of $c\,\epsilon AF$ is $-3c\int\epsilon\eta\zeta F$.
+\item The divergence is $\partial\cdot P^{\rm BZ}=\frac23G_{\rm cov}$ with $G_{\rm cov}=-\frac{i(Y_R^3-Y_L^3)}{32\pi^2}\epsilon FF$.
+\item $G_{\rm cons}=-\frac12\partial\cdot j^\star_{\rm odd}$ equals Track J's kernel $K^{RR}_{\rm odd}$, with sign.
+\item Routing independence holds under $k\to k+p+2q$ (\script{j3\_routing.py}).
+\end{itemize}
+
+\paragraph{Two dimensions [S, R] (\script{j3\_2d.py}; \texttt{r2\_direct\_dr\_2d.py}; Track A's \texttt{oneloop.py}).} Units $1/4\pi$: $K^\star_{\mu\nu}=-\dY^2\delta_{\mu\nu}+i(Y_R^2-Y_L^2)\epsilon_{\mu\nu}$ and $K^F_{\mu\nu}-K^F_{\nu\mu}=-2i(Y_R^2-Y_L^2)\epsilon_{\mu\nu}$, i.e.\ Track A's counterterm and its antisymmetric local $K$.
+
+\section{The Jackiw--Rajaraman parameter in L\"uscher's form (correction to Track A)}\label{sec:A5}
+Track A (trackA.tex \S5, L\"uscher form) wrote that for one Weyl fermion ``a symmetric local piece $c\,\delta^{\mu\rho}$ in the measure term is equally allowed, so $a=1$ is an assignment, not a derivation''. Under the reality and axial-vector conditions above, that piece is \emph{not} allowed. In Euclidean signature, $c\,\delta^{\mu\rho}$ with real $c$ is a real, parity-even term in $W$, so it changes the modulus. It cannot arise from $i\Lm_\eta$ with $\Lm$ real and axial. The modulus is that of the fermion part, $\frac12W_V$.
+
+\paragraph{Check (\script{j3\_a5\_check.py}, Track A conventions).}
+\begin{itemize}
+\item ${\rm Re}\,\Pi_{\rm JR}(a,s)-\frac12\Pi_V=\frac{e^2}{4\pi}(a-1)\delta$ for both chiralities.
+\item ${\rm Im}\,\Pi_{\rm JR}$ is parity odd.
+\item The piece the measure term must supply, $\Pi_{\rm JR}(1,-1)-K=\frac{ie^2}{4\pi}\epsilon$, is purely imaginary and parity odd, hence allowed.
+\end{itemize}
+Hence $a=1$ is \emph{forced} within L\"uscher's rules, for anomalous and anomaly-free sets alike. For an anomalous set the theory is still not gauge invariant, through the phase. Track A now carries a dated revision remark.
+
+\section{Known, ours, open}
+\begin{itemize}
+\item \textbf{Known.}
+  \begin{itemize}
+  \item The continuum form of the ``no'': HKS 1806.00349 (introduction, ``fake anomaly''; footnote on the BZ current).
+  \item $j_{\rm cov}=j_{\rm cons}+P^{\rm BZ}$ and its coefficient: Bardeen--Zumino NPB244 (1984) 421, eqs.~(2.12), (2.16) (abelian limit $\frac1{24\pi^2}\epsilon\,{\rm Tr}(\lambda AF)$), (2.17) and p.~427 (factor 3); overall sign and $i$ convention-dependent (anti-Hermitian $\lambda$, Minkowski). No explicit curvature in BZ (only p.~423: the covariant current ``cannot be obtained from the variation of a vacuum functional''); explicit curvature: Leutwyler PLB 152 (1985) 78, eqs.~(7), (10). Covariant anomaly $=3\times$ consistent.
+  \item The measure-term framework (reality, parity, integrability, curvature, $\F\propto d_{abc}$, covariant continuum anomaly): L\"uscher hep-lat/9811032, hep-lat/0006014, hep-th/0102028; Kikukawa--Yamada hep-lat/9806013.
+  \item Locality and gauge invariance of the curvature of the determinant line bundle (textbook).
+  \item The BMHV counterterm coefficients: 2109.11042, 2411.02543, CFV 2205.10381; B4, B7.
+  \item That BMHV's modulus is not gauge invariant (the existence of $C_E$).
+  \end{itemize}
+\item \textbf{Ours (organizational only, no new number).}
+  \begin{itemize}
+  \item The reading $C_E=$ (BMHV's implicit measure current) $-$ (L\"uscher-admissible current), for general $(Y_R,Y_L)$.
+  \item The observation that this current depends on how Weyl fermions are paired.
+  \item The mode formula \eqref{eq:mode} and its check against the direct DR integral.
+  \item The 2D correction of Track A's ``assignment'' wording.
+  \end{itemize}
+  The split into $-\delta C_E/\delta A$ and $-P^{\rm BZ}$ is forced (see Sec.~1). No BMHV paper in \texttt{papers/} mentions a measure term, curvature or Bardeen--Zumino current (TeX search).
+\item \textbf{Kanno--Sugimoto 2106.01591 (checked).} Their generalized BZ term $\alpha(v)$ is a top form, $[\mathrm{Str}(\ldots)]_D$, hence $\epsilon$-type. They explicitly leave aside the gauge variations of local counterterms. So there is no overlap with the parity-even part of $j^\star$; their mass-dependent BZ current is the analogue of the odd part only.
+\item \textbf{Open.}
+  \begin{itemize}
+  \item Non-abelian $j^\star$: the odd part then includes the Bardeen $\epsilon$ counterterm of CFV (LctA2).
+  \item Several U(1)s.
+  \item Two loops.
+  \end{itemize}
+\end{itemize}
+
+\section{Remaining weak points}
+\begin{enumerate}
+\item (Closed.) The mode formula is confirmed by the direct DR integral at all computed orders (referee r1, r2). It is still not proven in general.
+\item The absence of a gauge-invariant $F^2$ term in $j^\star$ is scheme dependent: it depends on equal heavy masses, or a shared $\mu$ in DR. It carries no meaning.
+\item Abelian, one loop, external field, non-exceptional momenta. The four-point term was computed only for constant fields.
+\item Euclidean signs are internal, anchored on Track J; Minkowski signs of $\epsilon$ terms are not established.
+\item The reality/parity argument (Sec.~\ref{sec:A5}) uses L\"uscher's lattice conditions as the definition of an admissible continuum measure term.
+\end{enumerate}
+\textbf{Status.} The $j^\star$ numbers (4D two-point, three-point, constant-field four-point; 2D) and the curvature are ESTABLISHED: two independent methods, ours and \texttt{calc/refJ3}. They are KNOWN in substance. The ``no'' is ESTABLISHED as a restatement of HKS and B7.
+
+\section{Scripts}
+\script{j3lib.py} (engine), \script{j3\_4d.py} (about 80 s), \script{j3\_2d.py}, \script{j3\_position.py}, \script{j3\_routing.py}, \script{j3\_a5\_check.py}, each with a \texttt{.out} file. Referee: \texttt{calc/refJ3/r1\_direct\_dr.py}, \texttt{r2\_direct\_dr\_2d.py}, \texttt{r3\_divergence\_fixes\_current.py}.
+\end{document}

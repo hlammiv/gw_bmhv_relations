@@ -1,0 +1,25 @@
+(a) C3 constant A = min_BZ [sum sin^2 x + f(xhat^2)^2] / xhat^2  (4D; grid on [0,pi]^4 ordered x1>=x2>=x3>=x4, then local refinement)
+   naive                   : A = 0.000000 at x = [3.1416, 0.0, 0.0, 0.0] (xhat^2 = 4.0000)
+   Wilson r=1              : A = 1.000000 at x = [0.1309, 0.0, 0.0, 0.0] (xhat^2 = 0.0171)
+   cut-out (0.5, 2.0)      : A = 0.750157 at x = [1.1098, 0.0, 0.0, 0.0] (xhat^2 = 1.1104)
+   cut-out (1.0, 3.0)      : A = 0.590862 at x = [1.4573, 0.0, 0.0, 0.0] (xhat^2 = 1.7735)
+   cut-out (0.1, 1.0)      : A = 0.893950 at x = [0.7222, 0.0, 0.0, 0.0] (xhat^2 = 0.4994)
+   cut-out (0.02, 0.2)     : A = 0.978790 at x = [0.3173, 0.0, 0.0, 0.0] (xhat^2 = 0.0998)
+PASS (a) naive fermions violate C3 (A = 0 at the doubler corners)
+PASS (a) Wilson and all four D8 cut-outs satisfy C3 (A > 0)  Wilson r=1: 1.0000, cut-out (0.5, 2.0): 0.7502, cut-out (1.0, 3.0): 0.5909, cut-out (0.1, 1.0): 0.8939, cut-out (0.02, 0.2): 0.9788
+   bound inside N for (0.5, 2.0): 1 - lam0/4 = 0.875
+   bound inside N for (1.0, 3.0): 1 - lam0/4 = 0.750
+   bound inside N for (0.1, 1.0): 1 - lam0/4 = 0.975
+   bound inside N for (0.02, 0.2): 1 - lam0/4 = 0.995
+
+(b) 2D: J(am) = (am)^2 int_BZ d^2x/(2pi)^2 [sum sin^2 x + (f + am)^2]^-2;  continuum (Reisz) value 1/(4 pi) = 0.079577
+   naive                   : am=0.2: 4.25081, am=0.1: 4.09251, am=0.05: 4.03026, am=0.025: 4.00931, am=0.0125: 4.00276   (units of 1/(4 pi))
+   Wilson r=1              : am=0.2: 0.83691, am=0.1: 0.91003, am=0.05: 0.95260, am=0.025: 0.97566, am=0.0125: 0.98767   (units of 1/(4 pi))
+   cut-out (0.5, 2.0)      : am=0.2: 1.04101, am=0.1: 1.01851, am=0.05: 1.00657, am=0.025: 1.00210, am=0.0125: 1.00064   (units of 1/(4 pi))
+   cut-out (1.0, 3.0)      : am=0.2: 1.06135, am=0.1: 1.02355, am=0.05: 1.00780, am=0.025: 1.00240, am=0.0125: 1.00071   (units of 1/(4 pi))
+   cut-out (0.1, 1.0)      : am=0.2: 1.00978, am=0.1: 1.01126, am=0.05: 1.00494, am=0.025: 1.00173, am=0.0125: 1.00055   (units of 1/(4 pi))
+   cut-out (0.02, 0.2)     : am=0.2: 0.93402, am=0.1: 0.99191, am=0.05: 1.00105, am=0.025: 1.00094, am=0.0125: 1.00038   (units of 1/(4 pi))
+PASS (b) naive fermions: limit 4 x continuum (doublers; C3 fails)
+PASS (b) Wilson and cut-outs: limit = continuum value (C3 holds)  Wilson r=1: 0.9877, cut-out (0.5, 2.0): 1.0006, cut-out (1.0, 3.0): 1.0007, cut-out (0.1, 1.0): 1.0005, cut-out (0.02, 0.2): 1.0004
+
+FAILURES: none

@@ -1,0 +1,27 @@
+
+   Vg=
+      -8*lp*pp-16*lp^2+8*ll*pp;
+
+   Vx=
+      4*ll*lp*pp+4*ll^2*pp-8*kp*ll*pp-8*kp^2*ll-8*kl*ll*pp+8*kl*kp*pp+16*kl*kp*lp-4*kk*lp*pp-8*kk*lp^2+4*kk*ll*pp;
+
+   Sag=
+      -8*kl*pp;
+
+   Sax=
+      4*kl*ll*pp-8*kk*ll*pp+4*kk*kl*pp;
+
+   Sbg=
+      -8*pp^2-8*lp*pp-8*kp*pp-8*kl*pp;
+
+   Sbx=
+      8*lp^2*pp-4*ll*pp^2+4*ll*lp*pp-16*kp*lp*pp-12*kp*ll*pp+8*kp^2*pp+8*kl*pp^2+8*kl*lp*pp+4*kl*ll*pp+8*kl*kp*pp-4*kk*pp^2-12*kk*lp*pp-8*kk*ll*pp+4*kk*kp*pp+4*kk*kl*pp;
+
+   VxS=
+      -8*kp^2*ll+8*kl*kp*pp+16*kl*kp*lp-4*kk*lp*pp-8*kk*lp^2+4*kk*ll*pp;
+
+   Yg=
+      -2;
+
+   Yx=
+      -1/2*kk;

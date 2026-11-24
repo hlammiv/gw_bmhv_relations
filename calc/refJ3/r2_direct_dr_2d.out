@@ -1,0 +1,5 @@
+0 0 -(yL - yR)**2
+0 1 -I*(yL - yR)*(yL + yR)
+1 0 I*(yL - yR)*(yL + yR)
+1 1 -(yL - yR)**2
+[PASS] 2D: K* = -(yR-yL)^2 delta + i (yR^2-yL^2) eps  (units 1/4pi)

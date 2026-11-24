@@ -1,0 +1,7 @@
+B1x: khat = [[0.9, 0.0], [0.0, 0.0], [0.0, 0.0], [0.0, 0.0]]  Khat = [0.9, 0.0]  omega = 1.0
+/home/hlamm/Desktop/Ideas/contin_gw/calc/refF12/r1_box_wi.py:60: RuntimeWarning: invalid value encountered in scalar divide
+  dev = np.abs(kA + kU - rhs).max() / nrm
+  leg 1 pol [None, 1, None, None] n=12: |k.A| = 0.0000e+00  |khat.U| = 0.0000e+00  |contact| = 0.0000e+00  WI rel dev = nan  [188s]
+/home/hlamm/Desktop/Ideas/contin_gw/calc/refF12/r1_box_wi.py:61: RuntimeWarning: invalid value encountered in scalar divide
+  chg = '' if prev is None else f'  change of k.A vs previous n: {np.abs(kA - prev).max() / np.abs(kA).max():.1e}'
+  leg 1 pol [None, 1, None, None] n=16: |k.A| = 0.0000e+00  |khat.U| = 0.0000e+00  |contact| = 0.0000e+00  WI rel dev = nan  change of k.A vs previous n: nan  [435s]

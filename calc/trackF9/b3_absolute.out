@@ -1,0 +1,35 @@
+prediction 8 dGamma_tri/ds along e_1..e_4: -1.19413e-02 +3.30336e-03 +9.86050e-04 +7.65189e-03   (sum = +3.2e-10)
+PASS prediction is traceless (sum over the cross-polytope = 0)
+theta=0 EE (refF9): lam=16: -1.18759e-02 +3.24551e-03 +1.01174e-03 +7.60588e-03
+                    lam=32: -1.19230e-02 +3.28777e-03 +9.92907e-04 +7.63908e-03
+               lam->inf: -1.19387e-02 +3.30186e-03 +9.86629e-04 +7.65015e-03
+ratio two-loop (lam->inf) / prediction: 0.99978 0.99954 1.00059 0.99977
+PASS theta=0 EE: two-loop tail = 8 x one-loop triangle response, each direction within 0.5%  max dev 5.9e-04
+theta=45 EE: lam->inf (from lam=16,32): -5.96939e-03 +1.65117e-03 +4.93363e-04 +3.82512e-03   ratio to cos^2 f pred: 0.9998 0.9997 1.0007 0.9998
+PASS theta=45 EE: tail = cos^2(theta) f_type x prediction within 3%  max dev 6.8e-04
+theta=45 cc: lam->inf (from lam=16,32): -2.98477e-03 +8.25575e-04 +2.46714e-04 +1.91260e-03   ratio to cos^2 f pred: 0.9998 0.9997 1.0008 0.9998
+PASS theta=45 cc: tail = cos^2(theta) f_type x prediction within 3%  max dev 8.2e-04
+theta=60 EE: lam->inf (from lam=8,16): -2.98318e-03 +8.26187e-04 +2.45599e-04 +1.91162e-03   ratio to cos^2 f pred: 0.9993 1.0004 0.9963 0.9993
+PASS theta=60 EE: tail = cos^2(theta) f_type x prediction within 3%  max dev 3.7e-03
+theta=60 cc: lam->inf (from lam=8,16): -1.49262e-03 +4.12814e-04 +1.23412e-04 +9.56463e-04   ratio to cos^2 f pred: 1.0000 0.9997 1.0013 1.0000
+PASS theta=60 cc: tail = cos^2(theta) f_type x prediction within 3%  max dev 1.3e-03
+theta=0 cc: lam->inf (from lam=8,16): -5.96570e-03 +1.64975e-03 +4.93084e-04 +3.82187e-03   ratio to cos^2 f pred: 0.9992 0.9988 1.0001 0.9989
+PASS theta=0 cc: tail = cos^2(theta) f_type x prediction within 3%  max dev 1.2e-03
+24-cell h1 EE lam=8: two-loop -2.3078e-03 -1.6835e-03 +1.2257e-03 +2.7952e-03
+                    prediction -2.1782e-03 -1.6807e-03 +1.1698e-03 +2.6891e-03
+PASS 24-cell h1 EE: lam = 8 values within 6% (of the largest entry) of the leading-tail prediction  max dev 0.048
+24-cell h1 cc lam=8: two-loop -1.0643e-03 -8.1635e-04 +5.6943e-04 +1.3231e-03
+                    prediction -1.0891e-03 -8.4035e-04 +5.8490e-04 +1.3446e-03
+PASS 24-cell h1 cc: lam = 8 values within 6% (of the largest entry) of the leading-tail prediction  max dev 0.018
+24-cell h2 EE lam=8: two-loop +1.0152e-02 +1.5232e-02 -2.5473e-02 +8.2434e-05
+                    prediction +9.8766e-03 +1.4854e-02 -2.4746e-02 +1.6167e-05
+PASS 24-cell h2 EE: lam = 8 values within 6% (of the largest entry) of the leading-tail prediction  max dev 0.029
+24-cell h2 cc lam=8: two-loop +4.8268e-03 +7.2619e-03 -1.2100e-02 +7.5729e-06
+                    prediction +4.9383e-03 +7.4268e-03 -1.2373e-02 +8.0835e-06
+PASS 24-cell h2 cc: lam = 8 values within 6% (of the largest entry) of the leading-tail prediction  max dev 0.022
+w=0.2 theta=45 EE: lam->inf (from lam=8,16): -5.96969e-03 +1.65103e-03 +4.93305e-04 +3.82533e-03   ratio to cos^2 f pred: 0.9998 0.9996 1.0006 0.9998
+PASS w=0.2 theta=45 EE: same leading tail (omega-independent) within 3%  max dev 5.7e-04
+w=0.2 theta=45 cc: lam->inf (from lam=8,16): -2.98464e-03 +8.25414e-04 +2.46743e-04 +1.91241e-03   ratio to cos^2 f pred: 0.9998 0.9995 1.0009 0.9997
+PASS w=0.2 theta=45 cc: same leading tail (omega-independent) within 3%  max dev 9.4e-04
+
+all passed

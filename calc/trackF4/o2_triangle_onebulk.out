@@ -1,0 +1,77 @@
+S==1 (bare zero mode, proper time): leg divergences C1=0.00000000+0.00844343j C2=0.00000000+0.00844343j C3=0.00000000+0.00844343j; residuals 1.2e-15 1.6e-15 1.0e-15
+PASS (5) S==1 Bose symmetric: C1 = C2 = C3
+PASS (6) |C_sym| = 1/(12 pi^2)  |C_sym| 12 pi^2 = 1.00000000
+scale=1.0 lam=0.0001: bulk WI 2.1e-15, legs 2,3 3.1e-15 1.8e-15; F = +0.99985144+0.0e+00i, closed 0.99985144, exp(-lam/2) = 0.99995000
+PASS (1) bulk WI leg 1, scale=1.0, lam=0.0001
+PASS (2) vector WI legs 2,3, scale=1.0, lam=0.0001
+PASS (3) F = closed form, scale=1.0, lam=0.0001
+PASS (8) khat.U = -k1.T, scale=1.0, lam=0.0001
+PASS (5) lam -> 0: C -> C_cov = 3 C_sym  F-1 = -1.49e-04
+PASS (7) heavy-mode local term L = (i/12pi^2) eps (k2-k3)  rel. dev 2.0e-04 (O(lam^1/2) expected)
+scale=1.0 lam=0.1: bulk WI 8.1e-16, legs 2,3 1.2e-15 7.1e-16; F = +0.92410976+0.0e+00i, closed 0.92410976, exp(-lam/2) = 0.95122942
+PASS (1) bulk WI leg 1, scale=1.0, lam=0.1
+PASS (2) vector WI legs 2,3, scale=1.0, lam=0.1
+PASS (3) F = closed form, scale=1.0, lam=0.1
+PASS (8) khat.U = -k1.T, scale=1.0, lam=0.1
+scale=1.0 lam=0.5: bulk WI 1.3e-15, legs 2,3 1.0e-15 4.9e-16; F = +0.71861929+0.0e+00i, closed 0.71861929, exp(-lam/2) = 0.77880078
+PASS (1) bulk WI leg 1, scale=1.0, lam=0.5
+PASS (2) vector WI legs 2,3, scale=1.0, lam=0.5
+PASS (3) F = closed form, scale=1.0, lam=0.5
+PASS (8) khat.U = -k1.T, scale=1.0, lam=0.5
+scale=1.0 lam=1.0: bulk WI 2.3e-15, legs 2,3 6.6e-16 5.0e-16; F = +0.53956099+0.0e+00i, closed 0.53956099, exp(-lam/2) = 0.60653066
+PASS (1) bulk WI leg 1, scale=1.0, lam=1.0
+PASS (2) vector WI legs 2,3, scale=1.0, lam=1.0
+PASS (3) F = closed form, scale=1.0, lam=1.0
+PASS (8) khat.U = -k1.T, scale=1.0, lam=1.0
+scale=1.0 lam=2.0: bulk WI 1.3e-15, legs 2,3 7.7e-16 4.3e-16; F = +0.31258558+0.0e+00i, closed 0.31258558, exp(-lam/2) = 0.36787944
+PASS (1) bulk WI leg 1, scale=1.0, lam=2.0
+PASS (2) vector WI legs 2,3, scale=1.0, lam=2.0
+PASS (3) F = closed form, scale=1.0, lam=2.0
+PASS (8) khat.U = -k1.T, scale=1.0, lam=2.0
+scale=0.1 lam=0.0001: bulk WI 2.7e-15, legs 2,3 3.1e-15 3.3e-15; F = +0.99994900+0.0e+00i, closed 0.99994900, exp(-lam/2) = 0.99995000
+PASS (1) bulk WI leg 1, scale=0.1, lam=0.0001
+PASS (2) vector WI legs 2,3, scale=0.1, lam=0.0001
+PASS (3) F = closed form, scale=0.1, lam=0.0001
+PASS (8) khat.U = -k1.T, scale=0.1, lam=0.0001
+PASS (4) F ~ exp(-lam/2) at small 4D momenta, lam=0.0001  rel. dev -1.00e-06
+scale=0.1 lam=0.1: bulk WI 2.3e-15, legs 2,3 1.9e-15 1.7e-15; F = +0.95094296+0.0e+00i, closed 0.95094296, exp(-lam/2) = 0.95122942
+PASS (1) bulk WI leg 1, scale=0.1, lam=0.1
+PASS (2) vector WI legs 2,3, scale=0.1, lam=0.1
+PASS (3) F = closed form, scale=0.1, lam=0.1
+PASS (8) khat.U = -k1.T, scale=0.1, lam=0.1
+PASS (4) F ~ exp(-lam/2) at small 4D momenta, lam=0.1  rel. dev -3.01e-04
+scale=0.1 lam=0.5: bulk WI 3.4e-15, legs 2,3 2.5e-15 1.4e-15; F = +0.77814670+0.0e+00i, closed 0.77814670, exp(-lam/2) = 0.77880078
+PASS (1) bulk WI leg 1, scale=0.1, lam=0.5
+PASS (2) vector WI legs 2,3, scale=0.1, lam=0.5
+PASS (3) F = closed form, scale=0.1, lam=0.5
+PASS (8) khat.U = -k1.T, scale=0.1, lam=0.5
+PASS (4) F ~ exp(-lam/2) at small 4D momenta, lam=0.5  rel. dev -8.40e-04
+scale=0.1 lam=1.0: bulk WI 2.3e-15, legs 2,3 1.6e-15 1.7e-15; F = +0.60579000+0.0e+00i, closed 0.60579000, exp(-lam/2) = 0.60653066
+PASS (1) bulk WI leg 1, scale=0.1, lam=1.0
+PASS (2) vector WI legs 2,3, scale=0.1, lam=1.0
+PASS (3) F = closed form, scale=0.1, lam=1.0
+PASS (8) khat.U = -k1.T, scale=0.1, lam=1.0
+PASS (4) F ~ exp(-lam/2) at small 4D momenta, lam=1.0  rel. dev -1.22e-03
+scale=0.1 lam=2.0: bulk WI 1.6e-15, legs 2,3 1.9e-15 1.8e-15; F = +0.36725498+0.0e+00i, closed 0.36725498, exp(-lam/2) = 0.36787944
+PASS (1) bulk WI leg 1, scale=0.1, lam=2.0
+PASS (2) vector WI legs 2,3, scale=0.1, lam=2.0
+PASS (3) F = closed form, scale=0.1, lam=2.0
+PASS (8) khat.U = -k1.T, scale=0.1, lam=2.0
+PASS (4) F ~ exp(-lam/2) at small 4D momenta, lam=2.0  rel. dev -1.70e-03
+
+F(lam, k) / exp(-lam/2) at the two momentum scales:
+   scale 1.00  lam 0.0001:  F = 0.999851,  F/exp(-lam/2) = 0.999901
+   scale 1.00  lam 0.1000:  F = 0.924110,  F/exp(-lam/2) = 0.971490
+   scale 1.00  lam 0.5000:  F = 0.718619,  F/exp(-lam/2) = 0.922725
+   scale 1.00  lam 1.0000:  F = 0.539561,  F/exp(-lam/2) = 0.889586
+   scale 1.00  lam 2.0000:  F = 0.312586,  F/exp(-lam/2) = 0.849696
+   scale 0.10  lam 0.0001:  F = 0.999949,  F/exp(-lam/2) = 0.999999
+   scale 0.10  lam 0.1000:  F = 0.950943,  F/exp(-lam/2) = 0.999699
+   scale 0.10  lam 0.5000:  F = 0.778147,  F/exp(-lam/2) = 0.999160
+   scale 0.10  lam 1.0000:  F = 0.605790,  F/exp(-lam/2) = 0.998779
+   scale 0.10  lam 2.0000:  F = 0.367255,  F/exp(-lam/2) = 0.998303
+PASS T-quadrature vs quad, Delta=0.001
+PASS T-quadrature vs quad, Delta=0.3
+PASS T-quadrature vs quad, Delta=2.0
+
+FAILURES: none

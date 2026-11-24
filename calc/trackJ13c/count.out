@@ -1,0 +1,34 @@
+SE1 kept graphs: 2
+    ('se', 0, 2, 0, 0, 'K2') 1 graphs; colour census {'cA': 1}
+    ('se', 0, 0, 2, 0, 'K2') 1 graphs; colour census {'-cA': 1}
+    ('se', 0, 0, 0, 1, 'K2') 0 graphs; colour census {}
+L1 kept graphs: 2
+    ('lhs', 2, 0, 0, 0, 'K2') 2 graphs; colour census {'1': 2}
+L2 kept graphs: 20
+    ('lhs', 4, 0, 0, 0, 'K2') 12 graphs; colour census {'cF': 8, '-cA/2 + cF': 4}
+    ('lhs', 3, 1, 0, 0, 'K2') 6 graphs; colour census {'I*cA/2': 4, '-I*cA/2': 2}
+    ('lhs', 2, 2, 0, 0, 'K2') 2 graphs; colour census {'cA': 2}
+    ('lhs', 2, 0, 2, 0, 'K2') 0 graphs; colour census {}
+    ('lhs', 2, 0, 0, 1, 'K2') 0 graphs; colour census {}
+L3 kept graphs: 206
+    ('lhs', 6, 0, 0, 0, 'K2') 90 graphs; colour census {'cF**2': 30, '-cA*cF/2 + cF**2': 36, 'cA**2/4 - cA*cF + cF**2': 18, 'cA**2/2 - 3*cA*cF/2 + cF**2': 6}
+    ('lhs', 5, 1, 0, 0, 'K2') 80 graphs; colour census {'I*cA*cF/2': 30, '-I*cA**2/4 + I*cA*cF/2': 30, '-I*cA*cF/2': 10, 'I*cA**2/4 - I*cA*cF/2': 10}
+    ('lhs', 4, 2, 0, 0, 'K2') 54 graphs; colour census {'cA*cF': 16, '-cA**2/2 + cA*cF': 8, '-cA**2/4': 10, '0': 10, 'cA**2/4': 10}
+    ('lhs', 4, 0, 2, 0, 'K2') 12 graphs; colour census {'-cA*cF': 8, 'cA**2/2 - cA*cF': 4}
+    ('lhs', 4, 0, 0, 1, 'K2') 8 graphs; colour census {'0': 4, 'cA**2/2': 2, '-cA**2/2': 2}
+R0 kept graphs: 1
+    ('rhs', 0, 0, 0, 0, 'K2') 1 graphs; colour census {'1': 1}
+N0 kept graphs: 1
+    ('ns', 0, 0, 0, 0, 'K2') 1 graphs; colour census {'1': 1}
+N1 kept graphs: 1
+    ('ns', 2, 0, 0, 0, 'K2') 1 graphs; colour census {'cF': 1}
+N2 kept graphs: 10
+    ('ns', 4, 0, 0, 0, 'K2') 6 graphs; colour census {'-cA*cF/2 + cF**2': 3, 'cF**2': 3}
+    ('ns', 3, 1, 0, 0, 'K2') 2 graphs; colour census {'I*cA*cF/2': 2}
+    ('ns', 2, 2, 0, 0, 'K2') 1 graphs; colour census {'cA*cF': 1}
+    ('ns', 2, 0, 2, 0, 'K2') 1 graphs; colour census {'-cA*cF': 1}
+    ('ns', 2, 0, 0, 1, 'K2') 0 graphs; colour census {}
+R1 kept graphs: 3
+    ('rhs', 0, 2, 0, 0, 'K2') 1 graphs; colour census {'cA': 1}
+    ('rhs', 0, 0, 0, 1, 'K2') 0 graphs; colour census {}
+    ('rhs', 0, 1, 0, 0, 'K3') 2 graphs; colour census {'cA': 2}

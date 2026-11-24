@@ -1,0 +1,190 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,slashed,geometry,hyperref,booktabs,graphicx}
+\geometry{margin=1in}
+\newcommand{\sla}[1]{\slashed{#1}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\Y}{\mathcal{Y}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\script}[1]{\texttt{calc/trackJ4/#1}}
+\newcommand{\tagP}{\textbf{[P]}}
+\newcommand{\tagS}{\textbf{[S]}}
+\newcommand{\tagC}{\textbf{[C]}}
+\newtheorem{lemma}{Lemma}
+\newtheorem{prop}{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\title{Track J4: a subtracted two-loop mode rule for BMHV finite counterterms}
+\date{2026-11-19}
+\begin{document}
+\sloppy
+\maketitle
+
+\noindent Tags: \tagP\ proven in the text; \tagS\ verified by a script in \texttt{calc/trackJ4/} (\texttt{run\_all.sh}); \tagC\ argued, not proven; \textbf{[R]} reproduced by the referee's independent code (\texttt{calc/refJ4/}, no shared code), see \texttt{referee\_report\_twoloop\_rule.md}. Revised after that report. Model, conventions and integrand term lists are those of \texttt{derivation/trackH/trackH.tex} (abelian right-handed model of Paper~I = 2109.11042, general $\xi$, $\Tr\Y_R^3=0$, Minkowski, $d=4-2\eps$, $n=-2\eps$, measure $e^{\eps\gamma_E}d^dk/(i\pi^{d/2})$ per loop, $a=e^2/16\pi^2$). Paper~II is 2312.11291. Index entries: B1, B5, J4, E5, F9.
+
+\section{Summary}
+\begin{enumerate}
+\item \textbf{Rule} (Sec.~\ref{sec:rule}). For each two-loop Ward-violation diagram with one $\hat q^2$ insertion, route the momenta so that the insertion line carries only the outer momentum $q$; do the other loop in $d$ dimensions (with its one-loop BMHV counterterms); do the outer loop over its four-dimensional components at \emph{fixed mode mass} $\mu=|\hat q|$. The result is $G(\mu^2)=c_0+c_1(\mu^2)^{-\eps}$ at large $\mu$, where $j=1$ marks the $d$-dimensional subloop. The mode integral is then
+\[
+\int\! d^n\hat q\; G=G(0)-\sum_j\frac{c_j}{1+j}+O(\eps),\qquad G(0)=0 ,
+\]
+(Lemma~\ref{lem:gen}, under its two hypotheses). This is the ``heavy-mode constant of the subrenormalized amplitude'', with the $d$-dimensional subloop weighted by $\frac12$. Leading-power soft regions (one loop light, the other at the mode scale) factorize into a 4D one-loop heavy-mode constant times a one-loop bubble. In the fermion case the only such region cancels exactly the one counterterm diagram without a hat insertion, $c_fF_{\rm mis}$ (Sec.~\ref{sec:soft}). In the photon case it is kept (Sec.~\ref{sec:photon}).
+\item \textbf{Test, fermion} \tagS\textbf{[R]}. Two-loop fermion Ward violation at $q=0$, for general $\xi$. Ingredients: one-loop massless bubbles exact in $\eps$, four-dimensional massive tadpoles, and the weights $1/(1+j)$. No two-loop integral and no fitted number enter. The rule gives
+\begin{gather*}
+x[\Y^4]=-\frac{\xi(17+3\xi)}{24\eps}-\frac{3\xi^2+519\xi+4558}{1440},\\
+x[\Y^2\Tr\Y_R^2]=\frac{153+4\xi+3\xi^2}{720\eps}+\frac{471\xi^2-92\xi+1221}{43200}.
+\end{gather*}
+These are exactly the breaking poles and finite counterterms of Paper~II. The difference is identically zero in $\xi$. All five diagram classes also agree one by one with the massless IBP engine of Track~H at $p\neq0$ (Table~\ref{tab:classes}). The referee recomputed both $x[\Y^4]$ (class by class) and $x[\Y^2\Tr\Y_R^2]$ at general $\xi$, poles included, with an independent sympy/FORM implementation that shares no code with Track~H or this track (\texttt{calc/refJ4/r1\_rule.out}, \texttt{r2\_vp.out}).
+\item \textbf{Test, photon} \tagS\textbf{[R]}, three rule implementations and a direct Forcer calculation (Sec.~\ref{sec:photon}, Revision). Closed-loop defect identity, then the same rule with a Taylor expansion in $p$ to $O(p^4)$ and one factorized soft region. Result: $p_\mu p_\nu\Pi^{\mu\nu}/\bar p^4=N=\frac{17+5\xi}{48}$, i.e.\ Paper~II's finite counterterm $\frac{5\xi+17}{96}\Tr\Y_R^4\,\bar A\bar\partial^2\bar A$, for all $\xi$. The literal recipe gives $\frac{31+11\xi}{72}$.
+\item \textbf{Literal recipe} (weights $1$ for all $j$) \tagS: fails by $\sum_j\frac{j}{1+j}c_j=\frac{c_1}2$ (by definition of the two recipes; the content is the size of $c_1$). For example the $\Y^2\Tr\Y_R^2$ case has no pole at all instead of the correct $\frac{153+4\xi+3\xi^2}{720\eps}$, and the finite parts are wrong (Table~\ref{tab:classes}). \emph{Precise obstruction:} beyond one loop the fixed-mode amplitude does not tend to a constant at large mode mass. The $d$-dimensional subloop makes it scale as $(\mu^2)^{-\eps}$, a logarithm at $\eps\to0$, and the $n\to0$ mode measure weights such a term with $1/(1+j)$, not $1$. B5's ``divergent non-evanescent breaking'' is this weight. B5's ``one-loop $\mu^2$ integral needed to $O(\eps)$'' is only partly this: the $O(\eps)$ tails of one-loop counterterm diagrams are not captured by the weights. They sit in the $-\eps R$ remainder of the lemma, and they drop out only because each group is finite pointwise.
+\item \textbf{What it buys.}
+(i) A reorganization, a shortcut only in a qualified sense. It gives the two-loop BMHV breaking (pole and finite) from one-loop $d$-dimensional bubbles and 4D tadpoles at fixed mode mass. At two loops these ingredients are about as easy as the massless two-loop two-point integrals Papers~I/II use. It is not an algorithm: the routing, the grouping of counterterms with subgraphs and the soft-region analysis were done by hand, with the answer known. Nothing is fitted, but choices are made. Nothing is shown beyond two loops or for non-abelian theories.
+(ii) A corollary for the breaking pole, not new structure. If a group is finite pointwise, $[c_0+c_1]_{\rm pole}=0$, so its pole is $+\frac12[c_1]_{\rm pole}=-\frac12[c_0]_{\rm pole}$, where $[c_0]_{\rm pole}$ is by definition the counterterm diagram. The weight $\frac12$ is the leading-pole weight of 't~Hooft's relation / the $R$-operation. Rr22 is an exception: its pole is the IR pole of the hard region.
+(iii) A decomposition of B5's inserted finite counterterm, $-\frac1\eps-\frac{13}3+L$ at $\xi=1$. This is Track~H's $c_f(F_{\rm def}+F_{\rm mis})$ (\texttt{calc/trackH/h2\_fermion2loop.wl} l.~58, \texttt{.out} l.~9). Its pieces:
+\begin{itemize}
+\item The $F_{\rm mis}$ part, $c_fF_{\rm mis}=-\frac{\xi(5+\xi)}{6\eps}+\frac{\xi(5+\xi)}6L-\frac{(5+\xi)(7+11\xi)}{36}$ with $y=\frac{\xi(5+\xi)}3$, i.e.\ $-\frac1\eps-3+L$ and $y=2$ at $\xi=1$, is minus the soft region of Rr22 \tagP\ (Sec.~\ref{sec:soft}).
+\item The remaining $-\frac43$ is $c_fF_{\rm def}$. Its value $-\frac{(5+\xi)(13+3\xi)}{72}$ is the $j=0$ heavy-mode constant of the Rr11 group, not a soft region.
+\end{itemize}
+\item \textbf{Limits.} The rule is an exact rewriting of dimensional regularization, not a new regulator. Its test is a consistency test of the formulation, not of a physical hypothesis. Only the abelian model is covered, at two loops. Dropping the pair soft${}+c_fF_{\rm mis}$ relies on the Paper~I/II placement of $c_f$, which cancels $x^{(1)}$ at zero momentum; in other placements (e.g.\ E12's vertex convention) both pieces must be kept explicitly. Three-loop weights are untested (Sec.~\ref{sec:status}).
+\item \textbf{Prior art} (Sec.~\ref{sec:lit}). Already known: integrating the $(-2\eps)$-dimensional components as masses at two loops, and obtaining two-loop rational terms from one-loop counterterm insertions plus tadpoles (PZZ master formula). Ours: the explicit $1/(1+j)$ mode weight, and the use of fixed-mode 4D tadpoles as a route to the finite BMHV counterterms.
+\end{enumerate}
+
+\section{Setup}
+The Ward violation at zero photon momentum is
+\[
+X^\mu=-ie\Y\,\partial\Gamma_{\psi\bar\psi}/\partial p_\mu+i\Gamma^\mu_{\psi\bar\psi A}(p,p)=x\,\bar\gamma^\mu P_R+y\,\frac{\bar p^\mu\bar{\sla p}}{\bar p^2}P_R .
+\]
+A kinetic counterterm $c$ shifts $x\to x-c$, so the finite counterterm is the finite part of $x$ and the breaking pole is the pole of $x$ (Track~H, \texttt{h5\_general\_xi.wl}). In the chiral model $P_R\sla q\,\bar\gamma^\mu P_L\sla qP_L=-\hat q^2\bar\gamma^\mu P_L$ \tagP. Hence (B5) $X^\mu$ is the sum of the diagrams with one $\hat q_j^2$ insertion on an open fermion line, plus the counterterm diagrams of Track~H's \texttt{ward[]}:
+\begin{itemize}
+\item two-loop: rainbow with the insertion on the outer line (Rr11) or on the inner line (Rr22); crossed, with the insertion on the outer legs (Cc11, Cc22) or on the middle leg (CcKL); photon self-energy insertion (VP);
+\item one loop: $X_1$ (vertex counterterm), $F_{\rm def}$ (kinetic counterterm on the line carrying the insertion), $P_X$ (photon counterterms) and $F_{\rm mis}$ (finite kinetic counterterm $c_f=\frac{5+\xi}6$ with the photon attached at the counterterm). $F_{\rm mis}$ is the only counterterm term without a hat insertion.
+\end{itemize}
+All numerators are four-dimensional. The hat momenta enter only through denominators: a line of momentum $q$ is a 4D line of mass $|\hat q|$.
+
+\section{The generalized mode lemma}
+\begin{lemma}\label{lem:gen}\tagP\textbf{[R]} Let $G(s)$, $s=\mu^2=-\hat q^2\ge0$, satisfy:
+\begin{itemize}
+\item[(H1)] $G(s)-G(0)=O(s^a)$ with $a>0$ at small $s$, uniformly in $\eps$ (this fails at exceptional momenta, as in B1);
+\item[(H2)] the whole integrand is finite for $\eps\to0$ at every $\mu/p$. It is not enough that $c_0+c_1$ be pole-free: (H2) is what makes the remainder $R(\eps)$ below finite.
+\end{itemize}
+Let $G=\sum_jc_j(\eps)s^{-j\eps}+O(s^{-1})$ at large $s$, where the $c_j$ have at most simple poles (otherwise the normalization below matters at $O(\eps^0)$). Then
+\[
+\frac{e^{\eps\gamma_E}}{\pi^{n/2}}\int d^n\hat q\,G(-\hat q^2)=\frac{e^{\eps\gamma_E}}{\Gamma(1-\eps)}\Big[G(0)-\sum_j\frac{c_j}{1+j}-\eps R(\eps)\Big],
+\]
+where $R$ is the sum of the two subtracted integrals in the proof. By (H1), (H2) it is finite, so the last term is $O(\eps)$.
+\end{lemma}
+\begin{proof}
+$\int d^n\hat q/\pi^{n/2}\,G=\Gamma(n/2)^{-1}\int_0^\infty ds\,s^{n/2-1}G(s)$. Split at $s=1$. Then $\int_0^1 s^{n/2-1}[G-G(0)]$ is finite by (H1), and $\int_1^\infty s^{n/2-1}[G-\sum_jc_js^{-j\eps}]$ is finite by (H2): the poles of the $c_j$ cancel in $\sum_jc_js^{-j\eps}$. The endpoint integrals converge in different half-planes of $\eps$ and are continued. The endpoint terms are $2G(0)/n$ and $\sum_jc_j/(\eps(1+j))$ at $n=-2\eps$. Finally, $1/\Gamma(n/2)=-\eps/\Gamma(1-\eps)$.
+\end{proof}
+\noindent The referee checked the lemma on an exactly solvable toy, $G=\eps^{-1}[s/(1+s)-s(1+s)^{-1-\eps}]$ (exact value $-1/(2\eps)+O(\eps)$). For every fermion group (H1) holds: each insertion line carries $\hat{\sla q}\bar\gamma\hat{\sla q}/(q^2)^2$, so $G\sim\mu^2\ln\mu$ at fixed $p\neq0$. For $j=0$ alone this is B1, ``massless minus infinitely heavy mode''. The normalization $e^{\eps\gamma_E}/\Gamma(1-\eps)=1+O(\eps^2)$ is irrelevant here, because the $c_j$ have at most simple poles. Literal recipe: replace $1/(1+j)$ by $1$.
+
+\section{The two-loop rule}\label{sec:rule}
+\begin{enumerate}
+\item \emph{Routing.} For an insertion $\hat q_j^2$ on line $j$, take $q=$ (momentum of line $j$) as the outer loop momentum and the other basis momentum as inner. Outer lines are the lines that depend on $q$ only. All of them then carry hat momentum $\hat q$, i.e.\ mass $\mu$. In the five classes the outer loop is $k$ (Rr11, Cc11, VP), $l$ (Rr22, Cc22) or $k-l$ (CcKL).
+\item \emph{Inner loop}, in $d$ dimensions at fixed $q$ ($d$-dimensional $q$, with $\hat q\neq0$). Include the one-loop BMHV counterterms of the inner subgraph (singular and finite). This defines a group: Rr11${}+(c_s+c_f)F_{\rm def}$; Cc11${}+$Cc22${}+2c_sX_1$; VP${}+P_X$; Rr22; CcKL. Only then is $G$ finite pointwise, i.e.\ (H2) holds. The referee confirmed this independently.
+\begin{itemize}
+\item In Rr11 the self-energy pole $\propto\bar{\sla q}$ is cancelled by $\delta_s$; in the crossed group the vertex pole $\propto\bar\gamma$ is cancelled by the vertex counterterm.
+\item CcKL and Rr22 have no UV subdivergence at fixed $\mu$. Rr22's hard $c_0+c_1$ carries the IR pole $\frac{\xi(5+\xi)}6$, which cancels against its soft region.
+\end{itemize}
+The grouping is done by hand. There is no general prescription yet for which counterterm pieces must be kept.
+\item \emph{Large mode mass.} Since $x$ is local, the $\mu^0$ term of $G$ is $p$-independent. Hard region: set $p=0$. Then the inner loop is a massless bubble with external $d$-dimensional $q$, exact in $\eps$, $\propto(-q^2)^{-\eps}$ ($j=1$). The counterterm terms are $j=0$.
+\item \emph{Outer loop}: $\int d^4\bar q/(i\pi^2)$ at fixed $\mu$, all outer lines massive, $-q^2=\mu^2-\bar q^2$. It is convergent at fixed $\mu$, because the insertion lowers the 4D degree by two. Termwise Gamma functions; an auxiliary $4-2\delta$, $\delta\to0$, guards termwise divergences.
+\item \emph{Mode integral}: Lemma~\ref{lem:gen}, applied to the hard coefficients plus the factorized soft coefficients ($j=0$). In the fermion case the soft coefficient and $c_fF_{\rm mis}$ cancel and both are dropped (Sec.~\ref{sec:soft}).
+\end{enumerate}
+
+\subsection{Soft regions and the inserted rational counterterm}\label{sec:soft}
+The large-$\mu$ expansion of $G$ at fixed $p$ is hard ($p=0$) plus soft regions. Only one soft region is of leading power: in Rr22, the lines of the other loop (outer photon and outer fermion) are soft ($\sim p$), and the line $k-q$ is hard. It factorizes. Its hard factor is the 4D one-loop fixed-mode Ward violation at zero external momentum, which is exactly the constant $-c_f$ (B1, no $O(\eps)$ term, since it is a 4D integral at fixed $\mu$). Its soft factor is the $d$-dimensional one-loop integral with the shape of $F_{\rm mis}$. Hence soft${}+c_fF_{\rm mis}=0$ identically in $\eps$ and $p$, including the pole, $L$ and $y$ \tagP\textbf{[R]}. The reason: after the lemma (weight $1$) the region gives $+c_f\times[$one-loop $d$-dimensional integral with $\bar\gamma^\mu$ at the counterterm position$]$, and $F_{\rm mis}$ is $-c_f$ times the same integral, because the missing vertex of the $c_f$ kinetic counterterm enters as $-ic_f\bar\gamma^\mu$. The identity uses that $c_f$ cancels $x^{(1)}$ at zero momentum with both lines massive, i.e.\ the Paper~I/II placement. The leftover hard region of Rr22 has a dimensionally regulated IR pole, which is legitimate within the region expansion.
+
+Check \tagS\ (\script{j2\_class\_check.wl}, massless engine at $p\neq0$): Rr22 alone has $x=\frac{\xi(5+\xi)}{12\eps}-\frac{\xi(5+\xi)}6L+\dots$, $y=-\frac{\xi(5+\xi)}3$, and $c_fF_{\rm mis}$ has $x=-\frac{\xi(5+\xi)}{6\eps}+\frac{\xi(5+\xi)}6L-\frac{(5+\xi)(7+11\xi)}{36}$, $y=+\frac{\xi(5+\xi)}3$. Their sum is local and equals the rule's hard-only value $-\frac{\xi(5+\xi)}{12\eps}+\frac{43\xi^2+149\xi-42}{360}$. At $\xi=1$, $c_fF_{\rm mis}=-\frac1\eps-3+L$ ($y=2$). B5's $-\frac1\eps-\frac{13}3+L$ is $c_f(F_{\rm def}+F_{\rm mis})$. The extra $-\frac43=-\frac{(5+\xi)(13+3\xi)}{72}\big|_{\xi=1}$ is $c_fF_{\rm def}$, a $j=0$ term of the Rr11 group. Other soft regions are power suppressed or scaleless. Power counting: a soft region scales as $(p/\mu)^{4-w}$, with $w$ = 1 per soft fermion line and 2 per soft photon line. This gives $w=1$ for Rr11 and VP, $w=3$ for Cc11, Cc22 and CcKL, and $w=4$ (leading) for Rr22 only \tagP\textbf{[R]}. The class agreement \tagS\ confirms the list.
+
+\section{Test against Paper~II (fermion)}
+\begin{table}[h]\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{lllll}\toprule
+class & $c_0/16$ & $c_1/16$ & rule $x$ & literal $x$\\\midrule
+Rr11${}+(c_s{+}c_f)F_{\rm def}$ & $-\frac{\xi(13+3\xi)}{12\eps}+\frac{(5+\xi)(13+3\xi)}{72}$ & $\frac{\xi(13+3\xi)}{12\eps}+\frac{226+3\xi-69\xi^2}{720}$ & $\frac{\xi(13+3\xi)}{24\eps}-\frac{1526+563\xi-9\xi^2}{1440}$ & $-\frac{876+283\xi-39\xi^2}{720}$\\
+Rr22 & $0$ & $\frac{\xi(5+\xi)}{6\eps}+\frac{42-149\xi-43\xi^2}{180}$ & $-\frac{\xi(5+\xi)}{12\eps}+\frac{43\xi^2+149\xi-42}{360}$ & $2\times$ rule\\
+Cc11${}+$Cc22${}+2c_sX_1$ & $\frac{\xi(5+\xi)}{3\eps}$ & $-\frac{\xi(5+\xi)}{3\eps}+\frac{617-834\xi-23\xi^2}{720}$ & $-\frac{\xi(5+\xi)}{6\eps}+\frac{23\xi^2+834\xi-617}{1440}$ & $\frac{23\xi^2+834\xi-617}{720}$\\
+CcKL & $0$ & $\frac{749+462\xi+69\xi^2}{240}$ & $-\frac{749+462\xi+69\xi^2}{480}$ & $2\times$ rule\\
+VP${}+P_X$ ($\Y^2\Tr\Y^2$) & $-\frac{153+4\xi+3\xi^2}{360\eps}-\frac{31+3\xi+6\xi^2}{180}$ & $\frac{153+4\xi+3\xi^2}{360\eps}+\frac{6219+812\xi+969\xi^2}{21600}$ & $\frac{153+4\xi+3\xi^2}{720\eps}+\frac{471\xi^2-92\xi+1221}{43200}$ & $-\frac{2499+452\xi+249\xi^2}{21600}$\\\bottomrule
+\end{tabular}}
+\caption{\label{tab:classes}Fixed-mode coefficients (projector $\frac1{16}\tr\bar\gamma_\mu$) and the resulting $x$ (\script{j1\_nested\_mode.wl}) \tagS. Every ``rule'' entry equals the exact $p\neq0$ class value of the massless IBP engine (\script{j2\_class\_check.wl}), with $y=0$ in each class.}
+\end{table}
+Sum of the four $\Y^4$ classes: $-\frac{\xi(17+3\xi)}{24\eps}-\frac{3\xi^2+519\xi+4558}{1440}$. With the $\Y^2\Tr\Y_R^2$ class this is Paper~II, Eqs.~(\texttt{Eq:Ssct\_2-Loop}), (\texttt{Eq:Sfct\_2-Loop}), exactly in $\xi$ \tagS. At $\xi=1$: $-\frac{127}{36}$, $+\frac1{27}$ (Paper~I). One-loop control: $x^{(1)}=\frac{5+\xi}6$ from $j=0$ alone. Literal recipe: $\Y^4$ off by $\frac{\xi(3+\xi)}{24\eps}+\frac{3258-41\xi-57\xi^2}{1440}$; $\Y^2\Tr\Y^2$ off by $\frac{153+4\xi+3\xi^2}{720\eps}+\frac{6219+812\xi+969\xi^2}{43200}$.
+
+\paragraph{What is and is not independent.} New code: the routing, the fixed-mode outer integration, the region bookkeeping and the lemma. Reused from Track~H: the integrand term lists, the trace routine \texttt{trG} and the one-loop Schwinger routine \texttt{wick1}. The two-loop massless engine \texttt{wick2} is not used by the rule. It is used only in the class-by-class cross-check. A shared error in the term lists would affect both. The lists reproduce Paper~II in Track~H, and F9 tests the same counterterms at three loops.
+
+\paragraph{Pole structure.} For each class with $G$ finite pointwise, $[c_0+c_1]_{\rm pole}=0$, so the rule pole is $+\frac12[c_1]_{\rm pole}=-\frac12[c_0]_{\rm pole}$. For example, in Rr11 $[c_1]/16=\frac{\xi(13+3\xi)}{12\eps}$ and the rule pole is $\frac{\xi(13+3\xi)}{24\eps}$. This is a corollary of pointwise finiteness plus the weight $\frac12$, as in 't~Hooft's leading-pole relation; it is not independent structure. Exceptions:
+\begin{itemize}
+\item In Rr22 the pole is the IR pole of the hard region, of the form $\frac12c_sc_f$. That form arises only because $Z_1=Z_2$ makes the UV pole of $F_{\rm mis}$ equal $c_s$.
+\item In the photon case the counterterm defects carry no pole.
+\end{itemize}
+
+\section{Photon two-point function}\label{sec:photon}
+\paragraph{Defect identity on a closed loop} \tagP\tagS. With four-dimensional numerators,
+$\bar{\sla q}\,\sla p\,(\overline{q+p})\!\!\!/\,/(q^2(q+p)^2)=S(q)-S(q+p)+\hat q^2\sla p/(q^2(q+p)^2)$. The telescoping terms vanish by shifts. So $p_\mu p_\nu\Pi^{\mu\nu}$ equals the sum of the two-loop diagrams V, Sa, Sb with the external vertex and its two neighbouring numerators replaced by $\hat k^2\sla p$, plus one-loop counterterm defects. In Track~H's sign conventions (vertex $+c$, kinetic $-c\,\bar q^2/q^2$), with $A=(q+p)^2$ and $B=q^2$, these defects are
+\[
+\text{sct: } c_s\,\hat q^2\frac{\sla p}{AB}\Big(-1+\frac{\hat q^2}A+\frac{\hat q^2}B\Big),\qquad
+\text{fct: } -c_f\,\hat q^2\frac{\sla p}{AB}\Big(3-\frac{\hat q^2}A-\frac{\hat q^2}B\Big).
+\]
+For a closed loop there is no counterterm term without a hat insertion. Check with the massless engine at $p\neq0$ (\script{j3\_photon.wl check}): $Q/\bar p^4=\frac{17+5\xi}{48}=N$ of Track~H and Paper~II, i.e.\ the finite counterterm $\frac{5\xi+17}{96}$ (two-loop defect diagrams $\frac{47\xi-29}{144}$, one-loop counterterm defects $\frac{5-2\xi}9$).
+
+\paragraph{Rule} \tagS. The outer loop is $k$ (insertion $\hat k^2$). Hard region: Taylor expansion in $p$ to $O(\bar p^4)$ at fixed $\mu$, with inner bubbles at external $d$-dimensional $k$ and 4D angular averages over $\bar k$. Diagram V has one leading soft region ($l\sim p$, both inner fermions soft). It factorizes into a 4D one-loop fixed-mode constant times the one-loop bubble at $p$. Unlike the fermion case, no counterterm term cancels it, so it is kept. Fixed-mode coefficients ($/\bar p^4$):
+\begin{center}\small
+\begin{tabular}{lll}\toprule
+piece & $c_0$ & $c_1$\\\midrule
+V, hard & $0$ & $\frac{\xi}{3\eps}+\frac{43\xi-23}{360}$\\
+Sa${}+{}$Sb, hard & $0$ & $-\frac{\xi}{3\eps}-\frac{16+39\xi}{180}$\\
+V, soft ($l\sim p$) & $\frac{5+\xi}{18}$ & $0$\\
+one-loop counterterm defects & $-\frac{5+\xi}9$ & $0$\\\bottomrule
+\end{tabular}
+\end{center}
+Rule: $N=-\sum c_0-\frac12\sum c_1=\frac{17+5\xi}{48}$, exactly the target for all $\xi$, with no fit. Literal recipe (weight $1$): $\frac{31+11\xi}{72}$, off by $\frac{11+7\xi}{144}$. The $c_1$ poles cancel between the vertex-type and self-energy-type diagrams ($Z_1=Z_2$). However, V${}+{}$Sa${}+{}$Sb alone leave a residual pole $\propto\delta_s\hat k^2/k^2$ at finite $\mu/p$ (referee). It is cancelled only by the $c_s$ parts of the counterterm defects. Their $\mu^0$ coefficient happens to vanish: the $c_0$ of the defects, $-\frac{5+\xi}9=-\frac23c_f$, is pure $c_f$. They must nevertheless stay in the group for (H2) to hold; otherwise $R$ has a $1/\eps$ and the lemma fails. The soft term equals $\frac{c_f}{3}$: a product of the one-loop fermion heavy-mode constant and a one-loop bubble rational term. This is the photon analogue of the fermion soft region; the $\frac13$ is exactly $-N_1=c_0^\gamma$, the one-loop photon breaking (heavy-mode constant) in these units, so soft $=(-c_f)N_1$ \tagP\tagS\ (Revision below; earlier \tagC).
+
+\paragraph{Second computation of $N$.} Originally not done by a genuinely different engine: three computations sharing Track~H's term lists and trace routine. Superseded by the revision below.
+
+\paragraph{Revision (J4b, 2026-11-19).} (\texttt{trackB\_photon\_secondcode.tex}, \texttt{calc/trackJ4b/}; referee \texttt{referee\_report\_photon\_secondcode.md}, \texttt{calc/refJ4b/}.)
+\begin{itemize}
+\item \emph{Status.} The photon rule is no longer single-code. It has three implementations that share only the method: \texttt{j3\_photon.wl}, \texttt{calc/trackJ4b} (python, own integrands, traces, Taylor, bubbles, outer and soft integrals) and \texttt{calc/refJ4b} (python${}+{}$FORM). Every coefficient in the table above and the literal value $\frac{31+11\xi}{72}$ agree identically in $\xi$. In addition the referee computed the direct side with Forcer, both with and without the defect identity: V${}+{}$Sa${}+{}$Sb $=\frac{47\xi-29}{144}$, counterterm defects $\frac{5-2\xi}9$, $N=\frac{17+5\xi}{48}$ \tagS\textbf{[R]}.
+\item \emph{Restated hypothesis for the photon.} The $\mu^2\bar p^2$ term of $G$ is not finite at fixed $\mu$: its 4D outer integral diverges logarithmically. The hard V${}+{}$Sa${}+{}$Sb coefficient is $-\frac{2\xi}{\eps^2}+\frac1\eps-\frac{10\xi-1}2$, and the counterterms carry a $\delta$-pole. The lemma therefore applies to $G'$ in $G=P+G'$, not to $G$:
+\begin{itemize}
+\item $P=\sum_\kappa a_\kappa\bar p^2s^{1-\kappa}$ is a finite sum of exact powers. The coefficients may be singular, regulated by $\eps$ or by an outer $\delta$, with $\delta\to0$ first, and each power vanishes under $\int d^n\hat q$.
+\item $G'$ satisfies (H1) and (H2), with $G'=\sum_jd'_j\bar p^2s^{1-j\eps}+\sum_jc_js^{-j\eps}+O(1/s)$, where $\sum_jd'_js^{-j\eps}$ is finite and contributes $O(\eps)$.
+\end{itemize}
+The $p^4$ coefficients $c_j$ are unchanged \tagP\tagS. The drop is necessary: keeping $P$ as ordinary asymptotics adds $-\frac{2\xi}\eps+(1-4\xi)$ and a $\delta\to0$ divergence.
+\item \emph{The $\frac13$.} Soft $=(-c_f)N_1=c_f/3$ exactly, with $N_1=-\frac13=-c_0^\gamma$ \tagP\tagS.
+\item \emph{(H2) beyond leading power.} At $p^6/\mu^2$ the pole of hard V plus the $c_s$ counterterm defects, $\frac{3\xi+7}{900\eps}$, is cancelled by the subleading soft region of V, which needs the $\hat k\cdot\hat l$ term of $(k-l)^2$ \tagS\textbf{[R]}.
+\end{itemize}
+
+\section{Prior art}\label{sec:lit}
+\begin{itemize}
+\item \emph{Rational terms at two loops.} Pozzorini, Zhang, Zoller, 2001.11388, master formula eq.~(1.2) (\texttt{eq:masterformula}): $\mathbf R\bar{\mathcal A}_2=\mathcal A_2+\sum_\gamma(\delta Z_{1,\gamma}+\delta\tilde Z_{1,\gamma}+\delta\mathcal R_{1,\gamma})\cdot\mathcal A_{1,\Gamma/\gamma}+(\delta Z_2+\delta\mathcal R_2)$. Here two-loop amplitudes with four-dimensional numerators are completed by one-loop counterterm insertions, including $\tilde q^2/\eps$ subloop terms $\delta\tilde Z_1$, plus local $\delta\mathcal R_2$ from a subtracted UV tadpole expansion. Extended to Yang--Mills (Lang, Pozzorini, Zhang, Zoller, 2007.03713) and to spontaneously broken theories (2107.10288).
+\item \emph{BMHV and FDF analogy.} In the chiral model BMHV numerators are already four-dimensional (Track~H), so our groups are the analogues of PZZ's $\mathcal A_2+\sum(\dots)\mathcal A_1$. Our finite counterterm is the non-invariant part of their $\delta\mathcal R_2$-type local term.
+\item \emph{$(-2\eps)$-dimensional components as masses at two loops.} Kosower, P\"ogel, 2206.14445 ($\mu_i^2$ treated as masses of the four-dimensional integrand). Gnendiger et al., 1705.01827, announce two-loop FDF with $\mu_1^2,\mu_2^2,\mu_1\!\cdot\!\mu_2$ (\texttt{papers/1705.01827\_Gnendiger}, \texttt{02\_fdf.tex} l.~477).
+\item \emph{What is ours.} The explicit weight $1/(1+j)$ of the hat (mode) measure on $(\mu^2)^{-j\eps}$ asymptotics. It is elementary: $\eps\int ds\,s^{-1-(1+j)\eps}\propto1/(1+j)$ is the leading-pole weight of the $R$-operation. Also ours is its use to evaluate the finite BMHV counterterms through fixed-mode 4D massive tadpoles. The BMHV literature uses tadpole decompositions for poles only. The rule is a fixed-mode evaluation with the leading-pole weight made explicit, not a new mechanism.
+\end{itemize}
+Sources read in the session scratchpad copies (\texttt{lit/2001.11388}, \texttt{2007.03713}, \texttt{2107.10288}, \texttt{2206.14445}); not yet copied to \texttt{papers/}.
+
+\section{Status and attack points}\label{sec:status}
+\begin{center}\small
+\begin{tabular}{p{0.62\textwidth}p{0.3\textwidth}}\toprule
+statement & status\\\midrule
+Lemma~\ref{lem:gen} (weights $1/(1+j)$) & \tagP\\
+Lemma hypotheses (H1), (H2) & stated; checked for each group\\
+nested rule reproduces Paper~II fermion $\Y^4$, $\Y^2\Tr\Y^2$ (pole and finite, all $\xi$), no fit & \tagS\textbf{[R]} (independent code \texttt{calc/refJ4})\\
+class-by-class agreement with the massless engine & \tagS\\
+soft region of Rr22 $=-c_fF_{\rm mis}$ (Paper~I/II $c_f$ placement) & \tagP\textbf{[R]}, \tagS\ via class sum\\
+B5's $-\frac1\eps-\frac{13}3+L=c_fF_{\rm mis}$ (soft, $-\frac1\eps-3+L$) $+\,c_fF_{\rm def}$ (Rr11 group, $-\frac43$) & \tagS\textbf{[R]}\\
+literal recipe fails by $c_1/2$ & \tagS\textbf{[R]} (definitional)\\
+pole $=-\frac12[c_0]_{\rm pole}$ & corollary of (H2) and the weight $\frac12$; Rr22 IR\\
+photon $N=\frac{17+5\xi}{48}$ by the rule, all $\xi$; closed-loop defect identity & \tagS\textbf{[R]}: three rule codes (J4, J4b, refJ4b); identity verified directly with Forcer (refJ4b)\\\bottomrule
+\end{tabular}
+\end{center}
+Attack points.
+(0) The rule is hand-grouped and not algorithmic; the soft cancellation is tied to the $c_f$ convention.
+(1) It is a rewriting of DR (dimension splitting $d^dk=d^4\bar k\,d^n\hat k$ plus the expansion by regions in the mode mass), so its success is expected once it is correct. The content is the formulation and the identification of the obstruction, not a physical prediction.
+(2) The grouping of counterterms with subgraphs is chosen so that $G$ is pointwise finite. Is this unique and automatic in general (non-abelian, overlapping, three loops)?
+(3) The soft-cancellation statement is shown by factorization plus the numerical class sum, not by an all-order proof.
+(4) Shared integrand lists with Track~H.
+(5) Novelty: see Sec.~\ref{sec:lit}. Ours? partly: the explicit $1/(1+j)$ weight, and fixed-mode 4D tadpoles as a route to the finite BMHV counterterms.
+(6) Three loops are untested. There, nested and overlapping subloops give $(\mu^2)^{-\eps}$, $(\mu^2)^{-2\eps}$ and mixed $(\mu^2)^{-\eps}(p^2)^{-\eps}$ terms, and the grouping problem worsens. The weights $1,\frac12,\frac13$ are only what the lemma gives for pure $(\mu^2)^{-j\eps}$ terms \tagC.
+\end{document}

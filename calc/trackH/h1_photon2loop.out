@@ -1,0 +1,27 @@
+=========== QED (d-dim numerators), phat=0 ===========
+one-loop G,Q: -4*P2 - (4*P2)/eps + 4*Lp*P2 + eps*(4*Lp*P2 - 2*Lp^2*P2 + (P2*(-24 + Pi^2))/3)   0
+two-loop Q (must vanish: transversality): 0
+two-loop G: (-6*P2)/eps + 12*Lp*P2 - 3*P2*(17 + 8*PolyGamma[2, 1])
+QED two-loop T (coefficient of p^mu p^nu - p^2 g): 55/3 + 2/eps - 4*Lp + 8*PolyGamma[2, 1]
+   expected: 2/eps + 16*(55/48 - Zeta[3]) + (gamma-scheme const) - 4 Lp ; 16*(55/48-Zeta(3)) = -0.8995771172201756  got finite const = -0.8995771172201756
+QED CT cancellation, onek+one, onekp+one: 0 0  (at phat=0)
+=========== BMHV chiral, general phat ===========
+--- genuine ---
+ B        = 139/12 + 4/(3*eps) - (8*Lp)/3 + 4*PolyGamma[2, 1]
+ A + B P2 = P2/8 + ph2*(-1471/480 + 1/(6*eps^2) + (-5/24 - Lp/3)/eps + (5*Lp)/12 + Lp^2/3 - Pi^2/36 - (4*PolyGamma[2, 1])/5)
+--- singCT ---
+ B        = 10/9 + 2/(3*eps) - (2*Lp)/3
+ A + B P2 = -1/3*P2 + ph2*(-37/27 - 1/(3*eps^2) + (-5/9 + Lp/3)/eps + (5*Lp)/9 - Lp^2/6 + Pi^2/36)
+--- finCT ---
+ B        = -26/9 - 4/(3*eps) + (4*Lp)/3
+ A + B P2 = (2*P2)/3 + (7/3 + eps^(-1) - Lp)*ph2
+--- total ---
+ B        = 353/36 + 2/(3*eps) - 2*Lp + 4*PolyGamma[2, 1]
+ A + B P2 = (11*P2)/24 + ph2*(-9079/4320 - 1/(6*eps^2) + 17/(72*eps) - Lp/36 + Lp^2/6 - (4*PolyGamma[2, 1])/5)
+=========== comparison ===========
+paper eq.(QGBSE): B_div = 2/(3 eps); (A + B pbar^2)_div = (17/(72 eps) - 1/(6 eps^2)) phat^2
+paper finite: non-transverse N = (A+B P2)/P2 at phat=0 : 11/24 ; S_fct^2 coefficient = N/2 = 11/48
+computed N (phat=0) = 11/24
+BMHV transverse T = -A/pbar^2 = 673/72 + 2/(3*eps) - 2*Lp + 4*PolyGamma[2, 1]
+NDR  transverse T = QED/2      = 55/6 + eps^(-1) - 2*Lp + 4*PolyGamma[2, 1]
+T_NDR - T_BMHV = -13/72 + 1/(3*eps)  numerically 0.1527777777777768

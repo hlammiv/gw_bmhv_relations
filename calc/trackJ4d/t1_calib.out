@@ -1,0 +1,15 @@
+NORD = 6
+[1] one loop
+    direct d-dim: x = ((xi + 5)/6)*ep^0  y = 0   (xi=7 check: True )
+    rule (-c0):   x = ((xi + 5)/6)*ep^0    both = (5+xi)/6: True
+[2] photon counterterms from the bubble
+    -K[i Pi]: Kb^2 g: 2*I/(3*ep) , Kb Kb: -2*I/(3*ep) , Khat^2 g: I/(3*ep)
+    finite restoring Kb^2 g: I/3
+    transverse (Kb Kb = -Kb^2 g): True ; evanescent/transverse = -1/2 ; finite/transverse pole residue = 1/2
+[3] two loops, x[Y^2 TrY^2]
+    c_0 = (-(3*xi**2 + 4*xi + 153)/360)*ep^-1 + (-(6*xi**2 + 3*xi + 31)/180)*ep^0
+    c_1 = ((3*xi**2 + 4*xi + 153)/360)*ep^-1 + ((969*xi**2 + 812*xi + 6219)/21600)*ep^0
+    rule    x = ((3*xi**2 + 4*xi + 153)/720)*ep^-1 + ((471*xi**2 - 92*xi + 1221)/43200)*ep^0   - Paper II = 0   (xi=7 check: True )
+    literal x = (-(249*xi**2 + 452*xi + 2499)/21600)*ep^0
+    direct  x = ((3*xi**2 + 4*xi + 153)/720)*ep^-1 + ((471*xi**2 - 92*xi + 1221)/43200)*ep^0  y = 0   - Paper II = 0
+done (5s)

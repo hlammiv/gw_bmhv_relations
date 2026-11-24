@@ -1,0 +1,1 @@
+  uniform_all                        x: 1/e^3 0, 1/e^2 0, 1/e -8/5, L 24/5, const -58/5 + 24*zeta(3)/5 ;  y: poles [0, 0, 0], const -16/5

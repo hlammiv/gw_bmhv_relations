@@ -1,0 +1,8 @@
+L=1 diagrams: 2
+L=2 diagrams: 12
+L=3 diagrams: 90
+FORM_1 = ep**2*(320/9 - 4*z2) + 52*ep/3 + 8
+C = 1/6 ; K1 = ep**2*(160/27 - 2*z2/3) + 26*ep/9 + 4/3  expect 4/3 + 26/9 ep + (160/27 - 2 z2/3) ep^2
+D2 Feynman  = ep*(31/2 - 12*z3) + 8/3   expect 8/3 + ep(31/2-12 z3)
+D2 (1-xi)   = 143*ep/36 + 2/3   expect 2/3 + 143/36 ep
+time 0s

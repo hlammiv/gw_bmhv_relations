@@ -1,0 +1,5 @@
+fw/
+__pycache__/
+lenore/*/*.frm
+lenore/*/*.log
+!lenore/*/run.log

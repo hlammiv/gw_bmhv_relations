@@ -1,0 +1,36 @@
+SE rainbow 1s
+SE crossed 1s
+SE gluonloop 1s
+SE ghostloop 1s
+SE threegluon 1s
+SE done 1s
+vertex CT graphs done (12) 9s
+  V rainbow|xf0 3s (12s)
+  V rainbow|xf1 4s (16s)
+  V rainbow|xf2 3s (19s)
+  V rainbow|xg3 2s (21s)
+  V rainbow|xg4 4s (25s)
+  V crossed|xf0 3s (28s)
+  V crossed|xf1 3s (31s)
+  V crossed|xf2 2s (33s)
+  V crossed|xg3 2s (35s)
+  V crossed|xg4 3s (37s)
+  V gluonloop|xf0 2s (40s)
+  V gluonloop|xg1 2s (42s)
+  V gluonloop|xg2 2s (44s)
+  V gluonloop|xg3 2s (46s)
+  V gluonloop|xg4 3s (49s)
+  V gluonloop|x4G1 1s (51s)
+  V gluonloop|x4G2 1s (52s)
+  V ghostloop|xf0 1s (52s)
+  V ghostloop|xg1 1s (53s)
+  V ghostloop|xg2 1s (54s)
+  V ghostloop|xc3 1s (54s)
+  V ghostloop|xc4 1s (55s)
+  V threegluon|xf0 3s (58s)
+  V threegluon|xf1 3s (61s)
+  V threegluon|xg2 4s (66s)
+  V threegluon|xg3 4s (69s)
+  V threegluon|xg4 4s (74s)
+  V threegluon|x4X 1s (75s)
+total 75s, 40 vertex graphs

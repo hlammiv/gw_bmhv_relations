@@ -1,0 +1,50 @@
+== rep Dirac
+[PASS] Dirac: Clifford, mostly minus
+[PASS] Dirac: g5 = i g0g1g2g3 hermitian, g5^2 = 1
+   tr(g5 g^0 g^1 g^2 g^3) = -4j
+[PASS] Dirac: tr(g5 g^a g^b g^c g^d) = -4i eps^{abcd} with eps^{0123}=+1 (all 256)
+[PASS] Dirac: BM/BS eq. -(i/4!) eps_{..} g g g g (eps_0123=-1) = i g0g1g2g3
+[PASS] Dirac: on E=+|p|, p||z: g5 = 2 S_z (g5=+1 right-handed)
+   rotation x0=-i*(1)x4, overall sign s=1: hermitian=True, Clifford=True, g5E = -1 g5M
+[PASS] Dirac: physical rotation, s=1: g5E = -g5M
+[PASS] Dirac: tr(g5E gE_a gE_b gE_c gE_d) = 4 eps_abcd, eps_1234=1
+   rotation x0=-i*(1)x4, overall sign s=-1: hermitian=True, Clifford=True, g5E = -1 g5M
+[PASS] Dirac: physical rotation, s=-1: g5E = -g5M
+   rotation x0=-i*(-1)x4, overall sign s=1: hermitian=True, Clifford=True, g5E = +1 g5M
+   rotation x0=-i*(-1)x4, overall sign s=-1: hermitian=True, Clifford=True, g5E = +1 g5M
+== rep Weyl
+[PASS] Weyl: Clifford, mostly minus
+[PASS] Weyl: g5 = i g0g1g2g3 hermitian, g5^2 = 1
+   tr(g5 g^0 g^1 g^2 g^3) = -4j
+[PASS] Weyl: tr(g5 g^a g^b g^c g^d) = -4i eps^{abcd} with eps^{0123}=+1 (all 256)
+[PASS] Weyl: BM/BS eq. -(i/4!) eps_{..} g g g g (eps_0123=-1) = i g0g1g2g3
+[PASS] Weyl: on E=+|p|, p||z: g5 = 2 S_z (g5=+1 right-handed)
+   rotation x0=-i*(1)x4, overall sign s=1: hermitian=True, Clifford=True, g5E = -1 g5M
+[PASS] Weyl: physical rotation, s=1: g5E = -g5M
+[PASS] Weyl: tr(g5E gE_a gE_b gE_c gE_d) = 4 eps_abcd, eps_1234=1
+   rotation x0=-i*(1)x4, overall sign s=-1: hermitian=True, Clifford=True, g5E = -1 g5M
+[PASS] Weyl: physical rotation, s=-1: g5E = -g5M
+   rotation x0=-i*(-1)x4, overall sign s=1: hermitian=True, Clifford=True, g5E = +1 g5M
+   rotation x0=-i*(-1)x4, overall sign s=-1: hermitian=True, Clifford=True, g5E = +1 g5M
+   eps^0123=+1: eps^(M) abcd / eps_(E) abcd = -1j  (expected -i*eps^0123)
+[PASS] 4-form ratio = -i eps^0123 (eps^0123=+1)
+   eps^0123=-1: eps^(M) abcd / eps_(E) abcd = (-0+1j)  (expected -i*eps^0123)
+[PASS] 4-form ratio = -i eps^0123 (eps^0123=-1)
+[PASS] eps^{mnrs}F_mn F_rs = -8 E.B  (eps^0123=+1)
+[PASS] 2D Clifford
+[PASS] 2D: g5M = g0 g1 equals g5E = -i gE1 gE2 (no flip)
+[PASS] 2D: Hamiltonian alpha = g0 g1 = g5M -> g5=+1 right movers
+[PASS] Dirac: 6D Clifford, BMHV g5 anticommutes with bar, commutes with hat
+   i G0G1G2G3 = G5 ? True  (BM's definition uses the 4D product)
+[PASS] Dirac: BM g5 = i G0G1G2G3 is BMHV
+   Dirac: Tr({G^a,g5} G_a G_0 G_1 G_2 G_3) = 32j ; +8i(d-4)eps_0123 = (-0-16j) ; -8i(d-4)eps_0123 = 16j
+[PASS] Dirac: BM eq.(ABJ) true value (tr1=4) is -8i(d-4)eps_{mnrs} (printed +8i)
+   Dirac: with tr1=4 normalisation: Tr(..) = 16j, while tr(g5 g^0g^1g^2g^3) = -4j
+[PASS] Weyl: 6D Clifford, BMHV g5 anticommutes with bar, commutes with hat
+   i G0G1G2G3 = G5 ? True  (BM's definition uses the 4D product)
+[PASS] Weyl: BM g5 = i G0G1G2G3 is BMHV
+   Weyl: Tr({G^a,g5} G_a G_0 G_1 G_2 G_3) = 32j ; +8i(d-4)eps_0123 = (-0-16j) ; -8i(d-4)eps_0123 = 16j
+[PASS] Weyl: BM eq.(ABJ) true value (tr1=4) is -8i(d-4)eps_{mnrs} (printed +8i)
+   Weyl: with tr1=4 normalisation: Tr(..) = 16j, while tr(g5 g^0g^1g^2g^3) = -4j
+
+ALL PASS

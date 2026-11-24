@@ -1,0 +1,9 @@
+GG CT1 ndr: 7 graphs (scaleless dropped); running 0..6
+  cached  g00 w=1/2 V3,V3s | g02[1p] g13[-1p] g23[1k1] g23[-1k1+1p]
+  cached  g01 w=1/2 V3,V3s | g12[-1p] g03[1p] g23[1k1+-1p] g23[-1k1]
+  cached  g02 w=1 V3,V3,Gs | g02[1p] g13[-1p] g23[1k1] g34[1k1+-1p] g24[-1k1+1p]
+  cached  g03 w=1 F,Fv | g02[1p] g13[-1p] f23[1k1] f32[1k1+-1p]
+  cached  g04 w=1 F,Fv | g12[-1p] g03[1p] f23[1k1+-1p] f32[1k1]
+  cached  g05 w=1 F,F,Fk | g02[1p] g13[-1p] f23[1k1] f34[1k1+-1p] f42[1k1+-1p]
+  cached  g06 w=1 F,F,Fk | g12[-1p] g03[1p] f23[1k1+-1p] f34[1k1] f42[1k1]
+complete

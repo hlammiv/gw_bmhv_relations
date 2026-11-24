@@ -1,0 +1,54 @@
+=== (0) NDR pole Ward identity (common xi), own rules ===
+  abN, tcN, tfN, afN = [xi, 3*I*(-xi - 1)/2, -I*xi, xi]
+  sigma_pole = C_F*xi  G_pole = (C_A*xi + 3*C_A + 4*C_F*xi)/4  omega_pole = C_A*xi/2  z_pole = C_A*(xi - 3)/4
+  [ok]   sigma pole = xi C_F (Z_2 - 1 = -xi C_F)
+  [ok]   G - sigma T = omega - z at pole level, all xi (fixes ghost/source signs)
+  [ok]   omega_pole = xi/2 C_A, z_pole = -(3-xi)/4 C_A
+  [ok]   BF gauge: G_pole = sigma_pole T (Z_1 = Z_2 in background field gauge)
+  dseL = (-4*h1*h2 + h1*l2 + h2*l1 + 2*l1*l2 + xb*(-2*h1*h2 - h1*l2 - h2*l1 + 4*l1*l2))/6
+  dseR = (-4*h1*h2 + h1*r2 + h2*r1 + 2*r1*r2 + xb*(-2*h1*h2 - h1*r2 - h2*r1 + 4*r1*r2))/6
+  dafL = l2*xb*(-h1 + l1)/2
+  dafR = r2*xb*(-h1 + r1)/2
+  dtcL = I*(10*h1*h2 + 2*h1*l2 + 2*h2*l1 - 14*l1*l2 + xb*(h1*h2 - h1*l2 + 5*h2*l1 - 5*l1*l2) + xc*(h1*h2 + 5*h1*l2 - h2*l1 - 5*l1*l2))/12
+  dtfL = I*(9*h1*h2 + 3*h1*l2 - 3*h2*l1 - 9*l1*l2 + xb*(h1*h2 - h1*l2 + 5*h2*l1 - 5*l1*l2) + 3*xc*(h1*h2 + h1*l2 - h2*l1 - l1*l2) + xc*(-h1*h2 - 5*h1*l2 + h2*l1 + 5*l1*l2)/xb)/12
+  [ok]   all BMHV-NDR blocks finite and IR-scale independent
+  [ok]   f^{W1W2Z} = g c_W, f^{W1W2A} = e from commutators
+  a1XL = (-h1*l3*la + h1*l3*ra + h3*l1*la - h3*l1*ra + xb*(h1*l3*la - h1*l3*ra - h3*l1*la + h3*l1*ra))/6
+  a1XR = (h1*la*r3 - h1*r3*ra - h3*la*r1 + h3*r1*ra + xb*(-h1*la*r3 + h1*r3*ra + h3*la*r1 - h3*r1*ra))/6
+  a1YL = (-h1*h3*la + h1*h3*ra - 2*h1*l3*la + 2*h1*l3*ra - h3*l1*la + h3*l1*ra - 5*l1*l3*la + 5*l1*l3*ra + xb*(h1*h3*la - h1*h3*ra + 2*h1*l3*la - 2*h1*l3*ra + h3*l1*la - h3*l1*ra - l1*l3*la + l1*l3*ra))/6
+  a1YR = (h1*h3*la - h1*h3*ra + 2*h1*la*r3 - 2*h1*r3*ra + h3*la*r1 - h3*r1*ra + 5*la*r1*r3 - 5*r1*r3*ra + xb*(-h1*h3*la + h1*h3*ra - 2*h1*la*r3 + 2*h1*r3*ra - h3*la*r1 + h3*r1*ra + la*r1*r3 - r1*r3*ra))/6
+  g1XL = -I*xb*(2*h1*h2 - 2*h1*l2 + h2*l1 - l1*l2)/6
+  g1XR = -I*xb*(2*h1*h2 - 2*h1*r2 + h2*r1 - r1*r2)/6
+  g1YL = -I*(h1*h2 - h1*l2 + 5*h2*l1 - 5*l1*l2 + xb*(h1*h2 - h1*l2 - h2*l1 + l1*l2))/12
+  g1YR = -I*(h1*h2 - h1*r2 + 5*h2*r1 - 5*r1*r2 + xb*(h1*h2 - h1*r2 - h2*r1 + r1*r2))/12
+  g2XL = -I*xb*(2*h1*h2 + h1*l2 - 2*h2*l1 - l1*l2)/6
+  g2XR = -I*xb*(2*h1*h2 + h1*r2 - 2*h2*r1 - r1*r2)/6
+  g2YL = -I*(-h1*h2 - 5*h1*l2 + h2*l1 + 5*l1*l2 + 3*xb*(h1*h2 + h1*l2 - h2*l1 - l1*l2))/12
+  g2YR = -I*(-h1*h2 - 5*h1*r2 + h2*r1 + 5*r1*r2 + 3*xb*(h1*h2 + h1*r2 - h2*r1 - r1*r2))/12
+  [ok]   all Delta-inserted diagrams finite and IR-scale independent
+
+=== (5) regularized ST identity at That = 0 (S0), separate xi: complete (A1 is the only alpha diagram) ===
+  [ok]   S0 common xi: (I) Y_alpha + Y_gh = sigma T - G_conv + dOmega, all a, L and R
+  [ok]   S0 common xi: (II) X_alpha + X_gh = [sigma,T] + dOmega - dOmega^dag, all a, L and R
+  [ok]   S0 common xi, BF gauge: Y_alpha = sigma T - G_BF, X_alpha = [sigma,T] (no ghost-internal, no dOmega)
+  S0 common xi: Y_gh^W_L/tree = g**2*(2*xi - 5)/6  X_gh^W_L = 0  Y_alpha^W_L/tree = (xi + 5)*(10*g**2*s_W**2 - 9*g**2 - 48*g_s**2*s_W**2 + 48*g_s**2)/(216*(s_W - 1)*(s_W + 1))
+  [ok]   S0 separate xi: (I) Y_alpha + Y_gh = sigma T - G_conv + dOmega, all a, L and R
+  [ok]   S0 separate xi: (II) X_alpha + X_gh = [sigma,T] + dOmega - dOmega^dag, all a, L and R
+
+=== (6) ghost-internal blocks vs worker closed forms, That != 0, separate xi ===
+  [ok]   S0: own Y_gh, X_gh = worker eq. (Ygh) as 8x8 matrices, all a, L/R, four xi
+  [ok]   S1: own Y_gh, X_gh = worker eq. (Ygh) as 8x8 matrices, all a, L/R, four xi
+  [ok]   S2: own Y_gh, X_gh = worker eq. (Ygh) as 8x8 matrices, all a, L/R, four xi
+  [ok]   S3: own Y_gh, X_gh = worker eq. (Ygh) as 8x8 matrices, all a, L/R, four xi
+
+=== (7) (I) with That != 0 using Y_alpha = y_E16(xi_b) (worker claim), and the implied X_alpha ===
+  S0 W1_L: implied X_alpha - [kappa(xi_b),T] at (u,d): 0  (nu,e): 0
+  [ok]   S0: y_E16(xi_b) + Y_gh = sigma T - G_conv + dOmega, all a, L/R, four xi
+  S1 W1_L: implied X_alpha - [kappa(xi_b),T] at (u,d): 0  (nu,e): 0
+  [ok]   S1: y_E16(xi_b) + Y_gh = sigma T - G_conv + dOmega, all a, L/R, four xi
+  S2 W1_L: implied X_alpha - [kappa(xi_b),T] at (u,d): g**3*s_W**2*(xi_A - xi_W)/36  (nu,e): -g**3*s_W**2*(xi_A - xi_W)/12
+  [ok]   S2: y_E16(xi_b) + Y_gh = sigma T - G_conv + dOmega, all a, L/R, four xi
+  S3 W1_L: implied X_alpha - [kappa(xi_b),T] at (u,d): g**3*s_W**2*(xi_A - xi_Z)/36  (nu,e): -g**3*s_W**2*(xi_A - xi_Z)/12
+  [ok]   S3: y_E16(xi_b) + Y_gh = sigma T - G_conv + dOmega, all a, L/R, four xi
+
+FAILS: 0

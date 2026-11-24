@@ -1,0 +1,63 @@
+/home/hlamm/Desktop/Ideas/contin_gw/calc/refFF/r3_tower_sums.py:72: IntegrationWarning: The algorithm does not converge.  Roundoff error is detected
+  in the extrapolation table.  It is assumed that the requested tolerance
+  cannot be achieved, and that the returned result (if full_output = 1) is 
+  the best which can be obtained.
+  return quad(f, 0, 1e-6, epsabs=0, epsrel=1e-13, limit=400)[0] + quad(f, 1e-6, 1e-2, epsabs=0, epsrel=1e-13, limit=400)[0] + quad(f, 1e-2, 1, epsabs=0, epsrel=1e-13, limit=400)[0] + quad(f, 1, np.inf, epsabs=0, epsrel=1e-13, limit=400)[0]
+1. Pauli-Villars conditions as Abel sums:  S0 = sum g_k q^k,  S1 = sum k g_k q^k  at q -> 1
+   n=-0.5: (S0,S1) at 1-q=1e-2,1e-3,1e-4: (7.089e-02,-3.527e+00)  (2.237e-02,-1.118e+01)  (7.071e-03,-3.535e+01)
+   n=-1.0: (S0,S1) at 1-q=1e-2,1e-3,1e-4: (5.025e-03,-5.000e-01)  (5.003e-04,-5.000e-01)  (5.000e-05,-5.000e-01)
+   n=-1.5: (S0,S1) at 1-q=1e-2,1e-3,1e-4: (3.562e-04,-5.316e-02)  (1.119e-05,-1.677e-02)  (3.536e-07,-5.303e-03)
+   n=-2.5: (S0,S1) at 1-q=1e-2,1e-3,1e-4: (1.790e-06,-4.453e-04)  (5.597e-09,-1.399e-05)  (1.768e-11,-4.420e-07)
+   -> sum g_k = 0 for n<0;  sum g_k m_k^2 = 0 only for n<-1;  at n=-1 it is -1/2 (x 2w): finite photon mass;  -1<n<0: divergent.
+
+2. explicit level sums (sharp 4D cutoff L on unshifted momentum) vs proper-time formula, n=-0.5 (conditionally convergent)
+    L^2/w     sum g_k c0/2 (explicit)   proper time     sum g_k c2/2 (explicit)   proper time    asymptotic -(1/3)(L^2/w)^n Gamma(2-n)(1+n)
+         10         2.78576446         2.78576446        -0.072676210     -0.072676210     -0.070062390  OK
+        100         8.86171568         8.86171564        -0.022165349     -0.022165349     -0.022155673  OK
+       1000        28.02494309        28.02493857        -0.007006270     -0.007006270     -0.007006239  OK
+      10000        88.62314417        88.62269199        -0.002215567     -0.002215567     -0.002215567  OK
+   single unregulated Weyl mode (k=0 only): photon mass L^2, non-transverse p^2 term -1/3, quartic (a^2)^2 term -1/12; cf. BMHV -(1/3) pbar^2 gbar and e^4Y^4/12.
+   with the tower: non-transverse p^2 term and quartic term -> 0 like (L^2/w)^n for every n<0;
+   photon-mass term ~ Gamma(1-n) w (L^2/w)^(1+n): vanishes only for n<-1.
+
+   proper-time (Abel) values for other n:   [nontransverse p^2 term per Weyl-equivalent, photon mass/w]
+   n=-0.1:  L^2/w=1e2,1e4,1e6: (-1.981e-01, 6.003e+01)  (-1.250e-01, 3.787e+03)  (-7.886e-02, 2.390e+05)
+   n=-0.5:  L^2/w=1e2,1e4,1e6: (-2.217e-02, 8.862e+00)  (-2.216e-03, 8.862e+01)  (-2.216e-04, 8.862e+02)
+   n=-1.0:  L^2/w=1e2,1e4,1e6: (-5.321e-06, 9.998e-01)  (-5.333e-12, 1.000e+00)  (-5.496e-12, 1.000e+00)
+   n=-1.5:  L^2/w=1e2,1e4,1e6: (+5.517e-04, 1.329e-01)  (+5.539e-07, 1.329e-02)  (+5.539e-10, 1.329e-03)
+   n=-2.5:  L^2/w=1e2,1e4,1e6: (+5.788e-05, 3.319e-03)  (+5.816e-10, 3.323e-06)  (+5.815e-15, 3.323e-09)
+   four-photon (a^2)^2 coefficient (n=-0.5; bare Weyl-equivalent value -1/12 = c4, since Dirac ln det = 2 int ln): ['-5.541e-03', '-5.539e-04', '-5.539e-05']  -> 0
+   NOTE non-commuting limits: at fixed L, n->0 gives back -1/3 and -1/12; the order must be L->oo (true 4D integral) at n<0, then n->0.
+
+3. transverse form factor.  Per level (shifted cutoff): T_k = ln((L^2+D_k)/D_k) - L^2/(L^2+D_k), D_k = M^2 + 2wk, M^2 = x(1-x)p^2
+   n=-0.5, M^2=0.7w, L^2=100: explicit level sum 1.67253773  proper time 1.67253773  OK
+   n=-0.5, M^2=0.7w, L^2=10000: explicit level sum 1.91027339  proper time 1.91027339  OK
+   L->oo limit I(n=-0.5, 0.7) = 1.93685865  (finite: the transverse part is regulated for all n<0)
+
+   Pi(p^2) = (e^2Y^2/24pi^2) * [ -6 J(n,p^2) ],  J = int_0^1 dx x(1-x) I(n, x(1-x)p^2);   claim: -6J = 1/n + gamma_E + ln(p^2/w) - 5/3 + O(n)
+     n        p^2/w    -6J - 1/n        gamma+ln(p^2/w)-5/3     diff      diff/n
+   -0.040      0.3   -2.2864712       -2.2934238        +6.95e-03  -0.17381
+   -0.020      0.3   -2.2899334       -2.2934238        +3.49e-03  -0.17452
+   -0.010      0.3   -2.2916751       -2.2934238        +1.75e-03  -0.17487
+   -0.040      1.0   -1.0888038       -1.0894510        +6.47e-04  -0.01618
+   -0.020      1.0   -1.0891678       -1.0894510        +2.83e-04  -0.01416
+   -0.010      1.0   -1.0893199       -1.0894510        +1.31e-04  -0.01311
+   -0.040      5.0   +0.4903309       +0.5199869        -2.97e-02  +0.74140
+   -0.020      5.0   +0.5048286       +0.5199869        -1.52e-02  +0.75791
+   -0.010      5.0   +0.5123226       +0.5199869        -7.66e-03  +0.76643
+   -0.040     40.0   +2.4373023       +2.5994285        -1.62e-01  +4.05315
+   -0.020     40.0   +2.5162640       +2.5994285        -8.32e-02  +4.15823
+   -0.010     40.0   +2.5573025       +2.5994285        -4.21e-02  +4.21259
+   coefficient of ln p^2 in -6J at n=-0.005: 0.99844  (1 = one Weyl fermion, 2 = one Dirac)
+   O(n) remainder diff/n depends on p^2/w non-polynomially (last column): it matters only against 1/n poles, i.e. from two loops on.
+
+4. pole structure of the transverse part:  I(n,M^2) vs Gamma(-n)(M^2/w)^n  (leading), M^2 = w
+   n=-2.50: I = +0.308789   Gamma(-n) = +1.329340
+   n=-1.50: I = +0.511457   Gamma(-n) = +0.886227
+   n=-1.00: I = +0.783189   Gamma(-n) = +1.000000
+   n=-0.50: I = +1.671379   Gamma(-n) = +1.772454
+   n=-0.10: I = +9.493254   Gamma(-n) = +9.513508
+   n=-0.01: I = +99.430542   Gamma(-n) = +99.432585
+   analytic for Re n<0, simple pole at n=0 with residue -1 (per ln); no other singularity on the regulating side.
+
+ALL OK

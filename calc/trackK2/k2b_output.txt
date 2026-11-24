@@ -1,0 +1,131 @@
+1. HV structures from explicit D0 = 4..10 Clifford algebra, partial trace over hat spaces (tau = 1)
+   VLL {'a1': {'VLL': ('4', '0', '1'), 'VRL': ('0', '4', '0')}, 'a2': {'VLL': ('4', '0', '1'), 'VLR': ('0', '4', '0')}, 'b': {'VLL': ('16', '1', '0')}, 'bp': {'VLL': ('16', '1', '0')}, 'c1': {'VLL': ('4', '1', '0')}, 'c2': {'VLL': ('4', '1', '0')}}
+   VLR {'a1': {'VLR': ('4', '0', '1'), 'VRR': ('0', '4', '0')}, 'a2': {'VLL': ('0', '4', '0'), 'VLR': ('4', '0', '1')}, 'b': {'VLR': ('4', '1', '0')}, 'bp': {'VLR': ('4', '1', '0')}, 'c1': {'VLR': ('16', '1', '0')}, 'c2': {'VLR': ('16', '1', '0')}}
+   SLR {'a1': {'SLR': ('16', '0', '1'), 'SRR': ('0', '8', '0')}, 'a2': {'SLL': ('0', '8', '0'), 'SLR': ('16', '0', '1')}, 'b': {'SLR': ('4', '1', '0')}, 'bp': {'SLR': ('4', '1', '0')}, 'c1': {'SLR': ('4', '1', '0')}, 'c2': {'SLR': ('4', '1', '0')}}
+   SLL {'a1': {'SLL': ('16', '0', '1'), 'SRL': ('0', '8', '0')}, 'a2': {'SLL': ('16', '0', '1'), 'SLR': ('0', '8', '0')}, 'b': {'SLL': ('4', '1', '0'), 'TLL': ('-1', '0', '0')}, 'bp': {'SLL': ('4', '1', '0'), 'TLL': ('-1', '0', '0')}, 'c1': {'SLL': ('4', '1', '0'), 'TLL': ('1', '0', '0')}, 'c2': {'SLL': ('4', '1', '0'), 'TLL': ('1', '0', '0')}}
+   TLL {'a1': {'TLL': ('0', '0', '1')}, 'a2': {'TLL': ('0', '0', '1')}, 'b': {'SLL': ('-48', '0', '0'), 'TLL': ('12', '1', '0')}, 'bp': {'SLL': ('-48', '0', '0'), 'TLL': ('12', '1', '0')}, 'c1': {'SLL': ('48', '0', '0'), 'TLL': ('12', '1', '0')}, 'c2': {'SLL': ('48', '0', '0'), 'TLL': ('12', '1', '0')}}
+  [ok] cross-line: n-coefficient = 1 x tree for b, bp, c1, c2 in every sector (tau = 1 reading);
+       no other n-dependence: single-hat structures have no 4D part; b = bp, c1 = c2 exactly
+
+2. NDR: same-line exact in D0 dims; cross-line = Greek identities (2208.10513 app:greek, constants 1)
+   same-line factor (d-2k)^2 as polynomial in n: {'S': ('16', '8', '1'), 'V': ('4', '4', '1'), 'T': ('0', '0', '1')}
+  [ok] 4D limits of the Greek identities = exact 4D structures (all five sectors, all four cross diagrams)
+  [ok] Greek identities obey the exact d-dimensional sum rules  same + rev = (6d-4) V, 2d S
+
+3. Delta r = r^HV(tau) - r^NDR(BMU), chirality-conserving blocks, symbolic N from N = 2..8 (two held out)
+  tau=0 ('VLL',) rows/cols [('VLL', 'O'), ('VLL', 'Ot')]
+       ['2*(N - 1)*(N + 1)/N', '0']
+       ['1', '(N**2 - 2)/N']
+  tau=0 ('VLR', 'SLR') rows/cols [('VLR', 'O'), ('VLR', 'Ot'), ('SLR', 'O'), ('SLR', 'Ot')]
+       ['2*(N**2 - 3)/N', '4', '0', '0']
+       ['3', '3*(N**2 - 2)/N', '0', '0']
+       ['0', '0', '2*(2*N**2 - 3)/N', '2']
+       ['0', '0', '5', '(N**2 - 6)/N']
+  tau=0 ('SLL', 'TLL') rows/cols [('SLL', 'O'), ('SLL', 'Ot'), ('TLL', 'O'), ('TLL', 'Ot')]
+       ['(4*N**2 - 3)/N', '-1', '0', '0']
+       ['7/2', '-(N**2 + 6)/(2*N)', '0', '0']
+       ['-40/N', '40', '-1/N', '1']
+       ['20', '20*(N**2 - 2)/N', '-3/2', '(5*N**2 - 2)/(2*N)']
+  tau=1 ('VLL',) rows/cols [('VLL', 'O'), ('VLL', 'Ot')]
+       ['(2*N**2 - 3)/N', '1']
+       ['3/2', '3*(N**2 - 2)/(2*N)']
+  tau=1 ('VLR', 'SLR') rows/cols [('VLR', 'O'), ('VLR', 'Ot'), ('SLR', 'O'), ('SLR', 'Ot')]
+       ['(2*N**2 - 7)/N', '5', '0', '0']
+       ['7/2', '7*(N**2 - 2)/(2*N)', '0', '0']
+       ['0', '0', '(4*N**2 - 7)/N', '3']
+       ['0', '0', '11/2', '(3*N**2 - 14)/(2*N)']
+  tau=1 ('SLL', 'TLL') rows/cols [('SLL', 'O'), ('SLL', 'Ot'), ('TLL', 'O'), ('TLL', 'Ot')]
+       ['4*(N - 1)*(N + 1)/N', '0', '0', '0']
+       ['4', '-4/N', '0', '0']
+       ['-40/N', '40', '-2/N', '2']
+       ['20', '20*(N**2 - 2)/N', '-1', '(3*N**2 - 2)/N']
+  tau=2 ('VLL',) rows/cols [('VLL', 'O'), ('VLL', 'Ot')]
+       ['2*(N**2 - 2)/N', '2']
+       ['2', '2*(N**2 - 2)/N']
+  tau=2 ('VLR', 'SLR') rows/cols [('VLR', 'O'), ('VLR', 'Ot'), ('SLR', 'O'), ('SLR', 'Ot')]
+       ['2*(N - 2)*(N + 2)/N', '6', '0', '0']
+       ['4', '4*(N**2 - 2)/N', '0', '0']
+       ['0', '0', '4*(N**2 - 2)/N', '4']
+       ['0', '0', '6', '2*(N - 2)*(N + 2)/N']
+  tau=2 ('SLL', 'TLL') rows/cols [('SLL', 'O'), ('SLL', 'Ot'), ('TLL', 'O'), ('TLL', 'Ot')]
+       ['(4*N**2 - 5)/N', '1', '0', '0']
+       ['9/2', '(N**2 - 10)/(2*N)', '0', '0']
+       ['-40/N', '40', '-3/N', '3']
+       ['20', '20*(N**2 - 2)/N', '-1/2', '(7*N**2 - 6)/(2*N)']
+  [ok] parity partners (VRR, VRL/SRL, SRR/TRR) give identical blocks
+   chirality-flip entries (removed from Delta r; N=3): {'SLLO->SLRO': '-16/3', 'SLLO->SRLO': '-16/3', 'SLLOt->SLRO': '-2', 'SLLOt->SLROt': '2/3', 'SLLOt->SRLO': '-2', 'SLLOt->SRLOt': '2/3', 'SLRO->SLLO': '-16/3', 'SLRO->SRRO': '-16/3', 'SLROt->SLLO': '-2', 'SLROt->SLLOt': '2/3', 'SLROt->SRRO': '-2', 'SLROt->SRROt': '2/3', 'VLLO->VLRO': '-8/3', 'VLLO->VRLO': '-8/3', 'VLLOt->VLRO': '-1', 'VLLOt->VLROt': '1/3', 'VLLOt->VRLO': '-1', 'VLLOt->VRLOt': '1/3', 'VLRO->VLLO': '-8/3', 'VLRO->VRRO': '-8/3', 'VLROt->VLLO': '-1', 'VLROt->VLLOt': '1/3', 'VLROt->VRRO': '-1', 'VLROt->VRROt': '1/3'}
+  [ok] all off-block (chirality-flipping) entries are tau independent (same-line flips only)
+
+   comparison with calc/trackK/k3_output.txt (single-code values)
+   tau=0 ('VLL',)       AGREE
+   tau=1 ('VLL',)       AGREE
+   tau=0 ('VLR', 'SLR') AGREE
+   tau=1 ('VLR', 'SLR') AGREE
+   tau=0 ('SLL', 'TLL') AGREE
+   tau=1 ('SLL', 'TLL') AGREE
+   d Delta r/d tau (VLL block): [['-1/N', '1'], ['1/2', 'N/2 - 1/N']]
+  [ok] Delta r is linear in tau with the same 2x2 derivative block [[-1/N,1],[1/2,(N^2-2)/2N]] for every Dirac structure
+
+4. Literature, HV = tau = 2 (Buras-Weisz single-trace projection; BJLW eqs. (4.3), (4.10), (4.11))
+   BJLW (3.8) VLL  (Q1,Q2)=(Ot,O): AGREE   mine tau=2: [[2*(N**2 - 2)/N, 2], [2, 2*(N**2 - 2)/N]]
+   BJLW (3.9) VLR  (Q5,Q6)=(O,Ot): AGREE   mine tau=2: [[2*(N - 2)*(N + 2)/N, 6], [4, 4*(N**2 - 2)/N]]
+   Buras-Weisz: Delta r_+ - 4C_F = 2*(N - 1)/N , Delta r_- - 4C_F = -2*(N + 1)/N  (expected 2(N-1)/N, -2(N+1)/N)
+
+5. Fierz covariance of Delta r (4D Fierz of four distinct flavours, Fermi sign included)
+   O_X[1234] = sum_Y F_XY O_Y[1432] (colour singlet -> colour crossed):
+      VLL -> {'VLL': '1'}
+      VLR -> {'SRL': '-2'}
+      SLR -> {'VRL': '-1/2'}
+      SLL -> {'SLL': '-1/2', 'TLL': '-1/8'}
+      TLL -> {'SLL': '-6', 'TLL': '1/2'}
+   N=3 tau=0: [Phi, Delta r] = 0 on rows {'VLL': False, 'VLR/SRL': False, 'SLL/TLL': False}
+   N=3 tau=1: [Phi, Delta r] = 0 on rows {'VLL': False, 'VLR/SRL': False, 'SLL/TLL': False}
+   N=3 tau=2: [Phi, Delta r] = 0 on rows {'VLL': True, 'VLR/SRL': True, 'SLL/TLL': False}
+   N=3 scheme parts Fierz symmetric? (HV tau=0 without flips, NDR BMU): {'VLL': (False, True), 'VLR/SRL': (False, True), 'SLL/TLL': (False, False)}
+   N=3 scheme parts Fierz symmetric? (HV tau=1 without flips, NDR BMU): {'VLL': (False, True), 'VLR/SRL': (False, True), 'SLL/TLL': (False, False)}
+   N=3 scheme parts Fierz symmetric? (HV tau=2 without flips, NDR BMU): {'VLL': (True, True), 'VLR/SRL': (True, True), 'SLL/TLL': (True, False)}
+
+6. Delta F = 2 basis (VLL, VLR, SLR, SLL, TLL), Ot eliminated with 4D Fierz (identical flavours):
+   Delta r_5 = Delta r_{O->O} + Delta r_{O->Ot} F  (Track K convention)  and the alternative
+   Delta r_5^alt = Delta r_{Ot->Ot} F^-1-form ... i.e. renormalizing the colour-crossed form of each operator
+   tau=0 Delta r_5:
+        ['2*(N - 1)*(N + 1)/N', '0', '0', '0', '0']
+        ['0', '2*(N**2 - 3)/N', '-8', '0', '0']
+        ['0', '-1', '2*(2*N**2 - 3)/N', '0', '0']
+        ['0', '0', '0', '(8*N**2 + N - 6)/(2*N)', '1/8']
+        ['0', '0', '0', '-2*(13*N + 20)/N', '-(9*N + 2)/(2*N)']
+     vs calc/trackK: AGREE
+   tau=0 Delta r_5 with each operator inserted in its Fierzed (colour-crossed) form; difference:
+        ['1 - N', '0', '0', '0', '0']
+        ['0', '-N', '-2', '0', '0']
+        ['0', '-1/2', '-N', '0', '0']
+        ['0', '0', '0', '-(4*N**2 + 19*N + 4)/(4*N)', '(2*N**2 + N - 12)/(16*N)']
+        ['0', '0', '0', '-(14*N**2 - 15*N - 44)/N', '-(N - 4)*(4*N + 1)/(4*N)']
+     B_K (VLL): 2*(N - 1)*(N + 1)/N ; N=3: 16/3
+   tau=1 Delta r_5:
+        ['(N - 1)*(2*N + 3)/N', '0', '0', '0', '0']
+        ['0', '(2*N**2 - 7)/N', '-10', '0', '0']
+        ['0', '-3/2', '(4*N**2 - 7)/N', '0', '0']
+        ['0', '0', '0', '4*(N - 1)*(N + 1)/N', '0']
+        ['0', '0', '0', '-8*(4*N + 5)/N', '-2*(2*N + 1)/N']
+     vs calc/trackK: AGREE
+   tau=1 Delta r_5 with each operator inserted in its Fierzed (colour-crossed) form; difference:
+        ['-(N - 1)/2', '0', '0', '0', '0']
+        ['0', '-N/2', '-1', '0', '0']
+        ['0', '-1/4', '-N/2', '0', '0']
+        ['0', '0', '0', '-(N**2 + 9*N + 2)/(2*N)', '(N - 2)*(N + 3)/(8*N)']
+        ['0', '0', '0', '-2*(7*N**2 - 9*N - 22)/N', '-(N**2 - 7*N - 2)/(2*N)']
+     B_K (VLL): (N - 1)*(2*N + 3)/N ; N=3: 6
+   tau=2 Delta r_5:
+        ['2*(N - 1)*(N + 2)/N', '0', '0', '0', '0']
+        ['0', '2*(N - 2)*(N + 2)/N', '-12', '0', '0']
+        ['0', '-2', '4*(N**2 - 2)/N', '0', '0']
+        ['0', '0', '0', '(8*N**2 - N - 10)/(2*N)', '-1/8']
+        ['0', '0', '0', '-2*(19*N + 20)/N', '-(7*N + 6)/(2*N)']
+   tau=2 Delta r_5 with each operator inserted in its Fierzed (colour-crossed) form; difference:
+        ['0', '0', '0', '0', '0']
+        ['0', '0', '0', '0', '0']
+        ['0', '0', '0', '0', '0']
+        ['0', '0', '0', '-(17*N + 4)/(4*N)', '(2*N**2 + 3*N - 12)/(16*N)']
+        ['0', '0', '0', '-(14*N**2 - 21*N - 44)/N', '(13*N + 4)/(4*N)']
+     B_K (VLL): 2*(N - 1)*(N + 2)/N ; N=3: 20/3

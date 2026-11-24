@@ -1,0 +1,25 @@
+==== BMHV (units a^3 TrY^4 TrY^2)
+  X3 bubble                poles [0, -(3*xi**2 + 4*xi + 873)/1620, (4727*xi**2 - 4144*xi + 1555200*z3 - 2341483)/291600] ; ep^0 xi**2*(z2/360 - 4*z3/99 + 8547793/38491200) + xi*(z2/270 - 226*z3/3465 - 425209/13471920) + 97*z2/120 + 153508*z3/3465 + 8*z4 - 19083849371/269438400
+  X2 photon c.t.           poles [0, (3*xi**2 + 4*xi + 513)/540, -(5257*xi**2 - 3434*xi + 518400*z3 - 853073)/97200] ; ep^0 xi**2*(-z2/180 + 4*z3/99 - 23802491/64152000) + xi*(-z2/135 + 226*z3/3465 + 23965807/224532000) - 19*z2/20 - 94988*z3/3465 - 8*z4 + 7438359391/149688000
+  X1 2-loop fermion c.t.   poles [0, -(3*xi**2 + 4*xi + 153)/540, (1929*xi**2 - 908*xi - 25821)/32400] ; ep^0 xi**2*(z2/360 + 3989/32400) + xi*(z2/270 - 349/6075) + 17*z2/120 - 6029/3600
+  1/ep^3: L-dependence 0 ; local pole 0
+  1/ep^2: L-dependence 0 ; local pole -(xi + 9)*(3*xi - 23)/1620
+  1/ep^1: L-dependence 0 ; local pole (6317*xi**2 - 2014*xi - 14653)/291600
+  renormalized logs: L^1 -2*(8*z3 - 11)/3 ; L^2 -2/3 ; L^3 0
+==== NDR (units a^3 TrY^4 TrY^2)
+  X3 bubble                poles [0, -4/9, 16*(9*z3 - 11)/27] ; ep^0 2*z2/3 + 304*z3/9 + 8*z4 - 4417/81
+  X2 photon c.t.           poles [0, 2/3, -(48*z3 - 55)/9] ; ep^0 -2*z2/3 - 152*z3/9 - 8*z4 + 1711/54
+  X1 2-loop fermion c.t.   poles [0, 0, 0] ; ep^0 0
+  1/ep^3: L-dependence 0 ; local pole 0
+  1/ep^2: L-dependence 0 ; local pole 2/9
+  1/ep^1: L-dependence 0 ; local pole -11/27
+  renormalized logs: L^1 -2*(8*z3 - 11)/3 ; L^2 -2/3 ; L^3 0
+==== comparison
+  L^1: BMHV - NDR = 0
+  L^2: BMHV - NDR = 0
+  L^3: BMHV - NDR = 0
+  NDR: b2N[T4T2] from L^1 = L1 + b0 t20 = 11/9  (literature 11/9)
+  NDR: L^2 vs -b0 b1/2 = -2/3 vs -2/3
+  BMHV: b2B[T4T2] extracted from L^1 with the BMHV RG equation = 197/324  ; prediction 11/9 - 199/324 = 197/324
+  BMHV: same extraction WITHOUT the beta_xi d_xi term (caveat-(iv) bookkeeping): (61*xi + 197)/324
+  2312.11291 check at xi=1: needed T_ct 1/ep^2 = -10/81 vs -10/81 ; 1/ep = 23/648 vs 23/648

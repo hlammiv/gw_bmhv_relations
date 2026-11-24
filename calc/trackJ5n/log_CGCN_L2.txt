@@ -1,0 +1,19 @@
+   FORM CGCN_L2_d5t0Pb 0.5s
+   FORM CGCN_L2_d6t0Pb 0.5s
+   FORM CGCN_L2_d7t0Pb 0.6s
+   FORM CGCN_L2_d8t0Pb 0.6s
+   FORM CGCN_L2_d0t0Pb 1.0s
+   FORM CGCN_L2_d1t0Pb 1.0s
+   FORM CGCN_L2_d2t0Pb 0.6s
+   FORM CGCN_L2_d3t0Pb 0.6s
+   FORM CGCN_L2_d4t0Pb 0.6s
+[2] {Cx3,Fx2} w=1  c:C#0>co[p] g:eg>C#1[0] c:ci>C#2[p] c:C#1>C#0[k1] g:C#0>F#0[k1+-p] c:C#2>C#1[k1] g:C#2>F#1[-k1+p] f:F#0>F#1[k1+-k2] f:F#1>F#0[-k2+p] dress={} ct3s=[]
+[2] {3,Cx2,Fx2} w=1  c:C#0>co[p] g:eg>3#0[0] c:ci>C#1[p] g:3#0>C#1[-k1] g:3#0>F#0[k1] c:C#1>C#0[-k1+p] g:C#0>F#1[-k1] f:F#0>F#1[k2] f:F#1>F#0[-k1+k2] dress={} ct3s=[]
+[2] {3,Cx2,Fx2} w=1  c:C#0>co[p] g:eg>3#0[0] c:ci>C#1[p] g:3#0>C#0[k1] g:3#0>F#0[-k1] c:C#1>C#0[-k1+p] g:C#1>F#1[k1] f:F#0>F#1[-k2] f:F#1>F#0[k1+-k2] dress={} ct3s=[]
+[2] {Cx2,Fx3} w=1  c:C#0>co[p] g:eg>F#0[0] c:ci>C#1[p] c:C#1>C#0[k1] g:C#0>F#1[k1+-p] g:C#1>F#2[-k1+p] f:F#0>F#2[k1+-k2] f:F#1>F#0[k1+-k2] f:F#2>F#1[-k2+p] dress={} ct3s=[]
+[2] {Cx2,Fx3} w=1  c:C#0>co[p] g:eg>F#0[0] c:ci>C#1[p] c:C#1>C#0[k1] g:C#0>F#1[k1+-p] g:C#1>F#2[-k1+p] f:F#0>F#1[-k2+p] f:F#2>F#0[-k2+p] f:F#1>F#2[k1+-k2] dress={} ct3s=[]
+[2] {3s,Cx2} w=1  c:C#0>co[p] g:eg>3s#0[0] c:ci>C#1[p] g:3s#0>C#0[k1] g:3s#0>C#1[-k1] c:C#1>C#0[-k1+p] dress={} ct3s=[]
+[2] {Cx3,Gs} w=1  c:C#0>co[p] g:eg>C#1[0] c:ci>C#2[p] c:C#1>C#0[k1] g:C#0>Gs#0[k1+-p] c:C#2>C#1[k1] g:C#2>Gs#0[-k1+p] dress={} ct3s=[]
+[2] {3,Cx2,Gs} w=1  c:C#0>co[p] g:eg>3#0[0] c:ci>C#1[p] g:3#0>C#1[-k1] g:3#0>Gs#0[k1] c:C#1>C#0[-k1+p] g:C#0>Gs#0[-k1] dress={} ct3s=[]
+[2] {3,Cx2,Gs} w=1  c:C#0>co[p] g:eg>3#0[0] c:ci>C#1[p] g:3#0>C#0[k1] g:3#0>Gs#0[-k1] c:C#1>C#0[-k1+p] g:C#1>Gs#0[k1] dress={} ct3s=[]
+configs 9, total 6s

@@ -1,0 +1,259 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,slashed,geometry,hyperref,booktabs,enumitem}
+\geometry{margin=1in}
+\newcommand{\sla}[1]{\slashed{#1}}
+\newcommand{\st}[1]{\textsf{[#1]}}
+\newcommand{\kh}{\hat k}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\gf}{\gamma_5}
+\title{Track F, fermion sector: self-energy, vertex and Ward identity of the defect regulator}
+\date{\today}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Labels.} \st{D} derived here in the text; \st{N:\,b$k$} computed numerically by \texttt{calc/trackF2/b$k$\_*.py}
+(each script asserts and exits non-zero on failure; \texttt{run\_all.sh} runs all four); \st{C} conjecture or argument without a check;
+\st{Prev} result of \texttt{trackF.tex} or of the three earlier referee reports, quoted and not redone;
+\st{Ref4} result of the referee of this note (\texttt{referee\_report\_fermion.md}, code \texttt{calc/refF4/}), quoted and not recomputed here.
+
+\paragraph{Revision after referee.} All eight required changes of \texttt{referee\_report\_fermion.md} are applied.
+(1) (a2) at general $\xi$ \st{Ref4}: $L_1-A=\xi/n+(3-\xi)/2+O(n)$. The pole is gauge dependent and absent in Landau gauge, where a finite $\frac32$ remains; the Feynman-gauge $+1$ is exact. ``$Z_1\neq Z_2$ at the pole'' is replaced throughout by this statement.
+(2) The description of Hamada--Kawai--Sakai is corrected: their photon is copied along the wall coordinate and couples everywhere on the brane. (a2) is therefore not a counterexample to their claim.
+Their counterterm renormalizes the transverse derivative like the mass, so the profile is not renormalized, unlike theory B. Agreement is only in the conclusion ``no symmetry-restoring counterterm''.
+(3) The level column measures only $\alpha_M-\alpha_c=3$. The split $\alpha_c=\xi$, $\alpha_M=3+\xi$ (``pole $=d$-dimensional QED'') is now \st{C}; the $\delta\omega$ result ($Z_M/Z_c$) stays \st{N}.
+(4) ``Common $\omega$ is unstable'' is now a two-loop conjecture \st{C}, with the bare-versus-renormalized alternative.
+(5) $Y_L=Y_R$ is forced by the whole transverse operator $c\cdot\hat\partial+M$, already by its kinetic part; the defect is not what forces it.
+(6) Added: the referee's exact $K_F(0)=-3$ and $K_F'(0)$; exact slopes $D'(0)$; and the theory-B vertex at $\kh_e=0$, $p'\neq p$, which equals DR at $O(n^0)$.
+(7) The brute force now truncates on $N_B+N_F$, where $\DD^2=2\omega N$ holds exactly, and the full-trace check C5 is restored at $n=1,2,3$.
+(8) The (a2) argument now uses degree preservation of the core vertex; the verdict's scope is stated; the weakest-points list is updated.
+
+\section*{Summary}
+\begin{enumerate}[nosep]
+\item \textbf{What was missing.} The brief that set this task was partly out of date. Already done \st{Prev}: the zero-mode self-energy $\Sigma_{00}$ and the zero-transfer
+vertex $\Lambda^\mu_{00}(p,p)$ with the photon in $4+n$ dimensions (theory B; Ward identity as an operator identity, integrated numbers in Feynman gauge only), and the bulk-photon vacuum polarization in the zero-mode exchange (\texttt{h1}, \texttt{h2}, \texttt{refF3}).
+So the claim that ``the bulk-photon two-point function was never computed'' is stale: the second referee said it, and the third report settled it.
+Not done before: (i) any fermion self-energy with a photon that is not a bulk field; (ii) $\Sigma_{00}$ at general $\xi$ as a number, and any check of the analytic
+integrands at $n=3$ or by explicit sums over levels; (iii) the off-diagonal self-energy $\Sigma_{J0}$ (zero mode $\to$ tower), hence the renormalization of the profile $\omega$,
+which the third referee named as the remaining one-loop test that could fail; (iv) the charge-mismatch remainder computed \emph{with} the defect; (v) the vertex at $\kh\neq0$.
+This note does (i)--(iv) and gives an argument for (v).
+\item \textbf{Bulk photon (theory B).} $\Sigma_{00}=-ie^2\sla p(4\pi)^{-2-n/2}\,\xi\big[-\frac2n-\gamma_E-\ln p^2+1\big]+O(n)$ for every $\xi$, which is dimensional-regularization (NDR) QED projected on one chirality \st{N:\,b2}.
+$\Lambda^\mu(p,p)=-\partial\Sigma/\partial p_\mu$ exactly, so $Z_1=Z_2$ and there is no finite symmetric-breaking term \st{D}. In the full column $\Sigma_{J0}$ the only pole is in $\langle F_1|\Sigma|0\rangle$. It measures $\alpha_M-\alpha_c=3$, the difference of the residues of the defect mass term and of the transverse kinetic term, gauge independently \st{N:\,b3; exact \st{Ref4}}.
+So $\omega$ relative to the transverse kinetic term is renormalized like a QED mass, $\omega_0/\omega=Z_M/Z_c=1+3\times$ pole, $\propto Y^2$. That the split is $\alpha_c=\xi$, $\alpha_M=3+\xi$ (the $d$-dimensional QED residue) is assumed, not tested \st{C}.
+After this counterterm the zero mode does not mix with the tower at $O(n^0)$.
+\item \textbf{Brane photons.} (a0) A $4$D gauge field independent of $\hat x$ (the one of the gauge-sector calculation, theory A): the vertex is diagonal in level, the internal fermion is the bare zero mode, and $n$ drops out of $\Sigma_{00}$. It is unregulated \st{D}.
+(a1) The same field continued into $\varepsilon$ extra dimensions orthogonal to the defect (Hamada--Kawai--Sakai): regulated, $Z_1=Z_2$, $\Sigma_{00}$ equals DR up to a local, symmetric $\frac12\sla p$ \st{N:\,b4}.
+(a2) A $4$D field coupled to the current at the defect core only (not HKS's coupling): the tower regulates the line, but the current is not conserved.
+$L_1-A=\xi/n+(3-\xi)/2+O(n)$ \st{N:\,b4 for $\xi=1$; Ref4 for general $\xi$}. The pole is gauge dependent and vanishes in Landau gauge; the violation is nonzero for every $\xi$.
+\item \textbf{Where $(5+\xi)/6$ is.} Gauge invariance of the transverse Dirac operator $c\cdot\hat\partial+M$ forces the partner chirality (odd forms) to carry the zero mode's charge. Its kinetic part alone does so, as in BMHV, so the defect is not the cause \st{D}. If a mismatch is put in by hand, the defect gives back exactly the BMHV remainder $\frac{5+\xi}6(Y_R-Y_L)Y_R^2$ \st{N:\,b1, b4}.
+So the defect does not remove the term; charging the partner does, as the third referee said.
+\item \textbf{Verdict.} With the photon in the $4+n$ continued directions, the fermion sector needs no symmetry-restoring counterterm at one loop ($\gf$-even, abelian, two-point functions and zero-transfer vertex): only $\delta Z_2$ and $\delta\omega$, both bulk-local and symmetric.
+Scope: $\Sigma$ including the level column; the vertex at zero transfer; and the vertex at $\kh_e=0$, $p'\neq p$ \st{Ref4}. $\kh_e\neq0$ is argued only.
+This is the same conclusion as Hamada--Kawai--Sakai reach, for a different regulator (their fermion loops are cut off by Pauli--Villars fields on a $5$D wall) and a different counterterm structure (no profile renormalization there).
+A brane photon works only in their form (a1), extended along the defect directions. The $\gf$-odd sector is still unregulated. Whether a common $\omega$ for species of different charge survives renormalization is a two-loop question \st{C}.
+\end{enumerate}
+
+\section{Set-up and conventions}
+Conventions of \texttt{trackF.tex} Sec.~5: Euclidean, hermitian $\gamma$'s, ``unconstrained notation'' ($4$D gammas commute with transverse operators, the physical states are $\gamma_5(-1)^F=+1$). Transverse space at integer $n$: $n$ oscillators $a_a$ and $n$ fermionic modes $\psi_a$ (forms),
+\[
+\DD=\sqrt{2\omega}\,(\psi^\dagger\!\cdot a+\psi\cdot a^\dagger)=c\cdot\hat\partial+M,\quad c_a=\psi_a^\dagger-\psi_a,\quad M=\partial_aW\,(\psi_a^\dagger+\psi_a),\quad W=\tfrac12\omega\hat x^2,\quad \DD^2=2\omega(N_B+N_F),
+\]
+$D(q)=i\sla q+\DD$, $G(q)=(-i\sla q+\DD)(q^2+\DD^2)^{-1}$, zero mode $|0\rangle$ (the $0$-form $e^{-W}$, right-handed), $E(\kh)=e^{i\kh\cdot\hat x}$, $\lambda=\kh^2/2\omega$, $P_N(\lambda)=e^{-\lambda}\lambda^N/N!$.
+Theory B vertices $V^\mu=\gamma^\mu E$, $V^a=c_aE$, photon propagator $D_{MN}=[\delta_{MN}-(1-\xi)K_MK_N/K^2]/K^2$, and with $q=p-k$
+\[
+\Sigma(p)=-e^2\!\int_K D_{MN}(K)\,V^M(-K)\,G(q)\,V^N(K),\qquad \Sigma_{00}=-ie^2\sla p\,(4\pi)^{-2-n/2}A,\qquad \Lambda^\mu_{00}=ie^2(4\pi)^{-2-n/2}[\gamma^\mu L_1+p^\mu\sla pL_2].
+\]
+In this normalization the Ward identity reads $L_1=A$, and the BMHV remainder with a sterile partner is $L_1-A\to\frac{5+\xi}6$ \st{Prev}.
+Proper times: $s$ photon, $t$ fermion, $u=e^{-2\omega t}$, $\beta=1-u$, $\tau=\beta/2\omega$, $E_p=e^{-stp^2/(s+t)}$; in integrals $s=xT$, $t=(1-x)T$. All numbers at $p^2=1$.
+DR means ordinary dimensional regularization of QED in $d=4+n$ with $\hat p=0$. The regulating side is $n<0$; $n>0$ values are analytic continuations.
+
+\section{Fixed-momentum closed forms, checked at $n=1,2,3$}
+\st{D} From $E^{-1}\DD E=\DD+i\kh\cdot c$ and the coherent state $\Phi(t)\equiv E^\dagger e^{-t\DD^2}E|0\rangle=e^{-\lambda\beta}e^{-i\beta\kappa\cdot a^\dagger}|0\rangle$, $\kappa=\kh/\sqrt{2\omega}$:
+\begin{align}
+\textstyle\sum_MV_M(-K)G(q)V_M(K)|0\rangle&=\int_0^\infty\!dt\,e^{-tq^2}\Big\{i\sla q(2+nu)\Phi+u\big[i(3+(n-1)u)\,\kh\cdot\psi^\dagger+\sqrt{2\omega}\,\psi^\dagger\!\cdot a^\dagger\big]\Phi\Big\},\tag{C1}\\
+D(p)E^\dagger G(q)ED(p)|0\rangle&=\int_0^\infty\!dt\,e^{-tq^2}\Big\{i\sla p\sla q\sla p\,\Phi-i(up^2+\beta\sla q\sla p)\,\kh\cdot\psi^\dagger\Phi-u\sqrt{2\omega}\,\sla p\,\kh\cdot a^\dagger\Phi\Big\}.\tag{C2}
+\end{align}
+(C1) is the Feynman-gauge state; (C2) gives the gauge part through the identity $(K\!\cdot\!V)G(K\!\cdot\!V)|0\rangle=[2D(p)-E^\dagger D(q)E-D(p)E^\dagger GED(p)]|0\rangle$ of \texttt{a1}, whose first two terms integrate to zero (scaleless, no $\omega$).
+The $\langle0|$ components reproduce \texttt{trackF.tex} eq.~(5.3) and the known $A_\xi$; the other components are new.
+\st{N:\,b1} Explicit matrices on the Fock space truncated at total level $N_B+N_F\le L$ ($L=60,22,13$; dimensions $121$, $1013$, $3303$ at $n=1,2,3$).
+$\DD$ conserves $N_B+N_F$ and is built from its level-conserving hops, so on this space $\DD^2=2\omega N$ holds exactly; the script asserts it to $10^{-13}$. Only $E$ is truncated.
+With oblique $\kh$, every component of (C1), (C2) agrees to $\le10^{-9}$. The vacuum-polarization traces $T_0=\coth^n(\omega T)e^{-Q}$ and $\mathrm{Str}=e^{-Q}$ of \texttt{trackF.tex} Sec.~6 are reproduced at $n=1,2,3$: C5, restored. The first version truncated $N_B$ alone, which cut $\DD$'s level blocks and produced spurious edge states \st{Ref4, D6}.
+\texttt{a1\_selfenergy\_integrand.py}, left by the interrupted attempt, passes all its tests except one, whose expected value has the wrong sign ($-i$ instead of $+i$ in the $\langle0|$ component of (C2)); I did not use it otherwise.
+
+\section{Self-energy}
+\subsection{(a) Brane photons}
+\paragraph{(a0) $4$D gauge field independent of $\hat x$ (theory A).} \st{D} The vertex is $\gamma^\mu\otimes1$, diagonal in level, and $\langle0|\gamma^\mu G(q)\gamma_\mu|0\rangle=\gamma^\mu(-i\sla q/q^2)\gamma_\mu$.
+The tower never appears as an intermediate state, and
+$\Sigma_{00}=-2ie^2\int\frac{d^4k}{(2\pi)^4}\frac{\sla q}{k^2q^2}$ is the bare, logarithmically divergent $4$D integral with no $n$ in it. The theory whose gauge sector was computed first therefore does not define the fermion sector. This is precisely what is ill-defined, and no continuation in $n$ helps.
+
+\paragraph{(a1) Same field, continued into $\varepsilon$ orthogonal dimensions (the analogue of HKS).} In HKS the photon is copied along the wall coordinate $s$, $A_M(x,x_\varepsilon,s)=A_M(x,x_\varepsilon)$ with $A_s=0$. It couples to the current everywhere on the $5$D brane, and fermion loops are regulated by Pauli--Villars fields on the wall.
+The analogue here: the defect is unchanged, $A_\mu(\bar x,x_\varepsilon)$ is independent of $\hat x$ (copied along the defect directions), only $A_\mu$ couples, and the fermion sits at $x_\varepsilon=0$.
+The vertex is still diagonal in level and only the zero mode propagates; the photon line becomes $\int d^\varepsilon k_\varepsilon/(k^2+k_\varepsilon^2)\propto(k^2)^{-1+\varepsilon/2}$. \st{D} With $\Sigma_{00}=-ie^2\sla p(4\pi)^{-2-\varepsilon/2}A_h$,
+\begin{equation}
+A_h=2\Gamma(-\tfrac\varepsilon2)B(2,1+\tfrac\varepsilon2)(p^2)^{\varepsilon/2}+(1-\xi)(p^2)^{\varepsilon/2}\big[\Gamma(1-\tfrac\varepsilon2)B(2,2+\tfrac\varepsilon2)-\Gamma(-\tfrac\varepsilon2)\big(4B(2,1+\tfrac\varepsilon2)-3B(3,1+\tfrac\varepsilon2)\big)\big]
+=\xi\Big[-\frac2\varepsilon-\gamma_E-\ln p^2+1\Big]+\frac12+O(\varepsilon).
+\end{equation}
+\st{N:\,b4} The proper-time integral agrees with the closed form to $10^{-12}$ at $\varepsilon=-0.3$, $\xi=0,1,3$.
+The Ward identity holds at the integrand level and survives integration (strictly $4$D line and vertex, photon propagator independent of $p$; the integrals converge for $\varepsilon<0$). So $Z_1=Z_2$, and the finite part differs from DR by the local, symmetric $\frac12\sla p$ for every $\xi$.
+This is the $\omega\to\infty$ corner of theory B noted in \texttt{trackF.tex}, now for general $\xi$ (closed form confirmed independently \st{Ref4}).
+\st{D} Because the vertex is level-diagonal, every level's self-energy is $\gamma^\mu(-i\sla q+\DD)\gamma_\mu/(q^2+m_N^2)=2i\sla q+4\DD$ over the same denominator. $\DD=c\cdot\hat\partial+M$ is therefore rescaled as a whole: the transverse derivative renormalizes like the mass, as in HKS's counterterm $\delta_M(\gamma_5\partial_s-M\varepsilon(s))$ with $\delta_M=4\delta_Z$ in Feynman gauge. $\Sigma_{J0}=0$, and the profile is not renormalized. Theory B differs here (Sec.~3.3).
+
+\paragraph{(a2) $4$D field coupled to the current at the defect core.} Coupling $e\rho_0^{-1}A_\mu(\bar x)\bar\Psi\gamma^\mu\Psi(\bar x,\hat x=0)$, $\rho_0=|\psi_0(0)|^2=(\omega/\pi)^{n/2}$, so that the zero mode has charge $e$.
+This is not HKS's coupling. It is a coupling that breaks gauge invariance by construction, and it shows why the brane photon must be extended along the defect directions, as HKS do.
+\st{D} The core vertex $\gamma^\mu\otimes\delta(\hat x)$ preserves form degree, so between external $0$-forms only the $0$-form block of $G(q;0,0)$ enters. The $\DD$ term of that block has a zero $0$--$0$ element, so the internal line is $S(q)=-i\sla q\,g(q^2)$ with
+\[
+g(Q)=\sum_{j\ge0}\frac{(n/2)_j}{j!}\frac1{Q+4\omega j}=\frac{1}{4\omega}B\Big(\frac Q{4\omega},1-\frac n2\Big)=\int_0^\infty dt\,e^{-tQ}h(t),\qquad h=(1-e^{-4\omega t})^{-n/2},
+\]
+the $s$-wave tower with weights $|\psi_{2j}(0)|^2/\rho_0$ (\texttt{trackF.tex} eq.~(4.2); \st{N:\,b1} the weights by brute force at $n=1,2,3$). For large $Q$, $g\propto Q^{-1+n/2}$: the tower regulates the line analytically.
+$\Sigma_{00}=-ie^2\sla p(4\pi)^{-2}A_c$ with
+$A_c^{F}=2\int ds\,dt\,\frac{s}{(s+t)^3}E_p\,h(t)=2(4\omega)^{-n/2}\Gamma(-\tfrac n2)/(2+\tfrac n2)+O(n)=-\frac2n+\frac12-\gamma_E+\ln\frac{4\omega}{p^2}+O(n)$ \st{D; N:\,b4: fitted finite parts $1.30906$, $2.69534$ against $1.30908$, $2.69537$ at $\omega/p^2=1,4$; exact \st{Ref4}}. The $\xi$ dependence of $\Sigma_{00}$ in (a2) was not computed.
+The vertex is computed in Sec.~\ref{sec:wi}.
+
+\subsection{(b) Bulk photon: $\Sigma_{00}$ at general $\xi$}
+\st{D} From (C1), (C2):
+\[
+A=\int ds\,dt\,\frac{s}{(s+t)^3}(s+\tau)^{-n/2}E_p\,(2+nu)+(1-\xi)\int ds\,dt\,\frac{s^2p^2}{(s+t)^3}(s+\tau)^{-n/2}E_p .
+\]
+At $\omega\to0$ these are the DR values $A_F^{\rm DR}=(2+n)\Gamma(-\frac n2)B(2+\frac n2,1+\frac n2)(p^2)^{n/2}$ and $A_\xi^{\rm DR}=(1-\xi)\Gamma(1-\frac n2)B(2+\frac n2,\frac n2)(p^2)^{n/2}$, which add up to
+\begin{equation}
+A^{\rm DR}=\xi\Big[-\frac2n-\gamma_E-\ln p^2+1\Big]+O(n)\qquad\text{(zero in Landau gauge).}
+\end{equation}
+\st{N:\,b2} $D_F=A_F-A_F^{\rm DR}$ and $D_\xi=A_\xi-A_\xi^{\rm DR}$ are convergent integrals for $-2<n<2$. Evaluated on both sides of $n=0$, $D/n$ is finite and continuous:
+\begin{center}\small\begin{tabular}{rcccc}\toprule
+$\omega/p^2$ & $D_F/n$ at $n=-0.1,-0.05,+0.05,+0.1$ & $D_F'(0)$ & $D_\xi/n$ at the same $n$ & $D_\xi'(0)$\\\midrule
+0.3 & $-0.2684,-0.2602,-0.2456,-0.2391$ & $-0.252$ & $0.0999,0.0951,0.0864,0.0824$ & $0.0903$\\
+1 & $-0.5210,-0.5095,-0.4897,-0.4813$ & $-0.498$ & $0.1845,0.1766,0.1623,0.1558$ & $0.1688$\\
+5 & $-0.9197,-0.9134,-0.9067,-0.9063$ & $-0.907$ & $0.2783,0.2684,0.2504,0.2423$ & $0.2586$\\\bottomrule\end{tabular}\end{center}
+(The slope is the linear extrapolation from each side. The exact slopes, as $n$-derivative integrals \st{Ref4}, are $D_F'(0)=-0.2526,-0.4991,-0.9091$ and $D_\xi'(0)=0.0906,0.1692,0.2591$; the extrapolations are $0.1$--$0.3\%$ low. The referee also finds $A_F^{\rm DR}+A_\xi^{\rm DR}(\xi=0)=0$ exactly in $n$.) Hence $\Sigma_{00}$ equals DR QED of one Weyl fermion at $O(n^0)$ for every $\xi$, and $\omega$ enters only at $O(n)$.
+This extends the Feynman-gauge result of \texttt{trackF.tex} to all $\xi$.
+
+\paragraph{Explicit tower sums.} \st{N:\,b2} As an independent route I do the transverse part with no proper time. At fixed $\kh$ the level sum
+$\sum_NP_N(\lambda)[2J(\kh^2,2\omega N)+nJ(\kh^2,2\omega(N+1))]$ is absolutely convergent ($J$ is the $4$D bubble in Feynman-parameter form). Each level's $4$D integral diverges logarithmically, but with a $\kh$-independent coefficient, since $\sum_NP_N=1$.
+The $n$-dimensional $\kh$ integral is then done radially with one subtraction, $\int\! d^n\kh\,f=\Gamma(\frac n2)^{-1}\!\int_0^\infty\! d\kappa\,\kappa^{n/2-1}[f(\kappa)-f(0)]$ (valid for $-2<n<0$; it sets the $\kh$-independent divergence to zero, the usual scaleless integral).
+Result: $A_F=4.93814202$ (tower sum) against $4.93814201$ (proper time) at $n=-0.5$, $\omega=p^2$; $3.84285570$ against $3.84285576$ at $n=-1$, $\omega=p^2$; $3.39405787$ against $3.39405792$ at $n=-1$, $\omega=0.3p^2$.
+At the integer point $n=1$ (Kaplan's wall) the difference to DR is an ordinary $1$D integral of the tower sum: $A_F-A_F^{\rm DR}=-0.29535499$ (tower sum) against $-0.29535519$ (proper time) at $\omega/p^2=0.5$, and $-0.77739496$ against $-0.77739481$ at $\omega/p^2=2$. Here a second-order Poisson expansion is used for the levels beyond $\kh^2=4\times10^3$.
+So the order of operations that defines the regulator is: sum the levels at fixed $\kh$, then do the $4$D integral of the difference, then continue in $\kh$. Done in that order, no sum is ill-defined.
+
+\subsection{(b) Bulk photon: the column $\Sigma_{J0}$ and the profile renormalization}
+\st{D} Average (C1), (C2) over $\kh$ with the photon weight $e^{-s\kh^2}$. With $\rho=\beta^2/8\omega(s+\tau)$, $x=s/(s+t)$, and the singlets $B_j=(a^\dagger\!\cdot a^\dagger)^j|0\rangle$, $F_j=\psi^\dagger\!\cdot a^\dagger(a^\dagger\!\cdot a^\dagger)^{j-1}|0\rangle$ ($|B_j|^2=4^jj!(\frac n2)_j$, $|F_j|^2=|B_j|^2/2j$):
+\begin{align*}
+\Sigma^F|0\rangle&=-e^2(4\pi)^{-2-\frac n2}\!\!\int\! ds\,dt\,\frac{E_p}{(s+t)^{2}(s+\tau)^{\frac n2}}\Big\{ix\sla p(2+nu)\,e^{-\rho a^\dagger\cdot a^\dagger}|0\rangle+u\sqrt{2\omega}\Big[1+\frac{(3+(n-1)u)\tau}{2(s+\tau)}\Big]\psi^\dagger\!\cdot a^\dagger e^{-\rho a^\dagger\cdot a^\dagger}|0\rangle\Big\},\\
+\Sigma^\xi|0\rangle&=-(1-\xi)e^2(4\pi)^{-2-\frac n2}\!\!\int\! ds\,dt\,\frac{sE_p}{(s+t)^{2}(s+\tau)^{\frac n2}}\Big\{ixp^2\sla p\,e^{-\rho a^\dagger\cdot a^\dagger}-\frac{p^2(u+\beta x)\beta}{2\sqrt{2\omega}(s+\tau)}\psi^\dagger\!\cdot a^\dagger e^{-\rho a^\dagger\cdot a^\dagger}+\frac{iu\beta\sla p}{2(s+\tau)}a^\dagger\!\cdot a^\dagger e^{-\rho a^\dagger\cdot a^\dagger}\Big\}|0\rangle .
+\end{align*}
+\st{N:\,b3} The Gaussian average was checked at $n=1,2$ by integrating the explicit-matrix projections on $B_{1,2},F_{1,2}$ over $\kh\in\mathbb R^n$ ($10^{-15}$). Only $O(n)$ singlets appear, so $\Sigma_{J0}=0$ outside the singlet sector.
+
+\paragraph{What the column measures.} Write the pole of $\Sigma_{J0}$ as $-e^2(4\pi)^{-2}(-\frac2n)\langle J|\,\alpha_Ki\sla p+\alpha_c\,c\cdot\hat\partial+\alpha_MM\,|0\rangle$.
+$\langle0|\Sigma|0\rangle$ fixes $\alpha_K=\xi$. Because $\DD|0\rangle=0$, $\langle F_1|c\cdot\hat\partial|0\rangle=-\langle F_1|M|0\rangle=-\sqrt{\omega/2}\,n$, so $\langle F_1|\Sigma|0\rangle$ measures only $\alpha_M-\alpha_c$.
+\st{C} Bulk $SO(4+n)$ invariance of the divergence would give the $d$-dimensional QED residue with $M$ as the fermion mass, $\alpha_c=\xi$, $\alpha_M=3+\xi$ (Feynman: $i\sla p+c\cdot\hat\partial+4M$). That split is not tested here: no element that separates $\alpha_c$ from $\alpha_M$, such as $\langle F_1|\Sigma|F_1\rangle$, was computed.
+The testable prediction, $\alpha_M-\alpha_c=3$ for every $\xi$, reads
+\[
+K_F\equiv\frac{\langle F_1|\Sigma^F|0\rangle}{-e^2(4\pi)^{-2-n/2}\sqrt{2\omega}}=n\!\int\! ds\,dt\,\frac{E_pu}{(s+t)^2(s+\tau)^{n/2}}\Big[1+\frac{(3+(n-1)u)\tau}{2(s+\tau)}\Big]\ \longrightarrow\ -3,\qquad
+\langle F_1|\Sigma^\xi|0\rangle\to0,
+\]
+and no $n\times\frac1n$ term in $\langle B_j|\Sigma|0\rangle$ ($j\ge1$) or $\langle F_j|\Sigma|0\rangle$ ($j\ge2$), whose bulk matrix elements vanish.
+\st{D} The leading small-proper-time behaviour gives $-2\int_0^1dx[1+(1-x)]=-3$, and the subtracted remainder converges and vanishes at $n=0$; the other entries carry $\rho\sim\omega t^2/(s+t)$ or an explicit $\beta$, so they are UV finite and $O(n)$.
+\st{N:\,b3} Numbers below. \st{Ref4} The expansion is exact: $K_F=n\Gamma(-\frac n2)[B(1+\frac n2,1+\frac n2)+\frac{2+n}2B(1+\frac n2,2+\frac n2)]+nR(n)$ with $R$ a convergent integral. So $K_F(0)=-3$ exactly and $K_F'(0)=-0.0498,-1.3676,-3.5551$ at $\omega/p^2=0.3,1,5$; the reconstruction reproduces the table to $10^{-5}$. $\langle F_1|\Sigma^\xi|0\rangle$ is exactly $O(n)$.
+\begin{center}\small\begin{tabular}{rccc}\toprule
+$\omega/p^2$ & $K_F$ at $n=-0.1,-0.05,+0.05,+0.1$ & $K_F(0)$ extrapolated & $K_F^\xi$ at $n=-0.2,-0.1,-0.05$\\\midrule
+0.3 & $-3.00289,-2.99948,-3.00448,-3.01298$ & $-2.999995$ & $0.0574,0.0274,0.0134$\\
+1 & $-2.87450,-2.93449,-3.07136,-3.14894$ & $-2.999992$ & $0.0340,0.0165,0.0082$\\
+5 & $-2.67280,-2.82954,-3.18552,-3.38763$ & $-2.99997$ & $0.0126,0.0063,0.0032$\\\bottomrule\end{tabular}\end{center}
+$\langle B_1|\Sigma|0\rangle$ and $\langle F_2|\Sigma^F|0\rangle$ are linear in $n$ (e.g.\ $-0.00307,-0.00171,-0.00090$ and $0.0760,0.0437,0.0234$ at $\omega=p^2$, $n=-0.2,-0.1,-0.05$).
+At $n<0$ the full integral and the ``reference plus subtracted remainder'' form agree to $10^{-13}$.
+
+\paragraph{Consequences.} (i) The pole of the level column is a local bulk counterterm $\delta_c\bar\Psi\,c\cdot\hat D\,\Psi+\delta_M\bar\Psi M\Psi$ (plus $\delta_K$ on the $4$D kinetic term), with $\delta_M-\delta_c=3\times$ pole, independent of $\xi$ \st{N:\,b3}. The split $\delta_c=\delta_K$ is \st{C}.
+The physical statement does not depend on the split: $\omega$ relative to the transverse kinetic term renormalizes like a fermion mass, $\omega_0/\omega=Z_M/Z_c=1-\frac{3\alpha_Y}{4\pi\epsilon}$, $\epsilon=-n/2$, $\alpha_Y=e_4^2Y^2/4\pi$, gauge independent \st{N:\,b3; the overall sign is QED's in the same convention, confirmed \st{Ref4}}.
+The third referee conjectured a charge-dependent $\delta\omega$ pole; this computes it. It is the structural difference from (a1)/HKS, where $\DD$ is rescaled as a whole and $\omega$ is not renormalized.
+(ii) A pole of that size matched by the counterterm leaves a renormalized $\langle F_1|\Sigma|0\rangle=O(n)$, i.e.\ an $O(\sqrt n)$ admixture of the normalized $\hat F_1$; $\langle B_j|\Sigma|0\rangle\propto\sla p$ vanishes on shell.
+At $O(n^0)$ the renormalized zero mode therefore keeps the profile $e^{-W}$, and the term $z e^zE_1(z)$ that an \emph{unmatched} $\delta\omega$ would produce in the exchange does not arise from the legs.
+(iii) \st{C, two-loop, not computed} $\omega$ runs with $\gamma_m\propto Y^2$. This may spoil the integrand-level cancellation of the $\gf$-odd triangle for $\sum Y^3=0$, which needs common $\omega$ \st{Prev}. But $\delta\omega$ is $O(e^2)$ and the triangle $O(e^3)$, so it is a two-loop question, and it depends on which $\omega$ must be common.
+With a common \emph{bare} $\omega$ the one-loop cancellation survives in bare perturbation theory. The question then becomes whether the two-loop odd triangles with $\Sigma_{J0}$ insertions leave a piece $\propto\sum_iY_i^5\times$ pole $\times\,\partial T_{\rm odd}/\partial\omega$. That needs the integrated $\omega$ dependence of the odd triangle, which was never computed; if it is $\omega$-independent, nothing is lost.
+
+\section{Ward identity at zero momentum transfer}\label{sec:wi}
+\paragraph{(b) Bulk photon.} \st{D} The external insertion $i\gamma^\mu\otimes1$ is level-diagonal, $G(q)i\gamma^\mu G(q)=-\partial G/\partial q_\mu$ is an operator identity, and the internal vertices do not depend on $p$. Hence $\Lambda^\mu_{IJ}(p,p)=-\partial\Sigma_{IJ}/\partial p_\mu$ for all levels, all $n$ and all $\xi$, so $L_1=A$ and $Z_1=Z_2$ including finite parts \st{Prev: integrated $L_1=A$ to $10^{-14}$ in Feynman gauge, \texttt{g2}}. With Sec.~3.2: the vertex is NDR's, and there is no $(5+\xi)/6$.
+
+\paragraph{Charge mismatch with the defect.} Let the charge be $Y_R$ on even forms and $Y_L$ on odd forms (zero mode and its partner chirality), with the $4$D vertices $\gamma^\mu Y E$, the transverse vertex $Y_{LR}c_aE$ and the probe $i\gamma^\mu Y$.
+\st{D} The insertion sees $Y_L$ exactly when the internal line has flipped chirality, by $\DD$ for the $4$D polarizations and by $c_a$ for the transverse ones. At the integrand level,
+\begin{align*}
+\Lambda_Y-Y_R(-\partial\Sigma_Y)&=(Y_L-Y_R)\Big[Y_R^2F_4+Y_{LR}^2X_T\Big]+(1-\xi)\text{-part},\\
+F_4&=-2i\gamma^\mu\sum_NP_N\frac{2\omega N}{(q^2+2\omega N)^2},\quad X_T=in\,\sla q\gamma^\mu\sla q\sum_N\frac{P_N}{(q^2+2\omega(N+1))^2},\\
+(1-\xi)\text{-part}&\propto(Y_L-Y_R)Y_R^2\ i\sla k\gamma^\mu\sla k\sum_NP_N\frac{2\omega N}{(q^2+2\omega N)^2}\quad(Y_{LR}=0),
+\end{align*}
+\st{N:\,b1} all three against explicit matrices at $n=1,2,3$ ($\le3\times10^{-15}$), and the remainder vanishes for $Y_L=Y_R$ at any $Y_{LR}$.
+Integrated, in $L_1$ units, the remainder is $(Y_L-Y_R)[Y_R^2\ell_{F}+Y_{LR}^2\ell_X]-(1-\xi)(Y_L-Y_R)Y_R^2\ell_\xi$, where each $\ell$ is $n\times$ (a log-divergent integral):
+$\ell_F^{\rm ref}=n\Gamma(-\frac n2)B(1+\frac n2,2+\frac n2)\to-1$, $\ell_X^{\rm ref}\to-1$, $\ell_\xi^{\rm ref}=\frac n2\Gamma(-\frac n2)B(2+\frac n2,2+\frac n2)+O(n)\to-\frac16$ (the defect-free values).
+\st{N:\,b4} With the defect, $\ell-\ell^{\rm ref}$ is $O(n)$ on both sides of $n=0$ (e.g.\ $(\ell_F-\ell_F^{\rm ref})/n=-1.060,-1.038,-0.9996,-0.9826$ and $(\ell_\xi-\ell_\xi^{\rm ref})/n=-0.292,-0.282,-0.265,-0.257$ at $n=-0.1,-0.05,0.05,0.1$, $\omega=p^2$), for $\omega/p^2=0.3,1,5$. The reference values are $\ell^{\rm ref}_{F,X,\xi}(n\to0)=-1,-1,-\frac16$ to $10^{-7}$. Therefore
+\begin{equation}
+L_1-Y_RA\ \xrightarrow{n\to0}\ \frac{5+\xi}6\,(Y_R-Y_L)Y_R^2\ +\ (Y_R-Y_L)Y_{LR}^2\big|_{\xi=1},
+\end{equation}
+the BMHV coefficient of 2411.02543 for $Y_{LR}=0$ \st{Prev: \texttt{refF3/r3}}, unchanged by the defect. (The $\xi$-dependence of the $Y_{LR}$ term was not computed here; it is known: 2411.02543 (App.) give $(Y_R-Y_L)[\frac{5+\xi}6\mathcal Y_{LR}^2+\frac{1-\xi}3Y_R\mathcal Y_{LR}]$ for the evanescent hypercharge $\mathcal Y_{LR}$, reproduced in theory B in \texttt{trackF\_vertex.tex} Sec.~5; corrected 2026-11-23, novelty check: EKSW 2411.02543 have the evanescent hypercharge $Y_{LR}$.)
+\st{D} A mismatch is not available in the gauge-invariant theory. The transverse Dirac operator $\DD=c\cdot\hat\partial+M$ maps even to odd forms, so $\bar\Psi\DD\Psi$ is invariant under $\Psi\to e^{i\alpha Y}\Psi$ only if $Y_L=Y_R$, even for $\hat x$-independent $\alpha$.
+This already holds at $M=0$, from the transverse kinetic term alone: it is the BMHV evanescent-kinetic-term mechanism, not a property of the defect.
+Each Weyl fermion of a chiral theory comes from its own bulk field and defect, and its partner tower carries its charge. The BMHV term is absent because the regulator is vector-like field by field, not because of the defect or the photon's dimension.
+
+\paragraph{(a1) HKS photon.} $Z_1=Z_2$ (Sec.~3.1).
+
+\paragraph{(a2) Photon at the defect core.} \st{D} With $S=-i\sla q\,g$, $S\,i\gamma^\mu S+\partial S/\partial q_\mu=-i[\sla q\gamma^\mu\sla q\,g^2+\gamma^\mu g+2q^\mu\sla q\,g']\neq0$ unless $g=1/q^2$.
+In Feynman gauge the $\gamma^\mu$ part of $\Lambda+\partial\Sigma/\partial p$ is $-2ie^2(4\pi)^{-2}\gamma^\mu v$ with
+$v=\int ds\,dT\,(s+T)^{-2}E_p\big[h(T)\frac{s}{s+T}-H_2(T)\big(\frac{s^2p^2}{(s+T)^2}+\frac1{s+T}\big)\big]$, $H_2(T)=\int_0^Tdt\,h(t)h(T-t)$.
+\st{N:\,b4} The proper-time form agrees with a direct $4$D momentum integration using the closed form of $g$ ($10^{-10}$ at $n=-0.6,-0.3$). For $n\to0$ (quadratic fits through $n=-0.2,\dots,-0.025$), $nv\to-0.4998$ and $v+\frac1{2n}\to-0.4998$ at $\omega/p^2=1$ and $4$.
+So in Feynman gauge $L_1-A=-2v=\frac1n+1+O(n)$. The referee obtains this in closed form ($\omega$ cancels) and adds the gauge part \st{Ref4: \texttt{refF4/r3}}, giving
+\begin{equation}
+(L_1-A)_{\rm Feynman}=\frac1n+1,\qquad (L_1-A)_{\rm gauge}=(1-\xi)\Big(-\frac1n+\frac12\Big),\qquad L_1-A=\frac\xi n+\frac{3-\xi}2+O(n).
+\end{equation}
+The violation is nonzero for every $\xi$. Its pole is gauge dependent and absent in Landau gauge, where a finite $\frac32$ remains. In Feynman gauge it arises because $\Sigma$ carries one factor $h\sim t^{-n/2}$ and $\Lambda$ two.
+A $\xi$-dependent divergent Ward violation is itself the sign that (a2) is not a gauge theory: the bulk current is not conserved at $\hat x=0$ alone. The core-coupled brane photon needs a non-symmetric counterterm $\propto\bar\psi_0\sla A\psi_0$, divergent for $\xi\neq0$ and finite in Landau gauge.
+
+\section{The bulk-photon two-point function: one photon for both sectors}
+\st{Prev} (\texttt{trackF.tex} Sec.~6, \texttt{h1}, \texttt{h2}, \texttt{refF3}). $\Pi^{MN}(k;\kh,\kh')$ is not diagonal in $\kh$ (transverse momentum is not conserved). Its dependence on $\kh,\kh'$ is a Gaussian of width $\sqrt\omega$, so the induced term lives on the defect, on the scale $\omega^{-1/2}$.
+It is bulk-transverse, $K_M\Pi^{MN}=0$ (an operator identity), but $\Pi^{\mu\nu}$ alone is not $4$D-transverse. Between two zero modes the insertion equals [one-Weyl DR vacuum polarization] $\times$ [bulk $F_{MN}F^{MN}$ in the tree exchange] $+O(n)$, exactly.
+After one $\omega$-independent $\delta Z_3$ it is $4$D-transverse and a pure logarithm, with no photon mass. The counterterm's evanescent part $\kh^2A_\mu^2$ contributes finitely.
+\st{D} The fermion-sector results here use the same field. So theory B is one photon serving both sectors, with the bulk-local symmetric counterterms $\delta Z_3F_{MN}F^{MN}$, $\delta_2$, $\delta_m$ and nothing else at this order.
+Theory A cannot serve both: its gauge sector is regulated but its fermion sector is not (a0). The HKS completion (a1) can, with two parameters ($n$ for fermion loops, $\varepsilon$ for photon lines) and a defect-localized $F_{\mu\nu}^2$ counterterm.
+
+\section{Vertex at $\kh\neq0$ and the zero-mode exchange}
+\st{C, argument} The remaining one-loop piece of the exchange between two zero modes is the vertex with an external bulk photon $(k,\kh_e)$.
+Its pole comes from vanishing proper times, where $e^{-t\DD^2}\to1$ and the $E$'s commute: $\langle0|E(-\hat l)E(\kh_e)E(\hat l)|0\rangle=\langle0|E(\kh_e)|0\rangle=e^{-\kh_e^2/4\omega}$.
+So the residue is $\delta Z_2\times$ the tree vertex as a function of $\kh_e$, which is the counterterm insertion exactly, not only at $\kh_e=0$. The corrections are $O(t)$ and do not contribute to the pole.
+Then (pole $\times$ the $O(n)$ part of the folding) is identical in the bare amplitude and the counterterm, and cancels. Every finite piece, folded with $e^{-\kh_e^2/2\omega}/(k^2+\kh_e^2)$, is sampled at $\kh_e=0$ when $n\to0$.
+If this argument holds, then together with Sec.~3.3 (legs) and Sec.~5 (photon) the full one-loop exchange is $4$D-local at $O(n^0)$, and the $ze^zE_1(z)$ term of the third referee's B1(ii) cancels.
+\st{Ref4: \texttt{refF4/r4}} At $\kh_e=0$, $p'\neq p$, Feynman gauge: $\Lambda_{00}(p',p)-\Lambda^{\rm DR}$ vanishes identically at $n=0$ and has a convergent slope. Examples: $-1.4526$, $-0.5560$ at $\omega=p^2$ and $-3.5011$, $-2.6525$ at $\omega=5p^2$ for two off-forward kinematics; the Ward check holds at $p'=p$.
+So the finite part at $\kh_e=0$ is the DR vertex.
+\textbf{Not computed:} the $\kh_e$ dependence of the residue and of the finite part. The argument above covers only that, so ``$4$D-local at $O(n^0)$'' remains conditional on it.
+
+\section{Verdict}
+\begin{center}\small\begin{tabular}{@{}p{3.4cm}p{3.6cm}p{3.6cm}p{4.6cm}@{}}\toprule
+photon & $\Sigma_{00}$ & $\Lambda(p,p)$, Ward & counterterms needed (fermion side)\\\midrule
+(a0) $4$D, $\hat x$-indep. & unregulated ($n$ absent) & -- & regulator undefined\\
+(a1) HKS-type, $4+\varepsilon$ & DR $+\frac12\sla p$, all $\xi$ & $Z_1=Z_2$ & $\delta Z_2$, $\DD$ rescaled as a whole; no $\delta\omega$\\
+(a2) core-coupled & regulated, pole $-2/n$ (Feynman) & $L_1-A=\frac\xi n+\frac{3-\xi}2$ & non-symmetric; divergent for $\xi\neq0$, finite in Landau (gauge dependent)\\
+(b) bulk, $4+n$ & DR, all $\xi$ & $Z_1=Z_2$ (identity) & $\delta Z_2$, $\delta\omega$ ($Z_M/Z_c$); none symmetry-restoring\\
+(b) with $Y_L\neq Y_R$ by hand & -- & $\frac{5+\xi}6(Y_R-Y_L)Y_R^2$ & BMHV's (not gauge invariant)\\\bottomrule\end{tabular}\end{center}
+\textbf{Does the defect regulator need fermion-side symmetry-restoring counterterms?} With the photon in the continued directions, no. Scope: at one loop, abelian, $\gf$-even, in $\Sigma$ (including the whole level column), in the zero-transfer vertex, and in the vertex at $\kh_e=0$, $p'\neq p$ \st{Ref4}. The vertex at $\kh_e\neq0$ is argued only.
+The required counterterms are $\delta Z_2$ and $\delta\omega$, both bulk-local and symmetric. The reason is that the bulk is vector-like field by field (partner charge $=$ zero-mode charge, forced by the transverse Dirac operator). It is neither the defect nor the dimension of the photon: a mismatch put in by hand reproduces BMHV's coefficient through the defect.
+\textbf{Hamada--Kawai--Sakai} claim no symmetry-restoring counterterms. They compute only the divergent part of the fermion self-energy, in Feynman gauge, and assert the vertex counterterm $\delta Z'$ rather than compute it.
+Their regulator differs from theory B: Pauli--Villars fields on a $5$D wall regulate fermion loops, and the photon is copied along the wall. So does their counterterm structure: $\delta_M(\gamma_5\partial_s-M\varepsilon(s))$ renormalizes the transverse derivative like the mass, and there is no profile renormalization.
+Theory B instead has $\delta_M-\delta_c=3\times$ pole, i.e.\ a $\delta\omega$. Our analogue of their construction is (a1).
+So the agreement is only in the conclusion ``no symmetry-restoring counterterm'', now with finite parts at general $\xi$ for (a1) and (b). (a2) is not a counterexample to HKS: it is a non-gauge-invariant coupling they never use.
+Their claim about the $\gf$-odd part is not tested here; for this confining profile that sector stays unregulated \st{Prev}.
+\textbf{Ill-defined:} only (a0). In (b) every level sum at fixed $\kh$ converges absolutely, and the $\kh$ integral is an analytic continuation from $-2<n<0$, verified by explicit tower sums.
+
+\section{Weakest points (what a referee should attack first)}
+\begin{enumerate}[nosep]
+\item The split of the level-column pole into $\alpha_c=\xi$ and $\alpha_M=3+\xi$ is assumed (bulk $SO(4+n)$); only $\alpha_M-\alpha_c=3$ is measured. Computing $\langle F_1|\Sigma|F_1\rangle$ or $\langle B_1|\Sigma|F_1\rangle$ would settle it. ($K_F(0)=-3$ itself is now exact \st{Ref4}.)
+\item Sec.~6: the $\kh_e$ dependence of the vertex is argued, not computed ($\kh_e=0$, $p'\neq p$ is checked \st{Ref4}). So ``the one-loop exchange is $4$D-local'' is not established.
+\item ``Common $\omega$'' and the $\gf$-odd triangle at two loops: conjecture only.
+\item The mismatch remainder for $Y_{LR}\neq0$ is Feynman gauge only. The comparison with 2411.02543 uses the referee's reading of their $Y_{LR}=0$ case.
+\item (a2): the Ward violation at general $\xi$ is the referee's, not recomputed here; the $\xi$ dependence of $\Sigma_{00}$ in (a2) is open.
+\item The $\gf$-odd sector, non-abelian groups, two loops: untouched.
+\end{enumerate}
+
+\section{Scripts (\texttt{calc/trackF2/})}
+\begin{center}\small\begin{tabular}{@{}lp{12cm}@{}}\toprule
+\texttt{tf2\_common.py}, \texttt{tf2\_sparse.py} & dense (previous attempt) and sparse Fock-space operators; \texttt{LevelTransverse} is the total-level truncation used by \texttt{b1}; \texttt{tf2\_pt.py} proper-time quadrature\\
+\texttt{run\_all.sh} & runs b1--b4 (about 40 min, peak memory under 2 GB)\\
+\texttt{b1\_integrand\_bruteforce.py} & $n=1,2,3$, truncation $N_B+N_F\le L$: $\DD^2=2\omega N$ exactly, (C1), (C2), mismatch remainders incl.\ gauge part, core weights, traces $T_0$, Str (C5)\\
+\texttt{b2\_sigma00.py} & $\Sigma_{00}$ at general $\xi$ vs DR (two-sided); explicit tower sums at $n=-0.5,-1$ and at $n=1$; Laurent series\\
+\texttt{b3\_level\_mixing.py} & $\kh$-averaged column $\Sigma_{J0}$ (checked at $n=1,2$); $K_F\to-3$, gauge part $\to0$, other entries $O(n)$\\
+\texttt{b4\_mismatch\_and\_brane.py} & integrated mismatch remainder; HKS photon closed form; core-coupled photon $\Sigma$, Ward violation\\
+\texttt{a1\_selfenergy\_integrand.py} & left by the interrupted attempt; one test has a wrong expected sign (see Sec.~2); superseded by \texttt{b1}\\\bottomrule\end{tabular}\end{center}
+\end{document}

@@ -1,0 +1,21 @@
+1. anti-hedgehog (w=-1): zero modes in R (even forms) and L (odd forms)
+   n=1: #zero R=0, L=1, index=-1  expected (-1)^n=-1  OK
+   n=2: #zero R=1, L=0, index=1  expected (-1)^n=1  OK
+   n=3: #zero R=0, L=1, index=-1  expected (-1)^n=-1  OK
+   n=4: #zero R=1, L=0, index=1  expected (-1)^n=1  OK
+
+2. multiplicities g_k(n): interpolation of brute-force n=1..4 data vs Taylor coefficients of coth^n
+   k=0: g_k(n) = 1;   interpolated from brute force: 1;  g_k(0) = 1;  d g_k/dn(0) = 0  OK
+   k=1: g_k(n) = 2*n;   interpolated from brute force: 2*n;  g_k(0) = 0;  d g_k/dn(0) = 2  OK
+   k=2: g_k(n) = 2*n**2;   interpolated from brute force: 2*n**2;  g_k(0) = 0;  d g_k/dn(0) = 0  OK
+   k=3: g_k(n) = 4*n**3/3 + 2*n/3;   interpolated from brute force: 4*n**3/3 + 2*n/3;  g_k(0) = 0;  d g_k/dn(0) = 2/3  OK
+
+3. log-divergent example, Q^2 = 1, w = 1:  I(n) + 1/n for n -> 0-
+   n=-0.400:  I(n) = 2.137680,  I(n)+1/n = -0.362320
+   n=-0.200:  I(n) = 4.550572,  I(n)+1/n = -0.449428
+   n=-0.100:  I(n) = 9.493254,  I(n)+1/n = -0.506746
+   n=-0.050:  I(n) = 19.459914,  I(n)+1/n = -0.540086
+   n=-0.025:  I(n) = 39.441860,  I(n)+1/n = -0.558140
+   extrapolated finite part -0.57619;  -gamma_E = -0.57722 (pole 1/n times (w t)^(-n): finite part -gamma_E - ln(Q^2/w))  OK
+
+ALL OK

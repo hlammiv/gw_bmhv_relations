@@ -1,0 +1,1 @@
+[{"vt": {"l1": "q", "l2": "q", "K": "K2"}, "chains": [[["l1", "l2"], false]], "gl": [[["l1", "g"], ["K", "g0"]], [["l2", "g"], ["K", "g1"]]], "gh": [], "weight": "1", "spec": {"ext": "qq", "line": 2, "op": "K2"}, "colour": "cF", "deg": 1}]

@@ -1,0 +1,25 @@
+MC (d = 8, 4e5 samples) vs exact rule:
+  H11                rule +0.83414  MC +0.83375  rel.dev 0.0005 PASS
+  H12                rule +0.15386  MC +0.15339  rel.dev 0.0030 PASS
+  H11*H22            rule +0.38071  MC +0.37996  rel.dev 0.0020 PASS
+  H12^2              rule +0.06777  MC +0.06771  rel.dev 0.0010 PASS
+  Hp1^2              rule +0.08310  MC +0.08324  rel.dev 0.0017 PASS
+  Hp1*Hp2            rule -0.01170  MC -0.01168  rel.dev 0.0014 PASS
+  Hp1*Hp2*H12        rule +0.00212  MC +0.00215  rel.dev 0.0146 PASS
+  H11*Hp2^2          rule +0.02757  MC +0.02743  rel.dev 0.0050 PASS
+  H11^2*H22          rule +0.38079  MC +0.37980  rel.dev 0.0026 PASS
+  Hp1                rule +0.21000  MC +0.21031  rel.dev 0.0015 PASS
+  H12*Hp1^2*Hp2^2    rule +0.00013  MC +0.00013  rel.dev 0.0009 PASS
+O(eta) truncation (symbolic):
+  H11                PASS
+  H12                PASS
+  H11*H22            PASS
+  H12^2              PASS
+  Hp1^2              PASS
+  Hp1*Hp2            PASS
+  Hp1*Hp2*H12        PASS
+  H11*Hp2^2          PASS
+  H11^2*H22          PASS
+  Hp1                PASS
+  H12*Hp1^2*Hp2^2    PASS
+summary: PASS

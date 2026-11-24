@@ -1,0 +1,14 @@
+SE F1: {0: ep*(59*xi + 13)/18 + (5*xi + 1)/3 + xi/ep, 1: 5*ep*(xi - 1)/18 + (xi - 1)/6}
+V kin1 A: {0: ep*(35*xi + 19)/9 + (11*xi + 7)/6 + xi/ep, 1: -ep*(11*xi + 7)/9 - (xi + 2)/3}
+V kin1 B: {0: -4*ep*xi - 2*xi, 1: 0}
+  Ward kin1: A - F at eta^0, ep^0: (xi + 5)/6  (expect (5+xi)/6 = finite kinetic ct)
+  pole A - F (eta^0): 0
+V kin2 A: {0: 2*ep*(16*xi - 7)/9 + (11*xi - 5)/6 + xi/ep, 1: 2*ep*(5*xi + 4)/9 + (5*xi + 7)/12}
+V kin2 B: {0: 4*ep + 2, 1: 0}
+VP g-contraction: {0: -88*ep/9 - 14/3 - 2/ep, 1: 56*ep/27 + 10/9 + 2/(3*ep)}
+   hand formula  : {0: -14/3 - 2/ep, 1: 10/9 + 2/(3*ep)}
+VP QQ-contraction: {0: -8*ep/9 - 1/3, 1: -4*ep/27 - 2/9 - 1/(3*ep)}
+   hand formula  : {0: -1/3, 1: -2/9 - 1/(3*ep)}
+GH one loop (graph G; ratio -G): {0: 2*ep + 1 - (xi - 3)/(4*ep), 1: 0}
+RC cp {0: -ep*(11*xi + 1)/4 - 3*xi/2 - xi/ep, 1: -ep*(xi + 3)/4 - 1/2}
+RC psip {0: -3*ep*xi - 3*xi/2 - xi/ep, 1: -ep*xi - xi/2}

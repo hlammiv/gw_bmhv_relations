@@ -1,0 +1,2 @@
+commutator check |kh c E + i[DD,E]| on low block: 2.0816681711721685e-15
+checks: 3 x (2 x 25 + 4 x 16) = 342  failures: 0

@@ -1,0 +1,11 @@
+
+D. Large-w (= low-momentum, k^2 << omega) behaviour of the exact O(n) coefficients d_i'(0)
+   w=       1:  d1'(0) = +0.372478   d2'(0) = -0.175402   sum = +0.197076
+   w=      10:  d1'(0) = +1.711323   d2'(0) = -0.940018   sum = +0.771304   increments per e-fold: +0.5815, -0.3321
+   w=     100:  d1'(0) = +4.837789   d2'(0) = -3.320969   sum = +1.516820   increments per e-fold: +1.3578, -1.0340
+   w=    1000:  d1'(0) = +9.833483   d2'(0) = -7.548643   sum = +2.284840   increments per e-fold: +2.1696, -1.8361
+   w=   10000:  d1'(0) = +16.631074   d2'(0) = -13.578062   sum = +3.053012   increments per e-fold: +2.9522, -2.6185
+   w=  100000:  d1'(0) = +25.203386   d2'(0) = -21.382689   sum = +3.820697   increments per e-fold: +3.7229, -3.3895
+   (a photon-mass term at O(n) would be d1' ~ w; a polynomial in ln w is what a cutoff-like scale gives)
+
+ALL OK

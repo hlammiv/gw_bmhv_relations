@@ -1,0 +1,13 @@
+lam=4.0 th=45 EE rot rule2g6 w=1.0 dir=[-0.752   0.6052 -0.2538 -0.0608]: SE=+4.202589e-02 V=-5.515998e-02 sum=-1.3134089e-02 (maxRe 6.6e-17)  [291s]
+lam=4.0 th=45 EE rot rule2g6 w=1.0 dir=[ 0.055  -0.3353 -0.8894 -0.3058]: SE=+5.508020e-02 V=-6.415469e-02 sum=-9.0744886e-03 (maxRe 9.3e-17)  [284s]
+lam=4.0 th=45 EE rot rule2g6 w=1.0 dir=[ 0.6563  0.7192 -0.2277 -0.0084]: SE=+4.671283e-02 V=-2.559466e-02 sum=+2.1118176e-02 (maxRe 5.9e-18)  [287s]
+lam=4.0 th=45 EE rot rule2g6 w=1.0 dir=[-0.0247 -0.0629 -0.3045  0.9501]: SE=+3.953479e-02 V=-3.837479e-02 sum=+1.1600029e-03 (maxRe 2.4e-17)  [275s]
+RESULT lam=4.0 th=45 EE rot rule2g6: average=+1.7400e-05 mean|.|=1.1122e-02 ratio=1.56e-03
+lam=4.0 th=45 cc rot rule2g6 w=1.0 dir=[-0.752   0.6052 -0.2538 -0.0608]: SE=+1.897480e-02 V=-2.427328e-02 sum=-5.2984816e-03 (maxRe 4.9e-17)  [359s]
+lam=4.0 th=45 cc rot rule2g6 w=1.0 dir=[ 0.055  -0.3353 -0.8894 -0.3058]: SE=+2.390402e-02 V=-2.752344e-02 sum=-3.6194181e-03 (maxRe 3.1e-17)  [330s]
+lam=4.0 th=45 cc rot rule2g6 w=1.0 dir=[ 0.6563  0.7192 -0.2277 -0.0084]: SE=+2.133303e-02 V=-1.290077e-02 sum=+8.4322631e-03 (maxRe 1.5e-17)  [300s]
+lam=4.0 th=45 cc rot rule2g6 w=1.0 dir=[-0.0247 -0.0629 -0.3045  0.9501]: SE=+1.833374e-02 V=-1.783084e-02 sum=+5.0290476e-04 (maxRe 3.3e-17)  [345s]
+RESULT lam=4.0 th=45 cc rot rule2g6: average=+4.3171e-06 mean|.|=4.4633e-03 ratio=9.67e-04
+lam=8.0 th=45 EE rot rule2g6 w=1.0 dir=[ 0.6563  0.7192 -0.2277 -0.0084]: SE=+4.666076e-02 V=-2.733029e-02 sum=+1.9330470e-02 (maxRe 7.5e-16)  [634s]
+RESULT lam=8.0 th=45 EE rot rule2g6: average=+1.9330e-02 mean|.|=1.9330e-02 ratio=1.00e+00
+L4 DONE

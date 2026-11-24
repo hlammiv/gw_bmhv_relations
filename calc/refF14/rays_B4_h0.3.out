@@ -1,0 +1,7 @@
+rays B4 h=0.3 hT=0.22499999999999998 umin=-27.0 du=0.2, w = [0.4602, 0.7699, -0.2301, 0.0]
+RESULT B4 h=0.3 s=0.01   leg 1: perp 1.22e-05, 48pi^2 X = (-5.999449, -0.000001, -5.999370) res 3e-05; WI projection 48pi^2 (contact-k.A)/w_j = (-5.999321, -0.000035, -5.999292); |k.A + khat.U - contact|/|k.A| = 2.4e-07  [41s]
+RESULT B4 h=0.3 s=0.01   leg 2: perp 1.35e-05, 48pi^2 X = (-5.999429, -0.000023, -5.999451) res 3e-05; WI projection 48pi^2 (contact-k.A)/w_j = (-5.999388, +0.000021, -5.999403); |k.A + khat.U - contact|/|k.A| = 2.6e-07  [42s]
+RESULT B4 h=0.3 s=0.01   leg 3: perp 1.50e-05, 48pi^2 X = (-5.999524, -0.000126, -5.999528) res 3e-05; WI projection 48pi^2 (contact-k.A)/w_j = (-5.999592, -0.000039, -5.999659); |k.A + khat.U - contact|/|k.A| = 2.5e-07  [41s]
+RESULT B4 h=0.3 s=0.001  leg 1: perp 1.22e-07, 48pi^2 X = (-5.999993, -0.000000, -5.999992) res 4e-07; WI projection 48pi^2 (contact-k.A)/w_j = (-5.999991, -0.000000, -5.999990); |k.A + khat.U - contact|/|k.A| = 2.4e-07  [41s]
+RESULT B4 h=0.3 s=0.001  leg 2: perp 1.35e-07, 48pi^2 X = (-5.999992, -0.000000, -5.999992) res 4e-07; WI projection 48pi^2 (contact-k.A)/w_j = (-5.999992, -0.000000, -5.999992); |k.A + khat.U - contact|/|k.A| = 2.6e-07  [42s]
+RESULT B4 h=0.3 s=0.001  leg 3: perp 1.50e-07, 48pi^2 X = (-5.999993, -0.000001, -5.999993) res 4e-07; WI projection 48pi^2 (contact-k.A)/w_j = (-5.999994, -0.000001, -5.999994); |k.A + khat.U - contact|/|k.A| = 2.5e-07  [41s]

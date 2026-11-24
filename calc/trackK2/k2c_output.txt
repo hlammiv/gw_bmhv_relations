@@ -1,0 +1,22 @@
+J10 (2): one-loop RI-(S)MOM -> MSbar(NDR) conversion, Landau gauge, N = 3, mu = nu
+   C0 = 2/3 psi1(1/3) - (2pi/3)^2 = 2.343907
+   scalar vertex, MOM: MSbar(NDR) finite part of Tr[Lambda_S]/4 = 5.333333 a_s
+   scalar vertex, SMOM: MSbar(NDR) finite part of Tr[Lambda_S]/4 = 0.645519 a_s
+     expected: MOM 4 C_F = 5.333333 (Track K RI'-MOM finite 2xi+4 at xi = 0); SMOM C_F(4 - 3/2 C0) = 0.645519 (C_m^SMOM = 1 - C_F(4 - 3/2 C0) a_s, Sturm et al. 0901.2599 [memory])
+   vector vertex, SMOM: gamma_mu-projected finite part = -1.333333, qslash-projected = -0.000000
+     => C_q (vertex-based, Landau, one loop): qslash 1 + 0.000000 a_s (Ward identity: = propagator, 0); gamma_mu 1 + 1.333333 a_s (= C_F)
+     (Lambda ~ Z_psi^-1, RI condition Lambda^RI = 1 => C_q = 1/Lambda^MSbar;  the propagator form of sigma^(gamma_mu), 2411.19861 eq. (RI-pt-gamma), is 1 + O(a_s^2) in Landau gauge)
+   B_K MOM  proj gmu   : lambda1 = loop 6.878511 + scheme -6.000000 = 0.878511   (nq=240: 0.878511)
+        HV(tau=0): lambda1 = 6.211844 ; HV - NDR = 5.333333 (Delta r_5 VLL = 5.333333); |projected flips| = 0.0e+00
+        HV(tau=1): lambda1 = 6.878511 ; HV - NDR = 6.000000 (Delta r_5 VLL = 6.000000); |projected flips| = 0.0e+00
+        HV(tau=2): lambda1 = 7.545177 ; HV - NDR = 6.666667 (Delta r_5 VLL = 6.666667); |projected flips| = 0.0e+00
+   B_K SMOM proj gmu   : lambda1 = loop 3.545177 + scheme -6.000000 = -2.454823   (nq=240: -2.454823)
+        HV(tau=0): lambda1 = 2.878511 ; HV - NDR = 5.333333 (Delta r_5 VLL = 5.333333); |projected flips| = 0.0e+00
+        HV(tau=1): lambda1 = 3.545177 ; HV - NDR = 6.000000 (Delta r_5 VLL = 6.000000); |projected flips| = 0.0e+00
+        HV(tau=2): lambda1 = 4.211844 ; HV - NDR = 6.666667 (Delta r_5 VLL = 6.666667); |projected flips| = 0.0e+00
+   B_K SMOM proj qslash: lambda1 = loop 5.545177 + scheme -6.000000 = -0.454823   (nq=240: -0.454823)
+        HV(tau=0): lambda1 = 4.878511 ; HV - NDR = 5.333333 (Delta r_5 VLL = 5.333333); |projected flips| = 0.0e+00
+        HV(tau=1): lambda1 = 5.545177 ; HV - NDR = 6.000000 (Delta r_5 VLL = 6.000000); |projected flips| = 0.0e+00
+        HV(tau=2): lambda1 = 6.211844 ; HV - NDR = 6.666667 (Delta r_5 VLL = 6.666667); |projected flips| = 0.0e+00
+   2411.19861 Table tab:twoloop (Landau, N=3): SMOM(gmu,qslash) 8ln2-8 = -2.454823, (gmu,gmu) 8ln2-16/3 = 0.211844,
+       (qslash,qslash) 8ln2-6 = -0.454823, (qslash,gmu) 8ln2-10/3 = 2.211844, RI(')-MOM 8ln2-14/3 = 0.878511

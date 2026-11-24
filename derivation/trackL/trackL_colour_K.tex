@@ -1,0 +1,107 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref}
+\newcommand{\eps}{\epsilon}
+\newcommand{\tagD}{\textbf{[derived]}}
+\newcommand{\tagC}{\textbf{[computed]}}
+\newcommand{\tagJ}{\textbf{[conjectured]}}
+\sloppy
+\title{Track L4: the $C_2^2$, $C_2C_A$, $C_A^2$ parts of the two-loop fermion kinetic counterterm and the two-loop $\bar Rc\psi$ function in a chiral non-abelian gauge theory, general $\xi$}
+\author{}\date{}
+\begin{document}\maketitle
+
+\noindent Labels: \tagD\ argued in the text; \tagC\ produced by \texttt{calc/trackL4/} (\texttt{run\_all.sh}: \texttt{fvertex4.py}, \texttt{rcpsi.py}, \texttt{analysis4.py}; single process, $<300$\,MB; about 1.6\,h for the vertex (5735\,s), 25\,min for $\bar Rc\psi$ (1401\,s)); \tagJ\ not checked. Conventions, ``BMHV'' (BM one-loop counterterms of 2004.14398, incl.\ the finite $-\frac\xi4C_AS_{\bar Rc\psi}$ and $\frac{5+\xi}6C_2\bar S_{\bar\psi\psi}$), the conversion and the definition of $\Delta^{(2)}$ are those of \texttt{trackL\_twoloop\_conv.tex}. Counterterm forms as KS (2504.06080) and L (2610.38618):
+\[
+S_{\rm fct}^{(2)}\supset -K\,a^2\!\int\bar\psi\, i\bar\partial\!\!\!/P_R\psi\;-\;B\,a^2\!\int\big(\bar R\,s\psi+s\bar\psi\,R\big)\;+\;\kappa\,a^2C_AS_2\!\int\zeta sc .
+\]
+All numbers are exact, in units $a^2\times$colour.
+
+\section{Results in brief}
+\begin{enumerate}
+\item \textbf{Kinetic counterterm, pure-gauge colours, general $\xi$ \tagC.}
+\[
+K[C_2^2]=\frac{3\xi^2+519\xi+4558}{1440},\quad
+K[C_2C_A]=-\frac{381\xi^2+9963\xi+84136}{17280},\quad
+K[C_A^2]=\frac{73\xi^2+994\xi+8853}{7680}.
+\]
+At $\xi=1$: $\frac{127}{36}$, $-\frac{1181}{216}$, $\frac{31}{24}$, \emph{exactly} L's $\mathcal K_{\mathcal R}$ and KS's (SU(2)) values. $K[C_2^2](\xi)$ equals the $\mathcal Y_R^4$ coefficient of the abelian finite counterterm of 2312.11291 \emph{at every $\xi$}. None of the three vanishes. The guess ``zero for $C_2^2$, $C_2C_A$ because the theory is vector-like in colour'' is false: the $C_2^2$ part is the chiral-QED breaking, and $C_2C_A$, $C_A^2$ come from non-abelian graphs on a chiral fermion line.
+\item \textbf{$\bar Rc\psi$, all colour structures, general $\xi$ \tagC.} The remainder after conversion is local (no $L$, $\zeta_3$, $\pi^2$), but it does not equal the symmetric value $z_g+\frac12z_c$ fixed by the ghost sector. A non-invariant counterterm $B$ is required:
+\[
+B[C_2C_A]=\frac{\xi(33-17\xi)}{576},\quad B[C_A^2]=\frac{\xi(27-11\xi)}{384},\quad B[C_AS_2]=-\frac{\xi(3\xi+277)}{3456},\quad B[C_2^2]=B[C_2S_2]=0 .
+\]
+At $\xi=1$: $\frac1{36}$, $\frac1{24}$, $-\frac{35}{432}$, \emph{exactly} L's $\mathcal B_{\mathcal R}$ and KS's eq.\ (4.17). In the KS/L convention all of them vanish in Landau gauge. The convention-independent statement is $\Delta_{\bar Rc\psi}(0)=\Delta_{\bar cGc}(0)=\Delta_{\zeta cc}(0)=0$: at $k_c=0$ every graph contains a longitudinal gluon.
+\item \textbf{$B[C_AS_2]\neq-\kappa$ \tagC.} $B[C_AS_2]+\kappa=\frac{17\xi(\xi-1)}{1728}$: the equality $B=-\kappa$ visible in L's Feynman-gauge numbers is not an identity (it holds only at $\xi=0,1$). Equivalently $\Delta_{\bar Rc\psi}[C_AS_2]-\Delta_{\zeta cc}=\frac{17\xi(\xi-1)}{1728}$.
+\item \textbf{Answer to item (2) of the task \tagD\tagC.} With $\kappa$, $K$ and $\lambda$ alone the two-loop Slavnov--Taylor identity is \emph{not} restored in the fermion-source sector. One more non-invariant counterterm, $B\int\bar R s\psi$, is needed. It is the one L and KS found; our general-$\xi$ form is new. Its $C_2C_A$ part cannot be removed for several representations at once, or by any representation-blind choice of ghost-sector counterterms. For a single irreducible representation it can be traded into the ghost sector. Its $C_A^2$ and $C_AS_2$ parts can always be traded against non-invariant ghost-sector counterterms. The convention-independent combination is $K+B+n_{\bar cc}$ (Sec.~\ref{sec:free}).
+\end{enumerate}
+
+\section{Method}
+\paragraph{Diagrams \tagC.} New generic builder (\texttt{feyn.py}, \texttt{skel.py}) on the validated Track L2 engine (two-loop massless propagator family, exact Laurent series in $\eps$). Peskin rules throughout: fermion $i q\!\!\!/ /q^2$, vertex $ig\gamma^\mu T^a$ ($\bar\gamma^\mu P_R$ in BMHV, so the open line is 4-dim algebra), gluon $-iP/q^2$, three- and four-gluon Peskin vertices, ghost $i/q^2$, ghost vertex $-gf^{abc}p_{\rm out}^\mu$. Every constant (powers of $i$, loop factors, symmetry factors, ghost-loop signs) is computed from the rules, not fitted. Colour: explicit SU($N$) generators for $N=2,\dots,5$, full contraction, exact fit to $\{C_2^2,C_2C_A,C_A^2\}$ (4 values of $N$ for 3 unknowns, residual asserted zero).
+\begin{itemize}
+\item $\bar\psi(p)G^a_\mu(0)\psi(p)$: the external zero-momentum gluon is inserted on every fermion, gluon and ghost propagator and every three-gluon vertex ($\to$ four-gluon) of the five two-loop self-energy skeletons (rainbow, crossed, gluon loop, ghost loop, three-gluon), plus every one-loop vertex graph with one one-loop counterterm (kinetic, vertex incl.\ the external one, gluon two-point, three-gluon). 46 two-loop pieces. Fermion loops ($S_2$) are in Track L3.
+\item $\bar R(-p)c^b(0)\psi(p)$: ten 1PI two-loop graphs (the crossed one has colour factor exactly zero, so nine contribute) (fermion self-energy and vertex correction on the line; three-gluon; gluon and ghost loop on the gluon; ladder and crossed ghost--fermion exchange; two ghost gluons into a three-gluon vertex; ghost self-energy; ghost-vertex correction), one-loop graph with each of the six one-loop counterterms (kinetic, fermion vertex, gluon, ghost, ghost vertex, $\bar Rc\psi$ incl.\ the finite $-\frac\xi4C_A$), and the fermion-loop dressing of the gluon (Track L3 \texttt{dressings}, with BM's $S_2$ gluon counterterms) for $C_AS_2$.
+\end{itemize}
+
+\paragraph{Tests (none fitted) \tagC.} \texttt{analysis4.out}: 51 checks, all pass.
+\begin{enumerate}
+\item Fermion self-energy $C_2^2$, $C_2C_A$ in both schemes: identical to \texttt{calc/trackL2/twoloop.out} (two-code confirmed earlier, NDR = Chetyrkin--Retey). This tests the rules, colour and constants of the new builder.
+\item NDR vertex: \emph{abelian Ward identity at two loops} for $C_2^2$, $A_{\rm vertex}=s_{\rm SE}$ including finite parts and $B=2\,ds/dL$. Single poles of all three colour structures $=\gamma_1^{(2)}/2$ of Larin--Vermaseren (hep-ph/9302208, general $\xi$). Double poles = RG prediction.
+\item BMHV vertex poles at $\xi=1$ = KS's two-loop singular counterterm (eq.\ 4.10) for $C_2^2$, $C_2C_A$, $C_A^2$: $-\frac1{2\eps^2}-\frac{17}{12\eps}$, $-\frac2{\eps^2}+\frac{10}{9\eps}$, $-\frac{17}{8\eps^2}+\frac{67}{48\eps}$.
+\item NDR $\bar Rc\psi$: $Z_{\bar Rc\psi}=\tilde Z_1$. One-loop pole $\frac\xi2C_A$. Two loops: $C_A^2$ single pole $\frac{\xi(\xi+5)}{16}$ = Chetyrkin (hep-ph/0405193) $(\gamma_1^{ccg})_1/2$, double pole = RG. $C_2C_A$ and $C_AS_2$ have no pole (both are identically $-\frac{\xi^2}2$ and $0$ resp.). This tests the relative sign of ghost vertices against the fermion and three-gluon vertices.
+\item BMHV $\bar Rc\psi$ poles at $\xi=1$ = KS eq.\ (4.6): $C_A^2$ $-\frac5{8\eps^2}$ (no single pole), $C_2C_A$ $-\frac1{6\eps}$, $C_AS_2$ $\frac1{18\eps}$.
+\item Locality of every remainder: no $L$, $\zeta_3$, $\pi^2$, and the $p^\mu p\!\!\!/$ part of the vertex remainder vanishes, at all $\xi$. The $C_2C_A$ vertex check uses the composition $z_\psi^{(1)}F_{\rm N}^{(1)}[C_A]$; the $C_2^2$ one also $-\frac12(z_\psi^{(1)})^2$.
+\item One loop: BMHV$-$NDR of the vertex is $z_\psi$ with no $C_A$ part; $\bar Rc\psi$ difference $\frac\xi4C_A$ cancelled by BM's finite counterterm.
+\end{enumerate}
+
+\section{Fermion kinetic counterterm}
+\paragraph{Remainders \tagC.} Finite, $\gamma^\mu$ coefficient of the vertex and $p\!\!\!/$ of the self-energy:
+\begin{center}\begin{tabular}{lll}\toprule
+ & $\Delta_{\bar\psi G\psi}$ & $\Delta_{\bar\psi\psi}$\\\midrule
+$C_2^2$ & $-\frac{127\xi^2+626\xi+14767}{2880}$ & $-\frac{121\xi^2-412\xi+5651}{2880}$\\
+$C_2C_A$ & $\frac{30073+4545\xi-42\xi^2}{3456}$ & $\frac{66229+12762\xi-591\xi^2}{17280}$\\
+$C_A^2$ & $-\frac{73\xi^2+994\xi+8853}{7680}$ & $0$\\\bottomrule
+\end{tabular}\end{center}
+The BMHV$-$NDR \emph{poles} of the vertex are $\frac{\xi(\xi-9)}{12\eps}$ ($C_2^2$), $-\frac{51\xi^2+147\xi+706}{288\eps}$ ($C_2C_A$), $0$ ($C_A^2$): the non-symmetric singular counterterms, MS-bar subtracted as in KS.
+
+\paragraph{$K$ \tagD\tagC.} No two-loop gluon or ghost graph carries $C_2^2$, $C_2C_A$ or $C_A^2$ with a fermion line, and pure Yang--Mills graphs are identical in both schemes; the one-loop $z_g,z_G$ are $\propto S_2$. Hence $z_g+\frac12z_G=0$ in these colours and $K=\Delta_{\bar\psi\psi}-\Delta_{\bar\psi G\psi}$, giving the values of item~1. In Landau gauge $K=\frac{2279}{720}$, $-\frac{10517}{2160}$, $\frac{2951}{2560}$.
+
+\paragraph{Tests vs fits.} $K$ is the difference of two computed remainders, with no free parameter. Its three $\xi=1$ values (L, KS) and the full $\xi$ dependence of $K[C_2^2]$ (2312.11291) are \emph{tests}. KS/L and 2312.11291 obtain these numbers from $\hat\Delta$ insertions; we obtain them from BMHV$-$NDR Green functions. The general-$\xi$ $C_2C_A$ and $C_A^2$ forms are new. They are two-code at symbolic $\xi$: the referee's independent engine and builder (\texttt{calc/refL4}) reproduce every remainder and all three $K$.
+
+\section{The $\bar Rc\psi$ function}
+\paragraph{Remainders \tagC.} At $k_c=0$, finite, ratio to the tree: $\Delta_{\bar Rc\psi}[C_2C_A]=\frac{\xi(33-17\xi)}{576}$, $[C_A^2]=\frac{\xi(27-11\xi)}{384}$, $[C_AS_2]=-\frac{\xi(63\xi+17)}{1728}$ (composition $(2z_g+z_\xi\xi\partial_\xi)F^{(1)}_{\rm N}=0$ since $F^{(1)}_{\rm N}\propto\xi$).
+
+\paragraph{Slavnov--Taylor identity \tagD.} $\bar Rc\psi$ scales as $z_g+\frac12z_c$. Fermion rescaling leaves $\bar Rs\psi$ unchanged ($\bar R$ scales inversely to $\psi$), and $b(\int\bar R\psi)$ has no $\bar Rs\psi$ component. No symmetric counterterm moves $\bar Rc\psi$ relative to $\bar cGc$, $\tilde\rho Gc$, $\zeta cc$. With the KS/L choice (no counterterm on $\bar cGc$, $\kappa$ on $\zeta cc$), $z_g+\frac12z_c=\Delta_{\bar cGc}$: $0$ for $C_2C_A$, $C_A^2$ (pure YM), $\frac{\xi(81-41\xi)}{1152}$ for $C_AS_2$ (Track L3). Then $B=\Delta_{\bar Rc\psi}-\Delta_{\bar cGc}$, item~2. $\kappa$ does not touch $\bar R$, $K$ does not touch $\bar R$, and $\lambda\bar F^2$ leaves $z_g+\frac12z_c$ fixed. So item~2 is a genuine extra requirement.
+
+\paragraph{What is convention and what is not \tagD.}\label{sec:free} Write $n_X$ for the non-invariant finite coefficient on monomial $X$ (KS/L form: $n_{\rm kin}=-K$, $n_{\bar Rc\psi}=-B$, $n_{\bar\psi G\psi}=0$, $n_\zeta=\kappa$). With $s\equiv z_g+\frac12z_c$, the conversion requires $\Delta_{\bar\psi\psi}+n_{\rm kin}=z_\psi$, $\Delta_{\bar\psi G\psi}=z_\psi+z_g+\frac12z_G$, $\Delta_{\bar Rc\psi}+n_{\bar Rc\psi}=s$, $\Delta_{\zeta cc}+n_\zeta=s$, $\Delta_{\bar cGc}+n_\rho=s$, $\Delta_{\bar cc}+n_{\bar cc}=\frac12(z_c-z_G)$. Eliminating the $z$'s gives (referee, \texttt{calc/refL4/invariants.py}; I rederived it):
+\[
+K=\Delta_{\bar\psi\psi}-\Delta_{\bar\psi G\psi}+\Delta_{\bar cGc}-\Delta_{\bar cc}+n_\rho-n_{\bar cc},\qquad B=\Delta_{\bar Rc\psi}-\Delta_{\bar cGc}-n_\rho ,
+\]
+\[
+K+B+n_{\bar cc}=\Delta_{\bar\psi\psi}-\Delta_{\bar\psi G\psi}+\Delta_{\bar Rc\psi}-\Delta_{\bar cc}\quad\text{(convention independent)}.
+\]
+There are two freedom directions.
+\begin{itemize}
+\item \emph{$\sigma$ direction:} $n_\rho=\sigma$, $n_\zeta\to\kappa+\sigma$ (a common shift of $s$). It sends $K\to K+\sigma$ and $B\to B-\sigma$.
+\item \emph{$n_{\bar cc}$ direction ($\tilde\rho$-form):} $n_\rho=n_{\bar cc}=-\kappa$, $n_\zeta=0$. It leaves $K$ unchanged and moves $B$. For $C_AS_2$ it gives $B[C_AS_2]=\frac{17\xi(\xi-1)}{1728}$.
+\end{itemize}
+The earlier draft's ``$K-B$ invariant'' was wrong: $K-B$ shifts by $2n_\rho$. Invariants in the KS/L form ($n_{\bar cc}=0$):
+\[
+K+B\,[C_A^2]=\frac{-147\xi^2+1534\xi+8853}{7680},\qquad K+B\,[C_2C_A]=-\frac{891\xi^2+8973\xi+84136}{17280}.
+\]
+At $\xi=1$ these are $\frac43$ and $-\frac{1175}{216}$, i.e.\ $\frac{31}{24}+\frac1{24}$ and $-\frac{1181}{216}+\frac1{36}$ of L.
+
+Ghost-sector coefficients are representation-blind: one number per theory. With several representations, $B_{\mathcal R}-B_{\mathcal R'}=C_A\big(C_2(\mathcal R)-C_2(\mathcal R')\big)\frac{\xi(33-17\xi)}{576}$ is therefore convention independent. The $C_2(\mathcal R)$-dependent part of $B$ cannot be removed for all representations at once. For the single irreducible representation of these notes, $C_2$ is a number, and $\sigma=C_2C_A\frac{\xi(33-17\xi)}{576}$ removes $B[C_2C_A]$ at the price of $K\to K+\sigma$. So ``$B[C_2C_A]$ is required'' holds only for several representations, or for conventions polynomial in closed-loop group invariants. $B[C_A^2]$ and $B[C_AS_2]$ can always be moved into the ghost sector. Since $B$ itself is convention dependent, so is ``$B=0$ in Landau gauge''. What is invariant is that $\Delta_{\bar Rc\psi}$, $\Delta_{\bar cGc}$, $\Delta_{\zeta cc}$ vanish at $\xi=0$.
+
+\paragraph{Tests vs fits.} $B$ is fixed by two computed remainders, with nothing fitted. Its $\xi=1$ values in three colour structures equal L and KS (independent method), as do the three BMHV pole structures. General $\xi$ is new. It is two-code at symbolic $\xi$ (\texttt{calc/refL4}) and was confirmed by the referee in a second kinematics, $\bar R(-p)c(p)\psi(0)$. There single graphs differ strongly and are not $\propto\xi$, yet the BMHV$-$NDR poles and finite remainders are identical. This is a genuine locality test of $B$.
+
+\section{Referee changes}
+The referee (\texttt{referee\_report\_colour\_K.md}, independent engine and builder \texttt{calc/refL4}) confirmed every number at symbolic $\xi$ and $B$ in a second kinematics. Changes: ``$K-B$ invariant'' replaced by the correct invariant $K+B+n_{\bar cc}$, with the sign of the $\sigma$ shift fixed and the $n_{\bar cc}$ direction added; the representation argument restricted; ``Landau gauge'' qualified; status updated; YM-convention remark sharpened; ``$\xi=1$ coincidence'' reworded; zero-colour crossed graph noted; run times fixed. No disagreement.
+
+\section{What a referee should attack}
+\begin{enumerate}
+\item The diagram sets. In particular the claim that inserting the zero-momentum gluon into every line/vertex of the 1PI self-energy skeletons, with the parent symmetry factor, plus one-loop graphs with one counterterm, is the complete two-loop vertex. Also the ten-graph $\bar Rc\psi$ list and the omission of graphs with the external $c$ or $\psi$ at the $\bar R$ vertex (1PR). The NDR Ward identity, LV and Chetyrkin poles and KS's BMHV poles are strong but not complete checks of finite parts.
+\item The use of d-dimensional pure-YM one-loop counterterms in both schemes (BM's printed $S_{GG}$, $S_{GGG}$, ghost terms, unbarred). The referee reran BMHV with barred $S_{GG}$, $S_{GGG}$ (\texttt{calc/refL4/analysis\_vertex\_ymbar.out}). The $C_2C_A$ and $C_A^2$ remainders then become \emph{non-local}: $K[C_2C_A]$ gains $\frac{(13-3\xi)L}{18}$ and $\Delta_{\bar\psi G\psi}[C_A^2]$ gains $\frac{L(\xi^2-\xi+10)}{12}$. The KS pole checks also fail. So the 4-dim choice is not admissible without an extra evanescent YM counterterm; it is not just a different finite part.
+\item The cohomology statement that nothing symmetric moves $\bar Rc\psi$ against the ghost functions, and the representation argument making $B[C_2C_A]$ unavoidable.
+\item The convention analysis of Sec.~\ref{sec:free} (two freedom directions; representation argument). Numbers are now two-code at symbolic $\xi$ and $B$ is checked in two kinematics, so the remaining weak points are conceptual.
+\item The first full run had a colour-projection bug for the singlet self-energy (vertex entries unaffected); it was caught by the self-energy comparison with Track L2, fixed in \texttt{fvertex4.py}, and the run was repeated.
+\end{enumerate}
+\end{document}

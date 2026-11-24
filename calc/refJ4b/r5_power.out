@@ -1,0 +1,8 @@
+p^6 hard V   : (15643*xi - 4023)/378000 + (33*xi + 7)/(900*eps)   [66s]
+p^6 hard Sa  : -(15*xi - 1)/1260   [69s]
+p^6 hard Sb  : -(15*xi - 1)/1260   [113s]
+ct c_s p^4: delta-residue 0 ; finite 0
+ct c_f p^4: delta-residue 0 ; finite -(xi + 5)/9
+ct c_s p^6: delta-residue 0 ; finite -xi/(30*eps)
+ct c_f p^6: delta-residue 0 ; finite -(xi + 5)/180
+p^6 group (V+Sa+Sb hard + ct): (649*xi - 1989)/54000 + (3*xi + 7)/(900*eps)

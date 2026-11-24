@@ -1,0 +1,16 @@
+(1) literal-B: g(m;q) = [(2T-U)_proj - (2T-U)_unproj](sym), q = (0.7, -0.4) ;  (Pi'-Pi)/e^2 = -(g(0+)-g(inf))
+   reference: 1/(6 pi) = 0.05305164769729845
+(2) chiral bubble trace: tr over mu of integrand gbar^mu P+ S(k+q) gbar^mu P+ S(k): 0  (=> a=0 exactly, any m)
+    vector bubble integrand trace (should be prop. to m^2): 4*m**2/((k1**2 + k2**2 + m**2)*(k1**2 + 2*k1*q1 + k2**2 + 2*k2*q2 + m**2 + q1**2 + q2**2))
+(3) lemma, non-smooth g(t)=(2+sqrt t)/(1+sqrt t): g(0)-g(inf)=1
+    n=1e-02: 0.990421
+    n=1e-03: 0.999025
+    n=1e-04: 0.999902
+    log-growing g(t)=log(1+t) (UV-divergent subintegral): closed form -Gamma(-n/2)*pref-> pole: [198.05978618956124, 1998.0475563813618]
+(4) exceptional momentum q=0: g(m)=int d^2k/(2pi)^2 m^2/(k^2+m^2)^2 = 1/(4pi) for ALL m -> g(0+)=g(inf), DR value 0, vs -1/(4pi) at q!=0
+    m= 0.001 0.07957747154594903 0.07957747154594767
+    m= 1.0 0.07957747154594769 0.07957747154594767
+    m= 1000.0 0.07957747154594767 0.07957747154594767
+(5) matrix model: covariant propagators obeying GW with FIELD-INDEPENDENT R (ultralocal R = 2 c i m ghat, or R = 0)
+    c=0.0: GW residual 0.0e+00; covariance residual |D'[A^U]-U D'[A] U^dag| 3.4e-15; [R,U]=0.0e+00
+    c=0.8: GW residual 2.0e-15; covariance residual |D'[A^U]-U D'[A] U^dag| 3.0e-15; [R,U]=0.0e+00

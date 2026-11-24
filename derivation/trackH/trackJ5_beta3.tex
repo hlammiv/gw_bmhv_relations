@@ -1,0 +1,146 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref,slashed}
+\newcommand{\eps}{\epsilon}
+\newcommand{\tagP}{\textbf{[P]}}
+\newcommand{\tagS}{\textbf{[S]}}
+\newcommand{\tagC}{\textbf{[C]}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\sloppy
+\title{J5: the three-loop $\beta_e$ of BMHV with minimal finite counterterms\\ prediction from two-loop data, and a reduced three-loop test}
+\author{}\date{}
+\begin{document}\maketitle
+
+\noindent Tags: \tagP\ derived by hand here; \tagS\ computed by a script in \texttt{calc/trackJ5/} (outputs \texttt{*.out}); \tagC\ argument or estimate, not checked by a computation.
+Scripts: \texttt{rg\_predict.py} (sympy, no integrals), \texttt{test1.py}, \texttt{twoloop.py}, \texttt{threeloop.py} (FORM 4.3.1 + Forcer, one thread, small buffers, $<2$\,GB; FORM scratch in \texttt{calc/trackJ5/fw/}, git-ignored). The bar-moment table is the referee's \texttt{calc/refM3b/barmom.py} (imported, not modified); everything else is new.
+Conventions: $a=e^2/16\pi^2$, $\mu\,da/d\mu=-2a^2(b_0+b_1a+b_2a^2+\dots)$, $d=4-2\eps$, $L=\ln(Q^2/\mu^2)$ with $Q^2=-k^2$, $T_n=\Tr\,\mathcal Y_R^n$; ``BMHV'' = Papers I/II (2109.11042, 2312.11291) counterterms with $\overline{\rm MS}$ poles; ``NDR'' = anticommuting $\gamma_5$ (for chiral QED, half of Dirac QED). The photon transverse form factor $T$ is the coefficient of $-\frac14\bar F^2$ in $\Gamma_{AA}$.
+
+\section{Results in brief}
+\begin{enumerate}
+\item \textbf{The abelian prediction of J5 is zero \tagP\tagS.} In chiral QED the minimal-counterterm BMHV $\beta_e$ does \emph{not} acquire a $\xi$-dependent term at three loops. Exactly:
+\[
+b_2^{\rm B}-b_2^{\rm N}=b_0\big(z_A^{(2)}(\xi)-\xi\,\partial_\xi z_A^{(2)}(\xi)\big)=b_0\,z_A^{(2)}(0),
+\]
+because $z_A^{(2)}$ is linear in $\xi$ and $a\xi$ does not run (Ward identity, $Z_\xi=Z_A$ in both schemes). With Papers I/II counterterms, $z_A^{(2)}=\frac{199-61\xi}{216}T_4$ (E5), so
+\[
+b_2^{\rm B}-b_2^{\rm N}=-\tfrac{199}{324}\,T_2T_4,\qquad b_2^{\rm B}=T_6+\tfrac{197}{324}\,T_2T_4\quad\text{at every }\xi .
+\]
+Only the $T_2T_4$ structure changes. That $T_6$ is NDR's is predicted here \tagC\ and was computed by the referee at symbolic $\xi$ in both schemes (\texttt{calc/refJ5/six.out}: $L^1=1$, $b_2^{\rm B}[T_6]=b_2^{\rm N}[T_6]=1$; single code, Sec.~4). With $\lambda(\xi)$ (E13), $b_2$ is the same only in the normalisation $\lambda(0)=0$ used in trackL3. E13 fixes $\lambda$ up to a constant $\lambda_0$, and $\lambda_0$ shifts $b_2^{\rm B}$ by $b_0\lambda_0$. The value is convention dependent: $-\frac{199}{324}$ for Papers I/II, $-\frac{245}{648}$ in the longitudinal convention. trackL3's formula is complete and keeps both terms. The error is in Track H caveat (iv), in the J5 index line and in E6's caveat (``three-loop $\beta_e$ agreement not implied''). They keep $-2\gamma_A^{(1)}\xi\partial_\xi c_2$ ($=-\frac{61}{324}\xi T_2T_4$) but drop the $\xi$-dependence of $-2b_0c_2(\xi)$, and the two cancel. For the abelian theory they are wrong. trackL3's non-abelian $\xi(\xi+3)$ term carries an explicit $C_A$ and is consistent with this.
+\item \textbf{Non-abelian: the $\xi(\xi+3)$ term stands, and is proportional to $C_A$ \tagP\tagS.} For $c_2(\xi)=A+B\xi$ ($z_g^{(2)}$, trackL3),
+$b_2^{\rm B}-b_2^{\rm N}=2b_1c_1+2b_0c_1^2-2b_0A-2(b_0+\gamma_G^{(1)})\,\xi B$, and $b_0+\gamma_G^{(1)}=\frac{C_A}2(\xi+3)$, which is the one-loop running of $a\xi$. That gives trackL3's $\xi(\xi+3)\big[\frac{431}{3456}C_A^2S_2-\frac{167}{864}C_2C_AS_2\big]$ (longitudinal) or $\xi(\xi+3)\big[\frac{1619}{17280}C_A^2S_2-\frac{61}{432}C_2C_AS_2\big]$ (KS). Only the $C_A^2S_2$ and $C_2C_AS_2$ structures carry it. It vanishes for $C_A\to0$, and it is absent with $\lambda(\xi)$.
+\item \textbf{Abelian $\xi$-dependence starts at four loops \tagP\tagS.} $b_3^{\rm B}-b_3^{\rm N}=2b_0d_0+\xi(b_0d_1-b_1B)$, where $z_A^{(2)}=A+B\xi$ and $z_A^{(3)}=d_0+d_1\xi+d_2\xi^2$. In the $(T_4)^2$ structure, which $b_0d_1\propto T_2$ cannot reach, the $\xi$-term is fixed by two-loop data: $-b_1B\,\xi=-\frac{61}{108}\xi\,T_4^2$ (Papers I/II). The referee computed $z_A^{(3)}$ in both structures (single code, \texttt{calc/refJ5/const3.out}, \texttt{six.out}; minimal Paper-II-type three-loop finite counterterms):
+$z_A^{(3)}[T_2T_4]=-\frac{83087\xi^2-61969\xi+192617}{4374000}$ and
+$z_A^{(3)}[T_6]=\xi^2\big(\frac{192323}{1360800}-\frac{337\zeta_3}{3150}\big)-\xi\big(\frac{55123}{680400}+\frac{377\zeta_3}{1575}\big)-\frac{7765333}{1360800}-\frac{1541\zeta_3}{3150}$, both quadratic in $\xi$. This fixes the complete four-loop abelian $\xi$-term,
+$\xi(b_0d_1-b_1B)=-\frac{61}{108}\xi T_4^2-\frac{61969}{6561000}\xi T_2^2T_4+\big(\frac{55123}{1020600}+\frac{754\zeta_3}{4725}\big)\xi T_2T_6$ (referee, single code).
+\item \textbf{Direct test, $T_2T_4$ part of the three-loop photon \tagS.} This test was run, not estimated. It covers the three-loop transverse photon in the $T_2T_4$ structure, which is the only structure where the two-loop shift enters $b_2$ and where the caveat-(iv) term would sit. The renormalized BMHV log terms equal NDR's at every $\xi$: $L^1$: $\frac{22}3-\frac{16}3\zeta_3$, $L^2$: $-\frac23$, $L^3$: $0$ (units $a^3T_2T_4$). The BMHV RG equation then gives $b_2^{\rm B}[T_2T_4]=\frac{197}{324}$ exactly, as predicted. The same NDR run gives $b_2^{\rm N}[T_2T_4]=\frac{11}9$, the literature value, from scratch. The BMHV local three-loop poles at $\xi=1$ agree with the counterterms of 2312.11291. Cost: about 12\,min single core, $<200$\,MB. The referee (\texttt{calc/refJ5/}, independent code) reproduced every class exactly, together with the longitudinal pole and the finite counterterm of 2312.11291 (Sec.~4).
+\end{enumerate}
+
+\section{RG bookkeeping (\texttt{rg\_predict.py})}
+\paragraph{Set-up \tagP.} At fixed $\xi$ the renormalized BMHV functional equals NDR's after a finite local change of variables (E1, E5, trackL3):
+$\Gamma_{\rm B}[\phi;a,\xi]=\Gamma_{\rm N}[\phi';a_{\rm N},\xi_{\rm N}]$, $a_{\rm N}=ae^{2z_g}$, $\xi_{\rm N}=\xi e^{z_\xi}$.
+The BMHV RG functions are the ones under which the renormalized BMHV Green functions obey the RG equation. These are the functions 2208.09006 builds algebraically, not the pole-only ones (Sec.~\ref{sec:pole}). They are fixed by
+\[
+\beta_{\rm N}(a_{\rm N})=\partial_aa_{\rm N}\,\beta_{\rm B}+\partial_\xi a_{\rm N}\,\beta^{\rm B}_\xi,\qquad
+\beta^{\rm N}_\xi(a_{\rm N},\xi_{\rm N})=\partial_a\xi_{\rm N}\,\beta_{\rm B}+\partial_\xi\xi_{\rm N}\,\beta^{\rm B}_\xi .
+\]
+The script solves both relations order by order, assuming nothing about $\beta_\xi^{\rm B}$. With $\beta^{\rm N}_\xi=-2\gamma_{\rm N}\xi$ and $z_g=c_1a+c_2(\xi)a^2$:
+\[
+b_2^{\rm B}-b_2^{\rm N}=2b_1c_1+2b_0c_1^2-2b_0c_2(\xi)-2\gamma^{(1)}_G\,\xi\,\partial_\xi c_2 \qquad\tagS
+\]
+This is the formula of trackL3, now re-derived without assuming the form of $\beta_\xi^{\rm B}$; $z_\xi$ does not enter. $b_0$ and $b_1$ are unchanged.
+
+\paragraph{Abelian case \tagP.} Gauge invariance of the conversion gives $e_{\rm N}A_{\rm N}=e_{\rm B}A_{\rm B}$, and the longitudinal two-point function is tree level in both schemes, so $\xi_{\rm N}=\xi e^{z_A}$, $a_{\rm N}=ae^{-z_A}$ and $a_{\rm N}\xi_{\rm N}=a\xi$. Since $e_0^2\xi_0=\mu^{2\eps}e^2\xi$, $a\xi$ is RG invariant in both schemes: $\beta_\xi/\xi=-\beta_a/a$, i.e.\ $\gamma^{(1)}_A=-b_0$ (checked by the script: $\beta_\xi^{\rm B}/\xi=-\beta_{\rm B}/a$ to four loops). With $c_1=0$ (Paper I's one-loop photon counterterm leaves $T^{(1)}$ unchanged; \texttt{test1.py}: $T^{(1)}_{\rm B}=T^{(1)}_{\rm N}=T_2(-\frac23L+\frac{10}9)$) and $c_2=-\frac12z_A^{(2)}$,
+\[
+b_2^{\rm B}-b_2^{\rm N}=b_0\big(z_A^{(2)}-\xi z_A^{(2)\prime}\big).
+\]
+The two-loop photon remainder is linear in $\xi$, since at two loops $\xi$ enters only through one internal photon propagator or one $(5+\xi)/6$ insertion. So the right-hand side is $b_0z_A^{(2)}(0)$. Equivalently, $a_{\rm N}=a(1-Aa^2-B\,(a\xi)\,a)$: the $\xi$-dependent part of the conversion is a one-loop-order rescaling by the RG-invariant constant $B\,a\xi$. Such a rescaling changes $b_2$ only by terms $\propto(a\xi)$, i.e.\ at four loops. Numbers (\tagS, Papers I/II, $b_0=-\frac23T_2$, $b_1=-2T_4$, $b_2^{\rm N}=T_6+\frac{11}9T_2T_4$ \tagP\ from Dirac QED $\beta_2=2N+\frac{44}9N^2$, Gorishny--Kataev--Larin--Surguladze):
+\begin{center}\begin{tabular}{lll}\toprule
+photon convention & $z_A^{(2)}/T_4$ & $b_2^{\rm B}-b_2^{\rm N}$\\\midrule
+Papers I/II (KS-type, E5) & $\frac{199-61\xi}{216}$ & $-\frac{199}{324}T_2T_4$\\
+longitudinal & $\frac{245-167\xi}{432}$ & $-\frac{245}{648}T_2T_4$\\
+with $\lambda(\xi)$, $\lambda(0)=0$ & $\frac{199}{216}$ & $-\frac{199}{324}T_2T_4$ (else $+b_0\lambda_0$)\\\bottomrule
+\end{tabular}\end{center}
+The $\xi$-independent constant is ordinary three-loop scheme dependence of a single coupling. It is not a BMHV defect.
+
+\paragraph{One-coupling form and the Landau-gauge check \tagP\ (referee, \texttt{calc/refJ5/rg.out}).} Let $\kappa=a\xi$, which is RG invariant (Ward identity). Then $a_{\rm N}=a(1-B\kappa\,a-A\,a^2)$. At fixed $\kappa$ this is an ordinary one-coupling redefinition: a constant ``one-loop'' coefficient $-B\kappa$ and a constant two-loop coefficient $-A$. The one-coupling algebra gives $b_1^{\rm B}=b_1$ and
+\[
+b_2^{\rm B}-b_2^{\rm N}=A\,b_0-B\,b_1\,\kappa+B^2b_0\,\kappa^2 .
+\]
+So the three-loop term is $Ab_0$, and $\xi$ first enters at four loops ($-Bb_1\xi$) and at five ($B^2b_0\xi^2$). This agrees with the two-coupling solution. Cross-check: $\xi=0$ is a fixed point of the flow (Landau gauge does not run). There $z_A=A$ is a constant, and the textbook single-coupling formula gives $b_0A$. Two incorrect procedures are: treating $z_A(\xi)$ as a constant at fixed $\xi\neq0$, which gives $b_0z_A(\xi)$ (the naive extraction of Sec.~4); and keeping only the $\beta_\xi\partial_\xi$ term, which is caveat (iv). In the non-abelian case the corresponding term vanishes at the fixed points $\xi=0$ and $\xi=-3$ of the one-loop flow.
+
+\paragraph{What a direct computation must show \tagP\tagS.} Because $T_{\rm B}=e^{z_A}\,T_{\rm N}(ae^{-z_A},L)$ and NDR's $T_{\rm N}$ does not depend on $\xi$, at three loops
+\[
+T_{\rm B}^{(3)}(L)-T_{\rm N}^{(3)}(L)=z_A^{(3)}(\xi)\quad(\text{no }L).
+\]
+The $a^2$ cross terms cancel identically. So the three-loop log terms of the renormalized BMHV transverse photon equal NDR's at every $\xi$ and in every charge structure; NDR's are $L^1$: $b_2^{\rm N}-b_0t_{20}$, $L^2$: $-\frac12b_0b_1$, $L^3$: $0$, where $t_{20}$ is the two-loop constant. Equivalently, the BMHV RG equation with $\beta^{\rm B}_\xi=2b_0a\xi+\dots$ gives $L^1=b_2^{\rm B}-b_0t_{20}^{\rm B}+b_0\xi\partial_\xi t^{\rm B}_{20}$. The script checks that $T_{\rm B}$ solves it. If $b_2^{\rm B}$ had a $\xi$-dependent part, the $L^1$ coefficient would depend on $\xi$. The $\beta_\xi\partial_\xi$ term must be kept: the naive extraction $L^1+b_0t_{20}^{\rm B}$ is $\xi$-dependent, $b_2^{\rm N}+b_0z_A^{(2)}(\xi)$. That is probably where the caveat-(iv) expectation came from.
+
+\paragraph{Non-abelian \tagP.} With $\gamma^{(1)}_G=(-\frac{13}6+\frac\xi2)C_A+\frac23S_2$ (so that $\beta_\xi/\xi=-2\gamma_G$, $Z_\xi=Z_G$) and $b_0=\frac{11}3C_A-\frac23S_2$, the coefficient of $\xi B$ is $-2(b_0+\gamma^{(1)}_G)=-C_A(\xi+3)$. It is the one-loop running of $a\xi$, $\mu\,d\ln(a\xi)/d\mu=-aC_A(\xi+3)$. The $S_2$ parts cancel, so the abelian-like slope $\partial_\xi z_g[C_2S_2]$ only shows up multiplied by $C_A$. The prediction is therefore $-C_A\xi(\xi+3)\,\partial_\xi z_g^{(2)}$, in the structures $C_A^2S_2$ and $C_2C_AS_2$ (trackL3 numbers above, reproduced). If $z_g^{(2)}$ had a $\xi^2$ term $C_q\xi^2$, the general formula adds $-2C_q\xi^2(b_0+2\gamma_G^{(1)})$. No such term is present (the $\xi^2$ terms cancel in $z_g$, trackL3).
+
+\paragraph{Pole-only $\beta$ is not the object \tagP.}\label{sec:pole} Reading $\beta$ off the invariant $\bar F^2$ pole of Papers I/II gives $\beta^{(2)}_e/e=-2z^{(2)}_{\rm inv}=\frac43\frac{2+\xi}3T_4$. This is $\xi$-dependent and wrong already at two loops (the correct value is $2T_4$, E6, 2208.09006). So a ``three-loop BMHV $\beta$'' extracted from 2312.11291's $\mathcal A^{3,\rm inv}_{AA}$ alone would not test anything here. The test has to use renormalized Green functions or the full algebraic RGE of 2208.09006.
+
+\section{Pipeline and calibration}
+\paragraph{Rules \tagP.} Minkowski: vertex $ie\mathcal Y\bar\gamma^\mu P_R$, fermion $i\slashed q/q^2$, photon $-iP/k^2$ with $P=g-(1-\xi)kk/k^2$, loop $-1$. For an $L$-loop graph with one fermion loop, $\Pi^{\mu\nu}=-a^L(\text{charges})F$, where $F$ is the Forcer-normalized Euclidean integral of $\frac12\Tr_4[\dots]$. The Euclidean form is obtained by replacing every dot product: the projected quantity is dimensionless, so the signs cancel and the phases combine to $-1$. $T=1-\Pi_T$, with $\Pi_T=(\bar g\cdot\Pi-Q\cdot\Pi\cdot Q)/3$ in BMHV (external indices barred) and $/(d-1)$ in NDR. $P_R\slashed q\bar\gamma P_R=\bar{\slashed q}\bar\gamma P_R$, so the BMHV strings are four-dimensional. The $\gamma_5$-odd part cannot survive in a two-point function with at most three independent vectors. Insertions: kinetic $c_k\bar\psi i\bar\partial\!\!\!/P_R\psi$ gives $-c_k\bar q^2/q^2$; vertex counterterm $c_v\times$tree gives $c_v$.
+
+\paragraph{One-loop bubble \tagP.} For a right-handed loop with $\bar\gamma$ vertices,
+\[
+\Pi^{\alpha\beta}_{\rm bub}=-aT_2\,\frac{G_r}{d-1}\Big[(2-d)\bar k^\alpha\bar k^\beta+\bar g^{\alpha\beta}\big(\tfrac d2\bar k^2+\hat k^2\big)\Big],\qquad G_r=G(1,1)(-k^2)^{-\eps},
+\]
+and $S^1_{\rm sct}+S^1_{\rm fct}$ add $aT_2[\frac2{3\eps}(\bar k^2\bar g-\bar k\bar k)+\frac1{3\eps}\hat k^2\bar g+\frac13\bar k^2\bar g]$. Their sum is finite and four-dimensionally transverse. This is the same as \texttt{refM3b/trY5trY2.py}, derived independently here. NDR: $-aT_2G_r\frac{d-2}{d-1}(k^2g-kk)+\frac{2aT_2}{3\eps}(k^2g-kk)$. The dressed internal photon is $(PXP)/k^4$ and $G_r=\mathrm{ex}/\eps$ in Forcer.
+
+\paragraph{Calibration \tagS.} (i) \texttt{test1.py}: one-loop $F_T$ equals $G(1,1)\frac{d/2}{d-1}$ (BMHV) and $G(1,1)\frac{d-2}{d-1}$ (NDR) to $10^{-17}$; the renormalized $T^{(1)}$ is the same in both schemes. (ii) \texttt{twoloop.py}, general $\xi$, $T_4$ part: BMHV transverse pole $\frac{2(2+\xi)}{9\eps}$ (the $\bar F^2$ term of $S^2_{\rm sct}$), NDR pole $\frac1\eps$ ($b_1=-2T_4$), NDR finite $\frac{55}6-8\zeta_3$ and $-2L$ (half of the QED $\frac{55}3-16\zeta_3-4L$, E4), and
+\[
+T^{(2)}_{\rm B}-T^{(2)}_{\rm N}=\frac{199-61\xi}{216}T_4\quad\text{exactly (E5)},
+\]
+with identical $L$ terms. In NDR the one-loop counterterm insertions cancel identically (Ward identity), and the genuine graphs are $\xi$-independent after summing over orderings.
+
+\section{Three-loop $T_2T_4$ test (\texttt{threeloop.py})}
+\paragraph{Excluded graphs \tagP\ (list checked by the referee).} The following three-loop graphs or counterterm graphs with charges $T_2T_4$ or adjacent charges do not contribute:
+(a) two fermion loops joined by two photons, with one external photon on each, $\propto(\Tr\mathcal Y^3)^2=0$;
+(b) a loop with five photon attachments plus a tadpole loop, $\propto\Tr\mathcal Y=0$;
+(c) the one-loop $A^4$ counterterm ($T_4$) with its two remaining legs closed by a photon dressed with the bubble ($T_2$), or with them attached to a fermion bubble. The external momentum enters and leaves at the same vertex, so the integral is scaleless;
+(d) the one-loop $A^3$ counterterm, $\propto\Tr\mathcal Y^3=0$;
+(e) one-loop graphs with two one-loop fermion counterterms, and two-loop graphs with one one-loop fermion counterterm, which carry $T_6$, not $T_2T_4$.
+\paragraph{Classes \tagP.} In units $a^3T_2T_4$:
+$X_3$, the three two-loop orderings with the internal photon dressed by the BMHV bubble, scaling $(Q^2)^{-3\eps}$;
+$X_2$, the same orderings with $S^1_{\rm sct}+S^1_{\rm fct}$ on the internal photon, $(Q^2)^{-2\eps}$;
+$X_1$, the one-loop graph with the two-loop $\mathcal Y^2T_2$ fermion counterterms of $S^2_{\rm sct}+S^2_{\rm fct}$ (kinetic $c'_k$ on both segments, vertex $c'_v$ at both vertices), $(Q^2)^{-\eps}$.
+In NDR, $X_1=0$ identically (Ward identity: $c_k=c_v$ and $\bar q^2/q^2\to1$).
+
+\paragraph{Results \tagS\ (\texttt{threeloop.out}).}
+\begin{center}\small\begin{tabular}{lll}\toprule
+ & BMHV & NDR\\\midrule
+$L/\eps^2$, $L/\eps$, $L^2/\eps$ & 0 & 0\\
+local $1/\eps^2$ & $-\frac{(\xi+9)(3\xi-23)}{1620}$ & $\frac29$\\
+local $1/\eps$ & $\frac{6317\xi^2-2014\xi-14653}{291600}$ & $-\frac{11}{27}$\\
+$L^1$ & $\frac{22}3-\frac{16}3\zeta_3$ & $\frac{22}3-\frac{16}3\zeta_3$\\
+$L^2$ & $-\frac23$ & $-\frac23$\\
+$L^3$ & 0 & 0\\\bottomrule
+\end{tabular}\end{center}
+\begin{itemize}
+\item \emph{Locality.} All non-local poles cancel among $X_1,X_2,X_3$ at every $\xi$ in both schemes. This tests the relative signs and normalisations of the three classes and of the two-loop fermion counterterms.
+\item \emph{Logs.} The BMHV log terms are $\xi$-independent and equal NDR's, as predicted. The local BMHV poles do depend on $\xi$, which shows that the test is not trivial: $\xi$ enters each class up to $\xi^2$ and cancels only in the logs.
+\item \emph{NDR literature check.} $L^1+b_0t^{\rm N}_{20}=\frac{11}9$ with $t^{\rm N}_{20}=\frac{55}6-8\zeta_3$ (\texttt{twoloop.out}), and $L^2=-\frac12b_0b_1$. This is the $\frac{44}9N^2$ of QED $\beta_2$, obtained independently.
+\item \emph{BMHV $b_2$.} With $t^{\rm B}_{20}=t^{\rm N}_{20}+\frac{199-61\xi}{216}$, the BMHV RG equation gives $b_2^{\rm B}[T_2T_4]=L^1+b_0t^{\rm B}_{20}-b_0\xi\partial_\xi t^{\rm B}_{20}=\frac{197}{324}$ at every $\xi$, the value of Sec.~2. Dropping the $\beta_\xi\partial_\xi$ term gives $\frac{197+61\xi}{324}$. The apparent $\xi$-dependence of caveat (iv) is that bookkeeping error.
+\item \emph{2312.11291 at $\xi=1$.} The local poles require $T_{\rm ct}=-\frac{10}{81\eps^2}+\frac{23}{648\eps}$. 2312.11291's $T_2T_4$ parts give $\mathcal B^{3,\rm inv}_{AA}=-\frac{10}{81}$ and $\mathcal A^{3,\rm inv}_{AA}+\bar{\mathcal A}^{3,\rm break}_{AA}=-\frac{61}{1620}+\frac{79}{1080}=\frac{23}{648}$: exact agreement. The non-evanescent breaking $\frac12\bar A\bar\partial^2\bar A$ pole enters $T$ like $\frac{5\xi+17}{48}$ at two loops. This is an independent check of a published three-loop number, in one charge structure.
+\end{itemize}
+\paragraph{Scope.} Computed: the full $T_2T_4$ part (all graphs and counterterms) at symbolic $\xi$. Not computed here: the $T_6$ part, which is predicted to equal NDR and is insensitive to the two-loop shift, and the three-loop finite counterterm, which has no logs. Both were done by the referee (Sec.~4 end). The non-local-pole cancellation and the log equality are both conditional on the Papers I/II counterterms as transcribed (cross-checked against \texttt{refM3b}, and transcribed independently by the referee).
+
+\paragraph{Second computation and what is shared \tagS\ (referee, \texttt{calc/refJ5/}, \texttt{derivation/trackH/referee\_report\_J5\_beta3.md}).} The referee built an independent engine that imports nothing from \texttt{calc/trackJ5} or \texttt{calc/refM3b}. In it the bubble is an explicit inner Weyl loop (genuine three-loop topologies, so the bubble formula above is tested, not reused); the BMHV algebra uses a hat formulation with its own moment table; $1-\xi$ is kept symbolic; and the signs come from Euclidean rules it derived itself. It reproduces $X_3$, $X_2$, $X_1$, the poles and the logs of the table above identically in both schemes, and the two-loop calibration. Shared with this note: FORM 4.3.1, Forcer, and the counterterm values of Papers I/II (both transcriptions agree). The comparison with 2312.11291 is extended there. The longitudinal part $Q\cdot\Pi\cdot Q$ of the same graphs has local poles and no logs. At $\xi=1$ it gives exactly $-\bar{\mathcal A}^{3,\rm break}_{AA}[T_2T_4]$ ($\frac{79}{1080}$) and $-\mathcal F^{3,\rm break}_{AA}[T_2T_4]$ ($-\frac{1639}{21600}$). So the split of the transverse pole into invariant and breaking parts, and the three-loop finite photon counterterm, are reproduced in this structure. New general-$\xi$ coefficients (referee, single code): $\bar{\mathcal A}^{3,\rm break}[T_2T_4]=\frac{2\xi^2+5\xi+704}{9720}$, $\mathcal F^{3,\rm break}[T_2T_4]=\frac{3994\xi^2-2075\xi-46172}{583200}$, $\mathcal A^{3,\rm inv}[T_2T_4]=-\frac{6377\xi^2-1864\xi+6467}{291600}$, $\mathcal B^{3,\rm inv}[T_2T_4]=\frac{(\xi+9)(3\xi-23)}{1620}$.
+$T_6$ (referee, single code, \texttt{six.out}): non-local poles cancel; $L^1=1$, $L^2=L^3=0$ at every $\xi$ in both schemes, so $b_2^{\rm B}[T_6]=b_2^{\rm N}[T_6]=1$. BMHV local poles are $-\frac{\xi(\xi+3)}{54\eps^2}+\frac{70\xi^2+352\xi+2103}{1620\eps}$. At $\xi=1$ these, the longitudinal pole and the finite part equal 2312.11291's $\mathcal B^{3,\rm inv}$, $\mathcal A^{3,\rm inv}+\bar{\mathcal A}^{3,\rm break}$, $\bar{\mathcal A}^{3,\rm break}$ and $\mathcal F^{3,\rm break}$ in $T_6$. Sensitivity of the log test: a change $\delta$ of the two-loop finite fermion counterterm shifts $L^1$ by $+\frac43\delta$ ($T_2T_4$) or $-\frac43\delta$ ($T_6$), so the $\xi$-independence of $L^1$ tests the $\xi$-dependence of Paper II's finite counterterms. The two-loop calibration reproduces E5 exactly.
+
+\section{Cost of the remaining direct checks \tagC}
+\begin{itemize}
+\item \emph{Abelian $T_6$ structure} (one loop, two internal photons). The prediction is $\xi$-independent and equals NDR, $b_2[T_6]=1$. The two-loop shift does not enter it, so this structure does not test the cancellation of item 1. Cost: 15 genuine orderings $\times$ 4 photon parts (FF, FG, GF, GG) $\times$ 2 projections. Moments to degree 5 suffice: the longest trace has 6 propagator and 4 gauge momenta. (A first version of this note miscounted it as degree 6.) Counterterm classes: the three two-loop orderings with one-loop kinetic insertions (4 segments) and vertex insertions (4 vertices); one loop with two insertions; one loop with the two-loop $\mathcal Y^4$ counterterms. Scaling from the $T_2T_4$ run and from \texttt{trackM3}'s $\Tr\mathcal Y^7$ (90 orderings, about 1\,h), I estimated 1--3\,h. This was too high: the referee's run took about 15\,min single core at $\le0.35$\,GB (FORM WorkSpace 40M). Done by the referee (see Sec.~4); not by this note's code.
+\item \emph{Non-abelian $\xi(\xi+3)$ term} (structures $C_A^2S_2$, $C_2C_AS_2$). A direct test needs the three-loop gluon (or ghost) self-energy at general $\xi$ in BMHV with every two-loop counterterm inserted. Several inputs are not in the repo: the two-loop BMHV $GGG$ and $GGGG$ finite counterterms at general $\xi$; the pure-YM colours of the fermion--gluon vertex beyond zero gluon momentum (J9); the $\bar Rc\psi$ counterterm at $\hat p\neq0$. Even the reduced test analogous to Sec.~4 (only the diagrams with one fermion loop and the $C_A$ from gluon self-interactions or ghosts) involves hundreds of three-loop graphs with three- and four-gluon vertices. Not feasible within 2\,GB and a few hours, and not well defined until the missing two-loop counterterms exist. Cheapest form once they exist: the $\xi$-derivative of the $L^1$ coefficient of the renormalized three-loop gluon $T$, in the $C_2C_AS_2$ structure, compared with NDR's (which is itself $\xi$-dependent and known from the literature).
+\item \emph{The $\partial_\xi$ route (iii) and the Landau--Feynman difference (iv)} are special cases of Sec.~4, since the computation there is polynomial in $\xi$. In the abelian theory they test a null prediction: the $\xi$-derivative of the three-loop $L^1$ coefficient vanishes.
+\end{itemize}
+
+\section{Proposed index changes}
+\begin{itemize}
+\item \textbf{J5} $\to$ CLOSED for the abelian theory. Proposed text: ``Three-loop $\beta_e$, abelian: no $\xi$-dependent term. $b_2^{\rm B}-b_2^{\rm N}=b_0(z_A^{(2)}-\xi z_A^{(2)\prime})=b_0z_A^{(2)}(0)=-\frac{199}{324}T_2T_4$ (Papers I/II), the same with $\lambda(\xi)$, because $a\xi$ does not run and $z_A^{(2)}$ is linear. Direct check: the full $T_2T_4$ three-loop transverse photon at general $\xi$, both schemes, FORM/Forcer: logs equal, $b_2^{\rm B}[T_2T_4]=\frac{197}{324}$, NDR $\frac{11}9$ = literature, $\xi=1$ poles = 2312.11291. Abelian $\xi$-dependence first at four loops: $\xi(b_0d_1-b_1B)$, $-\frac{61}{108}\xi T_4^2$ fixed by two-loop data. Remaining: non-abelian $\xi(\xi+3)C_A[\dots]$ untested (needs two-loop $GGG$/$GGGG$ BMHV counterterms at general $\xi$); $T_6$ part computed by the referee (logs = NDR at general $\xi$, $\xi=1$ poles = 2312.11291; single code).'' Status: ESTABLISHED for $T_2T_4$ (two codes) and the RG algebra (two derivations); $T_6$, $z_A^{(3)}$ and the four-loop $\xi$-term SINGLE-CODE (referee). N: derivation/trackH/trackJ5\_beta3.tex. C: calc/trackJ5/, calc/refJ5/. R: referee\_report\_J5\_beta3.md.
+\item \textbf{Track H caveat (iv)} (trackH.tex Sec.~6 and E6 caveat ``three-loop $\beta_e$ agreement not implied (J5)''): replace by ``the three-loop $\beta_e$ differs from NDR only by the $\xi$-independent constant $-\frac{199}{324}T_2T_4$ (ordinary three-loop scheme dependence); no $\xi$-dependent term (J5)''. Add to H-section: ``H?: Track H caveat (iv) `$\xi$-dependent three-loop $\beta_e$ $\propto\beta_\xi\partial_\xi$ of the shift': WRONG for the abelian theory; the $-2b_0c_2(\xi)$ term cancels it (J5).''
+\item \textbf{E13}: add ``the $\xi(\xi+3)$ term is $\propto C_A$ (coefficient $-2(b_0+\gamma^{(1)}_G)=-C_A(\xi+3)$, the running of $a\xi$); absent in the abelian theory at three loops.''
+\item \textbf{New entry (E15 or F-section)}: ``Three-loop $T_2T_4$ photon in BMHV at general $\xi$: local poles $-\frac{(\xi+9)(3\xi-23)}{1620\eps^2}+\frac{6317\xi^2-2014\xi-14653}{291600\eps}$ ($\xi=1$: = 2312.11291), logs = NDR.'' Status: poles and logs ESTABLISHED (two codes); the $\bar{\mathcal A}$/$\mathcal F$/$\mathcal A^{\rm inv}$ split, $z_A^{(3)}$ and the $T_6$ entry SINGLE-CODE (referee).
+\end{itemize}
+
+\end{document}

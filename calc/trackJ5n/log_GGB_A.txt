@@ -1,0 +1,25 @@
+   FORM GGB_A_d0t0PT 19.9s
+   FORM GGB_A_d1t0PT 23.2s
+   FORM GGB_A_d2t0PT 22.9s
+   FORM GGB_A_d3t0PT 9.8s
+   FORM GGB_A_d4t0PT 19.5s
+   FORM GGB_A_d5t0PT 14.8s
+   FORM GGB_A_d6t0PT 14.5s
+   FORM GGB_A_d7t0PT 8.7s
+   FORM GGB_A_d8t0PT 2.0s
+   FORM GGB_A_d9t0PT 2.3s
+   FORM GGB_A_d10t0PT 2.2s
+   FORM GGB_A_d11t0PT 1.3s
+[3] {3x2} w=1/2  g:eg>3#0[p] g:eg2>3#1[-p] g:3#0>3#1[k1] g:3#0>3#1[-k1+p] dress={3: ('b', 'b')} ct3s=[]
+[3] {3x2} w=1/2  g:eg>3#0[p] g:eg2>3#1[-p] g:3#0>3#1[k1] g:3#0>3#1[-k1+p] dress={3: ('b', 's')} ct3s=[]
+[3] {3x2} w=1/2  g:eg>3#0[p] g:eg2>3#1[-p] g:3#0>3#1[k1] g:3#0>3#1[-k1+p] dress={3: ('s', 'b')} ct3s=[]
+[3] {3x2} w=1/2  g:eg>3#0[p] g:eg2>3#1[-p] g:3#0>3#1[k1] g:3#0>3#1[-k1+p] dress={3: ('s', 's')} ct3s=[]
+[3] {3x2} w=1/2  g:eg>3#0[p] g:eg2>3#1[-p] g:3#0>3#1[k1] g:3#0>3#1[-k1+p] dress={2: ('b',), 3: ('b',)} ct3s=[]
+[3] {3x2} w=1/2  g:eg>3#0[p] g:eg2>3#1[-p] g:3#0>3#1[k1] g:3#0>3#1[-k1+p] dress={2: ('b',), 3: ('s',)} ct3s=[]
+[3] {3x2} w=1/2  g:eg>3#0[p] g:eg2>3#1[-p] g:3#0>3#1[k1] g:3#0>3#1[-k1+p] dress={2: ('s',), 3: ('b',)} ct3s=[]
+[3] {3x2} w=1/2  g:eg>3#0[p] g:eg2>3#1[-p] g:3#0>3#1[k1] g:3#0>3#1[-k1+p] dress={2: ('s',), 3: ('s',)} ct3s=[]
+[3] {3x2} w=1/2  g:eg>3#0[p] g:eg2>3#1[-p] g:3#0>3#1[k1] g:3#0>3#1[-k1+p] dress={2: ('b', 'b')} ct3s=[]
+[3] {3x2} w=1/2  g:eg>3#0[p] g:eg2>3#1[-p] g:3#0>3#1[k1] g:3#0>3#1[-k1+p] dress={2: ('b', 's')} ct3s=[]
+[3] {3x2} w=1/2  g:eg>3#0[p] g:eg2>3#1[-p] g:3#0>3#1[k1] g:3#0>3#1[-k1+p] dress={2: ('s', 'b')} ct3s=[]
+[3] {3x2} w=1/2  g:eg>3#0[p] g:eg2>3#1[-p] g:3#0>3#1[k1] g:3#0>3#1[-k1+p] dress={2: ('s', 's')} ct3s=[]
+configs 12, total 143s

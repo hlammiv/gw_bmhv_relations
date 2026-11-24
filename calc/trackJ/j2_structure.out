@@ -1,0 +1,61 @@
+===== d=2: number of nonzero kernel components by (n,chi):
+{(1, 'R'): 2, (1, 'L'): 2, (2, 'RL'): 4, (2, 'LR'): 4}
+===== d=4: number of nonzero kernel components by (n,chi):
+{(1, 'R'): 4, (1, 'L'): 4, (2, 'RR'): 16, (2, 'RL'): 16, (2, 'LR'): 16, (2, 'LL'): 16, (3, 'RRR'): 64, (3, 'RRL'): 64, (3, 'RLR'): 64, (3, 'RLL'): 64, (3, 'LRR'): 64, (3, 'LRL'): 64, (3, 'LLR'): 64, (3, 'LLL'): 64, (4, 'RRRL'): 64, (4, 'RRLL'): 16, (4, 'RLRL'): 64, (4, 'RLLL'): 64, (4, 'LRRR'): 64, (4, 'LRLR'): 64, (4, 'LLRR'): 16, (4, 'LLLR'): 64}
+n=1 chi=R: max residual 8.88e-16  (|K|max 4.622)
+    p^2 p_mu                     +0.000000 +0.333333i
+n=1 chi=L: max residual 2.22e-16  (|K|max 5.607)
+    p^2 p_mu                     -0.000000 -0.333333i
+n=2 chi=RR: max residual 7.44e-15  (|K|max 2.592)
+    d p1^2                       +0.000000 +0.333333i
+    d p2^2                       +0.000000 -0.333333i
+    p1m p1n                      +0.000000 -0.666667i
+    p2m p2n                      +0.000000 +0.666667i
+    eps(m,n,p1,p2)               +0.000000 -0.666667i
+n=2 chi=RL: max residual 3.55e-15  (|K|max 5.983)
+    d p1^2                       +0.000000 -0.666667i
+    d p1.p2                      +0.000000 -1.000000i
+    d p2^2                       +0.000000 -0.666667i
+    p1m p2n                      +0.000000 -0.333333i
+    p2m p1n                      +0.000000 +0.333333i
+    eps(m,n,p1,p2)               +0.000000 -0.333333i
+n=2 chi=LR: max residual 4.88e-15  (|K|max 4.535)
+    d p1^2                       +0.000000 +0.666667i
+    d p1.p2                      +0.000000 +1.000000i
+    d p2^2                       +0.000000 +0.666667i
+    p1m p2n                      +0.000000 +0.333333i
+    p2m p1n                      +0.000000 -0.333333i
+    eps(m,n,p1,p2)               +0.000000 -0.333333i
+n=2 chi=LL: max residual 2.44e-15  (|K|max 3.315)
+    d p1^2                       +0.000000 -0.333333i
+    d p2^2                       +0.000000 +0.333333i
+    p1m p1n                      +0.000000 +0.666667i
+    p2m p2n                      +0.000000 -0.666667i
+    eps(m,n,p1,p2)               +0.000000 -0.666667i
+n=3 chi=RRR: max residual 2.00e-15  (|K|max 1.119)
+    d_mn p1_r                    +0.000000 +0.333333i
+    d_mr p1_n                    +0.000000 -0.333333i
+    d_nr p1_m                    +0.000000 +0.333333i
+    eps(m,n,r,p1)                +0.000000 -0.333333i
+    d_mn p2_r                    +0.000000 +0.333333i
+    d_mr p2_n                    +0.000000 -0.333333i
+    d_nr p2_m                    +0.000000 +0.333333i
+    eps(m,n,r,p2)                +0.000000 -0.333333i
+    d_mn p3_r                    +0.000000 +0.333333i
+    d_mr p3_n                    +0.000000 -0.333333i
+    d_nr p3_m                    +0.000000 +0.333333i
+    eps(m,n,r,p3)                +0.000000 -0.333333i
+n=4 RRRR : identically zero
+n=4 chi=RRRL: max residual 1.67e-16  (|K|max 0.333)
+    d_mn d_rs                    +0.000000 -0.333333i
+    d_mr d_ns                    +0.000000 +0.333333i
+    d_ms d_nr                    +0.000000 -0.333333i
+    eps                          +0.000000 +0.333333i
+n=4 chi=RLRL: max residual 1.67e-16  (|K|max 0.333)
+    d_mn d_rs                    +0.000000 -0.333333i
+    d_mr d_ns                    +0.000000 +0.333333i
+    d_ms d_nr                    +0.000000 -0.333333i
+    eps                          +0.000000 +0.333333i
+n=4 chi=RRLL: max residual 1.11e-16  (|K|max 0.667)
+    d_ms d_nr                    +0.000000 +0.666667i
+n=4 LLLL : identically zero

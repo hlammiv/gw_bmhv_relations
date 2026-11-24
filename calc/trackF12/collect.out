@@ -1,0 +1,101 @@
+Khat = 0 box, four bulk legs: max_j dev_j
+  Y4 ref (w, q) = (0.5, 1.5): o8: 2.8e-04;  |dk.A| = 1.874, |khat.U| = 1.612, |A-A4D|/|A4D| = 0.628
+PASS Y4 ref (0.5, 1.5): Delta_j = Delta_j(4D)
+  Y4 ref (w, q) = (1.0, 1.0): o8: 1.4e-04, o10: 2.8e-05;  |dk.A| = 0.910, |khat.U| = 0.792, |A-A4D|/|A4D| = 0.306
+PASS Y4 ref (1.0, 1.0): Delta_j = Delta_j(4D)
+  Y4 ref (w, q) = (2.0, 1.0): o8: 2.4e-04, o10: 5.7e-05;  |dk.A| = 0.597, |khat.U| = 0.520, |A-A4D|/|A4D| = 0.204
+PASS Y4 ref (2.0, 1.0): Delta_j = Delta_j(4D)
+  Z4 ref (w, q) = (0.5, 1.0): o8: 3.4e-06;  |dk.A| = 1.359, |khat.U| = 0.817, |A-A4D|/|A4D| = 0.488
+PASS Z4 ref (0.5, 1.0): Delta_j = Delta_j(4D)
+  Z4 ref (w, q) = (1.0, 0.4): o8: 1.3e-06;  |dk.A| = 0.184, |khat.U| = 0.114, |A-A4D|/|A4D| = 0.068
+PASS Z4 ref (1.0, 0.4): Delta_j = Delta_j(4D)
+  Z4 ref (w, q) = (1.0, 1.0): o8: 1.1e-05;  |dk.A| = 0.981, |khat.U| = 0.611, |A-A4D|/|A4D| = 0.363
+PASS Z4 ref (1.0, 1.0): Delta_j = Delta_j(4D)
+  Z4 ref (w, q) = (1.0, 2.0): o8: 6.3e-05, o10: 1.2e-05;  |dk.A| = 2.431, |khat.U| = 1.542, |A-A4D|/|A4D| = 0.913
+PASS Z4 ref (1.0, 2.0): Delta_j = Delta_j(4D)
+  Z4 ref (w, q) = (2.0, 1.0): o8: 3.2e-05;  |dk.A| = 0.623, |khat.U| = 0.407, |A-A4D|/|A4D| = 0.236
+PASS Z4 ref (2.0, 1.0): Delta_j = Delta_j(4D)
+  Z4 wrk (w, q) = (0.5, 1.0): o6: 5.8e-05, o8: 4.9e-06, o10: 5.0e-07;  |dk.A| = 1.359, |khat.U| = 0.817, |A-A4D|/|A4D| = 0.488
+PASS Z4 wrk (0.5, 1.0): Delta_j = Delta_j(4D)
+  Z4 wrk (w, q) = (1.0, 0.4): o6: 1.8e-05, o8: 1.9e-06, o10: 2.1e-07;  |dk.A| = 0.184, |khat.U| = 0.114, |A-A4D|/|A4D| = 0.068
+PASS Z4 wrk (1.0, 0.4): Delta_j = Delta_j(4D)
+  Z4 wrk (w, q) = (1.0, 1.0): o6: 1.2e-04, o8: 1.4e-05, o10: 1.9e-06;  |dk.A| = 0.981, |khat.U| = 0.611, |A-A4D|/|A4D| = 0.363
+PASS Z4 wrk (1.0, 1.0): Delta_j = Delta_j(4D)
+  Z4 wrk (w, q) = (1.0, 2.0): o6: 3.9e-04, o8: 7.0e-05, o10: 1.4e-05, o12: 2.9e-06;  |dk.A| = 2.431, |khat.U| = 1.542, |A-A4D|/|A4D| = 0.913
+PASS Z4 wrk (1.0, 2.0): Delta_j = Delta_j(4D)
+  Z4 wrk (w, q) = (2.0, 1.0): o6: 1.9e-04, o8: 3.5e-05, o10: 6.7e-06;  |dk.A| = 0.623, |khat.U| = 0.407, |A-A4D|/|A4D| = 0.236
+PASS Z4 wrk (2.0, 1.0): Delta_j = Delta_j(4D)
+PASS Z4 (0.5, 1.0): pieces |dk.A|, |khat.U|, |A-A4D| equal in both codes  ref (1.359, 0.817, 0.488), worker (1.359, 0.817, 0.488)
+PASS Z4 (1.0, 0.4): pieces |dk.A|, |khat.U|, |A-A4D| equal in both codes  ref (0.184, 0.114, 0.068), worker (0.184, 0.114, 0.068)
+PASS Z4 (1.0, 1.0): pieces |dk.A|, |khat.U|, |A-A4D| equal in both codes  ref (0.981, 0.611, 0.363), worker (0.981, 0.611, 0.363)
+PASS Z4 (1.0, 2.0): pieces |dk.A|, |khat.U|, |A-A4D| equal in both codes  ref (2.431, 1.542, 0.913), worker (2.431, 1.542, 0.913)
+PASS Z4 (2.0, 1.0): pieces |dk.A|, |khat.U|, |A-A4D| equal in both codes  ref (0.623, 0.407, 0.236), worker (0.623, 0.407, 0.236)
+
+transversely polarized spectator: |Delta|/|Delta4D|
+  Z1 ref leg 3 contracted, pol [0, None, None, None]: o8: 4.9e-06, o10: 5.6e-07  (|k.A| 0.363, |khat.U| 0.000, |contact| 0.363)  [53s]
+PASS ('Z1', 'ref', 'leg 3 contracted, pol [0, None, None, None]'): defect vanishes
+  Z1 ref leg 4 contracted, pol [0, None, None, None]: o8: 2.9e-06, o10: 3.0e-07  (|k.A| 0.470, |khat.U| 0.000, |contact| 0.470)  [64s]
+PASS ('Z1', 'ref', 'leg 4 contracted, pol [0, None, None, None]'): defect vanishes
+  Z2 ref leg 2 contracted, pol [0, None, None, None]: o8: 8.4e-06, o10: 1.1e-06  (|k.A| 0.519, |khat.U| 0.000, |contact| 0.519)  [54s]
+PASS ('Z2', 'ref', 'leg 2 contracted, pol [0, None, None, None]'): defect vanishes
+  Z3 ref leg 2 contracted, pol [1, None, None, None]: o8: 8.1e-06  (|k.A| 0.298, |khat.U| 0.142, |contact| 0.379)  [245s]
+PASS ('Z3', 'ref', 'leg 2 contracted, pol [1, None, None, None]'): defect vanishes
+  Z3 ref leg 3 contracted, pol [0, None, None, None]: o8: 8.8e-06  (|k.A| 0.317, |khat.U| 0.000, |contact| 0.317)  [126s]
+PASS ('Z3', 'ref', 'leg 3 contracted, pol [0, None, None, None]'): defect vanishes
+  Z4 ref leg 1 contracted, pol [None, 2, None, None]: o8: 1.5e-06  (|k.A| 0.099, |khat.U| 0.036, |contact| 0.071)  [802s]
+PASS ('Z4', 'ref', 'leg 1 contracted, pol [None, 2, None, None]'): defect vanishes
+  Z4 ref leg 3 contracted, pol [0, None, None, None]: o8: 4.1e-06  (|k.A| 0.193, |khat.U| 0.012, |contact| 0.188)  [950s]
+PASS ('Z4', 'ref', 'leg 3 contracted, pol [0, None, None, None]'): defect vanishes
+  Z4 wrk s1 (leg 1 (bulk) contracted, leg 2 transverse dir 2): o6: 1.7e-05, o8: 1.9e-06, o10: 2.4e-07  (|k.A| 0.099, |khat.U| 0.036, |contact| 0.071)  [932s]
+PASS ('Z4', 'wrk', 's1 (leg 1 (bulk) contracted, leg 2 transverse dir 2)'): defect vanishes
+  Z4 wrk s3 (leg 3 (bulk) contracted, leg 1 transverse dir 0): o6: 3.1e-05, o8: 4.3e-06, o10: 6.4e-07  (|k.A| 0.193, |khat.U| 0.012, |contact| 0.188)  [941s]
+PASS ('Z4', 'wrk', 's3 (leg 3 (bulk) contracted, leg 1 transverse dir 0)'): defect vanishes
+
+box rays (referee code): 48 pi^2 X_j at the smallest s
+  B1 leg 1: perp 9.1e-08, X = (-5.99999, -0.00000, -5.99999)
+PASS B1 leg 1: X = (-6, 0, -6), longitudinal  1.0e-05
+  B1 leg 2: perp 1.1e-07, X = (-5.99999, +0.00000, -5.99999)
+PASS B1 leg 2: X = (-6, 0, -6), longitudinal  1.0e-05
+  B1 leg 3: perp 1.3e-07, X = (-5.99999, -0.00000, -5.99999)
+PASS B1 leg 3: X = (-6, 0, -6), longitudinal  1.0e-05
+  B1 leg 4: perp 1.3e-07, X = (-5.99999, +0.00000, -5.99999)
+PASS B1 leg 4: X = (-6, 0, -6), longitudinal  1.0e-05
+PASS B1 leg 1: WI projection = (-6, 0, -6)  2.0e-05
+PASS B1 leg 2: WI projection = (-6, 0, -6)  4.0e-05
+PASS B1 leg 3: WI projection = (-6, 0, -6)  4.0e-05
+PASS B1 leg 4: WI projection = (-6, 0, -6)  1.0e-05
+  B3 leg 1: perp 8.2e-08, X = (-5.99999, -0.00000, -5.99999)
+PASS B3 leg 1: X = (-6, 0, -6), longitudinal  1.0e-05
+  B3 leg 3: perp 8.4e-08, X = (-5.99999, -0.00000, -5.99999)
+PASS B3 leg 3: X = (-6, 0, -6), longitudinal  1.0e-05
+PASS B3 leg 1: WI projection = (-6, 0, -6)  1.0e-05
+PASS B3 leg 3: WI projection = (-6, 0, -6)  2.0e-05
+  B4 leg 1: perp 1.2e-07, X = (-5.99999, -0.00000, -5.99999)
+PASS B4 leg 1: X = (-6, 0, -6), longitudinal  1.0e-05
+  B4 leg 2: perp 1.4e-07, X = (-5.99999, -0.00000, -5.99999)
+PASS B4 leg 2: X = (-6, 0, -6), longitudinal  1.0e-05
+  B4 leg 3: perp 1.5e-07, X = (-5.99999, -0.00000, -5.99999)
+PASS B4 leg 3: X = (-6, 0, -6), longitudinal  1.0e-05
+PASS B4 leg 1: WI projection = (-6, 0, -6)  1.0e-05
+PASS B4 leg 2: WI projection = (-6, 0, -6)  2.0e-05
+PASS B4 leg 3: WI projection = (-6, 0, -6)  3.0e-05
+
+triangle rays (referee code): X/C at s = 0.001
+PASS T2 leg 1: X/C = -3  X/C -2.999996, perp 1.4e-07
+PASS T2 leg 2: X/C = -3  X/C -2.999996, perp 1.4e-07
+PASS T3 leg 1: X/C = -3  X/C -2.999999, perp 6.3e-08
+PASS T3 leg 2: X/C = -3  X/C -3.000000, perp 6.3e-08
+PASS T3 leg 3: X/C = -3  X/C -3.000000, perp 1.4e-11
+
+two transversely polarized legs (referee code)
+  adj n = 6: |A^00| = 2.449308e-04; d = 2,3 vs d = 1: 9.0e-16; local eps k k fit residual 0.586  [43s]
+  adj n = 8: |A^00| = 2.449101e-04; d = 2,3 vs d = 1: 9.9e-16; local eps k k fit residual 0.586  [50s]
+  opp n = 6: |A^00| = 1.116049e-04; d = 2,3 vs d = 1: 6.1e-16; local eps k k fit residual 0.427  [18s]
+  ('adj', 6): s=0.03: dev 2.5e-03, off 1.7e-03, s=0.01: dev 3.4e-04, off 2.4e-04, s=0.003: dev 3.8e-05, off 2.7e-05
+PASS U2 ('adj', 6): continuous and diagonal (fall with s)
+  ('adj', 8): s=0.01: dev 3.4e-04, off 2.4e-04, s=0.003: dev 3.8e-05, off 2.7e-05, s=0.001: dev 5.0e-06, off 3.6e-06
+PASS U2 ('adj', 8): continuous and diagonal (fall with s)
+  ('opp', 6): s=0.03: dev 3.2e-04, off 1.8e-06, s=0.01: dev 3.6e-05, off 2.0e-07, s=0.003: dev 3.2e-06, off 1.8e-08
+PASS U2 ('opp', 6): continuous and diagonal (fall with s)
+
+FAILURES: none

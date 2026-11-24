@@ -1,0 +1,31 @@
+(1) hat-measure functional on functions outside the lemma's hypotheses
+   (1+s)^(1/2)         power growth, no s^0 term at large s; g(0)=1     eps->0: +1.000003   rule g(0) - [s^0 coeff at oo] = +1
+   s^2/(1+s) = s-1+1/(1+s)   linear growth, s^0 coefficient -1; g(0)=0  eps->0: +1.000002   rule g(0) - [s^0 coeff at oo] = +1
+   s^3/(1+s)^2         s - 2 + ...; g(0)=0                              eps->0: +2.000003   rule g(0) - [s^0 coeff at oo] = +2
+   s ln(1+s)           s ln s + 1 + ...; g(0)=0                         eps->0: -1.000003   rule g(0) - [s^0 coeff at oo] = -1
+   (1+s)^(3/2)         g(0)=1, no s^0 term                              eps->0: +1.000003   rule g(0) - [s^0 coeff at oo] = +1
+   1/(s(1+s))          IR-singular: g(0) does not exist                 eps->0: -1.000002   rule g(0) - [s^0 coeff at oo] = -1
+   s^(-1/2)/(1+s)      IR-singular (integrable)                         eps->0: +0.000003   rule g(0) - [s^0 coeff at oo] = +0
+   ln(1+s): I = -100001.9538  vs  -(1/eps + ln 4pi - gamma_E) = -100001.9538
+   => general rule:  I[g] -> g(0) - (coefficient of s^0 in the large-s asymptotic expansion) - c1*(1/eps+ln4pi-gamma_E);
+      pure powers s^a (a != 0) and s^a ln s (a != 0) drop out.  'g(0) - g(oo)' is the special case of bounded g.
+      The rule FAILS (finite but different answer) if g is singular at s=0: IR-sensitive integrands are excluded.
+(2) PV operator and the sign of the mode-by-mode statement (random matrices, g5-graded)
+   m=  0.3: |{g5,D_PV^-1} - (2/m) g5| = 6.6e-14;  J_PV = +0.595256,  2Tr[a g5] - 2f = +0.595256,  BMHV mode Jacobian 2f = -0.595256
+   m=  2.0: |{g5,D_PV^-1} - (2/m) g5| = 5.2e-14;  J_PV = +0.248758,  2Tr[a g5] - 2f = +0.248758,  BMHV mode Jacobian 2f = -0.248758
+   m= 30.0: |{g5,D_PV^-1} - (2/m) g5| = 2.5e-14;  J_PV = -0.089836,  2Tr[a g5] - 2f = -0.089836,  BMHV mode Jacobian 2f = +0.089836
+   => J_BMHV-mode(m) = 2 Tr[a g5] - J_PV(m): the BMHV mode carries the COMPLEMENT of the PV Luescher Jacobian, not the Jacobian itself;
+      the sign is restored only by the measure (int dmu g = g(0)-g(oo)) together with W_BMHV = - int dmu W_PV.
+(3) D' = Dhat S_A Dbar for a GENERIC background (Dbar, Dhat do not anticommute)
+   |{Dbar,Dhat}| = 50.87 (generic),  |[alpha,Dhat]| = 0.0e+00
+   D' = Dhat S Dbar = Dbar S Dhat                             2.1e-13
+   D'^-1 = Dbar^-1 + Dhat^-1                                  3.2e-13
+   GW: {g5,D'} = D' g5 R' D',  R' = 2 Dhat^-1                 7.2e-13
+   [R',g5] = 0 and [R',alpha] = 0 (ultralocal in xbar)        0.0e+00
+   Tr[a g5 R' D'] = 2Tr[a g5] - Tr[a {g5,D} S]                1.9e-13
+   log det D = log det Dbar + log det Dhat - log det D'       1.4e-13
+   for comparison the author's R_A = g5{g5,S_A}: |[R_A,alpha]| = 2.15 (nonlocal in xbar)
+   BUT: the chirally symmetric part of D'^-1 is Dbar^-1, not the g5-odd part of S_A; open fermion lines (S_A) are not constrained.
+(4) blocking: if B S_A B^+ = Dbar^-1 (eps->0, restriction kernel), D_eff = (1/alpha + Dbar^-1)^-1 = alpha Dbar/(Dbar+alpha) = D_PV(alpha)
+   |D_eff - D_PV(alpha)| = 3.6e-14
+ALL REFEREE STRUCTURE CHECKS PASSED

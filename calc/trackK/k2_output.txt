@@ -1,0 +1,24 @@
+   Lambda[S      ] / (C_F a_s):  pole xi + 3    MS-bar finite 2*xi + 4
+   Lambda[P_HV   ] / (C_F a_s):  pole xi + 3    MS-bar finite 2*xi + 12
+   Lambda[V_perp ] / (C_F a_s):  pole xi        MS-bar finite xi
+   Lambda[V_par  ] / (C_F a_s):  pole xi        MS-bar finite -xi
+   Lambda[A_perp ] / (C_F a_s):  pole xi        MS-bar finite xi + 4
+   Lambda[A_par  ] / (C_F a_s):  pole xi        MS-bar finite 4 - xi
+   Lambda[T_01   ] / (C_F a_s):  pole xi - 1    MS-bar finite 0
+   Lambda[T_03   ] / (C_F a_s):  pole xi - 1    MS-bar finite 0
+   Lambda[T5_01  ] / (C_F a_s):  pole xi - 1    MS-bar finite 0
+   Lambda[T5_03  ] / (C_F a_s):  pole xi - 1    MS-bar finite 0
+
+HV - NDR (NDR: Lambda[G g5] = Lambda[G] g5), in units C_F a_s:
+   axial, mu perp / parallel to p : [4, 4]   -> Z_5 = 1 - 4 C_F a_s   (Larin eq. (z5))
+   pseudoscalar                   : 8       -> Z_5^p = 1 - 8 C_F a_s (Larin eq. (z5p))
+   tensor x gamma5, (01) / (03)   : [0, 0]   -> no finite renormalization
+   [ok] gauge independent, same for both Lorentz structures; poles equal
+
+RI'-MOM -> MS-bar conversion factors  C_Gamma = 1 + c_Gamma C_F a_s  (a_s = alpha_s/4pi):
+   NDR:                c_V = c_A = 0 (Ward identities), c_S = c_P = xi + 4 , c_T = -xi
+   HV, pure MS-bar:    c_A = 4 , c_P = xi + 12    (c_S, c_T as in NDR)
+   HV + Larin's finite renormalizations (Z_5 = 1-4C_F a_s, Z_5^p = 1-8C_F a_s):  c_A = 0 , c_P = xi + 4
+   Landau gauge (xi=0): c_S = c_P = 4  i.e. C_m = 1 - 4 C_F a_s ;  c_T = 0
+   [the Landau-gauge values C_m = 1 - 4 C_F a_s and C_T = 1 agree with the RI'-MOM constants as remembered;
+    they are NOT in papers/ and are not claimed as sourced]

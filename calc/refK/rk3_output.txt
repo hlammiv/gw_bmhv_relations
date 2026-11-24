@@ -1,0 +1,17 @@
+Naterop-Stoffer delta^chi, g^2 part, units a_s; symbolic N (file) vs referee first-principles prediction
+   delta^chi(LV1LLud       ) <- LV1LRud       : file (Nc - 1)*(Nc + 1)/Nc         referee (Nc - 1)*(Nc + 1)/Nc         agree   [flip d current R->L of a singlet current: loop -2 C_F]
+   delta^chi(LV1LLud       ) <- LV1LRuddu     : file (Nc - 1)*(Nc + 1)/Nc**2      referee (Nc - 1)*(Nc + 1)/Nc**2      agree   [flip (-2 C_F), Fierz LL (+), crossed singlet -> V1/N]
+   delta^chi(LV8LLud       ) <- LV1LRuddu     : file 2*(Nc - 1)*(Nc + 1)/Nc       referee 2*(Nc - 1)*(Nc + 1)/Nc       agree   [same, crossed singlet -> 2 V8]
+   delta^chi(LV1LLud       ) <- LV8LRuddu     : file -(Nc - 1)*(Nc + 1)/(2*Nc**3) referee -(Nc - 1)*(Nc + 1)/(2*Nc**3) agree   [flip -2(-1/2N) = 1/N, T(x)T crossed -> (1/2 - 1/2N^2) V1]
+   delta^chi(LV8LLud       ) <- LV8LRuddu     : file Nc**(-2)                     referee Nc**(-2)                     agree   [flip 1/N, T(x)T crossed -> -(1/N) V8]
+   delta^chi(LV8LLud       ) <- LV8LRud       : file -1/Nc                        referee -1/Nc                        agree   [flip of an octet current: loop -2(-1/2N) = +1/N]
+   delta^chi(LV1LRud       ) <- LS1RRuddu     : file -(Nc - 1)*(Nc + 1)/Nc**2     referee -(Nc - 1)*(Nc + 1)/Nc**2     agree   [flip density -4 C_F, Fierz -1/2, crossed singlet -> V1/N]
+   delta^chi(LV8LRud       ) <- LS1RRuddu     : file -2*(Nc - 1)*(Nc + 1)/Nc      referee -2*(Nc - 1)*(Nc + 1)/Nc      agree   [same -> 2 V8]
+   delta^chi(LV8LRuddu     ) <- LS8RRud       : file -1/Nc**2                     referee -1/Nc**2                     agree   [flip -4(-1/2N) = 2/N, Fierz -1/2, T(x)T crossed -> -(1/N) V8]
+   delta^chi(LV1LRuddu     ) <- LS8RRud       : file (Nc - 1)*(Nc + 1)/(2*Nc**3)  referee (Nc - 1)*(Nc + 1)/(2*Nc**3)  agree   [flip 2/N, Fierz -1/2, T(x)T crossed -> (1/2 - 1/2N^2) V1]
+   delta^chi(LVLL\[Nu]edu  ) <- LVLR\[Nu]edu  : file (Nc - 1)*(Nc + 1)/Nc         referee (Nc - 1)*(Nc + 1)/Nc         agree   [semileptonic vector: -2 C_F]
+   delta^chi(LSRR\[Nu]edu  ) <- LSRL\[Nu]edu  : file 2*(Nc - 1)*(Nc + 1)/Nc       referee 2*(Nc - 1)*(Nc + 1)/Nc       agree   [semileptonic scalar: -4 C_F]
+   12 of 12 agree for all N
+   non-zero g^2 coefficients for the ten ud-type vector targets: 56  (author: 56)
+   rules in the whole file with a diagonal term (L_t <- L_t): none  [90 rules]
+   tensor semileptonic rule: 0

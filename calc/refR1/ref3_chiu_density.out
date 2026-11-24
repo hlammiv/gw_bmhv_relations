@@ -1,0 +1,21 @@
+w=1.5 L=12: overlap index -1.000000; dF(overlap) = 3.337e-02
+   spec(-Lap[U]) in [0.0580, 7.9420]
+   C2 Gevrey cut-out (r=0 for s<0.5)  smin(1+XDov)=8.013e-01 GWres=8.9e-15 index=-1.000000 dq=6.162e-02 dF=8.917e-02 ||R'||=1.000
+   C3s 1+sqrt(s)/2                    smin(1+XDov)=9.963e-01 GWres=4.9e-15 index=-1.000000 dq=2.777e-02 dF=6.114e-02 ||R'||=2.409
+   C3u 1+1/(2sqrt s)                  smin(1+XDov)=9.758e-01 GWres=8.0e-15 index=-1.000000 dq=2.233e-02 dF=4.622e-02 ||R'||=3.077
+   C5' 1+1/(4s)                       smin(1+XDov)=9.060e-01 GWres=6.2e-15 index=-1.000000 dq=8.126e-02 dF=7.675e-02 ||R'||=5.314
+   tautological Wilson: total +1.22e-15; sum within r<=4: +0.0411; flux/2pi there 0.9415; smallest |eig D_W| 5.687e-02
+w=3.0 L=24: overlap index -1.000000; dF(overlap) = 1.017e-02
+   spec(-Lap[U]) in [0.0145, 7.9855]
+   C2 Gevrey cut-out (r=0 for s<0.5)  smin(1+XDov)=8.445e-01 GWres=8.4e-15 index=-1.000000 dq=2.303e-02 dF=3.305e-02 ||R'||=1.000
+   C3s 1+sqrt(s)/2                    smin(1+XDov)=9.982e-01 GWres=5.1e-15 index=-1.000000 dq=8.281e-03 dF=1.846e-02 ||R'||=2.413
+   C3u 1+1/(2sqrt s)                  smin(1+XDov)=9.675e-01 GWres=9.3e-15 index=-1.000000 dq=1.686e-02 dF=1.960e-02 ||R'||=5.150
+   C5' 1+1/(4s)                       smin(1+XDov)=8.268e-01 GWres=9.8e-15 index=-1.000000 dq=1.538e-01 dF=1.489e-01 ||R'||=18.224
+   tautological Wilson: total -9.99e-16; sum within r<=4: +0.1675; flux/2pi there 0.5593; smallest |eig D_W| 1.402e-02
+w=4.5 L=36: overlap index -1.000000; dF(overlap) = 4.726e-03
+   spec(-Lap[U]) in [0.0065, 7.9935]
+   C2 Gevrey cut-out (r=0 for s<0.5)  smin(1+XDov)=8.537e-01 GWres=1.1e-14 index=-1.000000 dq=1.258e-02 dF=1.729e-02 ||R'||=1.000
+   C3s 1+sqrt(s)/2                    smin(1+XDov)=9.989e-01 GWres=6.7e-15 index=-1.000000 dq=3.858e-03 dF=8.584e-03 ||R'||=2.414
+   C3u 1+1/(2sqrt s)                  smin(1+XDov)=9.639e-01 GWres=9.8e-15 index=-1.000000 dq=1.676e-02 dF=1.576e-02 ||R'||=7.224
+   C5' 1+1/(4s)                       smin(1+XDov)=7.770e-01 GWres=1.1e-14 index=-1.000000 dq=1.860e-01 dF=1.834e-01 ||R'||=39.741
+   tautological Wilson: total -9.10e-15; sum within r<=4: +0.1522; flux/2pi there 0.3131; smallest |eig D_W| 6.217e-03

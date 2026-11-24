@@ -1,0 +1,11 @@
+
+B3 two opposite bulk legs (1, 3):  khat = [[0.8, 0.3], [0.0, 0.0], [-0.2, 0.7], [0.0, 0.0]],  Khat = [0.6000000000000001, 1.0]
+PASS B3 two opposite bulk legs (1, 3) WI leg 1, pol [None, None, None, None] (bulk leg; leg 3 4D-polarized)  rel dev at orders 6: 1.3e-06, 8: 7.5e-08;  |k.A| = 5.331e-03, |khat.U| = 3.817e-03, |contact| = 4.584e-03, |k||A| = 6.088e-03  [107s]
+PASS B3 two opposite bulk legs (1, 3) WI leg 1, pol [None, None, 1, None] (bulk leg; leg 3 transverse, direction 1)  rel dev at orders 6: 5.2e-06, 8: 3.3e-07;  |k.A| = 2.175e-03, |khat.U| = 2.377e-05, |contact| = 2.197e-03, |k||A| = 4.753e-03  [74s]
+PASS B3 two opposite bulk legs (1, 3) WI leg 3, pol [0, None, None, None] (bulk leg; leg 1 transverse, direction 0)  rel dev at orders 6: 5.9e-06, 8: 3.8e-07;  |k.A| = 1.146e-03, |khat.U| = 1.577e-05, |contact| = 1.130e-03, |k||A| = 1.728e-03  [77s]
+
+B4 four bulk legs, three directions:  khat = [[0.5, 0.2, -0.3], [-0.2, 0.6, 0.1], [0.3, -0.1, 0.4], [0.2, 0.3, 0.3]],  Khat = [0.8, 1.0, 0.5]
+PASS B4 four bulk legs, three directions WI leg 1, pol [None, None, None, None] (bulk leg; all others 4D-polarized)  rel dev at orders 6: 1.0e-05, 8: 8.3e-07;  |k.A| = 2.379e-03, |khat.U| = 1.419e-03, |contact| = 2.664e-03, |k||A| = 3.616e-03  [267s]
+PASS B4 four bulk legs, three directions WI leg 2, pol [None, None, None, 2] (bulk leg; leg 4 transverse, direction 2)  rel dev at orders 6: 1.3e-05, 8: 1.2e-06;  |k.A| = 9.693e-04, |khat.U| = 3.476e-05, |contact| = 9.425e-04, |k||A| = 1.316e-03  [164s]
+
+FAILURES: none

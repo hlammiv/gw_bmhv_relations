@@ -1,0 +1,9 @@
+one loop, Bose-symmetrised reading point: K1 = (4*I)/3   [BMHV: 4 I/3]
+two loops {Feynman part, (1-xi) coefficient}:
+  vertex slot,  reading at leg 2: {0, 0}
+  outside slot, reading at leg 2: {-2*I, 0}
+  vertex slot,  Bose-symmetrised: {(16*I)/3, 0}   [expected (16 I + 0 + 0)/3]
+  outside slot, Bose-symmetrised: {0, 0}   [expected (4 I - 2 I - 2 I)/3 = 0]
+SM hypercharges, one generation, all fields as right-handed: Tr Y, Tr Y^3, Tr Y^5 = {0, 0, -5/9}
+charges {1,5,-7,-8,9}: Tr Y, Tr Y^3, Tr Y^5 = {0, 0, 12600}
+four charges with Tr Y = 0: Tr Y^3 = -3*(a + b)*(a + c)*(b + c)  => vector-like pairs, all odd traces vanish

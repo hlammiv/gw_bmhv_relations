@@ -1,0 +1,21 @@
+(a) free GW relation holds with R0 = W/(v^2+W^2) for both operators
+    t=0.2: cut-out R0(t n) = [np.float64(0.0), np.float64(0.0), np.float64(0.0)]   Wilson (R0-1/2)/t^2 along e1, diag4, diag2: +0.00000 -0.09298 -0.06209
+    t=0.1: cut-out R0(t n) = [np.float64(0.0), np.float64(0.0), np.float64(0.0)]   Wilson (R0-1/2)/t^2 along e1, diag4, diag2: -0.00000 -0.09356 -0.06240
+    t=0.05: cut-out R0(t n) = [np.float64(0.0), np.float64(0.0), np.float64(0.0)]   Wilson (R0-1/2)/t^2 along e1, diag4, diag2: -0.00000 -0.09370 -0.06247
+    cut-out: R0 = 0 identically near 0 (smooth); Wilson: direction-dependent O(p^2) term -> R0 not smooth at 0
+(b) O(g) GW condition at p'=0: max|sum_mu khat_mu M_mu| = 1.5e-15 (Ward), max g5 sigma part of M = 0.408
+    |R1(t e, p)| for t = 0.1, 0.03, 0.01, 0.003: 1.217e+00 3.968e+00 1.183e+01 3.933e+01  (t |R1|: 0.122 0.119 0.118 0.118)
+    -> R1 ~ 1/t: the O(g) GW relation has no bounded (local) R1
+(c-ii) free D': max|g5-even part| for phat^2 <= lam0: 7.4e-16; min_p s_min(D'(p))/|phat| = 0.707; doubler values s_min = 2.000 2.000 2.000
+(c-ii) free D'(x) along an axis, |x| = 4, 16, 32, 64: 1.2e-02 5.2e-05 1.5e-06 1.7e-08
+(c) free      : GW resid 5.8e-15, g5-herm 5.6e-16, s_min(A) = 0.821, min|eig H_w| = 1.000; zero modes 2 (overlap 2), n+ = 1, n- = 1, -Tr g5 R'D' = -0.000000
+      |g5-even part of D' on lowest non-zero modes| / |D' eigenvalue|: 3.56e-15 3.57e-15 3.38e-15 3.66e-15;  max|D'(x,y)| at |x-y|_1 = 0,2,..,8: 1.4e+00 1.5e-01 3.1e-02 3.0e-02 2.9e-02
+(c) Q=1       : GW resid 5.3e-15, g5-herm 1.1e-15, s_min(A) = 0.732, min|eig H_w| = 0.894; zero modes 1 (overlap 1), n+ = 0, n- = 1, -Tr g5 R'D' = -1.000000
+      |g5-even part of D' on lowest non-zero modes| / |D' eigenvalue|: 1.60e-02 1.47e-02 1.90e-02 1.80e-02;  max|D'(x,y)| at |x-y|_1 = 0,2,..,8: 1.5e+00 1.6e-01 4.9e-02 3.6e-02 3.3e-02
+(c) Q=2       : GW resid 4.0e-15, g5-herm 7.8e-16, s_min(A) = 0.698, min|eig H_w| = 0.834; zero modes 2 (overlap 2), n+ = 0, n- = 2, -Tr g5 R'D' = -2.000000
+      |g5-even part of D' on lowest non-zero modes| / |D' eigenvalue|: 2.07e-02 2.07e-02 2.41e-02 2.06e-02;  max|D'(x,y)| at |x-y|_1 = 0,2,..,8: 1.5e+00 1.6e-01 5.5e-02 3.9e-02 4.9e-02
+(c) Q=-1 noisy: GW resid 4.9e-15, g5-herm 1.0e-15, s_min(A) = 0.676, min|eig H_w| = 0.683; zero modes 1 (overlap 1), n+ = 1, n- = 0, -Tr g5 R'D' = +1.000000
+      |g5-even part of D' on lowest non-zero modes| / |D' eigenvalue|: 5.50e-02 5.07e-02 6.03e-02 5.66e-02;  max|D'(x,y)| at |x-y|_1 = 0,2,..,8: 1.5e+00 1.9e-01 6.3e-02 4.6e-02 2.9e-02
+(c-iv) free L=16: s_min(A) = 0.789; max|D'(x,y)| at |x-y|_1 = 0,2,..,16: 1.4e+00 1.5e-01 2.8e-02 1.9e-02 8.2e-03 5.9e-03 6.5e-03 4.2e-03 4.9e-03
+(c-iv) Q=1 L=16: s_min(A) = 0.753; max|D'(x,y)| at |x-y|_1 = 0,2,..,16: 1.5e+00 1.6e-01 4.2e-02 2.1e-02 1.4e-02 7.9e-03 8.4e-03 6.5e-03 5.4e-03
+ALL CHECKS PASSED

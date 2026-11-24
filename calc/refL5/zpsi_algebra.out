@@ -1,0 +1,13 @@
+KS form : z = DpGp - sprime  n_kin = DpGp - Dpp - sprime  (= -K: True )
+vertex  : z = Dpp  n_V = -DpGp + Dpp + sprime  (= K: True )
+z_KS - z_vertex = DpGp - Dpp - sprime  = -K: True
+sigma direction (n_rho = sigma => s' -> s'+sigma): z_KS shifts by -sigma ; z_vertex shifts by 0
+C2^2  z_KS = -(127*xi**2 + 626*xi + 14767)/2880            xi=1: -97/18   claim OK
+C2CA  z_KS = -(42*xi**2 - 4545*xi - 30073)/3456            xi=1: 2161/216 claim OK
+CA^2  z_KS = -(73*xi**2 + 994*xi + 8853)/7680              xi=1: -31/24   claim OK
+C2S2  z_KS = -(552*xi**2 + 471*xi + 17977)/10800           xi=1: -95/54   claim OK
+CAS2  z_KS = -(519*xi**2 + 712*xi - 16231)/86400           xi=1: 25/144   claim OK
+C2^2 linear = (873*xi**2 + 2174*xi - 12807)/2880  = Track H Y^4: True
+C2S2 KS - Track H Y^2TrY^2 = -5/4
+-5/6 - 5/12 = -5/4
+summary: PASS

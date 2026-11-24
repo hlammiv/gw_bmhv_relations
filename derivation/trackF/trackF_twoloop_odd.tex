@@ -1,0 +1,155 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,slashed,geometry,hyperref,booktabs,enumitem}
+\geometry{margin=1in}
+\newcommand{\sla}[1]{\slashed{#1}}
+\newcommand{\kh}{\hat k}
+\newcommand{\Kh}{\hat K}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\gf}{\gamma_5}
+\newcommand{\Str}{\mathrm{Str}}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\tP}{\textbf{[P]}}
+\newcommand{\tS}{\textbf{[S]}}
+\newcommand{\tC}{\textbf{[C]}}
+\newcommand{\code}[1]{\texttt{calc/trackF7/#1}}
+\title{Track F7: the two-loop $\Tr Y^5$ three-photon function in theory B}
+\date{\today}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Tags.} \tP\ proved in the text; \tS\ verified by a script in \texttt{calc/trackF7/} (each exits non-zero on failure; \texttt{run\_all.sh}); \tC\ argument or conjecture not checked here. ``Prev'' quotes earlier notes: F4 = \texttt{trackF\_odd.tex}, F5 = \texttt{trackF\_khat0.tex}, F6 = \texttt{trackF\_nonabelian.tex}, F3 = \texttt{trackF\_vertex.tex}, M = \texttt{derivation/trackM/trackM.tex}. Conventions are those of F4: Euclidean, hermitian $\gamma$'s, $\tr[\gf\gamma_\mu\gamma_\nu\gamma_\rho\gamma_\sigma]=4\epsilon_{\mu\nu\rho\sigma}$, $D(q)=i\sla q+\DD$, $G(q)=(-i\sla q+\DD)\int_0^\infty dt\,e^{-t(q^2+H)}$, $H=\DD^2$; the odd part of a loop is $\frac12\tr_4[\gf\cdots]\,\Str[(-1)^F\cdots]$. Normalization: $C=i/12\pi^2$ per leg for the Bose-symmetric one-loop triangle, as in F4 (reproduced by \code{t1\_triangle.py}). Only ratios and zeros are claimed. ``Ref9'' = referee report \texttt{referee\_report\_twoloop\_odd.md}, independent code \texttt{calc/refF9/} (level-pair pentagon evaluator, own Fock matrices, no shared code).
+
+\paragraph{Referee changes.} The referee confirmed the transverse closed forms (59/59), the pointwise Ward identities (stronger: they hold per level pair), $\Gamma_2(p,-p,0)=0$ and $k_2^{\rm B}=0$ for the Feynman part and the counterterms (direct $q\to0$ scan), and the one-loop control. Revisions: (1) Proposition~2 is stated per level pair, with the referee's convergence sequence; (2) Corollary~2 says plainly that $C\neq0$ is the one-loop violation of all three Ward identities; (3) the uniqueness argument (Corollary~1) is replaced by absolute convergence at $\mathrm{Re}\,n<-1$ plus analytic continuation; (4) the $\delta\omega$ argument is corrected; (5) the $\xi$ part stays proved, not computed; (6) my large-$K$ numerics (t3 beyond $|K|\simeq2$, t4) were quadrature artefacts and are withdrawn. With a layer-resolving rule the referee finds that the pure-4D angular average falls like $(p/K)^2$; the $cc$ / $n$-dependent part stays open; (7) the summary is updated.
+
+\section*{Summary}
+\begin{enumerate}[nosep]
+\item \textbf{What was only argued.} F4 (Sec.~4 and the BMHV comparison) and index item C11(iv) state that the two-loop $\Tr Y^5$ test ``is regulated in theory B by power counting (not computed)''. The argued steps were: (A1) the fermion subloop, which has $\Kh=0$ but carries $E(\kh)$ and $E(-\kh)$, is ultraviolet convergent with the true theory-B transverse factors, in which heavy levels do \emph{not} drop out; (A2) $n$ regulates the photon-containing regions through $d^n\kh$; (A3) nothing was said about the value. Items (A1)--(A3) are settled below.
+\item \textbf{Transverse factors} \tP\tS. With all external $\kh_e=0$ the transverse part of the two-loop fermion loop depends only on the two arcs between the photon vertices. In closed form ($u=e^{-2\omega t_A}$, $v=e^{-2\omega t_B}$, $\lambda=\kh^2/2\omega$):
+\[
+W^{EE}_{00}=\exp\Big[-\lambda\frac{(1-u)(1-v)}{1-uv}\Big],\qquad W^{cc}_{00}=n\,\frac{v-u}{1-uv}\,W^{EE}_{00},\qquad W^{EE}_{11}=W^{cc}_{11}=0 ,
+\]
+for 4D ($EE$) and transverse ($cc$) polarizations of the internal bulk photon; an arc with an odd number of $\DD$'s gives zero, and $\DD^2=H$ acts as $-\partial_{t}$. Checked against explicit Fock matrices at $n=1,2$, including the graded sign of the orthogonal polarization (\code{w1\_transverse.py}, 98 checks). At small proper time $W^{EE}_{00}\to e^{-\kh^2t_At_B/T}$, the flat $(4+n)$-dimensional weight, and every $H$ insertion is at most $O(T^{-1})$. So $\DD$ counts like one power of loop momentum, and the fermion subloop at fixed photon momentum has degree $-1$: (A1) holds.
+\item \textbf{Ward identities pointwise in the photon momentum} \tP\tS. For every fixed internal photon momentum $K=(k,\kh)$ the $\ell$-integrated sum over insertions satisfies the vector Ward identity on each of the three external legs, exactly, separately for the $EE$ and $cc$ parts, and for the longitudinal ($\xi$) part (\tP\ only). The reason: the external vertices carry $E=1$, so every operator in an arc is a function of $\DD$. The loop is then $\sum_{\mu\nu}M_{\mu\nu}P(\mu,\nu)$, a weighted sum of ordinary 4D pentagons with signed masses $\mu,\nu$ on the two arcs. Each pentagon is convergent, and each external vertex sits inside one arc. So the identity holds \emph{per level pair}, for any weights. Numerically (\code{t2\_ward.py}; Ref9 to orders $g=7,9$) the contracted sums fall to $10^{-8}$ for massless--massless and massive--massive pairs, and to $10^{-5}$--$10^{-4}$ for mixed massless/massive pairs, while the amplitude is nonzero and stable to $10^{-6}$ (Sec.~3).
+\item \textbf{Consequences} \tP.
+ (a) Unlike one loop, theory B needs \emph{no} $\Kh=0$ prescription at two loops. For $\mathrm{Re}\,n<-1$ the whole two-loop integral converges absolutely, so the order of integration does not matter; the function is then continued in $n$.
+ (b) $\Gamma^{\mu\nu\rho}_{(2)}(p,-p,0)=0$ for every $K$ before the $K$ integral, so the Track~M coefficient is $k_2^{\rm B}=0$: computed (two codes) for the Feynman part, proved but not computed for the $\xi$ part. At one loop, by contrast, $C\neq0$ is the violation of all three vector Ward identities (the anomaly); the only difference is the $\ell$-degree at fixed $K$, $+1$ versus $-1$. No finite counterterm enters. The singular counterterm graphs ($\delta Z_2$, $\delta\omega$) have odd part identically zero.
+ (c) Comparison with BMHV (F2): $k_2=\frac83+\frac23(1-\xi)+\frac43\xi-\frac23(5+\xi)=0$ row by row versus $k_2^{\rm B}=0+0+0$ with no finite row. The Track~M sum rule ($\sum_{\rm legs}k_2=4\times$ the one-loop fermion Ward defects) predicts $0$ for theory B because $Z_1=Z_2$ holds there including finite parts (C3); this agrees.
+\item \textbf{Ultraviolet structure} \tS\tC. The self-energy-type and vertex-type classes each fall like $|K|^{-4}$, so each is logarithmically divergent in $d^{4+n}K$ and carries a $1/n$ pole; this is where $n$ acts. \emph{Their sum does not cancel pointwise in $K$} (Ref9: each 4D direction tends to a nonzero constant in $|K|^4\Gamma$). For the pure-4D part (4D polarizations at $\kh=0$, i.e.\ a massless Weyl loop with a 4D Feynman-gauge photon), Ref9 finds with a layer-resolving rule that the cross-polytope average over $S^3$ falls like $(p/K)^2$ (ratio to the mean modulus $8\times10^{-3},\,2\times10^{-3},\,5\times10^{-4},\,1\times10^{-4}$ at $|K|=4,8,16,32$). After the angular integral this part is UV finite, as expected from $\Lambda=-\partial\Sigma/\partial p$ and $N-N$. \textbf{Open:} the transverse-polarization ($cc$) and $\kh\neq0$ contributions, i.e.\ the $n$-dependent part. There a cross-polytope is not exact, because the hard local term can depend on $k^2$ and $\kh^2$ separately. If the poles cancel there too, the limit $n\to0$ is the bare 4D Weyl two-loop function with the fermion loop integrated first, independent of $\omega$ \tC.
+\item \textbf{Answer.} (i) Regulated: yes. The fermion subloop converges with the true transverse factors, so no $\Kh=0$ prescription is needed at two loops. The subdivergences carry $1/n$ poles in $d^{4+n}K$, and $n$ regulates them. They do not cancel pointwise in $K$. After the angular integral they cancel for the pure-4D part (Ref9). For the $n$-dependent ($cc$, $\kh\neq0$) part the cancellation is open, so ``regulated without further counterterms'' is conditional on that part (Sec.~5). (ii) The local part is zero: no $\epsilon$-tensor term, $k_2^{\rm B}=0$ for all $\xi$, without the $(5+\xi)/6$ finite counterterm that BMHV needs. This holds pointwise in $K$, so it does not depend on the open UV question. This is the Adler--Bardeen statement realized by theory B. Its mechanism is the original one (a regulated photon and a convergent fermion loop at fixed photon momentum).
+\item \textbf{Why the one-loop theorems do not enter.} $L_{\rm box}$, $L_{\rm tri}$, $\tau_{\rm tri}$ and $\tau_{\rm box}$ are properties of loops with $\Kh\neq0$ sampled as $\kh\to0$ (ray or profile limits). In the 1PI two-loop three-photon function the only fermion loop carries both photon ends, so $\Kh=0$ at every $K$ and no triangle subgraph with one internal bulk leg exists. $L$ first enters at three loops (the two-loop triangle as a vertex subgraph) and in functions with external bulk legs \tC.
+\end{enumerate}
+
+\section{The argued step}
+F4, Sec.~4: ``A fermion loop to which an internal bulk photon attaches at both ends also has $\hat K=0$ at fixed photon momentum $(k,\kh)$ \dots\ That subloop, however, is a pentagon \dots\ which is UV convergent \dots\ The divergent regions are the photon-containing subgraphs and the overall region. There the photon is integrated with $d^4k\,d^n\kh$ \dots\ The two-loop $\Tr Y^5$ test is therefore a regulated computation in theory B [C: power counting; not computed].''
+Two things in this were not shown. First, at $\Kh=0$ with $E(\pm\kh)$ inserted the heavy levels do not pair off (F4 Lemma~3 needs all $E=1$). The pentagon is then a sum over a tower of massive arcs, and convergence needs the transverse factors with $\DD$ insertions to behave at small proper time. Second, ``regulated'' says nothing about the value, which is what the BMHV comparison (F2) is about.
+
+\section{Set-up}
+\paragraph{Diagrams.} The 1PI two-loop three-photon function with $\Tr Y^5$ is one fermion loop with three external vertices $(\mu_i,p_i)$, $\kh_{e}=0$, and both ends of one internal bulk photon $K=(k,\kh)$. Start the trace at the vertex that injects $K$ (this is a cyclic move of an even number of odd factors, so no sign). The other four vertices are in one of $4!=24$ orders; both loop orientations and both photon orientations are included. Feynman gauge, $\delta_{MN}/K^2$: the 4D components couple through $\gamma^\mu E(\pm\kh)$, the transverse ones through $c_aE(\pm\kh)$ (F4 Sec.~1). Proper time $t_i=Tx_i$; after the Gaussian $\ell$ integral
+\begin{equation}
+F_{\rm seq}=\frac{1}{32\pi^2}\int_{\Delta_4}\!d^4x\int_0^\infty\!dT\,T^2e^{-T\Delta}\sum_{m_A,m_B,j}C_{m_Am_Bj}(s_i,\epsilon_i)\,(2T)^{-j}\,W^{\rm type}_{m_Am_B}(Ta,T(1-a)), \label{eq:F}
+\end{equation}
+where $j$ is the number of Wick pairs, $m_{A,B}$ the numbers of $\DD$'s in arcs $A$ and $B$, $a$ the Feynman weight of arc $A$, and $C$ the 4D trace. The traces are generated by FORM (\code{gen\_form.py}, 48 expressions), and \eqref{eq:F} is integrated by \code{tf7\_eval.py}.
+
+\paragraph{Lemma 1 (arc reduction)} \tP. Between the two photon vertices only $\DD$'s and heat kernels act on the transverse space, and they commute with each other and with the 4D $\gamma$'s. The transverse factor of any term is therefore
+$W^{EE}_{m_Am_B}=\Str[(-1)^FE(\kh)\DD^{m_A}e^{-t_AH}E(-\kh)\DD^{m_B}e^{-t_BH}]$, or the same with $c_aE(\kh)$, $c_aE(-\kh)$ summed over $a$, with $\DD^{2j+e}=H^j\DD^e$.
+
+\paragraph{Proposition 1 (closed forms)} \tP\tS. In one direction, $E(\kh)$ is the displacement $D(\alpha)$, $\alpha=i\kh/\sqrt{2\omega}$. Using $\mathrm{Tr}[D(\alpha)u^ND(\beta)v^N]=e^{[X,Y]/2}\exp[-\gamma\delta\frac{1+uv}{2(1-uv)}]/(1-uv)$, with $\gamma=\alpha+\beta u$, $\delta=\bar\alpha+\bar\beta/u$, $[X,Y]=\alpha\bar\beta/u-\bar\alpha\beta u$, and generating the $a,a^\dagger$ insertions by derivatives in $\alpha,\bar\alpha,\beta,\bar\beta$ (\code{tf7\_transverse.py}), one finds the forms in Summary item~2.
+Directions orthogonal to $\kh$ give $1$, or $0$ when they carry $\DD$'s, except the transverse polarization $c_a$, $a\perp\kh$. That one gives $(v-u)/(1-uv)$ times the parallel factor, and the $c_a$--$\DD_1$ reordering gives a minus sign in the $m=(1,1)$ term. All of this agrees with Jordan--Wigner matrices at $n=2$ (\code{w1}(b)).
+The vanishing of $W_{11}$ means that in the level picture each arc is a Dirac fermion of mass$^2$ $2\omega N$ with weights $w_{NM}$ ($\sum_{NM}w_{NM}u^Nv^M=W^{EE}_{00}$, $\sum w_{NM}=1$, $w_{00}=e^{-\lambda}$), taken even in each arc mass.
+\begin{center}\small\begin{tabular}{lll}\toprule
+limit & $W^{EE}_{00}$ & $H$ insertions \\\midrule
+$T\to0$, $t_A/T$ fixed & $e^{-\kh^2t_At_B/T}(1+O(\omega^2T^2))$ (flat) & $EE$: bounded ($\propto\kh^2$); $cc$: $O(T^{-j})$ \\
+$t_A,t_B\to\infty$ & $e^{-\lambda}=|\langle0|E|0\rangle|^2$ & $\to0$ \\
+$\kh=0$ & $1$ (bare zero mode) & $EE$: $0$; $cc$: $n(v-u)/(1-uv)$ \\\bottomrule\end{tabular}\end{center}
+So $T^{(m_A+m_B)/2}W_{m_Am_B}$ stays bounded as $T\to0$ (\code{w1}(c), all $m\le8$). In \eqref{eq:F} the $T\to0$ end is then $\int dT\,T^{\,2-j-m/2}$ with $2j+m\le4$, which is integrable: the subloop converges. This is (A1).
+At $\kh=0$ the $cc$ part survives: the transverse photon components are 4D scalars that couple the zero mode to the first level. Their weight carries the polarization count $n$.
+
+\section{Ward identities at fixed photon momentum}
+\paragraph{Level form} \tP\ (Ref9). With all $\kh_e=0$ the external vertices are $\gamma^\mu\otimes1$, so every operator inside an arc is a function of $\DD$. In the $\DD$ eigenbasis the theory-B loop at fixed $K$ is
+\begin{equation}
+\Gamma(K)=\sum_{\mu,\nu}M_{\mu\nu}(K)\,P(\mu,\nu;K),\label{eq:level}
+\end{equation}
+where $P$ is an ordinary 4D pentagon with Dirac mass $\mu$ (signed eigenvalue of $\DD$) on arc $A$ and $\nu$ on arc $B$, and $M_{\mu\nu}$ collects the transverse matrix elements of the photon vertices. $W_{11}=0$ is the statement that $M_{\mu\nu}$ is even under $\mu\to-\mu$ in each arc (checked by Ref9 to $10^{-15}$).
+
+\paragraph{Proposition 2} \tP. For every level pair $(\mu,\nu)$ and every $K$, the sum of the 24 sequences of $P(\mu,\nu;K)$ (either vertex type, or the longitudinal part) satisfies $p_{i\,\mu_i}\Gamma^{\mu_1\mu_2\mu_3}=0$ for $i=1,2,3$. Hence the same holds for $\Gamma(K)$ in \eqref{eq:level}, for any weights $M_{\mu\nu}$.
+\emph{Proof.} Each external vertex sits inside one arc, where the mass is constant, so $i\sla p_i=D(q+p_i)-D(q)$ holds there. Summing over the positions of vertex $i$ telescopes into $\sum_{\rm boxes}[B(\ell+p_i)-B(\ell)]$. A box has four massive or massless propagators, so its integrand is $O(\ell^{-4})$ and the surface term of the shift is $O(R^{-1})\to0$. The pentagons converge, so no routing enters. For the longitudinal part use the bulk Ward identity at an internal vertex, $K_MV^M=-i[D(q+k)E-ED(q)]$ (F3), with the same box argument. That identity contracts a photon end, so the $\xi$ part should in fact vanish pointwise in $K$, not merely be conserved. This is proved here but not computed (neither by me nor by Ref9). $\square$
+The proof does not use the closed forms, $W_{11}=0$, or any property of $M_{\mu\nu}$.
+
+\paragraph{Corollary 1 (no prescription, uniqueness)} \tP\ (argument of Ref9). At one loop the $\Kh=0$ triangle is linearly divergent and theory B does not fix it (F4, F5). At two loops, for $\mathrm{Re}\,n<-1$, every region of the integral converges: the fermion subloop has degree $-1$, the photon subgraphs $n$, and the overall region $1+n$. The $(8+n)$-dimensional integral is then absolutely convergent, so Fubini makes the order of integration irrelevant, and the fixed-$K$ Ward identities integrate to Ward identities of the full function. The function and its Ward identities continue analytically in $n$. No routing or Bose-symmetry input is needed. (This replaces my earlier argument, which used Proposition~2, a property of one order, to exclude the other orders, and was circular for several $U(1)$'s.) The $\kh\to0$ endpoint of $\int d^n\kh$ is handled by the usual continuation of a radial integral of a function smooth in $\kh^2$.
+
+\paragraph{Corollary 2 ($k_2^{\rm B}=0$)} \tP. Proposition~2 on leg~3 at $p_3=q\to0$, together with continuity of $\Gamma(K)$ at $q=0$ (off-shell $p$, convergent subloop), gives $\Gamma^{\mu\nu\rho}(K;p,-p,0)=0$ for every $K$. Equivalently, the zero-momentum insertion is $G\gamma^\rho G=i\partial G/\partial\ell_\rho$, a total $\ell$-derivative of the box. In the Track~M normalization, $i\Gamma(p,-p,0)\propto k_L\,\epsilon^{\mu\nu\rho\sigma}p_\sigma$, so $k_2^{\rm B}=0$, for every $\xi$ and every $K$ separately. The zero is pointwise in $K$, so it survives any linear definition of the $K$ integral (pole residues and finite parts alike).
+
+\emph{Contrast with one loop.} At one loop the $\Kh=0$ triangle has $\ell$-degree $+1$. The proper-time prescription is Bose-symmetric and routing-free, and it leaves a finite surface term, so $p_i\cdot\Gamma_{(1)}=C\,\epsilon(\epsilon_j,\epsilon_l,p_j,p_l)\neq0$ on \emph{every} leg. All three vector Ward identities are violated: this is the anomaly. $\Gamma_{(1)}(p,-p,0)=C\,\epsilon(\epsilon_1,\epsilon_2,\epsilon_3,p)$ is the same defect read at $q\to0$, from $q_\rho\Gamma^{\mu\nu\rho}(p,-p-q,q)=C\epsilon^{\mu\nu}(p,-p-q)+O(q^2)$ (\code{t1}: ratio $1.00000$ on each leg, $0.9998$ at $(p,-p,0)$). At two loops the $\ell$-degree at fixed $K$ is $-1$, the shift is legal, and the three Ward identities hold. That is the only difference. Ref9's direct scan of $\Gamma(p,-p-q,q)$ at fixed $K$: the two-loop value extrapolates to $-0.023\,C\epsilon$ (zero mode, $g=7$, linear in $q$, i.e.\ zero within the extrapolation) and to $-3\times10^{-9}$ for a massive $cc$ pair, while the one-loop value tends to $-1.00\,C\epsilon$.
+
+\paragraph{Numerical check} \tS\ (\code{t2\_ward.py}). Generic off-shell momenta $p_1=(0.3,-0.5,0.2,0.4)$, $p_2=(-0.6,0.1,0.35,-0.2)$, $k=(0.45,0.25,-0.3,0.6)$, $\omega=1$, $n=1$, random polarizations, quadrature orders 3 and 5 on the 4-simplex (120 Duffy sub-simplices) and 64 Gauss nodes in $\ln T$:
+\begin{center}\small\begin{tabular}{lccccc}\toprule
+$\kh^2$, type & $|\Gamma(K)|$ & $\max_{\rm seq}|\cdot|$ & leg 1 & leg 2 & leg 3\\\midrule
+$0.7$, $EE$ & $1.08\times10^{-2}$ & $5.0\times10^{-3}$ & $5.2\!\times\!10^{-4}\to2.1\!\times\!10^{-5}$ & $2.5\!\times\!10^{-3}\to7.0\!\times\!10^{-5}$ & $1.8\!\times\!10^{-3}\to6.1\!\times\!10^{-5}$\\
+$0.7$, $cc$ & $8.7\times10^{-4}$ & $8.6\times10^{-4}$ & $4.0\!\times\!10^{-4}\to1.5\!\times\!10^{-4}$ & $5.4\!\times\!10^{-2}\to7.7\!\times\!10^{-4}$ & $3.8\!\times\!10^{-2}\to1.1\!\times\!10^{-3}$\\
+$0$, $EE$ & $2.90\times10^{-2}$ & $1.3\times10^{-2}$ & $6.3\!\times\!10^{-4}\to4.3\!\times\!10^{-5}$ & $3.1\!\times\!10^{-3}\to1.2\!\times\!10^{-4}$ & $1.6\!\times\!10^{-3}\to1.0\!\times\!10^{-4}$\\
+$0$, $cc$ & $2.16\times10^{-3}$ & $2.0\times10^{-3}$ & $2.9\!\times\!10^{-3}\to1.9\!\times\!10^{-5}$ & $2.6\!\times\!10^{-2}\to2.0\!\times\!10^{-3}$ & $1.8\!\times\!10^{-2}\to9.4\!\times\!10^{-4}$\\\bottomrule
+\end{tabular}\end{center}
+Columns 4--6: $|p_i\cdot\Gamma(K)|$ divided by the largest single-sequence contraction, at quadrature order $3\to5$. The defects fall by factors $2.7$--$150$ with the order and are below $2\times10^{-3}$ at order~5. The uncontracted amplitude is nonzero and changes by $0.3\%$ ($EE$, $\kh^2=0.7$), $0.01\%$ ($EE$, $\kh=0$) and $3$--$7\%$ ($cc$) between the two orders. Single sequences are not conserved: their contractions are $10$--$100\%$ of the amplitude. Two orders alone do not show exactness. Ref9 continued the sequence per level pair, with defect ratios for legs 1/2/3:
+\begin{center}\small\begin{tabular}{lcccc}\toprule
+level pair, type & $g=3$ & $g=5$ & $g=7$ & $g=9$\\\midrule
+$(0,0)$ $EE$ & $6.3/31/16\times10^{-4}$ & $4.3/12/10\times10^{-5}$ & $1.3/4.8/5.0\times10^{-6}$ & $3.8/17/19\times10^{-8}$\\
+$(+1.2,-1.7)$ $EE$ & $7.5/19/4.9\times10^{-5}$ & $1.1/1.9/1.1\times10^{-6}$ & $7.7/17/9.7\times10^{-9}$ & \\
+$(-1.2,+1.7)$ $cc$ & $5.0/1.1/3.7\times10^{-4}$ & $1.9/0.34/1.2\times10^{-6}$ & $1.3/1.7/1.4\times10^{-8}$ & \\
+$(+1.2,0)$ $EE$ & $1.7/2.3/1.6\times10^{-3}$ & $0.69/5.4/4.1\times10^{-4}$ & $0.089/5.1/4.4\times10^{-5}$ & \\
+$(0,+1.2)$ $cc$ & $1.7/2.2/1.8\times10^{-3}$ & $0.66/8.0/4.0\times10^{-4}$ & $0.75/9.5/5.4\times10^{-5}$ & \\\bottomrule\end{tabular}\end{center}
+At $g=3$ the $(0,0)$ row reproduces my order-3 defects digit for digit. The amplitude is stable ($2.896944$, $2.897241$, $2.897137$, $2.897131\times10^{-2}i$ for $g=3,5,7,9$). The defects fall exponentially when both arcs are massive or both massless, and only algebraically for mixed massless/massive pairs, where the Duffy map does not smooth the corner of a massless line next to a massive arc. The theory-B $cc$ weights at $\kh=0$ sit on pairs $(N,N\pm1)$, including $(0,1)$, which is why my $cc$ defects were the largest. The $(0,0)$ $cc$ term vanishes identically (an odd number of $\gamma$'s).
+
+\section{Counterterms}
+\tP. (a) $\delta Z_2$ (bulk-local, symmetric, with $Z_1=Z_2$; C3, C6): inserting $-\delta Z_2\,D$ on each of the $N$ propagators of a closed loop and $+\delta Z_2V$ at each of its $N$ vertices gives $(-N+N)\delta Z_2\times$(loop) at the integrand level. This holds for any prescription of the one-loop triangle, because the prescription is applied to the summed integrand.
+(b) $\delta\omega$ (C4), corrected after Ref9: the insertion is $\partial M/\partial\omega=\hat x(\psi^\dagger+\psi)$, where $\DD=M+i\hat p\,c$. This is \emph{not} a function of $\DD$ and does not commute with $H$. But in the one-loop $\Kh=0$ triangle everything else is a function of $\DD$ and preserves the level. So only the level-diagonal part of $\hat x(\psi^\dagger+\psi)$ contributes, and that part is $\DD/2\omega$. Then every level $N\ge1$ pairs off (F4 Lemma~3), and $\DD|0\rangle=0$, so the odd part is zero. Ref9 (\texttt{r5\_domega.py}) checks $\Str[(-1)^FXg(\DD)]=0$ for four $g$ to $3\times10^{-17}$.
+(c) $\delta Z_3$ does not occur in the 1PI two-loop three-photon function.
+Hence the renormalized coefficient is $k_2^{\rm B}=0$. Compare BMHV (F2):
+\begin{center}\small\begin{tabular}{lcc}\toprule
+row & BMHV (Track M) & theory B \\\midrule
+two-loop diagrams & $\frac83+\frac23(1-\xi)$ & $0$ (pointwise in $K$; Feynman part computed, two codes; $\xi$ part proved only)\\
+singular counterterms & $\frac43\xi$ & $0$ ($\delta Z_2$: integrand; $\delta\omega$: pairing)\\
+finite counterterm & $-\frac23(5+\xi)$ & none needed (fermion WI exact, C3)\\
+total & $0$ & $0$\\\bottomrule\end{tabular}\end{center}
+In BMHV the zero is a cancellation between a regulator breaking and a finite counterterm, which F3 reads as an Adler--Bardeen consistency check of the $(5+\xi)/6$ term. In theory B every row vanishes separately, and the zero follows from exact Ward identities at fixed photon momentum.
+
+\section{Ultraviolet structure and the limit $n\to0$}
+\paragraph{Subdivergences} \tS\ (Ref9). My own large-$K$ numbers (\code{t3\_largeK.py} beyond $|K|\simeq2$, and \code{t4\_angular.py}) are \emph{withdrawn}. The Duffy rules of order 4--5 do not resolve the soft-fermion layer $a\sim p^2/K^2$ in Feynman parameters, already at $|K|=4$. At $|K|=4$ my 4D-axis values are wrong at $O(1)$: $(6.17,-7.43,-6.63,-11.32)$ against Ref9's $(10.96,-2.45,-1.37,-6.97)$ ($\times10^{-3}$, Ref9's sign convention). The ratio $0.69$ I reported carries no information.
+Ref9's layer-resolving rule (logistic map in $a=\sum_Ax$) for the pure-4D part, i.e.\ the theory-B $EE$ part at $\kh=0$ (a massless Weyl loop with a 4D Feynman-gauge photon). Entries are $\lambda^4\Gamma/K^2$ ($\times i$) along $K=\lambda e_i$; $\Gamma(K)=\Gamma(-K)$:
+\begin{center}\small\begin{tabular}{cccccccc}\toprule
+$\lambda$ & $e_1$ & $e_2$ & $e_3$ & $e_4$ & average & mean$|\cdot|$ & ratio\\\midrule
+4 & $+1.0962\!\times\!10^{-2}$ & $-2.4457\!\times\!10^{-3}$ & $-1.3719\!\times\!10^{-3}$ & $-6.9677\!\times\!10^{-3}$ & $+4.42\!\times\!10^{-5}$ & $5.44\!\times\!10^{-3}$ & 0.0081\\
+8 & $+1.1689\!\times\!10^{-2}$ & $-3.0788\!\times\!10^{-3}$ & $-1.0861\!\times\!10^{-3}$ & $-7.4745\!\times\!10^{-3}$ & $+1.23\!\times\!10^{-5}$ & $5.83\!\times\!10^{-3}$ & 0.0021\\
+16 & $+1.1876\!\times\!10^{-2}$ & $-3.2455\!\times\!10^{-3}$ & $-1.0117\!\times\!10^{-3}$ & $-7.6059\!\times\!10^{-3}$ & $+3.19\!\times\!10^{-6}$ & $5.93\!\times\!10^{-3}$ & 0.0005\\
+32 & $+1.1923\!\times\!10^{-2}$ & $-3.2878\!\times\!10^{-3}$ & $-0.9929\!\times\!10^{-3}$ & $-7.6391\!\times\!10^{-3}$ & $+8.00\!\times\!10^{-7}$ & $5.96\!\times\!10^{-3}$ & 0.0001\\\bottomrule\end{tabular}\end{center}
+(Order 6 with 96 $\tau$ nodes at $\lambda=8$ changes the entries in the fourth digit.) Two findings. (1) Pointwise, each direction tends to a nonzero constant, and so do the two classes separately, for instance at $\lambda=16$ along $e_2$: SE $6.07\times10^{-2}$, V $-6.40\times10^{-2}$. So the subdivergence tails do not cancel pointwise, and the classes do not fall beyond $\lambda\approx4$; the fall in t3 was quadrature loss. (2) The cross-polytope average falls by factors $3.6,3.9,4.0$ per doubling, i.e.\ like $(p/K)^2$. The angle-averaged integrand is $O(|K|^{-6})$, and after the angular integral the pure-4D part is UV finite.
+
+Mechanism \tC: in the soft region ($\ell\sim p$, $K$ hard) the hard subgraphs $\Lambda^\mu(K)$ and the $O(\ell)$ term of $\Sigma(K+\ell)$ are related pointwise by $\Lambda=-\partial\Sigma/\partial p$ (C3), but they are not proportional to $\gamma^\mu$ and $\sla\ell$. They are a direction-dependent, gauge-covariant deformation of the soft triangle, nonzero pointwise. Its angular average is a rescaling of kinetic term and vertex, whose insertions cancel ($N-N$, Sec.~4). A hard $O(p)$ local term is excluded pointwise by Proposition~2 (a cubic, gauge-invariant, local odd term needs three field strengths).
+
+\emph{Open:} the $n$-dependent part, i.e.\ the $cc$ contributions and directions with $\kh\neq0$ (the full $S^{3+n}$ average). It needs level sums with many levels and the $cc$ tower $(N,N\pm1)$, which decays only like a power. The 3-design premise is not safe there: $\epsilon$ is 4D only, so the hard local term can depend on $k^2$ and $\kh^2$ separately. A test needs a higher design or the analytic soft/hard expansion. If the poles of this part did not cancel, theory B would need a counterterm other than $\delta Z_2$ or $\delta\omega$ (whose insertions vanish), and ``regulated'' would fail for this function. $k_2^{\rm B}=0$ would still hold pointwise in $K$, but as a statement about a divergent function.
+
+\paragraph{Limit $n\to0$} \tC. If the summed $K$ integrand is integrable at $n=0$ after the angular integral (pure-4D part: yes, Ref9; $n$-dependent part: open), then $\int d^n\kh\,g(\kh^2)=g(0)+O(n)$ for the $\ell$- and $k$-integrated $g$. At $\kh=0$, $W^{EE}=1$ (only the zero mode) and $W^{cc}\propto n$. The two-loop odd function of theory B is then the bare 4D Weyl two-loop function with the fermion loop integrated first, independent of $\omega$, plus $O(n)$. This is the Adler--Bardeen photon-regulator value. In particular it is a nonlocal function with no local part. Not checked: the $K$ integral itself.
+
+\section{Relation to the one-loop theorems}
+The box theorem ($L_{\rm box}=\epsilon(w_2+w_4-w_1-w_3)/16\pi^2$), the triangle term $L$, and the width laws $\tau_{\rm tri}=2/(\rho+2)$, $\tau_{\rm box}=3/(\rho+3)$ all describe loops with $\Kh\neq0$ sampled at $\kh\to0$. In the two-loop 1PI three-photon function the single fermion loop has $\Kh=\kh-\kh=0$ at every $K$, so none of them enters, and no profile or ray prescription is needed. They would enter (i) at three loops, through the two-loop triangle as a vertex subgraph and through a triangle subgraph with one internal bulk leg (F4 Sec.~4), and (ii) in functions with external bulk legs \tC.
+
+\section{Status and weakest points}
+\begin{enumerate}[nosep]
+\item Computed (two codes): the transverse closed forms; the pointwise Ward identities, per level pair, converging to $10^{-8}$; $\Gamma_2(p,-p,0)=0$ at fixed $K$ (Feynman part); the one-loop control; the $\delta\omega$ zero (Ref9).
+\item Proved: no prescription at two loops (absolute convergence at $\mathrm{Re}\,n<-1$); $k_2^{\rm B}=0$; counterterm rows zero. The $\xi$ part is proved but not computed; it should vanish pointwise in $K$.
+\item Supported numerically (Ref9 only): UV finiteness of the pure-4D part after the angular integral (average $\propto(p/K)^2$).
+\item Open: pole cancellation for the $n$-dependent ($cc$, $\kh\neq0$) part, hence full finiteness and the $n\to0$ reduction to the bare 4D function. None of this affects $k_2^{\rm B}=0$, which holds pointwise in $K$.
+\item Not done: the full nonlocal two-loop function, three loops, external bulk legs, non-abelian ($d^{abc}$-type) two loops.
+\end{enumerate}
+
+\section{Scripts}
+\begin{center}\small\begin{tabular}{@{}lp{12cm}@{}}\toprule
+\texttt{tf7\_transverse.py} & closed forms of the arc factors from the displacement generating function\\
+\texttt{w1\_transverse.py} & closed forms vs explicit Fock matrices ($n=1$; $n=2$ Jordan--Wigner); small/large-$T$ limits\\
+\texttt{gen\_form.py} & FORM traces of the 24 sequences, $EE$ and $cc$; one-loop triangle\\
+\texttt{tf7\_eval.py} & proper-time evaluation of \eqref{eq:F}\\
+\texttt{t1\_triangle.py} & one-loop control: $C=i/12\pi^2$ on each leg, $\Gamma_{(1)}(p,-p,0)$\\
+\texttt{t2\_ward.py} & pointwise Ward identities\\
+\texttt{t3\_largeK.py} & large-$K$ scaling of the classes and of the sum (reliable only for $|K|\lesssim2$; withdrawn beyond, Sec.~5)\\
+\texttt{t4\_angular.py} & cross-polytope average of the $|K|^{-4}$ tail with the Duffy rule (withdrawn: does not resolve the soft layer; use Ref9's \texttt{r4\_tail.py})\\\bottomrule\end{tabular}\end{center}
+\end{document}

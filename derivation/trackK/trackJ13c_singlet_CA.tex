@@ -1,0 +1,86 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,slashed,hyperref}
+\newcommand{\eps}{\epsilon}
+\newcommand{\MS}{\overline{\rm MS}}
+\newcommand{\tagP}{\textbf{[P]}}
+\newcommand{\tagS}{\textbf{[S]}}
+\newcommand{\tagC}[1]{\textbf{[C:\,\texttt{#1}]}}
+\newcommand{\tagM}{\textbf{[M]}}
+\sloppy
+\title{J13c: the $C_A$ terms of Larin's singlet axial-current renormalization\\
+(three-loop $\langle A\,J_5\,A\rangle$ in QCD, $\langle A\,K\,A\rangle$, and the non-singlet check)}
+\author{}\date{}
+\begin{document}
+\maketitle
+\noindent Tags: \tagP\ argument written out here; \tagS\ sourced (TeX in \texttt{papers/}, line numbers); \tagC{file} computed in \texttt{calc/trackJ13c/} (\texttt{run\_all.sh}; FORM~4.3.1 + Forcer, one thread, under the shared lock; outputs \texttt{combine.out}, \texttt{zns\_qcd.out}, \texttt{count.out}, \texttt{run\_*.log}); \tagM\ from memory.
+Conventions as in \texttt{trackJ13\_singlet.tex}: $a=\alpha_s/4\pi$, $D=4-2\eps$, $\MS$, $Q^2=\mu^2$; Larin's $n_f$ means $2T_Fn_f$; $\xi$ is Larin's gauge parameter, gluon propagator $(g_{\mu\nu}-\xi q_\mu q_\nu/q^2)/q^2$ ($\xi=0$ Feynman, $\xi=1$ Landau). Everything here is $n_f$-independent (no closed quark loop besides the $J_5$ loop); the $C_Fn_f$ terms are those of G12.
+
+\section{Summary}
+\begin{enumerate}
+\item \emph{Larin's $C_FC_A$ term of the singlet $Z_5^s$ reproduced from scratch, general covariant gauge} \tagC{combine.out}, \emph{single code} (the referee, \texttt{calc/refJ13c}, did not recompute the gluon-state graphs). The three-loop gluon matrix element $\langle A\,J_5^\sigma(0)\,A\rangle$ (all 206 graphs with a $C_F^2$ or $C_FC_A$ colour coefficient, gluon and ghost loops included), the two-loop one (20 graphs) and the one-loop $\langle A\,K^\sigma(0)\,A\rangle$ (3 graphs, including the cubic term of $K^\mu$) give, with $Z_3$, $Z_a$ and the gauge-parameter renormalization as the only inputs,
+\[\frac{\langle A\partial J_5A\rangle_{\MS}}{\rm LO}\Big|_{n_f^0}=1+a\big[4C_F+C_A(6+2\xi-\tfrac12\xi^2)\big]+a^2\big[-6C_F^2+C_FC_A(\tfrac{323}9+8\xi-2\xi^2)+C_A^2(\text{not computed})\big],\]
+\[\frac{a\frac{n_f}2\langle AG\tilde GA\rangle_{\MS}}{\rm LO}\Big|_{n_f^0}=1+a\,C_A(6+2\xi-\tfrac12\xi^2)+a^2\,C_A^2(\text{not computed}),\]
+$Z_{MS}^s|_{a^2}=\frac{22}3C_FC_A\frac{a^2}\eps$ (no $C_F^2$ term, no $1/\eps^2$), and
+\[Z_5^s=1-4C_Fa+a^2\big(22C_F^2-\tfrac{107}9C_FC_A\big)+\dots,\]
+$\xi$-independent with $\xi$ kept symbolic throughout (the $8\xi-2\xi^2$ of the three-loop lhs is cancelled by $8X-4X$ from the one-loop functions). These are Larin's Eqs.~(\texttt{lhsres}) (l.~572--576: the $C_F$, $C_A$, $C_FC_A$, $C_F^2$ terms), (\texttt{rhsres}) (l.~614), (\texttt{zas}) (l.~432) and (\texttt{z5s}) (l.~632--634) \tagS, exactly, at general $\xi$. With G12 ($\frac{31}{18}C_Fn_f$, $\frac53C_Fn_f/\eps$) this is all of Larin's two-loop $Z_5^s$ and $Z_{MS}^s$ except the statement that their $C_A^2$ and $C_An_f$ terms vanish (lhs and rhs equal there), which is taken from Larin.
+\item \emph{Non-singlet check, QCD} \tagC{zns\_qcd.out}. The two-loop quark vertex (10 graphs, both scalar projections, Larin's condition with $Z_2$) gives $Z_5^{ns}=1-4C_Fa+a^2(22C_F^2-\frac{107}9C_FC_A)$ and $Z_{MS}^{ns}=1+\frac{22}3C_FC_A\frac{a^2}\eps$ ($n_f=0$), identically in symbolic $\xi$ and with no $\zeta_2$ or $\zeta_3$ left in the $a^2$ term of $Z_5^{ns}$, Larin's Eqs.~(\texttt{z5}), (\texttt{za}) (hep-ph/9302240 l.~140--142, 231--236) \tagS. \emph{Two codes}: the referee's independent computation (\texttt{calc/refJ13c}: own Feynman rules, hand-built topologies, explicit SU(2,3,4) colour, exact $D$-dimensional projector, full two-loop $Z_2$) gives the same $Z_5^{ns}$ and $Z_{MS}^{ns}$. So $Z_5^s$ and $Z_5^{ns}$ have the same $C_FC_A$ term, computed independently on gluon and on quark states (the quark-state value two-code, the gluon-state value single-code): Larin's statement (l.~636--637) that they differ only in the $C_Fn_f$ term is now checked for the $C_FC_A$ and $C_F^2$ terms; the $C_Fn_f$ difference is G12.
+\item \emph{$Z_{GJ}$.} $Z_{GJ}=12C_F\,a/\eps$ (G12, computed in QED). It has no $C_A$ term at this order \tagP: the one-loop mixing of $K^\mu$ into $J_5^\mu$ is fixed by the one-loop $\langle\psi K\bar\psi\rangle$ graph (both legs of the bilinear part of $K$ on the quark line, colour $T^aT^a=C_F$); the cubic part of $K$ only feeds $\langle\psi K\bar\psi A\rangle$, which the gauge-invariant $J_5$ counterterm does not need. Consistent with Chen 2304.13814 l.~635 (leading $Z_{KJ}=12C_F a_s/\eps$, same in Larin's and Kreimer's schemes) \tagS. Not computed in QCD.
+\item \emph{Not computed}: the $C_A^2$ and $C_An_f$ terms of either matrix element (they cancel in $Z_5^s$ according to Larin, l.~573--582 vs 612--622; testing this needs the three-loop lhs graphs with $\le3$ quark-gluon vertices on the $J_5$ loop and two-quark-loop graphs, plus the two-loop $\langle AKA\rangle$); the $C_A$ terms of $Z_{MS}^s$ at $a^3$. Cost estimate in Sec.~\ref{sec:cost}.
+\end{enumerate}
+
+\section{Engine \tagP}
+\paragraph{Graphs.} \texttt{qcdgen.py} generates every graph from the vertex multiset: all Wick contractions of labelled legs (quark-gluon vertices fixed by their position along the $J_5$ loop or the open line, which removes the $n_q!$), filtered for connectedness, one-particle irreducibility, no self-loops and no scaleless vacuum pieces (a piece hanging from one vertex with no external momentum), and grouped into isomorphism classes by minimizing over the relabelling group (permutations of equal 3-gluon, ghost, 4-gluon vertices and leg permutations of the symmetric vertices). Weight of a class $=\#$contractions$/|$group$|=1/|{\rm Aut}|$; $-1$ per quark and ghost loop. The counts reproduce the QED ones of \texttt{calc/trackJ13} (2, 12, 90) and the textbook one-loop ones (gluon self-energy: gluon loop $\frac12$, ghost loop, tadpoles dropped).
+\paragraph{Feynman rules (Euclidean).} $D_\mu=\partial_\mu+igA^aT^a$, $F^a=\partial A^a-\partial A^a-gf^{abc}A^bA^c$, weight $e^{-S}$; quark propagator $-i\slashed k/k^2$, vertex $-i\gamma_\alpha T^a$ (identical to \texttt{calc/trackJ13}), gluon propagator as above, ghost propagator $1/k^2$; 3-gluon $-if^{abc}[\delta_{\alpha\beta}(k_1-k_2)_\gamma+{\rm cycl.}]$ (momenta incoming), 4-gluon $-[f^{abe}f^{cde}(\delta_{\alpha\gamma}\delta_{\beta\delta}-\delta_{\alpha\delta}\delta_{\beta\gamma})+2\ {\rm perms}]$, ghost $+if^{abc}p_\mu$ ($p$ entering through the antighost leg). Operators: Larin's $J_5^\mu\propto\epsilon^{\mu\nu_1\nu_2\nu_3}\gamma_{\nu_1\nu_2\nu_3}$ (l.~407) at $q=0$; $K^\mu=4\epsilon^{\mu\nu\rho\sigma}(A^a_\nu\partial_\rho A^a_\sigma-\frac13gf^{abc}A^a_\nu A^b_\rho A^c_\sigma)$, i.e.\ Larin's Eq.~(\texttt{k}) (l.~486--488) with $g\to-g$, the sign that makes $\partial_\mu K^\mu=\epsilon FF$ with the $F$ above; vertices $4i\epsilon_{\mu\alpha\rho\beta}(k_\beta-k_\alpha)_\rho\delta^{ab}$ and $-8f^{abc}\epsilon_{\mu\alpha\beta\gamma}$. Projector $\epsilon_{\mu\mu_1\mu_2\nu}Q^\nu$, all indices and $\epsilon$'s $D$-dimensional (Larin l.~205--223, 548--556), as in \texttt{calc/trackJ13}.
+\paragraph{Colour.} Exact, by birdtracks ($f^{abc}=-2i\,{\rm tr}([T^a,T^b]T^c)$, Fierz), for $SU(N)$, $N=2,\dots$, and solved exactly for the homogeneous polynomial in $C_F,C_A$ (over-determined, consistency asserted); cross-checked against explicit-matrix contraction in $SU(3)$ on random graphs. Normalized to the LO colour ($T_F\delta^{ab}$ for the lhs, $\delta^{ab}$ for the rhs, $\delta_{ij}$ for the quark vertex).
+\paragraph{Checks of the rules} \tagC{combine.out}. (i) One-loop gluon self-energy transverse ($Q_\mu Q_\nu$ projection $=0$), pole $C_A(\frac53+\frac\xi2)/\eps\times(Q^2\delta-QQ)$, the $C_A$ part of $Z_3$. (ii) $L_1(\eps)$, $L_2|_{C_F}$, $R_0$ equal to the QED engine ($L_1(0)=-288i$, $R_0(0)=48i$, $L_2|_{C_F}/L_1(0)=4$). (iii) Two-loop lhs and one-loop rhs: poles cancel against $Z_3Z_a$ for every $\xi$, and both finite $C_A$ parts are $6+2\xi-\frac12\xi^2$, Larin's (l.~573, 614) \tagS; this tests the 3-gluon, ghost and both $K$ vertices together. (iv) The $C_F^2$ three-loop part reproduces the QED value of \texttt{calc/trackJ13} (see below).
+
+\section{Renormalization \tagP}
+\[\frac{\langle A\partial J_5A\rangle_R}{\rm LO}=Z_{MS}^sZ_3Z_a\,\frac{L_1+aZ_aL_2(\xi_0)+a^2Z_a^2L_3}{L_1(0)},\qquad
+\frac{a\frac{n_f}2\langle AG\tilde GA\rangle_R}{\rm LO}=Z_3Z_{G\tilde G}\,\frac{R_0+aR_1(\xi_0)}{R_0(0)},\]
+$Z_3=1+C_A(\frac53+\frac\xi2)\frac a\eps$, $Z_a=Z_{G\tilde G}=1-\frac{11}3C_A\frac a\eps+\dots$ (Larin Eq.~(\texttt{two}) l.~597, his ansatz (\texttt{restr})), $1-\xi_0=Z_3(1-\xi)$. For the $C_FC_A$ and $C_F^2$ terms at $a^2$ only $Z_3^{(1)}$, $Z_a^{(1)}$ (times $L_2|_{C_F}$) and $Z_{MS}^s$ enter: $Z_3$, $Z_a$ have no $C_F$ at one loop and their two-loop $C_F$ parts come with $n_f$; $L_2|_{C_F}$ is $\xi$-free, so the $\xi$ renormalization only produces $C_A^2$. The rhs has no $C_FC_A$ or $C_F^2$ term at $a^2$ ($C_F$ needs a quark loop, hence $n_f$; $Z_{GJ}\langle\partial J_5\rangle$ is $C_Fn_f$). Hence
+\[Z_5^s\big|_{a^2C_FC_A}=-Y+8X_{\rm lhs}-4X_{\rm rhs},\qquad X=6+2\xi-\tfrac12\xi^2,\quad Y=\text{lhs }a^2C_FC_A\text{ coefficient}.\]
+The single unknown fitted is the $a^2/\eps$ coefficient of $Z_{MS}^s$ (its $C_FC_A$ and $C_F^2$ parts), from finiteness of the lhs.
+
+\section{Results \tagC{combine.out}}
+\begin{center}\begin{tabular}{lll}\toprule
+& this work & Larin hep-ph/9302240\\\midrule
+gluon self-energy, $Q_\mu Q_\nu$ projection & $0$ & ---\\
+gluon self-energy pole$/(Q^2\delta-QQ)$ & $C_A(\frac53+\frac\xi2)/\eps$ & ($Z_3$, standard)\\
+lhs, $a$ & $4C_F+C_A(6+2\xi-\frac12\xi^2)$ & same (l.~573)\\
+rhs, $a$ & $C_A(6+2\xi-\frac12\xi^2)$ & same (l.~614)\\
+lhs, $a^2$, $1/\eps^2$ ($C_F^2$, $C_FC_A$) & $0$, $0$ & ---\\
+$Z_{MS}^s$, $a^2/\eps$: $C_F^2$, $C_FC_A$ & $0$, $\frac{22}3$ & $0$, $\frac{22}3$ (l.~432)\\
+lhs, $a^2$, $C_F^2$ & $-6$ & $-6$ (l.~577)\\
+lhs, $a^2$, $C_FC_A$ & $\frac{323}9+8\xi-2\xi^2$ & same (l.~574)\\
+$Z_5^s$, $a$ & $-4C_F$ & $-4C_F$\\
+$Z_5^s$, $a^2$: $C_F^2$, $C_FC_A$ & $22$, $-\frac{107}9$ ($\xi$-free) & $22$, $-\frac{107}9$ (l.~634)\\\bottomrule\end{tabular}\end{center}
+The $C_F^2$ value $-6$ is the QED number of \texttt{calc/trackJ13} recomputed with the new engine (same 90 graphs, colour $C_F^2$ part).
+\paragraph{Class split (bare, gauge dependent, for the record).} The $C_FC_A$ part of the bare three-loop lhs, normalized to $L_1(0)$, by vertex class $(n_q,n_{3g},n_{gh})$: $(6,0,0)$ (crossed QED-type graphs, colour $C_F-\frac{C_A}2$ etc.): pole $(\frac{14}3\xi-\frac{25}6)/\eps$; $(5,1,0)$: $(\frac{19}2-\frac{19}3\xi)/\eps$; $(4,2,0)$ (gluon-loop insertion and two 3-gluon vertices): $(\frac{59}6-\frac\xi3)/\eps$; $(4,0,2)$ (ghost-loop insertion): $\frac1{6\eps}$; no $1/\eps^2$ in any class; finite parts contain $\zeta_3$ class by class (e.g.\ Feynman gauge $-\frac{203}{12}+\frac{64}3\zeta_3$, $\frac{1933}{36}-\frac{148}3\zeta_3$, $\frac{617}9-39\zeta_3$, $\frac43-\zeta_3$), which cancels in the sum. 4-gluon-vertex graphs have no $C_F$ (colour $C_A^2$ only), as must graphs with $\le3$ quark-gluon vertices on the $J_5$ loop \tagP: a single trace of $\le3$ generators reduces to $T_F\times$ adjoint invariants ($\mathrm{tr}\,T^aT^bT^c=\frac{T_F}2(d^{abc}+if^{abc})$, and $d^{abc}$ contracted with a pure $f$-web of two open adjoint legs vanishes, the adjoint having no cubic Casimir), so $C_F$ needs $\ge4$ generators on the trace.
+
+\section{Non-singlet, QCD \tagC{zns\_qcd.out}}
+Open quark line through $J$ (Larin form) or $\gamma^\mu$ at $q=0$, every inner position of $J$; 1 one-loop and 10 two-loop graphs (6 abelian, 2 with a 3-gluon vertex, gluon-loop and ghost-loop insertions). Condition $Z_2[Z_5Z_{MS}\Gamma_A(a_0,\xi_0)-\Gamma_V(a_0,\xi_0)]\to0$, $Z_2=1-C_F(1-\xi)a/\eps$, each scalar projection ($\epsilon^{\mu abc}\gamma_{cba}$ resp.\ $\gamma^\mu$, and $Q^\mu\times$ the same with $Q$) normalized to its own $D$-dimensional tree, exactly the extraction of \texttt{calc/trackJ13/zns\_proj.py}. The one-loop $Z_2$ suffices at $a^2$: the bracket $Z_5Z_{MS}\Gamma_A-\Gamma_V$ vanishes at tree level, so the $a^2$ term of $Z_2$ multiplies zero (unlike the abelian case flagged by the J13 referee, where $Z_2$ multiplied a non-vanishing tree). Confirmed by the referee (\texttt{calc/refJ13c/assemble.out}), who fits the full two-loop $Z_2$ from finiteness of the vector vertex ($C_F^2$ part $\frac3{4\eps}$, $C_FC_A$ part $(-\frac{17}4+\frac54\xi-\frac18\xi^2)/\eps$ at $a^2$) and finds the same $Z_5^{ns}$, $Z_{MS}^{ns}$. Both projections, symbolic $\xi$: $a$ pole and $a^2$ double pole vanish, $Z_5^{ns}=1-4C_Fa+a^2(22C_F^2-\frac{107}9C_FC_A)$, $Z_{MS}^{ns}=1+\frac{22}3C_FC_A\,a^2/\eps$, no $\xi$, $\zeta_2$ or $\zeta_3$ left.
+
+\paragraph{Reference values for future second codes} (from the referee's \texttt{calc/refJ13c/assemble.out}, not regenerated in this code's per-topology split). Bare two-loop $1/\eps$ poles of (axial projection $-$ vector form factor) per topology, $a^2$ units, general $\xi$, no $1/\eps^2$ in any: rainbow $0$; crossed $2C_F(C_A-2C_F)(\xi-1)$; 3-gluon $-3C_AC_F(\xi-2)$; gluon-loop insertion $C_AC_F(6\xi+19)/6$; ghost-loop insertion $C_AC_F/6$. Ward identity per topology holds exactly to $O(\eps)$ there.
+
+\section{Cost and what remains}\label{sec:cost}
+\begin{itemize}
+\item Computed: lhs one loop 2 graphs, two loops 20, three loops 206 (the subset with $C_F^2$ or $C_FC_A$ colour: 90 with six quark-gluon vertices, 80 with five plus a 3-gluon vertex, 24 with four plus two 3-gluon vertices, 12 with a ghost loop; out of 90+80+54+12+8 generated graphs with $\ge4$ quark-gluon vertices); rhs 1+3 graphs; non-singlet 1+1+10; all at symbolic $\xi$. Forcer: 1--40\,s per three-loop graph, $<100$\,MB, about 40\,min in total on one thread; generation and colour about 15\,s.
+\item Not computed, cost estimate: the $C_A^2$ part of the three-loop lhs needs in addition the graphs with two or three quark-gluon vertices on the $J_5$ loop (up to four 3-gluon vertices, ghost loops, 4-gluon vertices); the $C_An_f$ part needs a second quark loop; the rhs needs the two-loop $\langle AKA\rangle$ (pure gauge and one quark loop) with $Z_3$ and $Z_{G\tilde G}$ at two loops. The Forcer cost is of the same order as here (a few hundred graphs, minutes each at most). The bottleneck is the generator: it enumerates labelled contractions, $13!!\times3!=8\times10^5$ for three 3-gluon vertices with a group of order $1296$, i.e.\ $10^9$ canonicalizations, too slow in pure Python; a smarter orbit enumeration (or QGRAF, not installed) is needed. None of these terms enters $Z_5^s$ at $a^2$ unless Larin's lhs/rhs equality of them fails.
+\end{itemize}
+
+\section{Weak points}
+\begin{itemize}
+\item Single code for the gluon-state (singlet) pieces; the non-singlet $C_FC_A$ constants are two-code (\texttt{calc/refJ13c}). The engine is new (generator, colour, non-abelian rules); it is validated by the checks of Sec.~2 (transversality, $Z_3$, Larin's one-/two-loop $C_A$ functions at general $\xi$, the QED values, the non-singlet constants), not by an independent second code.
+\item The relative sign of the cubic term of $K^\mu$ is derived ($\partial K=\epsilon FF$ in our conventions); a wrong sign would spoil the $\xi$-dependent pole cancellation in $R_1$, which is observed.
+\item $Z_{G\tilde G}=Z_a$ (Larin's ansatz) is used at one loop only, where it is the statement that $R_1$ is finite (checked).
+\item Larin's lhs/rhs equality of the $C_A^2$ and $C_An_f$ terms is taken from him, so ``$Z_5^s$ complete at $a^2$'' rests on it; these terms are not computed.
+\end{itemize}
+
+\section{Proposed index changes}
+\begin{itemize}
+\item \textbf{G12}: replace ``$C_A$ terms not computed'' by: ``$C_A$ terms (J13c). (a) Non-singlet in QCD: $Z_5^{ns}=1-4C_Fa+a^2(22C_F^2-\frac{107}9C_FC_A)$, $Z_{MS}^{ns}=1+\frac{22}3C_FC_Aa^2/\eps$ ($n_f=0$), identically in $\xi$, both projectors: ESTABLISHED, two codes (calc/trackJ13c, calc/refJ13c). (b) Singlet: three-loop lhs $C_FC_A$ coefficient $\frac{323}9+8\xi-2\xi^2$, one-loop $C_A$ functions $6+2\xi-\frac12\xi^2$ of lhs and rhs, $Z_{MS}^s|_{C_FC_A}=\frac{22}3a^2/\eps$, and $Z_5^s|_{C_FC_A}=-\frac{107}9$ ($\xi$-free): SINGLE-CODE (calc/trackJ13c; 206 three-loop graphs), consistent with Larin and equal to the two-code non-singlet value. $C_F^2$ value $-6$ second engine. (c) $C_A^2$, $C_An_f$: not computed (Larin's lhs = rhs taken from him). (d) $Z_{GJ}$ has no $C_A$ at $O(a)$ [P, colour].'' N: derivation/trackK/trackJ13c\_singlet\_CA.tex. C: calc/trackJ13c. R: derivation/trackK/referee\_report\_J13c\_singlet\_CA.md (calc/refJ13c).
+\item \textbf{A8}: add ``$Z_5^{ns}$ gauge independence confirmed in QCD at two loops ($C_FC_A$, $n_f=0$), general covariant gauge, two codes (J13c, refJ13c)''.
+\item \textbf{J13} open list: replace ``$C_A$ terms of $Z_5^s$'' by ``second code for the three-loop singlet $C_FC_A$ pieces; $C_A^2$ and $C_An_f$ lhs = rhs (untested)''; keep three-loop LbL reading dependence, $\Delta r^{(2)}$, quark-state check of the finite $\frac32C_Fn_f$.
+\end{itemize}
+\end{document}

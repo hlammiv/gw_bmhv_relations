@@ -1,0 +1,19 @@
+PASS (1) triangle, khat = 0: Bose symmetric, |C| = 1/12pi^2  C/(i/12pi^2) = [1.+0.j 1.+0.j 1.+0.j]
+PASS (1) the two orientations have equal odd parts (d^abc only)
+PASS (1) one bulk leg lam = 0.5: F = 0.7186193 (trackF4)  F = 0.71861929
+PASS (2) C4 (4D log-divergent odd coefficient per colour ordering) = 0 identically
+PASS (2) 4D box finite, quadrature order 7 vs 9  2.3e-07  (|A| = 4.9623e-03, 31s)
+PASS (3) box: reversed orientation = - box at finite khat (odd part is C-odd)  |A + A_rev|/|A| = 1.3e-15, |A - A_rev|/|A| = 2.00
+PASS (3) 4D box: reversed orientation = - box  1.8e-15
+PASS (4) colour-ordered WI on the 4D leg 1, legs 2,3,4 bulk (3 directions) (quadrature-limited: falls with order)  rel dev 1.4e-05 (box order 6) -> 2.2e-07 (order 9), |lhs| = 3.105e-03
+PASS (4) colour-ordered WI on the 4D leg 1, only leg 4 bulk (quadrature-limited: falls with order)  rel dev 1.6e-06 (box order 6) -> 3.5e-09 (order 9), |lhs| = 3.216e-03
+   eps-coefficients of D2_pq: {(1, 2): np.complex128(8+0j), (1, 3): np.complex128(0j), (1, 4): np.complex128(8+0j), (2, 3): np.complex128(-8+0j), (2, 4): np.complex128(0j), (3, 4): np.complex128(8+0j)}  F: (4+0j)
+   L_box = eps x sum lambda_i w_i, lambda * 32 pi^2 * 6 = [-12.+0.j  12.+0.j -12.+0.j  12.+0.j]
+PASS (6) L_box(1/4,1/4,1/4,1/4) = 0 (cyclic covariance)
+PASS (6) L_box is eps x (affine in w): lambda_i sum and linearity
+PASS (5) box ray limit random (3 dir.): w = [0.409 0.047 0.349 0.195]  |A - A4D - L|/|A4D| = 1.1e-03, 1.6e-05; eps-coef measured -3.272505e-03 vs -3.272538e-03
+PASS (5) box ray limit one bulk leg: w = [0. 0. 1. 0.]  |A - A4D - L|/|A4D| = 1.4e-03, 2.0e-05; eps-coef measured -6.332517e-03 vs -6.332574e-03
+PASS (5) box ray limit B-type (3 equal + 1): w = [0.208 0.208 0.208 0.376]  |A - A4D - L|/|A4D| = 9.0e-04, 1.2e-05; eps-coef measured 1.062489e-03 vs 1.062512e-03
+PASS (5) box ray limit near-cancelling V: w = [ 4.   4.4 -8.4  1. ]  |A - A4D - L|/|A4D| = 4.2e-04, 4.3e-06; eps-coef measured 6.205922e-02 vs 6.205922e-02
+
+FAILURES: none

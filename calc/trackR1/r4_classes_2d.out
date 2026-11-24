@@ -1,0 +1,66 @@
+--- background free(apbc): total flux/2pi = +0.000
+   C0  overlap          GW res 2.1e-15  s_min(A) 1.000  index +0.000000  sum|q + theta/2pi| 1.217e-13  sum|q - q_ov| 0.000e+00  far-weight 7.473e-01  ||R'|| 1.00
+   C0' ultralocal       GW res 3.0e-15  s_min(A) 1.000  index +0.000000  sum|q + theta/2pi| 1.098e-13  sum|q - q_ov| 6.140e-14  far-weight 7.543e-01  ||R'|| 2.00
+   C1  exponential      GW res 5.8e-15  s_min(A) 0.203  index +0.000000  sum|q + theta/2pi| 1.918e-13  sum|q - q_ov| 1.008e-13  far-weight 7.529e-01  ||R'|| 0.98
+   C2  Gevrey           GW res 5.3e-15  s_min(A) 0.781  index +0.000000  sum|q + theta/2pi| 1.127e-13  sum|q - q_ov| 7.450e-14  far-weight 7.557e-01  ||R'|| 1.00
+   C3s |p|, summable    GW res 3.8e-15  s_min(A) 1.001  index +0.000000  sum|q + theta/2pi| 1.088e-13  sum|q - q_ov| 8.127e-14  far-weight 7.490e-01  ||R'|| 2.41
+   C3u 1/|p|, singular  GW res 2.4e-15  s_min(A) 1.053  index +0.000000  sum|q + theta/2pi| 1.265e-13  sum|q - q_ov| 6.073e-14  far-weight 7.542e-01  ||R'|| 3.70
+   C5' 1/p^2            GW res 4.9e-15  s_min(A) 1.031  index +0.000000  sum|q + theta/2pi| 1.706e-13  sum|q - q_ov| 1.060e-13  far-weight 7.417e-01  ||R'|| 8.31
+--- background bump Q=1: total flux/2pi = +1.000
+   C0  overlap          GW res 4.4e-15  s_min(A) 1.000  index -1.000000  sum|q + theta/2pi| 2.809e-01  sum|q - q_ov| 0.000e+00  far-weight 6.161e-03  ||R'|| 1.00
+   C0' ultralocal       GW res 5.8e-15  s_min(A) 0.999  index -1.000000  sum|q + theta/2pi| 2.815e-01  sum|q - q_ov| 3.732e-03  far-weight 6.261e-03  ||R'|| 2.00
+   C1  exponential      GW res 8.2e-15  s_min(A) 0.201  index -1.000000  sum|q + theta/2pi| 3.090e-01  sum|q - q_ov| 1.022e-01  far-weight 1.560e-02  ||R'|| 0.99
+   C2  Gevrey           GW res 8.1e-15  s_min(A) 0.758  index -1.000000  sum|q + theta/2pi| 2.933e-01  sum|q - q_ov| 4.469e-02  far-weight 1.358e-02  ||R'|| 1.00
+   C3s |p|, summable    GW res 4.9e-15  s_min(A) 0.997  index -1.000000  sum|q + theta/2pi| 2.838e-01  sum|q - q_ov| 1.712e-02  far-weight 6.985e-03  ||R'|| 2.41
+   C3u 1/|p|, singular  GW res 6.8e-15  s_min(A) 0.969  index -1.000000  sum|q + theta/2pi| 2.845e-01  sum|q - q_ov| 1.081e-02  far-weight 8.740e-03  ||R'|| 3.99
+   C5' 1/p^2            GW res 6.9e-15  s_min(A) 0.862  index -1.000000  sum|q + theta/2pi| 3.055e-01  sum|q - q_ov| 6.387e-02  far-weight 2.636e-02  ||R'|| 9.93
+--- background dipole Q=0: total flux/2pi = -0.000
+   C0  overlap          GW res 4.4e-15  s_min(A) 1.000  index +0.000000  sum|q + theta/2pi| 2.659e-01  sum|q - q_ov| 0.000e+00  far-weight 2.871e-01  ||R'|| 1.00
+   C0' ultralocal       GW res 5.4e-15  s_min(A) 1.000  index +0.000000  sum|q + theta/2pi| 2.664e-01  sum|q - q_ov| 3.300e-03  far-weight 2.876e-01  ||R'|| 2.00
+   C1  exponential      GW res 6.7e-15  s_min(A) 0.202  index +0.000000  sum|q + theta/2pi| 2.874e-01  sum|q - q_ov| 9.263e-02  far-weight 3.042e-01  ||R'|| 0.99
+   C2  Gevrey           GW res 7.4e-15  s_min(A) 0.775  index -0.000000  sum|q + theta/2pi| 2.728e-01  sum|q - q_ov| 3.694e-02  far-weight 2.939e-01  ||R'|| 1.00
+   C3s |p|, summable    GW res 4.9e-15  s_min(A) 0.999  index +0.000000  sum|q + theta/2pi| 2.682e-01  sum|q - q_ov| 1.563e-02  far-weight 2.897e-01  ||R'|| 2.41
+   C3u 1/|p|, singular  GW res 7.2e-15  s_min(A) 1.006  index -0.000000  sum|q + theta/2pi| 2.684e-01  sum|q - q_ov| 9.317e-03  far-weight 2.874e-01  ||R'|| 4.14
+   C5' 1/p^2            GW res 6.1e-15  s_min(A) 0.976  index +0.000000  sum|q + theta/2pi| 3.168e-01  sum|q - q_ov| 1.247e-01  far-weight 3.017e-01  ||R'|| 10.84
+   ok  GW relation {g5,D'} = D' g5 R' D' holds for every class and background (it is algebraic)
+   ok  index -1/2 Tr g5 R'D' is the same integer as the overlap's for every class (ker D' = ker D_ov)
+   ok  Q = 1: |index| = 1
+   bump Q=1: sum|q - q_ov| for C0'..C3s: 3.73e-03 1.02e-01 4.47e-02 1.71e-02 ; C3u, C5': 1.08e-02 6.39e-02
+   dipole Q=0: sum|q - q_ov| for C0'..C3s: 3.30e-03 9.26e-02 3.69e-02 1.56e-02 ; C3u, C5': 9.32e-03 1.25e-01
+--- ||R'|| = max r(spec(-Delta)) on free apbc lattices
+   C0  overlap          L = 16, 32, 64:     1.000     1.000     1.000
+   C0' ultralocal       L = 16, 32, 64:     1.990     1.998     1.999
+   C1  exponential      L = 16, 32, 64:     0.963     0.990     0.998
+   C2  Gevrey           L = 16, 32, 64:     1.000     1.000     1.000
+   C3s |p|, summable    L = 16, 32, 64:     2.407     2.413     2.414
+   C3u 1/|p|, singular  L = 16, 32, 64:     2.804     4.603     8.203
+   C5' 1/p^2            L = 16, 32, 64:     4.253    13.980    52.887
+   ok  C0..C3s: ||R'|| bounded uniformly in L
+   ok  C3u: ||R'|| ~ L, C5': ||R'|| ~ L^2 (unbounded: the mass-protection bound of Prop. mass fails)
+--- free continuum test: |D'(p) - D_ov(p)| / |p| as p -> 0 along p = t (1, 0.6)
+   C0  overlap          t = 1e-2, 1e-3, 1e-4: 2.104e-16 2.030e-19 1.643e-16
+   C0' ultralocal       t = 1e-2, 1e-3, 1e-4: 9.912e-08 9.913e-11 9.913e-14
+   C1  exponential      t = 1e-2, 1e-3, 1e-4: 3.965e-07 3.965e-10 3.965e-13
+   C2  Gevrey           t = 1e-2, 1e-3, 1e-4: 5.831e-03 5.831e-04 5.831e-05
+   C3s |p|, summable    t = 1e-2, 1e-3, 1e-4: 3.400e-05 3.400e-07 3.400e-09
+   C3u 1/|p|, singular  t = 1e-2, 1e-3, 1e-4: 2.343e-01 2.352e-01 2.353e-01
+   C5' 1/p^2            t = 1e-2, 1e-3, 1e-4: 9.914e-01 9.999e-01 1.000e+00
+   ok  C0..C3s: D'(p) = D_ov(p) + o(|p|): correct free continuum limit
+   ok  C3u, C5': D'(p) - D_ov(p) = O(|p|): wrong free continuum limit (marginal/relevant gamma5-even term)
+--- density vs continuum anomaly: sum_x |q(x) + theta(x)/2pi| for bump Q = 1 of width w on L = 8w (apbc)
+   class                 sum|q + thetabar/2pi|: w = 1.5 (L=12), 3 (L=24), 4.5 (L=36), ratio 1.5/4.5 | sum|q - q_ov|: same w, ratio
+   C0  overlap           3.324e-02 1.017e-02 4.726e-03   7.03  |  0.000e+00 0.000e+00 0.000e+00    -
+   C0' ultralocal        3.982e-02 1.186e-02 5.479e-03   7.27  |  6.623e-03 1.691e-03 7.525e-04   8.80
+   C1  exponential       1.698e-01 6.487e-02 3.161e-02   5.37  |  1.383e-01 5.477e-02 2.689e-02   5.14
+   C2  Gevrey            8.615e-02 3.631e-02 1.854e-02   4.65  |  5.558e-02 2.639e-02 1.384e-02   4.02
+   C3s |p|, summable     6.128e-02 1.847e-02 8.589e-03   7.13  |  2.803e-02 8.300e-03 3.863e-03   7.26
+   C3u 1/|p|, singular   4.409e-02 1.448e-02 1.290e-02   3.42  |  1.608e-02 1.461e-02 1.483e-02   1.08
+   C5' 1/p^2             4.885e-02 1.005e-01 1.267e-01   0.39  |  6.277e-02 1.062e-01 1.307e-01   0.48
+   ok  C0..C3s: Jacobian density -> -F/2pi pointwise as the field is made smoother (overlap: L1 deviation ~ 1/w^2)
+   ok  C0'..C3s: q' - q_ov -> 0 as the field is made smoother (ratio > 4 for w 1.5 -> 4.5)
+   ok  C3u: q' - q_ov does not decrease (stalls); C5': it grows: Jacobian density not that of the overlap in the continuum limit
+--- tautological R_A = g5{g5, D_W^-1} (Wilson, massless, apbc)
+   bump Q=1: -1/2 Tr g5 R_A D_W = +6.66e-15;  sum_(r<=4) q = +0.1047  (flux/2pi there +0.8567);  sum_(r>4) q = -0.1047;  max_(r>7)|q| = 4.14e-04
+   ok  Wilson tautological R: total = 0 exactly, and near the flux q carries < 30% of the flux (no index, no anomaly density)
+   dipole Q=0: -1/2 Tr g5 R_A D_W = -3.89e-15;  sum_(r<=4) q = -0.3647  (flux/2pi there +0.3728);  sum_(r>4) q = +0.3647;  max_(r>7)|q| = 1.70e-02
+ALL CHECKS PASSED

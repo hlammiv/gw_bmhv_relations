@@ -1,0 +1,168 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,slashed,geometry,hyperref,booktabs,enumitem}
+\geometry{margin=1in}
+\newcommand{\sla}[1]{\slashed{#1}}
+\newcommand{\st}[1]{\textsf{[#1]}}
+\newcommand{\kh}{\hat k}
+\newcommand{\Kh}{\hat K}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\gf}{\gamma_5}
+\newcommand{\Str}{\mathrm{Str}}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\GPT}{\Gamma_{\rm PT}}
+\title{Track F5: the $\hat K=0$ odd sector of theory B\\ limits, obstructions, and a field-level prescription}
+\date{\today}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Labels.} \st{D} derived here; \st{N:\,p$k$} computed by \texttt{calc/trackF5/p$k$\_*.py} or \texttt{s0\_derive.py} (each script asserts and exits non-zero on failure; \texttt{run\_all.sh} runs all four, about 10 min, one thread);
+\st{C} argument without a check; \st{Prev} result of \texttt{trackF\_odd.tex} (Track F4) or earlier Track F notes, quoted; \st{M} literature from memory.
+The code reuses from \texttt{calc/trackF4/tf4\_common.py} only the $\gamma$-trace tensors, the simplex rule and the explicit transverse matrices. The latter serve only as an independent check of the new closed forms. Conventions and normalization are those of \texttt{trackF\_odd.tex}: $C\equiv C_{\rm sym}=i/12\pi^2$ per leg per unit $Y^3$. $\GPT$ is the proper-time value of the bare Weyl triangle at $\hat K=0$ (Feynman parameters before $T$). Track F4 imposed $\GPT$; it is Bose symmetric.
+
+\paragraph{Referee changes.} Referee report \texttt{referee\_report\_khat0.md} (independent code \texttt{calc/refF7/}) found no number wrong. It reproduced the closed forms, Theorem~1 on new rays and a second momentum set, the profile weights with the true amplitude, point splitting, $AVV=i/2\pi^2$ and the SM bookkeeping. Changes made here:
+(1)~The field-level rule is external input, equivalent to the $S_3$-symmetric routing average. It is Bose symmetric by construction, and for one $U(1)$ its value follows from exchangeability. Its added content is that this value is the $\epsilon\to0$ limit of finite, bulk-gauge-invariant theory-B amplitudes.
+(2)~The width ratios give a one-parameter-per-ratio \emph{subfamily} of the Bardeen counterterms, tied to $d_{abc}$, that contains the gauge-conserving endpoints. They do not give the full Bardeen space (two-$U(1)$ counting in (b)).
+(3)~The gauged limit is stated as $\epsilon_g=0$, using the exact Ward identity for $\kh=0$ legs.
+(4)~The $G\times U(1)$ mixed box is no longer claimed: Bose symmetry allows $\epsilon f^{abc}AAAB$. The $\epsilon_G=0$ route is marked \st{C}, and the missing non-abelian pieces are listed.
+(5)~The order-of-limits ``non-commuting'' claim is withdrawn; in a Gaussian model the two orders agree.
+(6)~O2 is restricted to bulk-gauge-invariant partners of a bulk Weyl field.
+(7)~Corrections to Theorem~1 are $O(s^2\ln s)$.
+(8)~The $n\le1$ conditional-convergence caveat is now in the answer box.
+(9)~Anomaly-free means all $d_{abc}=0$, global currents included.
+(10)~A numerics note on exact $\Kh=0$ cancellation is added.
+
+\paragraph{Question.} Track F4 found that theory B does not regulate the odd triangle at $\hat K=\sum_i\kh_i=0$. Its Bose-symmetric value is imposed, and the one-bulk-leg limit $\hat K\to0$ gives $(3,0,0)C$ instead. Can the $\hat K=0$ odd sector be fixed from within the regulator, also beyond one $U(1)$?
+
+\begin{center}\fbox{\parbox{0.94\textwidth}{\textbf{Answer.}
+(1)~\emph{Leg-level limits cannot do it.} The limit of the regulated triangle as all $\kh_i\to0$ along a ray is $\GPT+L(w)$, with $w_i=\kh_i\!\cdot\!\Kh/\Kh^2$. The set of these limits is exactly $\GPT$ plus \emph{every} odd local polynomial, i.e.\ the full routing ambiguity \st{D; N:\,p2}.
+(2)~\emph{Nothing built from the defect alone can do it at $\hat K=0$.} The transverse factor there is a $T$-independent index, or its UV weight tends to $1$ \st{D}. A twist compatible with the Lie bracket is a gauge transformation and keeps $\hat K=0$ \st{D; N:\,p3}. The anomaly at $\kh=0$ is the $0\cdot\infty$ limit $-\lim\kh_i\!\cdot\!U_i$ of an exact Ward identity.
+(3)~\emph{An external field-level rule.} Each external 4D field is treated as the limit of a bulk field slowly delocalized in $\hat x$, with a profile $\phi_{\epsilon_a}(\hat x)$ or a twist $e^{i\epsilon q_a\cdot\hat x}$, and $\epsilon\to0$. This is external input, not part of the regulator. It is equivalent to the $S_3$-symmetric routing average, and it is Bose symmetric by construction because it acts on fields. For one $U(1)$ its value does not depend on the rule's parameters (exchangeability). What it adds is that this value is the $\epsilon\to0$ limit of finite, exactly bulk-gauge-invariant theory-B amplitudes, differing from $\GPT$ only by the local $L(w)$.
+The anomaly weights are $w_i=\epsilon_i^2/\sum_j\epsilon_j^2$ (profile) or $q_i\!\cdot\!\Kh/\Kh^2$ (twist). For $n\le1$, the physical continuation regime, the finite-$\epsilon$ profile average is only conditionally convergent (the $|\Kh|^{-1}$ singularity). It is then defined by symmetric integration, i.e.\ by integrating the relative momenta first, which is a prescription.
+\emph{One $U(1)$ / simple $G$ triangle:} unique, the Bose-symmetric consistent anomaly ($d^{abc}$). Global $G$ covariance forces equal profiles within a simple factor.
+\emph{Several $U(1)$'s:} the ratios $\epsilon_a/\epsilon_b$ span a one-parameter-per-ratio subfamily of the Bardeen counterterms, tied to $d_{abc}$, that contains the gauge-conserving endpoints. It is not the full Bardeen space. Setting $\epsilon_g=0$ for a gauged subset conserves those currents exactly (bulk Ward identity on $\kh=0$ legs), provided $d_{ggg}=0$. This reproduces Bardeen (VVA: $V$ conserved, $AVV=1/2\pi^2$, $VV\!:\!AA=3\!:\!1$) and the SM $Y^2B$ case \st{N:\,p3}.
+\emph{Minimal external input:} the transverse profile ratios of external fields, in particular which fields stay exactly 4D. This is the choice of which currents are gauged, which every scheme needs.
+Not shown: the non-abelian box, including the $G\times U(1)$ mixed box, which is open. Also not shown: non-abelian theory B itself and $N$-insertion transverse factors.}}\end{center}
+
+\section{Three bulk legs: closed-form transverse factors}
+\st{D: \texttt{s0}; N:\,p1}. For one loop with insertions $E_i=E(\kh_i)$ and propagator times $t_i$, write $u_i=e^{-2\omega t_i}$, $Q=u_1u_2u_3$ and $\Kh=\sum_i\kh_i$. The coherent-state BCH evaluation of the bosonic trace, and the two fermion paths for a $\DD$ pair, give
+\begin{gather}
+m_0\equiv\Str[(-1)^FE_1h_1E_2h_2E_3h_3]=\exp\Big[-\frac{1+Q}{1-Q}\frac{\Kh^2}{4\omega}+\sum_{i<j}\frac{\kh_i\!\cdot\!\kh_j}{2\omega}f_{ij}\Big],\label{eq:m0}\\
+f_{12}=\tfrac{(1-u_1)(1-u_2u_3)}{1-Q},\ f_{23}=\tfrac{(1-u_2)(1-u_3u_1)}{1-Q},\ f_{13}=\tfrac{(1-u_3)(1-u_1u_2)}{1-Q},\notag\\
+P_{12}=-\frac{u_1u_2[u_3(\Kh^2-2\Kh\!\cdot\!\kh_2)+\kh_1\!\cdot\!\kh_3(1-u_3)^2]}{(1-Q)^2},\notag\\
+P_{13}=+\frac{u_1u_3[u_2(\Kh^2-2\Kh\!\cdot\!\kh_1)+\kh_2\!\cdot\!\kh_3(1-u_2)^2]}{(1-Q)^2},\notag\\
+P_{23}=-\frac{u_2u_3[u_1(\Kh^2-2\Kh\!\cdot\!\kh_3)+\kh_1\!\cdot\!\kh_2(1-u_1)^2]}{(1-Q)^2}.\notag
+\end{gather}
+Here $m_0P_{pq}$ is the supertrace with $\DD$ in numerators $p$ and $q$.
+These depend on the $\kh$'s only through their Gram matrix, and they are $n$-independent: a single-direction $\DD$ pair vanishes at $\kh=0$ by level pairing.
+\st{N:\,p1} They agree with explicit truncated matrices at $n=1$ and at $n=2$ (three non-collinear $\kh$'s, including $\Kh=0$) to $10^{-10}$. The same holds for the transverse-vertex identity $\Str[(-1)^F(\kh_1\!\cdot\!c\,E_1)\cdots\DD_p\cdots]=i\,(\mathrm{ch}[3,p]+\mathrm{ch}[1,p])$, which follows from $\kh\!\cdot\!cE=-i[\DD,E]$ and from moving the odd $\DD$ around the supertrace, at a cost of a sign.
+
+\paragraph{UV weight} \st{D}. As $T\to0$, $f_{ij}=O(T)$, so $m_0\to e^{-\Kh^2/4\omega^2T}$, and only $\Kh$ enters. This makes F4's Gaussian-prefactor statement exact for the triangle: the odd triangle is regulated iff $\Kh\ne0$. With $\Kh\ne0$ the bulk Ward identity $k_i\!\cdot\!\Gamma_i+\kh_i\!\cdot\!U_i=0$ holds on every leg and in both orientations, to $4\times10^{-12}$, for oblique (three-direction) and collinear $\kh$'s \st{N:\,p2(3)}. This upgrades F4 weakest point 3 from argument to computation for the triangle.
+
+The triangle is $\Gamma=\frac1{32\pi^2}\int d^2x\int dT\,e^{-T\Delta}[C_0m_0+C_2m_0/2T+\sum_{\rm pairs}D_{pq}\,m_0P_{pq}]$. This is F4 eq.~(tri) with position-dependent transverse factors. One bulk leg reproduces F4's $F(\lambda=0.5)=0.7186193$ \st{N:\,p2(2)}.
+
+\section{The general limit $\kh_i\to0$}
+\paragraph{Theorem 1 (ray limits)} \st{D; N:\,p2(4,5)}. Let $\kh_i=s\,v_i$ with $V=\sum v_i\neq0$. At fixed 4D momenta,
+\begin{equation}
+\begin{gathered}\lim_{s\to0}\Gamma=\GPT+L(w),\qquad w_i=\frac{v_i\!\cdot\!V}{V^2},\ \ \sum_iw_i=1,\\ L(w)=C\,\epsilon^{\mu\nu\rho\sigma}\big[k_1(w_3-w_2)+k_2(w_1-w_3)+k_3(w_2-w_1)\big]_\sigma,\end{gathered} \label{eq:thm}
+\end{equation}
+with corrections $O(s^2\ln s)$ (referee: $9.3$--$9.7$ and $7.8$--$8.1$ per step, against $11.1$, $9.0$ for pure $s^2$ and $9.0$, $7.4$ for $s^2\ln s$). The leg divergences are $k_i\!\cdot\!\Gamma_i\to3w_i\,C\,\epsilon k_jk_l$, i.e.\ the 4D anomaly of leg $i$ is the fraction $w_i$ of the covariant one.
+\emph{Proof sketch.} Because $f_{ij}=O(T)$, the limit is set by the scaling region $T\sim a\equiv s^2V^2/4\omega^2$. There $m_0\to e^{-a/T}$ and $P_{12}\to-(\Kh^2-2\Kh\!\cdot\!\kh_2)/4\omega^2T^2$, etc. Hence $J_{pq}=\int dT\,e^{-T\Delta}m_0P_{pq}$ tends to
+\[
+J_{12}\to-(1-2w_2),\qquad J_{13}\to+(1-2w_1),\qquad J_{23}\to-(1-2w_3)
+\]
+(chain positions), using $\int_0^\infty a\,e^{-a/T}T^{-2}dT=1$. The remaining terms are $O(s^2/\Delta)$ up to logarithms.
+The $C_0$ term converges to its $\GPT$ value by dominated convergence. In the $C_2$ term $\int dT\,m_0e^{-T\Delta}/T=-\ln(a\Delta)-2\gamma+o(1)$, whose extra piece is $x$-independent. It multiplies $\int d^2x\,C_2=0$.
+So $L=\frac1{32\pi^2}\sum_{\rm orient}\int d^2x[-(1-2w_2)D_{12}+(1-2w_1)D_{13}-(1-2w_3)D_{23}]$. That integral equals \eqref{eq:thm} to $10^{-12}$ \st{N:\,p2(5)}. For one bulk leg, $w=(1,0,0)$, it is F4's $L$.
+
+\begin{center}\small\begin{tabular}{lccc}\toprule
+direction $(v_1,v_2,v_3)$ & $3w$ & measured, $s=10^{-3}$ & $\frac{|\Gamma-\GPT-L|}{|\GPT|}$, $s=10^{-2},10^{-3}$\\\midrule
+random A (3 dir.) & $(1.4286,0,1.5714)$ & $(1.42857,0,1.57143)$ & $1.4\times10^{-4},\ 1.9\times10^{-6}$\\
+random B (3 dir.) & $(1.5413,1.3211,0.1376)$ & $(1.54128,1.32110,0.13761)$ & $1.5\times10^{-4},\ 1.9\times10^{-6}$\\
+one bulk leg & $(3,0,0)$ & $(3,0,0)$ & $1.8\times10^{-4},\ 2.4\times10^{-6}$\\
+$(q,q,0)$ & $(1.5,1.5,0)$ & $(1.49999,1.49999,0)$ & $4.5\times10^{-4},\ 6.2\times10^{-6}$\\
+$(q,-q/2,0)$ & $(6,-3,0)$ & $(6,-3,0)$ & $1.0\times10^{-4},\ 1.3\times10^{-6}$\\
+$(qe_1,qe_2,0)$ & $(1.5,1.5,0)$ & $(1.5,1.5,0)$ & $2.6\times10^{-4},\ 3.5\times10^{-6}$\\
+uniform $(q,q,q)$ & $(1,1,1)$ & $(1,1,1)$ & $1.5\times10^{-4},\ 2.0\times10^{-6}$\\\bottomrule\end{tabular}\end{center}
+(Leg anomalies in units of $C$. The deviation falls by a factor of 72--80 per decade of $s$, i.e.\ $O(s^2\ln s)$, not pure $s^2$.)
+\emph{Numerics note.} $\Kh=0$ tests need $\sum\kh_i$ to cancel exactly in floating point. A residual $\Kh\sim10^{-9}$ gives leg anomalies of order $10^2C$, which is the physical $|\delta|/|\Kh|$ singularity of Corollary~3. Our $\Kh=0$ ray $(1,0),(-\frac12,0.8),(-\frac12,-0.8)$ cancels exactly; $\Kh\!\cdot\!\kh_i$ should be computed from the vectors, not from sums of Gram entries.
+The limit is $\omega$-independent ($\omega=0.4,1,2.5$, to $10^{-4}$, \st{N:\,p2(10)}). It is the same in both colour orientations, which in fact have identical odd parts at any $\kh$ \st{N:\,p3(d)}.
+
+\paragraph{Corollaries} \st{D; N:\,p2(6--8)}.
+\begin{enumerate}[nosep]
+\item \textbf{Surjectivity.} Already for $n=1$, $\kh_i=s\,w_i$ realizes any $w$ with $\sum w_i=1$; checked for $w=(-1,\frac12,\frac32),(2,2,-3),(0.2,0.3,0.5)$. Local polynomials carry no anomaly in total (their leg divergences are $(1-3w_i)C$ and sum to zero). So the ray limits are $\GPT$ plus \emph{all} odd local terms of dimension 1, no more and no fewer: they reproduce exactly the routing ambiguity of the bare triangle.
+\item \textbf{Relative momenta.} Write $\kh_i=\Kh/3+\delta_i$ with $\sum\delta_i=0$. Then $w_i=\frac13+\delta_i\!\cdot\!\Kh/\Kh^2$. The Bose-symmetric value is the $\delta=0$ value (all $\kh_i$ equal). It is also the average over the direction of $\Kh$ at fixed $\delta$, and the $S_3$ average of any ray.
+\item \textbf{$\hat K=0$ with $\delta\ne0$.} The proper-time value tends to $\GPT$ as $\delta\to0$; the deviation is $4\times10^{-5}$ at $s=0.01$, i.e.\ $O(s^2)$. Approaching $\Kh=0$ at fixed $\delta$ is singular: at $s=0.05$ ($\Kh=s\eta e_1$, $\delta$ fixed) the leg anomalies follow $3w=(3+3/\eta,\,-\frac3{2\eta},\,-\frac3{2\eta})$ to $3\times10^{-3}$ down to $\eta=10^{-3}$ ($3003,-1500,-1500$). The amplitude grows like $|\delta|/|\Kh|$, which is the long-range Callan--Harvey current ($\int ds\,\mathrm{sgn}(s)e^{i\Kh s}=2/i\Kh$ for $n=1$). $\hat K=0$ is a $\Kh^a/\Kh^2$ singularity of the regulated amplitude, not just a discontinuity.
+\end{enumerate}
+\emph{Effective-action reading} \st{C}. For $n=1$ the heavy modes give the 5D Chern--Simons term with coefficient $\frac12\mathrm{sgn}(s)$. Its three-photon vertex with 4D polarizations is $\propto\Kh^{-1}\epsilon[k_1(\kh_2-\kh_3)+\text{cyc}]$, which is $L(w)$ for collinear $\kh$. For general $n$ the hedgehog's Goldstone--Wilczek kernel $\propto\Kh^a/\Kh^2$ turns $\kh_i/\Kh$ into $\kh_i\!\cdot\!\Kh/\Kh^2$, which is Theorem 1.
+
+\section{Obstructions: why no rule inside the regulator fixes $\hat K=0$ by itself}
+\begin{enumerate}[nosep,label=\textbf{O\arabic*}]
+\item \textbf{No leg-level continuity} \st{D, from Theorem 1}. Every value $\GPT+L$, $L$ any odd local polynomial, is the limit along some ray, and $\GPT$ is the limit along others ($\delta=0$, or $\Kh=0$, $\delta\to0$). A rule that assigns transverse momenta to the \emph{legs of a given diagram} is therefore exactly a choice of routing. It is Bose symmetric only if it is $S_3$ symmetric. The F4 one-bulk-leg limit is such a non-symmetric leg rule.
+\item \textbf{Index} \st{D; McKean--Singer \st{M}}. With all $E_i=1$ the odd factor is $\Str[(-1)^F\prod e^{-t_iH}]=\mathrm{ind}\,\DD$ for every $t_i$. The same holds for any transverse Dirac-type operator $\DD$ with $H=\DD^2$, whatever the profile, several defects or antidefects (index = net winding), and with $\DD^2$ insertions giving $0$. So no bulk-gauge-invariant Pauli--Villars partner of a bulk Weyl field can be built from a Dirac-type transverse operator ($H=\DD^2$) at $\kh_e=0$. A partner outside this class needs an odd weight $e^{-TM^2}$, i.e.\ $q^2+\DD^2+M^2=(i\sla q+\DD+iM\Gamma)^2$ with $\Gamma$ the total chirality. That mass is forbidden for a bulk Weyl field; a Majorana-type version breaks the $U(1)$. Such a partner is gauge-variant and reduces theory B at $\Kh=0$ to an ordinary 4D PV scheme (referee). A second defect adds a Weyl fermion; an antidefect cancels the chirality (and is not continuable \st{Prev}); ghost copies either cancel the physical anomaly or double it. The factor $H=\DD^2$ is forced if the 4D kinetic term keeps the form $i\sla q+\DD$ with $G=(-i\sla q+\DD)/(q^2+H)$. A modification that breaks the pairing (e.g.\ an extra transverse Laplacian not of the form $\DD'^2$) leaves the class in which the zero mode is exactly chiral; it was not studied. With $E_i\ne1$ but $\Kh=0$, the weight \eqref{eq:m0} tends to $1$ as $T\to0$: still unregulated (candidate (ii) below).
+\item \textbf{Ward identity} \st{D}. At $\Kh\ne0$, $k_i\!\cdot\!\Gamma_i=-\kh_i\!\cdot\!U_i$ exactly, and $U_i\propto\Kh/\Kh^2$ at small $\kh$. The 4D anomaly at $\kh=0$ is the limit of $0\cdot\infty$ and depends on the direction of approach (O1). An exactly gauge-invariant value at $\kh=0$ would conserve all 4D currents, which is impossible for $\sum Y^3\ne0$ (F4). So theory B can define the $\Kh=0$ amplitudes \emph{only} as limits, plus a rule for the limit.
+\item \textbf{Lie-compatible twists are gauge transformations} \st{D; N:\,p3(d)(i)}. A twist $T_a\to T_ae^{i\epsilon q_a\cdot\hat x}$ that respects the bracket ($q_{[a,b]}=q_a+q_b$) is a root grading, i.e.\ conjugation by $g=e^{i\epsilon(u\cdot\hat x)\cdot H}$. Its inhomogeneous part is a constant transverse Cartan potential, pure gauge on $\mathbb R^n$. By exact bulk gauge invariance it changes nothing. Indeed every non-vanishing $\tr(TTT)$ and $\tr(TTTT)$ in $SU(3)$ (40 and 170 traces) has $\Kh=0$. Any twist that regulates is therefore non-covariant at finite $\epsilon$. Only the $\epsilon\to0$ limit can be gauge covariant.
+\end{enumerate}
+\textbf{Consequence.} The $\Kh=0$ sector needs one piece of input beyond theory B: a rule for how 4D external fields approach $\kh=0$. The next section examines a field-level rule. It is equivalent to the $S_3$ routing average, and its parameters span a $d_{abc}$-tied subfamily of the Bardeen counterterms.
+
+\section{Field-level prescription: transverse delocalization of external fields}
+\paragraph{Definition} \st{D}. For each independent external 4D gauge field $A_a$ (one per $U(1)$ factor, one per simple factor) choose a width $\epsilon_a$. Then
+\[
+\Gamma_{4D}[A]\equiv\lim_{\epsilon\to0}\Gamma_B\big[A_a(x)\,\phi(\epsilon\,\epsilon_a\hat x)\big],\qquad \phi(\hat y)=e^{-\hat y^2/2}\ \ \text{(profile)},
+\]
+or, in the simpler complex form, $A_a(x)e^{i\epsilon q_a\cdot\hat x}$ (twist). The limit is taken at fixed $n$, on external fields only (internal bulk photons keep their $d^n\kh$), and before $n\to0$.
+The profile makes each leg's $\kh_i$ an independent Gaussian of width $\epsilon\epsilon_{a_i}$. Theorem 1 then gives anomaly weights
+\begin{equation}
+w_i=\mathbb E\Big[\frac{\kh_i\!\cdot\!\Kh}{\Kh^2}\Big]=\frac{\epsilon_{a_i}^2}{\sum_j\epsilon_{a_j}^2}\qquad\text{(Gaussian regression $\mathbb E[\kh_i|\Kh]=\tfrac{\epsilon_i^2}{\sum\epsilon^2}\Kh$)}. \label{eq:prof}
+\end{equation}
+This holds for any $n>1$ by dominated convergence (the singular part is $\propto|\Kh|^{-1}$), and for $n\le1$ by symmetric integration of the odd vector $\Kh/\Kh^2$, as for theory B's other $d^n\kh$ integrals \st{D; N:\,p3(a): Monte Carlo at $n=3,4$, three width sets, within $5\sigma$}. For the twist, $w_i=q_{a_i}\!\cdot\!\Kh/\Kh^2$ (Theorem 1).
+
+\paragraph{Properties.}
+\begin{enumerate}[nosep,label=(\alph*)]
+\item \textbf{Existence, uniqueness, Bose symmetry} \st{D}. The rule acts on fields, not legs, so $\Gamma_{4D}$ is a functional and its amplitudes are Bose symmetric by construction. Bose symmetry is built into the definition, not derived. Giving every insertion of a field the same profile is the Bose-symmetric choice, and for one $U(1)$ the value follows from exchangeability alone (any i.i.d.\ isotropic law gives $\mathbb E[w_i]=\frac13$). So the rule is equivalent to the $S_3$-symmetric routing average. With equal widths, $\Kh\ne0$ almost surely (profile) or $\Kh=Nq\ne0$ (twist) for every $N$-point loop, so the limits exist. For one $U(1)$, $w=(\frac13,\frac13,\frac13)$ for every width and every $q$: the result is unique and equals $\GPT$. What the rule adds is that this value is the $\epsilon\to0$ limit of finite, exactly bulk-gauge-invariant amplitudes, in which the anomaly is the inflow $-\lim\kh_i\!\cdot\!U_i$, one third per leg. The referee confirmed this with the true regulated amplitude (Monte Carlo, $n=3$), not only with $w$. At finite $q$ the uniform-twist amplitude is Bose symmetric to $10^{-10}$, and its limit is $\GPT$ in each colour orientation \st{N:\,p2(9)}.
+\item \textbf{Several $U(1)$'s: Bardeen} \st{D; N:\,p3(b,c)}. $\Gamma^{abc}=d_{abc}[\GPT+L(w(\epsilon_a,\epsilon_b,\epsilon_c))]$, $d_{abc}=\sum Y_aY_bY_c$. The induced term $d_{abc}L$ is local, dimension 4, of the form $\epsilon AA\partial A$, and independent of $\omega$ and $\epsilon$. It is a Bardeen counterterm. The width ratios reach only a subfamily of these counterterms, with one parameter per ratio and every coefficient tied to $d_{abc}$.
+Two $U(1)$'s with $d_{VVA},d_{VAA}\neq0$: the Bardeen space is two-dimensional ($\epsilon VA\partial V$, $\epsilon VA\partial A$). The widths give VVA weights $(\rho,\rho,1-2\rho)$ and VAA weights $(\sigma,\frac12(1-\sigma),\frac12(1-\sigma))$, with $\rho=r^2/(2r^2+1)$, $\sigma=r^2/(r^2+2)$ and $r=\epsilon_V/\epsilon_A$. That is a curve, not the plane; e.g.\ $(\rho,\sigma)=(0,1)$ cannot be reached. The gauge-conserving endpoints lie on the curve.
+\emph{Gauged subset:} set $\epsilon_g=0$, so the gauged fields stay exactly 4D, and delocalize only the rest. Every loop with at least one non-$g$ leg then has $\Kh\ne0$. The exact bulk Ward identity $k\!\cdot\!\Gamma+\kh\!\cdot\!U=0$ makes every leg with $\kh=0$ 4D-conserved at finite $\epsilon$. This is stronger than the triangle-level statement $w_g=0$ (referee: $V$-leg divergences $10^{-8}C$ at $\kh_A=0.3,1$). The $g$-only loops need equal small widths among themselves and are consistent iff $d_{ggg}=0$, which is the usual condition. For abelian $g$ this holds for all $N$-point functions at one loop.
+Vector+axial (one Dirac fermion as two right-handed species): $V$ conserved; axial leg of VVA $=6C=i/2\pi^2$ (the Dirac AVV value); $\delta_A\Gamma\propto3\,\epsilon\partial V\partial V+\epsilon\partial A\partial A$ (ratio $3.00002$), which is Bardeen's form \st{M}. The difference from the symmetric prescription is the vertex of $\int\epsilon^{\mu\nu\rho\sigma}V_\mu A_\nu\partial_\rho V_\sigma$, with $c=-2C/i$ (residual $4\times10^{-7}$).
+SM generation: $d_{YYY}=0$, $d_{YYB}=\frac12$, $d_{YBB}=d_{BBB}=0$. With $\epsilon_Y/\epsilon_B\to0$ hypercharge is conserved and the $B$ leg carries $\frac32C$; equal widths would put $\frac12C$ on each $Y$ leg, a gauge anomaly.
+\item \textbf{Wess--Zumino consistency} \st{D abelian; C non-abelian}. It is automatic, provided the rule defines all $N$-point functions consistently. Then $\Gamma_{4D}$ is a functional whose variation is local: $\Gamma_{4D}-\GPT$ is local by Theorem 1, and $\GPT$ is a standard Bose-symmetric scheme. In the abelian case the WZ condition on $\epsilon\partial A\partial A$ is trivially satisfied anyway. In the non-abelian case it rests on the missing pieces listed in (e) \st{C}.
+\item \textbf{Anomaly-free charges} \st{D; N:\,p2(10)}. The limit weights are $\omega$-independent. With species-dependent $\omega_i$, $\sum_s Y^3_s[\GPT+L(w)]=0$ whenever \emph{all} $d_{abc}=0$, global currents included, for any widths. Then all 4D currents are conserved and no counterterm is needed. This is immediate, since every amplitude is $\propto d_{abc}$. If only the gauge anomalies cancel (the usual meaning), the width hierarchy ($\epsilon_g=0$) is still a choice. For external 4D fields the cancellation is exact in the limit. F4's $O(n)$ remainder belongs to the fold with an internal bulk exchange and is not affected.
+\item \textbf{Non-abelian} \st{D for the triangle; C for the box}. The two colour orientations have identical odd parts at any $\kh$ (charge conjugation; $5\times10^{-15}$, \st{N:\,p3(d)(ii)}). So the odd triangle is $\frac12\tr(T^a\{T^b,T^c\})$ times the abelian one, and all of the above carries over with $Y^3\to d^{abc}$. Global $G$ covariance forces one width per simple factor, and then $w=\frac13$: the $d^{abc}$ consistent anomaly, with no free parameter.
+The box, by argument only: with equal widths, $\Kh\ne0$, so the limit exists. It differs from a standard Bose-symmetric scheme by a local dimension-0 term $\epsilon^{\mu\nu\rho\sigma}X^{abcd}$ (scaling region; the would-be $\ln\epsilon$ terms have $x$-independent arguments and coefficients that cancel in the sum over orderings). Bose symmetry forces $X$ to be totally antisymmetric, and a single-trace totally antisymmetric $X$ vanishes by cyclicity. Hence a box with all four legs in one simple factor equals the standard one, and the $A^3$ term of the anomaly is the WZ-consistent (Bardeen--Zumino) one \st{C; M}. The referee adds that the 4D log-divergent odd box vanishes per colour ordering under symmetric integration, which supports this.
+\emph{$G\times U(1)$ mixed box: open.} With three $G$ legs and one $U(1)$ leg, Bose symmetry requires $X$ to be antisymmetric only in the three $G$ indices. $\tr(T^{[a}T^bT^{c]})\propto f^{abc}\ne0$, so $\epsilon^{\mu\nu\rho\sigma}f^{abc}A^a_\mu A^b_\nu A^c_\rho B_\sigma$ (the $A^3$ part of $B\wedge\omega_3(A)$) is an allowed local box term, and Bose counting does not fix it. A possible route \st{C}: set $\epsilon_G=0$ and delocalize only $B$. The bulk Ward identity would then conserve the $G$ legs exactly, as in (b). This needs the non-abelian bulk Ward identity with its contact terms.
+\emph{Missing pieces:} (i)~non-abelian theory B (transverse components of external fields, gauge neutrality of the defect, bulk non-abelian Ward identity); (ii)~$N$-insertion transverse factors, with a UV weight depending only on $\Kh$ (shown here for three insertions); (iii)~existence of the $\epsilon\to0$ box limit (an analogue of Theorem~1). The finite-$\epsilon$ twist is not gauge covariant (O4). Only the limit is claimed.
+\item \textbf{$\hat K\ne0$ results unchanged} \st{D}. The rule only defines amplitudes of external 4D fields. Inflow, the PV-tower reading, $U^a\propto\kh^a/\kh^2$ and the bulk Ward identities are untouched; the latter are now computed for three bulk legs. Internal bulk photons are not delocalized. At one loop with one internal leg the order ($\epsilon\to0$ at fixed $n$) gives the F4 distribution $(1,0,0)$, i.e.\ the internal leg carries the anomaly, and $L$ still enters two-loop subgraphs as flagged in F4. The opposite order ($n\to0$ first) is not studied for the real photon propagator. In a Gaussian model of the internal leg (weight $e^{-\kh^2/M^2}$, two external legs of width $\epsilon$) the referee finds $\mathbb E[w_{\rm int}]=M^2/(M^2+4\epsilon^2)$ for every $n$, including $n\to0$. So in that model the two orders agree; the naive $\epsilon^n$ volume argument fails because of a compensating $1/n$ enhancement.
+\item \textbf{Locality} \st{D}. All induced terms are $d_{abc}L(w)$: polynomial in the 4D momenta and scale-free. Their coefficients are homogeneous of degree $0$ in the widths, with no $\omega$ and no $\epsilon$. Nothing non-local survives the limit; the non-local finite-$\epsilon$ deviations are $O(\epsilon^2\ln\epsilon)$ \st{N:\,p2(4,9)}.
+\end{enumerate}
+
+\section{The candidates of the brief}
+\begin{center}\small\begin{tabular}{@{}p{3.6cm}p{11.4cm}@{}}\toprule
+candidate & verdict\\\midrule
+(i) $\Kh\to0$ limits, leg level & exist on every ray with $\Kh\ne0$, $O(s^2\ln s)$; not unique (O1, surjective); Bose only for $S_3$-symmetric rules. Rotation average over independent leg directions = profile rule \eqref{eq:prof}: $\frac13$ each; needs $n>1$ or symmetric integration (the $|\Kh|^{-1}$ tail). Averaging over the leg assignment of F4's one-leg limit also gives $\frac13$, but it is a hand-made $S_3$ average.\\
+(i$'$) field level (this note) & external input, equivalent to the $S_3$ routing average and Bose symmetric by construction. Adds: the value is the limit of finite, bulk-gauge-invariant amplitudes. Unique for one $U(1)$ and the simple-$G$ triangle. Width ratios give a $d_{abc}$-tied subfamily of the Bardeen counterterms that contains the gauge-conserving endpoints ($\epsilon_g=0$). All $d_{abc}=0$ $\Rightarrow$ no counterterm.\\
+(ii) transverse point splitting & a vertex translated by $\delta$, $T(\delta)=e^{-i\delta\cdot\hat p}$, is unitarily equivalent to $E(\omega\delta)$: the phase-space rotation $a\to ia$, $\psi\to i\psi$ commutes with $H$, $\DD$, $(-1)^F$ (\st{N:\,p1}, $m_0$ and $\DD$ pairs to $10^{-10}$). So point splitting \emph{is} candidate (i) with $\kh_i=\omega\delta_i$. Relative offsets ($\sum\delta_i=0$) do not regulate (O2). A rigid offset of the zero mode is a translation and changes nothing. A uniform per-vertex hop equals the uniform twist, i.e.\ it is (i$'$).\\
+(iii) PV partner from the tower & impossible at $\kh_e=0$ (O2: index). The tower acts as PV only through $\kh$-dependent weights $c_N(\kh)$ (F4), i.e.\ only at $\Kh\ne0$.\\\bottomrule\end{tabular}\end{center}
+
+\section{Established vs argued}
+\textbf{Established (derived and computed):} closed-form three-insertion factors (\texttt{s0}, \texttt{p1}); triangle UV-regulated iff $\Kh\ne0$, with exact bulk Ward identities on three bulk legs; Theorem 1 with its analytic proof (\texttt{p2}); surjectivity; $\Kh=0$ value $\to\GPT$; $|\Kh|^{-1}$ singularity; uniform twist Bose symmetric and $\to\GPT$; $\omega$-independence; point splitting $\equiv$ transverse momentum; Lie-compatible twists keep $\Kh=0$ ($SU(3)$); equal colour orientations; Bardeen VVA/AAA numbers and the Bardeen counterterm vertex; SM $Y^2B$ bookkeeping (\texttt{p3}).
+\textbf{Argued or open:} the $G\times U(1)$ mixed box (open; $\epsilon_G=0$ route \st{C}); the effective-action (Chern--Simons/Goldstone--Wilczek) reading of Theorem 1; the index obstruction beyond the Dirac-type class; the box and hence the full non-abelian anomaly; WZ consistency (it follows from ``functional + local difference'', with the box locality argued); the order of limits with internal bulk photons (they agree in a Gaussian model; real propagator not studied); the $n\le1$ profile average by symmetric integration.
+
+\section{Weakest points (what a referee should attack)}
+\begin{enumerate}[nosep]
+\item \textbf{The field-level rule is external input.} It is an embedding rule for external fields, equivalent to the $S_3$-symmetric routing average, and Bose symmetric by construction. For one $U(1)$ or a simple-$G$ triangle its outcome does not depend on its parameters. For product groups its parameters span only a subfamily of the Bardeen counterterms, though one that contains the gauge-conserving endpoints. O1--O4 are the argument that some input of this kind is unavoidable.
+\item \textbf{Non-abelian box not computed.} The simple-$G$ box is argued. The $G\times U(1)$ mixed box is open. Theory B is not constructed non-abelian in this repo, and $N$-insertion factors are not derived.
+\item \textbf{Order of limits} ($\epsilon\to0$ before $n\to0$, external only). With the real propagator the other order is not studied; in a Gaussian model the two orders agree. Two-loop consequences are not studied.
+\item \textbf{Profile average for $n\le1$} relies on symmetric integration of $\Kh/\Kh^2$, which is not absolutely convergent. The twist form avoids this but is complex. Exchanging $\epsilon\to0$ with the Gaussian average assumes that the $O(s^2)$ corrections of Theorem 1 are uniform in direction; this is supported, not proven, by p2(8), where the formula holds to $3\times10^{-3}$ down to $|\Kh|/|\kh|\sim10^{-3}$.
+\item \textbf{Index obstruction scope.} Proven for $H=\DD^2$ with Dirac-type $\DD$. Non-SUSY transverse kinetic terms are excluded by assumption.
+\item \textbf{Only one momentum set and $\omega\in[0.4,2.5]$} in the triangle tests; quadrature order 20 (residuals $10^{-12}$ in the exact checks).
+\item \textbf{Sign conventions} as in F4: only ratios to $C$ are claimed, and the absolute phase follows F4.
+\end{enumerate}
+
+\section{Scripts}
+\begin{center}\small\begin{tabular}{@{}lp{12.3cm}@{}}\toprule
+\texttt{tf5\_common.py} & closed forms \eqref{eq:m0}; $\partial_{t_p}\log m_0$ (for $H$ insertions)\\
+\texttt{tri5.py} & odd triangle with three bulk legs (both orientations), transverse-vertex contraction $\kh_1\!\cdot\!U$; $L(w)$, $w$\\
+\texttt{s0\_derive.py} & sympy derivation of \eqref{eq:m0} (BCH + fermion paths); vanishing at $\kh=0$; equality with coded forms\\
+\texttt{p1\_transverse.py} & explicit matrices $n=1,2$ (incl.\ $\Kh=0$): $m_0$, $\DD$ pairs, transverse-vertex identity; point splitting $\equiv E(\omega\delta)$\\
+\texttt{p2\_limits.py} & $\GPT$; F4 check; bulk WIs on all legs; Theorem 1 on seven rays; analytic $L$; surjectivity; $\Kh=0$; $|\Kh|^{-1}$; uniform twist; $\omega$-independence\\
+\texttt{p3\_fieldlevel.py} & profile weights (MC); VVA/AAA Bardeen; Bardeen counterterm vertex; SM $Y$, $B$; $SU(3)$ root grading; colour orientations\\\bottomrule\end{tabular}\end{center}
+\end{document}

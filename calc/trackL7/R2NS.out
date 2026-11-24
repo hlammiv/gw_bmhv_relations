@@ -1,0 +1,11 @@
+one loop: 0 graphs (0s)
+   FORM R2NS_l2_0 0.5s
+two loops: 1 graphs (1s)
+   FORM R2NS_ct_0 0.4s
+one loop x counterterm: 1 graphs (1s)
+  [2] {C,Fx3,R} w=1  f:ei>F#0[0] c:ci>C#0[p] c:C#0>R#0[k1] g:C#0>F#1[-k1+p] f:F#0>R#0[-k1+p] g:F#0>F#2[k1+-p] f:F#1>F#2[-k2+p] f:F#2>F#1[k1+-k2]
+        S0 = 0
+  [2] {C,F,Gs,R} w=1  f:ei>F#0[0] c:ci>C#0[p] c:C#0>R#0[k1] g:C#0>Gs#0[-k1+p] f:F#0>R#0[-k1+p] g:F#0>Gs#0[k1+-p]
+        S0 = 0
+TOTAL R2NS two S0 [1] = 0
+total 1s

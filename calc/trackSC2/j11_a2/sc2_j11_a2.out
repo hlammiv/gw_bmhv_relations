@@ -1,0 +1,28 @@
+(0) abelian check (N = 1, sterile): a_2 density vs kernels
+   [PASS] abelian, full functional: rel. max deviation 2.16e-16
+
+(1)-(2) general (R, L), N = 2, trial 0
+   [PASS] a_2 density = B7 kernels, full (even + odd), scale 1.62e+02: rel. max deviation 3.92e-16
+      parity-even / odd magnitudes: 1.653e+02 / 8.961e+01
+   [PASS] parity-even (non-eps) part of a_2 = CFV (A21)/(A22) non-eps, translated: rel. max deviation 4.49e-16
+      (control: with A -> -A undone, deviation 2.00)
+
+(1)-(2) general (R, L), N = 2, trial 1
+   [PASS] a_2 density = B7 kernels, full (even + odd), scale 1.31e+02: rel. max deviation 4.35e-16
+      parity-even / odd magnitudes: 1.247e+02 / 8.628e+01
+   [PASS] parity-even (non-eps) part of a_2 = CFV (A21)/(A22) non-eps, translated: rel. max deviation 6.14e-16
+      (control: with A -> -A undone, deviation 2.00)
+
+(3) sterile partner, N = 2: parity-even part vs 2004.14398 breaking functionals
+   [PASS] parity-even part of a_2 = BM (BIMSp1_BonDeG + ..GG + ..GGG), translated: rel. max deviation 4.36e-16
+
+(1)-(2) general (R, L), N = 3, trial 0
+   [PASS] a_2 density = B7 kernels, full (even + odd), scale 3.39e+02: rel. max deviation 6.30e-16
+      parity-even / odd magnitudes: 2.908e+02 / 1.453e+02
+   [PASS] parity-even (non-eps) part of a_2 = CFV (A21)/(A22) non-eps, translated: rel. max deviation 6.18e-16
+      (control: with A -> -A undone, deviation 2.00)
+
+(3) sterile partner, N = 3: parity-even part vs 2004.14398 breaking functionals
+   [PASS] parity-even part of a_2 = BM (BIMSp1_BonDeG + ..GG + ..GGG), translated: rel. max deviation 5.15e-16
+
+ALL PASS

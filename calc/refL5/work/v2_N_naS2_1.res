@@ -1,0 +1,10 @@
+XP1=+ep^-1*(4*i_*epi)
+      +ep*(32/3*i_*epi+4/3*i_*xi^2*epi-2*i_*z2*epi)
+      +ep^2*(24*i_*epi+8/3*i_*xi^2*epi-28/3*i_*z3*epi-25/6*i_*z2*epi-1/2*i_*z2*xi^2*epi)
+      +ep^3*(48*i_*epi+16/3*i_*xi^2*epi-13*i_*z4*epi-175/9*i_*z3*epi-7/3*i_*z3*xi^2*epi-16/3*i_*z2*epi-2/3*i_*z2*xi^2*epi+1/2*i_*z2^2*epi)
+      +25/3*i_*epi+i_*xi^2*epi;
+XP2=+ep^-1*(i_*epi)
+      +ep*(8/3*i_*epi-1/2*i_*z2*epi)
+      +ep^2*(16/3*i_*epi-7/3*i_*z3*epi-2/3*i_*z2*epi)
+      +ep^3*(32/3*i_*epi-13/4*i_*z4*epi-28/9*i_*z3*epi-4/3*i_*z2*epi+1/8*i_*z2^2*epi)
+      +4/3*i_*epi;

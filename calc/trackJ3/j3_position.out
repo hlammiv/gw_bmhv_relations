@@ -1,0 +1,15 @@
+[PASS] (1) kernel -> c eps A F with c = -i a/2: -0.641897-2.57451j vs -0.641897-2.57451j
+[PASS] (2) curl(c eps A F) = -3c G: -2.26493-46.072j vs -2.26493-46.072j
+[PASS] (3) curvature kernel B eps q -> -(i B/2) G: 3.55392+4.13096j vs 3.55392+4.13096j
+[PASS] (4a) d.(eps A F) = (1/2) eps F F: -19.0425-3.03957j vs -19.0425-3.03957j
+[PASS] (1) kernel -> c eps A F with c = -i a/2: 0.256029+0.388855j vs 0.256029+0.388855j
+[PASS] (2) curl(c eps A F) = -3c G: -119.754-108.548j vs -119.754-108.548j
+[PASS] (3) curvature kernel B eps q -> -(i B/2) G: -9.29002-14.7989j vs -9.29002-14.7989j
+[PASS] (4a) d.(eps A F) = (1/2) eps F F: -6.16792-41.4734j vs -6.16792-41.4734j
+[PASS] (1) kernel -> c eps A F with c = -i a/2: -0.391419-4.46516j vs -0.391419-4.46516j
+[PASS] (2) curl(c eps A F) = -3c G: 29.0347+28.0362j vs 29.0347+28.0362j
+[PASS] (3) curvature kernel B eps q -> -(i B/2) G: 3.64728-1.61759j vs 3.64728-1.61759j
+[PASS] (4a) d.(eps A F) = (1/2) eps F F: -4.59661+6.26306j vs -4.59661+6.26306j
+[PASS] (4b) consistent anomaly from j* (mode formula) = Track J kernel K^{RR}_odd: -0-2.65709j vs 0-2.65709j
+[PASS] (4b) consistent anomaly from j* (mode formula) = Track J kernel K^{RR}_odd: -0-5.42807j vs 0-5.42807j
+ALL PASS

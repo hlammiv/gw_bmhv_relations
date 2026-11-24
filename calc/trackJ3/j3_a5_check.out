@@ -1,0 +1,8 @@
+[PASS] (i) s=1: Re Pi_JR(a) - Pi_V/2 = (e2/4pi)(a-1) delta
+[PASS]     s=1: Im Pi_JR is parity odd (linear in eps, i.e. odd under q2 -> -q2 with index flip)
+[PASS] (i) s=-1: Re Pi_JR(a) - Pi_V/2 = (e2/4pi)(a-1) delta
+[PASS]     s=-1: Im Pi_JR is parity odd (linear in eps, i.e. odd under q2 -> -q2 with index flip)
+[PASS] (ii) Pi_JR(1,-1) - K = (i e2/4pi) eps  (purely imaginary, antisymmetric, local)
+[PASS] (iii) a symmetric shift c delta is real for real c: contributes to Re W (modulus), not allowed as i L
+=> within Luscher's rules (L real, axial) a = 1 is forced; the Track A wording 'assignment' is superseded.
+ALL PASS

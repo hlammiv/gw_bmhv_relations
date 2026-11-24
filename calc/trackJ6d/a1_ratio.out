@@ -1,0 +1,46 @@
+boxes (b2_box.out): B_beta^{BMHV-NDR} = 0, B_mu^{BMHV-NDR} = 0 (photon-mass IR regulator; all evanescent couplings, all xi)
+W propagator (w2_self.out): fermion-loop Pi_WW BMHV - NDR at O(q^2) removed by KSW dF_W exactly; Pi(0) = 0 (massless);
+   t-b loop Pi(0) shift present but identical in beta and mu decay -> cancels in the ratio
+
+=== BMHV - NDR of the beta/mu ratio, (Delta_q - Delta_l) + (B_beta - B_mu), ratio to tree, units 1/16pi^2 ===
+    [and of the muon amplitude alone, 2 Delta_l + B_mu (+ P), which is absorbed in G_F]
+  background field, common xi, E16
+     S0  L: ratio 0                                             | mu amplitude (2 Delta_l) 0
+     S1  L: ratio 0                                             | mu amplitude (2 Delta_l) 0
+     S2  L: ratio 0                                             | mu amplitude (2 Delta_l) 0
+     S3  L: ratio 0                                             | mu amplitude (2 Delta_l) 0
+     gen L: ratio 0                                             | mu amplitude (2 Delta_l) 0
+  conventional R_xi, common xi, E16
+     S0  L: ratio 0                                             | mu amplitude (2 Delta_l) g**2*(xi + 5)/3
+     S1  L: ratio 0                                             | mu amplitude (2 Delta_l) g**2*(xi + 5)/3
+     S2  L: ratio 0                                             | mu amplitude (2 Delta_l) -g**2*(s_W**2*xi + 2*s_W**2 - xi - 5)/3
+     S3  L: ratio 0                                             | mu amplitude (2 Delta_l) g**2*(xi + 5)/3
+     gen L: ratio 0                                             | mu amplitude (2 Delta_l) g**2*(c_Z*s_W**2*xi + 2*c_Z*s_W**2 - c_gamma*s_W**2*xi - 2*c_gamma*s_W**2 + xi + 5)/3
+  conventional R_xi, separate xi, E16(xi -> xi_b)
+     S0  L: ratio 0                                             | mu amplitude (2 Delta_l) g**2*(s_W**2*xi_A - s_W**2*xi_Z + xi_W + xi_Z + 10)/6
+     S1  L: ratio 0                                             | mu amplitude (2 Delta_l) g**2*(s_W**2*xi_A - s_W**2*xi_Z + xi_W + xi_Z + 10)/6
+     S2  L: ratio g**2*s_W**2*(xi_A - xi_W)/9                   | mu amplitude (2 Delta_l) -g**2*(4*s_W**2*xi_A - 3*s_W**2*xi_W + s_W**2*xi_Z + 4*s_W**2 - xi_W - xi_Z - 10)/6
+     S3  L: ratio g**2*s_W**2*(xi_A - xi_Z)/9                   | mu amplitude (2 Delta_l) -g**2*(4*s_W**2*xi_A - 4*s_W**2*xi_Z - xi_W - xi_Z - 10)/6
+     gen L: ratio g**2*s_W**2*(c_Z*xi_W - c_Z*xi_Z + c_gamma*xi_A - c_gamma*xi_W)/9 | mu amplitude (2 Delta_l) -g**2*(3*c_Z*s_W**2*xi_W - 5*c_Z*s_W**2*xi_Z - 4*c_Z*s_W**2 + 5*c_gamma*s_W**2*xi_A - 3*c_gamma*s_W**2*xi_W + 4*c_gamma*s_W**2 - s_W**2*xi_A + s_W**2*xi_Z - xi_W - xi_Z - 10)/6
+  BF vertex, separate xi, E16(xi -> xi_b)
+     S0  L: ratio 0                                             | mu amplitude (2 Delta_l) 0
+     S1  L: ratio 0                                             | mu amplitude (2 Delta_l) 0
+     S2  L: ratio g**2*s_W**2*(xi_A - xi_W)/9                   | mu amplitude (2 Delta_l) -2*g**2*s_W**2*(xi_A - xi_W)/3
+     S3  L: ratio g**2*s_W**2*(xi_A - xi_Z)/9                   | mu amplitude (2 Delta_l) -2*g**2*s_W**2*(xi_A - xi_Z)/3
+     gen L: ratio g**2*s_W**2*(c_Z*xi_W - c_Z*xi_Z + c_gamma*xi_A - c_gamma*xi_W)/9 | mu amplitude (2 Delta_l) -2*g**2*s_W**2*(c_Z*xi_W - c_Z*xi_Z + c_gamma*xi_A - c_gamma*xi_W)/3
+  conventional R_xi, common xi, KSW counterterm (c2_assemble.out block (4)):
+     S0 L: ratio 0 | mu amplitude 0
+     S1 L: ratio 0 | mu amplitude 0
+     S3 L: ratio 0 | mu amplitude 0
+  conventional R_xi, separate xi_g, xi_W, xi_Z, xi_A, J6c restoring counterterm (j2_assemble.out block (6)):
+     S0: Delta_q = Delta_l = 0 (L and R): True  =>  ratio 0, mu amplitude 0
+     S1: Delta_q = Delta_l = 0 (L and R): True  =>  ratio 0, mu amplitude 0
+     S2: Delta_q = Delta_l = 0 (L and R): True  =>  ratio 0, mu amplitude 0
+     S3: Delta_q = Delta_l = 0 (L and R): True  =>  ratio 0, mu amplitude 0
+     gen: Delta_q = Delta_l = 0 (L and R): True  =>  ratio 0, mu amplitude 0
+
+Summary (common massive IR regulator: photon mass, as in the J6b vertex blocks): with a restoring counterterm
+(E16 in background-field gauge with common xi; KSW or J6c in conventional gauge) the BMHV beta/mu ratio equals the
+NDR one at one loop, boxes and W propagator included; the boxes contribute zero for every evanescent coupling and gauge;
+[C] with dimensional IR the split differs (vertex loops scaleless; see the note); with E16 used in conventional gauge the residue is universal (cancels in the ratio, shifts G_F)
+for a common xi, and non-universal for S2/S3 with separate xi (E16 is not restoring there).

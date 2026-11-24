@@ -1,0 +1,127 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref}
+\newcommand{\eps}{\epsilon}
+\newcommand{\tagD}{\textbf{[derived]}}
+\newcommand{\tagC}{\textbf{[computed]}}
+\newcommand{\Y}{\mathcal Y}
+\sloppy
+\title{Track L5 (appendix): three gaps of Track L closed --- $z_\psi^{(2)}$ in the pure-gauge colours, second-kinematics checks of L3 on a second engine, gluon $C_2S_2$ with explicit colour}
+\author{}\date{}
+\begin{document}\maketitle
+
+\noindent Labels: \tagD\ argued in the text; \tagC\ produced by \texttt{calc/trackL5/} (\texttt{run\_all.sh}: \texttt{zpsi.py}, \texttt{kin2.py}, \texttt{analysis\_kin2.py}, \texttt{gluonS2.py}; \texttt{python3 -I}, sympy, numpy; one process, $<300$\,MB, about 1\,min). Engine \texttt{eng/} is a copy of \texttt{calc/refL4/eng}, i.e.\ the \texttt{calc/refL2b} engine (Feynman parameters, triangle rule, Wishart average for BMHV). \texttt{rules.py} is a copy of the referee's building blocks \texttt{calc/refL3/rules.py} (Feynman rules, fermion bubble, triangle, BM's $S_2$ counterterms). The skeletons, routings and colour factors are new. Conventions, ``BMHV'' and the definition of $\Delta^{(2)}$ (exponential form) are those of \texttt{trackL\_twoloop\_conv.tex} (L3) and \texttt{trackL\_colour\_K.tex} (L4). Units are $a^2\times$colour. All numbers are exact. Outputs: \texttt{zpsi.out} (18 checks), \texttt{analysis\_kin2.out} (28 checks) and \texttt{gluonS2.out} (4 checks). None fails.
+
+\section{Results in brief}
+\begin{enumerate}
+\item \textbf{$z_\psi^{(2)}$ in the colours $C_2^2$, $C_2C_A$, $C_A^2$ \tagD\tagC.} The E12 entries ($C_2^2$: $-\frac{121\xi^2-412\xi+5651}{2880}$, $C_2C_A$: $\frac{66229+12762\xi-591\xi^2}{17280}$) equal $\Delta_{\bar\psi\psi}$. They are the conversion constants only when the non-invariant finite counterterm sits on the vertex, with coefficient $n_V=K$. In the KS/L convention, in which $K$, $B$ and $\kappa$ are quoted, the non-invariant counterterm sits on the kinetic term ($n_V=0$). There $z_\psi=\Delta_{\bar\psi G\psi}-(z_g+\frac12z_G)$, which differs from E12 by exactly $K$ (Table~\ref{tab:z}). Both are consistent with the L4 vertex data. Nothing is wrong, but E12 is in a different convention from the rest of Track L, and it omits $C_A^2$. Cross-check: in the linear form $1+s_{\rm B}=(1+z)(1+s_{\rm N})$ of Track H, the KS-form $C_2^2$ entry becomes $\frac{873\xi^2+2174\xi-12807}{2880}$. That is Track H's $\Y^4$ entry (E5) at every $\xi$.
+\item \textbf{Second kinematics on a second engine \tagC.} $\bar c(p)G(0)c(p)$ and $\zeta(0)c(p)c(-p)$ were previously computed only on the \texttt{calc/trackL2} engine (\texttt{trackL3/ghostsector.py}). Recomputed on the refL2b engine, the full two-loop functions (poles, $L$ terms, finite parts) are identical in both schemes. The remainders equal those at $k_c=0$, and $\kappa=\frac{\xi(37\xi+243)}{3456}$ follows from the second kinematics alone. The fermion--gluon vertex had been computed only at zero gluon momentum. It is now computed at $\bar\psi(p)G(p)\psi(0)$ as well. There the composition terms do not vanish even for $C_2S_2$. $\Delta_{\bar\psi G\psi}[C_2S_2]$ and $\Delta_{\bar\psi G\psi}[C_AS_2]$ come out identical to the zero-momentum values, and so do $K[C_2S_2]$ and $K[C_AS_2]$. The referee's independent FORM/Forcer code (\texttt{calc/refL5}) gives identical full functions, so this check is two-code. Scope: only the $S_2$ colours. The pure-Yang--Mills colours of $K$ ($C_2^2$, $C_2C_A$, $C_A^2$) beyond zero gluon momentum, and $\bar Rc\psi$ at $\hat p\neq0$, remain open.
+\item \textbf{Gluon $C_2S_2$ with explicit colour \tagC.} All $S_2$ two-loop gluon graphs are computed in one assembly. Each colour factor comes from explicit SU($N$) generators ($N=2,\dots,5$, fitted to $\{C_2S_2,C_AS_2\}$). The $C_2S_2$ part reproduces Track H's abelian result exactly at all $\xi$ in both schemes: NDR $T=-2L+\frac{55}6-8\zeta_3+\frac1\eps$ and $N=0$; BMHV $T=-2L+\frac{4205-167\xi}{432}-8\zeta_3+\frac{2(2+\xi)}{9\eps}$ and $N=\frac{17+5\xi}{48}$; hence $T_{\rm B}-T_{\rm N}=\frac{245-167\xi}{432}$. The same run reproduces the $C_AS_2$ functions of \texttt{calc/trackL2} and \texttt{calc/refL2b} exactly, including $N_{\rm fin}=-\frac{73+67\xi}{1080}$. The E10 status line is stale on this point: \texttt{trackL3/gluon.py} and \texttt{refL3/fermion.py} had already computed the $C_2S_2$ gluon, but with colour assigned by hand.
+\end{enumerate}
+
+\section{$z_\psi^{(2)}$ as a conversion constant}\label{sec:z}
+\paragraph{Equations \tagD.} Let $n_{\rm kin}$ and $n_V$ be the non-invariant finite coefficients on $\bar\psi i\bar\partial\!\!\!/P_R\psi$ and on $\bar\psi g\bar G\!\!\!/P_R\psi$, and let $s'=z_g+\frac12z_G$. The exponential-form conversion requires
+\[
+\Delta_{\bar\psi\psi}+n_{\rm kin}=z_\psi,\qquad \Delta_{\bar\psi G\psi}+n_V=z_\psi+s' .
+\]
+Adding the 4-dimensional invariant $c\,\bar\psi i\bar D\!\!\!/P_R\psi$ shifts $n_{\rm kin}$, $n_V$ and $z_\psi$ by the same $c$. At $\hat p=0$ on the right-handed functions it is equivalent to a field rescaling. So, for a given ghost-sector placement $(n_\rho,n_{\bar cc})$, only $K\equiv n_V-n_{\rm kin}=\Delta_{\bar\psi\psi}-\Delta_{\bar\psi G\psi}+s'$ is fixed, and $z_\psi$ is a one-function fit in any convention. The ghost-sector placement is itself free, since $s'=(\Delta_{\bar cGc}+n_\rho)-(\Delta_{\bar cc}+n_{\bar cc})$. Under the $\sigma$ direction of L4 ($n_\rho=\sigma$, $n_\zeta\to\kappa+\sigma$), $K\to K+\sigma$ and the KS/L-form $z_\psi\to z_\psi-\sigma$. The vertex-form $z_\psi=\Delta_{\bar\psi\psi}$ is invariant under both freedom directions of L4 (referee, \texttt{calc/refL5/zpsi\_algebra.py}; I rederived the shifts). The KS/L form has $n_V=0$ and $n_{\rm kin}=-K$. Here it means the full KS/L convention: $n_V=n_\rho=n_{\bar cc}=0$, $n_\zeta=\kappa$, $B$ as in E14. In particular the $C_2C_A$ row assumes that $B[C_2C_A]=\frac{\xi(33-17\xi)}{576}$ is kept. Removing it with $\sigma=C_2C_A\frac{\xi(33-17\xi)}{576}$ moves $z_\psi^{\rm KS}[C_2C_A]$ by $-\sigma$. The ``vertex form'' of L3 Sec.~5 has $n_{\rm kin}=0$ and $n_V=K$. No other two-loop function contains $z_\psi$ ($\bar Rc\psi$ scales as $z_g+\frac12z_c$, since $\bar R$ scales inversely to $\psi$). So no further test of $z_\psi$ exists at this order. In the colours $C_2^2$, $C_2C_A$, $C_A^2$ we have $s'=0$: pure Yang--Mills graphs are identical in the two schemes, and $z^{(1)}_{g,G}\propto S_2$.
+
+\paragraph{Values \tagC} (\texttt{zpsi.py}; $\Delta$'s from \texttt{calc/refL4/Kres.pkl}, checked equal to the \texttt{trackL4} table; $S_2$ rows from L3, now also from the second kinematics):
+\begin{table}[h]\centering\small
+\begin{tabular}{llll}\toprule
+ & $z_\psi$, KS/L form ($n_V=0$) & $z_\psi$, vertex form ($n_{\rm kin}=0$) = E12 & $K=n_V-n_{\rm kin}$\\\midrule
+$C_2^2$ & $-\frac{127\xi^2+626\xi+14767}{2880}$ \;($-\frac{97}{18}$) & $-\frac{121\xi^2-412\xi+5651}{2880}$ \;($-\frac{67}{36}$) & $\frac{3\xi^2+519\xi+4558}{1440}$\\
+$C_2C_A$ & $\frac{30073+4545\xi-42\xi^2}{3456}$ \;($\frac{2161}{216}$) & $\frac{66229+12762\xi-591\xi^2}{17280}$ \;($\frac{245}{54}$) & $-\frac{381\xi^2+9963\xi+84136}{17280}$\\
+$C_A^2$ & $-\frac{73\xi^2+994\xi+8853}{7680}$ \;($-\frac{31}{24}$) & $0$ & $\frac{73\xi^2+994\xi+8853}{7680}$\\
+$C_2S_2$ & $-\frac{552\xi^2+471\xi+17977}{10800}$ \;($-\frac{95}{54}$) & $-\frac{2679\xi^2+1792\xi+55129}{43200}$ \;($-\frac{149}{108}$) & $\frac{16779+92\xi-471\xi^2}{43200}$\\
+$C_AS_2$ & $-\frac{519\xi^2+712\xi-16231}{86400}$ \;($\frac{25}{144}$) & $0$ & $\frac{519\xi^2+712\xi-16231}{86400}$\\\bottomrule
+\end{tabular}
+\caption{Two-loop $z_\psi$ (exponential form) in the two placements of the non-invariant fermion counterterm; $\xi=1$ in brackets. The vertex-form column equals E12 entry by entry. In every row the two $z_\psi$ differ by exactly $K$ (the published L3/L4 values). The KS/L column assumes $n_\rho=n_{\bar cc}=0$, $n_\zeta=\kappa$ and $B$ as in E14.}\label{tab:z}
+\end{table}
+
+\paragraph{Answer to ``do the E12 values agree with the L4 vertex data'' \tagD.} They agree, provided one reads them as stated in L3 (``non-symmetric counterterm on the vertex''). The L4 data then fix that vertex counterterm, $n_V=K\neq0$ in every colour. They do not agree with the KS/L-form constants, and the difference is exactly $K$. The ``disagreement'' is the placement convention, not an error. E12 should either carry the KS/L column, which matches the convention of $K$, $B$ and $\kappa$ in E11 and E14, or say explicitly that it goes with $n_V=K$. The $C_A^2$ row was missing. It is $0$ in the vertex form and $-K[C_A^2]$ in the KS/L form.
+
+\paragraph{Remarks \tagD.}
+\begin{itemize}
+\item The KS/L-form $z_\psi$ has $C_A^2$ and $C_AS_2$ terms without a factor $C_2$. These are the $-\frac{31}{24}C_A^2+\frac{25}{144}C_AS_2$ already noticed by the Track L referee. They would rescale even a gauge-singlet field. They are harmless, because a singlet is free, but they show that the KS/L $z_\psi$ is not a natural field conversion. In the vertex form every entry carries $C_2$ (it is $\Delta_{\bar\psi\psi}$), and the non-invariant term sits on $\bar\psi\bar G\!\!\!/T^aP_R\psi$, which vanishes for a singlet.
+\item Track H (E5) uses the linear form, so its two-loop $z_\psi$ is $z_{\rm exp}^{(2)}+\frac12(z^{(1)})^2$ with $z^{(1)}=\frac{7+5\xi}6$. This changes only $C_2^2$. Then $-\frac{127\xi^2+626\xi+14767}{2880}+\frac{(7+5\xi)^2}{72}=\frac{873\xi^2+2174\xi-12807}{2880}$, Track H's $\Y^4$ coefficient at all $\xi$. This is equivalent to $K[C_2^2]$ being 2312.11291's coefficient, already noted in L4. It also means that E5's general-$\xi$ $\Y^4$ entry, marked single-code there, now follows from two-code non-abelian inputs: $\Delta_{\bar\psi\psi}[C_2^2]$ (trackL2, refL2b) and $K[C_2^2]$ (trackL4, refL4). The $C_2S_2$ entry differs from Track H's $\Y^2{\rm Tr}\Y^2$ by the constant $-\frac54=-\frac56-\frac5{12}$. The referee derived this diagram by diagram (\texttt{calc/refL5/run\_se.py}) by switching off the transverse $\frac56S_2$ part of BM's finite $GG$ counterterm, which is Paper~I's photon convention. The $C_2S_2$ self-energy and vertex remainders then become Track H's exactly at all $\xi$ ($\Delta_{\bar\psi\psi}=-\frac{2679\xi^2+1792\xi+19129}{43200}$, $\Delta_{\bar\psi G\psi}=-\frac{552\xi^2+471\xi+4477}{10800}$), and $K=-\frac{471\xi^2-92\xi+1221}{43200}$ ($-\frac1{27}$ at $\xi=1$). So the offsets $-\frac56$ ($\bar\psi\psi$), $-\frac54$ ($\bar\psi G\psi=z_\psi$) and $+\frac5{12}$ ($K$) come entirely from that insertion.
+\end{itemize}
+
+\section{Second-kinematics checks of L3}
+\paragraph{Who computed what.} \texttt{trackL3/ghostsector.py} ran on the \texttt{calc/trackL2} engine and computed the second kinematics $\bar c(p)G(0)c(p)$ and $\zeta(0)c(p)c(-p)$. \texttt{refL3} ran on the refL2b engine, but only at $k_c=0$. The fermion vertex had only ever been computed at $\bar\psi(p)G(0)\psi(p)$, by \texttt{trackL3/fvertex.py} and \texttt{refL3}. $K[C_AS_2]$ depends on the ghost sector through $s'=\Delta_{\bar cGc}-\Delta_{\bar cc}$.
+
+\paragraph{Method \tagC} (\texttt{kin2.py}). New skeletons in both kinematics on the refL2b engine:
+\begin{itemize}
+\item ghost line with the internal gluon spanning the external vertex;
+\item two gluons from the ghost line into a three-gluon vertex, with either gluon dressed, the vertex replaced by the fermion triangle, and the $S_2$ three-gluon counterterm;
+\item $\zeta cc$ with a dressed exchanged gluon;
+\item for $\bar\psi G\psi$, the abelian-type graph (colour $C_2-\frac{C_A}2$) and the non-abelian graph with the same dressings, triangle and counterterms.
+\end{itemize}
+Kinematics~1 is the one of L3, so it reproduces refL3 and trackL3 and validates the skeletons. In $\bar\psi(p)G(p)\psi(0)$ the internal lines are $k$, $k-p$ and the triangle $l$, $k-l$, $l-p$. The projection on $\bar\gamma^\mu A+p^\mu{p\!\!\!/}B$ is unchanged.
+
+\paragraph{Results \tagC} (\texttt{analysis\_kin2.out}, units $a^2C_AS_2$ for the ghosts):
+\begin{itemize}
+\item $\bar c(p)G(0)c(p)$: NDR $\frac L2-\frac{29}{24}$; BMHV $\frac L2-\frac{41\xi^2-81\xi+2112}{1152}+\frac{\xi(5\xi-9)}{96\eps}$.
+\item $\zeta(0)c(p)c(-p)$: NDR $\frac L2-\frac56$; BMHV $\frac L2-\frac{5(2\xi^2+63)}{216}+\frac{\xi^2}{18\eps}$.
+\item Both are identical, as full functions, to \texttt{trackL3/ghostsector.out} (\texttt{cGc\_q0}, \texttt{zcc\_q0}).
+\item With the composition $-\frac58$ (one-loop NDR $-\frac{\xi L}2+\frac{\xi+3}4+\frac\xi{2\eps}$), the remainders are $\Delta_{\bar cGc}=\frac{\xi(81-41\xi)}{1152}$ and $\Delta_{\zeta cc}=-\frac{5\xi^2}{108}$, equal to $k_c=0$. Hence $\kappa=\frac{\xi(37\xi+243)}{3456}$ from the second kinematics alone. BMHV and NDR poles are the same in both kinematics.
+\item Vertex at $\bar\psi(p)G(p)\psi(0)$, one loop:
+  \begin{itemize}
+  \item NDR $A[C_2]=-\xi L+\xi-2+\frac\xi\eps$, $B[C_2]=2$; $A[C_A]=-\frac{3+\xi}4L-\frac{\xi^2}4-\frac\xi2+\frac{13}4+\frac{3+\xi}{4\eps}$, $B[C_A]=\frac{\xi^2}4+\xi-\frac94$.
+  \item BMHV$-$NDR is $z_\psi^{(1)}$ on $A[C_2]$ and $0$ on the other three entries, i.e.\ the one-loop conversion of E9 holds at this kinematics too.
+  \end{itemize}
+\item Vertex at $\bar\psi(p)G(p)\psi(0)$, two loops:
+  \begin{itemize}
+  \item The compositions are now non-zero for $C_2S_2$ ($\frac53$ on $A$, $-\frac53$ on $B$; at zero gluon momentum both are $0$). For $C_AS_2$ they are $\frac{5L}8-\frac{5\xi^2}{24}-\frac{65}{24}$ and $\frac{5\xi^2}{24}+\frac{15}8$.
+  \item The $B$ remainders vanish, and the $A$ remainders are $L$-, $\zeta_3$-free:
+  \[
+  \Delta_{\bar\psi G\psi}[C_2S_2]=-\frac{552\xi^2+471\xi+17977}{10800},\qquad \Delta_{\bar\psi G\psi}[C_AS_2]=-\frac{2019\xi^2-5363\xi+28144}{86400},
+  \]
+  identical to zero gluon momentum. The poles are the same in both kinematics.
+  \end{itemize}
+\item Hence, from the second kinematics only, $K[C_2S_2]=\frac{16779+92\xi-471\xi^2}{43200}$ and $K[C_AS_2]=\frac{519\xi^2+712\xi-16231}{86400}$ (with the two-code $\Delta_{\bar\psi\psi}[C_2S_2]$ and $\Delta_{\bar cc}$).
+\end{itemize}
+
+\paragraph{IR \tagD.} The zero-momentum fermion leg produces no IR divergence. At the vertex where $\psi(0)$ enters, the adjacent internal gluon and fermion carry the same momentum $k$. Their product is at worst $k\!\!\!/\,/k^4\sim k^{-3}$ for $k\to0$, with or without the $\xi$ term. A bubble or counterterm dressing only adds a factor $(k^2)^{-\eps}$ or $k^2\times k^{-4}$. This is integrable in four dimensions. Consistently, all BMHV and NDR poles (one and two loops) are equal in the two kinematics, and an IR pole would be kinematics dependent.
+
+\paragraph{Status.} The ghost second kinematics is now two-engine: trackL2 engine (author) and refL2b engine (here). The referee checked its outputs and arithmetic, but did not recompute it. The vertex second kinematics is two-code: this code (refL2b engine) and \texttt{calc/refL5} (FORM/Forcer, independent builder; identical full functions in both schemes). It is not a fit: the remainder had to come out equal to an independently known constant after a non-trivial composition. Scope: $S_2$ colours only. The pure-YM colours of $K$ beyond zero gluon momentum, and $\bar Rc\psi$ at $\hat p\neq0$, are not done.
+
+\section{Gluon $C_2S_2$ in a non-abelian assembly}
+\paragraph{Method \tagC} (\texttt{gluonS2.py}). One run computes every two-loop $S_2$ graph of $\langle GG\rangle$:
+\begin{itemize}
+\item fermion loop with an internal gluon across ($\mathrm{Tr}\,T^aT^xT^bT^x$);
+\item fermion loop with a self-energy on either arc ($\mathrm{Tr}\,T^aT^bT^xT^x$, $\mathrm{Tr}\,T^aT^xT^xT^b$);
+\item gluon loop (symmetry $\frac12$) with either line dressed by the bubble or by BM's $S_2$ two-point counterterms ($f^{axy}f^{bx'y}\mathrm{Tr}\,T^xT^{x'}$);
+\item three-gluon vertex plus fermion triangle, both orientations with separate colour $f^{axy}\mathrm{Tr}\,T^bT^xT^y$, $f^{axy}\mathrm{Tr}\,T^bT^yT^x$, symmetry $\frac12$, and the mirror graph;
+\item $S_2$ three-gluon counterterm on either vertex;
+\item one-loop bubble with the kinetic (singular $-\frac\xi\eps C_2$; BMHV finite $\frac{5+\xi}6C_2$) and vertex ($-\frac{\xi C_2+\frac{3+\xi}4C_A}{\eps}$) counterterms.
+\end{itemize}
+Graph colour factors are contracted numerically with explicit SU($N$) fundamental generators for $N=2,\dots,5$ and fitted exactly to $\{C_2S_2,C_AS_2\}$ (residual $<10^{-10}$). The fits are $(1,-\frac12)$, $(1,0)$, $(1,0)$, $(0,1)$, $(0,\pm\frac i2)$ and $(0,1)$; the $d^{abc}$ part of the triangle colour drops out ($f^{axy}d^{bxy}=0$). Only the counterterm coefficients carry colour by input. One-loop checks: bubble $T=\frac2{3\eps}-\frac{2L}3+\frac{10}9$ (NDR), $\frac{13}9$ and $N=-\frac13$ (BMHV); gluon loop as in \texttt{trackL3/gluon.out}.
+
+\paragraph{Result \tagC.} $C_2S_2$: NDR $T=-2L+\frac{55}6-8\zeta_3+\frac1\eps$, $N=0$ (half of QED); BMHV $T=-2L+\frac{4205-167\xi}{432}-8\zeta_3+\frac{2(2+\xi)}{9\eps}$, $N=\frac{17+5\xi}{48}$. These are identical at all $\xi$ to Track H (\texttt{calc/trackH/h5\_general\_xi.out}, and 2312.11291 for $N$ and the pole). $C_AS_2$: identical in both schemes, including the $\frac1{\eps^2}$, $L^2$ and $\zeta_3$ terms, to \texttt{calc/trackL2/twoloop.out} (two-code with \texttt{calc/refL2b}). The gluon $C_2S_2$ is now computed on four independent engines:
+\begin{itemize}
+\item Track H (Mathematica);
+\item the trackL2 engine (\texttt{trackL3/gluon.py}, colour by hand);
+\item the refL2b engine (\texttt{refL3/fermion.py} and this code; these two share the bubble and counterterm blocks; here with explicit colour, in the same assembly as $C_AS_2$);
+\item \texttt{calc/refL5} (FORM/Forcer, referee).
+\end{itemize}
+
+\section{Referee changes}
+The referee (\texttt{referee\_report\_gaps.md}, independent FORM/Forcer engine and builder \texttt{calc/refL5}) confirmed all five numerical claims. I checked each requested change before accepting it.
+\begin{itemize}
+\item ``Only $K$ is fixed'' is qualified: it holds for a given ghost-sector placement. The $\sigma$ shifts of $K$ and of the KS/L $z_\psi$, the invariance of the vertex form, and the full KS/L assumptions (including $B[C_2C_A]$) are stated. I rederived the $\sigma$ shifts from the L4 equations.
+\item The vertex second kinematics is two-code. The gluon $C_2S_2$ count is by independent engines.
+\item The $-\frac54$ is now derived diagram by diagram (refL5), replacing ``explained''. Both two-code inputs are cited for E5.
+\item The scope is stated (only the $S_2$ colours beyond zero gluon momentum). The power-counting IR argument is added.
+\end{itemize}
+No disagreement.
+
+\section{What a referee should attack}
+\begin{enumerate}
+\item The claim that $z_\psi$ has no test at two loops beyond the fit, i.e.\ that $\bar\psi\psi$ and $\bar\psi G\psi$ are the only functions containing it at this order and that the placement freedom is exactly $c\,\bar\psi i\bar D\!\!\!/P_R\psi$. In particular, check that this term is equivalent to a field rescaling on all functions with $\hat p=0$ external right-handed legs (the sterile $P_L$ and $\hat\partial$ parts are free).
+\item Whether the E12 entries should be replaced by the KS/L column or kept with the label $n_V=K$. Both are correct; mixing them with E11/E14 is the risk.
+\item Independence. The second-kinematics ghost check uses another engine but the same referee building blocks (\texttt{rules.py}) as \texttt{refL3}: bubble, triangle, $S_2$ counterterms. A sign error common to those blocks would also sit in refL3 at $k_c=0$. It would not sit in the author's trackL2-engine code, which agrees as full functions.
+\item The new vertex kinematics $\bar\psi(p)G(p)\psi(0)$ is now two-code (refL5) and has the IR argument of Sec.~3. What remains open is its extension to the pure-YM colours of $K$.
+\item The gluon $C_2S_2$ computation shares the engine with refL3. What is new is the graph construction, the routing and the colour. Independence of engines comes from Track H, the trackL2 engine and refL5.
+\end{enumerate}
+\end{document}

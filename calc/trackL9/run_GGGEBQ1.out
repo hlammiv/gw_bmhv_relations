@@ -1,0 +1,30 @@
+   FORM GGGEBQ_l1_0 1.0s
+   FORM GGGEBQ_l1_1 0.7s
+   FORM GGGEBQ_l1_2 0.8s
+   FORM GGGEBQ_l1_3 0.9s
+   FORM GGGEBQ_l1_4 0.7s
+   FORM GGGEBQ_l1_5 0.8s
+   FORM GGGEBQ_l1_6 0.4s
+one loop: 2 graphs (5s)
+  [1] {Fx3} w=1  g:eg>F#0[p] g:eg2>F#1[-p] g:eg3>F#2[0] f:F#0>F#1[k1] f:F#2>F#0[k1+-p] f:F#1>F#2[k1+-p]
+  [1] {Fx3} w=1  g:eg>F#0[p] g:eg2>F#1[-p] g:eg3>F#2[0] f:F#0>F#2[k1] f:F#1>F#0[k1+-p] f:F#2>F#1[k1]
+TOTAL GGGEBQ one Abb = 4*L*S2 - 20*S2/3 - 4*S2/ep + ep**2*(2*L**3*S2/3 - 10*L**2*S2/3 - 2*L*S2*z2 + 118*L*S2/9) + ep*(-2*L**2*S2 + 20*L*S2/3 + 2*S2*z2 - 118*S2/9) + lam**2*(-2*L**3*S2*ep**2/3 + 3*L**2*S2*ep**2 + 2*L**2*S2*ep + 2*L*S2*ep**2*z2 - 12*L*S2*ep**2 - 6*L*S2*ep - 4*L*S2 - 2*S2*ep*z2 + 12*S2*ep + 6*S2 + 4*S2/ep)
+TOTAL GGGEBQ one B1bb = -2*L*S2 + 16*S2/3 + 2*S2/ep + ep**2*(-L**3*S2/3 + 8*L**2*S2/3 + L*S2*z2 - 98*L*S2/9) + ep*(L**2*S2 - 16*L*S2/3 - S2*z2 + 98*S2/9) + lam**2*(L**3*S2*ep**2/3 - 3*L**2*S2*ep**2 - L**2*S2*ep - L*S2*ep**2*z2 + 12*L*S2*ep**2 + 6*L*S2*ep + 2*L*S2 + S2*ep*z2 - 12*S2*ep - 6*S2 - 2*S2/ep)
+TOTAL GGGEBQ one B2bb = -2*L*S2 + 16*S2/3 + 2*S2/ep + ep**2*(-L**3*S2/3 + 8*L**2*S2/3 + L*S2*z2 - 98*L*S2/9) + ep*(L**2*S2 - 16*L*S2/3 - S2*z2 + 98*S2/9) + lam**2*(L**3*S2*ep**2/3 - 3*L**2*S2*ep**2 - L**2*S2*ep - L*S2*ep**2*z2 + 12*L*S2*ep**2 + 6*L*S2*ep + 2*L*S2 + S2*ep*z2 - 12*S2*ep - 6*S2 - 2*S2/ep)
+TOTAL GGGEBQ one Abh = 0
+TOTAL GGGEBQ one B1bh = 0
+TOTAL GGGEBQ one B2bh = 0
+TOTAL GGGEBQ one Ahb = 0
+TOTAL GGGEBQ one B1hb = 0
+TOTAL GGGEBQ one B2hb = 0
+TOTAL GGGEBQ one Ahh = 0
+TOTAL GGGEBQ one B1hh = 0
+TOTAL GGGEBQ one B2hh = 0
+TOTAL GGGEBQ one Vbbb = L*S2*ep**2/3 - S2*ep/3 + lam**2*(-L**2*S2*ep**2/6 - L*S2*ep**2/9 + L*S2*ep/3 + S2*ep/9 - S2/3)
+TOTAL GGGEBQ one Vbbh = 0
+TOTAL GGGEBQ one Vbhb = 0
+TOTAL GGGEBQ one Vhbb = 0
+TOTAL GGGEBQ one Vhhb = 0
+TOTAL GGGEBQ one Vhbh = 0
+TOTAL GGGEBQ one Vbhh = 0
+total 6s

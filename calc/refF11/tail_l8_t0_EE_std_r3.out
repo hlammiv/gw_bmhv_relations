@@ -1,0 +1,5 @@
+lam=8.0 th=0 EE std rule3 w=1.0 dir=[1. 0. 0. 0.]: SE=-6.489488e-03 V=+1.819377e-02 sum=+1.1704284e-02 (maxRe 6.9e-16)  [42s]
+lam=8.0 th=0 EE std rule3 w=1.0 dir=[0. 1. 0. 0.]: SE=+5.993922e-02 V=-6.302835e-02 sum=-3.0891210e-03 (maxRe 2.3e-15)  [42s]
+lam=8.0 th=0 EE std rule3 w=1.0 dir=[0. 0. 1. 0.]: SE=+2.217499e-02 V=-2.326642e-02 sum=-1.0914237e-03 (maxRe 8.2e-16)  [42s]
+lam=8.0 th=0 EE std rule3 w=1.0 dir=[0. 0. 0. 1.]: SE=+4.487283e-02 V=-5.234865e-02 sum=-7.4758203e-03 (maxRe 3.5e-15)  [42s]
+RESULT lam=8.0 th=0 EE std rule3: average=+1.1980e-05 mean|.|=5.8402e-03 ratio=2.05e-03

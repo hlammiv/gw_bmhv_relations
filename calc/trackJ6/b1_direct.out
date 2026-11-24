@@ -1,0 +1,132 @@
+FORM 4.3.1 (Apr 11 2023, v4.3.1) 64-bits         Run: Fri Nov 20 23:10:07 2026
+    #-
+
+Time =       0.00 sec    Generated terms =          8
+             sbL         Terms in output =          8
+                         Bytes used      =        380
+
+Time =       0.00 sec    Generated terms =          8
+             sbR         Terms in output =          8
+                         Bytes used      =        380
+
+Time =       0.00 sec    Generated terms =          4
+              sn         Terms in output =          4
+                         Bytes used      =        184
+
+Time =       0.00 sec    Generated terms =         16
+             vbL         Terms in output =         16
+                         Bytes used      =        684
+
+Time =       0.00 sec    Generated terms =         16
+             vbR         Terms in output =         16
+                         Bytes used      =        684
+
+Time =       0.00 sec    Generated terms =          4
+              vn         Terms in output =          4
+                         Bytes used      =        184
+
+Time =       0.00 sec    Generated terms =          8
+             dSL         Terms in output =          8
+                         Bytes used      =        288
+
+Time =       0.00 sec    Generated terms =          8
+             dSR         Terms in output =          8
+                         Bytes used      =        288
+
+Time =       0.00 sec    Generated terms =         16
+             dVL         Terms in output =         16
+                         Bytes used      =        576
+
+Time =       0.00 sec    Generated terms =         16
+             dVR         Terms in output =         16
+                         Bytes used      =        576
+
+   sn =
+
+       + ep^-1 * (
+          - xi
+          )
+
+       + L0 * (
+          - xi
+          )
+
+       + 1/3
+          + 2/3*xi
+         ;
+
+   vn =
+
+       + ep^-1 * (
+          + xi
+          )
+
+       + L0 * (
+          + xi
+          )
+
+       - 7/6
+          - 5/6*xi
+         ;
+
+   dSL =
+       + 2/3*h1*h2
+          - 1/6*h1*l2
+          - 1/6*l1*h2
+          - 1/3*l1*l2
+          + 1/3*xi*h1*h2
+          + 1/6*xi*h1*l2
+          + 1/6*xi*l1*h2
+          - 2/3*xi*l1*l2
+         ;
+
+   dSR =
+       + 2/3*h1*h2
+          - 1/6*h1*r2
+          - 1/6*r1*h2
+          - 1/3*r1*r2
+          + 1/3*xi*h1*h2
+          + 1/6*xi*h1*r2
+          + 1/6*xi*r1*h2
+          - 2/3*xi*r1*r2
+         ;
+
+   dVL =
+       - 5/6*h1*h2*aR
+          + 1/6*h1*h2*aL
+          - 1/6*h1*l2*aR
+          + 1/3*h1*l2*aL
+          - 1/6*l1*h2*aR
+          + 1/3*l1*h2*aL
+          - 5/6*l1*l2*aR
+          + 7/6*l1*l2*aL
+          - 1/6*xi*h1*h2*aR
+          - 1/6*xi*h1*h2*aL
+          + 1/6*xi*h1*l2*aR
+          - 1/3*xi*h1*l2*aL
+          + 1/6*xi*l1*h2*aR
+          - 1/3*xi*l1*h2*aL
+          - 1/6*xi*l1*l2*aR
+          + 5/6*xi*l1*l2*aL
+         ;
+
+   dVR =
+       + 1/6*h1*h2*aR
+          - 5/6*h1*h2*aL
+          + 1/3*h1*r2*aR
+          - 1/6*h1*r2*aL
+          + 1/3*r1*h2*aR
+          - 1/6*r1*h2*aL
+          + 7/6*r1*r2*aR
+          - 5/6*r1*r2*aL
+          - 1/6*xi*h1*h2*aR
+          - 1/6*xi*h1*h2*aL
+          - 1/3*xi*h1*r2*aR
+          + 1/6*xi*h1*r2*aL
+          - 1/3*xi*r1*h2*aR
+          + 1/6*xi*r1*h2*aL
+          + 5/6*xi*r1*r2*aR
+          - 1/6*xi*r1*r2*aL
+         ;
+
+  0.00 sec out of 0.00 sec

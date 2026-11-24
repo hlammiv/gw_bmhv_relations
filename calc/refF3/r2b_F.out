@@ -1,0 +1,6 @@
+
+F. Species: external profiles w_a = 0.5, w_b = 3, loop w_l = 1.2 and w_l = 7 (reference: S + 1/4w_a + 1/4w_b)
+   w_l=1.2: exact d1'(0) = +0.416125, d2'(0) = -0.210623;  d1/n at n=-0.01, +0.01: +0.413114, +0.419183  OK
+   w_l=7.0: exact d1'(0) = +1.533600, d2'(0) = -1.079396;  d1/n at n=-0.01, +0.01: +1.514520, +1.553087  OK
+
+ALL OK

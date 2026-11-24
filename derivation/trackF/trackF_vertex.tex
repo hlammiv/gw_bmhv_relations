@@ -1,0 +1,198 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,slashed,geometry,hyperref,booktabs,enumitem}
+\geometry{margin=1in}
+\newcommand{\sla}[1]{\slashed{#1}}
+\newcommand{\st}[1]{\textsf{[#1]}}
+\newcommand{\kh}{\hat k}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\gf}{\gamma_5}
+\title{Track F, fermion sector: the zero-mode vertex at $\kh_e\neq0$ in theory B}
+\date{\today}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Labels.} \st{D} derived here; \st{N:\,c$k$} computed by \texttt{calc/trackF3/c$k$\_*.py} (each script asserts and exits non-zero on failure; \texttt{run\_all.sh} runs all four);
+\st{C} argument without a check; \st{Prev} result of \texttt{trackF.tex} or \texttt{trackF\_fermion.tex} (and their referee reports), quoted.
+All code in \texttt{calc/trackF3/} is new. It reuses only the explicit-matrix class \texttt{LevelTransverse} and the gamma matrices of \texttt{calc/trackF2/}, which were verified there and by the referee (\texttt{refF4/r5}); they are re-verified here as a by-product of \texttt{c1}.
+
+\paragraph{Revision after referee.} All seven required changes of \texttt{referee\_report\_vertex.md} (independent code \texttt{calc/refF5/}) are applied; no claim was found wrong.
+(1) The residue is now proved: an analytic small-$\rho$ expansion plus bulk locality (Sec.~3.1). The referee's independent flat-UV computation gives $h_F=1+n+\frac{n^2}4$, $h_G=1+\frac5{12}n+\frac{n^2}{24}$ exactly \st{Ref5}. The former weak point 1 is dropped.
+(2) The Ward identity and $c=0$ are consequences of the exact gauge invariance of theory B with uniform charge; the integrated check \texttt{c2} validates the code. At $\kh_e=0$ the identity is the $4$D Ward identity of the zero-mode theory at every $n$. ``$\gf$-even'' is now part of claim 5.
+(3) \texttt{c2(d)} (new) runs the same Ward test with $Y_L\neq Y_R$: left minus right side is nonzero and equals $k_\mu R^\mu$.
+(4) $\tilde D=O(\kappa^2)$ is automatic (analyticity in $\kappa^2$, $\tilde D(\kappa=0)=0$); the bound $X\le e^{-\kappa^2/4}$ is added; the referee checked a second kinematic point and $\omega=0.2,2.5$ and $\kappa^2$ up to $12$ \st{Ref5}. The ``one point only'' weak point is dropped.
+(5) Sec.~5: the $Y_{LR}=0$ benchmark is blind to the transverse routing sign; $h_{1,G}=\frac5{12}$ and the cross term are not.
+(6) The two-loop caveat is sharpened (Sec.~3.2).
+(7) ``Grid stable to $3\times10^{-10}$'' refers to $n=0$.
+Label \st{Ref5}: result of that referee, quoted and not recomputed here.
+
+\section*{Summary}
+\begin{enumerate}[nosep]
+\item \textbf{Task.} \texttt{trackF\_fermion.tex} Sec.~6 left one open item: the one-loop vertex between two zero modes with an external bulk photon of evanescent momentum $\kh_e\neq0$. It was argued, not computed, that its pole is $\delta Z_2$ times the tree vertex as a function of $\kh_e$ and that no fermion-side restoring counterterm is needed. Here it is computed at general $\xi$, off-forward ($p'\neq p$), for $\omega/p^2=0.3,1,5$ and $\kappa^2\equiv\kh_e^2/2\omega$ up to $2$ (the referee: up to $12$, Feynman part).
+\item \textbf{Pole} \st{D; N:\,c3(A); Ref5}. In units $ie^2(4\pi)^{-2-n/2}$,
+\[
+\Lambda^\mu_{00}(p',p;\kh_e)\big|_{1/n}=-\frac{2\xi}{n}\,\gamma^\mu\,e^{-\kh_e^2/4\omega}=-\frac{2\xi}n\,\langle0|\gamma^\mu E(\kh_e)|0\rangle ,
+\]
+exactly, for all $\kh_e$ (proved in Sec.~3.1 by the small-$\rho$ expansion and bulk locality; confirmed numerically): no other Dirac structure, no dependence on $p,p',\omega$, and the $\kh_e$ dependence is the tree form factor. It is the insertion of the bulk counterterm $\delta_K\bar\Psi\gamma^\mu D_\mu\Psi$ with the same $\delta_K$ as in $\Sigma_{00}$, so $Z_1=Z_2$ at $\kh_e\neq0$. The external transverse-polarization vertex $\kh_e\!\cdot\!\Lambda^a_{00}$ has no pole.
+\item \textbf{Ward identity} \st{D; N:\,c2}. $K_{e,M}\Lambda^M=E_e\Sigma(p)-\Sigma(p')E_e$ is an operator identity at fixed loop momentum (no shift needed). It holds because theory B with uniform charge ($Y_L=Y_R=Y_{LR}$, forced by gauge invariance of $\DD$) is an exactly gauge-invariant $(4+n)$-dimensional theory with a neutral profile. At $\kh_e=0$ it is exactly the $4$D Ward identity of the zero-mode theory, $k_\mu\Lambda^\mu_{00}=\Sigma_{00}(p)-\Sigma_{00}(p')$, at every $n$. The integrated check below therefore validates the code, not the physics. Integrated at $\kh_e\neq0$, $p'\neq p$, $n=-1,-0.7$, it holds to $10^{-6}$ separately in the Feynman and gauge parts. It needs the transverse probe $\kh_e\!\cdot\!\Lambda^a$ (finite, about $10\%$ of the left side): $k_\mu\Lambda^\mu$ alone does not satisfy it.
+\item \textbf{Finite part} \st{N:\,c3(B)}. $\tilde D(n)\equiv\Lambda(n;\kh_e)-e^{-\kappa^2/2}\Lambda(n;0)$ is finite and smooth through $n=0$ (two-sided; grid stable to $3\times10^{-10}$). It is \emph{not} zero: the finite vertex at $\kh_e\neq0$ is not the tree form factor times the $\kh_e=0$ vertex. But $\tilde D(0)=O(\kappa^2)$ as $\kappa^2\to0$, so in the zero-mode exchange, where $\kh_e$ is integrated over $n\to0$ dimensions, it contributes only at $O(n)$. At $\kh_e=0$ the finite part is the DR vertex at general $\xi$ (defect $-$ DR $=O(n)$, $D(0)=0$ for all six structures), and the referee's Feynman-gauge slopes (\texttt{refF4/r4}) are reproduced. $\tilde D=O(\kappa^2)$ is automatic: $\Lambda$ is analytic in $\kappa^2$ (uniform bound $X\le e^{-\kappa^2/4}$, Sec.~2) and $\tilde D(\kappa=0)=0$ by definition.
+\item \textbf{No restoring counterterm} (one loop, abelian, $\gf$-even part) \st{D; N:\,c2, c3}. A finite non-invariant local term would be $c\,\gamma^\mu e^{-\kappa^2/2}$ on top of what the Ward identity fixes. The identity holds at every $n$, so it holds for each Laurent coefficient and $c=0$; this follows from exact gauge invariance with invariant counterterms ($\delta_K$, $\delta_c$, $\delta_M$) and needs no computation. The restriction to the $\gf$-even part is essential: with a chiral zero mode, any anomaly sits in the $\gf$-odd sector or the tower (inflow), which is not treated here. The same Ward test run with $Y_L\neq Y_R$ (\texttt{c2(d)}) is violated, by exactly $k_\mu R^\mu$ of item 6.
+\item \textbf{BMHV benchmark} \st{N:\,c4}. With partner charge $Y_L\neq Y_R$ imposed by hand and transverse vertex charge $Y_{LR}$, at $\kh_e=0$ and off-forward, the Ward-identity remainder is exactly $n\times$(UV-divergent integral), so its $n\to0$ limit is local and $\omega$ independent:
+\[
+R^\mu\to(Y_R-Y_L)\Big[Y_R^2+Y_{LR}^2-\frac{1-\xi}6\,(Y_R-Y_{LR})^2\Big]\gamma^\mu\ \xrightarrow{Y_{LR}=0}\ \frac{5+\xi}6\,(Y_R-Y_L)Y_R^2\,\gamma^\mu ,
+\]
+for both kinematics and $\omega/p^2=0.3,1,5$, all six structures. The $Y_{LR}=0$ case is the coefficient of 2411.02543 Sec.~6.1, now off-forward and with the defect. The general-$Y_{LR}$ form is not new: it is the one-loop BMHV coefficient with the evanescent hypercharge $\mathcal Y_{LR}$ of 2411.02543 (App., $(Y_R-Y_L)[\frac{5+\xi}6(Y_R^2+\mathcal Y_{LR}^2)+\frac{1-\xi}3Y_R\mathcal Y_{LR}]$, identical term by term); theory B reproduces it off-forward and with the defect (corrected 2026-11-23, novelty check: EKSW 2411.02543 have the evanescent hypercharge $Y_{LR}$). Its Feynman part $Y_R^2+Y_{LR}^2$ agrees with \texttt{b4}. Its gauge part vanishes for $Y_{LR}=Y_R$.
+\item \textbf{Consequence.} With Sec.~3.3 (legs) and Sec.~5 (photon) of \texttt{trackF\_fermion.tex}, the one-loop zero-mode exchange in theory B is $4$D-local at $O(n^0)$ after $\delta Z_2$, $\delta\omega$, $\delta Z_3$, at general $\xi$. The conditional statement of that note is now established at one loop, abelian, $\gf$-even. The finite remainder $\tilde D$ is non-polynomial in $\kh_e$ and $\omega$. At two loops it can matter only through overall divergences: $\tilde D$ times a subdivergence is cancelled by the one-loop counterterm graph, which contains the same $\tilde D$ (Sec.~3.2).
+\end{enumerate}
+
+\section{Set-up}
+Conventions of \texttt{trackF.tex} Sec.~5 and \texttt{trackF\_fermion.tex} Sec.~1 (Euclidean, unconstrained notation, $4$D gammas commute with transverse operators). Transverse operators: $\DD=\sqrt{2\omega}(\psi^\dagger\!\cdot a+\psi\cdot a^\dagger)$, $H=\DD^2=2\omega(N_B+N_F)$, $c_a=\psi^\dagger_a-\psi_a$, $E(\kh)=e^{i\kh\cdot\hat x}$, $D(q)=i\sla q+\DD$, $G(q)=(-i\sla q+\DD)\int_0^\infty dt\,e^{-t(q^2+H)}$.
+
+\paragraph{Vertices and the Ward identity.} \st{D} For a bulk photon $K=(k,\kh)$ absorbed by the fermion ($p\to p+k$, transverse factor $E(\kh)$) the vertices are $\Gamma^\mu(K)=i\gamma^\mu E(\kh)$, $\Gamma^a(K)=ic_aE(\kh)$. From $E^{-1}\DD E=\DD+i\kh\cdot c$,
+\begin{equation}
+K_M\Gamma^M(K)=D(p+k)E(\kh)-E(\kh)D(p),\qquad G(q')\,K_M\Gamma^M\,G(q)=E\,G(q)-G(q')\,E\quad(q'-q=k). \label{eq:tree}
+\end{equation}
+With $D_{MN}(L)=\int ds\,e^{-sL^2}[\delta_{MN}-(1-\xi)sL_ML_N]$ and $\int_L=\int\frac{d^4l}{(2\pi)^4}\frac{d^n\hat l}{(2\pi)^n}$,
+\begin{align}
+\Sigma(p)&=e^2\!\int_L D_{MN}(L)\,\Gamma^M(L)\,G(p-l)\,\Gamma^N(-L),\\
+\Lambda^{M}(p',p;K_e)&=e^2\!\int_L D_{NR}(L)\,\Gamma^N(L)\,G(p'-l)\,\Gamma^M(K_e)\,G(p-l)\,\Gamma^R(-L),\qquad p'=p+k_e.
+\end{align}
+The vertices commute with $E_e\equiv E(\kh_e)$, and \eqref{eq:tree} then gives, at fixed $L$,
+\begin{equation}
+K_{e,M}\Lambda^M(p',p;K_e)=E_e\,\Sigma(p)-\Sigma(p')\,E_e \label{eq:WI}
+\end{equation}
+as operators on the transverse space, for every $n$ and $\xi$, with no shift of the loop momentum. Between zero modes the right side is the self-energy column $\Sigma_{J0}$ folded with the tree form factors $\langle0|E_e|J\rangle$. This is the bulk Ward identity; it contains the transverse probe $\kh_e\cdot\Lambda^a$.
+Normalization: $\Lambda^\mu_{00}=ie^2(4\pi)^{-2-n/2}[\gamma^\mu L_1+\dots]$, $\Sigma_{00}=-ie^2(4\pi)^{-2-n/2}\sla p A$ as before; the zero-transfer identity reads $L_1=A$.
+
+\paragraph{Charge mismatch by hand.} $4$D-polarization vertices $i\gamma^\mu YE$ with $Y=Y_R$ on even and $Y_L$ on odd forms, $Y=\frac{Y_R+Y_L}2-\frac{Y_L-Y_R}2(-1)^F$; transverse vertices $iY_{LR}c_aE$. This is the set-up of \texttt{b1}/\texttt{b4} \st{Prev}. Only for $Y_L=Y_R=Y_{LR}$ is \eqref{eq:tree} true.
+
+\section{Method}
+\paragraph{Transverse matrix elements: coherent-state Wick theorem.} \st{D} Every transverse factor is $\langle0|\cdots|0\rangle$ of a product of displacements $E(v)$, evolutions $e^{-tH}$ (and $(-1)^F$ for the mismatch) and linear operators $a,a^\dagger,\psi,\psi^\dagger$ contracted with indices or with $\ell=\hat l/\sqrt{2\omega}$, $\kappa=\kh_e/\sqrt{2\omega}$. It equals the displaced Gaussian $W_0$ times a Wick sum: an uncontracted $a$ takes its ket value, an uncontracted $a^\dagger$ its bra value, a pair $a(\text{left})a^\dagger(\text{right})$ or $\psi(\text{left})\psi^\dagger(\text{right})$ gives $\delta$ times the product of the $u_i=e^{-2\omega t_i}$ between them, fermions are fully contracted with signs, and index loops give $n$. For the vertex chain $E(\hat l)\cdots e^{-t_2H}E_e\cdots e^{-t_1H}\cdots E(-\hat l)$,
+\[
+W_0=\exp\big[-(1-u_1u_2)\ell^2+(u_1-u_2)\,\ell\cdot\kappa-\tfrac12\kappa^2\big].
+\]
+The $\hat l$ integral with the photon weight $e^{-s\hat l^2}$ is Gaussian in $n$ dimensions, with the moments $\langle(y^2)^a(y\cdot\kappa)^{2c}\rangle=(2A)^{-a-c}\kappa^{2c}\sum_j\binom aj(2c+2j-1)!!\prod_{i<a-j}(n-1+2i)$, polynomial in $n$. With $\sigma=s+\tau(t_1+t_2)$, $\tau(t)=(1-e^{-2\omega t})/2\omega$, the result is $(4\pi)^{-n/2}\sigma^{-n/2}\,\mathcal T$, and every $\mathcal T$ carries
+\[
+X\equiv\exp\Big[-\frac{\kappa^2}2+\frac{\kappa^2(u_1-u_2)^2}{8\omega\sigma}\Big].
+\]
+Since $\sigma\ge(1-u_1u_2)/2\omega$ and $(1-u_1u_2)^2-(u_1-u_2)^2=(1-u_1^2)(1-u_2^2)\ge0$, the second term in the exponent is at most $\kappa^2/4$, so
+$X\le e^{-\kappa^2/4}$ uniformly in all proper times \st{D, Ref5}. Hence all integrals converge uniformly in $\kappa^2$ and are analytic in it (they depend on $\kh_e$ only through $\kappa^2$, by transverse rotation invariance).
+The Feynman-gauge factors (4D polarizations $\gamma^\nu\cdots\gamma_\nu$; transverse polarizations $c_a\cdots c_a$; $b_2,b_1$ the number of $\DD$'s from $G(q')$, $G(q)$; $d=u_1-u_2$) are
+\begin{align*}
+&\gamma\gamma,\ b=00:\ X;\qquad \gamma\gamma,\ b=11:\ X\Big[\frac{n\,u_1u_2}{2\sigma}+\frac{\kappa^2u_1u_2d^2}{8\omega\sigma^2}\Big];\qquad cc,\ b=00:\ -n\,u_1u_2X;\\
+&cc,\ b=11:\ X\Big[-2n\omega u_1u_2-\frac{n^2u_1^2u_2^2}{2\sigma}+2\omega\kappa^2u_1u_2-\frac{\kappa^2u_1u_2d^2}{2\sigma}-\frac{n\kappa^2u_1^2u_2^2d^2}{8\omega\sigma^2}\Big],
+\end{align*}
+with $4$D numerators $2\sla q\gamma^\mu\sla q'$, $-2\gamma^\mu$, $-\sla q'\gamma^\mu\sla q$, $\gamma^\mu$ respectively; the mixed $b$ vanish by form-degree parity. The gauge part has six further structures (code). At $\kappa=0$, $p'=p$ these reduce to eq.~(5.6) of \texttt{trackF.tex} for $L_1$.
+\st{N:\,c1} The engine (\texttt{tf3\_wick.py}) is checked against explicit matrices (\texttt{LevelTransverse}, total-level truncation) at $n=1,2,3$ with oblique $\ell,\kappa$ on $28$ chains: every vertex chain (internal $4$D, transverse, $\ell\cdot c$ gauge polarizations, all $b_2,b_1$), the transverse probe $\kappa\cdot c$, the $(-1)^F$ insertions of the mismatch, and the self-energy folded with $E_e$ on either side; maximal deviation $9\times10^{-16}$. The Gaussian average is checked against direct $\hat l$ quadrature at $n=1,2$ ($10^{-16}$).
+
+\paragraph{4D part and integration.} \st{D} The $4$D loop integral is Gaussian: $l=l_0+y$, $l_0=(t_1p+t_2p')/\rho$, $\rho=s+t_1+t_2$, $\langle y_\alpha y_\beta\rangle=\delta_{\alpha\beta}/2\rho$, $\Delta=(st_1p^2+st_2p'^2+t_1t_2k_e^2)/\rho$. The numerators are reduced with explicit $4\times4$ matrices as polynomials in $t_1/\rho$, $t_2/\rho$, $1/\rho$ (\texttt{tf3\_dirac.py}) and projected on six structures $\gamma^\mu$, $p^\mu\sla p$, $p^\mu\sla p'$, $p'^\mu\sla p$, $p'^\mu\sla p'$, $\sla p'\gamma^\mu\sla p$ (times $P_R$; residuals $<10^{-15}$). In $L$ units
+\[
+\Lambda=-\int ds\,dt_1dt_2\,\rho^{-2}e^{-\Delta}\sigma^{-n/2}\sum\langle4\text{D}\rangle\,\mathcal T\times[1\ \text{or}\ -(1-\xi)s],\qquad \Lambda=\Lambda_F-(1-\xi)\Lambda_G .
+\]
+Quadrature: tensor Gauss--Legendre in $\ln s,\ln t_1,\ln t_2$. Polynomials in $u_i$ are rewritten in $e_i=1-u_i$ (computed with \texttt{expm1}) before evaluation; without that, $u$-polynomials over $\sigma^2$ cancel catastrophically at proper times $\lesssim10^{-10}$ (this was a real failure of the first version).
+
+\paragraph{Pole and $n\times\frac1n$ terms from the UV coefficients.} \st{D} Write any of these integrals as $\int_0^\infty\frac{d\rho}\rho\,\sigma^{-n/2}\text{-weighted}\,h(\rho;n)$ with $h=\rho\int_{\rm simplex}(\dots)$ and $h=h_0+nh_1+n^2h_2$ (the explicit $n$ is polynomial). Since $\sigma\to\rho$ as $\rho\to0$,
+\[
+X(n)=-\frac{2h_0(0)}n-2h_1(0)+[\text{finite part of the }h_0\text{ term}]+O(n).
+\]
+So the residue is $-2h_0(0)$ and the local $n\times\frac1n$ term is $-2h_1(0)$. \texttt{tf3\_uv.py} evaluates $h_j$ at $\rho=10^{-6},10^{-7},10^{-8}$ (spread $\le3\times10^{-6}$).
+
+\paragraph{Validation of the integrated machinery} \st{N:\,c2}.
+(a) $A_F(n=-1,\omega=p^2)=3.842855762$ against \texttt{b2}'s $3.8428557629$; $A_F(-0.5)$ to $1.5\times10^{-6}$; at $\omega\to0$ the Feynman part equals the gauge part per unit $(1-\xi)$, i.e.\ $A^{\rm DR}=\xi A_F^{\rm DR}$ (referee \texttt{r1}).
+(b) $\kh_e=0$, $p'=p$, $n=-1$: $(L_1,L_2)=(3.84285474,-4.57861905)$ against $(A,2A')=(3.84285474,-4.5786239)$ (Feynman), $(3.2759447,-3.59258565)$ against $(3.27594471,-3.59258928)$ (gauge); $A'$ by finite difference.
+(c) Eq.~\eqref{eq:WI} integrated, $\kh_e\neq0$, $p'\neq p$: relative deviation $2.7\times10^{-7}$, $1.6\times10^{-7}$ (Feynman, gauge; $\kappa^2=0.6$, $\omega=1$, $n=-1$) and $6.8\times10^{-7}$, $1.2\times10^{-6}$ ($\kappa^2=1.7$, $\omega=0.4$, $n=-0.7$). The left side uses three-proper-time vertex integrals, the right side two-proper-time self-energy integrals. The transverse probe contributes $|\kh_e\cdot\Lambda^a|=0.13,0.04,0.48,0.14$ against $|{\rm rhs}|\approx1$--$1.9$.
+
+\section{Results}
+\subsection{Pole: $Z_1=Z_2$ at $\kh_e\neq0$}
+\st{N:\,c3(A)} For both kinematics $(p^2,p'^2,p\cdot p')=(1,1.3,0.8)$, $(1,2,0.3)$, $\omega=1,5$ and $\kappa^2=0,0.5,2$, all six structures:
+\[
+h_{0,F}=h_{0,G}=e^{-\kappa^2/2}\gamma^\mu,\qquad h_{1,F}=e^{-\kappa^2/2}\gamma^\mu,\qquad h_{1,G}=\tfrac5{12}e^{-\kappa^2/2}\gamma^\mu
+\]
+to $2\times10^{-6}$ (the other five structures vanish to the same accuracy). Hence
+\begin{equation}
+\Lambda^\mu_{00}(p',p;\kh_e)=-\frac{2\xi}n\,e^{-\kappa^2/2}\gamma^\mu-2\Big[1-\frac5{12}(1-\xi)\Big]e^{-\kappa^2/2}\gamma^\mu+(\text{finite part of the }h_0\text{ term})+O(n). \label{eq:res}
+\end{equation}
+\paragraph{Proof that the residue is $e^{-\kappa^2/2}$ for every $\kh_e$.} \st{D; Ref5}
+(i) \emph{Small-$\rho$ expansion.} With $s,t_i=O(\rho)$: $d=u_1-u_2=2\omega(t_2-t_1)+O(\rho^2)$ and $\sigma=\rho+O(\omega\rho^2)$. The exponent of $X$ is $-\frac{\kappa^2}2+\kappa^2\omega(t_2-t_1)^2/2\rho=-\frac{\kappa^2}2+O(\kappa^2\omega\rho)$. Every explicit $\kappa^2$ term in the prefactors is $O(\omega)$ or $O(\omega^2\rho)$, while the leading terms are $O(1/\rho)$ (e.g.\ $\kappa^2u_1u_2d^2/8\omega\sigma^2=O(\omega)$ in $\gamma\gamma$, $b=11$; $2\omega\kappa^2u_1u_2$ and $\kappa^2d^2/2\sigma=O(\omega^2\rho)$ in $cc$, $b=11$; likewise in the gauge terms of the code). So $h(\rho\to0)=e^{-\kappa^2/2}\,h(\rho\to0)|_{\kappa=0}$, with corrections $O(\omega\rho)$ uniform in $\kappa$ because $X\le e^{-\kappa^2/4}$. Both $h_0$ and $h_1$ carry exactly $e^{-\kappa^2/2}$.
+(ii) \emph{Locality.} As $\rho\to0$, $h$ is the flat $(4+n)$-dimensional integrand at zero external momentum: $\omega$ (dimension $2$) and $\kh_e$ are soft, and the loop's $\kh_e$ dependence is polynomial in the UV. The pole is therefore the insertion of the bulk local counterterm $\delta_K\bar\Psi\gamma^\mu A_\mu\Psi$, whose zero-mode matrix element is $\langle0|\gamma^\mu E_e|0\rangle=\gamma^\mu e^{-\kappa^2/2}$. The non-polynomial factor comes from the external wavefunction overlap, not from the loop.
+(iii) \emph{The flat coefficients.} The referee's independent flat-UV computation (explicit Clifford matrices for $n=1,\dots,6$, exact polynomial fit) gives $h_F=1+n+\frac{n^2}4$ and $h_G=1+\frac5{12}n+\frac{n^2}{24}$, i.e.\ $h_0=1$, $h_{1,F}=1$, $h_{1,G}=\frac5{12}$ \st{Ref5}. These agree with the numbers above.
+So the residue is $-2\xi e^{-\kappa^2/2}\gamma^\mu$ exactly, for all $\kh_e$; the sample points are checks, not the evidence.
+The residue is the insertion of $\delta_K\bar\Psi\gamma^\mu D_\mu\Psi$ with $\delta_K\propto\xi$, the same constant as in $\Sigma_{00}$ \st{Prev}. So $Z_1=Z_2$ at $\kh_e\neq0$ as a function of $\kh_e$. The counterterms $\delta_c\bar\Psi c\cdot\hat D\Psi$ and $\delta_M\bar\Psi M\Psi$ do not contribute to $\Lambda^\mu_{00}$, and the probe $\kh_e\cdot\Lambda^a$ has $h_0=h_1=0$ (to $4\times10^{-8}$), consistent with $\langle0|c_aE|0\rangle=0$.
+The local $n\times\frac1n$ term is also $e^{-\kappa^2/2}$ times its $\kh_e=0$ value.
+
+\subsection{Finite part}
+\st{N:\,c3(B)} $\tilde D(n)=\Lambda(n;\kh_e)-e^{-\kappa^2/2}\Lambda(n;0)$, coefficients of the six structures:
+$\tilde D(0)$ ($\tilde D=\tilde D_F-(1-\xi)\tilde D_G$):
+\begin{center}\small\begin{tabular}{@{}lccccccc@{}}\toprule
+$(p^2,p'^2,p\!\cdot\!p')$, $\omega$, $\kappa^2$ & part & $\gamma^\mu$ & $p^\mu\sla p$ & $p^\mu\sla p'$ & $p'^\mu\sla p$ & $p'^\mu\sla p'$ & $\sla p'\gamma^\mu\sla p$\\\midrule
+$(1,1.3,0.8)$, $1$, $1$ & F & $-0.376656$ & $0.012579$ & $-0.027170$ & $-0.027170$ & $0.011968$ & $0.010822$\\
+ & G & $-0.045102$ & $0.000975$ & $-0.003545$ & $-0.003956$ & $0.000750$ & $-0.003671$\\
+$(1,1.3,0.8)$, $5$, $2$ & F & $-0.578808$ & $0.004869$ & $-0.011730$ & $-0.011730$ & $0.004759$ & $0.004918$\\
+ & G & $-0.035713$ & $0.000105$ & $-0.000549$ & $-0.000644$ & $0.000081$ & $-0.002381$\\
+$(1,2,0.3)$, $1$, $0.5$ & F & $-0.223986$ & $0.006349$ & $-0.013419$ & $-0.013419$ & $0.005467$ & $0.005435$\\
+ & G & $-0.028272$ & $0.000622$ & $-0.001786$ & $-0.002309$ & $0.000311$ & $-0.001546$\\
+$(1,2,0.3)$, $0.3$, $2$ & F & $-0.258275$ & $0.015249$ & $-0.029023$ & $-0.029023$ & $0.012154$ & $0.011383$\\
+ & G & $-0.039752$ & $0.002557$ & $-0.006721$ & $-0.007543$ & $0.001278$ & $-0.001554$\\\bottomrule\end{tabular}\end{center}
+\noindent Smoothness: at $n=-0.1,0,+0.1$ the second difference is $\le8\times10^{-3}$ against first differences $5\times10^{-3}$--$0.11$. A residue $r$ would give a second difference of $20r$; residues of the size of the leading term ($\sim e^{-\kappa^2/2}$) are excluded by three orders of magnitude, consistent with (A), which gives exactly zero. Grid: the first case on a finer grid (wider range, $10$ nodes per panel of width $1.5$) agrees to $3\times10^{-10}$ at $n=0$; at $n=-0.1$ the referee's independent integrator gives $-0.367483$ against our $-0.367489$ (Feynman $\gamma^\mu$ coefficient), i.e.\ $6\times10^{-6}$ \st{Ref5}.
+Small $\kappa^2$ (first kinematics, $\omega=1$): $\tilde D_F(0)/\kappa^2$ has $\gamma^\mu$ coefficient $-0.6081$, $-0.5906$ at $\kappa^2=0.02,0.08$; $\tilde D_G(0)/\kappa^2$: $-0.0721$, $-0.0701$ (the other structures likewise). This only checks the numerics: $\tilde D=O(\kappa^2)$ is automatic, since $\Lambda$ depends on $\kh_e$ only through $\kappa^2$, is analytic in it (uniform bound $X\le e^{-\kappa^2/4}$, Sec.~2), and $\tilde D(\kappa=0)=0$ by definition. The referee confirms $\tilde D_F$ at a second kinematic point $(0.7,1.6,-0.2)$, at $\omega=0.2,2.5$, and up to $\kappa^2=12$, where $|\tilde D_F|e^{\kappa^2/2}$ grows only polynomially \st{Ref5}. The gauge part $\tilde D_G$ rests on our code alone.
+The remainder is not of the form $c\,\gamma^\mu$: all six structures appear, and it depends on $\omega$ and on the momenta. It is a genuine non-polynomial form factor, not a local term.
+
+\paragraph{Exchange between zero modes.} \st{D} The vertex enters the exchange folded as $\int_{\kh_e}\Lambda^\mu(\kh_e)\,e^{-\kappa^2/2}/(k^2+\kh_e^2)$ (Feynman gauge; the $K_MK_N$ part of the external propagator reduces by \eqref{eq:WI} to $\Sigma_{J0}$ folded with tree form factors, which vanishes on shell at $O(n^0)$ after $\delta\omega$ \st{Prev}). Split $\Lambda=e^{-\kappa^2/2}\Lambda(0)+\tilde D$. The first term is the $\kh_e=0$ vertex times the tree exchange, including its pole times the $O(n)$ part of the folding; the counterterm insertion has exactly the same form, so they cancel. The second term is finite, continuous in $\kh_e$, $O(\kappa^2)$ at $\kh_e\to0$ and damped by $e^{-\kappa^2/2}$. For $n\to0$, $\int d^n\kh\,g(\kh)\to g(0)$, so it contributes $\tilde D(0;0)=0$ at $O(n^0)$. Hence the one-loop vertex contribution to the exchange is [renormalized DR vertex at $\kh_e=0$] $\times$ [tree exchange] $+O(n)$.
+
+\paragraph{Two loops.} \st{D, Ref5} $\tilde D$ multiplying a \emph{subdivergence} (a vacuum-polarization or self-energy pole on another line) is cancelled by the corresponding one-loop counterterm graph, which contains the same $\tilde D$. A non-local $O(n^0)$ term can come only from $O(n)\times$(overall $1/n$), i.e.\ from the two-loop overall divergence itself. That is not computed.
+
+\subsection{$\kh_e=0$: the DR vertex at general $\xi$}
+\st{N:\,c3(C)} $D(n)=\Lambda(n;0,\omega)-\Lambda(n;0,\omega\to0)$ ($\omega=10^{-9}$ for DR) vanishes identically at $n=0$, in the Feynman and in the gauge part, for all six structures: at $n=0$ the $\kappa=0$ integrand does not depend on $\omega$, since every $\omega$-dependent transverse term carries an explicit $n$. The slope of the Feynman projection $P_1=\sum_\mu\mathrm{tr}(\gamma_\mu\Lambda^\mu)/4$ is $-1.452644$, $-0.555955$, $-3.501520$, $-2.652802$ against the referee's $-1.452572$, $-0.555965$, $-3.501136$, $-2.652504$ (\texttt{refF4/r4}; ours is a central difference at $n=\pm0.02$, error $O(10^{-4})$). The gauge-part slopes are new (\texttt{c3\_vertex\_khat.out}). So at $\kh_e=0$ the vertex is the $d=4+n$ DR QED vertex at $O(n^0)$ for every $\xi$. Previously this was Feynman gauge only.
+
+\section{Charge mismatch: the BMHV benchmark}
+Set-up of Sec.~1; $R^\mu=\Lambda^\mu_Y-\Lambda^\mu_Y|_{\text{external probe charge}\to Y_R1}$. At $\kh_e=0$ the subtracted term obeys the Ward identity with $Y_R\Sigma_Y$ exactly ($Y_R1$ commutes with $\DD$), so $k_\mu R^\mu$ is the whole breaking and $R^\mu(p,p)=(L_1-Y_RA)\gamma^\mu+\dots$, the quantity of \texttt{b4}.
+
+\st{N:\,c4(a)} Finite-$n$ cross-check: at $n=-1$, $\omega=p^2$, $p'=p$, the full three-proper-time integral gives $R_F=0.414948127$ against \texttt{b4}'s one-dimensional $(Y_L-Y_R)[Y_R^2\ell_{F4}+Y_{LR}^2\ell_{XT}]=0.414948127$, and $R_G(Y_{LR}=0)=0.053608856$ against $(Y_L-Y_R)Y_R^2\ell_\xi=0.053608857$ ($Y_R,Y_L,Y_{LR}=0.83,0.37,0.61$).
+
+\st{N:\,c4(b); D} At $\kh_e=0$ the remainder is exactly proportional to the explicit $n$: $h_0=0$ at every $\rho$ (checked at $\rho=0.3,2$, $|h_0|<10^{-10}$). The reason is that the probe sees $Y_L$ only when the internal line is an odd form, which needs two $\DD$'s ($\propto\langle\ell^2\rangle\propto n$ at $\kappa=0$) or two $c$'s (an index loop, $n$). So $R(n\to0)=-2h_1(0)$ is a UV quantity: local, $\omega$ independent and momentum independent. Fitting the quadratic dependence on $Y_{LR}$ (values $0,\pm0.61$):
+\[
+R^\mu_F\to(Y_R-Y_L)\,(Y_R^2+Y_{LR}^2)\,\gamma^\mu,\qquad R^\mu_G\to(Y_R-Y_L)\,\tfrac16(Y_R-Y_{LR})^2\,\gamma^\mu,
+\]
+for $(p^2,p'^2,p\!\cdot\!p')=(1,1.3,0.8),(1,2,0.3)$ and $\omega=0.3,1,5$, to $10^{-5}$; the other five structures vanish to $3\times10^{-9}$. With $R=R_F-(1-\xi)R_G$ this is the result quoted in the summary. For $Y_{LR}=0$ it is BMHV's $\frac{5+\xi}6(Y_R-Y_L)Y_R^2$, which the first fermion-sector note had at $p'=p$ only. A local remainder $c\,\gamma^\mu$ means the restoring counterterm is $c\,\bar\psi_0\sla A\psi_0$ (or the corresponding kinetic term), exactly as in BMHV. This is the counterpart to Sec.~3: the same code that finds $c\neq0$ for $Y_L\neq Y_R$ finds the Ward identity exact for $Y_L=Y_R=Y_{LR}$. \texttt{c2(d)} runs the integrated Ward test itself at $Y_L\neq Y_R$, $\kh_e=0$, $p'\neq p$, $n=-1$: left minus right side is nonzero and equals $k_\mu R^\mu$ ($|{\rm lhs}-{\rm rhs}|=0.16177$ Feynman, $0.01206$ gauge, against $|{\rm lhs}|=1.20$, $0.85$; agreement with $k_\mu R^\mu$ to $2\times10^{-7}$ of $|{\rm lhs}|$, i.e.\ $1.7\times10^{-6}$ and $1.1\times10^{-5}$ relative to the breaking itself). This is a consistency check of the code (vertex and self-energy integrals against the vertex difference), not an independent computation of $R$.
+
+\paragraph{Routing sensitivity.} \st{Ref5} The $Y_{LR}=0$ benchmark does not test the transverse routing sign. With the sign of $\hat l$ in the transverse vertex flipped, $R_F$ and the $Y_{LR}=0$ value are unchanged, but $h_{1,G}$ becomes $\frac1{12}$ and $R_G$ becomes $(Y_R-Y_L)(Y_R+Y_{LR})^2/6$ ($0.158976$ instead of $0.003711$ at our charges). Our values $h_{1,G}=\frac5{12}$ and the cross term $-Y_RY_{LR}/3$ are the gauge-consistent ones, confirmed independently. The general-$Y_{LR}$ form is not new, and BMHV does have an evanescent gauge vertex with an independent charge: the evanescent hypercharge $\mathcal Y_{LR}$ of 2411.02543 (Eq.~Lfermion), whose one-loop cross term $+\frac{1-\xi}3(Y_R-Y_L)Y_R\mathcal Y_{LR}$ (App.) agrees with our routing ($h_{1,G}=\frac5{12}$) and not with the flipped one, so it confirms the routing sign externally (corrected 2026-11-23, novelty check: EKSW 2411.02543 have the evanescent hypercharge $Y_{LR}$).
+
+\st{N:\,c4(c), exploratory} At $\kh_e\neq0$ (outside BMHV kinematics; for $Y_L\neq Y_R$ the transverse tree identity \eqref{eq:tree} fails already, so there is no clean breaking to isolate): $R$ still has no pole, and its UV part $-2h_1$ is $e^{-\kappa^2/2}$ times the $\kh_e=0$ value ($0.488060$, $0.003711$ at $\omega,\kappa^2=1,1$ and $5,2$). But $h_0\neq0$ at finite $\rho$, so there is in addition a finite, non-local piece ($\gamma^\mu$ coefficient of the Feynman part $-0.0079$, $-0.0108$). I do not interpret it further.
+
+\section{What is established and what is not}
+\textbf{Established (one loop, abelian, $\gf$-even, theory B):}
+\begin{itemize}[nosep]
+\item the pole of $\Lambda^\mu_{00}(p',p;\kh_e)$ is $-\frac{2\xi}n\langle0|\gamma^\mu E_e|0\rangle$ for all $\kh_e$, $p,p'$, $\omega$ (proof in Sec.~3.1; numerically to $2\times10^{-6}$) \st{D, N, Ref5};
+\item the bulk Ward identity \eqref{eq:WI} at $\kh_e\neq0$, $p'\neq p$ as an operator identity and integrated \st{D, N};
+\item no finite non-invariant local term at general $\xi$, as a consequence of exact gauge invariance of uniform-charge theory B ($\gf$-even part);
+\item the finite part at $\kh_e=0$ is DR's at general $\xi$ (previously Feynman gauge only, referee);
+\item the finite $\kh_e$-dependent remainder is $O(\kappa^2)$, so the one-loop exchange is $4$D-local at $O(n^0)$;
+\item the BMHV coefficient $\frac{5+\xi}6(Y_R-Y_L)Y_R^2$ off-forward and with the defect; the general-$Y_{LR}$ form at general $\xi$ (confirmed \st{Ref5}).
+\end{itemize}
+\textbf{Not established / limits:}
+\begin{itemize}[nosep]
+\item The finite-part numbers are at sample points; only their qualitative properties (finite, analytic, $O(\kappa^2)$) are general.
+\item $\tilde D(0)$ is a non-polynomial function of $\kh_e,\omega,p,p'$. At two loops it can matter only through the overall divergence (Sec.~3.2); two loops are not addressed.
+\item The $\kh_e$ integral of the exchange was not done numerically; the step ``$\int d^n\kh\,g\to g(0)$'' is the standard endpoint-sampling argument of \texttt{trackF.tex} \st{D}, applied to a $g$ shown to be continuous and $O(\kappa^2)$ at $0$.
+\item The $\gf$-odd sector, non-abelian groups and the $\omega$ renormalization at two loops are untouched (as before).
+\end{itemize}
+
+\section{Weakest points (what a referee should attack)}
+\begin{enumerate}[nosep]
+\item The UV-coefficient method assumes $h$ is polynomial in the explicit $n$ and that $\sigma^{-n/2}\to\rho^{-n/2}$ suffices at $\rho\to0$. It is validated by reproducing the known residue $-2\xi$, the $(5+\xi)/6$ coefficient and \texttt{b4}'s finite-$n$ integrals, but it is not an independent integration.
+\item The momentum routing: $E(+\hat l)$ with $4$-momentum $+l$ absorbed. The gauge-part signs depend on it. They are fixed by \eqref{eq:tree}, tested by the integrated Ward identity in the gauge part and by $A^{\rm DR}=\xi A_F^{\rm DR}$, and re-derived by the referee, whose flipped-sign variant gives different $h_{1,G}$ and cross term (Sec.~5) \st{Ref5}.
+\item The gauge part $\tilde D_G$ of the finite remainder was not checked independently.
+\item The mismatch at $\kh_e\neq0$ (Sec.~5) is outside BMHV kinematics and is reported, not interpreted.
+\end{enumerate}
+
+\section{Scripts (\texttt{calc/trackF3/})}
+\begin{center}\small\begin{tabular}{@{}lp{12cm}@{}}\toprule
+\texttt{tf3\_wick.py} & coherent-state Wick engine for transverse chains; Gaussian $\hat l$ average in $n$ dimensions\\
+\texttt{tf3\_dirac.py} & $4$D numerators as matrix polynomials, exact Gaussian $y$ average, projection on six structures\\
+\texttt{tf3\_vertex.py} & assembly of all vertex/self-energy terms (general $\xi$, charges), stable $e_i=1-u_i$ form\\
+\texttt{tf3\_integrate.py}, \texttt{tf3\_uv.py} & log proper-time quadrature; small-$\rho$ coefficients $h_0,h_1$\\
+\texttt{c1\_bruteforce.py} & engine vs explicit matrices at $n=1,2,3$; Gaussian vs quadrature (seconds)\\
+\texttt{c2\_ward\_checks.py} & $\Sigma_{00}$ vs \texttt{b2}; $L_1=A$, $L_2=2A'$; integrated Ward identity at $\kh_e\neq0$; the same test with $Y_L\neq Y_R$ (about 6 min)\\
+\texttt{c3\_vertex\_khat.py} & pole, $\tilde D(n)$, small $\kappa^2$, $\kh_e=0$ vs DR and \texttt{refF4/r4} (about 45 min)\\
+\texttt{c4\_mismatch.py} & mismatch remainder: vs \texttt{b4} at $n=-1$; UV limit off-forward; $\kh_e\neq0$ (about 20 min)\\
+\texttt{run\_all.sh} & runs c1--c4\\\bottomrule\end{tabular}\end{center}
+\end{document}

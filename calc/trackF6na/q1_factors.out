@@ -1,0 +1,12 @@
+PASS (a) N=3 Gram factors = trackF5 closed forms (30 random points, incl. Khat = 0)  8.1e-15
+PASS (b) N=4 explicit matrices n=1, Nb=60, |Khat|=1.00: m0, 6 pairs, quartet  max rel dev 2.0e-15, P1234 = -0.199131 vs -0.199131, imag 0e+00
+PASS (b) N=4 explicit matrices n=1, Nb=60, |Khat|=0.00: m0, 6 pairs, quartet  max rel dev 1.8e-15, P1234 = 0.007108 vs 0.007108, imag 0e+00
+PASS (b) N=4 explicit matrices n=2, Nb=22, |Khat|=0.64: m0, 6 pairs, quartet  max rel dev 6.1e-15, P1234 = -0.021107 vs -0.021107, imag 0e+00
+PASS (b) N=4 explicit matrices n=2, Nb=22, |Khat|=0.00: m0, 6 pairs, quartet  max rel dev 5.2e-15, P1234 = -0.005827 vs -0.005827, imag 0e+00
+PASS (c) N=4: log m0 / (-Khat^2/4w^2T) - 1 -> 0 (O(T))  [1.09e-05 1.00e-07 0.00e+00]
+PASS (c) N=4, Khat = 0: m0 -> 1 as T -> 0 (not regulated)  [-1.18829e-03 -1.18890e-04 -1.18900e-05]
+   s = 0.01: pairs max rel dev 3.33e-10, quartet rel dev 2.92e-10
+   s = 0.001: pairs max rel dev 3.31e-14, quartet rel dev 3.86e-14
+PASS (d) N=4 scaling forms of the six pairs and the quartet
+
+FAILURES: none

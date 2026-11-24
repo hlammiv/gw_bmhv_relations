@@ -1,0 +1,11 @@
+order L=2 nct=0: 1 graphs (1s)
+order L=1 nct=1: 1 graphs (2s)
+  [2] {C,F,F,F,R} aut=1 eR=3 ci:4 ei>5 4:3 5>3 4~6 5~7 6>7 7>6
+        f0 = 0
+        f1 = 0
+  [2] {C,F,Gs,R} aut=1 eR=4 ci:5 ei>6 3~5 3~6 5:4 6>4
+        f0 = 0
+        f1 = 0
+TOTAL R2NS two f0 [1] = 0
+TOTAL R2NS two f1 [1] = 0
+total 2s

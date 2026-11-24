@@ -1,0 +1,4 @@
+RESULT U2 opp n=6 khat=0: |A^00| = 1.116049e-04; d = 2,3 vs d = 1: 6.1e-16; local eps k k fit residual 0.427  [18s]
+RESULT U2 opp n=6 s=0.03 : |A^aa - A^00(khat=0)|/|A| = 3.19e-04, |A^(a!=b)|/|A| = 1.79e-06  [70s]
+RESULT U2 opp n=6 s=0.01 : |A^aa - A^00(khat=0)|/|A| = 3.55e-05, |A^(a!=b)|/|A| = 2.00e-07  [82s]
+RESULT U2 opp n=6 s=0.003: |A^aa - A^00(khat=0)|/|A| = 3.20e-06, |A^(a!=b)|/|A| = 1.80e-08  [114s]

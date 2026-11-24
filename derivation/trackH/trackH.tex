@@ -1,0 +1,216 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref}
+\newcommand{\sla}[1]{#1\!\!\!/}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\Y}{\mathcal{Y}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\script}[1]{\texttt{calc/trackH/#1}}
+\newcommand{\tagP}{\textbf{[P]}}
+\newcommand{\tagS}{\textbf{[S]}}
+\newcommand{\tagR}{\textbf{[S,R]}}
+\newcommand{\tagC}{\textbf{[C]}}
+\sloppy
+\title{Track H (revised): anticommuting $\gamma_5$ and the mode picture at two loops,\\ tested against 2109.11042 and 2312.11291}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\noindent Tags: \tagP\ proven in the text; \tagS\ verified by a script in \texttt{calc/trackH/} (\texttt{run\_all.sh}); \tagR\ additionally reproduced by the referee's independent engine (\texttt{calc/refH/}, \texttt{derivation/trackH/referee\_report.md}); \tagC\ conjecture or unchecked argument. Paper~I is 2109.11042 (TeX \texttt{ChiralQEDv2.tex}); Paper~II is St\"ockinger, Wei\ss wange, 2312.11291 (TeX \texttt{main.tex}); the RGE paper is Belusca-Maito, 2208.09006 (TeX \texttt{2loop\_RGE.tex}). A second referee report (\texttt{referee\_report\_2.md}, code \texttt{calc/refH2/}) confirmed Secs.~\ref{sec:xi}--\ref{sec:four}; its results are quoted where marked ``second referee''. Equation labels are those of the TeX sources. $a\equiv e^2/16\pi^2$.
+
+\paragraph{Changes in this revision.} (1) The sign of the $\Y^2\Tr\Y_R^3$ vertex term was wrong (projector misplaced in \texttt{h4}); corrected, Paper~I is right. (2) Item~3 reframed: matching the finite counterterms is Paper~I's own Ward-identity test; the content is the locality and gauge invariance of the remainder. (3) Paper~II is now used: general-$\xi$ targets, and the four-photon coefficient of Paper~I ($\frac38$) is a misprint for $-\frac3{16}$. (4) New: general $\xi$ (Sec.~\ref{sec:xi}), the fermion anomalous dimension (Sec.~\ref{sec:gamma}), the four-photon coefficient (Sec.~\ref{sec:four}). (5) Former weak point~4 (pole convention) dropped: the referee showed that it does not affect $-\frac{127}{36}$, $\frac1{27}$, $\frac{11}{24}$.
+
+\section{Summary}
+\begin{enumerate}
+\item \textbf{What is true by construction.} With anticommuting $\gamma_5$ the Ward identities hold at integrand level, so ``[NDR]$-$[BMHV], non-invariant part'' is the Ward-identity violation of BMHV. Reproducing $\frac{11}{48}$, $-\frac{127}{36}$, $+\frac1{27}$ of Eq.~(\texttt{eq:Sfct2L}) of Paper~I therefore repeats that paper's own test and says nothing about NDR. It does validate the code \tagR.
+\item \textbf{What item 3 actually asserts, and its status.} In the abelian right-handed model with $\Tr\Y_R^3=0$, for the two-loop $AA$ and $\bar\psi\psi$ functions and the $\bar\psi\psi A$ vertex at zero photon momentum, renormalized BMHV (Paper~I/II counterterms) equals NDR with $\overline{\rm MS}$ poles followed by a \emph{finite, local, gauge-invariant conversion}: a fermion field renormalization $z_\psi$ and a finite shift of the transverse photon self-energy (a finite redefinition of $e$). All logarithms, $\ln^2$ and $\zeta_3$ terms agree after composition. Verified for general $\xi$ \tagS, at $\xi=1$ \tagR:
+\begin{align*}
+z_\psi&=a\Y^2\,\tfrac{7+5\xi}{6}+a^2\Big[\tfrac{873\xi^2+2174\xi-12807}{2880}\,\Y^4-\tfrac{552\xi^2+471\xi+4477}{10800}\,\Y^2\Tr\Y_R^2\Big],\\
+T^{\rm ren}_{\rm BMHV}-T^{\rm ren}_{\rm NDR}&=\frac{199-61\xi}{216}\,a^2\Tr\Y_R^4 .
+\end{align*}
+At $\xi=1$: $2$, $-\frac{61}{18}$, $-\frac{55}{108}$, $\frac{23}{36}$. These are gauge dependent; they are properties of the minimal choice of finite counterterms in Papers~I/II, not scheme constants. Not shown: vertex at $q\neq0$, three- and four-point photon functions (beyond the four-photon constant below), non-abelian.
+\item \textbf{General $\xi$ against Paper~II} \tagS: the two-loop Ward violation gives exactly the finite and the breaking-pole coefficients of Eqs.~(\texttt{Eq:Sfct\_2-Loop}), (\texttt{Eq:Ssct\_2-Loop}) of Paper~II for all $\xi$ (differences identically zero).
+\item \textbf{Anomalous dimension} \tagS: from the renormalized two-point functions, $\gamma_\psi^{(2)}=-a^2(\frac29\Y^2\Tr\Y_R^2+\frac32\Y^4)$ in BMHV and $-a^2(\Y^2\Tr\Y_R^2+\frac32\Y^4)$ in NDR, both $\xi$ independent. The difference $\frac79$ is the one reported without explanation in 2208.09006; it equals $\frac23(z_1-\xi z_1')$ with the one-loop $z_1=\frac{7+5\xi}6$. This is an identification not found in the literature searched, but implied by published ingredients (Sec.~\ref{sec:gamma}).
+\item \textbf{Four-photon counterterm} \tagS: $-\frac{3}{16}\,a^2e^2\Tr\Y_R^6(\bar A^2)^2$ at $\xi=1$, by zero-momentum infrared rearrangement. Agrees with Paper~II, disagrees with the $+\frac38$ printed in Paper~I. The second referee obtained $-\frac{5+\xi}{32}$ for all $\xi$ by an independent massless method.
+\item \textbf{$\gamma_5$-odd traces} first enter in the vertex through a triangle, $\propto\Y_i^2\Tr\Y_R^3$: $x=-\frac1\eps-\frac72+2L$, $y=-\frac43$ \tagR, divergent and non-local; item~3 needs the anomaly condition exactly there.
+\item \textbf{Item 2.} The integrand identity (Ward violation $=$ sum of single $\hat q^2$ insertions) survives \tagP\tagR. The one-loop evaluation rule does not apply diagram by diagram, because of subdivergences. Whether an $R$-subtracted mode rule exists is open; none was formulated or tested.
+\end{enumerate}
+
+\section{Model, conventions, literature targets}
+Minkowski $(+,-,-,-)$, $d=4-2\eps$, $\gamma_5=i\gamma^0\gamma^1\gamma^2\gamma^3$, $P_R=(1+\gamma_5)/2$. Paper~I, Eq.~(\texttt{eq:S0Def}): propagator $i\sla q/q^2$, vertex $ie\Y\bar\gamma^\mu P_R$, photon $-i[g_{\mu\nu}-(1-\xi)k_\mu k_\nu/k^2]/k^2$; $\Tr\Y_R^3=0$, Eq.~(\texttt{eq:AnomCond}). One-loop counterterms, Eqs.~(\texttt{eq:SingularCT1Loop}), (\texttt{eq:Sfct1L}):
+\begin{align*}
+S^1_{\rm sct}&=-\frac{a}{\eps}\Big[\tfrac23\Tr\Y_R^2\,\overline{S_{AA}}+\xi\sum_j\Y_j^2\big(\bar\psi_ji\bar{\sla\partial}P_R\psi_j+e\Y_j\bar\psi_j\bar{\sla A}P_R\psi_j\big)+\tfrac13\Tr\Y_R^2\!\int\!\tfrac12\bar A_\mu\widehat\partial^2\bar A^\mu\Big],\\
+S^1_{\rm fct}&=a\!\int\! d^4x\Big[-\tfrac16\Tr\Y_R^2\,\bar A\!\cdot\!\bar\partial^2\bar A+\tfrac{e^2}{12}\Tr\Y_R^4(\bar A^2)^2+\tfrac{5+\xi}{6}\sum_j\Y_j^2\,\bar\psi_ji\bar{\sla\partial}P_R\psi_j\Big],
+\end{align*}
+inserted in four-dimensional form.
+
+\paragraph{Paper~I, $\xi=1$.} Eq.~(\texttt{eq:Sfct2L}):
+$S^2_{\rm fct}=a^2\!\int\!\big[\tfrac{11}{48}\Tr\Y_R^4\bar A_\mu\bar\partial^2\bar A^\mu+\tfrac{3e^2}{8}\Tr\Y_R^6(\bar A^2)^2-\sum_j\Y_j^2(\tfrac{127}{36}\Y_j^2-\tfrac1{27}\Tr\Y_R^2)\bar\psi_ji\bar{\sla\partial}P_R\psi_j\big]$; poles in Eqs.~(\texttt{eq:QGBSE}), (\texttt{eq:DivWard3}), (\texttt{eq:SsctevanTL}); finite Ward violation Eq.~(\texttt{eq:FiniteWard3}). Paper~I obtained $S^2_{\rm fct}$ from breaking insertions, Eq.~(\texttt{eq:S2fct\_2L}), and checked it with the Green-function Ward identities.
+
+\paragraph{Paper~II, general $\xi$} (App.~``Two-Loop Results'', verified in its TeX). It states: ``In the limit $\xi=1$ we again find perfect agreement with Ref.~[Paper~I], up to the different sign convention in the covariant derivative and a typo in Ref.~[Paper~I] in the ghost-triple gauge boson term in the breaking of the Slavnov-Taylor identity and equivalently in the quartic gauge boson term of the finite symmetry-restoring counterterm action [\dots] there is a factor of $-1/2$ missing, which we have corrected here.'' Eq.~(\texttt{Eq:Sfct\_2-Loop}):
+\begin{align*}
+S^2_{\rm fct}=a^2\!\int\! d^4x\Big[&\tfrac{5\xi+17}{48}\Tr\Y_R^4\,\tfrac12\bar A_\mu\bar\partial^2\bar A^\mu-\tfrac{3e^2\Tr\Y_R^6}{2}\,\tfrac{5+\xi}{6}\,\tfrac18(\bar A^2)^2\\
+&-\Big(\tfrac{3\xi^2+519\xi+4558}{1440}\Y^4-\tfrac{471\xi^2-92\xi+1221}{43200}\Tr\Y_R^2\,\Y^2\Big)\bar\psi i\bar{\sla\partial}P_R\psi\Big],
+\end{align*}
+i.e.\ at $\xi=1$: $\frac{11}{48}$, $-\frac3{16}$, $\frac{127}{36}$, $\frac1{27}$. Eq.~(\texttt{Eq:Ssct\_2-Loop}): transverse pole $\frac23\cdot\frac{2+\xi}{3}$; breaking kinetic pole $-\frac1\eps[\frac{\xi(17+3\xi)}{24}\Y^4-\frac{153+4\xi+3\xi^2}{720}\Tr\Y_R^2\Y^2]$.
+
+\paragraph{Misprint in Paper~I, confirmed \tagR.} The finite two-loop photon self-energy (Sec.~``Tests of Ward Identities'') prints $\frac{673}{23}$; two independent codes give $\frac{673}{24}$. The same expression is reprinted with $\frac{673}{23}$ in 2303.09120 (\texttt{mytexfile-stripped.tex}, l.~8544).
+
+\section{Machinery and validation}
+\paragraph{Massless propagator integrals \tagS} (\script{h\_engine.wl}). Family $k$, $k+p$, $l$, $l+p$, $k-l$; measure $e^{\eps\gamma_E}d^dk/(i\pi^{d/2})$. Numerators (four-dimensional components of $k,l$ and $\hat k^2,\hat k\!\cdot\!\hat l,\hat l^2$) are removed in the Schwinger representation by Wick contractions; each $1/U$ shifts $d\to d+2$, each parameter raises an index. Integer-index scalar integrals in $d+2m$ dimensions are reduced with the triangle rule to exact rational functions of $\eps$ times two Gamma-function bases. In the chiral model $P_R\sla qP_L=\bar{\sla q}P_L$, so all BMHV numerators are four-dimensional and $d$ enters only through denominators \tagP. The $\gamma_5$-odd parts of the traces in Secs.~\ref{sec:photon}--\ref{sec:fermion} integrate to zero (fewer than four independent vectors) \tagP.
+
+\paragraph{Validation not used as targets.} Kite $=6\zeta_3$; QED two-loop $\Pi$: transverse exactly in $\eps$, $\frac2\eps+16(\frac{55}{48}-\zeta_3)-4L$, and $\xi$ independent; QED two-loop fermion self-energy poles; BMHV evanescent pole $(\frac{17}{72\eps}-\frac1{6\eps^2})\hat p^2\bar g$ of Eq.~(\texttt{eq:QGBSE}) (author's code only: the referee's engine has $\hat p=0$); BMHV $\Sigma^{(2)}$ constants $\frac{109}{72}$, $\frac{62}{27}$ of Eq.~(\texttt{eq:FiniteWard3}) (Paper~I omits the $\frac12L^2$ present in both of its rows; $s_B$ below contains it). The referee recomputed all $\xi=1$ numbers of Secs.~\ref{sec:photon}--\ref{sec:fermion} with a different method (momentum space, $O(N)$ averages, no dimension shifts) and computed the vertex diagram by diagram without the defect identity.
+
+\section{Photon two-point function, $\xi=1$}\label{sec:photon}
+Sum of the two-loop diagrams and of the one-loop diagrams with fermion counterterm insertions: $i\Pi^{\mu\nu}=ia^2\Tr\Y_R^4\,[T(\bar p^\mu\bar p^\nu-\bar p^2\bar g^{\mu\nu})+N\bar p^\mu\bar p^\nu]$ at $\hat p=0$, $L=\ln(-\bar p^2)$ (\script{h1\_photon2loop.wl}) \tagR.
+\begin{center}\small
+\begin{tabular}{lcc}\toprule
+contribution & $N$ & $T+N$\\\midrule
+genuine two-loop & $\frac18$ & $\frac4{3\eps}+\frac{139}{12}-8\zeta_3-\frac83L$\\
+singular fermion counterterms & $-\frac13$ & $\frac2{3\eps}+\frac{10}9-\frac23L$\\
+finite fermion counterterm & $+\frac23$ & $-\frac4{3\eps}-\frac{26}9+\frac43L$\\\midrule
+total & $\frac{11}{24}$ & $\frac{2}{3\eps}+\frac{353}{36}-8\zeta_3-2L$\\\bottomrule
+\end{tabular}\end{center}
+NDR is $\frac12$QED: $N=0$, $T_{\rm NDR}=\frac1\eps+\frac{55}6-8\zeta_3-2L$. The counterterm $c\int\bar A\bar\partial^2\bar A$ restores transversality for $c=N/2=\frac{11}{48}$: this is Paper~I's Ward test. The statement with content is
+\[
+T_{\rm NDR}-T_{\rm BMHV}=\frac1{3\eps}-\frac{13}{72}\qquad\text{(no $L$, no $\zeta_3$)},
+\]
+so after minimal subtraction and the finite counterterm, $T^{\rm ren}_{\rm BMHV}-T^{\rm ren}_{\rm NDR}=\frac{23}{36}$.
+
+\section{Fermion sector, $\xi=1$}\label{sec:fermion}
+$I(p)=is(p^2)\bar{\sla p}P_R$ is the amputated two-point insertion, $V^\mu(p,p)$ the vertex at zero photon momentum,
+$X^\mu\equiv V^\mu/(e\Y)-\partial I/\partial\bar p_\mu=i[x\bar\gamma^\mu+y\bar p^\mu\bar{\sla p}/\bar p^2]P_R$. A kinetic counterterm $c$ without vertex partner shifts $x\to x-c$.
+\paragraph{Defect identity \tagP\ (confirmed without it by the referee).} Between chiral vertices $P_R\sla q\bar\gamma^\mu P_L\sla qP_L=-\hat q^2\bar\gamma^\mu P_L$, hence
+\begin{equation}
+X^\mu=\sum_{\text{diagrams}}\sum_{\text{open lines }j}\Big[\frac{i\bar{\sla q}_j}{q_j^2}\to-\frac{i\hat q_j^2\bar\gamma^\mu}{(q_j^2)^2}\Big]-\big(ic_f\bar{\sla q}P_R\to ic_f\bar\gamma^\mu P_R\big),\label{eq:defect}
+\end{equation}
+for genuine and counterterm diagrams. Photon attachments to a closed loop: Sec.~\ref{sec:odd}.
+\paragraph{Ward violation \tagR} (\script{h2\_fermion2loop.wl}): $\Y^4$: rainbow $-\frac1{6\eps}+\frac1{12}+\frac13L$; crossed $\frac1\eps+\frac32-2L$; counterterm diagrams $-\frac5{3\eps}-\frac{46}9+\frac53L$; total $x=-\frac5{6\eps}-\frac{127}{36}$, $y=0$. $\Y^2\Tr\Y_R^2$: vacuum polarization $-\frac2{9\eps}-\frac{28}{27}+\frac49L$; photon counterterms $\frac4{9\eps}+\frac{29}{27}-\frac49L$; total $x=\frac2{9\eps}+\frac1{27}$, $y=0$. These are Eqs.~(\texttt{eq:DivWard3}), (\texttt{eq:FiniteWard3}), (\texttt{eq:Sfct2L}).
+\paragraph{Two-point function and conversion \tagR} (\script{h3\_fermion\_selfenergy.wl}). One loop: $s_B^R=3-L$, $s_N^R=1-L$, $z_1=2$. Two loops:
+\begin{align*}
+\Y^4:&\ s_B=-\tfrac1{2\eps^2}-\tfrac7{12\eps}+\tfrac{109}{72}-\tfrac32L+\tfrac12L^2,\quad s_N=-\tfrac1{2\eps^2}-\tfrac3{4\eps}-\tfrac58+\tfrac12L+\tfrac12L^2,\\
+&\ s_B-s_N-z_1s_N^{R(1)}=\tfrac1{6\eps}+\tfrac5{36},\\
+\Y^2\Tr\Y_R^2:&\ s_B=-\tfrac1{9\eps}-\tfrac{62}{27}+L,\quad s_N=-\tfrac1{2\eps}-\tfrac74+L,\quad s_B-s_N=\tfrac7{18\eps}-\tfrac{59}{108}.
+\end{align*}
+$s_B-s_N$ is not local ($-2L$); it is local after composing the one-loop finite field renormalization, $1+s_B^R=(1+z_\psi)(1+s_N^R)$. No other cross term arises because the renormalized one-loop photon self-energies coincide, so $e$ and $\xi$ are equal in the two schemes at $O(a)$. The NDR photon-counterterm insertion in the fermion self-energy vanishes identically (transverse insertion).
+\paragraph{Why this is expected \tagP\ (modulo standard theorems).} On open lines and for closed loops with an even number of vertices, NDR is dimensionally regularized QED with a spectator projector and $\frac12$ per loop; it obeys the action principle and the Ward identities. Renormalized BMHV obeys the same identities for the same four-dimensional theory, so the two differ by a finite reparametrization (Hepp/Speer equivalence, quoted in 2303.09120; Jegerlehner hep-th/0005255 for the $\gamma_5$ context; Schubert NPB323 (1989) 478 for the Yukawa case at two loops; from memory, the same composition structure in Buras--Weisz 1990 for NDR$\leftrightarrow$HV). The computation checks this at two loops and supplies the constants.
+
+\section{General gauge parameter}\label{sec:xi}
+\script{h5\_general\_xi.wl}; gauge terms $(1-\xi)k_\mu k_\nu/k^4$ on every photon line (including both sides of the vacuum-polarization and photon-counterterm insertions, which are not transverse in BMHV), $c_s=-\xi/\eps$, $c_f=\frac{5+\xi}6$. \tagS; the photon numbers also by the referee.
+\begin{center}\small
+\begin{tabular}{p{0.34\textwidth}p{0.36\textwidth}p{0.22\textwidth}}\toprule
+quantity & computed & target\\\midrule
+one-loop $x^{(1)}$ & $\frac{5+\xi}6$ & Eq.~(\texttt{eq:Sfct1L})\\
+photon $N$ & $\frac{17+5\xi}{48}$ & II (\texttt{Eq:Sfct\_2-Loop}): $2\cdot\frac{5\xi+17}{96}$\\
+photon transverse pole & $\frac{2(2+\xi)}{9\eps}$ & II (\texttt{Eq:Ssct\_2-Loop})\\
+$x(\Y^4)$ & $-\frac{\xi(17+3\xi)}{24\eps}-\frac{3\xi^2+519\xi+4558}{1440}$ & II, both terms; difference $0$\\
+$x(\Y^2\Tr\Y_R^2)$ & $\frac{153+4\xi+3\xi^2}{720\eps}+\frac{471\xi^2-92\xi+1221}{43200}$ & II, both terms; difference $0$\\
+$T_{\rm BMHV}$ & $\frac{2(2+\xi)}{9\eps}+\frac{4205-167\xi}{432}-8\zeta_3-2L$ & referee (constant)\\
+$T^{\rm ren}_{\rm BMHV}-T^{\rm ren}_{\rm NDR}$ & $\frac{199-61\xi}{216}$ & referee; now two codes\\
+$z_1$ & $\frac{7+5\xi}6$ & referee\\\bottomrule
+\end{tabular}\end{center}
+Two-point functions: $s_B^{R(1)}=\frac{7+11\xi}6-\xi L$, $s_N^{R(1)}=\xi-\xi L$;
+\begin{align*}
+\Y^4:\ &s_B=-\tfrac{\xi^2}{2\eps^2}+\tfrac{(\xi-2)(5\xi+9)}{24\eps}+\tfrac{3279\xi^2+6572\xi-5491}{2880}\\
+&\qquad+\tfrac{9-7\xi-11\xi^2}{6}L+\tfrac{\xi^2}2L^2,\\
+&s_N=-\tfrac{\xi^2}{2\eps^2}-\tfrac3{4\eps}-\tfrac58+\tfrac{3-2\xi^2}{2}L+\tfrac{\xi^2}2L^2,\\
+&s_B-s_N-z_1s_N^{R(1)}=\tfrac{\xi(5\xi-1)}{24\eps}+\tfrac{879\xi^2+3212\xi-3691}{2880},\\
+\Y^2\Tr\Y_R^2:\ &s_B=\tfrac{93\xi^2-16\xi-157}{720\eps}-\tfrac{2679\xi^2+1792\xi+94729}{43200}+L,\quad s_N=-\tfrac1{2\eps}-\tfrac74+L .
+\end{align*}
+The remainders are free of $L$ for all $\xi$; adding the finite counterterms gives the $z_\psi$ of the Summary. The $\xi$-dependent two-loop constants of $z_\psi$ and of $s_B$, $s_N$ rest on this code alone. (As a check, the BMHV self-energy pole is the sum of the two kinetic poles of Eq.~(\texttt{Eq:Ssct\_2-Loop}) of Paper~II for all $\xi$, e.g.\ $\frac{9(1+\xi)-\xi^2}{12}-\frac{\xi(17+3\xi)}{24}=-\frac{(\xi-2)(5\xi+9)}{24}$.)
+
+\section{The fermion anomalous dimension}\label{sec:gamma}
+\paragraph{What 2208.09006 says.} Its RG equation is $\mu\partial_\mu\Gamma=(-\beta_ee\partial_e+\sum_\phi\gamma_\phi\mathcal N_\phi)\Gamma$, where $\mathcal N_A$ contains $2\xi\partial_\xi$ (``$\beta_\xi=-2\gamma_A$''); Eq.~(\texttt{eq:1loopRGE}): $\beta_e^{(1)}=\gamma_A^{(1)}=\frac23a\Tr\Y_R^2$, $\gamma_\psi^{(1)}=a\xi\Y^2$; Eq.~(\texttt{eq:2loopRGE}), Feynman gauge: $\gamma_{\psi_i}^{(2)}=-a^2(\frac29\Tr[\Y_R^2]\Y_i^2+\frac32\Y_i^4)$. Comparison paragraph: ``this \emph{unphysical} anomalous dimension has a different coefficient associated to the $S_2(F)C_2(F)$ structure: we obtain $-2/9$, instead of $-1$ ($\kappa=1/2$)'' (against Machacek--Vaughn and successors). Conclusions: ``Since it appears that these references [\dots] instead employed a `naive' treatment of the $\gamma_5$ matrix, one may speculate about the validity of that latter treatment and its consequences at higher-loop orders, in particular for the Standard Model.'' No explanation is offered.
+\paragraph{Derivation \tagS.} Apply that RG equation to $\Gamma_{\psi\bar\psi}=i\bar{\sla p}(1+s)$, $\mu\partial_\mu s=-2\partial_Ls$, $\mathcal N_\psi\to2$:
+\[
+-2\partial_Ls=\big(-\beta_e e\partial_e+2\gamma_A\xi\partial_\xi\big)s+2\gamma_\psi(1+s).
+\]
+One loop: $\gamma_\psi^{(1)}=-\partial_Ls^{(1)}=a\xi\Y^2$ in both schemes. Two loops, structure $\Y^2\Tr\Y_R^2$:
+\[
+\gamma_\psi^{(2)}=-\partial_Ls^{(2)}+\tfrac23\big(s^{R(1)}-\xi\partial_\xi s^{R(1)}\big)\Big|_{\rm coefficient},
+\]
+and for $\Y^4$: $\gamma_\psi^{(2)}=[-\partial_Ls^{(2)}-\xi s^{R(1)}]_{L=0}$. Inserting the computed renormalized functions of Sec.~\ref{sec:xi}:
+\begin{center}\small
+\begin{tabular}{lccc}\toprule
+ & BMHV (Papers I/II counterterms) & NDR, $\overline{\rm MS}$ & difference\\\midrule
+$\Y^2\Tr\Y_R^2$ & $-1+\frac23\cdot\frac76=-\frac29$ & $-1+0=-1$ & $\frac79$\\
+$\Y^4$ & $-\frac32$ & $-\frac32$ & $0$\\\bottomrule
+\end{tabular}\end{center}
+for all $\xi$ (the $L$ coefficient of $s^{(2)}$ in the $\Y^2\Tr\Y_R^2$ structure is $+1$ in both schemes; the whole difference comes from the $\xi$-independent part $\frac76$ of the BMHV one-loop constant $\frac{7+11\xi}{6}$, against $\xi$ in NDR). Both values of 2208.09006 are reproduced, the BMHV one by a route (finite parts of Green functions) independent of its Bonneau-identity derivation. Equivalently, with $\Gamma_B=(1+z_\psi)\Gamma_N$: $\gamma_B-\gamma_N=\frac12(\beta_ee\partial_e-2\gamma_A\xi\partial_\xi)z_\psi=\frac23(z_1-\xi z_1')a^2\Y^2\Tr\Y_R^2=\frac79a^2\Y^2\Tr\Y_R^2$. The $\xi\partial_\xi$ term is essential: without it one would get $\frac23z_1(1)=\frac43$.
+\paragraph{The split $\frac79=\frac59+\frac29$ (second referee).} $z_1=c_f+[s_B^{(1)}-s_N^{(1)}]_{\rm fin}=\frac{5+\xi}6+\frac{1+2\xi}3$: the symmetry-restoring counterterm plus the difference of the finite parts of the regularized self-energies (four- versus $d$-dimensional numerator algebra). Correspondingly $\frac23(c_f-\xi c_f')=\frac59$ and $\frac23\cdot\frac13=\frac29$. The $\frac59$ is already displayed in 2208.09006: it is the row $-\mathfrak W_3$ of its table of contributions ($\frac29-\frac89+\frac13-\frac49+\frac59=-\frac29$), which comes from the finite counterterm $\frac{5+\xi}6$ through $\xi\partial_\xi$. The remaining $\frac29$ is not a counterterm effect; it comes from the regularized finite part $\frac{1+2\xi}{3}$ and was not mapped onto individual rows of that table. So the difference must not be attributed to the counterterm $\frac{5+\xi}{6}$ alone.
+\paragraph{Meaning.} The two anomalous dimensions belong to two fermion fields that differ by the finite, gauge-dependent factor $(1+z_\psi)^{1/2}$. The Ward identity fixes the finite counterterms only up to symmetric finite counterterms (Paper~I: ``One can add any BRST-symmetric term to these finite counterterms''); Papers~I/II add none, NDR with $\overline{\rm MS}$ poles is another symmetric renormalization of the same theory, and the two differ by a finite symmetric reparametrization. Neither value is ``the'' anomalous dimension. The speculation in 2208.09006 about the validity of the naive treatment is not supported by this difference.
+\paragraph{Status of the claim.} \emph{An identification not found in the literature searched, but implied by published ingredients.}
+\begin{itemize}
+\item The one-loop finite renormalization is published: Mart\'{\i}n and S\'anchez-Ruiz, hep-th/9905076 (in \texttt{papers/}, \texttt{breitmaison.tex} l.~6803--6850, lines given by the second referee) show that BMHV with symmetry-restoring counterterms and the naive $\overline{\rm MS}$ theory ``are equivalent at the one-loop level, in the sense that they are related by finite BRS symmetric renormalizations of the fields and couplings'', with fermion field factor $1+\frac{g^2}{(4\pi)^2}C_L[1+(\alpha'-1)\frac5{12}]$, whose square is $1+aC\,\frac{7+5\alpha'}{6}$, i.e.\ $z_1=\frac{7+5\xi}6$ including its gauge dependence, for the non-abelian case; and they state ``Hence, the beta function and anomalous dimensions of both renormalized theories are the same at the one-loop level.'' (The referee confirmed the magnitude, not their sign convention.) The first version of this section missed that paper.
+\item Credit for the mechanism (revised after reading Schubert in full, \texttt{notes/nonarxiv\_check\_schubert\_dinoi.md}, and Vladimirov, \texttt{notes/nonarxiv\_check\_aoyama\_vladimirov.md}). The transformation law of $\beta$ and $\gamma$ under finite renormalizations is Vladimirov's, Teor.\ Mat.\ Fiz.\ 25 (1975) 335 (eqs.~6, 10, 16, two-coupling case included); treating $\xi$ as the second charge, which gives the $\xi\partial_\xi$ term, is our step. The explicit finite-renormalization form and the two-loop demonstration that 't~Hooft--Veltman and anticommuting-$\gamma_5$ Green functions differ by finite renormalizations are Schubert, Nucl.\ Phys.\ B323 (1989) 478, eq.~(2.17), for the pseudoscalar Yukawa model only ($\gamma_\psi=\gamma'_\psi-\frac53g^2$, eq.~(2.21)). Pernici, Raciti, Riva, hep-th/9912248, only report Schubert's result; the mechanism is not credited to them. Condition (Schubert's main point): the formula relates the RG functions that govern the renormalized four-dimensional Green functions, not the pole-only ones; it applies to the $-\frac29$ of 2208.09006 because its $\gamma^{(2)}$ includes the evanescent-coupling pieces. 2208.09006 itself cites Schubert (for the auxiliary-coupling method), so our statement is the application of a result it cites to a number it left unexplained.
+\item $\frac59$ of the $\frac79$ is in 2208.09006's own table (above).
+\item What was not found (folder: 2312.11291, 2303.09120, 2603.05059, 2607.08847, 2611.00141, 2504.06080, 2506.12253, which cite 2208.09006 only generically; and the referee's search of 17 citing records) is the sentence that the $-\frac29$ of 2208.09006 and the $-1$ of Machacek--Vaughn are related by $z_1$ through $\delta\gamma=\frac23(z_1-\xi z_1')$. The first referee made this identification from $z_1(\xi)$; this note adds the direct derivation from the Green functions of both schemes at general $\xi$, which the second referee reproduced.
+\end{itemize}
+\paragraph{Caveats (second referee, Sec.~4 of its report).} (i) Scope: abelian right-handed model, $\Tr\Y_R^3=0$, no scalars, two loops; ``naive'' is unambiguous here only because the two-point functions contain no $\gamma_5$-odd trace. (ii) $\gamma_\psi$ is unphysical and in general gauge dependent. (iii) $\beta_e$ and $\gamma_A$ agree between the schemes at two loops ($2a^2\Tr\Y_R^4$, half the QED value; the $L$ coefficients of $T_{\rm BMHV}$ and $T_{\rm NDR}$ are both $-2$), as they must since the schemes differ in the photon sector only at $O(a^2)$. (iv) Agreement of the three-loop $\beta$ function is \emph{not} implied: with the minimal finite counterterms the BMHV coupling differs from the NDR one by the gauge-dependent $O(a^2)$ shift $\frac{199-61\xi}{216}$, so the three-loop $\beta_e$ should differ by a $\xi$-dependent term $\propto\beta_\xi\partial_\xi$ of the shift. This is the referee's inference, not computed by anyone here. (v) Nothing is shown for non-abelian theories, Yukawa couplings, $\gamma_5$-odd traces or three loops, so the remark answers the speculation of 2208.09006 only for the quantity that prompted it. (vi) Buras--Weisz 1990 and Bos 1987 are cited from memory and were not read.
+
+\section{Four-photon counterterm}\label{sec:four}
+\paragraph{Method} (\script{h6\_fourphoton.wl}, $\xi=1$). The counterterm is momentum independent, so all external momenta are set to zero and the fermion denominators get an auxiliary mass, $1/q^2\to1/(q^2-m^2)$, numerators unchanged, photon massless. Two-loop vacuum integrals with two massive and one massless line are known in closed form for any dimension and indices,
+\[
+T(a,b,c)\equiv\int\!\!\int\frac{1}{(m^2-k^2)^a(m^2-l^2)^b(-(k-l)^2)^c},\qquad T=(m^2)^{D-a-b-c}\,\times
+\]
+\[
+\frac{\Gamma(a+c-\frac D2)\Gamma(b+c-\frac D2)\Gamma(\frac D2-c)\Gamma(a+b+c-D)}{\Gamma(a)\Gamma(b)\Gamma(\frac D2)\Gamma(a+b+2c-D)},
+\]
+(checked numerically with an IBP identity not otherwise used), and numerators are handled by the same Wick/dimension-shift step with zero mean. All four photons are given the same constant polarization $a^\mu$ and the $(a^2)^2$ term of the effective action density $W$ is read off (generating-functional bookkeeping: $W_1=-\frac1{2n}\!\int\!{\rm tr}[(\sla a\sla k)^n]/D^n$, two-loop vacuum diagram with symmetry factor $\frac12$ and dressed propagators, one counterterm vertex per loop). Two versions of every diagram are computed with identical denominators: B (four-dimensional numerators, BMHV counterterms $-\frac1\eps$ kinetic and vertex, $+1$ kinetic) and V (the $d$-dimensional numerators of the anticommuting scheme, counterterms $-\frac1\eps$).
+\paragraph{Separating the auxiliary mass's own breaking.} The mass breaks gauge invariance of V and of B separately: e.g.\ $W_{1,V}=\frac1{12}(a^2)^2$ and $W_{1,B}=0$ instead of $0$ and $-\frac1{12}$, and both have $m^2a^2$ terms. Infrared rearrangement is valid for an overall local term after all subdiagram local parts have been subtracted. $V-B$ has evanescent numerators only, so its overall part is a polynomial in masses and momenta and a dimensionless $A^4$ coefficient cannot depend on $m$. One subdiagram difference is, however, not subtracted (explanation due to the second referee, replacing the consistency argument of the previous version): the renormalized one-loop self-energy and vertex of B equal those of V plus the \emph{symmetric} finite term $z_1\,(\text{kinetic}+\text{vertex})$, $z_1=\frac{7+5\xi}6$. Inserted in the remaining closed loop this gives $z_1\times(\sum_{\rm vertices}-\sum_{\rm lines})$, which is identically zero for massless lines (field rescaling of a closed loop) and equals $z_1\times m^2\partial_{m^2}$ of the one-loop function when the mass sits in the denominators only. It has no free coefficient. For the two-point function it is $z_1m^2\partial_{m^2}$ of $\ln m^2\,(p^2g-pp)$, hence transverse, and equals the ``$\frac43$'' below. For the four-photon constant it is $-\eps z_1\times$(one-loop coefficient)$+z_1\times$(coefficient of the one-loop pole), and it vanishes because the one-loop four-photon function has no pole in either scheme; the script also evaluates it explicitly and prints $0$. (Cleaner alternative, not implemented: add the finite symmetric counterterm $z_1(\text{kinetic}+\text{vertex})$ to V, after which $V-B$ needs no correction.) No auxiliary-mass counterterm is needed: the one-loop subdivergences have dimension $1$ and $0$ and cannot carry $m^2$ polynomially, and the only $m^2$ operator with photons, $m^2\bar A^2$, has two fields. This would fail for a coefficient of dimension two or for diagrams with a photon subloop. There is no invariant local $A^4$ operator, so $S^2_{\rm fct}|_{A^4}={\rm LIM}\,(W_V-W_B)$.
+\paragraph{Validation by the same method \tagS.}
+\begin{center}\small
+\begin{tabular}{p{0.52\textwidth}p{0.4\textwidth}}\toprule
+check & result\\\midrule
+one-loop $W_V-W_B$, $(a^2)^2$ & $\frac1{12}$ $=$ Eq.~(\texttt{eq:Sfct1L})\\
+bookkeeping: $2W/a^2$ at two loops vs.\ explicit two-point diagrams at $p=0$ & equal, V and B separately (incl.\ counterterm weights)\\
+two-point function to $O(p^2)$: $N_V-N_B$ & $-\frac{11}{24}$ (massless: $N_B=\frac{11}{24}$, $N_V=0$)\\
+$T_V-T_B$ & $\frac1{3\eps}-\frac{109}{72}$; plus $z_1m^2\partial_{m^2}$ term ($\frac43$): $\frac1{3\eps}-\frac{13}{72}$ $=$ massless value\\
+$z_1$ term in $N$, and in the four-photon constant & $0$, $0$\\
+$\ln m^2$ in any of the above & absent\\\bottomrule
+\end{tabular}\end{center}
+\paragraph{Result \tagS.} Units $a^2e^2\Tr\Y_R^6\,(a^2)^2$: genuine two-loop $-\frac5{48}$, singular counterterms $-\frac1{12}$, finite counterterm $0$;
+\[
+W_V-W_B=-\frac3{16}\qquad(\text{no pole, no }\ln m^2).
+\]
+This equals $-\frac32\cdot\frac{5+\xi}{6}\cdot\frac18$ at $\xi=1$, Eq.~(\texttt{Eq:Sfct\_2-Loop}) of Paper~II, and differs from the $+\frac38$ of Eq.~(\texttt{eq:Sfct2L}) of Paper~I by the factor $-\frac12$ that Paper~II identifies as a typo. Not done with this method: general $\xi$ (the gauge term with a massless photon is infrared divergent at zero momentum).
+\paragraph{Independent confirmation for all $\xi$ (second referee, \texttt{calc/refH2/}).} Different in every respect: massless propagators, no auxiliary mass, no NDR companion, kinematics $(p,-p,0,0)$, where a gauge-invariant abelian four-photon function vanishes (verified there for QED identically in $\eps$), so the BMHV loop sum is itself the breaking. Result:
+\[
+c_2(\xi)=-\frac{5+\xi}{32}=-\frac32\cdot\frac{5+\xi}{6}\cdot\frac18\qquad\text{for all }\xi,
+\]
+no pole, no $\ln(-p^2)$, no tensor other than $\bar g\bar g+\bar g\bar g+\bar g\bar g$; $-\frac3{16}$ at $\xi=1$. This is Eq.~(\texttt{Eq:Sfct\_2-Loop}) of Paper~II including the factor $\frac{5+\xi}6$ that the auxiliary-mass method could not test, and it excludes the $+\frac38$ of Paper~I. Only the sum is comparable between the two methods: the referee's pieces at $\xi=1$ (genuine, singular, finite counterterm: $\frac1{16},\frac1{12},-\frac13$) differ from mine ($-\frac5{48},-\frac1{12},0$), because the regulators differ and mine are $V-B$ differences.
+
+\section{Where $\gamma_5$-odd traces enter}\label{sec:odd}
+A chiral loop with $n$ vertices and its reverse differ by $(-1)^n$ and $\gamma_5\to-\gamma_5$: even $n$ is $\gamma_5$-even, odd $n$ is $\gamma_5$-odd \tagP. Two loops: $AA$ ($n=4$), $\bar\psi\psi$ ($n=2$), $AAAA$ ($n=6$) have no odd trace. $\bar\psi\psi A$ with the photon on the closed loop has $n=3$, factor $\Y_i^2\Tr\Y_R^3$; in BMHV with explicit matrices and $P_R$ after every vertex matrix (\script{h4\_gamma5odd\_triangle.wl}) \tagR
+\[
+V^\mu\supset ia^2e\,\Y_i^2\Tr\Y_R^3\Big[\Big(-\frac1\eps-\frac72+2L\Big)\bar\gamma^\mu-\frac43\frac{\bar p^\mu\bar{\sla p}}{\bar p^2}\Big]P_R ,
+\]
+with vanishing $\gamma_5$-even part. The pole agrees in sign and magnitude with Paper~I's two-loop vertex divergence, $\frac{-ie^5}{256\pi^4}(\Y_R^2)^{ij}\Tr(\Y_R^3)/\eps\;\bar\gamma^\mu P_R$. (First version of this note: opposite sign, because the single projector was placed after a propagator, $SP_R=P_LS$, which is the left-handed loop; the script now prints both chiralities, which are opposite. The Larin cross-check had the same slip. Corrected: Larin's $Z^s-Z^{ns}=+3C_Fn_fa_s^2/\eps$ gives $-6/\eps$ for the axial insertion in abelian units; the chiral loop with $P_R$ at the vertices is $+\frac12$ of it, the Bose-symmetric triangle carries $\frac13$: $-1/\eps$.) The term is divergent and non-local and has no counterpart in $\partial I/\partial p$: item~3 needs $\Tr\Y_R^3=0$ here. $AAA$ at two loops ($n=5$, $\Tr\Y_R^5$) is not removed by the anomaly condition; Paper~I states it ``is finite and purely evanescent'' and that the $cAA$ breaking vanishes, Eq.~(\texttt{2LBRSTDGcAA}); in NDR it depends on the reading point. Not computed; outside item~3.
+
+\section{Item 2: the mode recipe at two loops}
+At one loop each $\hat k$ is a 4D field of mass $|\hat k|$ and the finite counterterm is minus the mass-independent constant of the heavy mode. At two loops the integrand depends on $\mu_{11}=-\hat k^2$, $\mu_{22}=-\hat l^2$, $\mu_{12}=-\hat k\!\cdot\!\hat l$; because all numerators are four-dimensional, BMHV is exactly the 4D two-loop integrand with these masses in the denominators, integrated with the two-loop evanescent measure \tagP.
+\paragraph{Literature (TeX in \texttt{papers/}).} Gnendiger et al.\ 1705.01827: ``The extension of FDF beyond the one-loop level is currently under investigation. In particular at two loops, FDF should be able to capture the dependence of the integrand on [\dots] two mass-like variables, say $\mu_1^2$ and $\mu_2^2$, as well as on the scalar product $\mu_1\cdot\mu_2$''; FDR: beyond one loop one cannot ``define DR loop integrals [\dots] by simply dropping $1/\epsilon$ poles''; sub-integration consistency needs ``extra-extra integrals''. Bruque et al.\ 1803.09764 give only a sketch for higher orders and identify the extra-extra integrals with forests of the $R$-operation. From memory, not in \texttt{papers/}: Pozzorini--Zhang--Zoller (2020): two-loop rational terms are local, are defined after subtraction of subdivergences including one-loop rational counterterm insertions, are scheme dependent and carry poles.
+\paragraph{What survives.} Eq.~\eqref{eq:defect}: the Ward violation is the sum of diagrams with one $\hat q_j^2$ insertion on an open line ($\mu_{12}$ appears on the line $k-l$); its $d$-dimensional evaluation gives the numbers of Papers~I and~II for all $\xi$ \tagP\tagS. Section~\ref{sec:four} is a second instance: the four-photon counterterm is the difference of $d$- and four-dimensional numerators with a common mass, i.e.\ a sum of $\mu$-terms evaluated as massive tadpoles.
+\paragraph{What does not carry over literally \tagR.} Individual two-loop $\mu^2$ diagrams have poles and logarithms; the one-loop $\mu^2$ integral is needed to $O(\eps)$, $x^{(1)}=1+\eps(2-L)$; the inserted one-loop rational counterterm gives $-\frac1\eps-\frac{13}3+L$; the sum has a divergent non-evanescent breaking part. These are the generic signatures of subdivergences. They show that the one-loop rule cannot be applied to unsubtracted two-loop diagrams. They do not exclude a rule of the form ``heavy-mode constant of the subrenormalized amplitude'', which is the structure of two-loop rational terms. No such rule was formulated or tested here; the status of item~2 beyond the integrand identity is open.
+
+\section{Status and limits}
+\begin{center}\small
+\begin{tabular}{p{0.6\textwidth}p{0.32\textwidth}}\toprule
+statement & status\\\midrule
+two-loop Ward violations and poles, $\xi=1$ (Paper~I) & \tagR; Paper~I's own test\\
+same for general $\xi$ (Paper~II), fermion sector & \tagS\\
+NDR $\to$ BMHV is a finite local invariant conversion for $AA$, $\bar\psi\psi$, $q=0$ vertex & \tagR\ at $\xi=1$; \tagS\ general $\xi$\\
+$z_1=\frac{7+5\xi}6$, photon shift $\frac{199-61\xi}{216}$ & two codes\\
+two-loop $z_\psi(\xi)$ & \tagS, one code for $\xi\ne1$\\
+$\gamma_\psi^{(2)}$: $-\frac29$ vs.\ $-1$ explained by $z_1$ & two codes; identification not found in the literature searched, implied by published ingredients\\
+four-photon $-\frac3{16}$ at $\xi=1$; $-\frac{5+\xi}{32}$ for all $\xi$ & \tagS\ ($\xi=1$); second referee (all $\xi$, independent method); agrees with Paper~II\\
+regulator independence of the zero-momentum method & argument of Sec.~\ref{sec:four} plus independent check\\
+$\Tr\Y_R^3$ vertex term & \tagR, agrees with Paper~I\\
+$\frac{673}{23}\to\frac{673}{24}$ & \tagR\\
+vertex at $q\ne0$; $AAA$ ($\Tr\Y_R^5$); non-abelian; three-loop $\beta_e$ & not done\\
+two-loop mode recipe as an evaluation rule & not formulated, not tested\\\bottomrule
+\end{tabular}\end{center}
+\paragraph{Weakest points.} (1) The $\xi\neq1$ two-loop constants of $z_\psi$ rest on this code and the second referee's self-energy check. (2) Item~3 is a consequence of the equivalence theorem once NDR is identified with $\frac12$-flavour QED; the two-loop content is numerical, and the scope is two-point functions, the $q=0$ vertex and the four-photon constant. (3) The $\gamma_\psi$ remark closes a loose end and is not a new result; the $\frac29$ part was not mapped onto the table of 2208.09006, and the sign convention of hep-th/9905076 was not checked. (4) Three-loop $\beta_e$ agreement is not implied and not computed. (5) Item~2 has no positive two-loop test.
+\paragraph{Revision (J5, 2026-11-20).} Caveat (iv) above is wrong for the abelian theory: with the $\beta_\xi\partial_\xi$ term kept consistently, the three-loop $\beta_e$ of BMHV (minimal finite counterterms) and NDR differ only by the $\xi$-independent $-\frac{199}{324}\Tr\Y^2\Tr\Y^4$; see \texttt{trackJ5\_beta3.tex} and \texttt{referee\_report\_J5\_beta3.md}.
+
+\end{document}

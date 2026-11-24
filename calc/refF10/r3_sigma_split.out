@@ -1,0 +1,32 @@
+(a,b) fixed proper-time integrand, own Fock code
+  n=1 s=1.3 t=0.45: max|DD^2 - 2wN| on N<=4 = 1.8e-15
+   <F|S~|B> / closed form: +1.0000000000 vs +1.0000000000  PASS
+   <B|S~|F> / <F|S~|B>  (symmetry; excludes w xhat.c): +1.0000000000 vs +1.0000000000  PASS
+     <F|X|B> = +0.707107, <F|Y|B> = +0.707107, <B|X|F> = +0.707107, <B|Y|F> = -0.707107
+     low block N<=4 (9 states): max|S~ - S~^T| = 1.7e-16, max|Im S~| = 6.2e-18, max|S~| = 4.78e-01
+   <F_1|S~|0> / F2 closed form: +1.0000000000 vs +1.0000000000  PASS
+  n=1 s=0.5 t=2.0: max|DD^2 - 2wN| on N<=4 = 1.8e-15
+   <F|S~|B> / closed form: +0.9999999960 vs +1.0000000000  PASS
+   <B|S~|F> / <F|S~|B>  (symmetry; excludes w xhat.c): +1.0000000000 vs +1.0000000000  PASS
+     <F|X|B> = +0.707107, <F|Y|B> = +0.707107, <B|X|F> = +0.707107, <B|Y|F> = -0.707107
+     low block N<=4 (9 states): max|S~ - S~^T| = 8.5e-17, max|Im S~| = 4.1e-19, max|S~| = 2.39e-02
+   <F_1|S~|0> / F2 closed form: +1.0000000066 vs +1.0000000000  PASS
+  n=2 s=1.6 t=0.5: max|DD^2 - 2wN| on N<=4 = 1.8e-15
+   <F|S~|B> / closed form: +1.0000000000 vs +1.0000000000  PASS
+   <B|S~|F> / <F|S~|B>  (symmetry; excludes w xhat.c): +1.0000000000 vs +1.0000000000  PASS
+     <F|X|B> = +0.707107, <F|Y|B> = +0.707107, <B|X|F> = +0.707107, <B|Y|F> = -0.707107
+     low block N<=1 (5 states): max|S~ - S~^T| = 1.4e-17, max|Im S~| = 1.0e-19, max|S~| = 8.84e-02
+   <F_1|S~|0> / F2 closed form: +1.0000000000 vs +1.0000000000  PASS
+
+(c) residues from the UV limit u->1, tau->t, y->(1-x)/2 at n=0:
+   n K_FB -> -2 int g = -5.000000000000   (note: -5)
+   K_F    -> -2 int g = -3.000000000000   (C4: -3)
+   residue K_FB: -5.0000000000 vs -5.0000000000  PASS
+   residue K_F: -3.0000000000 vs -3.0000000000  PASS
+
+(c') finite remainder R(0) = (K_FB - K_ref)(n = 0), direct, p^2 = 1
+   R(0) at w/p^2 = 0.3: -2.0926677156 vs -2.0926624000  PASS
+   R(0) at w/p^2 = 1.0: -4.0438761559 vs -4.0438666000  PASS
+   R(0) at w/p^2 = 5.0: -7.5454253937 vs -7.5454001000  FAIL
+
+SOME FAIL

@@ -1,0 +1,13 @@
+pointwise max |integrand component| and cutoff-integrated value (i x number for kinetic parts)
+  (A) vector, Gamma^M            Lam=  1: scalar: max 0.0e+00, int +0.00e+00  g5: max 0.0e+00, int +0.00e+00  kin_bar: max 7.1e+01, int -3.52e-06  kin_hat: max 4.8e+01, int -2.32e-06  hatRL: max 2.4e+01, int -1.16e-06
+  (A) vector, Gamma^M            Lam=  2: scalar: max 0.0e+00, int +0.00e+00  g5: max 0.0e+00, int +0.00e+00  kin_bar: max 1.1e+01, int -6.58e-05  kin_hat: max 1.3e+01, int -4.51e-05  hatRL: max 6.3e+00, int -2.26e-05
+  (B) chiral, gbar P_R           Lam=  1: scalar: max 0.0e+00, int +0.00e+00  g5: max 0.0e+00, int +0.00e+00  kin_bar: max 1.3e+01, int -5.93e-07  kin_hat: max 0.0e+00, int +0.00e+00  hatRL: max 0.0e+00, int +0.00e+00
+  (B) chiral, gbar P_R           Lam=  2: scalar: max 0.0e+00, int +0.00e+00  g5: max 0.0e+00, int +0.00e+00  kin_bar: max 2.3e+00, int -1.15e-05  kin_hat: max 0.0e+00, int +0.00e+00  hatRL: max 0.0e+00, int +0.00e+00
+  (B') chiral 'Alt', Gamma^M P_R Lam=  1: scalar: max 0.0e+00, int +0.00e+00  g5: max 0.0e+00, int +0.00e+00  kin_bar: max 1.4e+01, int -5.95e-07  kin_hat: max 8.8e+00, int -3.96e-07  hatRL: max 8.8e+00, int -3.96e-07
+  (B') chiral 'Alt', Gamma^M P_R Lam=  2: scalar: max 0.0e+00, int +0.00e+00  g5: max 0.0e+00, int +0.00e+00  kin_bar: max 5.7e+00, int -1.16e-05  kin_hat: max 2.8e+00, int -7.43e-06  hatRL: max 2.8e+00, int -7.43e-06
+(C) even evanescent term, D = i pbar-slash + phat^2/Lam, vector vertex, p = 0:
+   Lam=   1: scalar part = -1.305e-05
+   Lam=   2: scalar part = -4.181e-04
+   Lam=   4: scalar part = -1.340e-02
+(D) two-loop rainbow/crossed integrands: max |tr|, |tr g5| = 0.0e+00; Gchi X Gchi = -X
+ALL CHECKS PASSED

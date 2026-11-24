@@ -1,0 +1,88 @@
+subgraph B: X = -7*I*ep**2*xi*z3/3 + 176*I*ep**2*xi/27 + 40*I*ep**2/27 + 59*I*ep*xi/18 + 13*I*ep/18 + 5*I*xi/3 + I/3 + I*xi/ep
+  A = -7*I*ep**2*xi*z3/3 + 419*I*ep**2*xi/54 + 229*I*ep**2/54 + 35*I*ep*xi/9 + 19*I*ep/9 + 11*I*xi/6 + 7*I/6 + I*xi/ep
+subgraph N: X = -7*I*ep**2*xi*z3/3 + 4*I*ep**2*xi + 2*I*ep*xi + I*xi + I*xi/ep
+  A = -7*I*ep**2*xi*z3/3 + 4*I*ep**2*xi + 2*I*ep*xi + I*xi + I*xi/ep
+GG B one 0: (('E', 'mu', 1), ('E', 'nu', -1))  C2-coef (Fraction(1, 1), Fraction(0, 1))  CA-coef None
+  GG_B_one: 2 expressions, 0.5s
+GG B two 0: (('E', 'mu', 1), ('E', 'nu', -1), ('I',), ('I',))  C2-coef (Fraction(1, 1), Fraction(0, 1))  CA-coef (Fraction(0, 1), Fraction(0, 1))
+GG B two 1: (('E', 'mu', 1), ('I',), ('E', 'nu', -1), ('I',))  C2-coef (Fraction(1, 1), Fraction(0, 1))  CA-coef (Fraction(-1, 2), Fraction(0, 1))
+GG B two 2: (('E', 'mu', 1), ('I',), ('I',), ('E', 'nu', -1))  C2-coef (Fraction(1, 1), Fraction(0, 1))  CA-coef (Fraction(0, 1), Fraction(0, 1))
+  GG_B_two: 6 expressions, 1.5s
+GG B ctS 0: (('E', 'mu', 1), ('E', 'nu', -1), ('S',))  C2-coef (Fraction(1, 1), Fraction(0, 1))  CA-coef (Fraction(0, 1), Fraction(0, 1))
+GG B ctS 1: (('E', 'mu', 1), ('S',), ('E', 'nu', -1))  C2-coef (Fraction(1, 1), Fraction(0, 1))  CA-coef (Fraction(0, 1), Fraction(0, 1))
+  GG_B_ctS: 4 expressions, 0.8s
+GG B ctV 0: (('EV', 'mu', 1), ('E', 'nu', -1))  C2-coef (Fraction(1, 1), Fraction(0, 1))  CA-coef (Fraction(0, 1), Fraction(0, 1))
+GG B ctV 1: (('E', 'mu', 1), ('EV', 'nu', -1))  C2-coef (Fraction(1, 1), Fraction(0, 1))  CA-coef (Fraction(0, 1), Fraction(0, 1))
+  GG_B_ctV: 4 expressions, 0.8s
+GG N one 0: (('E', 'mu', 1), ('E', 'nu', -1))  C2-coef (Fraction(1, 1), Fraction(0, 1))  CA-coef None
+  GG_N_one: 2 expressions, 0.5s
+GG N two 0: (('E', 'mu', 1), ('E', 'nu', -1), ('I',), ('I',))  C2-coef (Fraction(1, 1), Fraction(0, 1))  CA-coef (Fraction(0, 1), Fraction(0, 1))
+GG N two 1: (('E', 'mu', 1), ('I',), ('E', 'nu', -1), ('I',))  C2-coef (Fraction(1, 1), Fraction(0, 1))  CA-coef (Fraction(-1, 2), Fraction(0, 1))
+GG N two 2: (('E', 'mu', 1), ('I',), ('I',), ('E', 'nu', -1))  C2-coef (Fraction(1, 1), Fraction(0, 1))  CA-coef (Fraction(0, 1), Fraction(0, 1))
+  GG_N_two: 6 expressions, 1.2s
+GG N ctS 0: (('E', 'mu', 1), ('E', 'nu', -1), ('S',))  C2-coef (Fraction(1, 1), Fraction(0, 1))  CA-coef (Fraction(0, 1), Fraction(0, 1))
+GG N ctS 1: (('E', 'mu', 1), ('S',), ('E', 'nu', -1))  C2-coef (Fraction(1, 1), Fraction(0, 1))  CA-coef (Fraction(0, 1), Fraction(0, 1))
+  GG_N_ctS: 4 expressions, 0.8s
+GG N ctV 0: (('EV', 'mu', 1), ('E', 'nu', -1))  C2-coef (Fraction(1, 1), Fraction(0, 1))  CA-coef (Fraction(0, 1), Fraction(0, 1))
+GG N ctV 1: (('E', 'mu', 1), ('EV', 'nu', -1))  C2-coef (Fraction(1, 1), Fraction(0, 1))  CA-coef (Fraction(0, 1), Fraction(0, 1))
+  GG_N_ctV: 4 expressions, 0.8s
+GGG B one 0: (('E', 'mu', 1), ('E', 'nu', -1), ('E', 'rho', 0))  C2-coef (Fraction(0, 1), Fraction(-1, 2))  CA-coef None
+GGG B one 1: (('E', 'mu', 1), ('E', 'rho', 0), ('E', 'nu', -1))  C2-coef (Fraction(0, 1), Fraction(1, 2))  CA-coef None
+  GGG_B_one: 8 expressions, 1.3s
+GGG B two 0: (('E', 'mu', 1), ('E', 'nu', -1), ('E', 'rho', 0), ('I',), ('I',))  C2-coef (Fraction(0, 1), Fraction(-1, 2))  CA-coef (Fraction(0, 1), Fraction(0, 1))
+GGG B two 1: (('E', 'mu', 1), ('E', 'nu', -1), ('I',), ('E', 'rho', 0), ('I',))  C2-coef (Fraction(0, 1), Fraction(-1, 2))  CA-coef (Fraction(0, 1), Fraction(1, 4))
+GGG B two 2: (('E', 'mu', 1), ('E', 'nu', -1), ('I',), ('I',), ('E', 'rho', 0))  C2-coef (Fraction(0, 1), Fraction(-1, 2))  CA-coef (Fraction(0, 1), Fraction(0, 1))
+GGG B two 3: (('E', 'mu', 1), ('E', 'rho', 0), ('E', 'nu', -1), ('I',), ('I',))  C2-coef (Fraction(0, 1), Fraction(1, 2))  CA-coef (Fraction(0, 1), Fraction(0, 1))
+GGG B two 4: (('E', 'mu', 1), ('E', 'rho', 0), ('I',), ('E', 'nu', -1), ('I',))  C2-coef (Fraction(0, 1), Fraction(1, 2))  CA-coef (Fraction(0, 1), Fraction(-1, 4))
+GGG B two 5: (('E', 'mu', 1), ('E', 'rho', 0), ('I',), ('I',), ('E', 'nu', -1))  C2-coef (Fraction(0, 1), Fraction(1, 2))  CA-coef (Fraction(0, 1), Fraction(0, 1))
+GGG B two 6: (('E', 'mu', 1), ('I',), ('E', 'nu', -1), ('E', 'rho', 0), ('I',))  C2-coef (Fraction(0, 1), Fraction(-1, 2))  CA-coef (Fraction(0, 1), Fraction(1, 4))
+GGG B two 7: (('E', 'mu', 1), ('I',), ('E', 'nu', -1), ('I',), ('E', 'rho', 0))  C2-coef (Fraction(0, 1), Fraction(-1, 2))  CA-coef (Fraction(0, 1), Fraction(1, 4))
+GGG B two 8: (('E', 'mu', 1), ('I',), ('E', 'rho', 0), ('E', 'nu', -1), ('I',))  C2-coef (Fraction(0, 1), Fraction(1, 2))  CA-coef (Fraction(0, 1), Fraction(-1, 4))
+GGG B two 9: (('E', 'mu', 1), ('I',), ('E', 'rho', 0), ('I',), ('E', 'nu', -1))  C2-coef (Fraction(0, 1), Fraction(1, 2))  CA-coef (Fraction(0, 1), Fraction(-1, 4))
+GGG B two 10: (('E', 'mu', 1), ('I',), ('I',), ('E', 'nu', -1), ('E', 'rho', 0))  C2-coef (Fraction(0, 1), Fraction(-1, 2))  CA-coef (Fraction(0, 1), Fraction(0, 1))
+GGG B two 11: (('E', 'mu', 1), ('I',), ('I',), ('E', 'rho', 0), ('E', 'nu', -1))  C2-coef (Fraction(0, 1), Fraction(1, 2))  CA-coef (Fraction(0, 1), Fraction(0, 1))
+  GGG_B_two: 48 expressions, 12.5s
+GGG B ctS 0: (('E', 'mu', 1), ('E', 'nu', -1), ('E', 'rho', 0), ('S',))  C2-coef (Fraction(0, 1), Fraction(-1, 2))  CA-coef (Fraction(0, 1), Fraction(0, 1))
+GGG B ctS 1: (('E', 'mu', 1), ('E', 'nu', -1), ('S',), ('E', 'rho', 0))  C2-coef (Fraction(0, 1), Fraction(-1, 2))  CA-coef (Fraction(0, 1), Fraction(0, 1))
+GGG B ctS 2: (('E', 'mu', 1), ('E', 'rho', 0), ('E', 'nu', -1), ('S',))  C2-coef (Fraction(0, 1), Fraction(1, 2))  CA-coef (Fraction(0, 1), Fraction(0, 1))
+GGG B ctS 3: (('E', 'mu', 1), ('E', 'rho', 0), ('S',), ('E', 'nu', -1))  C2-coef (Fraction(0, 1), Fraction(1, 2))  CA-coef (Fraction(0, 1), Fraction(0, 1))
+GGG B ctS 4: (('E', 'mu', 1), ('S',), ('E', 'nu', -1), ('E', 'rho', 0))  C2-coef (Fraction(0, 1), Fraction(-1, 2))  CA-coef (Fraction(0, 1), Fraction(0, 1))
+GGG B ctS 5: (('E', 'mu', 1), ('S',), ('E', 'rho', 0), ('E', 'nu', -1))  C2-coef (Fraction(0, 1), Fraction(1, 2))  CA-coef (Fraction(0, 1), Fraction(0, 1))
+  GGG_B_ctS: 24 expressions, 3.3s
+GGG B ctV 0: (('EV', 'mu', 1), ('E', 'nu', -1), ('E', 'rho', 0))  C2-coef (Fraction(0, 1), Fraction(-1, 2))  CA-coef (Fraction(0, 1), Fraction(0, 1))
+GGG B ctV 1: (('EV', 'mu', 1), ('E', 'rho', 0), ('E', 'nu', -1))  C2-coef (Fraction(0, 1), Fraction(1, 2))  CA-coef (Fraction(0, 1), Fraction(0, 1))
+GGG B ctV 2: (('E', 'mu', 1), ('EV', 'nu', -1), ('E', 'rho', 0))  C2-coef (Fraction(0, 1), Fraction(-1, 2))  CA-coef (Fraction(0, 1), Fraction(0, 1))
+GGG B ctV 3: (('E', 'mu', 1), ('E', 'rho', 0), ('EV', 'nu', -1))  C2-coef (Fraction(0, 1), Fraction(1, 2))  CA-coef (Fraction(0, 1), Fraction(0, 1))
+GGG B ctV 4: (('E', 'mu', 1), ('E', 'nu', -1), ('EV', 'rho', 0))  C2-coef (Fraction(0, 1), Fraction(-1, 2))  CA-coef (Fraction(0, 1), Fraction(0, 1))
+GGG B ctV 5: (('E', 'mu', 1), ('EV', 'rho', 0), ('E', 'nu', -1))  C2-coef (Fraction(0, 1), Fraction(1, 2))  CA-coef (Fraction(0, 1), Fraction(0, 1))
+  GGG_B_ctV: 24 expressions, 3.2s
+GGG N one 0: (('E', 'mu', 1), ('E', 'nu', -1), ('E', 'rho', 0))  C2-coef (Fraction(0, 1), Fraction(-1, 2))  CA-coef None
+GGG N one 1: (('E', 'mu', 1), ('E', 'rho', 0), ('E', 'nu', -1))  C2-coef (Fraction(0, 1), Fraction(1, 2))  CA-coef None
+  GGG_N_one: 8 expressions, 1.2s
+GGG N two 0: (('E', 'mu', 1), ('E', 'nu', -1), ('E', 'rho', 0), ('I',), ('I',))  C2-coef (Fraction(0, 1), Fraction(-1, 2))  CA-coef (Fraction(0, 1), Fraction(0, 1))
+GGG N two 1: (('E', 'mu', 1), ('E', 'nu', -1), ('I',), ('E', 'rho', 0), ('I',))  C2-coef (Fraction(0, 1), Fraction(-1, 2))  CA-coef (Fraction(0, 1), Fraction(1, 4))
+GGG N two 2: (('E', 'mu', 1), ('E', 'nu', -1), ('I',), ('I',), ('E', 'rho', 0))  C2-coef (Fraction(0, 1), Fraction(-1, 2))  CA-coef (Fraction(0, 1), Fraction(0, 1))
+GGG N two 3: (('E', 'mu', 1), ('E', 'rho', 0), ('E', 'nu', -1), ('I',), ('I',))  C2-coef (Fraction(0, 1), Fraction(1, 2))  CA-coef (Fraction(0, 1), Fraction(0, 1))
+GGG N two 4: (('E', 'mu', 1), ('E', 'rho', 0), ('I',), ('E', 'nu', -1), ('I',))  C2-coef (Fraction(0, 1), Fraction(1, 2))  CA-coef (Fraction(0, 1), Fraction(-1, 4))
+GGG N two 5: (('E', 'mu', 1), ('E', 'rho', 0), ('I',), ('I',), ('E', 'nu', -1))  C2-coef (Fraction(0, 1), Fraction(1, 2))  CA-coef (Fraction(0, 1), Fraction(0, 1))
+GGG N two 6: (('E', 'mu', 1), ('I',), ('E', 'nu', -1), ('E', 'rho', 0), ('I',))  C2-coef (Fraction(0, 1), Fraction(-1, 2))  CA-coef (Fraction(0, 1), Fraction(1, 4))
+GGG N two 7: (('E', 'mu', 1), ('I',), ('E', 'nu', -1), ('I',), ('E', 'rho', 0))  C2-coef (Fraction(0, 1), Fraction(-1, 2))  CA-coef (Fraction(0, 1), Fraction(1, 4))
+GGG N two 8: (('E', 'mu', 1), ('I',), ('E', 'rho', 0), ('E', 'nu', -1), ('I',))  C2-coef (Fraction(0, 1), Fraction(1, 2))  CA-coef (Fraction(0, 1), Fraction(-1, 4))
+GGG N two 9: (('E', 'mu', 1), ('I',), ('E', 'rho', 0), ('I',), ('E', 'nu', -1))  C2-coef (Fraction(0, 1), Fraction(1, 2))  CA-coef (Fraction(0, 1), Fraction(-1, 4))
+GGG N two 10: (('E', 'mu', 1), ('I',), ('I',), ('E', 'nu', -1), ('E', 'rho', 0))  C2-coef (Fraction(0, 1), Fraction(-1, 2))  CA-coef (Fraction(0, 1), Fraction(0, 1))
+GGG N two 11: (('E', 'mu', 1), ('I',), ('I',), ('E', 'rho', 0), ('E', 'nu', -1))  C2-coef (Fraction(0, 1), Fraction(1, 2))  CA-coef (Fraction(0, 1), Fraction(0, 1))
+  GGG_N_two: 48 expressions, 7.5s
+GGG N ctS 0: (('E', 'mu', 1), ('E', 'nu', -1), ('E', 'rho', 0), ('S',))  C2-coef (Fraction(0, 1), Fraction(-1, 2))  CA-coef (Fraction(0, 1), Fraction(0, 1))
+GGG N ctS 1: (('E', 'mu', 1), ('E', 'nu', -1), ('S',), ('E', 'rho', 0))  C2-coef (Fraction(0, 1), Fraction(-1, 2))  CA-coef (Fraction(0, 1), Fraction(0, 1))
+GGG N ctS 2: (('E', 'mu', 1), ('E', 'rho', 0), ('E', 'nu', -1), ('S',))  C2-coef (Fraction(0, 1), Fraction(1, 2))  CA-coef (Fraction(0, 1), Fraction(0, 1))
+GGG N ctS 3: (('E', 'mu', 1), ('E', 'rho', 0), ('S',), ('E', 'nu', -1))  C2-coef (Fraction(0, 1), Fraction(1, 2))  CA-coef (Fraction(0, 1), Fraction(0, 1))
+GGG N ctS 4: (('E', 'mu', 1), ('S',), ('E', 'nu', -1), ('E', 'rho', 0))  C2-coef (Fraction(0, 1), Fraction(-1, 2))  CA-coef (Fraction(0, 1), Fraction(0, 1))
+GGG N ctS 5: (('E', 'mu', 1), ('S',), ('E', 'rho', 0), ('E', 'nu', -1))  C2-coef (Fraction(0, 1), Fraction(1, 2))  CA-coef (Fraction(0, 1), Fraction(0, 1))
+  GGG_N_ctS: 24 expressions, 3.2s
+GGG N ctV 0: (('EV', 'mu', 1), ('E', 'nu', -1), ('E', 'rho', 0))  C2-coef (Fraction(0, 1), Fraction(-1, 2))  CA-coef (Fraction(0, 1), Fraction(0, 1))
+GGG N ctV 1: (('EV', 'mu', 1), ('E', 'rho', 0), ('E', 'nu', -1))  C2-coef (Fraction(0, 1), Fraction(1, 2))  CA-coef (Fraction(0, 1), Fraction(0, 1))
+GGG N ctV 2: (('E', 'mu', 1), ('EV', 'nu', -1), ('E', 'rho', 0))  C2-coef (Fraction(0, 1), Fraction(-1, 2))  CA-coef (Fraction(0, 1), Fraction(0, 1))
+GGG N ctV 3: (('E', 'mu', 1), ('E', 'rho', 0), ('EV', 'nu', -1))  C2-coef (Fraction(0, 1), Fraction(1, 2))  CA-coef (Fraction(0, 1), Fraction(0, 1))
+GGG N ctV 4: (('E', 'mu', 1), ('E', 'nu', -1), ('EV', 'rho', 0))  C2-coef (Fraction(0, 1), Fraction(-1, 2))  CA-coef (Fraction(0, 1), Fraction(0, 1))
+GGG N ctV 5: (('E', 'mu', 1), ('EV', 'rho', 0), ('E', 'nu', -1))  C2-coef (Fraction(0, 1), Fraction(1, 2))  CA-coef (Fraction(0, 1), Fraction(0, 1))
+  GGG_N_ctV: 24 expressions, 3.3s

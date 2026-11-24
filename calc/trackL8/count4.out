@@ -1,0 +1,8 @@
+   content {'F': 2, '4': 1}: 0 graphs
+   content {'F': 2, '3': 2}: 0 graphs
+   content {'F': 3, '3': 1}: 0 graphs
+   content {'F': 4}: 6 graphs
+GGGG cls Q loops 1 ct 0: 6 graphs, 6 colour-Lorentz terms (0s)
+   content {'F': 2, '4': 2}: 3 graphs
+   content {'F': 2, '3': 2, '4': 1}: 18 graphs
+# census stopped by hand after ~10 min of CPU in the six-vertex fermion-loop contents (brute-force Wick enumeration too slow); see trackL_gauge_sector.tex, GGGG cost estimate

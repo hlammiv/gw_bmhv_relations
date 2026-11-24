@@ -1,0 +1,74 @@
+=== (0) NDR pole Ward identity (common xi), own rules ===
+  abN, tcN, tfN, afN = [xi, 3*I*(-xi - 1)/2, -I*xi, xi]
+  sigma_pole = C_F*xi  G_pole = (C_A*xi + 3*C_A + 4*C_F*xi)/4  omega_pole = C_A*xi/2  z_pole = C_A*(xi - 3)/4
+  [ok]   sigma pole = xi C_F (Z_2 - 1 = -xi C_F)
+  [ok]   G - sigma T = omega - z at pole level, all xi (fixes ghost/source signs)
+  [ok]   omega_pole = xi/2 C_A, z_pole = -(3-xi)/4 C_A
+  [ok]   BF gauge: G_pole = sigma_pole T (Z_1 = Z_2 in background field gauge)
+  dseL = (-4*h1*h2 + h1*l2 + h2*l1 + 2*l1*l2 + xb*(-2*h1*h2 - h1*l2 - h2*l1 + 4*l1*l2))/6
+  dseR = (-4*h1*h2 + h1*r2 + h2*r1 + 2*r1*r2 + xb*(-2*h1*h2 - h1*r2 - h2*r1 + 4*r1*r2))/6
+  dafL = l2*xb*(-h1 + l1)/2
+  dafR = r2*xb*(-h1 + r1)/2
+  dtcL = I*(10*h1*h2 + 2*h1*l2 + 2*h2*l1 - 14*l1*l2 + xb*(h1*h2 - h1*l2 + 5*h2*l1 - 5*l1*l2) + xc*(h1*h2 + 5*h1*l2 - h2*l1 - 5*l1*l2))/12
+  dtfL = I*(9*h1*h2 + 3*h1*l2 - 3*h2*l1 - 9*l1*l2 + xb*(h1*h2 - h1*l2 + 5*h2*l1 - 5*l1*l2) + 3*xc*(h1*h2 + h1*l2 - h2*l1 - l1*l2) + xc*(-h1*h2 - 5*h1*l2 + h2*l1 + 5*l1*l2)/xb)/12
+  [ok]   all BMHV-NDR blocks finite and IR-scale independent
+  [ok]   f^{W1W2Z} = g c_W, f^{W1W2A} = e from commutators
+
+=== (1) antifield vertex: dOmega = (i/2) sum xi_b f^{dba} T^d (That^b - T^b) [worker eq. dOmega] ===
+  [ok]   S0: own antifield vertex = worker formula, L and R, a in W1,W2,Z,A,G1,G8, four separate xi
+  [ok]   S1: own antifield vertex = worker formula, L and R, a in W1,W2,Z,A,G1,G8, four separate xi
+  [ok]   S2: own antifield vertex = worker formula, L and R, a in W1,W2,Z,A,G1,G8, four separate xi
+  [ok]   S3: own antifield vertex = worker formula, L and R, a in W1,W2,Z,A,G1,G8, four separate xi
+  S0 common xi: dOmega^W_L / tree = g**2*xi/2 ;  dOmega^G / tree = 3*g_s**2*xi/4
+  [ok]   S0: dOmega = +xi/4 C_2(G) T (W: C_A g^2 = 2 g^2, gluon 3 g_s^2) = -(BM 2004.14398 source ct -xi C_2(G)/4)
+  S0 common xi: dOmega^Z_L[u,u] = g**3*xi*sqrt(1 - s_W**2)/4 , dOmega^A_L[u,u] = g**3*s_W*xi/4 , dOmega^A_R = 0
+
+=== (2) conventional vs background-field on-shell vertex v = G - 1/2{sigma,T}, common xi ===
+  [ok]   S0: BF gauge, own blocks: -[G_reg^BF - 1/2{sigma_reg,T}] = E16 on-shell vertex, all a, L/R (E16 re-derived)
+  S0  W_L ud: v_conv = -(xi + 5)*(26*g**2*s_W**2 - 27*g**2 + 48*g_s**2*s_W**2 - 48*g_s**2)/(216*(s_W - 1)*(s_W + 1)) ;  v_E16 = (xi + 5)*(10*g**2*s_W**2 - 9*g**2 - 48*g_s**2*s_W**2 + 48*g_s**2)/(216*(s_W - 1)*(s_W + 1)) ;  v_conv - v_E16 = -g**2*(xi + 5)/6
+  S0  W_L nue: v_conv - v_E16 = -g**2*(xi + 5)/6
+  S0  W_R ud: v_conv - v_E16 = 0
+  [ok]   S0 W_L ud: v_conv = -(5+xi)/6 [3/4 g^2 + g'^2/36 + 4/3 g_s^2] = BM/KSW C_2(F) form
+  [ok]   S0: v_conv - v_E16 = -(5+xi)/6 g^2 = -(5+xi)/6 g^2 C_A/2 (the E16/KSW difference)
+  S0  Z_L: v_conv - v_E16 diag = [g**3*(s_W - 1)*sqrt(s_W + 1)*(xi + 5)/(12*sqrt(1 - s_W)), -g**3*(s_W - 1)*sqrt(s_W + 1)*(xi + 5)/(12*sqrt(1 - s_W)), g**3*(s_W - 1)*sqrt(s_W + 1)*(xi + 5)/(12*sqrt(1 - s_W)), -g**3*(s_W - 1)*sqrt(s_W + 1)*(xi + 5)/(12*sqrt(1 - s_W))]
+  S0  A_L: v_conv - v_E16 diag = [-g**3*s_W*(xi + 5)/12, g**3*s_W*(xi + 5)/12, -g**3*s_W*(xi + 5)/12, g**3*s_W*(xi + 5)/12]
+  [ok]   S1: BF gauge, own blocks: -[G_reg^BF - 1/2{sigma_reg,T}] = E16 on-shell vertex, all a, L/R (E16 re-derived)
+  S1  W_L ud: v_conv = -(26*g**2*s_W**2*xi + 130*g**2*s_W**2 - 27*g**2*xi - 135*g**2 + 576*g_s**2*s_W**2 - 576*g_s**2)/(216*(s_W - 1)*(s_W + 1)) ;  v_E16 = (10*g**2*s_W**2*xi + 50*g**2*s_W**2 - 9*g**2*xi - 45*g**2 - 576*g_s**2*s_W**2 + 576*g_s**2)/(216*(s_W - 1)*(s_W + 1)) ;  v_conv - v_E16 = -g**2*(xi + 5)/6
+  S1  W_L nue: v_conv - v_E16 = -g**2*(xi + 5)/6
+  S1  W_R ud: v_conv - v_E16 = 0
+  S1  Z_L: v_conv - v_E16 diag = [g**3*(s_W - 1)*sqrt(s_W + 1)*(xi + 5)/(12*sqrt(1 - s_W)), -g**3*(s_W - 1)*sqrt(s_W + 1)*(xi + 5)/(12*sqrt(1 - s_W)), g**3*(s_W - 1)*sqrt(s_W + 1)*(xi + 5)/(12*sqrt(1 - s_W)), -g**3*(s_W - 1)*sqrt(s_W + 1)*(xi + 5)/(12*sqrt(1 - s_W))]
+  S1  A_L: v_conv - v_E16 diag = [-g**3*s_W*(xi + 5)/12, g**3*s_W*(xi + 5)/12, -g**3*s_W*(xi + 5)/12, g**3*s_W*(xi + 5)/12]
+  [ok]   S2: BF gauge, own blocks: -[G_reg^BF - 1/2{sigma_reg,T}] = E16 on-shell vertex, all a, L/R (E16 re-derived)
+  S2  W_L ud: v_conv = -(8*g**2*s_W**4*xi - 56*g**2*s_W**4 + 18*g**2*s_W**2*xi + 186*g**2*s_W**2 - 27*g**2*xi - 135*g**2 + 576*g_s**2*s_W**2 - 576*g_s**2)/(216*(s_W - 1)*(s_W + 1)) ;  v_E16 = -(44*g**2*s_W**4*xi + 16*g**2*s_W**4 - 54*g**2*s_W**2*xi - 66*g**2*s_W**2 + 9*g**2*xi + 45*g**2 + 576*g_s**2*s_W**2 - 576*g_s**2)/(216*(s_W - 1)*(s_W + 1)) ;  v_conv - v_E16 = g**2*(s_W**2*xi + 2*s_W**2 - xi - 5)/6
+  S2  W_L nue: v_conv - v_E16 = g**2*(s_W**2*xi + 2*s_W**2 - xi - 5)/6
+  S2  W_R ud: v_conv - v_E16 = 0
+  S2  Z_L: v_conv - v_E16 diag = [g**3*(s_W - 1)*sqrt(s_W + 1)*(xi + 5)/(12*sqrt(1 - s_W)), -g**3*(s_W - 1)*sqrt(s_W + 1)*(xi + 5)/(12*sqrt(1 - s_W)), g**3*(s_W - 1)*sqrt(s_W + 1)*(xi + 5)/(12*sqrt(1 - s_W)), -g**3*(s_W - 1)*sqrt(s_W + 1)*(xi + 5)/(12*sqrt(1 - s_W))]
+  S2  A_L: v_conv - v_E16 diag = [-g**3*s_W*(xi + 5)/12, g**3*s_W*(xi + 5)/12, -g**3*s_W*(xi + 5)/12, g**3*s_W*(xi + 5)/12]
+  [ok]   S3: BF gauge, own blocks: -[G_reg^BF - 1/2{sigma_reg,T}] = E16 on-shell vertex, all a, L/R (E16 re-derived)
+  S3  W_L ud: v_conv = -(32*g**2*s_W**2 - 9*g**2*xi - 45*g**2 + 192*g_s**2*s_W**2 - 192*g_s**2)/(72*(s_W - 1)*(s_W + 1)) ;  v_E16 = (12*g**2*s_W**2*xi + 28*g**2*s_W**2 - 3*g**2*xi - 15*g**2 - 192*g_s**2*s_W**2 + 192*g_s**2)/(72*(s_W - 1)*(s_W + 1)) ;  v_conv - v_E16 = -g**2*(xi + 5)/6
+  S3  W_L nue: v_conv - v_E16 = -g**2*(xi + 5)/6
+  S3  W_R ud: v_conv - v_E16 = 0
+  S3  Z_L: v_conv - v_E16 diag = [g**3*(s_W - 1)*sqrt(s_W + 1)*(xi + 5)/(12*sqrt(1 - s_W)), -g**3*(s_W - 1)*sqrt(s_W + 1)*(xi + 5)/(12*sqrt(1 - s_W)), g**3*(s_W - 1)*sqrt(s_W + 1)*(xi + 5)/(12*sqrt(1 - s_W)), -g**3*(s_W - 1)*sqrt(s_W + 1)*(xi + 5)/(12*sqrt(1 - s_W))]
+  S3  A_L: v_conv - v_E16 diag = [-g**3*s_W*(xi + 5)/12, g**3*s_W*(xi + 5)/12, -g**3*s_W*(xi + 5)/12, g**3*s_W*(xi + 5)/12]
+
+=== (3) E19 residue recomputed: Delta = v_E16(xi_b) - v_conv(xi_b), W_L, separate xi ===
+  S0: quark g**2*(s_W**2*xi_A - s_W**2*xi_Z + xi_W + xi_Z + 10)/12 ; lepton g**2*(s_W**2*xi_A - s_W**2*xi_Z + xi_W + xi_Z + 10)/12 ; q - l = 0
+       right-handed ud entry: 0
+  [ok]   S0: universal g^2(10+xi_W+xi_Z+s^2(xi_A-xi_Z))/12 = E19
+  S1: quark g**2*(s_W**2*xi_A - s_W**2*xi_Z + xi_W + xi_Z + 10)/12 ; lepton g**2*(s_W**2*xi_A - s_W**2*xi_Z + xi_W + xi_Z + 10)/12 ; q - l = 0
+       right-handed ud entry: 0
+  [ok]   S1: universal g^2(10+xi_W+xi_Z+s^2(xi_A-xi_Z))/12 = E19
+  S2: quark -g**2*(8*s_W**2*xi_A - 5*s_W**2*xi_W + 3*s_W**2*xi_Z + 12*s_W**2 - 3*xi_W - 3*xi_Z - 30)/36 ; lepton -g**2*(4*s_W**2*xi_A - 3*s_W**2*xi_W + s_W**2*xi_Z + 4*s_W**2 - xi_W - xi_Z - 10)/12 ; q - l = g**2*s_W**2*(xi_A - xi_W)/9
+       right-handed ud entry: 0
+  [ok]   S2: q - l = e^2(xi_A - xi_W)/9 = E19
+       S2 common xi universal? -g**2*(s_W**2*xi + 2*s_W**2 - xi - 5)/6 | -g**2*(s_W**2*xi + 2*s_W**2 - xi - 5)/6
+  S3: quark -g**2*(8*s_W**2*xi_A - 8*s_W**2*xi_Z - 3*xi_W - 3*xi_Z - 30)/36 ; lepton -g**2*(4*s_W**2*xi_A - 4*s_W**2*xi_Z - xi_W - xi_Z - 10)/12 ; q - l = g**2*s_W**2*(xi_A - xi_Z)/9
+       right-handed ud entry: 0
+  [ok]   S3: q - l = e^2(xi_A - xi_Z)/9 = E19
+
+=== (4) worker unequal-xi statements ===
+  S0 sigma_tot = K_E16(xi_b) + sigma_reg on (nu,e): g**2*(4*s_W**2*xi_W + 2*s_W**2 - 4*xi_W - 2*xi_Z - 3)/(12*(s_W - 1)*(s_W + 1)) | g**2*(8*s_W**4*xi_A - 8*s_W**4*xi_Z - 8*s_W**2*xi_A + 4*s_W**2*xi_W + 8*s_W**2*xi_Z + 2*s_W**2 - 4*xi_W - 2*xi_Z - 3)/(12*(s_W - 1)*(s_W + 1))
+  [ok]   sigma_nu - sigma_e = -(2/3) e^2 (xi_A - xi_Z)
+  [ok]   omega_tot = 1/2[T,sigma_tot] satisfies the cocycle condition (it is [T, h], h = -sigma_tot/2): automatic
+
+FAILS: 0

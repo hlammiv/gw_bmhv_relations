@@ -1,0 +1,100 @@
+colour reps used: [(3, 'F', 3, np.float64(1.3333)), (3, 'S2', 6, np.float64(3.3333)), (3, 'A2', 3, np.float64(1.3333)), (3, 'S3', 10, np.float64(6.0)), (4, 'F', 4, np.float64(1.875)), (4, 'S2', 10, np.float64(4.5))]
+group T
+form done T
+T123               alpha=['1', '0'] beta=['0', '0'] f(SU3F)=['0', '1/4'] vx=vx(p1,-p2,-Q)*vx(-p1,p2,Q) pow=[1, 2]
+T132               alpha=['1', '0'] beta=['0', '0'] f(SU3F)=['0', '-1/4'] vx=vx(p1,-p2,-Q)*vx(-p1,p2,Q) pow=[2, 1]
+group KIN
+form done KIN
+KIN1K23            alpha=['1', '0'] beta=['0', '0'] f(SU3F)=['0', '1/4'] vx=vx(p1,-p2,-Q)*vx(-p1,p2,Q) pow=[2, 2]
+KIN12K3            alpha=['1', '0'] beta=['0', '0'] f(SU3F)=['0', '1/4'] vx=vx(p1,-p2,-Q)*vx(-p1,p2,Q) pow=[1, 3]
+KIN123K            alpha=['1', '0'] beta=['0', '0'] f(SU3F)=['0', '1/4'] vx=vx(p1,-p2,-Q)*vx(-p1,p2,Q) pow=[1, 3]
+KIN1K32            alpha=['1', '0'] beta=['0', '0'] f(SU3F)=['0', '-1/4'] vx=vx(p1,-p2,-Q)*vx(-p1,p2,Q) pow=[3, 1]
+KIN13K2            alpha=['1', '0'] beta=['0', '0'] f(SU3F)=['0', '-1/4'] vx=vx(p1,-p2,-Q)*vx(-p1,p2,Q) pow=[3, 1]
+KIN132K            alpha=['1', '0'] beta=['0', '0'] f(SU3F)=['0', '-1/4'] vx=vx(p1,-p2,-Q)*vx(-p1,p2,Q) pow=[2, 2]
+group C1
+form done C1
+C1_AB123           alpha=['1', '0'] beta=['0', '0'] f(SU3F)=['0', '1/3'] vx=vx(p1,-p4,-p5)*vx(-p1,p2,p5)*vx(-p2,p3,-Q)*vx(-p3,p4,Q) pow=[1, 1, 1, 2, 1]
+C1_AB132           alpha=['1', '0'] beta=['0', '0'] f(SU3F)=['0', '-1/3'] vx=vx(p1,-p4,-p5)*vx(-p1,p2,p5)*vx(-p2,p3,-Q)*vx(-p3,p4,Q) pow=[1, 1, 2, 1, 1]
+C1_AB213           alpha=['1', '0'] beta=['0', '0'] f(SU3F)=['0', '-1/3'] vx=vx(p1,-p4,-p5)*vx(-p1,p2,p5)*vx(-p2,p3,Q)*vx(-p3,p4,-Q) pow=[1, 1, 1, 2, 1]
+C1_AB231           alpha=['1', '0'] beta=['0', '0'] f(SU3F)=['0', '1/3'] vx=vx(p1,-p4,-p5)*vx(-p1,p2,p5)*vx(-p2,p3,Q)*vx(-p3,p4,-Q) pow=[1, 1, 2, 1, 1]
+C1_AB312           alpha=['1', '0'] beta=['0', '0'] f(SU3F)=['0', '1/3'] vx=vx(p1,-p4,-p5)*vx(-p1,p2,p5)*vx(-p2,p3,-Q)*vx(-p3,p4,Q) pow=[1, 2, 1, 1, 1]
+C1_AB321           alpha=['1', '0'] beta=['0', '0'] f(SU3F)=['0', '-1/3'] vx=vx(p1,-p4,-p5)*vx(-p1,p2,p5)*vx(-p2,p3,Q)*vx(-p3,p4,-Q) pow=[1, 2, 1, 1, 1]
+C1_A1B23           alpha=['1', '0'] beta=['-1/2', '0'] f(SU3F)=['0', '-1/24'] vx=vx(p1,-p4,-p5)*vx(-p1,p2,-Q)*vx(-p2,p3,p5)*vx(-p3,p4,Q) pow=[1, 1, 1, 2, 1]
+C1_A1B32           alpha=['1', '0'] beta=['-1/2', '0'] f(SU3F)=['0', '1/24'] vx=vx(p1,-p4,-p5)*vx(-p1,p2,-Q)*vx(-p2,p3,p5)*vx(-p3,p4,Q) pow=[1, 1, 2, 1, 1]
+C1_A12B3           alpha=['1', '0'] beta=['-1/2', '0'] f(SU3F)=['0', '-1/24'] vx=vx(p1,-p4,-p5)*vx(-p1,p2,-Q)*vx(-p2,p3,Q)*vx(-p3,p4,p5) pow=[1, 1, 1, 2, 1]
+C1_A123B           alpha=['1', '0'] beta=['0', '0'] f(SU3F)=['0', '1/3'] vx=vx(p1,-p4,-p5)*vx(-p1,p2,-Q)*vx(-p2,p3,Q)*vx(-p3,p4,p5) pow=[1, 1, 2, 1, 1]
+C1_A13B2           alpha=['1', '0'] beta=['-1/2', '0'] f(SU3F)=['0', '1/24'] vx=vx(p1,-p4,-p5)*vx(-p1,p2,-Q)*vx(-p2,p3,p5)*vx(-p3,p4,Q) pow=[1, 2, 1, 1, 1]
+C1_A132B           alpha=['1', '0'] beta=['0', '0'] f(SU3F)=['0', '-1/3'] vx=vx(p1,-p4,-p5)*vx(-p1,p2,-Q)*vx(-p2,p3,Q)*vx(-p3,p4,p5) pow=[1, 2, 1, 1, 1]
+C1_A2B13           alpha=['1', '0'] beta=['-1/2', '0'] f(SU3F)=['0', '1/24'] vx=vx(p1,-p4,-p5)*vx(-p1,p2,Q)*vx(-p2,p3,p5)*vx(-p3,p4,-Q) pow=[1, 1, 1, 2, 1]
+C1_A2B31           alpha=['1', '0'] beta=['-1/2', '0'] f(SU3F)=['0', '-1/24'] vx=vx(p1,-p4,-p5)*vx(-p1,p2,Q)*vx(-p2,p3,p5)*vx(-p3,p4,-Q) pow=[1, 1, 2, 1, 1]
+C1_A21B3           alpha=['1', '0'] beta=['-1/2', '0'] f(SU3F)=['0', '1/24'] vx=vx(p1,-p4,-p5)*vx(-p1,p2,Q)*vx(-p2,p3,-Q)*vx(-p3,p4,p5) pow=[1, 1, 1, 2, 1]
+C1_A213B           alpha=['1', '0'] beta=['0', '0'] f(SU3F)=['0', '-1/3'] vx=vx(p1,-p4,-p5)*vx(-p1,p2,Q)*vx(-p2,p3,-Q)*vx(-p3,p4,p5) pow=[1, 1, 2, 1, 1]
+C1_A23B1           alpha=['1', '0'] beta=['-1/2', '0'] f(SU3F)=['0', '-1/24'] vx=vx(p1,-p4,-p5)*vx(-p1,p2,Q)*vx(-p2,p3,p5)*vx(-p3,p4,-Q) pow=[1, 2, 1, 1, 1]
+C1_A231B           alpha=['1', '0'] beta=['0', '0'] f(SU3F)=['0', '1/3'] vx=vx(p1,-p4,-p5)*vx(-p1,p2,Q)*vx(-p2,p3,-Q)*vx(-p3,p4,p5) pow=[1, 2, 1, 1, 1]
+C1_A3B12           alpha=['1', '0'] beta=['-1/2', '0'] f(SU3F)=['0', '-1/24'] vx=vx(p1,-p4,-p5)*vx(-p1,p2,p5)*vx(-p2,p3,-Q)*vx(-p3,p4,Q) pow=[2, 1, 1, 1, 1]
+C1_A3B21           alpha=['1', '0'] beta=['-1/2', '0'] f(SU3F)=['0', '1/24'] vx=vx(p1,-p4,-p5)*vx(-p1,p2,p5)*vx(-p2,p3,Q)*vx(-p3,p4,-Q) pow=[2, 1, 1, 1, 1]
+C1_A31B2           alpha=['1', '0'] beta=['-1/2', '0'] f(SU3F)=['0', '-1/24'] vx=vx(p1,-p4,-p5)*vx(-p1,p2,-Q)*vx(-p2,p3,p5)*vx(-p3,p4,Q) pow=[2, 1, 1, 1, 1]
+C1_A312B           alpha=['1', '0'] beta=['0', '0'] f(SU3F)=['0', '1/3'] vx=vx(p1,-p4,-p5)*vx(-p1,p2,-Q)*vx(-p2,p3,Q)*vx(-p3,p4,p5) pow=[2, 1, 1, 1, 1]
+C1_A32B1           alpha=['1', '0'] beta=['-1/2', '0'] f(SU3F)=['0', '1/24'] vx=vx(p1,-p4,-p5)*vx(-p1,p2,Q)*vx(-p2,p3,p5)*vx(-p3,p4,-Q) pow=[2, 1, 1, 1, 1]
+C1_A321B           alpha=['1', '0'] beta=['0', '0'] f(SU3F)=['0', '-1/3'] vx=vx(p1,-p4,-p5)*vx(-p1,p2,Q)*vx(-p2,p3,-Q)*vx(-p3,p4,p5) pow=[2, 1, 1, 1, 1]
+group C2
+form done C2
+C2_k1_DE23         alpha=['0', '0'] beta=['0', '1/2'] f(SU3F)=['-3/8', '0'] vx=vx(p4,p5,-Q)*vx(p1,-p3,-p4)*vx(-p1,p2,-p5)*vx(-p2,p3,Q) pow=[1, 1, 2, 1, 1]
+C2_k1_DE32         alpha=['0', '0'] beta=['0', '1/2'] f(SU3F)=['3/8', '0'] vx=vx(p4,p5,-Q)*vx(p1,-p3,-p4)*vx(-p1,p2,-p5)*vx(-p2,p3,Q) pow=[1, 2, 1, 1, 1]
+C2_k1_D2E3         alpha=['0', '0'] beta=['0', '0'] f(SU3F)=['0', '0'] vx=vx(p4,p5,-Q)*vx(p1,-p3,-p4)*vx(-p1,p2,Q)*vx(-p2,p3,-p5) pow=[1, 1, 2, 1, 1]
+C2_k1_D23E         alpha=['0', '0'] beta=['0', '-1/2'] f(SU3F)=['3/8', '0'] vx=vx(p4,p5,-Q)*vx(p1,-p3,-p4)*vx(-p1,p2,Q)*vx(-p2,p3,-p5) pow=[1, 2, 1, 1, 1]
+C2_k1_D3E2         alpha=['0', '0'] beta=['0', '0'] f(SU3F)=['0', '0'] vx=vx(p4,p5,-Q)*vx(p1,-p3,-p4)*vx(-p1,p2,-p5)*vx(-p2,p3,Q) pow=[2, 1, 1, 1, 1]
+C2_k1_D32E         alpha=['0', '0'] beta=['0', '-1/2'] f(SU3F)=['-3/8', '0'] vx=vx(p4,p5,-Q)*vx(p1,-p3,-p4)*vx(-p1,p2,Q)*vx(-p2,p3,-p5) pow=[2, 1, 1, 1, 1]
+C2_k2_DE13         alpha=['0', '0'] beta=['0', '1/2'] f(SU3F)=['3/8', '0'] vx=vx(p4,p5,Q)*vx(p1,-p3,-p4)*vx(-p1,p2,-p5)*vx(-p2,p3,-Q) pow=[1, 1, 2, 1, 1]
+C2_k2_DE31         alpha=['0', '0'] beta=['0', '1/2'] f(SU3F)=['-3/8', '0'] vx=vx(p4,p5,Q)*vx(p1,-p3,-p4)*vx(-p1,p2,-p5)*vx(-p2,p3,-Q) pow=[1, 2, 1, 1, 1]
+C2_k2_D1E3         alpha=['0', '0'] beta=['0', '0'] f(SU3F)=['0', '0'] vx=vx(p4,p5,Q)*vx(p1,-p3,-p4)*vx(-p1,p2,-Q)*vx(-p2,p3,-p5) pow=[1, 1, 2, 1, 1]
+C2_k2_D13E         alpha=['0', '0'] beta=['0', '-1/2'] f(SU3F)=['-3/8', '0'] vx=vx(p4,p5,Q)*vx(p1,-p3,-p4)*vx(-p1,p2,-Q)*vx(-p2,p3,-p5) pow=[1, 2, 1, 1, 1]
+C2_k2_D3E1         alpha=['0', '0'] beta=['0', '0'] f(SU3F)=['0', '0'] vx=vx(p4,p5,Q)*vx(p1,-p3,-p4)*vx(-p1,p2,-p5)*vx(-p2,p3,-Q) pow=[2, 1, 1, 1, 1]
+C2_k2_D31E         alpha=['0', '0'] beta=['0', '-1/2'] f(SU3F)=['3/8', '0'] vx=vx(p4,p5,Q)*vx(p1,-p3,-p4)*vx(-p1,p2,-Q)*vx(-p2,p3,-p5) pow=[2, 1, 1, 1, 1]
+C2_k3_DE12         alpha=['0', '0'] beta=['0', '1/2'] f(SU3F)=['-3/8', '0'] vx=vx(p1,-p4,-p5)*vx(-p1,p2,p5)*vx(-p2,p3,-Q)*vx(-p3,p4,Q) pow=[1, 1, 1, 1, 2]
+C2_k3_DE21         alpha=['0', '0'] beta=['0', '1/2'] f(SU3F)=['3/8', '0'] vx=vx(p1,-p4,-p5)*vx(-p1,p2,p5)*vx(-p2,p3,Q)*vx(-p3,p4,-Q) pow=[1, 1, 1, 1, 2]
+C2_k3_D1E2         alpha=['0', '0'] beta=['0', '0'] f(SU3F)=['0', '0'] vx=vx(p1,-p4,-p5)*vx(-p1,p2,-Q)*vx(-p2,p3,p5)*vx(-p3,p4,Q) pow=[1, 1, 1, 1, 2]
+C2_k3_D12E         alpha=['0', '0'] beta=['0', '-1/2'] f(SU3F)=['3/8', '0'] vx=vx(p1,-p4,-p5)*vx(-p1,p2,-Q)*vx(-p2,p3,Q)*vx(-p3,p4,p5) pow=[1, 1, 1, 1, 2]
+C2_k3_D2E1         alpha=['0', '0'] beta=['0', '0'] f(SU3F)=['0', '0'] vx=vx(p1,-p4,-p5)*vx(-p1,p2,Q)*vx(-p2,p3,p5)*vx(-p3,p4,-Q) pow=[1, 1, 1, 1, 2]
+C2_k3_D21E         alpha=['0', '0'] beta=['0', '-1/2'] f(SU3F)=['-3/8', '0'] vx=vx(p1,-p4,-p5)*vx(-p1,p2,Q)*vx(-p2,p3,-Q)*vx(-p3,p4,p5) pow=[1, 1, 1, 1, 2]
+scaleless: C3_i3_s0_w0
+scaleless: C3_i3_s0_w1
+scaleless: C3_i3_s0_w2
+scaleless: C3_i3_s1_w0
+scaleless: C3_i3_s1_w1
+scaleless: C3_i3_s1_w2
+group C3
+form done C3
+C3_i1_s0_w0        alpha=['0', '0'] beta=['0', '0'] f(SU3F)=['0', '3/4'] vx=vx(p4,p5,Q)*vx(p1,-p3,-Q)*vx(-p1,p2,-p4)*vx(-p2,p3,-p5) pow=[1, 1, 1, 1, 1]
+C3_i1_s0_w1        alpha=['0', '0'] beta=['1/2', '0'] f(SU3F)=['0', '3/8'] vx=vx(p4,p5,Q)*vx(p1,-p3,-Q)*vx(-p1,p2,-p4)*vx(-p2,p3,-p5) pow=[1, 1, 1, 1, 1]
+C3_i1_s0_w2        alpha=['0', '0'] beta=['1/2', '0'] f(SU3F)=['0', '-3/8'] vx=vx(p4,p5,Q)*vx(p1,-p3,-Q)*vx(-p1,p2,-p4)*vx(-p2,p3,-p5) pow=[1, 1, 1, 1, 1]
+C3_i1_s1_w0        alpha=['0', '0'] beta=['0', '0'] f(SU3F)=['0', '-3/4'] vx=vx(p4,p5,Q)*vx(p1,-p3,-Q)*vx(-p1,p2,-p5)*vx(-p2,p3,-p4) pow=[1, 1, 1, 1, 1]
+C3_i1_s1_w1        alpha=['0', '0'] beta=['1/2', '0'] f(SU3F)=['0', '-3/8'] vx=vx(p4,p5,Q)*vx(p1,-p3,-Q)*vx(-p1,p2,-p5)*vx(-p2,p3,-p4) pow=[1, 1, 1, 1, 1]
+C3_i1_s1_w2        alpha=['0', '0'] beta=['1/2', '0'] f(SU3F)=['0', '3/8'] vx=vx(p4,p5,Q)*vx(p1,-p3,-Q)*vx(-p1,p2,-p5)*vx(-p2,p3,-p4) pow=[1, 1, 1, 1, 1]
+C3_i2_s0_w0        alpha=['0', '0'] beta=['0', '0'] f(SU3F)=['0', '-3/4'] vx=vx(p4,p5,-Q)*vx(p1,-p3,Q)*vx(-p1,p2,-p4)*vx(-p2,p3,-p5) pow=[1, 1, 1, 1, 1]
+C3_i2_s0_w1        alpha=['0', '0'] beta=['1/2', '0'] f(SU3F)=['0', '-3/8'] vx=vx(p4,p5,-Q)*vx(p1,-p3,Q)*vx(-p1,p2,-p4)*vx(-p2,p3,-p5) pow=[1, 1, 1, 1, 1]
+C3_i2_s0_w2        alpha=['0', '0'] beta=['1/2', '0'] f(SU3F)=['0', '3/8'] vx=vx(p4,p5,-Q)*vx(p1,-p3,Q)*vx(-p1,p2,-p4)*vx(-p2,p3,-p5) pow=[1, 1, 1, 1, 1]
+C3_i2_s1_w0        alpha=['0', '0'] beta=['0', '0'] f(SU3F)=['0', '3/4'] vx=vx(p4,p5,-Q)*vx(p1,-p3,Q)*vx(-p1,p2,-p5)*vx(-p2,p3,-p4) pow=[1, 1, 1, 1, 1]
+C3_i2_s1_w1        alpha=['0', '0'] beta=['1/2', '0'] f(SU3F)=['0', '3/8'] vx=vx(p4,p5,-Q)*vx(p1,-p3,Q)*vx(-p1,p2,-p5)*vx(-p2,p3,-p4) pow=[1, 1, 1, 1, 1]
+C3_i2_s1_w2        alpha=['0', '0'] beta=['1/2', '0'] f(SU3F)=['0', '-3/8'] vx=vx(p4,p5,-Q)*vx(p1,-p3,Q)*vx(-p1,p2,-p5)*vx(-p2,p3,-p4) pow=[1, 1, 1, 1, 1]
+C3_i3_s0_w0        alpha=['0', '0'] beta=['0', '0'] f(SU3F)=['0', '3/4'] vx=None pow=[]
+C3_i3_s0_w1        alpha=['0', '0'] beta=['1/2', '0'] f(SU3F)=['0', '3/8'] vx=None pow=[]
+C3_i3_s0_w2        alpha=['0', '0'] beta=['1/2', '0'] f(SU3F)=['0', '-3/8'] vx=None pow=[]
+C3_i3_s1_w0        alpha=['0', '0'] beta=['0', '0'] f(SU3F)=['0', '-3/4'] vx=None pow=[]
+C3_i3_s1_w1        alpha=['0', '0'] beta=['1/2', '0'] f(SU3F)=['0', '-3/8'] vx=None pow=[]
+C3_i3_s1_w2        alpha=['0', '0'] beta=['1/2', '0'] f(SU3F)=['0', '3/8'] vx=None pow=[]
+group C4
+form done C4
+C4_i1_j2_s0        alpha=['0', '0'] beta=['-1/2', '0'] f(SU3F)=['0', '-3/8'] vx=vx(p4,-p5,Q)*vx(p1,-p3,-Q)*vx(-p1,p2,-p4)*vx(-p2,p3,p5) pow=[1, 1, 1, 1, 2]
+C4_i1_j2_s1        alpha=['0', '0'] beta=['-1/2', '0'] f(SU3F)=['0', '3/8'] vx=vx(p4,-p5,Q)*vx(p1,-p3,-Q)*vx(-p1,p2,p5)*vx(-p2,p3,-p4) pow=[1, 1, 1, 1, 2]
+C4_i1_j3_s0        alpha=['0', '0'] beta=['-1/2', '0'] f(SU3F)=['0', '3/8'] vx=vx(p4,p5,Q)*vx(p1,-p3,-Q)*vx(-p1,p2,-p4)*vx(-p2,p3,-p5) pow=[1, 1, 1, 2, 1]
+C4_i1_j3_s1        alpha=['0', '0'] beta=['-1/2', '0'] f(SU3F)=['0', '-3/8'] vx=vx(p4,p5,Q)*vx(p1,-p3,-Q)*vx(-p1,p2,-p5)*vx(-p2,p3,-p4) pow=[1, 1, 1, 2, 1]
+C4_i2_j1_s0        alpha=['0', '0'] beta=['-1/2', '0'] f(SU3F)=['0', '3/8'] vx=vx(p4,-p5,-Q)*vx(p1,-p3,Q)*vx(-p1,p2,-p4)*vx(-p2,p3,p5) pow=[1, 1, 1, 1, 2]
+C4_i2_j1_s1        alpha=['0', '0'] beta=['-1/2', '0'] f(SU3F)=['0', '-3/8'] vx=vx(p4,-p5,-Q)*vx(p1,-p3,Q)*vx(-p1,p2,p5)*vx(-p2,p3,-p4) pow=[1, 1, 1, 1, 2]
+C4_i2_j3_s0        alpha=['0', '0'] beta=['-1/2', '0'] f(SU3F)=['0', '-3/8'] vx=vx(p4,p5,-Q)*vx(p1,-p3,Q)*vx(-p1,p2,-p4)*vx(-p2,p3,-p5) pow=[1, 1, 1, 2, 1]
+C4_i2_j3_s1        alpha=['0', '0'] beta=['-1/2', '0'] f(SU3F)=['0', '3/8'] vx=vx(p4,p5,-Q)*vx(p1,-p3,Q)*vx(-p1,p2,-p5)*vx(-p2,p3,-p4) pow=[1, 1, 1, 2, 1]
+C4_i3_j1_s0        alpha=['0', '0'] beta=['-1/2', '0'] f(SU3F)=['0', '-3/8'] vx=vx(p3,-p4,-Q)*vx(p4,-p5,Q)*vx(-p1,p2,-p3)*vx(p1,-p2,p5) pow=[2, 1, 1, 1, 1]
+C4_i3_j1_s1        alpha=['0', '0'] beta=['-1/2', '0'] f(SU3F)=['0', '3/8'] vx=vx(p3,-p4,-Q)*vx(p4,-p5,Q)*vx(-p1,p2,p5)*vx(p1,-p2,-p3) pow=[2, 1, 1, 1, 1]
+C4_i3_j2_s0        alpha=['0', '0'] beta=['-1/2', '0'] f(SU3F)=['0', '3/8'] vx=vx(p3,-p4,Q)*vx(p4,-p5,-Q)*vx(-p1,p2,-p3)*vx(p1,-p2,p5) pow=[2, 1, 1, 1, 1]
+C4_i3_j2_s1        alpha=['0', '0'] beta=['-1/2', '0'] f(SU3F)=['0', '-3/8'] vx=vx(p3,-p4,Q)*vx(p4,-p5,-Q)*vx(-p1,p2,p5)*vx(p1,-p2,-p3) pow=[2, 1, 1, 1, 1]
+diagrams: 80

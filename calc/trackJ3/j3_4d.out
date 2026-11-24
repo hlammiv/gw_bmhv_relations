@@ -1,0 +1,33 @@
+== two-point: j*_mu = K_{mu nu}(p) A_nu(p)
+   fit: [{a: yL**2/3 - 2*yL*yR/3 + yR**2/3, b: 0}]
+   non-transverse part (a+b) p^2 delta: (yL - yR)**2/3   transverse part -b (p^2 delta - p p), -b = 0
+[PASS] 2-pt: non-transverse part of j* = +(1/3)(yR-yL)^2 p^2 A_mu  <=>  j*_even = -delta C_E/delta A, C_E = (1/16pi^2)(1/6)(yR-yL)^2 int A d^2 A
+[PASS] 2-pt: no parity-odd part
+   (2s)
+== three-point: j*_mu = (1/2) K_{mu nu rho}(p,q) A_nu(p) A_rho(q)
+   (81s)
+   j* (mode formula): eps_(mu nu rho s) (A p + B q)_s with A = 4*(yL - yR)*(yL**2 + yL*yR + yR**2)/3, B = -4*(yL - yR)*(yL**2 + yL*yR + yR**2)/3
+   j*_odd (Bardeen-Zumino, slot formula): eps_(mu nu rho s) (A p + B q)_s with A = 4*(yL - yR)*(yL**2 + yL*yR + yR**2)/3, B = -4*(yL - yR)*(yL**2 + yL*yR + yR**2)/3
+   curvature kernel C of j_F: eps_(mu nu rho s) (A p + B q)_s with A = 0, B = 4*(yL - yR)*(yL**2 + yL*yR + yR**2)
+[PASS] 3-pt: j* is purely parity odd, of the form a eps(p - q) (Bose symmetric), no parity-even cubic term
+[PASS] 3-pt: j* proportional to yR^3 - yL^3 (no yR^2 yL, yR yL^2 terms)
+[PASS] 3-pt: j*(mode formula, BMHV chiral heavy mode) == j_cons - j_cov (Bardeen-Zumino, vector-PV slots only)
+[PASS] curvature kernel depends only on the momentum q of A (gauge invariant: ~ eps eta zeta F)
+[PASS] curl(j*) = -curvature(j_F):  c2 = 3a
+   a = 4*(yL - yR)*(yL**2 + yL*yR + yR**2)/3   (expect |a| = 4/3 (yR^3-yL^3): P_BZ = (1/24 pi^2) eps A F per unit charge)
+[PASS] |a| = (4/3)(yR^3 - yL^3)
+   (81s)
+== four-point: j*_mu = (1/6) K_{mu nu rho sig} A A A, constant fields
+   K4 (0, 0, 0, 0) = 2*(yL - yR)**4
+   K4 (0, 0, 1, 1) = 2*(yL - yR)**4/3
+   K4 (0, 1, 0, 1) = 2*(yL - yR)**4/3
+   K4 (0, 1, 1, 0) = 2*(yL - yR)**4/3
+   K4 (0, 1, 2, 3) = 0
+   K4 (0, 0, 0, 1) = 0
+   K4 (1, 2, 1, 2) = 2*(yL - yR)**4/3
+   K4 (3, 3, 2, 2) = 2*(yL - yR)**4/3
+[PASS] 4-pt isotropic and fully symmetric: c1 = c2 = c3, c1+c2+c3 = K(0000), eps part = 0, K(0001) = 0
+   c1 = 2*(yL - yR)**4/3   (expect (2/3)(yR-yL)^4 from C_E = -(1/16pi^2)(1/12)(yR-yL)^4 int (A^2)^2)
+[PASS] 4-pt: j*_even = -delta C_E/delta A with the (yR-yL)^4/12 coefficient
+   (82s)
+ALL PASS

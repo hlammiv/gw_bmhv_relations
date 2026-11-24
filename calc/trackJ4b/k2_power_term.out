@@ -1,0 +1,4 @@
+p^2 mu^2  c_s part delta-pole residue = 2*xi/eps ; finite = -2*xi/eps
+p^2 mu^2  c_f part delta-pole residue = -xi - 5 ; finite = (xi + 5)/3
+p^4       c_s part delta-pole residue = 0 ; finite = 0
+p^4       c_f part delta-pole residue = 0 ; finite = -(xi + 5)/9

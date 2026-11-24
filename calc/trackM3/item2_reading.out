@@ -1,0 +1,13 @@
+outer kernel I_0(1): x = -65*e/16 + pi**2*e/16 - 7/8 - 3/(4*e) ;  y = -5*e/2 - 1
+outer kernel I_0(2): x = -5*e + pi**2*e/24 - 1/2 - 1/(2*e) ;  y = -3*e - 1
+
+prescription (slot of gamma5 in the closed loop; zero-momentum leg = external photon)
+external vertex (symmetric), no Larin factor               x = -8/e + (24) L + [-58 + 24*zeta(3)],  y = -16
+external vertex + Larin factor 1-4aY^2 at the reading vertex x = 4/e + (0) L + [-20 + 24*zeta(3)],  y = 0
+Bose average, vertex slot                                  x = -8/3/e + (8) L + [-58/3 + 8*zeta(3)],  y = -16/3
+Bose average, vertex slot + Larin factor at each reading leg x = 4/3/e + (0) L + [-20/3 + 8*zeta(3)],  y = 0
+'outside', reading leg = external photon (with gauge part) x = -2/e + (6) L + [2*xi - 25 + 24*zeta(3)],  y = -4
+'outside', Bose average (with gauge part)                  x = 0/e + (0) L + [-34/9 + 16*zeta(3)/3],  y = 0
+internal photon vertex (blob identically 0)                x = 0/e + (0) L + [0],  y = 0
+gauge parts included: vertex slot 0 through O(e); 'outside' leg 3: (1-xi)*4e (enters x_const through the pole of I_0(2)), legs 1,2: (1-xi)*(-2e); Bose average of 'outside': 0.
+Larin rows: constants hold for the open-line rule (hat part dropped, 4D identity, g5^4D P_R = P_R); an O(e) change c*e of the rule shifts them by 4c (4c/3); poles, L, y are rule-independent.

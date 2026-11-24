@@ -1,0 +1,2 @@
+-3*T11/(2*ep - 3) -3*T12/(2*ep - 3) 15*T11**2/((2*ep - 5)*(2*ep - 3)) 3*(T11*T22*ep + 4*T12**2*ep - 5*T12**2)/((ep - 1)*(2*ep - 5)*(2*ep - 3))
+compared 35 two-vector entries through degree 4; mismatches: 0

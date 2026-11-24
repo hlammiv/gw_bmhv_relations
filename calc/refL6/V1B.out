@@ -1,0 +1,13 @@
+V1B_one: 2 graphs, 2 nonzero-candidates
+  chunk 0 (1s)
+V1B_l2: 28 graphs, 26 nonzero-candidates
+  chunk 0 (13s)
+  chunk 10 (21s)
+  chunk 20 (11s)
+V1B_ct: 12 graphs, 12 nonzero-candidates
+  chunk 0 (3s)
+  chunk 10 (1s)
+TOTAL V1B one A = C2*(L**2*ep*xi/2 - 11*L*ep*xi/6 - 7*L*ep/6 - L*xi - ep*xi*z2/2 + 35*ep*xi/9 + 19*ep/9 + 11*xi/6 + 7/6 + xi/ep) + CA*(L**2*ep*xi/8 + 3*L**2*ep/8 - L*ep*xi/4 - 3*L*ep/4 - L*xi/4 - 3*L/4 - ep*xi*z2/8 + 3*ep*xi/8 - 3*ep*z2/8 + 13*ep/8 + xi/4 + 3/4 + xi/(4*ep) + 3/(4*ep))
+TOTAL V1B one B = C2*(2*L*ep*xi - 4*ep*xi - 2*xi) + CA*(-L*ep*xi/2 + L*ep/2 + 7*ep*xi/6 - 7*ep/6 + xi/2 - 1/2)
+TOTAL V1B two A = C2**2*(L**2*xi**2/2 - 11*L*xi**2/6 - 7*L*xi/6 + 3*L/2 + 1091*xi**2/960 + 2767*xi/1440 - 1623/320 + xi**2/(12*ep) - 3*xi/(4*ep) - 3/(4*ep) - xi**2/(2*ep**2)) + C2*(CA*L**2*xi**2/2 + 3*CA*L**2*xi/2 - 35*CA*L*xi**2/24 - 71*CA*L*xi/12 - 57*CA*L/8 + 761*CA*xi**2/576 - 3*CA*xi*z3 + 3737*CA*xi/384 + CA*z3 + 60457*CA/3456 - 5*CA*xi**2/(96*ep) + 47*CA*xi/(96*ep) + 97*CA/(144*ep) - CA*xi**2/(2*ep**2) - 3*CA*xi/(2*ep**2)) + CA**2*(3*L**2*xi**2/32 + 3*L**2*xi/8 + 53*L**2/32 - 5*L*xi**2/16 - 23*L*xi/16 - 127*L/24 + 2807*xi**2/7680 - xi*z3/2 + 5723*xi/3840 - 11*z3/2 + 209321/23040 + xi**2/(16*ep) + 11*xi/(32*ep) + 95/(96*ep) - 3*xi**2/(32*ep**2) - 3*xi/(8*ep**2) - 53/(32*ep**2))
+TOTAL V1B two B = C2**2*(2*L*xi**2 - 11*xi**2/3 - 7*xi/3 + 3) + C2*(CA*L*xi**2 + 5*CA*L*xi - 13*CA*xi**2/12 - 53*CA*xi/6 - 4*CA*z3 - 31*CA/4) + CA**2*(-3*L*xi**2/8 - L*xi + 53*L/24 + 5*xi**2/8 + xi*z3/2 + 29*xi/24 + 5*z3/2 - 167/36)

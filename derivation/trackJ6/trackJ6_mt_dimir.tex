@@ -1,0 +1,143 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,slashed,geometry,hyperref,booktabs}
+\geometry{margin=1in}
+\newcommand{\gb}{\bar\gamma}
+\newcommand{\gh}{\hat\gamma}
+\newcommand{\script}[1]{\texttt{calc/trackJ6e/#1}}
+\title{Track J6e: the $m_t^2$ $W$-mass shift against KSW's Higgs-sector counterterms; the $W\gamma$ box at general $(\tau,a)$; the $\beta/\mu$ ratio with dimensional IR regularization}
+\date{\today}
+\sloppy
+\begin{document}
+\maketitle
+
+Claim tags: [P] proved, [S] computed, [C] conjectured or argued. Units $1/16\pi^2$ (Sec.~\ref{sec:a}) or $\alpha/4\pi$ (Secs.~\ref{sec:b}, \ref{sec:c}), BMHV minus NDR throughout.
+
+\section{Questions and answers}
+J6d (\texttt{trackJ6\_boxes.tex}) left three items open.
+\begin{enumerate}
+\item[(a)] \emph{Does KSW's Higgs-sector restoring counterterm remove the $t$--$b$ shift $\Delta\Pi_{WW}(0)=N_cg^2m_t^2/32\pi^2$?} [S] It removes everything that is not symmetric. With KSW's counterterm, loop plus counterterm equals $\delta Z_\phi(D_\mu\phi)^\dagger(D^\mu\phi)$ with $\delta Z_\phi=N_cy_t^2/3$. In $\Pi_{WW}(0)$ this leaves $\delta Z_\phi M_W^2=N_cg^2m_t^2/(6\cdot16\pi^2)$. KSW's $\phi^\dagger\phi VV$ and $\phi\phi VV$ counterterms contribute $-\frac23$ of the loop's $\Pi_{WW}(0)$. That fraction is not a property of the loop: it depends on the symmetric part of the chosen counterterm, which is a scheme choice. In the broken phase with the top Yukawa only this is now two codes (referee, \texttt{calc/refJ6e/a\_compare.out}: all 64 two-point entries). More generally, for one generation with real $y_u,y_d,y_l$, the fermion-loop BMHV$-$NDR of the scalar two-point function ($O(p^2)$), of $\phi^\dagger\phi VV$ and $\phi\phi VV$ (zero momentum) and of $\phi^\dagger\overleftrightarrow{\partial}\phi V$, plus the KSW counterterms $\delta F_\phi$, $\delta F_{\phi\phi}$, $\delta F_{\phi^\dagger\phi BB,BW,WW}$, $\delta F_{\phi\phi BB,BW,WW}$, $\delta F_{B,-}$, $\delta F_{W,-}$, equals $\delta Z_\phi(D_\mu\phi)^\dagger(D^\mu\phi)$ with one common
+\begin{equation}
+\delta Z_\phi=\tfrac13\big[N_c(y_u^2+y_uy_d+y_d^2)+y_l^2\big]\qquad(\text{units }1/16\pi^2).
+\label{eq:dZ}
+\end{equation}
+The hypercharge-violating parts cancel exactly. So KSW's Higgs-sector coefficients pass an independent check. J6d's $W$ mass shift is not symmetric by itself, but loop plus KSW is. A ``non-symmetric fraction'' of the shift is not defined, because a non-symmetric part is fixed only up to symmetric counterterms. The general one-generation form \eqref{eq:dZ} is one code (this note). In the broken phase every remainder is proportional to the tree mass matrix (photon massless, $M_W/M_Z$ unchanged).
+\item[(b)] \emph{SM-side boxes at general $(\tau,a)$} [S]. The $W\gamma$ box with dimensional IR regularization, projected with Track K's $\tau$ on the HV side and the Cirigliano et al.\ $a$ on the NDR side, satisfies hard$(D)=-\Delta r_{\rm class}(\tau,a)$ for all four diagrams (classes b, c2, c1, b$'$) and every $(\tau,a)$, at $c_\gamma=1$ and any $\xi_A$, $\xi_W$. This is the per-diagram correspondence with E18; J6d checked it at $(1,-\frac34)$ only. For $c_\gamma\ne1$ each diagram picks up $(1-c_\gamma^2)\tau/2$ or $(1-c_\gamma^2)(\tau-2)/2$ and a $\xi_A$-dependent term. Summed, $B_\beta-B_\mu=\frac43(X-2)+\frac23(c_\gamma^2-1)(\tau-1)$, with $X=\frac\tau2-2a$. So the J6d/referee statement that the $c_\gamma$ dependence of the hard box cancels in the ratio holds only at $\tau=1$.
+\item[(c)] \emph{Dimensional-IR ratio} [S, assembled]. With a restoring counterterm and dimensional IR regularization,
+\begin{equation}
+R_{\rm DR}\equiv\Big[\frac{A_\beta}{A_\mu}\Big]_{\rm BMHV-NDR}=\frac{5c_\gamma^2+2c_\gamma+5}{27}+\frac{(c_\gamma-1)^2}{27}\xi_A-\frac23\big(4a-c_\gamma^2\tau+c_\gamma^2+3\big)\quad\Big(\frac\alpha{4\pi}\Big).
+\label{eq:RDR}
+\end{equation}
+At $c_\gamma=1$ this is $\frac49+\frac43(X-2)=-(\Delta r_\beta-\Delta r_\mu)$ for every $(\tau,a)$ and $\xi_A$: $+\frac49$ at $(1,-\frac34)$, which confirms J6d's [C]. The $\frac49=-2Q_uQ_d$ is the SM image of class a1. For $c_\gamma\ne1$ the virtual ratio depends on $\xi_A$ [S]. We argue [C] that dimensional IR regularization of the photon then needs a $D$-dimensional photon coupling (S2, S3). This is not computed: the $\xi_A$ dependence sits in an IR-divergent virtual amplitude at $O(\hat n/\epsilon_{\rm IR})$, and real photon emission with the same regulator, which we did not compute, could compensate it.
+\end{enumerate}
+
+\section{(a) Higgs sector: fermion loops against KSW's counterterms}\label{sec:a}
+\paragraph{Setup} (\script{h0\_gen.py}, \script{h1\_loops.frm}, \script{h2\_ksw.py}). Symmetric phase, constant scalar background, one generation. KSW's Yukawa Lagrangian (2611.00141 eq.~TreeLevel\_YukawaLagrangian) gives $\mathcal L_{\rm mass}=-\bar\psi(MP_R+M^\dagger P_L)\psi$ with
+\[
+M_q=\begin{pmatrix}y_u\phi_2^*&y_d\phi_1\\-y_u\phi_1^*&y_d\phi_2\end{pmatrix}\ (u,d),\qquad M_\ell=\begin{pmatrix}0&y_l\phi_1\\0&y_l\phi_2\end{pmatrix}\ (\nu,e).
+\]
+The fermions are Dirac fields with sterile $\nu_R$ (needed for the $D$-dimensional kinetic term), $D$-dimensional kinetic term, and external four-dimensional gauge fields ($W^A$: $T_L=g\sigma^A/2$; $B$: $T_{L,R}=g'Y_{L,R}$). The evanescent couplings $\hat T$ do not enter. The propagator $(\slashed k-\mathcal M)^{-1}$ is expanded to second order in $\mathcal M$, and each chain is generated with its chirality pieces. BMHV: realization $\gh=\gamma_5\otimes\hat\Gamma$ as in J6b/J6d. NDR: projectors are anticommuted to the end of the string, inconsistent chirality assignments vanish, and the rest is traced without $\gamma_5$ (the $\gamma_5$ traces give $\epsilon$ tensors that vanish in these kinematics). Each chain is log divergent. After the exact radial reduction, BMHV$-$NDR $=-2\epsilon\,\partial_{\hat n}(f_B-f_N)(0)\times$(UV pole), which is finite and local. We checked that $f_B=f_N$ at $\hat n=0$ for every chain. Effective-action conventions: $i\Gamma=$ sum of 1PI diagrams, $\Gamma=-i\,{\rm Tr}\log(i\slashed\partial-\slashed V-\mathcal M)$, tree $(D\phi)^\dagger D\phi$ with $D=\partial+iT_S^AV^A$. KSW's coefficients are transcribed from their App.~Finite\_CountertermCoeffs\_Expanded (main.tex, around l.~3590--3665) with $H_2(Y)=y_l^2+N_c(y_d^2+y_u^2)$, $H_2(D,U)=2N_cy_uy_d$, $H_2(L,D,\bar U)=y_l^2+N_c(y_d^2+y_u^2)$ (real Yukawas).
+
+\paragraph{Normalization checks.} (i) In the broken phase ($\phi=(0,v/\sqrt2)$, only $y_t$), the code reproduces J6d's $\Delta\Pi_{W^1W^1}(0)=N_cg^2m_t^2/2$ (units $1/16\pi^2$). J6d used exact massive propagators and the same realization; here the method is mass insertion with ultraviolet extraction. (ii) The NDR kinetic pole is $\Gamma_K=(c_K/\epsilon)p^2\phi^\dagger\phi$ with $c_K=H_2(Y)$, the standard Yukawa part of $Z_\phi$. (iii) The NDR pole of the $\phi^\dagger\phi V$ three-point function is $c_K$ times the tree vertex (gauge invariance of the NDR divergence). This fixes the sign of the external momentum in the loop routing, and the check passes for exactly one of the two signs.
+
+\paragraph{Results} [S] (\script{h2\_ksw.out}).
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+structure & BMHV$-$NDR loop & loop $+$ KSW\\
+\midrule
+$\phi\phi VV$, $\phi_2\Box\phi_2$ ($+$h.c.; $Y$-violating) & $\ne0$ & $0$ \\
+$\phi^\dagger\phi$ kinetic ($O(p^2)$) & $p^2\phi^\dagger(\delta Z_\phi+\frac16H_2(D,U)\sigma^3)\phi$, plus the $Y$-violating $\phi_2\Box\phi_2$ of line 1 & $\delta Z_\phi\,p^2\phi^\dagger\phi$\\
+$\phi^\dagger\phi VV$ ($p=0$) & not symmetric & $\delta Z_\phi\,\phi^\dagger\{T_S^X,T_S^Y\}\phi\,V^XV^Y$\\
+$\phi^\dagger\overleftrightarrow\partial\phi V$ ($V$ at $q=0$) & not symmetric & $\delta Z_\phi\times$tree\\
+\bottomrule
+\end{tabular}
+\end{center}
+$\delta Z_\phi$ is Eq.~\eqref{eq:dZ}, the same in all three lines. The remainder is therefore the symmetric counterterm $\delta Z_\phi(D\phi)^\dagger(D\phi)$. KSW chose not to remove it, which is legitimate, since finite symmetric counterterms are a scheme choice.
+
+\paragraph{Broken phase, top only.} Mass matrix of $(B,W^1,W^2,W^3)$ at $p=0$, in units of the tree matrix $\frac{v^2}4(g'^2,g^2,g^2,g^2;\,B W^3:-gg')$:
+\[
+\text{loop: }N_cy_t^2,\qquad \text{KSW: }-\tfrac23N_cy_t^2\ \big(\phi^\dagger\phi\text{ part }-\tfrac43,-\tfrac53;\ \phi\phi\text{ part }+\tfrac23,+1\big),\qquad\text{sum: }\tfrac13N_cy_t^2=\delta Z_\phi.
+\]
+The loop mass matrix alone is already proportional to the tree matrix at $p=0$ (no $\rho$-parameter shift, photon massless). It is not symmetric together with the scalar sector: the loop's kinetic terms are $Z_{hh}=0$, $Z_{G^0}=\frac23N_cy_t^2$, $Z_{G^\pm}=\frac13N_cy_t^2$ (the $\phi_2\Box\phi_2$ piece splits $h$ from $G^0$), and its vector--Goldstone mixings are $0$, against $N_cy_t^2$ in the masses. The referee (\texttt{calc/refJ6e}, broken phase with exact massive propagators) found the same, and found loop $+$ KSW $=\frac13N_cy_t^2\times$tree on every nonzero tree entry: kinetic $h,G^0,G^{1,2}$; masses $B,W^A,BW^3$; mixings $W^1G^2$, $W^2G^1$, $W^3G^0$, $BG^0$. The mixings test $\delta F_{\phi\phi B}$ and $\delta F^A_{\phi\phi W}$ (with $\varrho_0$), which this note's code does not use. Since $m_t^2=y_t^2v^2/2$, the $W$ mass shift is
+\[
+\Delta\Pi_{WW}(0)=\underbrace{\tfrac12N_cg^2m_t^2}_{\rm loop}\ \underbrace{-\tfrac13N_cg^2m_t^2}_{\rm KSW}=\tfrac16N_cg^2m_t^2=\delta Z_\phi M_W^2\quad(1/16\pi^2).
+\]
+The remainder moves $M_W^2$ and $M_Z^2$ by the same factor and the scalar wave function by that factor too. It can be absorbed in $v$ or $Z_\phi$. In any case it is common to $\beta$ and $\mu$ decay and cancels in the ratio [P].
+
+\paragraph{Not checked.} $\delta F^{A}_{W,+}$ multiplies $\partial_\mu(\phi^\dagger\phi)$-type structures and vanishes for a gauge field at zero momentum. With the top Yukawa only, the hypercharge-violating $\phi\phi V$ terms are tested by the referee's mixings (above), not by this note's code. Untested in any code: $\delta F_{W,+}$; the $y_uy_d$ ($H_2(D,U)$) and $y_l$ parts in the broken phase (they enter only this note's symmetric-phase code); the quartic scalar counterterms; several generations with CKM; complex Yukawas. Only fermion loops enter, which is complete here: bosonic loops contain no $\gamma_5$.
+
+\section{(b) The $W\gamma$ box at general $(\tau,a)$}\label{sec:b}
+\paragraph{Projection} (\script{x1\_box.frm}: the diagrams of \texttt{calc/trackJ6d/b1\_box.frm} unchanged, plus a second projection). $P_1$ is J6d's per-line trace onto $\gb^\lambda P_L\otimes\gb_\lambda P_L$. $P_2$ is the same with $\hat\Gamma_c\hat\Gamma_d$ appended on hat line 2 and $\hat\Gamma_d\hat\Gamma_c$ on hat line 4. On reference structures (\script{x2\_box.out} block (0)), $P_2=\hat nx-\hat n(\hat n-1)y$ in HV, with $x$ the hat-free part and $y$ the Track-K coefficient of the antisymmetric hat pair. In NDR, $P_2=\hat nc_1+(2\hat n-\hat n^2)c_3$ for $c_1B_1+c_3B_3$. The checks: $P_{1,2}(\gb\otimes\gb)=(1,\hat n)$, $P_{1,2}(\sum\gh\gh G\otimes\gh\gh G)=(\hat n,2\hat n-\hat n^2)$, uncrossed $(16+3\hat n,22\hat n-3\hat n^2)$, crossed $(4+3\hat n,-2\hat n+9\hat n^2)$. These reproduce Track K's $(10-6\epsilon)B_1\pm6B_3$. With $Y_c=(P_2-\hat nP_1)/(\hat n(1-\hat n))$ the physical coefficients are
+\[
+{\rm HV}(\tau):\ P_1-(1-\tau)\tfrac{\hat n}2Y_c,\qquad {\rm NDR}(a):\ P_1+\big(1+\tfrac{4a}3\big)\tfrac{\hat n}2Y_c,
+\]
+i.e.\ Track K's $c(\tau)=x-(1-\tau)\frac n2y$ and E18's $B_3\to(1-(1+\frac{4a}3)\epsilon)V$. $(\tau,a)=(1,-\frac34)$ is J6d's projection. Single-hat-per-line structures have no physical part in either convention, the same convention as Track K.
+
+\paragraph{Results} [S] (\script{x2\_box.out}). Hard (= full, DR-IR) BMHV$-$NDR per diagram, in units of $\frac\alpha{4\pi}Q_iQ_j$, Feynman gauge:
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+diagram (class) & general $c_\gamma$ & $c_\gamma=1$ & $-\Delta r_{\rm class}$ (Track K)\\
+\midrule
+D13 (b), D24 (b$'$) & $2a+3-\frac{c_\gamma^2\tau}2$ & $2a+3-\frac\tau2$ & $2a+3-\frac\tau2$\\
+D23 (c2), D14 (c1) & $2a+c_\gamma^2-\frac{c_\gamma^2\tau}2$ & $2a+1-\frac\tau2$ & $2a+1-\frac\tau2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The general-$\xi_A$ part is $\mp\frac{(c_\gamma-1)(c_\gamma+5)}6(\xi_A-1)$ (D13, D24 upper sign; D23, D14 lower), which is zero at $c_\gamma=1$. $\xi_W$ drops out (checked at $\xi_W=\frac37$). LR, RL and RR are zero (J6d). Summed with the charges ($\mu$ decay: $\mu$--$e$ in D23),
+\begin{gather*}
+B_\beta=-\tfrac16\big(4a-c_\gamma^2\tau-c_\gamma^2\xi_A-c_\gamma^2-4c_\gamma\xi_A+4c_\gamma+5\xi_A+7\big),\\
+B_\mu=\tfrac16\big(12a-3c_\gamma^2\tau+c_\gamma^2\xi_A+5c_\gamma^2+4c_\gamma\xi_A-4c_\gamma-5\xi_A+5\big),
+\end{gather*}
+\[
+B_\beta-B_\mu=-\tfrac23\big(4a-c_\gamma^2\tau+c_\gamma^2+3\big)=\tfrac43(X-2)+\tfrac23(c_\gamma^2-1)(\tau-1).
+\]
+At $(1,-\frac34)$ these give J6d's $-1$, $-1$ ($c_\gamma=1$) and $-\frac32$, $-\frac32$ ($c_\gamma=0$). The $c_\gamma$ dependence enters through the hat--hat structure $c_\gamma^2\gh^a\gh^bG\otimes\gh_a\gh_bG'$, whose physical part is $\propto\tau$. So it is universal between $\beta$ and $\mu$ only at $\tau=1$. The referee's point A (J6d report) was made at the J6d projection and is correct there.
+
+\section{(c) The $\beta/\mu$ ratio with dimensional IR regularization}\label{sec:c}
+\paragraph{Assembly} (\script{d1\_dimir.py}). Relative to J6d's photon-mass assembly ($R_\lambda$, \texttt{calc/trackJ6d/a1\_ratio.out}) only two pieces change.
+\begin{itemize}
+\item The photon-exchange vertex and fermion self-energies at $q=0$ (massless external fermions, massless photon) are scaleless, so their BMHV$-$NDR is $0$. With the photon mass it is the local block $P_\gamma$ of J6b (\texttt{calc/trackJ6b/c1\_vertex.out}: $dV$, $dS$; two codes in J6b).
+\item The $W\gamma$ box: $0$ with the photon mass (J6d), the hard value of Sec.~\ref{sec:b} with DR-IR.
+\end{itemize}
+Everything else is IR finite or a counterterm and is the same in both IR schemes [P, power counting]: $Z$ and $W$ loops, the $W\gamma$ non-abelian triangle (the $W$ is massive), the $ZW$ box, and the $W$ propagator. Hence $R_{\rm DR}=R_\lambda-[P_\gamma(u,d)-P_\gamma(\nu,e)]+(B_\beta-B_\mu)_{\rm hard}$, with $R_\lambda=0$ for every restoring counterterm (E16 in background-field gauge; KSW or J6c in conventional gauge).
+
+\paragraph{Photon blocks} [S, from J6b]. For a left-handed $W$ vertex $\bar f_1\gb P_Lf_2$,
+\[
+P_\gamma=Q_1Q_2\,\frac{(c_\gamma^2+4c_\gamma+7)-\xi_A(c_\gamma^2+4c_\gamma-5)}6+(Q_1^2+Q_2^2)\,\frac{(c_\gamma-1)[(2c_\gamma+1)+\xi_A(c_\gamma+2)]}6 .
+\]
+At $c_\gamma=1$ this is exactly $2Q_1Q_2$ for every $\xi_A$: the self-energy parts vanish (a $D$-dimensional vector coupling has no $\gamma_5$ on the line), and the vertex is $\Delta r_{a1}=2$ of the LEFT's class a1, whose Dirac structure is the same. $P_q-P_\ell=-(c_\gamma^2\xi_A+5c_\gamma^2-2c_\gamma\xi_A+2c_\gamma+\xi_A+5)/27$, which is $-\frac49$ at $c_\gamma=1$.
+
+\paragraph{Result} [S]. Eq.~\eqref{eq:RDR}. At $c_\gamma=1$,
+\[
+R_{\rm DR}=\tfrac49+\tfrac43(X-2)=-(\Delta r_\beta-\Delta r_\mu),\qquad \Delta r_\beta-\Delta r_\mu=\tfrac29(12a-3\tau+10),
+\]
+for all $(\tau,a,\xi_A)$ ($\Delta r$ from E18, $\mu$--$e$ in class c2). So the Wilson-coefficient difference $C^{\rm HV}-C^{\rm NDR}$ of the ratio is the same with a photon mass (SM side $0$, LEFT side $-\Delta r$) and with dimensional IR (SM side $R_{\rm DR}$, LEFT scaleless): the matching is IR-regulator independent. Class by class: the $+\frac49=-2Q_uQ_d$ comes from the quark vertex (class a1), and $\frac43(X-2)$ from the boxes (classes b, c2). In background-field gauge with common $\xi$, where $\Delta_q=\Delta_\ell=0$ holds per process and not only in the ratio, the same holds for the $\beta$ amplitude by itself: vertex $-P_\gamma(u,d)=-2Q_uQ_d$, box $-\Delta r_bQ_uQ_e-\Delta r_{c2}Q_dQ_e$. This is the SM-side check of class a1 asked for in J6d.
+
+For $c_\gamma=0$ (S0, S1): $R_{\rm DR}=-(72a-\xi_A+49)/27$, i.e.\ $(5+\xi_A)/27$ at $(1,-\frac34)$. It is gauge dependent, $\partial_{\xi_A}R_{\rm DR}=(c_\gamma-1)^2/27$. With an evanescent-blind photon the dimensionally regulated virtual IR divergences of BMHV and NDR differ by $O(\hat n)/\epsilon_{\rm IR}$ terms that are not gauge invariant. We therefore argue [C] that dimensional IR regularization requires $c_\gamma=1$ in the SM, the same as the LEFT photon. This is not computed: real photon emission with the same dimensional regulator and $c_\gamma\ne1$ is also $O(\hat n/\epsilon_{\rm IR})$ and could compensate the $\xi_A$ dependence in the IR-safe combination. The photon-mass result ($R_\lambda=0$) holds for every $c_\gamma$. If the argument holds, J6d's original remark that the LEFT photon must carry the SM's evanescent coupling is right for the dimensional-IR route, and not only class by class. The referee's softening applies to the box at $\tau=1$ only.
+
+For ``E16 with $\xi\to\xi_b$'' in S2/S3 (not restoring) $R_\lambda=\frac{e^2}9[c_\gamma(\xi_A-\xi_W)+c_Z(\xi_W-\xi_Z)]$ (J6d table) is added unchanged.
+
+\section{What is computed and what is argued}
+\begin{center}
+\begin{tabular}{p{0.62\textwidth}p{0.31\textwidth}}
+\toprule
+Statement & Status\\
+\midrule
+Fermion-loop BMHV$-$NDR $+$ KSW Higgs-sector counterterms $=\delta Z_\phi(D\phi)^\dagger D\phi$, $\delta Z_\phi$ of \eqref{eq:dZ}, in $\phi^\dagger\phi$ kinetic, $\phi^\dagger\phi VV$, $\phi^\dagger\overleftrightarrow\partial\phi V$; hypercharge-violating $\phi\phi VV$, $\phi_2\Box\phi_2$ cancel & [S] one code (\script{h2}), one generation, real Yukawas\\
+Broken phase, top only: loop $+$ KSW $=\delta Z_\phi\times$tree, $\delta Z_\phi=N_cy_t^2/3$, in all two-point channels (kinetic, masses, vector--Goldstone mixings); $\Delta\Pi_{WW}(0)$ remainder $\delta Z_\phi M_W^2=N_cg^2m_t^2/(6\cdot16\pi^2)$ & [S] two codes (this note: masses; \texttt{calc/refJ6e}: all 64 entries); loop value $=$ J6d\\
+Remainder is a legitimate symmetric counterterm; cancels in $\beta/\mu$ & [P]\\
+$W\gamma$ box, DR-IR, general $(\tau,a)$: hard$(D)=-\Delta r_{\rm class}$ at $c_\gamma=1$, all four classes, general $c_\gamma$, $\xi_A$ (Feynman-gauge $W$) & [S] two codes (this note; \texttt{calc/refJ6e/b\_box.py}), LEFT side from Track K\\
+$\xi_W$ independence of the box & [S] one code, one value $\xi_W=\frac37$\\
+$B_\beta-B_\mu=\frac43(X-2)+\frac23(c_\gamma^2-1)(\tau-1)$, $\xi_A$ independent & [S] two codes\\
+$P_\gamma$ (vertex $+$ external-leg self-energies), $P_\gamma(c_\gamma=1)=2Q_1Q_2$ for all $\xi_A$ & [S] two codes (J6b; \texttt{calc/refJ6e/c\_vertex.py})\\
+DR-IR ratio \eqref{eq:RDR}; $=-(\Delta r_\beta-\Delta r_\mu)$ at $c_\gamma=1$; $\xi_A$ dependent for $c_\gamma\ne1$ & [S] two codes, given $R_\lambda=0$ (J6d) and the [P] below\\
+Dimensional IR needs $c_\gamma=1$ & [C] (real emission not computed)\\
+Only photon-exchange vertex/self-energy loops and the $W\gamma$ box change between photon mass and DR-IR & [P] power counting\\
+\bottomrule
+\end{tabular}
+\end{center}
+Weak points. (i) Referee code (\texttt{calc/refJ6e}, independent engine, broken phase with exact massive propagators) confirms (a) for the top Yukawa only, and (b), $P_\gamma$ and (c). The general one-generation $\delta Z_\phi$ (the $y_uy_d$ and $y_l^2$ coefficients) is one code, with internal checks: the NDR poles, an exact zero for the hypercharge-violating parts, and three structures giving the same $\delta Z_\phi$. (ii) KSW's coefficients were transcribed by hand. The complete match makes a transcription error unlikely but does not exclude a compensating one. (iii) (a) uses one generation and real Yukawas; $\delta F_{W,+}$ and the quartics are untested, and the $\phi\phi V$ terms are tested only with the top Yukawa (referee). (iv) The NDR side of (a) assumes that the $\gamma_5$-odd traces vanish, true for these kinematics ($\epsilon$ tensors with too few independent vectors). (v) (b) inherits J6d's diagrams and integrand conventions. The new parts are the $P_2$ projection and its reference normalization, which is fixed on Track K's structures. The general-$(\tau,a)$ results at $c_\gamma=1$ agree with Track K identically, which tests the projection but not independently of Track K's definition of $\tau$ and $a$. (vi) (c) uses the J6b photon blocks (computed with a common IR mass; their BMHV$-$NDR is local) and the J6d table for $R_\lambda$. The claim that nothing else changes between the IR schemes is power counting, not a computation. (vii) One loop.
+
+Code: \script{run\_all.sh} (about 8 min, one thread): \script{h0\_gen.py} $\to$ \script{h1\_loops.frm} (FORM) $\to$ \script{h2\_ksw.py}; \script{x1\_box.frm} (FORM) $\to$ \script{x2\_box.py} (imports \texttt{calc/trackK/kengine.py}); \script{d1\_dimir.py}; \texttt{.out} files for each.
+\end{document}

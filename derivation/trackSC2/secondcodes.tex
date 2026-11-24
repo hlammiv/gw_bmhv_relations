@@ -1,0 +1,150 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref,slashed}
+\newcommand{\gf}{\gamma_5}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\kh}{\hat k}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\script}[1]{\texttt{calc/trackSC2/#1}}
+\title{Track SC2: second computations for five single-code entries\\(C2, C6, C8(a2), F6 $(1-\xi)$, B7/J11 non-abelian $a_2$)}
+\date{\today}
+\sloppy
+\begin{document}\maketitle
+
+\noindent Tags: \textbf{[P]} derived by hand here; \textbf{[S]} computed by a script in \texttt{calc/trackSC2/} (output files \texttt{*.out} next to each script); \textbf{[C]} argument or conjecture, not checked.
+No existing module was imported. Where a method could not be changed, this is said explicitly (F6).
+All runs single-threaded, niced, $\le 2$\,GB.
+
+\section*{Summary}
+\begin{center}\small
+\begin{tabular}{p{2.1cm}p{5.8cm}p{4.6cm}p{2.3cm}}\toprule
+entry & claim tested & second computation & outcome\\\midrule
+C2 & theory A: no finite four-photon counterterm & shift invariance / surface term (Gauss); diagram, sum first & agrees for constant field; ``no-cutoff zero'' withdrawn\\
+C6 & $\tilde D_G(0)$, all 24 tabulated numbers & Ward-identity reduction of the gauge part, closed-form transverse factors & agrees to $5\times10^{-7}$\\
+C8 (a2) & $L_1-A=\xi/n+(3-\xi)/2$ & same asymptotic split, independent momentum-space evaluation & agrees exactly\\
+F6 & $(1-\xi)$ row by regions & referee's engine (not the author's), extended to the gauge part & agrees exactly\\
+B7/J11 & non-abelian $a_2$ of $D_A^2$, general $(R,L)$ & Gilkey $a_2$ on matrix fields & agrees to $10^{-15}$\\\bottomrule
+\end{tabular}\end{center}
+
+\section{C2: theory A, four-photon local term}\label{sec:c2}
+\emph{Revised after the referee report (\texttt{referee\_report\_secondcodes.md}, code \texttt{calc/refSC2/}). The first version claimed an ``exact zero without cutoff''. That step was wrong and is withdrawn (see (a)).}
+
+\textbf{Claim} (\texttt{trackF.tex} \S5.1, referee \texttt{calc/refFF/r2,r3}). Take the charged tower (Dirac levels $m_k^2=2\omega k$, weights $g_k(n)/2$, zero mode $=\frac12$ massless Dirac) with a four-dimensional gauge field. Then the $(a^2)^2$ term of the $\gf$-even one-loop action vanishes, so BMHV's $\frac{e^4Y^4}{12}(\bar A^2)^2$ is not needed.
+Units below: coefficient of $(a^2)^2$ for constant $a$, measure $d^4l/\pi^2$, Weyl-equivalent ($=\frac12$ Dirac), so that the bare zero mode is the BMHV-size $-\frac1{12}$.
+
+\paragraph{(a) Diagram form, level sum first (\script{c2\_fourphoton/sc2\_c2\_fourphoton.py}).} \textbf{[S]}
+The diagram is $-\frac14\tr[(S\slashed a)^4]$ with explicit $\gamma$ matrices. The per-level angular-averaged integrand is $F_k=-m_k^4/(l^2+m_k^2)^4$ per Dirac, and $\int F_k=-\frac16$ for every $m_k>0$. For the massless zero mode $F_0\equiv0$ for $l\neq0$.
+After the level sum in proper time and a Gaussian cutoff $e^{-l^2/L^2}$, the $t$ kernel is $K_\varepsilon(t)=-\varepsilon^2t/(t+\varepsilon)^4$, $\varepsilon=L^{-2}$.
+\textbf{Correction.} $K_\varepsilon$ vanishes pointwise as $\varepsilon\to0$, but $\int_0^\infty K_\varepsilon\,dt=-\frac16$ for every $\varepsilon$. So $K_\varepsilon\to-\frac16\delta(t)$, not $0$, and the earlier ``exact zero for every $n<0$ without a cutoff'' is false.
+The genuinely cutoff-free, sum-first integral of the diagram integrand is
+$\sum_{k\ge1}\frac{g_k}2\big(-\frac16\big)=-\frac1{12}\big(\sum_kg_k-g_0\big)=+\frac1{12}$, by the Abel sum $\sum_kg_k=0$, $n$-independent. This is the referee's number (\texttt{refSC2/r1b}: $0.16666667$ per Dirac at $n=-0.5,-0.3$).
+The massless zero mode contributes nothing pointwise. With the cutoff kept, the tower gives
+$+\frac{\pi n(n^2-1)}{12\sin\pi n}(L^2/\omega)^n\to0$. That is $-9.80\times10^{-3},-9.82\times10^{-4},-9.82\times10^{-5}$ at $n=-0.5$, $L^2/\omega=10^2,10^4,10^6$. (The previous version of this note printed the prefactor with a wrong overall sign; the \texttt{.out} was right.) The bare zero mode gives $-\frac1{12}$ for every $L$.
+So in the diagram form the answer depends on how the massless zero mode at exactly zero external momentum is treated. Its value $-\frac1{12}$ arises only with a regulator common to all levels ($m\to0$ last, or the same cutoff), and pointwise it is $0$.
+The Gaussian run uses a common regulator, as \texttt{refFF} does with the sharp one, so it is not independent of that treatment.
+
+\paragraph{(b) Why the common-regulator value is the right one: shift invariance (\script{c2\_fourphoton/sc2\_c2\_surface.py}).} \textbf{[P]}
+Use the log form for constant $a$, which is pure gauge:
+\[W(a;\Lambda)=\int_{|l|<\Lambda}\frac{d^4l}{\pi^2}f(|l+a|),\qquad f(r)=\sum_{k\ge0}g_k\ln(r^2+m_k^2)=-\int_0^\infty\frac{dt}{t}e^{-tr^2}\coth^n(\omega t)+\text{const},\]
+with the zero mode $\ln r^2$ included. $\ln r^2$ is locally integrable, so $W$ is finite for every $a$ with no IR prescription. Gauge invariance requires $W(a)=W(0)$.
+The key fact: $W(a)-W(0)=\int_{|y-a|<\Lambda}f-\int_{|y|<\Lambda}f$ involves only $f$ in the shell $\Lambda-|a|<r<\Lambda+|a|$. Hence $f$ may be replaced, inside $r<\Lambda/2$, by a smooth function without changing $W(a)-W(0)$. Then Taylor expansion under the integral is legal. With $\langle(a\!\cdot\!\partial)^4\rangle=\frac18(a^2)^2\Delta^2$ in four dimensions and Gauss's theorem, the exact $(a^2)^2$ coefficient is the surface term
+\[c_4(\Lambda)=\frac{\Lambda^3}{96}\,(\Delta f)'(\Lambda),\qquad \Delta f=f''+\tfrac3rf'.\]
+Only $f$ at $r=\Lambda$ enters. For a single level this is \texttt{refFF/r2}'s closed form $c_4(\Lambda,m)=-\frac1{12}\Lambda^4(\Lambda^2+3m^2)/(\Lambda^2+m^2)^3$ (checked symbolically \textbf{[S]}). For the zero mode it gives $-\frac1{12}$ for every $\Lambda$. That value is carried entirely by $\Delta^2\ln r^2=-16\pi^2\delta^4(l)$, which is why the pointwise integrand $F_0$ vanishes and the pointwise sum in (a) misses exactly $-\frac1{12}$.
+For the tower, $f\simeq-\Gamma(-n)\omega^{-n}r^{2n}$ at large $r$, and for $f=r^{2n}$ one finds $c_4=\frac{n(n^2-1)}{12}\Lambda^{2n}$. Hence
+\[c_4(\Lambda)=-\frac{(1+n)\Gamma(2-n)}{12}\Big(\frac{\Lambda^2}\omega\Big)^n\big[1+O(\omega/\Lambda^2)\big]\ \xrightarrow{\Lambda\to\infty}\ 0\qquad(n<0),\]
+so $W(a)=W(0)$ exactly for every $n<0$: shift invariance holds because the tower makes the $a^4$ surface term vanish like $\Lambda^{2n}$.
+\textbf{[S]} The exact proper-time value $c_4=-\frac{\Lambda^4}{96}\int dt\,(24t-8t^2\Lambda^2)e^{-t\Lambda^2}\coth^n\omega t$ is $-5.5413\times10^{-3},-5.5389\times10^{-4},-5.5389\times10^{-5}$ at $n=-0.5$, $\Lambda^2/\omega=10^2,10^4,10^6$. This equals \texttt{refFF/r3}'s printed values, and the leading law above to $<10^{-3}$ at $10^4$. The same holds at $n=-0.2,-1.5$. At fixed $\Lambda$, $n\to0$ gives back $-\frac1{12}$: the non-commuting limit of \texttt{trackF.tex} (iii).
+\emph{Honest relation to refFF:} the surface formula and refFF's level sum of sharp-cutoff coefficients lead to the same integral. What is new here is the derivation: Gauss plus the shell argument, with no per-level series and no Abel sum. It also shows that the zero-mode value $-\frac1{12}$ is forced by the finiteness of $W(a)$, not chosen.
+
+\paragraph{Verdict and scope.} \textbf{[P, S]} For the constant-field (pure-gauge) definition of the quartic local term, the coefficient is exactly $0$ for every $n<0$, with $\Lambda\to\infty$ before $n\to0$. No IR prescription for the zero mode is needed: $W(a)$ is IR finite, and $c_4$ is a pure surface term at $|l|=\Lambda$. The value $+\frac1{12}$ of the pointwise sum-first diagram integral is not a competing answer for $W$. It drops the $\delta^4(l)$ term of the massless zero mode. As a statement about the zero-momentum limit of the diagrammatic four-point function, however, the massless zero mode's coefficient \emph{is} IR-ambiguous ($0$ pointwise, $-\frac1{12}$ as $m\to0$ last). There, the result holds with the $m\to0$-last/common-regulator prescription. That this prescription agrees with the $p\to0$ limit of the momentum-dependent (gauge-invariant, possibly non-analytic) massless four-photon amplitude is not shown here \textbf{[C]}. Dimension counting leaves $(A^2)^2$ as the only local non-invariant four-photon term.
+
+\section{C6: gauge part $\tilde D_G$ of the finite vertex remainder}\label{sec:c6}
+\textbf{Claim} (\texttt{trackF\_vertex.tex} \S4.2, code \texttt{calc/trackF3/c3\_vertex\_khat.py}). The table of $\tilde D_G(0)$, $\tilde D=\Lambda(\kh_e)-e^{-\kappa^2/2}\Lambda(0)$, $\Lambda=\Lambda_F-(1-\xi)\Lambda_G$, six structures, four kinematic points. The referee checked only $\tilde D_F$.
+
+\textbf{Method} \textbf{[P, S]} (\script{c6\_vertex/sc2\_c6\_dtildeG.py}). The original code evaluates the full chain $(L\!\cdot\!\Gamma)\,G\,\Gamma^\mu\,G\,(L\!\cdot\!\Gamma)$ with a coherent-state Wick engine and the gauge-part structures. Here the gauge part is first reduced by the tree Ward identity of \texttt{trackF\_vertex.tex} eq.~(1):
+\[
+L\!\cdot\!\Gamma(L)\,G(p'-l)=D(p')E(\hat l)G(p'-l)-E(\hat l),\qquad G(p-l)\,L\!\cdot\!\Gamma(-L)=-E(-\hat l)+G(p-l)E(-\hat l)D(p),
+\]
+and $\langle0|D(p')=\langle0|i\slashed p'$, $D(p)|0\rangle=i\slashed p|0\rangle$ (the supercharge $\DD$ annihilates the zero mode on either side). This gives $\Lambda_G=(d)-(b)-(c)+(a)$: one two-propagator term $(d)$, two one-propagator terms $(b,c)$ and a constant $(a)=\langle0|E(\hat l)\Gamma^\mu E(-\hat l)|0\rangle\propto e^{-\kappa^2/2}\gamma^\mu$, which drops out of $\tilde D$ identically.
+\textbf{[P]} The transverse factors follow from normal ordering, one oscillator per direction:
+$W_0=\langle0|E(\ell)e^{-t_2H}E(\kappa)e^{-t_1H}E(-\ell)|0\rangle=\exp[-(1-u_1u_2)\ell^2+(u_1-u_2)\ell\!\cdot\!\kappa-\kappa^2/2]$, and
+$\langle0|E(\ell)\DD e^{-t_2H}E(\kappa)\DD e^{-t_1H}E(-\ell)|0\rangle=2\omega u_1u_2\ell^2W_0$ (single-$\DD$ terms vanish by fermion parity). Both are checked against truncated oscillator matrices to $2\times10^{-16}$ \textbf{[S]}.
+The $\hat l$ Gaussian is closed form. At $n=0$ only the mean survives, which gives the factor $X=e^{-\kappa^2/2}\exp[\kappa^2d^2/8\omega\sigma]$ of the original note and, for the $\DD\DD$ term, $u_1u_2\kappa^2d^2/8\omega\sigma^2$. The pieces $(b),(c),(d)$ are separately UV and IR finite in $\tilde D$ at $n=0$, so $n=0$ is set directly, with no fit through $n=0$. The 4D algebra uses explicit matrices projected on the six structures by least squares. The integral is tensor Gauss--Legendre in $\ln\rho$ and simplex variables.
+
+\textbf{Results} \textbf{[S]}. All 24 entries of the $\tilde D_G$ rows agree with the table to $\le5\times10^{-7}$, i.e.\ to its rounding (grid change $\le10^{-7}$). For example, $(1,1.3,0.8)$, $\omega=1$, $\kappa^2=1$: $(-0.045102,\,0.000975,\,-0.003545,\,-0.003956,\,0.000750,\,-0.003671)$ in both codes.
+Small $\kappa^2$: $\tilde D_G/\kappa^2$ ($\gamma^\mu$) $=-0.07210,-0.07006$ at $\kappa^2=0.02,0.08$ (note: $-0.0721,-0.0701$).
+\textbf{Verdict.} Agreement. The pieces are now two-code: $\tilde D_F$ (referee) and $\tilde D_G$ (here). The Ward-identity reduction also shows that $\tilde D_G$ needs no transverse-polarization Wick contractions at all.
+
+\section{C8 (a2): core-coupled photon, $L_1-A$ at general $\xi$}\label{sec:c8}
+\textbf{Claim} (\texttt{trackF\_fermion.tex} \S4 (a2), from referee \texttt{refF4/r3} only): $L_1-A=\xi/n+(3-\xi)/2+O(n)$.
+
+\textbf{Method} \textbf{[S]} (\script{c8\_a2/sc2\_c8\_a2.py}): \emph{same asymptotic split, independent momentum-space evaluation}. The referee (\texttt{refF4/r3}) split $h(t)\to c_1t^{-n/2}$, $H_2\to c_2T^{1-n}$ and evaluated in proper time with Feynman parameters. The split used here, $g\to g_{\rm as}$, is the Fourier image of the same split, and the ``remainder is $O(n)$'' argument is the same. The evaluation and the code are new: everything is done in momentum space. In units $ie^2(4\pi)^{-2}$, $L_1-A$ is the $\gamma^\mu$ coefficient of
+$\int\frac{d^4k}{\pi^2}D_{\nu\rho}(k)\gamma^\nu[\slashed q\gamma^\mu\slashed q\,g^2+\gamma^\mu g+2q^\mu\slashed q\,g']\gamma^\rho$, $q=p-k$ (this is $\Lambda+\partial\Sigma/\partial p$, zero for $g=1/q^2$).
+The Dirac traces use explicit matrices and the projection on $\gamma^\mu,p^\mu\slashed p$. Scalar products are rewritten in $k^2,q^2,p^2$. Then $g$ is replaced by its large-$Q$ form $g_{\rm as}=\Gamma(1-\frac n2)(4\omega)^{-n/2}Q^{-1+n/2}$, and every term is a massless one-loop integral with non-integer powers, $\int\frac{d^4k}{\pi^2}K^{-a}Q^{-b}=P^{2-a-b}G(a,b)$, exact in $n$. The IR singularities of single terms ($k^{-4}$ of the gauge part) are regulated by an auxiliary power $K^{-\eta}$, $\eta\to0$; they cancel in the sum (residual dependence $<10^{-36}$).
+\textbf{[P]} The remainder $g-g_{\rm as}$ is UV convergent and vanishes identically at $n=0$ ($h=1$, $g=g_{\rm as}=1/Q$), so it is $O(n)$. It is checked numerically with the exact Beta-function $g$ by a 2D momentum quadrature \textbf{[S]}.
+
+\textbf{Results} \textbf{[S]}. Feynman part $L_1-A=\frac1n+1$. The gauge part $L_G$ enters as $-(1-\xi)L_G$ with $L_G=\frac1n-\frac12$. Hence
+\[L_1-A=\frac1n+1+(1-\xi)\Big(-\frac1n+\frac12\Big)=\frac\xi n+\frac{3-\xi}2+O(n),\]
+identically in $\omega$: the same numbers at $\omega/p^2=1$ and $4$, to $10^{-15}$ (Lagrange extrapolation in $n$ on 80-digit evaluations of the exact $\Gamma$-function expression).
+Remainder (exact $g$, $\omega=p^2=1$), $\mathrm{rem}/n$ at $n=-0.2,-0.1,-0.05$: Feynman $+3.43,+3.09,+2.95$, gauge $+1.22,+1.09,+1.05$. This is $O(n)$ with a finite slope. It agrees with \texttt{refF4/r3} to the 3 digits quoted ($+3.43,+3.09,+2.95$, and $-1.22,-1.09,-1.05$ for his coefficient of $(1-\xi)$, which is $-L_G$, so the sign is a convention). The two quadratures differ at the $5\times10^{-4}$ level, e.g.\ $-0.6864$ vs.\ $-0.6860$ for the Feynman remainder at $n=-0.2$. The claim does not rest on these numbers but on the $n\to0$ argument above.
+\textbf{Verdict.} Agreement with the referee's closed form, by an independent evaluation of the same split (confirmed by the referee, \texttt{referee\_report\_secondcodes.md}). The entry no longer rests on \texttt{refF4/r3} alone.
+
+\section{F6: the $(1-\xi)$ part of the two-loop region expansion}\label{sec:f6}
+\textbf{Claim} (\texttt{trackM\_twomom.tex}, \texttt{calc/trackM5}): coefficient of $(1-\xi)$ in the two-loop graphs, $\tilde K$ by region: H $q^0$: $\frac23$; H $q^2$: $-\frac{13}{24}qq$; S1: $-\frac19qq$; S2: $\frac{47}{72}qq$; total $\frac23$ (Minkowski $qq=q^2$, $p^2=-1$). The referee (\texttt{calc/refM5/two\_loop.py}) recomputed only the Feynman part.
+
+\textbf{Method, and its limit.} A fully new two-loop region code with a different reduction engine would have taken many hours. What is done instead is the following. The referee's engine, which is independent of the author's \texttt{trackM5} code (own routing, own two-step averaging, Euclidean throughout), is copied to \script{f6\_xi/two\_loop\_xi.py} and extended to the gauge part. At the photon vertices $\gamma_\alpha\cdots\gamma_\alpha/k^2$ becomes $\bar{\slashed k}\cdots\bar{\slashed k}/k^4$ (vertices are four-dimensional, so $k_\mu\bar\gamma^\mu=\bar{\slashed k}$). In S1 the photon is hard and its soft momentum is dropped at leading power; in S2 it is soft. The extra numerator powers need step-1 moments of degree 3 (the referee tabulated degree $\le2$). These are now generated for any degree by a Weingarten solve for a rank-2 projector in $N'=d-2$; the script asserts that degree $\le2$ reproduces the referee's closed forms. The Euclidean propagator $[\delta-(1-\xi)kk/k^2]/k^2$ makes the $(1-\xi)$ coefficient $-G$.
+As a regression test the Feynman part is rerun with the modified copy and must reproduce $\frac83,-\frac{19}{12},\frac43,\frac14$.
+This is a second code for the $(1-\xi)$ part independent of the author's code, \emph{not} independent of the referee's engine.
+
+\textbf{Results} \textbf{[S]} (\script{f6\_xi/assemble\_G.out}, \texttt{assemble\_F.out}). Euclidean, $s^2=q_E^2$, which is $-qq$ of the Minkowski table. The one-loop normalization $C$ is fixed as in \texttt{refM5}, and nothing else is fitted.
+\begin{center}\small\begin{tabular}{lccccc}\toprule
+ & H, $q^0$ & H, $q^2$ & S1 & S2 & total\\\midrule
+coefficient of $(1-\xi)$, here & $\frac23$ & $\frac{13}{24}s^2$ & $\frac19s^2$ & $-\frac{47}{72}s^2$ & $\frac23$\\
+Track M5 ($qq=-s^2$) & $\frac23$ & $-\frac{13}{24}qq$ & $-\frac19qq$ & $\frac{47}{72}qq$ & $\frac23$\\
+Feynman part (regression), here & $\frac83$ & $-\frac{19}{12}s^2$ & $\frac43s^2$ & $\frac14s^2$ & $\frac83$\\\bottomrule
+\end{tabular}\end{center}
+No poles and no $\ln q^2$ survive at $\varepsilon^0$ in any region sum. The $O(q)$ hard term vanishes. Every entry agrees with Track M5 exactly, including the cancellation $\frac{13}{24}+\frac19-\frac{47}{72}=0$. The regression reproduces the referee's Feynman row.
+\textbf{Verdict.} Agreement. The second code shares the referee's averaging engine (used before only for the Feynman part); its new elements are the gauge numerator and the degree-3 moments. The S1 entry is now confirmed by a genuinely independent code (\texttt{calc/refSC2/r2\_f6\_s1\_gauge.py}: explicit traces, own one-loop tensor reduction, no FORM). That code gives $(1-\xi)$/Feynman $=\frac1{12}$ exactly, hence $-\frac19qq$ with the two-code Feynman $-\frac43qq$. H, $q^2$ ($-\frac{13}{24}qq$) and S2 ($\frac{47}{72}qq$) of the $(1-\xi)$ part remain trackM5 plus the shared-engine code only.
+
+\section{B7 / J11 remainder: the non-abelian $a_2$ of $D_A^2$ evaluated directly}\label{sec:j11}
+\textbf{Claim} (B7): $[J_m]_{m^0}=\frac{i}{16\pi^2}\int\tr[\alpha_A\gf\,a_2(x;D_A^2)]$, $D_A=\gamma_\mu(\partial_\mu+iR_\mu P_R+iL_\mu P_L)$ (Euclidean, $\gf=\gamma_1\gamma_2\gamma_3\gamma_4$). Up to now the $m^0$ term came from Feynman-diagram kernels (\texttt{calc/trackJ/j1\_kernels.wl}). $a_2$ was evaluated explicitly only for the abelian case (\texttt{calc/predraft/a2\_abelian.py}).
+
+\textbf{Method} \textbf{[S]} (\script{j11\_a2/sc2\_j11\_a2.py}). Write $D_A^2=\partial^2+a_\rho\partial_\rho+b$, with
+$a_\rho=i(\gamma_\rho\gamma_\nu V_\nu+\gamma_\nu V_\nu\gamma_\rho)$, $b=i\gamma_\mu\gamma_\nu\partial_\mu V_\nu-\gamma_\mu V_\mu\gamma_\nu V_\nu$, $V=RP_R+LP_L$ ($4N\times4N$). The Gilkey form is $\nabla=\partial+\omega$, $\omega=a/2$, $E=b-\partial\!\cdot\!\omega-\omega\!\cdot\!\omega$, $\Omega_{\mu\nu}=[\nabla_\mu,\nabla_\nu]$, and
+$a_2=\frac12E^2+\frac16\nabla^2E+\frac1{12}\Omega_{\mu\nu}\Omega_{\mu\nu}$ (flat space, $e^{tD_A^2}$).
+This is evaluated exactly on matrix-valued Fourier polynomials with integer momenta and random non-commuting $N\times N$ fields $R_\mu$, $L_\mu$ ($N=2,3$). The colour density $Y(q)=i\,\tr_D[\gf a_2](q)$ (units $1/16\pi^2$, $\Delta=\sum_q\tr_c[\alpha_A(-q)Y(q)]$) is compared, $q$ by $q$, with:
+\begin{enumerate}
+\item the B7 kernels (\texttt{kernels\_d4.json}, read as data), all chirality assignments, $n\le4$, parity even and odd;
+\item for the parity-even (non-$\epsilon$) part, CFV 2205.10381 (A21)/(A22) $a_2^{\not\epsilon}$, typed in from the paper. It is translated with the J11 dictionary ($\Delta_E=-i\Delta_M$, $\alpha^{\rm CFV}=-\alpha$, chirality flip $\mathcal A\to-\mathcal A$, two contractions $\int_M=-i\int_E$), giving $\Delta_E^{\rm even}=-\frac12\int\tr[\alpha_A\,a_2^{\not\epsilon}(\mathcal V,\mathcal A)]_E$ with $\mathcal V=\frac{R+L}2$, $\mathcal A=\frac{R-L}2$ and CFV's $\mathcal V_{\mu\nu},\mathcal A_{\mu\nu}$ (eq.~AVfs, $\mathcal V_{\mu\nu}\ni i[\mathcal A_\mu,\mathcal A_\nu]$);
+\item for $L=0$, the parity-even part of BM 2004.14398 (BIMSp1\_BonDeG), (\dots GG), (\dots GGG), typed in from the paper, with $A=-gG$, $\alpha=gc$, $S_2\delta^{ab}=\tr T^aT^b$, $S_2f^{abc}c_aG^bX^c=-i\tr(c[G,X])$, and $\mathcal A_R^{abcd}$ contracted to matrix form:
+\[\Delta_E^{\rm even}=\int\tr\,\alpha\Big\{-\tfrac13\partial_\mu\partial^2A_\mu+\tfrac i3[A_\mu,\partial^2A_\mu-2\partial_\mu\partial\!\cdot\!A]+\tfrac13\partial_\nu\big(A_\mu A_\mu A_\nu-A_\mu A_\nu A_\mu+A_\nu A_\mu A_\mu\big)\Big\}.\]
+\end{enumerate}
+The parity-even part is extracted by reflecting $x_1$.
+
+\textbf{Results} \textbf{[S]}.
+(0) Abelian ($N=1$): $a_2$ $=$ kernels to $2\times10^{-16}$.
+(1) General $(R,L)$, $N=2$ (two configurations) and $N=3$: the full $a_2$ density equals the B7 kernel density for every $q$, to $\le6\times10^{-16}$ relative. The parity-even and parity-odd parts are both of order the total.
+(2) The parity-even part equals CFV's (A21)/(A22) non-$\epsilon$ part, translated, to $\le6\times10^{-16}$. Control: without the chirality flip ($\mathcal A\to-\mathcal A$ undone) the deviation is $2.00$, i.e.\ the overall sign is tested.
+(3) Sterile partner, $N=2,3$: the parity-even part equals BM's three breaking functionals to $5\times10^{-16}$.
+
+\textbf{Verdict.} The J11 remainder ``non-abelian $a_2$ non-$\epsilon$ part evaluated directly'' is done. The heat-kernel form of B7, $\frac{i}{16\pi^2}\tr[\alpha_A\gf a_2]$, coincides as a functional with the diagrammatic $m^0$ kernels, with CFV's $a_2^{\not\epsilon}$ (including its relative normalization $\frac12$ via $T_A=\frac{R-L}2$) and with BM's parity-even breaking, for general non-commuting $(R,L)$. Since $a_2=$ kernels also for the parity-odd part, the $\epsilon$-part statements of J11 (which used the kernels) carry over to $a_2$ unchanged. Nothing beyond one loop.
+
+\section{Proposed status changes (for \texttt{notes/results\_index.md}; not edited here)}
+\begin{itemize}
+\item \textbf{C2}: $\Pi$ stays ESTABLISHED. Four-photon ``no finite counterterm'': ESTABLISHED for the constant-field (pure-gauge) definition, $\Lambda\to\infty$ before $n\to0$. Evidence: \texttt{refFF/r2,r3} (level sum of sharp-cutoff coefficients) and the shift-invariance/surface-term derivation of \texttt{trackSC2/c2\_fourphoton/sc2\_c2\_surface.py}, which needs no zero-mode IR prescription. The two lead to the same integral, so this is a second derivation, not a numerically independent evaluation. For the diagrammatic zero-momentum limit the zero mode is IR-ambiguous ($0$ pointwise, $-\frac1{12}$ for $m\to0$ last); there it holds with the $m\to0$-last/common-regulator prescription. Equivalence with the $p\to0$ limit of the momentum-dependent amplitude is [C]. Record that the earlier SC2 ``no-cutoff exact zero'' was wrong: the cutoff-free sum-first diagram integral is $+\frac1{12}$ (referee\_report\_secondcodes.md, refSC2/r1b).
+\item \textbf{C6}: ``($\tilde D_G$ SINGLE-CODE)'' $\to$ drop the parenthesis. $\tilde D_G$ reproduced by a Ward-identity reduction with closed-form transverse factors (\texttt{trackSC2/c6\_vertex}), all 24 table entries to $5\times10^{-7}$. Add R: \texttt{derivation/trackSC2/secondcodes.tex} \S\ref{sec:c6}. Remove weak point ``The gauge part $\tilde D_G$ \dots\ was not checked independently'' in \texttt{trackF\_vertex.tex}.
+\item \textbf{C8}: ``((a2) general $\xi$ from refF4 r3, not recomputed by author)'' $\to$ ``(a2) general $\xi$: two computations (refF4/r3 proper time; trackSC2/c8\_a2 momentum space; same asymptotic split, independent evaluation)''. The sign of the gauge remainder is a convention. The weak point in \texttt{trackF\_fermion.tex} (``the Ward violation at general $\xi$ is the referee's, not recomputed here'') can be dropped. Still open: the $\xi$ dependence of $\Sigma_{00}$ alone in (a2).
+\item \textbf{F6}: ``The (1$-\xi$) part is single-code'' $\to$ ``(1$-\xi$) part: trackM5 plus a shared-engine second code (trackSC2/f6\_xi, the refM5 engine extended to the gauge numerator); all four region entries agree exactly; the S1 (1$-\xi$) entry independently confirmed (refSC2/r2, ratio to the Feynman part $=\frac1{12}$); H2 and S2 (1$-\xi$) not independently recomputed''. The other F6 caveats stay.
+\item \textbf{B7} and \textbf{J11}: add to B7's status ``non-abelian $a_2$ evaluated directly for general $(R,L)$ (trackSC2/j11\_a2): equals the kernels, CFV (A21)/(A22) non-$\epsilon$, BM parity-even breaking, to $10^{-15}$''. J11 remaining item ``non-abelian $a_2$ non-$\epsilon$ part evaluated directly'' $\to$ DONE; ``anything beyond one loop'' stays open.
+\end{itemize}
+
+\section{Scripts}
+\begin{tabular}{ll}
+\script{c2\_fourphoton/sc2\_c2\_fourphoton.py} & sympy + mpmath, seconds (diagram form, revised)\\
+\script{c2\_fourphoton/sc2\_c2\_surface.py} & sympy + mpmath, seconds (surface term)\\
+\script{c6\_vertex/sc2\_c6\_dtildeG.py} & numpy, $\sim$1 min\\
+\script{c8\_a2/sc2\_c8\_a2.py} & sympy + mpmath (80 digits) + scipy quadrature, minutes\\
+\script{f6\_xi/run\_f6.sh} & copied refM5 engine + FORM 4.3.1/Forcer, \texttt{two\_loop\_xi.py}, \texttt{assemble\_xi.py}\\
+\script{j11\_a2/sc2\_j11\_a2.py} & numpy, $\sim$1 min\\
+\end{tabular}
+\end{document}

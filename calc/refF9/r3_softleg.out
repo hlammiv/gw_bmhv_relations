@@ -1,0 +1,18 @@
+one loop:
+  eta=0.4: Gam1/(C eps(e1,e2,e3,p)) = +0.000000-0.384512j   const*int c1 = 1.4e-15   leg defects /(C eps(e_j,e_l,p_j,p_l)) = -0.00000-1.00000j, +0.00000-1.00000j, +0.00000-1.00000j
+  eta=0.1: Gam1/(C eps(e1,e2,e3,p)) = +0.000000-0.889740j   const*int c1 = 2.2e-16   leg defects /(C eps(e_j,e_l,p_j,p_l)) = -0.00000-1.00000j, +0.00000-1.00000j, -0.00000-1.00000j
+  eta=0.025: Gam1/(C eps(e1,e2,e3,p)) = -0.000000-0.982715j   const*int c1 = 1.6e-15   leg defects /(C eps(e_j,e_l,p_j,p_l)) = -0.00000-1.00000j, +0.00000-1.00000j, +0.00000-1.00000j
+  eta=0.00625: Gam1/(C eps(e1,e2,e3,p)) = +0.000000-0.996723j   const*int c1 = 8.7e-16   leg defects /(C eps(e_j,e_l,p_j,p_l)) = -0.00000-1.00003j, +0.00000-1.00003j, +0.00000-0.99994j
+two loops at fixed K:
+  EE mu=0.0 nu=0.0 g=5 eta=0.4: Gam2/K^2 = +2.0476e-16+4.2918e-03j  |Gam2|/max|seq| = 6.246e-01  Gam2/(K^2 C eps) = +5.6660e-14+1.1876e+00j
+  EE mu=0.0 nu=0.0 g=5 eta=0.2: Gam2/K^2 = +4.6280e-16+5.3736e-03j  |Gam2|/max|seq| = 7.042e-01  Gam2/(K^2 C eps) = +1.2807e-13+1.4870e+00j
+  EE mu=0.0 nu=0.0 g=5 eta=0.1: Gam2/K^2 = +3.5324e-16+3.0657e-03j  |Gam2|/max|seq| = 3.742e-01  Gam2/(K^2 C eps) = +9.7748e-14+8.4834e-01j
+  EE mu=0.0 nu=0.0 g=5 eta=0.05: Gam2/K^2 = +2.6442e-15+1.5082e-03j  |Gam2|/max|seq| = 1.711e-01  Gam2/(K^2 C eps) = +7.3171e-13+4.1736e-01j
+  EE mu=0.0 nu=0.0 g=7 eta=0.4: Gam2/K^2 = -1.3670e-17+4.2902e-03j  |Gam2|/max|seq| = 6.244e-01  Gam2/(K^2 C eps) = -3.7827e-15+1.1872e+00j
+  EE mu=0.0 nu=0.0 g=7 eta=0.2: Gam2/K^2 = -6.0590e-17+5.4234e-03j  |Gam2|/max|seq| = 7.123e-01  Gam2/(K^2 C eps) = -1.6767e-14+1.5008e+00j
+  EE mu=0.0 nu=0.0 g=7 eta=0.1: Gam2/K^2 = -1.2373e-15+3.1111e-03j  |Gam2|/max|seq| = 3.801e-01  Gam2/(K^2 C eps) = -3.4239e-13+8.6092e-01j
+  EE mu=0.0 nu=0.0 g=7 eta=0.05: Gam2/K^2 = -1.8899e-15+1.5132e-03j  |Gam2|/max|seq| = 1.719e-01  Gam2/(K^2 C eps) = -5.2298e-13+4.1874e-01j
+  cc mu=1.2 nu=-1.7 g=5 eta=0.4: Gam2/K^2 = +3.4157e-20+8.8410e-08j  |Gam2|/max|seq| = 1.224e-04  Gam2/(K^2 C eps) = +9.4520e-18+2.4465e-05j
+  cc mu=1.2 nu=-1.7 g=5 eta=0.2: Gam2/K^2 = -8.8111e-20+8.3730e-08j  |Gam2|/max|seq| = 1.190e-04  Gam2/(K^2 C eps) = -2.4382e-17+2.3170e-05j
+  cc mu=1.2 nu=-1.7 g=5 eta=0.1: Gam2/K^2 = +1.1509e-20+4.1625e-08j  |Gam2|/max|seq| = 5.910e-05  Gam2/(K^2 C eps) = +3.1848e-18+1.1519e-05j
+  cc mu=1.2 nu=-1.7 g=5 eta=0.05: Gam2/K^2 = +4.6944e-20+1.9333e-08j  |Gam2|/max|seq| = 2.732e-05  Gam2/(K^2 C eps) = +1.2990e-17+5.3499e-06j

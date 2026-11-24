@@ -1,0 +1,49 @@
+E1 E2 E3
+    hard                 q^0
+    soft S1,S2                  q^(2-2 eps)  S1
+E1 E3 E2
+    hard                 q^0
+    soft S2,S3                  q^(2-2 eps)  S1
+E1 E2 E3 Pa Pb
+    hard                 q^0
+    soft S1,S2                  q^(2-2 eps)  S1
+E1 E2 Pa E3 Pb
+    hard                 q^0
+    soft S1,S2                  q^(2-2 eps)  S1
+    soft S1,S2,S3,ph            q^(3-4 eps)  other
+E1 E2 Pa Pb E3
+    hard                 q^0
+    soft S1,S2,S3,S4,ph         q^(2-4 eps)  S2
+E1 E3 E2 Pa Pb
+    hard                 q^0
+    soft S2,S3,S4,S5,ph         q^(2-4 eps)  S2
+E1 E3 Pa E2 Pb
+    hard                 q^0
+    soft S2,S3,S4,S5,ph         q^(2-4 eps)  S2
+    soft S3,S4                  q^(2-2 eps)  S1
+E1 E3 Pa Pb E2
+    hard                 q^0
+    soft S2,S3,S4,S5,ph         q^(2-4 eps)  S2
+E1 Pa E2 E3 Pb
+    hard                 q^0
+    soft S2,S3                  q^(2-2 eps)  S1
+    soft S1,S2,S3,ph            q^(3-4 eps)  other
+E1 Pa E2 Pb E3
+    hard                 q^0
+    soft S1,S2,S3,S4,ph         q^(2-4 eps)  S2
+    soft S2,S3                  q^(2-2 eps)  S1
+E1 Pa E3 E2 Pb
+    hard                 q^0
+    soft S3,S4                  q^(2-2 eps)  S1
+    soft S3,S4,S5,ph            q^(3-4 eps)  other
+E1 Pa E3 Pb E2
+    hard                 q^0
+    soft S4,S5                  q^(2-2 eps)  S1
+    soft S3,S4,S5,ph            q^(3-4 eps)  other
+E1 Pa Pb E2 E3
+    hard                 q^0
+    soft S1,S2,S3,S4,ph         q^(2-4 eps)  S2
+E1 Pa Pb E3 E2
+    hard                 q^0
+    soft S4,S5                  q^(2-2 eps)  S1
+all power-2 regions are S1/S2 and match the gen5 routings: True

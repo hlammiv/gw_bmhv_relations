@@ -1,0 +1,90 @@
+Traceback (most recent call last):
+  File "/home/hlamm/Desktop/Ideas/contin_gw/calc/refJ4f/y6.py", line 52, in <module>
+    x, y, segs, info = gr.group(G3[g], s, '%s s%d' % (g, s))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hlamm/Desktop/Ideas/contin_gw/calc/refJ4f/gr.py", line 159, in group
+    res = rp.direct(ch, acc=acc + k, name='%s M=%s' % (name, [(a, b) for a, b, _ in M]))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hlamm/Desktop/Ideas/contin_gw/calc/refJ4f/rp.py", line 316, in direct
+    raw = formrun(prog, tag, projs, name)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hlamm/Desktop/Ideas/contin_gw/calc/refJ4f/rp.py", line 279, in formrun
+    raise RuntimeError('FORM failed %s %s\n%s\n%s' % (name, tag, r.stdout[-3000:], r.stderr[-1000:]))
+RuntimeError: FORM failed g041523 s2 M=[] dxi_b2b7df8133093c
+d      =     415312
+
+Time =      17.26 sec    Generated terms =        691
+  FORCERnotation         Terms in output =        691
+       load-topologies-2 Bytes used      =     451092
+
+Time =      17.32 sec    Generated terms =      25446
+              P1         Terms in output =      25446
+       load-topologies-3 Bytes used      =    9406428
+
+Time =      18.39 sec    Generated terms =      25446
+              P1         Terms in output =      25446
+           recognition-1 Bytes used      =   12132828
+
+Time =      18.45 sec    Generated terms =      25446
+              P1         Terms in output =      25446
+          recognition-2a Bytes used      =   15060868
+
+Time =      18.61 sec    Generated terms =      25446
+              P1         Terms in output =      25446
+          recognition-2b Bytes used      =    9279344
+
+Time =      18.67 sec    Generated terms =      25446
+              P1         Terms in output =      25446
+             set signs-1 Bytes used      =   12005872
+
+Time =      19.02 sec    Generated terms =      25446
+              P1         Terms in output =      25446
+             set signs-2 Bytes used      =    9986192
+
+Time =      20.34 sec    Generated terms =      25446
+              P1         Terms in output =      25446
+            DotRewrite-1 Bytes used      =    8974220
+
+Time =      20.37 sec    Generated terms =      25446
+              P1         Terms in output =      25446
+            DotRewrite-2 Bytes used      =    9177760
+
+Time =      20.39 sec    Generated terms =      25446
+         DRMd190         Terms in output =      25446
+            DotRewrite-2 Bytes used      =    9177760
+
+Time =      20.45 sec    Generated terms =      25446
+         DRMd190         Terms in output =      25446
+      momrewrite-Md190-4 Bytes used      =    9177760
+
+Time =      20.79 sec    Generated terms =     145902
+         DRMd190         Terms in output =     144867
+      momrewrite-Md190-3 Bytes used      =   28722968
+
+Time =      22.25 sec    Generated terms =     600832
+         DRMd190         Terms in output =     600832
+      momrewrite-Md190-2 Bytes used      =   98145728
+
+Time =      33.87 sec    Generated terms =    3444984
+         DRMd190         Terms in output =    2739358
+      momrewrite-Md190-1 Bytes used      =  381305012
+
+Time =      58.72 sec    Generated terms =    2739358
+         DRMd190         Terms in output =    2739358
+otrewrite-d190-0-prepare Bytes used      =  224699244
+
+Time =      65.78 sec    Generated terms =    2848432
+         DRMd190         Terms in output =    2752828
+     dotrewrite-d190-0-5 Bytes used      =  223456032
+
+Time =      93.53 sec
+         DRMd190         Terms active    =    3958889
+     dotrewrite-d190-0-1 Bytes used      =   18861255
+
+Time =      94.70 sec
+         DRMd190         Terms active    =    4133475
+     dotrewrite-d190-0-1 Bytes used      =   18881985
+replace Line 20 ==> No memory while allocating  input raw buffers
+Program terminating at replace Line 18 --> 
+
+

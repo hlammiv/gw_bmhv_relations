@@ -1,0 +1,14 @@
+A. trace reduction, max deviation (symmetrised in loop vectors): 3.552713678800501e-15
+B1. RSS-vertex bracket: (gbar*q2 + ghat*(-epsilon*q2 - q2) + (epsilon - 1)*(2*QbQb + QbQh + QhQb + 2*QhQh + gbar*(-q2 + qhat2) - ghat*qhat2))/(epsilon - 1)
+    BM-vertex  bracket: (gbar*q2 + (2*QbQb + gbar*(-q2 + qhat2))*(epsilon - 1))/(epsilon - 1)
+B2. q_mu * bracket  (RSS): q2*(epsilon*qbar_nu - 2*qhat_nu)/(epsilon - 1)
+    q_mu * bracket  (BM) : qbar_nu*(q2 + (epsilon - 1)*(q2 - qhat2))/(epsilon - 1)
+B3. q_mu P1 (should vanish): 0
+    RSS(3.3)+(3.4) - 2*bracket = 0   (0 => exact agreement, all orders in eps)
+B4. RSS-vertex pole - 2004.14398 'Alt' pole: 0
+    BM-vertex  pole - 2004.14398 eq.(QGBSE) : 0
+B5. O(eps) part of bracket, RSS: -gbar*q2 + 2*ghat*q2
+    O(eps) part of bracket, BM : -gbar*q2
+    4D (hats->0) parts equal: True
+B6. vertex coefficient S2/3 at S2=1/2: 1/6  (RSS C_ct in units g^2/16pi^2: 1/6)
+    Lagrangian coefficient c with 2c = S2/3: 1/12  = S2/6 (2004.14398 / 2109.11042 form); RSS (3.11) writes C_ct = 1/6

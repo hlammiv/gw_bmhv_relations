@@ -1,0 +1,6 @@
+external vertex                      pole -8       L 24     const -58 + 24*zeta(3)             y -16
+external vertex + Larin              pole 4        L 0      const -20 + 24*zeta(3)             y 0
+Bose vertex                          pole -8/3     L 8      const -58/3 + 8*zeta(3)            y -16/3
+Bose vertex + Larin                  pole 4/3      L 0      const -20/3 + 8*zeta(3)            y 0
+outside, leg 3                       pole -2       L 6      const 2*xi - 25 + 24*zeta(3)       y -4
+outside, Bose                        pole 0        L 0      const -34/9 + 16*zeta(3)/3         y 0

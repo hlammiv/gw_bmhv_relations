@@ -1,0 +1,8 @@
+   D3 fit: kappa = 0.0000000000-0.0042217160j, resid 4.9e-16; kappa/(i/12pi^2) = -0.50000000-0.00000000j
+   D3 fit: kappa = 0.0000000000-0.0042217160j, resid 2.2e-16; kappa/(i/12pi^2) = -0.50000000-0.00000000j
+PASS (a) kappa independent of momenta (local A^2 alpha anomaly)
+PASS (b)[P] A^3 alpha defect = -(kappa/2) eps k1 for all 6 orderings (Bardeen-Zumino 1/2)  ratios [1.        1.        0.9999999 1.        1.0000001 1.       ], max |Im| 0.0e+00, resid 3.8e-07, |-ik1.A4| = 2.617e-03 (154s)
+PASS (b)[R] A^3 alpha defect = -(kappa/2) eps k1 for all 6 orderings (Bardeen-Zumino 1/2)  ratios [1. 1. 1. 1. 1. 1.], max |Im| 0.0e+00, resid 8.6e-08, |-ik1.A4| = 2.893e-03 (146s)
+PASS (c)[P] mixed G-anomaly A A B alpha of the equal-width (4D symmetric) functional = symmetric BZ  ratio 1.0000001-0.0000000j, resid 6.3e-07
+
+FAILURES: none

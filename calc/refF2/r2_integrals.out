@@ -1,0 +1,55 @@
+(A) direct integrals, n<0 (author: n=-0.6: 4.21434206, 4.40538019, 4.64297093; n=-0.3: 7.29396385, 7.37524448, 7.49131217)
+   n=-0.6 w=0.3: A=4.214342060  L1=4.214342060  L1/A-1=+2.2e-16  A-author=-2.1e-10  OK
+   n=-0.6 w=1.0: A=4.405380195  L1=4.405380195  L1/A-1=+2.2e-16  A-author=+4.7e-09  OK
+   n=-0.6 w=5.0: A=4.642970926  L1=4.642970926  L1/A-1=-2.2e-16  A-author=-4.4e-09  OK
+   n=-0.3 w=0.3: A=7.293963851  L1=7.293963851  L1/A-1=+4.4e-16  A-author=+1.1e-09  OK
+   n=-0.3 w=1.0: A=7.375244479  L1=7.375244479  L1/A-1=+2.2e-16  A-author=-1.3e-09  OK
+   n=-0.3 w=5.0: A=7.491312173  L1=7.491312173  L1/A-1=-1.1e-16  A-author=+2.7e-09  OK
+   step test n=-0.6 w=1: h=0.5 4.405380194599, 0.25 4.405380194682, 0.125 4.405380194682
+   more Ward-identity points (not in the author's table):
+   n=-1.20 w=  0.05: A=2.790150760  L1/A-1=+2.2e-16  OK
+   n=-0.90 w= 40.00: A=4.472178382  L1/A-1=+0.0e+00  OK
+   n=-0.45 w=700.00: A=5.766537162  L1/A-1=+0.0e+00  OK
+   n=-1.50 w=  2.00: A=6.523010541  L1/A-1=-2.2e-16  OK
+
+(B) Delta A = A - A_DR (convergent through n=0)
+   check n=-0.6 w=0.3: A_DR + Delta A = 4.214342060  (direct/author 4.214342060)
+   check n=-0.6 w=5.0: A_DR + Delta A = 4.642970926  (direct/author 4.642970930)
+   finite part of A_DR + 2/n at n->0 is 1 - gamma_E = 0.42278434 (closed form; (2+n)Gamma(-n/2)B(2+n/2,1+n/2))
+   w= 0.05: fit Delta A = -2.76e-08 + -0.062803 n + +0.04686 n^2 ...;  exact dDelta/dn = F(w) = -0.0628037;  total dA/dn|_0 = -0.44626  OK
+   w= 0.30: fit Delta A = -1.06e-07 + -0.252624 n + +0.14598 n^2 ...;  exact dDelta/dn = F(w) = -0.2526264;  total dA/dn|_0 = -0.63608  OK
+   w= 1.00: fit Delta A = -1.68e-07 + -0.499120 n + +0.19779 n^2 ...;  exact dDelta/dn = F(w) = -0.4991230;  total dA/dn|_0 = -0.88258  OK
+   w= 5.00: fit Delta A = -7.75e-08 + -0.909055 n + +0.06696 n^2 ...;  exact dDelta/dn = F(w) = -0.9090579;  total dA/dn|_0 = -1.29251  OK
+   w=50.00: fit Delta A = +1.70e-06 + -1.505438 n + -0.69499 n^2 ...;  exact dDelta/dn = F(w) = -1.5054206;  total dA/dn|_0 = -1.88887  OK
+   => finite part of A is 1 - gamma_E for every w, exactly (Delta A(0)=0 pointwise), O(n) coefficient F(w):
+      w/p^2=   1e-03  F=-0.001488   F/ln(w)=+0.0002
+      w/p^2=   1e-02  F=-0.014229   F/ln(w)=+0.0031
+      w/p^2=   1e-01  F=-0.112521   F/ln(w)=+0.0489
+      w/p^2=   1e+00  F=-0.499123   F/ln(w)=+nan
+      w/p^2=   1e+01  F=-1.090634   F/ln(w)=-0.4737
+      w/p^2=   1e+02  F=-1.681306   F/ln(w)=-0.3651
+      w/p^2=   1e+03  F=-2.260128   F/ln(w)=-0.3272
+      w/p^2=   1e+04  F=-2.836264   F/ln(w)=-0.3079
+      w/p^2=   1e+05  F=-3.411976   F/ln(w)=-0.2964
+   large-w slope dF/dln w = -0.25003  (analytic: tower/defect term -> -1/4 per e-fold, i.e. Delta A ~ (1/2)[1-(w/p^2)^(n/2)] )
+   small-w: F -> 0 like w ln w: F(1e-3)=-1.49e-03, F(1e-2)=-1.42e-02
+
+(C) order of limits.  A_inf(n) = lim_{w->inf, n<0 fixed} A = 2 Gamma(-n/2) B(2,1+n/2):  A_inf + 2/n -> 3/2 - gamma_E = 0.922784, not 1 - gamma_E = 0.422784
+   n=-0.8: A(w=1e2,1e4,1e6,1e8) = 4.512712 4.604416 4.618516 4.620746;  A_inf = 4.621166;  ratios of (A-A_inf): 0.1544 0.1582 0.1585  (w^(n/2) predicts 0.1585)  OK
+   n=-0.4: A(w=1e2,1e4,1e6,1e8) = 6.160194 6.290712 6.342157 6.362630;  A_inf = 6.376172;  ratios of (A-A_inf): 0.3957 0.3980 0.3981  (w^(n/2) predicts 0.3981)  OK
+   A_inf + 2/n at n=-0.01: 0.932187;   A_DR + 2/n: 0.426615
+   A_inf + 2/n at n=-0.001: 0.923721;   A_DR + 2/n: 0.423168
+   Ward identity in the w->inf limit: L1_inf = 2 Gamma(-n/2)[B(1,2+n/2) - (n/2) B(2,1+n/2)] = A_inf: 6.7404942910 vs 6.7404942910
+
+(D) sterile partner, no defect (BMHV).  Remainder integrands derived independently (see report):
+    Feynman:  -n int t (s+t)^(-3-n/2) E = -n Gamma(-n/2) B(1+n/2,2+n/2);   gauge: (n/2) int s t (s+t)^(-4-n/2) E = (n/2) Gamma(-n/2) B(2+n/2,2+n/2)
+   n=-6e-01: Feynman 1.70433090  gauge -0.24854826  -> (5+xi)/6 at xi=1: 1.704331; xi=0: 1.455783 (5/6=0.833333)  my integrator: 1.704331, -0.248548
+   n=-4e-01: Feynman 1.39282914  gauge -0.21428141  -> (5+xi)/6 at xi=1: 1.392829; xi=0: 1.178548 (5/6=0.833333)  my integrator: 1.392829, -0.214281
+   n=-2e-01: Feynman 1.16644879  gauge -0.18746498  -> (5+xi)/6 at xi=1: 1.166449; xi=0: 0.978984 (5/6=0.833333)  my integrator: 1.166449, -0.187465
+   n=-1e-01: Feynman 1.07688089  gauge -0.17638566  -> (5+xi)/6 at xi=1: 1.076881; xi=0: 0.900495 (5/6=0.833333)
+   n=-5e-02: Feynman 1.03697062  gauge -0.17136379  -> (5+xi)/6 at xi=1: 1.036971; xi=0: 0.865607 (5/6=0.833333)
+   n=-1e-03: Feynman 1.00071194  gauge -0.16675752  -> (5+xi)/6 at xi=1: 1.000712; xi=0: 0.833954 (5/6=0.833333)
+   n=-1e-06: Feynman 1.00000071  gauge -0.16666676  -> (5+xi)/6 at xi=1: 1.000001; xi=0: 0.833334 (5/6=0.833333)
+   (author: 1.16645, 1.07688, 1.03697 and 0.18746, 0.17639, 0.17136 at n=-0.2,-0.1,-0.05)
+
+ALL OK

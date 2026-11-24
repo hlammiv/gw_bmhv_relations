@@ -1,0 +1,7 @@
+bb   ct graph-projections 120 (old 120); depend on c3: 16, on c4: 4; mismatches at BM values: 0
+bh   ct graph-projections 24 (old 24); depend on c3: 3, on c4: 0; mismatches at BM values: 0
+hb   ct graph-projections 72 (old 72); depend on c3: 20, on c4: 0; mismatches at BM values: 0
+hh   ct graph-projections 18 (old 18); depend on c3: 0, on c4: 0; mismatches at BM values: 0
+hb2  ct graph-projections 72 (old 72); depend on c3: 16, on c4: 0; mismatches at BM values: 0
+bh2  ct graph-projections 24 (old 24); depend on c3: 3, on c4: 0; mismatches at BM values: 0
+ALL MATCH

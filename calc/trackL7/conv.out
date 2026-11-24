@@ -1,0 +1,16 @@
+=== convention BM
+  ghost X pole [CA S2]: (9*ep*xi**2 + 175*ep - 72)/(288*ep**2)
+  ghost Y pole [CA S2]: (17*ep + 12)*(xi - 1)*(xi + 1)/(1728*ep**2)
+  ghost X finite (L=0) [CA S2]: -(63*xi**2 - 11495)/3456
+  ghost Y finite (L=0) [CA S2]: -(311*xi**2 + 1536*xi - 4727)/20736 ; L^1 coeff (7*xi**2 + 8*xi - 31)/288
+  psibar psi O(eta) [C2 S2]: pole 0 ; finite L*(7*xi**2/180 + xi/30 - 53/180) - 347*xi**2/5400 - 281*xi/5400 + 2039/2700
+  C2S2 ST violation Sigma - (A+B) at eta^0 (ghost, Rbar c psi have no C2S2 part): -(471*xi**2 - 92*xi - 16779)/43200
+=== convention SW
+  ghost X pole [CA S2]: (9*ep*xi**2 - 5*ep - 72)/(288*ep**2)
+  ghost Y pole [CA S2]: (17*ep + 12)*(xi - 1)*(xi + 1)/(1728*ep**2)
+  ghost X finite (L=0) [CA S2]: -7*(9*xi**2 - 1025)/3456
+  ghost Y finite (L=0) [CA S2]: -(311*xi**2 + 1536*xi - 4727)/20736 ; L^1 coeff (7*xi**2 + 8*xi - 31)/288
+  psibar psi O(eta) [C2 S2]: pole 0 ; finite L*(7*xi**2/180 + xi/30 - 53/180) - 347*xi**2/5400 - 281*xi/5400 + 457/1350
+  C2S2 ST violation Sigma - (A+B) at eta^0 (ghost, Rbar c psi have no C2S2 part): -(471*xi**2 - 92*xi + 1221)/43200
+  SW - BM violation: -5/12
+  SW violation vs 2312.11291 TrY^2Y^2 finite ct (471xi^2-92xi+1221)/43200, up to sign: 0

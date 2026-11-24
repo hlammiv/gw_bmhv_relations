@@ -1,0 +1,18 @@
+lam=  1.0 EE: lam^4 SE = +0.000000e+00-2.557749e-02j   lam^4 V = +0.000000e+00+1.170876e-02j   lam^4 total = +0.000000e+00-1.386873e-02j
+lam=  1.0 cc: lam^4 SE = +0.000000e+00-5.711010e-03j   lam^4 V = +0.000000e+00+4.616155e-03j   lam^4 total = +0.000000e+00-1.094854e-03j
+lam=  2.0 EE: lam^4 SE = +0.000000e+00-2.160675e-02j   lam^4 V = +0.000000e+00+2.132467e-03j   lam^4 total = +0.000000e+00-1.947429e-02j
+lam=  2.0 cc: lam^4 SE = +0.000000e+00-9.782359e-03j   lam^4 V = +0.000000e+00+5.191720e-03j   lam^4 total = +0.000000e+00-4.590639e-03j
+lam=  4.0 EE: lam^4 SE = +0.000000e+00-2.074077e-02j   lam^4 V = +0.000000e+00+5.032545e-03j   lam^4 total = +0.000000e+00-1.570823e-02j
+lam=  4.0 cc: lam^4 SE = +0.000000e+00-1.034577e-02j   lam^4 V = +0.000000e+00+4.024194e-03j   lam^4 total = +0.000000e+00-6.321578e-03j
+lam=  8.0 EE: lam^4 SE = +0.000000e+00-1.298424e-02j   lam^4 V = +0.000000e+00+5.048218e-03j   lam^4 total = +0.000000e+00-7.936020e-03j
+lam=  8.0 cc: lam^4 SE = +0.000000e+00-6.583435e-03j   lam^4 V = +0.000000e+00+2.909063e-03j   lam^4 total = +0.000000e+00-3.674371e-03j
+lam= 16.0 EE: lam^4 SE = +0.000000e+00-3.557158e-03j   lam^4 V = +0.000000e+00+7.960006e-04j   lam^4 total = +0.000000e+00-2.761157e-03j
+lam= 16.0 cc: lam^4 SE = +0.000000e+00-1.840941e-03j   lam^4 V = +0.000000e+00+4.949887e-04j   lam^4 total = +0.000000e+00-1.345952e-03j
+EE: local exponents SE: -4.243, -4.059, -4.676, -5.868;  total: -3.510, -4.310, -4.985, -5.523
+FAIL EE: SE class ~ |K|^-4 (log-divergent in d^4K)  -5.868
+FAIL EE: total falls faster than the classes  |total/SE| = 7.76e-01 at lam = 16.0
+cc: local exponents SE: -3.224, -3.919, -4.652, -5.838;  total: -1.932, -3.538, -4.783, -5.449
+FAIL cc: SE class ~ |K|^-4 (log-divergent in d^4K)  -5.838
+FAIL cc: total falls faster than the classes  |total/SE| = 7.31e-01 at lam = 16.0
+
+FAILED: ['EE: SE class ~ |K|^-4 (log-divergent in d^4K)', 'EE: total falls faster than the classes', 'cc: SE class ~ |K|^-4 (log-divergent in d^4K)', 'cc: total falls faster than the classes']

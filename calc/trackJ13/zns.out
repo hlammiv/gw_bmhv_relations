@@ -1,0 +1,8 @@
+('NS1', 'A') bare Gram form factors, POLES ONLY [gamma^mu-type, p^mu pslash-type]: [[0, 1 - eta], [0, 0]]
+('NS1', 'V') bare Gram form factors, POLES ONLY [gamma^mu-type, p^mu pslash-type]: [[0, 1 - eta], [0, 0]]
+('NS2', 'A') bare Gram form factors, POLES ONLY [gamma^mu-type, p^mu pslash-type]: [[eta**2/2 - eta + 1/2, eta**2 - 6*eta + 17/4], [0, -2*eta**2 + 4*eta - 2]]
+('NS2', 'V') bare Gram form factors, POLES ONLY [gamma^mu-type, p^mu pslash-type]: [[eta**2/2 - eta + 1/2, eta**2 - 2*eta + 1/4], [0, -2*eta**2 + 4*eta - 2]]
+('NSf', 'A') bare Gram form factors, POLES ONLY [gamma^mu-type, p^mu pslash-type]: [[0, -11/3], [0, 0]]
+('NSf', 'V') bare Gram form factors, POLES ONLY [gamma^mu-type, p^mu pslash-type]: [[0, -1], [0, 0]]
+('PS', 'A') bare Gram form factors, POLES ONLY [gamma^mu-type, p^mu pslash-type]: [[0, -6], [0, 0]]
+pure singlet (bare) poles, tree units: [-6, 0]

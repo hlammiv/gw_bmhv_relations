@@ -1,0 +1,22 @@
+(0) cut (0.5,2): 2D explicit expansion: |L1 - formula| = 7.4e-09; |F1 - f[l',l] L1| = 3.2e-09 (scale 0.11); |F2(p,p) - DK| = 4.4e-09 (scale 0.07)
+    Ward identity for V^W holds
+(0b) 2D 8x8 end-to-end, linear (Wilson): Sigma(0) scalar from explicit gauged operator + exact Gaussian mode sum = +0.32699144, from the vertex formulas = +0.32699165, max dev 2.1e-07
+(0b) 2D 8x8 end-to-end, cut (0.5,2): Sigma(0) scalar from explicit gauged operator + exact Gaussian mode sum = +0.07415754, from the vertex formulas = +0.07415754, max dev 3.6e-09
+(b') tadpole identity sum_mu T^W_mu(0;k) = f(lam_k)/lam_k + (d-1) f'(0) holds; f'(0) = 0 for every cut-out f
+--- N = 24:  linear f (Wilson): scalar Sigma(0)/g^2 = +0.325742
+    cut (0.5,2) : scalar Sigma(0)/g^2 = +0.082214   max|scalar integrand| for phat^2(k) <= lam0: 0.0e+00   g5 part 1.3e-20  longitudinal scalar = +2.0e-18
+    cut (1,3)   : scalar Sigma(0)/g^2 = +0.076142   max|scalar integrand| for phat^2(k) <= lam0: 0.0e+00   g5 part 1.4e-20
+    cut (0.1,1) : scalar Sigma(0)/g^2 = +0.088316   max|scalar integrand| for phat^2(k) <= lam0: 0.0e+00   g5 part 8.3e-21
+    cut (0.02,0.2): scalar Sigma(0)/g^2 = +0.092168   max|scalar integrand| for phat^2(k) <= lam0: 0.0e+00   g5 part 1.3e-20
+--- N = 32:  linear f (Wilson): scalar Sigma(0)/g^2 = +0.325719
+    cut (0.5,2) : scalar Sigma(0)/g^2 = +0.082297   max|scalar integrand| for phat^2(k) <= lam0: 0.0e+00   g5 part 6.9e-18  longitudinal scalar = +1.3e-18
+    cut (1,3)   : scalar Sigma(0)/g^2 = +0.076131   max|scalar integrand| for phat^2(k) <= lam0: 0.0e+00   g5 part 6.9e-18
+    cut (0.1,1) : scalar Sigma(0)/g^2 = +0.088303   max|scalar integrand| for phat^2(k) <= lam0: 0.0e+00   g5 part 2.9e-20
+    cut (0.02,0.2): scalar Sigma(0)/g^2 = +0.092259   max|scalar integrand| for phat^2(k) <= lam0: 0.0e+00   g5 part 6.9e-18
+--- N = 48:  linear f (Wilson): scalar Sigma(0)/g^2 = +0.325715
+    cut (0.5,2) : scalar Sigma(0)/g^2 = +0.082297   max|scalar integrand| for phat^2(k) <= lam0: 0.0e+00   g5 part 2.7e-20  longitudinal scalar = +1.4e-18
+    cut (1,3)   : scalar Sigma(0)/g^2 = +0.076123   max|scalar integrand| for phat^2(k) <= lam0: 0.0e+00   g5 part 2.3e-20
+    cut (0.1,1) : scalar Sigma(0)/g^2 = +0.088311   max|scalar integrand| for phat^2(k) <= lam0: 0.0e+00   g5 part 2.4e-20
+    cut (0.02,0.2): scalar Sigma(0)/g^2 = +0.092282   max|scalar integrand| for phat^2(k) <= lam0: 0.0e+00   g5 part 6.9e-18
+(b') lam1 -> 0 limit predicted 0.325715 - 3 (r/2) Z0 = 0.0933; cut (0.02,0.2) gives 0.0923
+ALL CHECKS PASSED

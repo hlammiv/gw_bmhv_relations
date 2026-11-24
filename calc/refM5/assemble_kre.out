@@ -1,0 +1,20 @@
+CK = -I/4
+== Kreimer, one loop, reading E2
+   H0   ep^0: 4
+   H0   ep^1: 8
+   H1   ep^1: -4*a
+   H2   ep^0: 4*(a**2 + b**2)/3
+   H2   ep^1: 8*a**2/3
+   S1   ep^0: -4*(a**2 + b**2)/3
+   S1   ep^1: 4*(3*Lq - 8)*(a**2 + b**2)/9
+   tot  ep^0: 4
+   tot  ep^1: 4*(3*Lq*a**2 + 3*Lq*b**2 - 2*a**2 - 9*a - 8*b**2 + 18)/9
+== Kreimer, two loops, Feynman part, reading E2
+   H0   ep^0: 4
+   H2   ep^-1: 2*(a**2 + b**2)/3
+   H2   ep^0: -37*(a**2 + b**2)/9
+   S1   ep^-1: -4*(a**2 + b**2)/3
+   S1   ep^0: 4*(3*Lq + 1)*(a**2 + b**2)/9
+   S2   ep^-1: 2*(a**2 + b**2)/3
+   S2   ep^0: -(4*Lq - 11)*(a**2 + b**2)/3
+   tot  ep^0: 4

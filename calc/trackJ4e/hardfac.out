@@ -1,0 +1,13 @@
+bare hard factor: h0 = (-1/6*I)*(5 + xi) ; h1 = 0
+bare: H_eff/i = e^{ep gE}/Gamma(1-ep)(-h0)/i = (5 + xi)/6 - (ep^2*Pi^2*(5 + xi))/72 + (ep^3*(5 + xi)*PolyGamma[2, 1])/36
+   its ep^0 part minus (5+xi)/6 = 0
+dressed: h0 = ((-1/360*I)*(153 + 4*xi + 3*xi^2))/ep - I/180*(31 + 3*xi + 6*xi^2)
+dressed: h1 = (I/360*(153 + 4*xi + 3*xi^2))/ep + I/21600*(6219 + 812*xi + 969*xi^2) - I/144000*ep*(-192183 - 9884*xi - 5933*xi^2 + 30600*zeta2 + 800*xi*zeta2 + 600*xi^2*zeta2)
+dressed: H_eff = (I/720*(153 + 4*xi + 3*xi^2))/ep + I/43200*(1221 - 92*xi + 471*xi^2) - I/288000*ep*(192183 + 9884*xi + 5933*xi^2) + I/116640000*ep^2*(-50836473 - 6965804*xi - 7797723*xi^2 + 6747300*zeta2 + 1220400*xi*zeta2 + 672300*xi^2*zeta2 + 5022000*PolyGamma[2, 1] + 216000*xi*PolyGamma[2, 1] + 162000*xi^2*PolyGamma[2, 1] - 33939000*PolyGamma[2, 2] - 972000*xi*PolyGamma[2, 2] - 729000*xi^2*PolyGamma[2, 2] + 4320000*PolyGamma[2, 4] - 270000*PolyGamma[2, 5] + 270000*xi*PolyGamma[2, 5] + 81000*PolyGamma[2, 6] - 162000*xi*PolyGamma[2, 6] + 81000*xi^2*PolyGamma[2, 6])
+   [H_eff]_{ep<=0}/i - x^(2)[Y^2 TrY^2] (Paper II) = 0
+   H1 = [H_eff]_{ep^1} = (-1/288000*I)*(192183 + 9884*xi + 5933*xi^2) ;  at xi = 1: (-13*I)/18
+RESULT H1 InputForm[(-1/288000*I)*(192183 + 9884*xi + 5933*xi^2)]
+RESULT Heff InputForm[(I/720*(153 + 4*xi + 3*xi^2))/ep + I/43200*(1221 - 92*xi + 471*xi^2) - I/288000*ep*(192183 + 9884*xi + 5933*xi^2) + I/116640000*ep^2*(-50836473 - 6965804*xi - 7797723*xi^2 + 6747300*zeta2 + 1220400*xi*zeta2 + 672300*xi^2*zeta2 + 5022000*PolyGamma[2, 1] + 216000*xi*PolyGamma[2, 1] + 162000*xi^2*PolyGamma[2, 1] - 33939000*PolyGamma[2, 2] - 972000*xi*PolyGamma[2, 2] - 729000*xi^2*PolyGamma[2, 2] + 4320000*PolyGamma[2, 4] - 270000*PolyGamma[2, 5] + 270000*xi*PolyGamma[2, 5] + 81000*PolyGamma[2, 6] - 162000*xi*PolyGamma[2, 6] + 81000*xi^2*PolyGamma[2, 6])]
+RESULT HeffBare InputForm[((5 + xi)*(12 - ep^2*Pi^2 + 2*ep^3*PolyGamma[2, 1]))/72]
+PY Heff1 = (407*I)/14400 + ((17*I)/80)/ep - ((64061*I)/96000)*ep - ((23*I)/10800)*xi + ((I/180)*xi)/ep - ((2471*I)/72000)*ep*xi + ((157*I)/14400)*xi**2 + ((I/240)*xi**2)/ep - ((5933*I)/288000)*ep*xi**2
+PY HeffBare1 = (5*I)/6 + (I/6)*xi - ((5*I)/12)*ep**2*z2 - (I/12)*ep**2*xi*z2

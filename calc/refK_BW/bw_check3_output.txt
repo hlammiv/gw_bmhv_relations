@@ -1,0 +1,5 @@
+== A. projections (4.21), ratio to tree, as polynomials in n and in eps (n=-2eps) ==
+D=6: |T1 - (T1n - 4 T2 + 4 T3)| = 0.0e+00; |Q + 4 T1n| = 0.0e+00; |Q + 4 (T1 + 4 T2 - 4 T3)| = 0.0e+00; |Q + 4 (T1 + 2 T2 - 2 T3)| [as printed] = 3.2e+01
+      projections (4D Gamma_+) / tree:  T1n (-0-0j)  T2 (-0-0j)  T3 (-0-0j)
+D=8: |T1 - (T1n - 4 T2 + 4 T3)| = 0.0e+00; |Q + 4 T1n| = 0.0e+00; |Q + 4 (T1 + 4 T2 - 4 T3)| = 0.0e+00; |Q + 4 (T1 + 2 T2 - 2 T3)| [as printed] = 3.2e+01
+      projections (4D Gamma_+) / tree:  T1n (-0-0j)  T2 (-0-0j)  T3 (-0-0j)

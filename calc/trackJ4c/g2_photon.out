@@ -1,0 +1,22 @@
+[1] one loop: fixed-mode c0 = 1/3   N1 = -c0 = -1/3   [J4b/Paper I: -1/3]
+    direct d-dim one loop (no defect identity): N1 = -1/3
+    c_f = (xi + 5)/6
+
+[2] groups (Gamma, mu); q = k (the defect lines), p^4 coefficient /pbar^4:
+  V   c1 = (43*xi - 23)/360 + xi/(3*epsilon)
+      c0(forest ct) = -xi/(3*epsilon) ; pole(c0+c1) = 0 ; delta-res [0, 0, 0]
+      soft region alpha=0: c0 = (xi + 5)/18 ; lower-power pieces []
+      rule contribution = -(83*xi + 177)/720 + xi/(6*epsilon)   (7s)
+  Sa  c1 = -(39*xi + 16)/360 - xi/(6*epsilon)
+      c0(forest ct) = xi/(6*epsilon) ; pole(c0+c1) = 0 ; delta-res [0, 0, 0]
+      rule contribution = (39*xi + 16)/720 - xi/(12*epsilon)   (7s)
+  Sb  c1 = -(39*xi + 16)/360 - xi/(6*epsilon)
+      c0(forest ct) = xi/(6*epsilon) ; pole(c0+c1) = 0 ; delta-res [0, 0, 0]
+      rule contribution = (39*xi + 16)/720 - xi/(12*epsilon)   (9s)
+
+[3] finite counterterm graphs (c_f on either loop line), direct d-dim, no defect identity:
+    N_cf = (xi + 5)/9    [J4b direct c_f part: (5+xi)/9]
+
+[4] RULE N = (5*xi + 17)/48   target (17+5xi)/48 ; difference 0
+    literal (weight 1) N = (11*xi + 31)/72   [J4: (31+11xi)/72]
+done in 10s

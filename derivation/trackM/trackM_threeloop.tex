@@ -1,0 +1,116 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref,slashed}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\Y}{\mathcal{Y}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\veps}{\varepsilon}
+\newcommand{\script}[1]{\texttt{calc/trackM2/#1}}
+\newcommand{\tagD}{\textbf{[D]}}
+\newcommand{\tagS}{\textbf{[S]}}
+\newcommand{\tagA}{\textbf{[A]}}
+\newcommand{\tagO}{\textbf{[O]}}
+\sloppy
+\title{Track M, three loops: the $\Y^2\Tr\Y_R^5$ fermion--photon vertex in BMHV\\ and in reading-point schemes}
+\author{}\date{}
+\begin{document}\maketitle
+
+\noindent Tags: \tagD\ derived in the text; \tagS\ computed by a script in \texttt{calc/trackM2/} (\texttt{run\_all.sh}, python/sympy, about five minutes, $<1$\,GB); \tagA\ argued (rests on a general theorem or an assumption that is stated); \tagO\ open. Paper~II is 2312.11291, Paper~I 2109.11042, Paper~IV 2506.12253. Conventions as in \texttt{trackM.tex}: $a=e^2/16\pi^2$, $d=4-2\eps$, vertex $ie\Y\bar\gamma^\mu P_R$ (Paper~I sign; Paper~II has $e\to-e$), $\veps^{0123}=+1$, $\overline{\rm MS}$ with $e^{\eps\gamma_E}$ per loop. The blob coefficient is defined by
+\[
+i\Gamma^{\mu_1\mu_2\mu_3}_{AAA}(k,-k,0)=-a^Le\,\Tr\Y_R^{2L+1}\,\mathcal K(k)\,\bar\veps^{\mu_1\mu_2\mu_3\sigma}\bar k_\sigma ,
+\]
+the vertex at zero photon momentum by $i\Gamma^\mu_{\psi\bar\psi A}(p,p,0)\supset ia^3e\,\Y^2\Tr\Y_R^5\,[x\,\bar\gamma^\mu+y\,\bar p^\mu\bar{\slashed p}/\bar p^2]P_R$, $p$ four-dimensional, $L=\ln(-p^2/\mu^2)$. With this normalization Track~H's two-loop $\Y^2\Tr\Y_R^3$ vertex is $x=-\frac1\eps-\frac72+2L$, $y=-\frac43$.
+
+\paragraph{Revision after the referee report} (\texttt{referee\_report\_threeloop.md}, code \texttt{calc/refM2/}). The referee reproduced every number of this note by an independent method (covariant tensor reduction with the $O(d-1)$ Weingarten function instead of hat splitting, own Dirac algebra, routing, one-loop integrals and series; only the two-loop $F$ engine was reused, after six IBP identities, the family symmetries and the factorized boundary were checked), at general $\xi$. Changes: (1) reading-point section: ``consistent'' replaced by ``no non-local violation''; the Ward identity requires $x=0$, which is shown only for the internal-vertex slot; the Standard Model sentence about $Z_1=Z_2$, which was backwards, is rewritten; (2) the evanescent $-\xi/24$ of the pole is credited to both evanescent effects; (3) the finiteness of the reading-point blob for $u\ne0$ is argued, \tagA; (4) the two caveats of the region argument are named; (5) $x_{\rm fin}$ is the same in MS and $\overline{\rm MS}$; (6) the general-$\xi$ result now rests on two independent computations. \texttt{trackM.tex} is corrected where it stated the three-loop reading-point inference.
+
+\section{What was open}
+\texttt{trackM.tex} quoted Paper~II for the three-loop $\Y^2\Tr\Y_R^5$ vertex term (``pole $\frac58$ in the vertex with no self-energy partner, finite counterterm $\frac{215}{96}-7\zeta_3$''), did not derive or check it, and listed as unverified ``the three-loop consequence for $\Y^2\Tr\Y_R^5$ in a reading-point scheme''. The referee's MAJOR~3 ($K_2=\mathcal A_2$ at two loops rests on continuity) was also open.
+
+\paragraph{Quotation checked.} Paper~II, \texttt{main.tex}: Eq.~(\texttt{Eq:AfermionInv}) contains $\frac{2430}{3888}\Tr(\Y_R^5)\Y_R=\frac58\Tr\Y_R^5\Y_R$; Eq.~(\texttt{Eq:AfermionBreak}) $-\frac1{18}\cdot\frac{45}4=-\frac58$; Eq.~(\texttt{Eq:FfermionBreak}) $(\frac{215}{96}-7\zeta_3)\Y_R\Tr\Y_R^5$; Eqs.~(\texttt{Eq:FermionSelfEnergy\_3-Loop}), (\texttt{Eq:FFA\_3-Loop}): the self-energy carries $\mathcal A^{\rm inv}+\mathcal A^{\rm break}$ (sum $0$ for this structure), the vertex $\Y_R\mathcal A^{\rm inv}$. All three-loop results of Paper~II are for $\xi=1$. Translation: the vertex counterterm relative to the tree vertex is $-a^3\Y\Tr\Y^5\cdot\frac58/\eps$ in either sign convention, so Paper~II says $x_{\rm pole}=+\frac58$; the finite counterterm $S^3_{\rm fct}\supset-a^3F\,\bar\psi i\bar{\slashed\partial}P_R\psi$ restores $\Gamma^\mu(p,p,0)=$ (kinetic coefficient)$\times$tree, and since the self-energy has no such term, $x_{\rm fin}=-F=7\zeta_3-\frac{215}{96}$. The same dictionary applied at two loops maps Paper~II's $\frac{3\xi^2+519\xi+4558}{1440}\to\frac{127}{36}$ onto Track~H's Ward violation $-\frac{127}{36}$, which fixes the sign.
+
+\section{Structure (derived)}
+\paragraph{Topology \tagD.} At $O(e^7)$ the charge structure $\Y^2\Tr\Y_R^5$ needs a closed loop with five vertices: one external photon, two photons to the open line, one internal photon. Hence the vertex at $q=0$ is exactly one outer loop over the two-loop blob at $(k,-k,0)$, the zero-momentum leg being the external photon. The self-energy has no such term (a closed odd loop attached by a single photon is a tadpole). Counterterm graphs: one-loop fermion counterterms ($\propto\Y^2$) inside a closed triangle give $\Tr(\Y^3\Y^2)$ and belong to the same blob. No other three-loop subgraph is divergent: any subgraph that cuts the closed loop has at least four fermion legs, the subgraph without the internal photon is $\bar\psi\psi AAA$ ($\omega=-2$). The gauge part of the two outer photons drops ($\bar k_\nu\bar\veps^{\nu\rho\mu\sigma}\bar k_\sigma=0$), so $\xi$ enters only through the blob.
+
+\paragraph{Blob.} After one-loop subrenormalization, with $u\equiv\hat k^2/k^2$ (the outer loop momentum is $d$-dimensional; the only tensor is $\bar\veps^{\mu\nu\rho\sigma}\bar k_\sigma$, all coefficients are polynomials in $u$):
+\begin{equation}
+\mathcal K_2(k)=D(\eps,u)(-k^2)^{-2\eps}+C(\eps,u)(-k^2)^{-\eps},\qquad C=\frac\xi\eps J-c_f(3K+J),\quad c_f=\frac{5+\xi}6 .\label{eq:blob}
+\end{equation}
+$K$ is the one-loop triangle, $J$ the triangle with one factor $\hat q^2/D_q$ on one line, summed over lines. This uses the identities $P_R\slashed qP_L=\bar{\slashed q}P_L$ and $P_R\slashed q\bar{\slashed q}P_R\slashed qP_L=\bar q^2\bar{\slashed q}P_L$, so a kinetic insertion $c\,\bar\psi i\bar{\slashed\partial}P_R\psi$ on a line equals $-c(1+\hat q^2/D_q)$ times the line and the symmetric singular counterterm $-\frac\xi\eps$(kinetic$+$vertex) leaves only $\frac\xi\eps J$ \tagD.
+
+\paragraph{Outer integral \tagD.} For the outer one-loop integral $I_n(j)$ of the open line times $u^n(-k^2)^{-j\eps}$: $I_0(j)=(-p^2)^{-(j+1)\eps}[\mathcal A/((j+1)\eps)+O(1)]$ with $j$-independent $\mathcal A$; for $n\ge1$ the hat moment gives a factor $O(\eps)$, so $I_n(j)=\alpha_n/(j+1)+O(\eps)$ with $j$-independent $\alpha_n$. Write $D=D^{(-1)}/\eps+D^{(0)}+\dots$ and likewise $C$, coefficientwise in $u^n$. Two inputs:
+\begin{itemize}
+\item finiteness of the subrenormalized blob for all $u$: $D^{(-1)}_n=-C^{(-1)}_n$;
+\item the two-loop Adler--Bardeen zero of Track~M at $u=0$: $D^{(0)}_0+C^{(0)}_0=0$ (and $D_0^{(-1)}=C_0^{(-1)}=0$).
+\end{itemize}
+Then the three-loop vertex has a single pole and
+\begin{equation}
+x_{\rm pole}=\tfrac13\,{\rm Pole}\big[X_1\big],\qquad L\text{-coefficient}=-\textstyle\sum_j(j+1)\,{\rm Res}X_j=0,\label{eq:third}
+\end{equation}
+where $X_1$ is the two-loop counterterm graph (outer loop over $C$) and $X_2$ the pure three-loop graph. The pole is non-zero because the two pieces scale with different powers of $k^2$; the logarithm cancels because their sum vanishes. The non-local $y$ is $j$-independent at $O(\eps^0)$ and cancels for the same reason. So in BMHV the $\Y^2\Tr\Y_R^5$ vertex is a \emph{local}, divergent Ward-identity breaking, fixed at the pole level by one-loop counterterm insertions alone, given the Adler--Bardeen zero.
+
+\section{Computation}
+\paragraph{Method \tagS.} All BMHV numerators are four-dimensional; Dirac algebra with explicit $4\times4$ matrices in a frame; bar scalar products written as full minus hat. Hat parts of $l=xk+u_\perp$ are integrated with exact $O(d-1)$ orbit averages: one loop by a closed formula; two loops for the pair $(u_1,u_2)$ at fixed Gram matrix, splitting the transverse space into the direction of $\hat k-u k$ (dimension 1), the rest of the hat space ($n_h-1$) and the rest of the bar space (3), and solving the Wishart moment system. Massless integrals: one-loop $G(a,b)$ with $\eps$-dependent indices; two-loop $F(a_1..a_5)$ by the triangle rule (\script{engine.py}, left by the earlier attempt; checked here: $G$ against the Gamma-function formula, $F(1,1,1,1,1)=6\zeta_3$ and three IBP identities not used in the construction on 62 index sets, \script{t0\_integrals.py}).
+
+\paragraph{Validation \tagS} (\script{validate.py}, \script{twoloop.py}).
+\begin{center}\small\begin{tabular}{p{0.48\textwidth}p{0.45\textwidth}}\toprule
+quantity & result\\\midrule
+one-loop triangle $K(\eps,u)$ & $\frac43-\frac23u+\eps(\frac{26}9-\frac{10}9u)$; at $u=0$ Track~M's $\frac43+\frac{26}9\eps$\\
+$J(\eps,u)$ & $-\frac23u(1-u)+\eps(\frac43-\frac{28}9u+\frac{16}9u^2)$; $\frac\xi\eps J|_{u=0}=\frac43\xi$ (Track~M row)\\
+two-loop $\Y^2\Tr\Y_R^3$ vertex (outer loop over $K$) & $x=-\frac1\eps-\frac72$, $y=-\frac43$: Track~H and Paper~I, including the finite part, which needs the $u$-dependence\\
+two-loop blob, diagrams, $u=0$, $O(\eps^0)$ & Feynman part $\frac83$, $(1-\xi)$-coefficient $\frac23$: Track~M (independent code, python vs Mathematica)\\
+two-loop blob, pole & $D^{(-1)}=\frac23\xi\,u(1-u)=-C^{(-1)}$: finiteness for all $u$\\\bottomrule
+\end{tabular}\end{center}
+$D(\eps,u)$ to $O(\eps)$ is printed in \script{twoloop.out} (e.g.\ at $u=0$: $\frac83+\eps(\frac{31}2-12\zeta_3)$ and $(1-\xi)[\frac23+\frac{143}{36}\eps]$).
+
+\paragraph{Result \tagS} (\script{threeloop.py}, \script{threeloop.out}). General $\xi$:
+\begin{align}
+x&=\frac{5(4-\xi)}{24\,\eps}+\Big(-\frac{4081}{1200}+\frac{929}{800}\xi+\frac{181-6\xi}{25}\zeta_3\Big)+0\cdot L,\qquad y=0,\label{eq:res}\\
+\xi=1:\quad x&=\frac{5}{8\eps}+7\zeta_3-\frac{215}{96}.\nonumber
+\end{align}
+No $1/\eps^2$, no logarithm, no non-local term. At $\xi=1$ both numbers agree exactly with Paper~II ($\frac58$ and $-F$). The pieces: $X_2$ (pure three loop) $x=-\frac{5}{4\eps}-\frac{697}{72}+7\zeta_3$ (Feynman), $-\frac5{12\eps}-\frac{3067}{900}+\frac6{25}\zeta_3$ per $(1-\xi)$; $X_1$: $\frac{1}{\eps}J$-graph $-\frac9{8\eps}-\frac{1205}{288}$, $(3K+J)$-graph $-\frac3\eps-\frac{93}8$. The pole equals $\frac13{\rm Pole}[X_1]$ identically in $\xi$, as Eq.~\eqref{eq:third} requires. The $\zeta_3$ comes only from $X_2$. Because the $L$ coefficient vanishes, $x_{\rm fin}$ is unchanged by the per-loop rescaling $(4\pi e^{-\gamma_E})^\eps$, i.e.\ it is the same in MS and $\overline{\rm MS}$; the comparison with Paper~II is not convention sensitive.
+
+Decomposition of the pole: the non-evanescent part $\frac13\cdot\frac{\mathcal A}2c_1=\frac{5-\xi}6$ ($\mathcal A=-\frac32$, $c_1=\frac43\xi-\frac23(5+\xi)$, the Track~M counterterm rows), plus an evanescent part $\frac\xi3\cdot(-\frac18)$ $=-\frac13\cdot\frac23\xi\cdot\frac{\alpha_1-\alpha_2}2$ ($\alpha_1=\frac12$, $\alpha_2=\frac18$). It is the product of two evanescent effects: the $O(\eps^0)$ part $-\frac23u(1-u)$ of $J$ (a hat effect inside the triangle, which multiplies $\frac\xi\eps$) and the $O(\eps)$ hat moments $\alpha_n$ of the outer momentum. At $\xi=1$: $\frac23-\frac1{24}=\frac58$. Dropping either effect gives $\frac23$, not Paper~II's value.
+
+\paragraph{Restoring counterterm (new for $\xi\neq1$).} In Paper~II's notation the $\Y_R\Tr\Y_R^5$ entry of $\mathcal F^{3,\rm break}_{\bar\psi\psi}$ is $-x_{\rm fin}=\frac{4081}{1200}-\frac{929}{800}\xi-\frac{181-6\xi}{25}\zeta_3$, i.e.\ $S^3_{\rm fct}\supset a^3x_{\rm fin}\,\Y\Tr\Y_R^5\,\bar\psi i\bar{\slashed\partial}P_R\psi$; equivalently a vertex term of opposite sign. The singular part is the vertex-only counterterm $-a^3\frac{5(4-\xi)}{24\eps}\Y^2\Tr\Y_R^5\,e\bar\psi\bar{\slashed A}P_R\psi$ (no kinetic partner). Status: the general-$\xi$ values rest on two independent computations (this note and the referee's \texttt{calc/refM2/}, which agree symbol for symbol in every intermediate piece, e.g.\ $\partial x_{\rm fin}/\partial\xi=\frac{929}{800}-\frac6{25}\zeta_3$) \tagS; the literature check is at $\xi=1$ only.
+
+\section{Other $\gamma_5$-odd structures at three loops}
+By counting vertices on closed loops (odd loops are $\gamma_5$-odd) \tagD: $\bar\psi\psi$: none. $\bar\psi\psi A$: $\Y^2\Tr\Y_R^5$ (above); $\Y^4\Tr\Y_R^3$, $\Y^2\Tr\Y_R^2\Tr\Y_R^3$ vanish with the anomaly condition. $AA$, $AAAA$: only products containing $\Tr\Y_R^3$; $(\Tr\Y_R^5)^2$ first at four loops in $AAAA$ (Paper~IV), at five loops in $AA$. $AAA$: new structures $\Tr\Y_R^7$ and $\Tr\Y_R^5\Tr\Y_R^2$ (three-loop three-photon function and the $AAc$ breaking); Adler--Bardeen requires their breaking to vanish once the two-loop finite fermion counterterms are included. Paper~II's ``$\propto\Tr\Y_R^3=0$'' is the only statement; not computed here \tagO. Five-photon functions ($\Tr\Y^5$ one loop, $\Tr\Y^7$ two loops, \dots) are convergent and need no counterterm.
+
+\section{Anticommuting $\gamma_5$ with a reading point}
+\paragraph{Derived given Track~M's two-loop numbers.} In a scheme with $d$-dimensional anticommuting algebra on open lines and one four-dimensional $\gamma_5$ at a chosen slot of the closed loop, the $\overline{\rm MS}$ fermion counterterms are symmetric and cancel in the closed loop, so the blob is $D'(\eps,u)(-k^2)^{-2\eps}$ alone. It is finite: Track~M found no pole at $u=0$; after subtraction of the one-loop subdivergences a remaining pole would be local, hence polynomial in $k$ and independent of $u$, so its absence at $u=0$ implies absence for all $u$ \tagA. (With a reading point Bose symmetry is broken, so a local pole $\veps^{\mu_1\mu_2\mu_3\sigma}(k_1-k_2)_\sigma$ is not excluded by symmetry; only the $u=0$ computation excludes it.) With $k'_2\equiv D'_0(0)$ the coefficient measured at the zero-momentum leg (Track~M table, \texttt{trackM.tex} Sec.~4), the same outer integral gives
+\begin{equation}
+x=k'_2\Big(-\frac1{2\eps}+\frac32L\Big)+\text{const},\qquad y=-k'_2 .\label{eq:ndr}
+\end{equation}
+\tagD\ for pole, $L$ and $y$; the constant needs $D'$ to $O(\eps)$ and the $d$-dimensional treatment of $\veps$ against the open line, which is prescription-dependent and not computed \tagO. Since the self-energy has no $\Y\Tr\Y_R^5$ term, the Ward identity $\Gamma^\mu(p,p,0)\propto\partial\Sigma/\partial p_\mu$ demands $\Gamma^\mu_{\Y^2\Tr\Y^5}(p,p,0)=0$, i.e.\ $x=0$ and $y=0$. Any $k'_2\ne0$ is a non-local violation at three loops that no counterterm removes. For $k'_2=0$ only the pole, $L$ and $y$ vanish; the constant is not computed, and a non-zero constant would be a finite Ward-identity violation needing a finite counterterm, which an anticommuting scheme is meant to avoid. Only for the internal-vertex slot ($D'\equiv0$ by the shift identity) is $x=0$ shown. For the ``outside'' rule the blobs read at legs 1 and 2 ($-2$ each at $u=0$) are not identically zero, so the constant of the Bose average is generically non-zero.
+\begin{center}\small\begin{tabular}{lcc}\toprule
+prescription (slot of $\gamma_5$ in the closed loop) & $k'_2$ & non-local violation?\\\midrule
+at the external-photon vertex ($\gamma^\nu\gamma_5$, $\gamma_5\gamma^\nu$, symmetrized) & 16 & yes: $-\frac8\eps+24L$, $y=-16$\\
+same, Bose-averaged over the three legs & $\frac{16}3$ & yes\\
+same with Larin's factor $1-4a\Y^2$ at the reading vertex & 0 & no; $x_{\rm const}$ untested\\
+at one of the internal vertices & 0 (identically in $\eps$) & no; $x=0$ exactly\\
+``outside'' rule, reading leg = external photon & 4 & yes\\
+``outside'' rule, Bose-averaged & 0 & no (pole, $L$, $y$); $x_{\rm const}$ untested\\
+BMHV with Paper~I/II counterterms & --- & no; Eq.~\eqref{eq:res}, local, removed by $S^3_{\rm fct}$\\\bottomrule
+\end{tabular}\end{center}
+So the three-loop vertex is prescription dependent. The absence of a non-local violation requires exactly a vanishing two-loop anomaly coefficient at the leg that carries zero momentum; whether the Ward identity then holds without a finite counterterm ($x=0$) is shown only for the internal-vertex slot. This is the same condition as Track~M's two-loop Ward identity at that leg; the three-loop vertex at $q=0$ adds no new condition. It does test a different combination from the Bose average: the plain Bose-averaged external-vertex prescription fails. BMHV itself has a non-zero pole ($\frac{5(4-\xi)}{24}$) because its two pieces scale differently; that pole is a symmetry-breaking counterterm, not an inconsistency. The finite constants of the $k'_2=0$ prescriptions other than the internal slot, and their agreement with Eq.~\eqref{eq:res} up to an invariant field renormalization are not computed \tagO.
+
+\paragraph{Where in the Standard Model.} With $\Tr Y^5\ne0$ for anomaly-free hypercharges ($-\frac59$ per generation in the $Y=Q-T_3$ normalization), this term is the hypercharge three-loop fermion--$B$ vertex $\propto g'^7Y_f^2\Tr Y^5$, from the two-loop three-$B$ subgraph. In BMHV it needs the finite counterterm above; in an anticommuting scheme with the reading point at an internal vertex it vanishes identically, and the Ward identity ($Z_1=Z_2$ for this structure) holds; for other prescriptions with $k'_2=0$ a finite constant is not excluded, and if it is non-zero the Ward identity is violated at this order and must be restored by a finite counterterm, as in BMHV. With a wrong reading point (external vertex) it gives a divergent, non-local three-loop vertex, i.e.\ the first place in the SM where the reading-point choice for the pure-hypercharge odd trace would show up in a fermion Green function. \tagA: SM non-abelian and mixed traces ($\Tr Y^3T^aT^b$, \dots) and Yukawa couplings are not considered.
+
+\section{MAJOR 3: $K_2=\mathcal A_2$}
+\tagA. Expand $\Gamma(p_1,q,-p_1-q)$ for $q\to0$ at fixed Euclidean $p_1$ by regions (asymptotic expansion in small external momentum, a theorem for Euclidean limits). The hard region is the Taylor series in $q$, whose zeroth term is $\Gamma(p_1,0,-p_1)$ in dimensional regularization, i.e.\ $K_2$. Every other region has a massless co-graph containing the $q$ vertex. Its scaling is $q^{dL_s-n_f-2n_\gamma}$: one soft loop needs both fermion lines adjacent to the $q$ vertex, giving $q^{d-2}$; two soft loops leave four fermion lines and the photon, giving $q^{2d-6}$; three fermion lines and the photon give $q^{2d-5}$. All are $O(q^{2-4\eps})$ (a soft cycle through the photon forces the neighbouring fermion lines soft and becomes a two-loop soft subgraph; soft subgraphs without the $q$ vertex are scaleless). Hence $q_\nu\Gamma=q_\nu\Gamma(p_1,0,-p_1)+O(q^2)$, and comparing with the exact local breaking $\mathcal A\veps p_1p_3$ at $O(q)$ gives $K_2=\mathcal A_2$. The same holds for the counterterm graphs. This replaces ``continuity'' by the region bound. Two caveats: (i) the comparison uses the locality of the two-loop breaking, which holds because the one-loop breaking is restored ($\Tr\Y_R^3=0$ and $c_f$); (ii) it applies the Euclidean small-momentum expansion theorem to BMHV numerators, which is accepted but not proven here. It is not a calculation with two independent momenta, which is still not done. For the present note MAJOR~3 is not needed: the three-loop vertex at $q=0$ uses $\mathcal K_2(k)$ at $(k,-k,0)$ only, and its agreement with Paper~II tests that function (including $O(\eps)$ and hat parts), not $K_2=\mathcal A_2$.
+
+\section{Status}
+\begin{center}\small\begin{tabular}{p{0.62\textwidth}p{0.3\textwidth}}\toprule
+statement & status\\\midrule
+topology, absence of $\Y\Tr\Y^5$ in $\Sigma$, no other divergent subgraph & \tagD\\
+pole $=\frac13$Pole[counterterm graphs], no $L$, $y=0$, given finiteness and the two-loop AB zero & \tagD\\
+$x=\frac{5(4-\xi)}{24\eps}-\frac{4081}{1200}+\frac{929}{800}\xi+\frac{181-6\xi}{25}\zeta_3$ & \tagS, two independent codes; $=$ Paper~II at $\xi=1$\\
+two-loop blob reproduces Track~M ($\frac83$, $\frac23$) in an independent code & \tagS\\
+reading-point schemes: pole, $L$, $y$ in terms of $k'_2$; no non-local violation $\Leftrightarrow k'_2=0$ & \tagD\ given Track~M's $k'_2$ and finite $D'$ \tagA\\
+Ward identity $x=0$ in reading-point schemes & internal slot only; otherwise \tagO\\
+finite parts in anticommuting schemes; equivalence to BMHV up to invariant terms & \tagO\\
+$K_2=\mathcal A_2$ & \tagA\ (regions); no two-momentum calculation\\
+three-loop $AAA$: $\Tr\Y^7$, $\Tr\Y^5\Tr\Y^2$ & \tagO\\\bottomrule
+\end{tabular}\end{center}
+\paragraph{Weak points.} (1) The integral engines (one-loop $G$, two-loop $F$) and the frame-based traces are mine; checks are the reproductions listed, and one shared ingredient with Track~M remains (the triangle-rule $F$ formulae of the same type). (2) External $p$ is four-dimensional ($\hat p=0$); the local counterterms do not depend on this choice. (3) Only Feynman-gauge three-loop numbers exist in the literature; the $\xi$-dependence is checked by the referee's independent computation only.
+\end{document}

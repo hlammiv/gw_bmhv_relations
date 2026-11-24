@@ -1,0 +1,37 @@
+distinct integrals: 8480  prep 0 s
+  chunk 0 done 5 s
+  chunk 1 done 10 s
+  chunk 2 done 14 s
+  chunk 3 done 20 s
+  chunk 4 done 26 s
+  chunk 5 done 33 s
+  chunk 6 done 39 s
+  chunk 7 done 45 s
+  chunk 8 done 49 s
+  chunk 9 done 54 s
+  chunk 10 done 57 s
+Forcer done 57 s
+assembly done 270 s
+N = -I/12
+one loop (normalized): ep*(26/9 - 4*L/3) + 4/3
+kinetic insertions, unit, chiral (psibar dbar P_R psi): ep*(4*L - 10) - 4
+kinetic insertions, unit, Dirac (psibar dbar psi):      ep*(4*L - 34/3) - 4
+class 1  C2 part: 2*w/3 + 8/3
+class 1  CA part: 4*L + w*(-4*L + 9 + 2/ep) - 34/3 - 2/ep
+class 1  f parts (all reps, must vanish): [0, 0, 0, 0, 0, 0]
+class 2  C2 part: 0
+class 2  CA part: -12*L - w**2 + w*(6*L + 4*z3 - 23/2 - 3/ep) - 8*z3 + 83/3 + 6/ep
+class 2  f parts (all reps, must vanish): [0, 0, 0, 0, 0, 0]
+class 3  C2 part: 0
+class 3  CA part: 0
+class 3  f parts (all reps, must vanish): [0, 0, 0, 0, 0, 0]
+class 4  C2 part: 0
+class 4  CA part: 2*w**2/3 + w*(1/3 - 4*z3) + 12*z3 - 5/3
+class 4  f parts (all reps, must vanish): [0, 0, 0, 0, 0, 0]
+C2 singular c.t.: 4*xi/3   finite c.t. (chiral): -2*xi/3 - 10/3   finite c.t. (Dirac): -2*xi/3 - 10/3
+CA singular vertex c.t.: L*(xi + 3) - 13*xi/6 - 13/2 + (-xi - 3)/ep
+TOTAL kappa_2 (chiral finite c.t.): 0
+TOTAL kappa_2 (Dirac finite c.t. variant): 0
+TOTAL kappa_A: L*(-xi - 3) - xi**2/3 + 2*xi/3 + 4*z3 + 17/3
+z2 check (must not appear): []
+time 270 s

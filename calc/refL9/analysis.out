@@ -1,0 +1,59 @@
+=== refL9 analysis (all-hat blocks, exact in eta = phat^2/p^2; colour per C_A, resp. per C_A S2)
+
+--- (i) pure YM one loop rho(p) G(0) c(p) [check of rules]
+   F_hat : {-1: xi/2, 0: -xi*(L - 1)/2}
+   F_bar : {-1: xi/2, 0: -xi*(L - 1)/2}
+  [PASS] one-loop YM rho G c pole = +xi C_A/(2 ep) (BM: S_sct = -xi C_A/(2ep) S_rhoGc), hat block
+  [PASS] one-loop YM: O(d) covariance, F_hat = F_bar exactly (poles and finite, all eta)
+  [PASS] one-loop YM: non-local phat phat/p^2 coefficient pole free
+
+--- (ii) two-loop S2 rho(p) G(0) c(p): hat block
+   F_hat poles:  -xi*(xi - 1)/144 /ep^2 + xi*(79*xi + 17)/1728 /ep
+   F_hat finite: (144*L**2*xi**2 - 144*L**2*xi - 48*L*eta**2*xi**2 + 336*L*eta**2*xi + 96*L*eta*xi**2 - 96*L*eta*xi + 288*L*eta - 792*L*xi**2 + 888*L*xi - 96*L + 20*eta**2*xi**2 - 860*eta**2*xi - 24*eta**2 + 224*eta*xi**2 + 352*eta*xi - 864*eta + 923*xi**2 - 2175*xi + 292)/20736
+   d_hh poles : 0 0
+  [PASS] F_hat poles eta independent (exact in eta)
+  [PASS] F_hat poles L free
+  [PASS] non-local d_hh pole free (all eta)
+  [PASS] F_hat poles = worker -xi(xi-1)/(144ep^2) + xi(79xi+17)/(1728ep)
+  [PASS] xi=1: 2*F_hat pole = KS +1/(9ep) sum S2
+  [PASS] ggg1: version 1 (one-shot FORM product, sympy global Laurent) = version 2 (stepwise FORM with full vectors, term-by-term Laurent), all projections through ep^0
+  [PASS] rgc1: version 1 (one-shot FORM product, sympy global Laurent) = version 2 (stepwise FORM with full vectors, term-by-term Laurent), all projections through ep^0
+  [PASS] rgcS2: version 1 (one-shot FORM product, sympy global Laurent) = version 2 (stepwise FORM with full vectors, term-by-term Laurent), all projections through ep^0
+
+--- (ii') two-loop S2 rho(p) G(p) c(0): hat block
+   F_hat poles:  -xi*(xi - 1)/144 /ep^2 + xi*(79*xi + 17)/1728 /ep
+   F_hat finite: xi*(144*L**2*xi - 144*L**2 + 384*L*eta**2*xi**2 + 240*L*eta**2*xi + 528*L*eta**2 - 480*L*eta*xi**2 - 768*L*eta*xi + 672*L*eta - 480*L*xi**2 + 168*L*xi + 312*L - 1024*eta**2*xi**2 - 628*eta**2*xi - 1516*eta**2 + 1280*eta*xi**2 + 2288*eta*xi - 1552*eta + 1280*xi**2 - 1937*xi - 303)/20736
+  [PASS] k2: F_hat poles eta-, L-independent
+  [PASS] k2: d_hh pole free
+  [PASS] k2: F_hat poles = k1 = worker
+
+--- (i') pure YM one loop rho(p) G(p) c(0)
+   F_hat : {-1: xi/2, 0: -xi*(2*L + xi - 1)/4}
+  [PASS] k2 one-loop YM pole = +xi/(2ep), covariant
+
+--- (iii) pure YM one loop GGG(p,-p,0) all-hat block [check of rules, symmetry factors]
+   FA {-1: (9*xi - 17)/12, 0: -(54*L*xi - 102*L + 27*xi**2 + 54*xi + 11)/72} 
+   FB1 {-1: (9*xi - 17)/12, 0: -(27*L*xi - 51*L + 9*xi**2 + 61)/36} 
+   FB2 {-1: (9*xi - 17)/12, 0: -(27*L*xi - 51*L + 9*xi**2 + 61)/36} 
+   V {-1: 0, 0: (3*xi**2 + 18*xi - 37)/12}
+  [PASS] one-loop YM GGG pole = -(17-9xi)/(12ep) C_A in FA, FB1, FB2 (BM S_sct (17-9xi)/12 C_A S_GGG)
+  [PASS] one-loop YM GGG: V_hhh pole free
+
+--- (iv) two-loop S2 GGG(p,-p,0) all-hat block: M_hh = (dhat Gtilde-hat) Ghat Ghat
+   FA poles: -(6*xi**2 - 13*xi - 56)/144 /ep^2 + (186*xi**2 + 221*xi - 1448)/1728 /ep
+   FA finite: (4320*L**2*xi**2 - 9360*L**2*xi - 40320*L**2 + 960*L*eta**2*xi**3 - 4320*L*eta**2*xi**2 - 7920*L*eta**2*xi - 12480*L*eta**2 - 1200*L*eta*xi**3 + 3360*L*eta*xi**2 + 10560*L*eta*xi - 208560*L*eta - 3360*L*xi**3 - 16320*L*xi**2 + 44520*L*xi + 472320*L - 1960*eta**2*xi**3 + 14820*eta**2*xi**2 + 26940*eta**2*xi + 35620*eta**2 + 2480*eta*xi**3 - 14180*eta*xi**2 - 8480*eta*xi + 651620*eta + 7520*xi**3 + 22550*xi**2 - 102227*xi - 1139528)/103680
+   FB1 poles: -(6*xi**2 - 13*xi - 56)/144 /ep^2 + (186*xi**2 + 221*xi - 1448)/1728 /ep
+   FB1 finite: (4320*L**2*xi**2 - 9360*L**2*xi - 40320*L**2 - 1920*L*eta**2*xi**3 - 4800*L*eta**2*xi**2 + 6480*L*eta**2*xi - 7680*L*eta**2 + 4560*L*eta*xi**3 - 3600*L*eta*xi**2 - 70080*L*eta*xi - 15840*L*eta - 5520*L*xi**3 - 17280*L*xi**2 + 145560*L*xi + 342720*L + 4400*eta**2*xi**3 + 17240*eta**2*xi**2 - 10620*eta**2*xi + 19760*eta**2 - 9520*eta*xi**3 + 2280*eta*xi**2 + 231520*eta*xi + 34200*eta + 12800*xi**3 + 21990*xi**2 - 399231*xi - 776684)/103680
+   FB2 poles: -(6*xi**2 - 13*xi - 56)/144 /ep^2 + (186*xi**2 + 221*xi - 1448)/1728 /ep
+   FB2 finite: (4320*L**2*xi**2 - 9360*L**2*xi - 40320*L**2 - 1920*L*eta**2*xi**3 - 4800*L*eta**2*xi**2 + 6480*L*eta**2*xi - 7680*L*eta**2 + 4560*L*eta*xi**3 - 3600*L*eta*xi**2 - 70080*L*eta*xi - 15840*L*eta - 5520*L*xi**3 - 17280*L*xi**2 + 145560*L*xi + 342720*L + 4400*eta**2*xi**3 + 17240*eta**2*xi**2 - 10620*eta**2*xi + 19760*eta**2 - 9520*eta*xi**3 + 2280*eta*xi**2 + 231520*eta*xi + 34200*eta + 12800*xi**3 + 21990*xi**2 - 399231*xi - 776684)/103680
+   V_hhh poles: 0 0
+  [PASS] Bose symmetry FB1 = FB2 (all orders kept)
+  [PASS] locality: FA = FB1 = FB2 in the poles
+  [PASS] locality: poles eta independent (exact in eta) and L free
+  [PASS] locality: non-local V_hhh pole free (all eta)
+  [PASS] M_hh poles = worker -(6xi^2-13xi-56)/(144ep^2) + (186xi^2+221xi-1448)/(1728ep)
+  [PASS] xi=1: 2*M_hh = KS (4.11) 7/(8ep^2) - 347/(288ep)
+   finite at eta^0: (4320*L**2*xi**2 - 9360*L**2*xi - 40320*L**2 - 3360*L*xi**3 - 16320*L*xi**2 + 44520*L*xi + 472320*L + 7520*xi**3 + 22550*xi**2 - 102227*xi - 1139528)/103680
+  [PASS] finite part of F_A at eta^0 = worker F^hh_fin
+
+24 checks, 24 pass, 0 FAIL

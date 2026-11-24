@@ -1,0 +1,29 @@
+out/t_brane_24.json: z=1.0 w=1.0 n=0.0 grid=(24,24,16) brane=True D_B=-1.9999234 D_C=+0.0000000 S=-1.9999234 S+2=+7.66e-05 parts: SE1_EE=+2.8581571 CR_EE=-7.7162377
+out/t_brane_32.json: z=1.0 w=1.0 n=0.0 grid=(32,32,22) brane=True D_B=-1.9999961 D_C=+0.0000000 S=-1.9999961 S+2=+3.92e-06 parts: SE1_EE=+2.8580967 CR_EE=-7.7161896
+out/t_brane_44.json: z=1.0 w=1.0 n=0.0 grid=(44,40,30) brane=True D_B=-2.0000002 D_C=+0.0000000 S=-2.0000002 S+2=-1.92e-07 parts: SE1_EE=+2.8580945 CR_EE=-7.7161892
+out/t_B_z0.1_24.json: z=0.1 w=1.0 n=0.0 grid=(24,24,16) brane=False D_B=-2.0966521 D_C=+0.0969215 S=-1.9997305 S+2=+2.69e-04 parts: SE1_EE=+4.6293636 SE1_cc=-0.6504973 CR_EE=-11.3877994 CR_cc=+1.3334147
+out/t_B_z0.1_32_e3.json: z=0.1 w=1.0 n=0.0 grid=(32,32,22) brane=False D_B=-2.0841125 D_C=+0.0969215 S=-1.9871910 S+2=+1.28e-02 parts: SE1_EE=+4.6290554 SE1_cc=-0.6483935 CR_EE=-11.3889311 CR_cc=+1.3434947
+out/t_B_z0.1_32_e6.json: z=0.1 w=1.0 n=0.0 grid=(32,32,22) brane=False D_B=-2.0969166 D_C=+0.0969215 S=-1.9999951 S+2=+4.90e-06 parts: SE1_EE=+4.6292719 SE1_cc=-0.6505134 CR_EE=-11.3877671 CR_cc=+1.3333334
+out/t_B_z0.1_32.json: z=0.1 w=1.0 n=0.0 grid=(32,32,22) brane=False D_B=-2.0967846 D_C=+0.0969215 S=-1.9998631 S+2=+1.37e-04 parts: SE1_EE=+4.6292699 SE1_cc=-0.6504929 CR_EE=-11.3877774 CR_cc=+1.3334387
+out/t_B_z0.1_44.json: z=0.1 w=1.0 n=0.0 grid=(44,40,30) brane=False D_B=-2.0967902 D_C=+0.0969215 S=-1.9998687 S+2=+1.31e-04 parts: SE1_EE=+4.6292669 SE1_cc=-0.6504926 CR_EE=-11.3877772 CR_cc=+1.3334383
+out/t_B_z10_24.json: z=10.0 w=1.0 n=0.0 grid=(24,24,16) brane=False D_B=-5.2060392 D_C=+3.2062679 S=-1.9997713 S+2=+2.29e-04 parts: SE1_EE=-2.2937383 SE1_cc=-0.1323245 CR_EE=-1.6872254 CR_cc=+1.3333117
+out/t_B_z10_32_e6.json: z=10.0 w=1.0 n=0.0 grid=(32,32,22) brane=False D_B=-5.2062649 D_C=+3.2062679 S=-1.9999970 S+2=+2.97e-06 parts: SE1_EE=-2.2940673 SE1_cc=-0.1322891 CR_EE=-1.6868855 CR_cc=+1.3333333
+out/t_B_z10_32.json: z=10.0 w=1.0 n=0.0 grid=(32,32,22) brane=False D_B=-5.2062649 D_C=+3.2062679 S=-1.9999970 S+2=+2.97e-06 parts: SE1_EE=-2.2940673 SE1_cc=-0.1322891 CR_EE=-1.6868855 CR_cc=+1.3333334
+out/t_B_z1_24.json: z=1.0 w=1.0 n=0.0 grid=(24,24,16) brane=False D_B=-2.8316843 D_C=+0.8318425 S=-1.9998417 S+2=+1.58e-04 parts: SE1_EE=+2.3352380 SE1_cc=-0.5280414 CR_EE=-7.7793900 CR_cc=+1.3333127
+out/t_B_z1_32_e6.json: z=1.0 w=1.0 n=0.0 grid=(32,32,22) brane=False D_B=-2.8318389 D_C=+0.8318425 S=-1.9999964 S+2=+3.59e-06 parts: SE1_EE=+2.3350370 SE1_cc=-0.5280265 CR_EE=-7.7791932 CR_cc=+1.3333333
+out/t_B_z1_32.json: z=1.0 w=1.0 n=0.0 grid=(32,32,22) brane=False D_B=-2.8318376 D_C=+0.8318425 S=-1.9999951 S+2=+4.87e-06 parts: SE1_EE=+2.3350370 SE1_cc=-0.5280264 CR_EE=-7.7791933 CR_cc=+1.3333344
+out/t_B_z1_44.json: z=1.0 w=1.0 n=0.0 grid=(44,40,30) brane=False D_B=-2.8318415 D_C=+0.8318425 S=-1.9999989 S+2=+1.06e-06 parts: SE1_EE=+2.3350346 SE1_cc=-0.5280260 CR_EE=-7.7791930 CR_cc=+1.3333344
+out/t_B_z1w2_32.json: z=1.0 w=2.0 n=0.0 grid=(32,32,22) brane=False D_B=-2.8318381 D_C=+0.8318425 S=-1.9999955 S+2=+4.46e-06 parts: SE1_EE=+1.8729387 SE1_cc=-0.5280264 CR_EE=-6.8549971 CR_cc=+1.3333344
+out/t_B_z3_32.json: z=3.0 w=1.0 n=0.0 grid=(32,32,22) brane=False D_B=-3.8754544 D_C=+1.8754577 S=-1.9999967 S+2=+3.34e-06 parts: SE1_EE=+0.4270896 SE1_cc=-0.3540907 CR_EE=-5.3547856 CR_cc=+1.3333335
+out/t_nm06_32.json: z=1.0 w=1.0 n=-0.6 grid=(32,32,22) brane=False D_B=-3.8277022 D_C=+0.5352610 S=-3.2924412 S+2=-1.29e+00 parts: SE1_EE=+8.9757526 SE1_cc=-1.3065681 CR_EE=-22.3243416 CR_cc=+3.1582703
+out/t_nm06_44.json: z=1.0 w=1.0 n=-0.6 grid=(44,40,30) brane=False D_B=-3.8277038 D_C=+0.5352610 S=-3.2924428 S+2=-1.29e+00 parts: SE1_EE=+8.9757518 SE1_cc=-1.3065678 CR_EE=-22.3243422 CR_cc=+3.1582702
+out/t_nm06raw_32.json: z=1.0 w=1.0 n=-0.6 grid=(32,32,22) brane=False D_B=-3.8277039 D_C=+0.5352610 S=-3.2924429 S+2=-1.29e+00 parts: SE1_EE=+8.9757492 SE1_cc=-1.3065671 CR_EE=-22.3243371 CR_cc=+3.1582688
+out/t_SE2eps_24.json: z=1.0 w=1.0 n=0.0 grid=(24,24,16) brane=False D_B=+3.6144310 parts: SE1_EE=+2.3352360 SE1_cc=-0.5280204 SE2_EE=+2.3352630 SE2_cc=-0.5280077 MISSING CR_EE,CR_cc
+lenore_out/RJ8b_nm0.6_g44/out.json: z=1.0 w=1.0 n=-0.6 grid=(44,40,30) brane=False D_B=-3.8277038 D_C=+0.5352610 S=-3.2924428 S+2=-1.29e+00 parts: SE1_EE=+8.9757518 SE1_cc=-1.3065678 CR_EE=-22.3243422 CR_cc=+3.1582702
+lenore_out/RJ8b_nm0.6raw_g44/out.json: z=1.0 w=1.0 n=-0.6 grid=(44,40,30) brane=False D_B=-3.8277063 D_C=+0.5352610 S=-3.2924453 S+2=-1.29e+00 parts: SE1_EE=+8.9757465 SE1_cc=-1.3065662 CR_EE=-22.3243350 CR_cc=+3.1582681
+lenore_out/RJ8b_z0.1_g44_e6/out.json: z=0.1 w=1.0 n=0.0 grid=(44,40,30) brane=False D_B=-2.0969217 D_C=+0.0969215 S=-2.0000002 S+2=-1.70e-07 parts: SE1_EE=+4.6292689 SE1_cc=-0.6505131 CR_EE=-11.3877667 CR_cc=+1.3333333
+lenore_out/RJ8b_z10_g56/out.json: z=10.0 w=1.0 n=0.0 grid=(56,52,40) brane=False D_B=-5.2062679 D_C=+3.2062679 S=-2.0000000 S+2=-1.47e-08 parts: SE1_EE=-2.2940693 SE1_cc=-0.1322887 CR_EE=-1.6868853 CR_cc=+1.3333333
+lenore_out/RJ8b_z1_g56/out.json: z=1.0 w=1.0 n=0.0 grid=(56,52,40) brane=False D_B=-2.8318413 D_C=+0.8318425 S=-1.9999988 S+2=+1.23e-06 parts: SE1_EE=+2.3350347 SE1_cc=-0.5280260 CR_EE=-7.7791930 CR_cc=+1.3333344
+lenore_out/RJ8b_z1_SE2eps_g32/out.json: z=1.0 w=1.0 n=0.0 grid=(32,32,22) brane=False D_B=+0.0000000 parts: SE2_EE=+2.3350351 SE2_cc=-0.5280058 MISSING SE1_EE,CR_EE,SE1_cc,CR_cc
+lenore_out/RJ8b_z1w2_g44/out.json: z=1.0 w=2.0 n=0.0 grid=(44,40,30) brane=False D_B=-2.8318415 D_C=+0.8318425 S=-1.9999989 S+2=+1.06e-06 parts: SE1_EE=+1.8729365 SE1_cc=-0.5280260 CR_EE=-6.8549967 CR_cc=+1.3333344
+lenore_out/RJ8b_z3_g44/out.json: z=3.0 w=1.0 n=0.0 grid=(44,40,30) brane=False D_B=-3.8754578 D_C=+1.8754577 S=-2.0000001 S+2=-5.30e-08 parts: SE1_EE=+0.4270873 SE1_cc=-0.3540904 CR_EE=-5.3547852 CR_cc=+1.3333335

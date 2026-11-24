@@ -1,0 +1,9 @@
+   FORM GGN_G_d0t0PT 0.9s
+   FORM GGN_G_d1t0PT 0.8s
+   FORM GGN_G_d2t0PT 0.6s
+   FORM GGN_G_d3t0PT 0.5s
+[3] {F,Fv} w=1  g:eg>F#0[p] g:eg2>Fv#0[-p] f:F#0>Fv#0[k1] f:Fv#0>F#0[k1+-p] dress={} ct3s=[]
+[3] {F,Fv} w=1  g:eg>Fv#0[p] g:eg2>F#0[-p] f:F#0>Fv#0[-k1] f:Fv#0>F#0[-k1+p] dress={} ct3s=[]
+[3] {Fx2,Fk} w=1  g:eg>F#0[p] g:eg2>F#1[-p] f:F#0>F#1[k1] f:Fk#0>F#0[k1+-p] f:F#1>Fk#0[k1+-p] dress={} ct3s=[]
+[3] {Fx2,Fk} w=1  g:eg>F#0[p] g:eg2>F#1[-p] f:F#0>Fk#0[k1] f:F#1>F#0[k1+-p] f:Fk#0>F#1[k1] dress={} ct3s=[]
+configs 4, total 3s

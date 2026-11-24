@@ -1,0 +1,42 @@
+  t 0.554635763168335
+  t 1.4676036834716797
+  t 2.1169450283050537
+NDR T (i) abelian vertex-type     ep^-2: -xi/3 ; ep^-1: 2*L*xi/3 - 4*xi/3 - 1/2 ; ep^0: -2*L**2*xi/3 + L*(8*xi/3 + 1) + xi*z2/3 - 14*xi/3 + 4*z3 - 55/12
+NDR N (i) abelian vertex-type     ep^-1: xi/6 ; ep^0: -L*xi/3 + 11*xi/12
+NDR T (ii) triangle+3g            ep^-2: 5*xi/6 - 8/9 ; ep^-1: L*(16/9 - 5*xi/3) - xi**2/3 + 67*xi/36 - 53/54 ; ep^0: L**2*(5*xi/3 - 16/9) + L*(2*xi**2/3 - 67*xi/18 + 53/27) - 11*xi**2/9 - 5*xi*z2/6 + 1063*xi/216 + 8*z2/9 + 211/324
+NDR N (ii) triangle+3g            ep^-2: -1/6 ; ep^-1: L/3 - xi/3 - 11/12 ; ep^0: -L**2/3 + L*(2*xi/3 + 11/6) - 11*xi/6 + z2/6 - 89/24
+NDR T (iii) gluon loop+bubble     ep^-2: 25/18 - xi/6 ; ep^-1: L*(xi/3 - 25/9) - 11*xi/36 + 475/108 ; ep^0: L**2*(25/9 - xi/3) + L*(11*xi/18 - 475/54) + xi*z2/6 - 95*xi/216 - 25*z2/18 + 9343/648
+NDR N (iii) gluon loop+bubble     ep^-2: 1/6 ; ep^-1: -L/3 + xi/6 + 11/12 ; ep^0: L**2/3 + L*(-xi/3 - 11/6) + 11*xi/12 - z2/6 + 89/24
+NDR T (v) CA vertex CT            ep^-2: -xi/3 - 1 ; ep^-1: L*(xi/3 + 1) - 5*xi/9 - 5/3 ; ep^0: L**2*(-xi/6 - 1/2) + L*(5*xi/9 + 5/3) + xi*z2/6 - 28*xi/27 + z2/2 - 28/9
+NDR N (v) CA vertex CT            
+NDR T (vi) GG sing                ep^-2: xi/3 - 25/9 ; ep^-1: L*(25/9 - xi/3) - xi/3 - 89/27 ; ep^0: L**2*(xi/6 - 25/18) + L*(xi/3 + 89/27) - xi*z2/6 - 2*xi/3 + 25*z2/18 - 538/81
+NDR N (vi) GG sing                ep^-2: -1/3 ; ep^-1: L/3 - 2/3 ; ep^0: -L**2/6 + 2*L/3 + z2/6 - 4/3
+NDR T (vii) GGG sing              ep^-2: 25/9 - 2*xi/3 ; ep^-1: L*(2*xi/3 - 25/9) + xi**2/3 + 2*xi/3 + 89/27 ; ep^0: L**2*(25/18 - xi/3) + L*(-xi**2/3 - 2*xi/3 - 89/27) + 2*xi**2/3 + xi*z2/3 + 4*xi/3 - 25*z2/18 + 538/81
+NDR N (vii) GGG sing              ep^-2: 1/3 ; ep^-1: 2/3 - L/3 ; ep^0: L**2/6 - 2*L/3 - z2/6 + 4/3
+NDR T TOTAL                       ep^-2: -xi/3 - 1/2 ; ep^-1: 5/4 ; ep^0: L**2*(xi/3 + 1/2) + L*(xi**2/3 - 2*xi/9 - 25/6) - 5*xi**2/9 - 5*xi/9 + 4*z3 + 59/8
+NDR N TOTAL                       
+time 4.034606456756592
+  t 0.9556443691253662
+  t 2.315556287765503
+  t 3.652045249938965
+BMHV T (i) abelian vertex-type    ep^-2: -xi/3 ; ep^-1: 2*L*xi/3 - 16*xi/9 - 8/9 ; ep^0: -2*L**2*xi/3 + L*(32*xi/9 + 16/9) + xi*z2/3 - 29741*xi/4320 + 4*z3 - 30469/4320
+BMHV N (i) abelian vertex-type    ep^-1: xi/3 ; ep^0: -2*L*xi/3 + 593*xi/288 + 61/288
+BMHV T (ii) triangle+3g           ep^-2: 5*xi/6 - 8/9 ; ep^-1: L*(16/9 - 5*xi/3) - xi**2/3 + 55*xi/18 - 187/108 ; ep^0: L**2*(5*xi/3 - 16/9) + L*(2*xi**2/3 - 55*xi/9 + 187/54) - 439*xi**2/288 - 5*xi*z2/6 + 40987*xi/4320 + 8*z2/9 + 17/6480
+BMHV N (ii) triangle+3g           ep^-2: -1/6 ; ep^-1: L/3 - 7*xi/12 - 13/9 ; ep^0: -L**2/3 + L*(7*xi/6 + 26/9) - 5167*xi/1440 + z2/6 - 30299/4320
+BMHV T (iii) gluon loop+bubble    ep^-2: 25/18 - xi/6 ; ep^-1: L*(xi/3 - 25/9) - xi**2/24 - 5*xi/8 + 299/54 ; ep^0: L**2*(25/9 - xi/3) + L*(xi**2/12 + 5*xi/4 - 299/27) + 29*xi**3/216 + 19*xi**2/864 + xi*z2/6 - 6301*xi/4320 - 25*z2/18 + 118309/6480
+BMHV N (iii) gluon loop+bubble    ep^-2: 1/6 ; ep^-1: -L/3 + 5*xi/36 + 13/12 ; ep^0: L**2/3 + L*(-5*xi/18 - 13/6) + 2069*xi/2160 - z2/6 + 577/120
+BMHV T (v) CA vertex CT           ep^-2: -xi/3 - 1 ; ep^-1: L*(xi/3 + 1) - 13*xi/18 - 13/6 ; ep^0: L**2*(-xi/6 - 1/2) + L*(13*xi/18 + 13/6) + xi*z2/6 - 40*xi/27 + z2/2 - 40/9
+BMHV N (v) CA vertex CT           ep^-1: xi/6 + 1/2 ; ep^0: L*(-xi/6 - 1/2) + 4*xi/9 + 4/3
+BMHV T (vi) GG sing 4-dim         ep^-2: xi/3 - 25/9 ; ep^-1: L*(25/9 - xi/3) + xi/3 - 134/27 ; ep^0: L**2*(xi/6 - 25/18) + L*(134/27 - xi/3) - xi*z2/6 + 25*z2/18 - 700/81
+BMHV N (vi) GG sing 4-dim         ep^-2: -1/3 ; ep^-1: L/3 - 8/9 ; ep^0: -L**2/6 + 8*L/9 + z2/6 - 52/27
+BMHV T (vi) GG sing evanescent    ep^-1: -xi**2/12 - 7*xi/36 + 7/9 ; ep^0: L*(xi**2/12 + 7*xi/36 - 7/9) + 7*xi**3/216 - 13*xi**2/216 - 13*xi/108 + 109/108
+BMHV N (vi) GG sing evanescent    ep^-1: xi/18 + 1/18 ; ep^0: L*(-xi/18 - 1/18) + 29*xi/216 + 29/216
+BMHV T (vi) GG finite             ep^-1: xi**2/6 - xi/4 + 25/12 ; ep^0: L*(-xi**2/6 + xi/4 - 25/12) - xi**3/6 - xi**2/36 - xi/8 + 269/72
+BMHV N (vi) GG finite             ep^-1: 1/4 ; ep^0: -L/4 - 5*xi/72 + 49/72
+BMHV T (vii) GGG sing             ep^-2: 25/9 - 2*xi/3 ; ep^-1: L*(2*xi/3 - 25/9) + xi**2/3 + 89/27 ; ep^0: L**2*(25/18 - xi/3) + L*(-xi**2/3 - 89/27) + 2*xi**2/3 + xi*z2/3 - 25*z2/18 + 502/81
+BMHV N (vii) GGG sing             ep^-2: 1/3 ; ep^-1: 8/9 - L/3 ; ep^0: L**2/6 - 8*L/9 - z2/6 + 52/27
+BMHV T (vii) GGG finite           ep^-1: xi/6 - 25/36 ; ep^0: L*(25/36 - xi/6) - xi**2/12 - 89/108
+BMHV N (vii) GGG finite           ep^-1: -1/12 ; ep^0: L/12 - 2/9
+BMHV T TOTAL                      ep^-2: -xi/3 - 1/2 ; ep^-1: xi**2/24 - xi/72 + 5/4 ; ep^0: L**2*(xi/3 + 1/2) + L*(xi**2/3 - 23*xi/36 - 25/6) - 145*xi**2/144 - 503*xi/864 + 4*z3 + 791/96
+BMHV N TOTAL                      ep^-1: xi/9 + 13/36 ; ep^0: -67*xi/1080 - 73/1080
+time 6.5920774936676025

@@ -1,0 +1,11 @@
+(a) projection constants (structure (x) structure, projected on gbar P_L (x) gbar P_L)
+  nh=0: uncrossed 16.000000  crossed 4.000000  | sum_hat ghat^a ghat^b G (x) ghat_a ghat_b G / (G (x) G) = 0.000000
+  nh=2: uncrossed 22.000000  crossed 10.000000  | sum_hat ghat^a ghat^b G (x) ghat_a ghat_b G / (G (x) G) = 2.000000
+  nh=4: uncrossed 28.000000  crossed 16.000000  | sum_hat ghat^a ghat^b G (x) ghat_a ghat_b G / (G (x) G) = 4.000000
+  nh=6: uncrossed 34.000000  crossed 22.000000  | sum_hat ghat^a ghat^b G (x) ghat_a ghat_b G / (G (x) G) = 6.000000
+  expected (worker b3_proj): uncrossed 16 + 3 nh, crossed 4 + 3 nh, HV tau = 1 -> nh
+
+(b) W self-energy numerator  N_B - N_NDR, N = tr[gbar^mu P_L kslash gbar^nu P_L (kslash + pslash)] (BMHV),
+    NDR: (1/2) tr[gamma^mu kslash gamma^nu (kslash+pslash)] (D-dim, no gamma5); normalised to tr 1 = 4
+  nh=2: max |sym(N_B) - N_NDR - 2 khat^2 g^{mu nu}| = 8.88e-16
+  nh=4: max |sym(N_B) - N_NDR - 2 khat^2 g^{mu nu}| = 4.44e-16

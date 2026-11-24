@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/home/hlamm/Desktop/Ideas/contin_gw/calc/refF11/run.py", line 11, in <module>
+    import ev
+  File "/home/hlamm/Desktop/Ideas/contin_gw/calc/refF11/ev.py", line 274, in <module>
+    assert abs(_w_.sum() - 1 / factorial(m_)) < 1e-6, (m_, _w_.sum())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (2, np.float64(0.5000024619183782))

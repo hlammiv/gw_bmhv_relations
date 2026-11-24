@@ -1,0 +1,49 @@
+=== (0) reference structures: projections and decomposition ===
+  RT  P1 = 1            P2 = nh
+  RH  P1 = nh           P2 = -nh*(nh - 2)
+  RB1 P1 = 1            P2 = nh
+  RU  P1 = 3*nh + 16    P2 = -nh*(3*nh - 22)
+  RC  P1 = 3*nh + 4     P2 = nh*(9*nh - 2)
+  HV tau structure -> tau*nh ; NDR crossed -> 4[1 + a(4 - d)] (definition of a) ; uncrossed -> 2*(2*a*nh + 3*nh + 8)  (= 16 - (6 + 4a) eps: Track K B_k decomposition (10 - 6 eps) B_1 + 6 B_3 with the same B_3 rule)
+
+  E18 / Track K per-class Delta r(tau, a) (units alpha/4pi x Q_i Q_j): {'b': -2*a + tau/2 - 3, 'c2': -2*a + tau/2 - 1, 'c1': -2*a + tau/2 - 1, "b'": -2*a + tau/2 - 3}
+
+=== (1) per diagram, Feynman gauge, general (tau, a): hard BMHV - NDR / (Q_i Q_j) vs -Delta r_class ===
+  c_gamma = 1       D13 (class b ): 2*a - tau/2 + 3                           + Delta r_class = 0
+  c_gamma = 1       D23 (class c2): 2*a - tau/2 + 1                           + Delta r_class = 0
+  c_gamma = 1       D14 (class c1): 2*a - tau/2 + 1                           + Delta r_class = 0
+  c_gamma = 1       D24 (class b'): 2*a - tau/2 + 3                           + Delta r_class = 0
+  c_gamma = 0       D13 (class b ): 2*a + 3                                   + Delta r_class = tau/2
+  c_gamma = 0       D23 (class c2): 2*a                                       + Delta r_class = (tau - 2)/2
+  c_gamma = 0       D14 (class c1): 2*a                                       + Delta r_class = (tau - 2)/2
+  c_gamma = 0       D24 (class b'): 2*a + 3                                   + Delta r_class = tau/2
+  c_gamma = c_gamma D13 (class b ): 2*a - c_gamma**2*tau/2 + 3                + Delta r_class = -tau*(c_gamma - 1)*(c_gamma + 1)/2
+  c_gamma = c_gamma D23 (class c2): 2*a - c_gamma**2*tau/2 + c_gamma**2       + Delta r_class = -(c_gamma - 1)*(c_gamma + 1)*(tau - 2)/2
+  c_gamma = c_gamma D14 (class c1): 2*a - c_gamma**2*tau/2 + c_gamma**2       + Delta r_class = -(c_gamma - 1)*(c_gamma + 1)*(tau - 2)/2
+  c_gamma = c_gamma D24 (class b'): 2*a - c_gamma**2*tau/2 + 3                + Delta r_class = -tau*(c_gamma - 1)*(c_gamma + 1)/2
+  => c_gamma = 1: hard(D) = -Delta r_class(tau, a) for every diagram and every (tau, a) [per-diagram correspondence].
+
+=== (2) photon gauge parameter: xi_A dependence of the hard difference (xi_W = 1) ===
+  c_gamma = 1       D13: hard/(Q_iQ_j) - Feynman value = 0
+  c_gamma = 1       D23: hard/(Q_iQ_j) - Feynman value = 0
+  c_gamma = 1       D14: hard/(Q_iQ_j) - Feynman value = 0
+  c_gamma = 1       D24: hard/(Q_iQ_j) - Feynman value = 0
+  c_gamma = 0       D13: hard/(Q_iQ_j) - Feynman value = 5*(xN - 1)/6
+  c_gamma = 0       D23: hard/(Q_iQ_j) - Feynman value = -5*(xN - 1)/6
+  c_gamma = 0       D14: hard/(Q_iQ_j) - Feynman value = -5*(xN - 1)/6
+  c_gamma = 0       D24: hard/(Q_iQ_j) - Feynman value = 5*(xN - 1)/6
+  c_gamma = c_gamma D13: hard/(Q_iQ_j) - Feynman value = -(c_gamma - 1)*(c_gamma + 5)*(xN - 1)/6
+  c_gamma = c_gamma D23: hard/(Q_iQ_j) - Feynman value = (c_gamma - 1)*(c_gamma + 5)*(xN - 1)/6
+  c_gamma = c_gamma D14: hard/(Q_iQ_j) - Feynman value = (c_gamma - 1)*(c_gamma + 5)*(xN - 1)/6
+  c_gamma = c_gamma D24: hard/(Q_iQ_j) - Feynman value = -(c_gamma - 1)*(c_gamma + 5)*(xN - 1)/6
+  W gauge parameter (xi_A = 1): xi_W = 3/7 gives the Feynman-gauge values for c_gamma = 0, 1: True
+
+=== (3) summed hard box for beta and mu decay, general (tau, a, c_gamma, xi_A) ===
+  beta: -(4*a - c_gamma**2*tau - c_gamma**2*xN - c_gamma**2 - 4*c_gamma*xN + 4*c_gamma + 5*xN + 7)/6
+  mu  : (12*a - 3*c_gamma**2*tau + c_gamma**2*xN + 5*c_gamma**2 + 4*c_gamma*xN - 4*c_gamma - 5*xN + 5)/6
+  B_beta - B_mu (hard) = -2*(4*a - c_gamma**2*tau + c_gamma**2 + 3)/3
+              = 4(X - 2)/3 + (2/3) c_gamma^2 (tau - 1) - (2/3)(tau - 1),  X = tau/2 - 2a  (check: True )
+  => xi_A drops out of B_beta - B_mu; at c_gamma = 1 it is 4(X - 2)/3 (J6d [C], now computed);
+     the c_gamma dependence cancels in the ratio only for tau = 1 (the J6d/referee statement holds at tau = 1 only).
+     c_gamma = 1: B_beta - B_mu = -2*(4*a - tau + 4)/3 ; beta alone: -(4*a - tau + 10)/6 ; mu alone: (4*a - tau + 2)/2
+     c_gamma = 0: B_beta - B_mu = -2*(4*a + 3)/3 ; beta alone: -(4*a + 5*xN + 7)/6 ; mu alone: (12*a - 5*xN + 5)/6

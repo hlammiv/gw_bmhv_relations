@@ -1,0 +1,142 @@
+   FORM GGGNQ_l1_0 1.0s
+   FORM GGGNQ_l1_1 0.5s
+one loop: 2 graphs (2s)
+   FORM GGGNQ_l2_0 1.3s
+   FORM GGGNQ_l2_1 1.6s
+   FORM GGGNQ_l2_2 1.3s
+   FORM GGGNQ_l2_3 1.5s
+   FORM GGGNQ_l2_4 1.0s
+   FORM GGGNQ_l2_5 1.1s
+   FORM GGGNQ_l2_6 26.3s
+   FORM GGGNQ_l2_7 12.2s
+   FORM GGGNQ_l2_8 0.8s
+   FORM GGGNQ_l2_9 1.1s
+   FORM GGGNQ_l2_10 1.1s
+   FORM GGGNQ_l2_11 1.4s
+   FORM GGGNQ_l2_12 1.1s
+   FORM GGGNQ_l2_13 1.2s
+   FORM GGGNQ_l2_14 2.4s
+   FORM GGGNQ_l2_15 2.3s
+   FORM GGGNQ_l2_16 1.6s
+   FORM GGGNQ_l2_17 1.5s
+   FORM GGGNQ_l2_18 1.5s
+   FORM GGGNQ_l2_19 1.5s
+   FORM GGGNQ_l2_20 1.5s
+   FORM GGGNQ_l2_21 1.4s
+   FORM GGGNQ_l2_22 1.3s
+   FORM GGGNQ_l2_23 1.2s
+   FORM GGGNQ_l2_24 1.2s
+   FORM GGGNQ_l2_25 1.2s
+   FORM GGGNQ_l2_26 1.3s
+   FORM GGGNQ_l2_27 1.3s
+   FORM GGGNQ_l2_28 1.3s
+   FORM GGGNQ_l2_29 1.3s
+two loops: 36 graphs (85s)
+   FORM GGGNQ_ct_0 0.9s
+   FORM GGGNQ_ct_1 1.0s
+   FORM GGGNQ_ct_2 0.9s
+   FORM GGGNQ_ct_3 1.0s
+   FORM GGGNQ_ct_4 0.8s
+   FORM GGGNQ_ct_5 1.0s
+   FORM GGGNQ_ct_6 0.9s
+   FORM GGGNQ_ct_7 1.0s
+   FORM GGGNQ_ct_8 0.9s
+   FORM GGGNQ_ct_9 1.0s
+   FORM GGGNQ_ct_10 0.7s
+   FORM GGGNQ_ct_11 1.0s
+   FORM GGGNQ_ct_12 1.1s
+   FORM GGGNQ_ct_13 1.2s
+   FORM GGGNQ_ct_14 1.0s
+   FORM GGGNQ_ct_15 1.2s
+   FORM GGGNQ_ct_16 0.9s
+   FORM GGGNQ_ct_17 1.0s
+   FORM GGGNQ_ct_18 1.4s
+   FORM GGGNQ_ct_19 1.2s
+   FORM GGGNQ_ct_20 26.9s
+   FORM GGGNQ_ct_21 12.9s
+   FORM GGGNQ_ct_22 1.1s
+   FORM GGGNQ_ct_23 1.0s
+   FORM GGGNQ_ct_24 1.0s
+   FORM GGGNQ_ct_25 1.0s
+   FORM GGGNQ_ct_26 1.1s
+   FORM GGGNQ_ct_27 1.1s
+   FORM GGGNQ_ct_28 1.0s
+   FORM GGGNQ_ct_29 1.1s
+one loop x counterterm: 30 graphs (155s)
+  [1] {Fx3} w=1  g:eg>F#0[p] g:eg2>F#1[-p] g:eg3>F#2[0] f:F#0>F#1[k1] f:F#2>F#0[k1+-p] f:F#1>F#2[k1+-p]
+  [1] {Fx3} w=1  g:eg>F#0[p] g:eg2>F#1[-p] g:eg3>F#2[0] f:F#0>F#2[k1] f:F#1>F#0[k1+-p] f:F#2>F#1[k1]
+  [2] {3,4,Fx2} w=1  g:eg>3#0[p] g:eg2>4#0[-p] g:eg3>4#0[0] g:3#0>4#0[k1] g:3#0>F#0[-k1+p] g:4#0>F#1[k1+-p] f:F#0>F#1[-k2+p] f:F#1>F#0[k1+-k2]
+  [2] {3,4,Fx2} w=1  g:eg>4#0[p] g:eg2>3#0[-p] g:eg3>4#0[0] g:3#0>4#0[-k1] g:3#0>F#0[k1+-p] g:4#0>F#1[-k1+p] f:F#0>F#1[k1+-k2] f:F#1>F#0[-k2+p]
+  [2] {3,4,Fx2} w=1  g:eg>4#0[p] g:eg2>4#0[-p] g:eg3>3#0[0] g:3#0>4#0[k1] g:3#0>F#0[-k1] g:4#0>F#1[k1] f:F#0>F#1[-k2] f:F#1>F#0[k1+-k2]
+  [2] {3x3,Fx2} w=1  g:eg>3#0[p] g:eg2>3#1[-p] g:eg3>3#2[0] g:3#0>3#1[k1] g:3#0>3#2[-k1+p] g:3#1>F#0[k1+-p] g:3#2>F#1[-k1+p] f:F#0>F#1[k1+-k2] f:F#1>F#0[-k2+p]
+  [2] {3x3,Fx2} w=1  g:eg>3#0[p] g:eg2>3#1[-p] g:eg3>3#2[0] g:3#0>3#1[k1] g:3#0>F#0[-k1+p] g:3#1>3#2[k1+-p] g:3#2>F#1[k1+-p] f:F#0>F#1[-k2+p] f:F#1>F#0[k1+-k2]
+  [2] {3x3,Fx2} w=1  g:eg>3#0[p] g:eg2>3#1[-p] g:eg3>3#2[0] g:3#0>3#2[k1] g:3#0>F#0[-k1+p] g:3#1>3#2[-k1] g:3#1>F#1[k1+-p] f:F#0>F#1[-k2+p] f:F#1>F#0[k1+-k2]
+  [2] {4,Fx3} w=1  g:eg>4#0[p] g:eg2>4#0[-p] g:eg3>F#0[0] g:4#0>F#1[k1] g:4#0>F#2[-k1] f:F#0>F#1[-k2] f:F#2>F#0[-k2] f:F#1>F#2[k1+-k2]
+  [2] {4,Fx3} w=1  g:eg>4#0[p] g:eg2>F#0[-p] g:eg3>4#0[0] g:4#0>F#1[k1] g:4#0>F#2[-k1+p] f:F#0>F#1[-k2] f:F#2>F#0[-k2+p] f:F#1>F#2[k1+-k2]
+  [2] {4,Fx3} w=1  g:eg>F#0[p] g:eg2>4#0[-p] g:eg3>4#0[0] g:4#0>F#1[-k1] g:4#0>F#2[k1+-p] f:F#0>F#1[k2] f:F#2>F#0[k2+-p] f:F#1>F#2[-k1+k2]
+  [2] {3x2,Fx3} w=1  g:eg>3#0[p] g:eg2>3#1[-p] g:eg3>F#0[0] g:3#0>3#1[k1] g:3#0>F#1[-k1+p] g:3#1>F#2[k1+-p] f:F#0>F#1[k1+-k2] f:F#2>F#0[k1+-k2] f:F#1>F#2[-k2+p]
+  [2] {3x2,Fx3} w=1  g:eg>3#0[p] g:eg2>F#0[-p] g:eg3>3#1[0] g:3#0>3#1[k1] g:3#0>F#1[-k1+p] g:3#1>F#2[k1] f:F#0>F#1[k2+-p] f:F#2>F#0[k2] f:F#1>F#2[-k1+k2]
+  [2] {3x2,Fx3} w=1  g:eg>3#0[p] g:eg2>3#1[-p] g:eg3>F#0[0] g:3#0>3#1[k1] g:3#0>F#1[-k1+p] g:3#1>F#2[k1+-p] f:F#0>F#2[-k2+p] f:F#1>F#0[-k2+p] f:F#2>F#1[k1+-k2]
+  [2] {3x2,Fx3} w=1  g:eg>3#0[p] g:eg2>F#0[-p] g:eg3>3#1[0] g:3#0>3#1[k1] g:3#0>F#1[-k1+p] g:3#1>F#2[k1] f:F#0>F#2[-k2] f:F#1>F#0[-k2+p] f:F#2>F#1[k1+-k2]
+  [2] {3x2,Fx3} w=1  g:eg>F#0[p] g:eg2>3#0[-p] g:eg3>3#1[0] g:3#0>3#1[-k1] g:3#0>F#1[k1+-p] g:3#1>F#2[-k1] f:F#0>F#1[-k2+p] f:F#2>F#0[-k2] f:F#1>F#2[k1+-k2]
+  [2] {3x2,Fx3} w=1  g:eg>F#0[p] g:eg2>3#0[-p] g:eg3>3#1[0] g:3#0>3#1[-k1] g:3#0>F#1[k1+-p] g:3#1>F#2[-k1] f:F#0>F#2[k2] f:F#1>F#0[k2+-p] f:F#2>F#1[-k1+k2]
+  [2] {3,Fx4} w=1  g:eg>3#0[p] g:eg2>F#0[-p] g:eg3>F#1[0] g:3#0>F#2[k1] g:3#0>F#3[-k1+p] f:F#0>F#1[k2+-p] f:F#2>F#0[k2] f:F#1>F#3[k2+-p] f:F#3>F#2[-k1+k2]
+  [2] {3,Fx4} w=1  g:eg>3#0[p] g:eg2>F#0[-p] g:eg3>F#1[0] g:3#0>F#2[k1] g:3#0>F#3[-k1+p] f:F#0>F#2[-k2] f:F#1>F#0[-k2+p] f:F#3>F#1[-k2+p] f:F#2>F#3[k1+-k2]
+  [2] {3,Fx4} w=1  g:eg>F#0[p] g:eg2>3#0[-p] g:eg3>F#1[0] g:3#0>F#2[-k1] g:3#0>F#3[k1+-p] f:F#0>F#1[-k2+p] f:F#2>F#0[-k2] f:F#1>F#3[-k2+p] f:F#3>F#2[k1+-k2]
+  [2] {3,Fx4} w=1  g:eg>F#0[p] g:eg2>3#0[-p] g:eg3>F#1[0] g:3#0>F#2[-k1] g:3#0>F#3[k1+-p] f:F#0>F#2[k2] f:F#1>F#0[k2+-p] f:F#3>F#1[k2+-p] f:F#2>F#3[-k1+k2]
+  [2] {3,Fx4} w=1  g:eg>F#0[p] g:eg2>F#1[-p] g:eg3>3#0[0] g:3#0>F#2[k1+-k2] g:3#0>F#3[-k1+k2] f:F#0>F#1[k1] f:F#2>F#0[k1+-p] f:F#1>F#3[k1+-p] f:F#3>F#2[k2+-p]
+  [2] {3,Fx4} w=1  g:eg>F#0[p] g:eg2>F#1[-p] g:eg3>3#0[0] g:3#0>F#2[k1+-k2] g:3#0>F#3[-k1+k2] f:F#0>F#2[-k1+p] f:F#1>F#0[-k1] f:F#3>F#1[-k1+p] f:F#2>F#3[-k2+p]
+  [2] {3,Fx4} w=1  g:eg>3#0[p] g:eg2>F#0[-p] g:eg3>F#1[0] g:3#0>F#2[k1] g:3#0>F#3[-k1+p] f:F#0>F#2[-k2] f:F#3>F#0[-k2+p] f:F#1>F#3[k1+-k2] f:F#2>F#1[k1+-k2]
+  [2] {3,Fx4} w=1  g:eg>F#0[p] g:eg2>3#0[-p] g:eg3>F#1[0] g:3#0>F#2[-k1] g:3#0>F#3[k1+-p] f:F#0>F#2[k2] f:F#3>F#0[k2+-p] f:F#1>F#3[-k1+k2] f:F#2>F#1[-k1+k2]
+  [2] {3,Fx4} w=1  g:eg>F#0[p] g:eg2>F#1[-p] g:eg3>3#0[0] g:3#0>F#2[k1+-k2] g:3#0>F#3[-k1+k2] f:F#0>F#2[-k1+p] f:F#3>F#0[-k1] f:F#1>F#3[-k2] f:F#2>F#1[-k2+p]
+  [2] {Fx5} w=1  g:eg>F#0[p] g:eg2>F#1[-p] g:eg3>F#2[0] f:F#0>F#1[k1] f:F#3>F#0[k1+-p] f:F#1>F#2[k1+-p] f:F#2>F#4[k1+-p] f:F#4>F#3[k1+-k2] g:F#3>F#4[-k2+p]
+  [2] {Fx5} w=1  g:eg>F#0[p] g:eg2>F#1[-p] g:eg3>F#2[0] f:F#0>F#2[k1] f:F#3>F#0[k1+-p] f:F#1>F#4[k1+-p] f:F#2>F#1[k1] f:F#4>F#3[k1+-k2] g:F#3>F#4[-k2+p]
+  [2] {Fx5} w=1  g:eg>F#0[p] g:eg2>F#1[-p] g:eg3>F#2[0] f:F#0>F#2[k1] f:F#1>F#0[k1+-p] f:F#3>F#1[k1] f:F#2>F#4[k1] f:F#4>F#3[k2] g:F#3>F#4[-k1+k2]
+  [2] {Fx5} w=1  g:eg>F#0[p] g:eg2>F#1[-p] g:eg3>F#2[0] f:F#0>F#3[k1] f:F#2>F#0[k1+-p] f:F#1>F#2[k1+-p] f:F#4>F#1[k1] f:F#3>F#4[k2] g:F#3>F#4[k1+-k2]
+  [2] {Fx5} w=1  g:eg>F#0[p] g:eg2>F#1[-p] g:eg3>F#2[0] f:F#0>F#1[k1] f:F#2>F#0[k1+-p] f:F#1>F#3[k1+-p] f:F#4>F#2[k1+-p] f:F#3>F#4[k1+-k2] g:F#3>F#4[k2+-p]
+  [2] {Fx5} w=1  g:eg>F#0[p] g:eg2>F#1[-p] g:eg3>F#2[0] f:F#0>F#3[k1] f:F#1>F#0[k1+-p] f:F#2>F#1[k1] f:F#4>F#2[k1] f:F#3>F#4[k2] g:F#3>F#4[k1+-k2]
+  [2] {Fx5} w=1  g:eg>F#0[p] g:eg2>F#1[-p] g:eg3>F#2[0] f:F#0>F#3[k1] f:F#4>F#0[k1+-p] f:F#1>F#2[k2+-p] f:F#3>F#1[k2] f:F#2>F#4[k2+-p] g:F#3>F#4[k1+-k2]
+  [2] {Fx5} w=1  g:eg>F#0[p] g:eg2>F#1[-p] g:eg3>F#2[0] f:F#0>F#3[k1] f:F#4>F#0[k1+-p] f:F#1>F#4[k2+-p] f:F#2>F#1[k2] f:F#3>F#2[k2] g:F#3>F#4[k1+-k2]
+  [2] {Fx5} w=1  g:eg>F#0[p] g:eg2>F#1[-p] g:eg3>F#2[0] f:F#0>F#2[k1] f:F#3>F#0[k1+-p] f:F#1>F#3[k2+-p] f:F#4>F#1[k2] f:F#2>F#4[k1] g:F#3>F#4[-k1+k2]
+  [2] {Fx5} w=1  g:eg>F#0[p] g:eg2>F#1[-p] g:eg3>F#2[0] f:F#0>F#3[k1] f:F#2>F#0[k1+-p] f:F#1>F#4[k2+-p] f:F#3>F#1[k2] f:F#4>F#2[k1+-p] g:F#3>F#4[k1+-k2]
+  [2] {Fx5} w=1  g:eg>F#0[p] g:eg2>F#1[-p] g:eg3>F#2[0] f:F#0>F#1[k1] f:F#3>F#0[k1+-p] f:F#1>F#4[k1+-p] f:F#2>F#3[k1+-k2] f:F#4>F#2[k1+-k2] g:F#3>F#4[-k2+p]
+  [2] {Fx5} w=1  g:eg>F#0[p] g:eg2>F#1[-p] g:eg3>F#2[0] f:F#0>F#3[k1] f:F#1>F#0[k1+-p] f:F#4>F#1[k1] f:F#2>F#4[k2] f:F#3>F#2[k2] g:F#3>F#4[k1+-k2]
+  [2] {3s,4} w=1/2  g:eg>3s#0[p] g:eg2>4#0[-p] g:eg3>4#0[0] g:3s#0>4#0[k1] g:3s#0>4#0[-k1+p]
+  [2] {3s,4} w=1/2  g:eg>4#0[p] g:eg2>3s#0[-p] g:eg3>4#0[0] g:3s#0>4#0[-k1] g:3s#0>4#0[k1+-p]
+  [2] {3s,4} w=1/2  g:eg>4#0[p] g:eg2>4#0[-p] g:eg3>3s#0[0] g:3s#0>4#0[k1] g:3s#0>4#0[-k1]
+  [2] {3,4s} w=1/2  g:eg>3#0[p] g:eg2>4s#0[-p] g:eg3>4s#0[0] g:3#0>4s#0[k1] g:3#0>4s#0[-k1+p]
+  [2] {3,4s} w=1/2  g:eg>4s#0[p] g:eg2>3#0[-p] g:eg3>4s#0[0] g:3#0>4s#0[-k1] g:3#0>4s#0[k1+-p]
+  [2] {3,4s} w=1/2  g:eg>4s#0[p] g:eg2>4s#0[-p] g:eg3>3#0[0] g:3#0>4s#0[k1] g:3#0>4s#0[-k1]
+  [2] {3,4t} w=1/2  g:eg>3#0[p] g:eg2>4t#0[-p] g:eg3>4t#0[0] g:3#0>4t#0[k1] g:3#0>4t#0[-k1+p]
+  [2] {3,4t} w=1/2  g:eg>4t#0[p] g:eg2>3#0[-p] g:eg3>4t#0[0] g:3#0>4t#0[-k1] g:3#0>4t#0[k1+-p]
+  [2] {3,4t} w=1/2  g:eg>4t#0[p] g:eg2>4t#0[-p] g:eg3>3#0[0] g:3#0>4t#0[k1] g:3#0>4t#0[-k1]
+  [2] {3,4,Gs} w=1  g:eg>3#0[p] g:eg2>4#0[-p] g:eg3>4#0[0] g:3#0>4#0[k1] g:3#0>Gs#0[-k1+p] g:4#0>Gs#0[k1+-p]
+  [2] {3,4,Gs} w=1  g:eg>4#0[p] g:eg2>3#0[-p] g:eg3>4#0[0] g:3#0>4#0[-k1] g:3#0>Gs#0[k1+-p] g:4#0>Gs#0[-k1+p]
+  [2] {3,4,Gs} w=1  g:eg>4#0[p] g:eg2>4#0[-p] g:eg3>3#0[0] g:3#0>4#0[k1] g:3#0>Gs#0[-k1] g:4#0>Gs#0[k1]
+  [2] {3x2,3s} w=1  g:eg>3#0[p] g:eg2>3#1[-p] g:eg3>3s#0[0] g:3#0>3#1[k1] g:3#0>3s#0[-k1+p] g:3#1>3s#0[k1+-p]
+  [2] {3x2,3s} w=1  g:eg>3#0[p] g:eg2>3s#0[-p] g:eg3>3#1[0] g:3#0>3#1[k1] g:3#0>3s#0[-k1+p] g:3#1>3s#0[k1]
+  [2] {3x2,3s} w=1  g:eg>3s#0[p] g:eg2>3#0[-p] g:eg3>3#1[0] g:3#0>3#1[-k1] g:3#0>3s#0[k1+-p] g:3#1>3s#0[-k1]
+  [2] {3x3,Gs} w=1  g:eg>3#0[p] g:eg2>3#1[-p] g:eg3>3#2[0] g:3#0>3#1[k1] g:3#0>3#2[-k1+p] g:3#1>Gs#0[k1+-p] g:3#2>Gs#0[-k1+p]
+  [2] {3x3,Gs} w=1  g:eg>3#0[p] g:eg2>3#1[-p] g:eg3>3#2[0] g:3#0>3#1[k1] g:3#0>Gs#0[-k1+p] g:3#1>3#2[k1+-p] g:3#2>Gs#0[k1+-p]
+  [2] {3x3,Gs} w=1  g:eg>3#0[p] g:eg2>3#1[-p] g:eg3>3#2[0] g:3#0>3#2[k1] g:3#0>Gs#0[-k1+p] g:3#1>3#2[-k1] g:3#1>Gs#0[k1+-p]
+  [2] {Fx2,Fv} w=1  g:eg>F#0[p] g:eg2>F#1[-p] g:eg3>Fv#0[0] f:F#0>F#1[k1] f:Fv#0>F#0[k1+-p] f:F#1>Fv#0[k1+-p]
+  [2] {Fx2,Fv} w=1  g:eg>F#0[p] g:eg2>Fv#0[-p] g:eg3>F#1[0] f:F#0>F#1[k1] f:Fv#0>F#0[k1+-p] f:F#1>Fv#0[k1]
+  [2] {Fx2,Fv} w=1  g:eg>F#0[p] g:eg2>F#1[-p] g:eg3>Fv#0[0] f:F#0>Fv#0[k1] f:F#1>F#0[k1+-p] f:Fv#0>F#1[k1]
+  [2] {Fx2,Fv} w=1  g:eg>Fv#0[p] g:eg2>F#0[-p] g:eg3>F#1[0] f:F#0>F#1[-k1] f:Fv#0>F#0[-k1+p] f:F#1>Fv#0[-k1]
+  [2] {Fx2,Fv} w=1  g:eg>F#0[p] g:eg2>Fv#0[-p] g:eg3>F#1[0] f:F#0>Fv#0[k1] f:F#1>F#0[k1+-p] f:Fv#0>F#1[k1+-p]
+  [2] {Fx2,Fv} w=1  g:eg>Fv#0[p] g:eg2>F#0[-p] g:eg3>F#1[0] f:F#0>Fv#0[-k1] f:F#1>F#0[-k1+p] f:Fv#0>F#1[-k1+p]
+  [2] {Fx3,Fk} w=1  g:eg>F#0[p] g:eg2>F#1[-p] g:eg3>F#2[0] f:F#0>F#1[k1] f:Fk#0>F#0[k1+-p] f:F#1>F#2[k1+-p] f:F#2>Fk#0[k1+-p]
+  [2] {Fx3,Fk} w=1  g:eg>F#0[p] g:eg2>F#1[-p] g:eg3>F#2[0] f:F#0>F#2[k1] f:Fk#0>F#0[k1+-p] f:F#1>Fk#0[k1+-p] f:F#2>F#1[k1]
+  [2] {Fx3,Fk} w=1  g:eg>F#0[p] g:eg2>F#1[-p] g:eg3>F#2[0] f:F#0>F#2[k1] f:F#1>F#0[k1+-p] f:Fk#0>F#1[k1] f:F#2>Fk#0[k1]
+  [2] {Fx3,Fk} w=1  g:eg>F#0[p] g:eg2>F#1[-p] g:eg3>F#2[0] f:F#0>Fk#0[k1] f:F#2>F#0[k1+-p] f:F#1>F#2[k1+-p] f:Fk#0>F#1[k1]
+  [2] {Fx3,Fk} w=1  g:eg>F#0[p] g:eg2>F#1[-p] g:eg3>F#2[0] f:F#0>F#1[k1] f:F#2>F#0[k1+-p] f:F#1>Fk#0[k1+-p] f:Fk#0>F#2[k1+-p]
+  [2] {Fx3,Fk} w=1  g:eg>F#0[p] g:eg2>F#1[-p] g:eg3>F#2[0] f:F#0>Fk#0[k1] f:F#1>F#0[k1+-p] f:F#2>F#1[k1] f:Fk#0>F#2[k1]
+TOTAL GGGNQ one Q1 = 4*L*S2 - 4*S2/ep + ep**2*(2*L**3*S2/3 - 2*L*S2*z2 + 4*L*S2) + ep*(-2*L**2*S2 + 2*S2*z2 - 4*S2)
+TOTAL GGGNQ one Q2 = -2*L*S2 + 2*S2 + 2*S2/ep + ep**2*(-L**3*S2/3 + L**2*S2 + L*S2*z2 - 4*L*S2) + ep*(L**2*S2 - 2*L*S2 - S2*z2 + 4*S2)
+TOTAL GGGNQ one Q3 = -2*L*S2 + 2*S2 + 2*S2/ep + ep**2*(-L**3*S2/3 + L**2*S2 + L*S2*z2 - 4*L*S2) + ep*(L**2*S2 - 2*L*S2 - S2*z2 + 4*S2)
+TOTAL GGGNQ one Q4 = 0
+TOTAL GGGNQ two Q1 = 12*C2*L*S2 + 48*C2*S2*z3 - 39*C2*S2 - 3*CA*L**2*S2*xi - 9*CA*L**2*S2/2 - 3*CA*L*S2*xi**2 - CA*L*S2*xi + 37*CA*L*S2/2 + 3*CA*S2*xi**2 + 15*CA*S2*xi/4 - 24*CA*S2*z3 - 103*CA*S2/8 + ep*(-12*C2*L**2*S2 - 96*C2*L*S2*z3 + 78*C2*L*S2 + 6*C2*S2*z2 + 24*C2*S2*z3 + 72*C2*S2*z4 - 293*C2*S2/2 + 3*CA*L**3*S2*xi + 9*CA*L**3*S2/2 + 9*CA*L**2*S2*xi**2/2 + 7*CA*L**2*S2*xi/2 - 37*CA*L**2*S2/2 - 9*CA*L*S2*xi**2 - 3*CA*L*S2*xi*z2 - 7*CA*L*S2*xi/2 - 9*CA*L*S2*z2/2 + 48*CA*L*S2*z3 + 139*CA*L*S2/4 - 3*CA*S2*xi**2*z2 + 15*CA*S2*xi**2 - 3*CA*S2*xi*z2 - 16*CA*S2*xi*z3 + 63*CA*S2*xi/8 + 37*CA*S2*z2/4 + 72*CA*S2*z3 - 36*CA*S2*z4 - 539*CA*S2/16) + (-6*C2*S2 - 2*CA*S2*xi - 37*CA*S2/4)/ep + (3*CA*S2*xi + 9*CA*S2/2)/ep**2
+TOTAL GGGNQ two Q2 = -6*C2*L*S2 - 24*C2*S2*z3 + 51*C2*S2/2 + 3*CA*L**2*S2*xi/2 + 9*CA*L**2*S2/4 + CA*L*S2*xi**2 - 5*CA*L*S2*xi/2 - 55*CA*L*S2/4 - 5*CA*S2*xi**2/3 + 12*CA*S2*z3 + 285*CA*S2/16 + ep*(6*C2*L**2*S2 + 48*C2*L*S2*z3 - 51*C2*L*S2 - 3*C2*S2*z2 - 60*C2*S2*z3 - 36*C2*S2*z4 + 497*C2*S2/4 - 3*CA*L**3*S2*xi/2 - 9*CA*L**3*S2/4 - 3*CA*L**2*S2*xi**2/2 + 11*CA*L**2*S2*xi/4 + 16*CA*L**2*S2 + 14*CA*L*S2*xi**2/3 + 3*CA*L*S2*xi*z2/2 - 3*CA*L*S2*xi + 9*CA*L*S2*z2/4 - 24*CA*L*S2*z3 - 357*CA*L*S2/8 + CA*S2*xi**2*z2 - 8*CA*S2*xi**2 - 3*CA*S2*xi*z2/2 + 5*CA*S2*xi*z3 + 3*CA*S2*xi - 73*CA*S2*z2/8 - 15*CA*S2*z3 + 18*CA*S2*z4 + 2197*CA*S2/32) + (3*C2*S2 + CA*S2*xi + 37*CA*S2/8)/ep + (-3*CA*S2*xi/2 - 9*CA*S2/4)/ep**2
+TOTAL GGGNQ two Q3 = -6*C2*L*S2 - 24*C2*S2*z3 + 51*C2*S2/2 + 3*CA*L**2*S2*xi/2 + 9*CA*L**2*S2/4 + CA*L*S2*xi**2 - 5*CA*L*S2*xi/2 - 55*CA*L*S2/4 - 5*CA*S2*xi**2/3 + 12*CA*S2*z3 + 285*CA*S2/16 + ep*(6*C2*L**2*S2 + 48*C2*L*S2*z3 - 51*C2*L*S2 - 3*C2*S2*z2 - 60*C2*S2*z3 - 36*C2*S2*z4 + 497*C2*S2/4 - 3*CA*L**3*S2*xi/2 - 9*CA*L**3*S2/4 - 3*CA*L**2*S2*xi**2/2 + 11*CA*L**2*S2*xi/4 + 16*CA*L**2*S2 + 14*CA*L*S2*xi**2/3 + 3*CA*L*S2*xi*z2/2 - 3*CA*L*S2*xi + 9*CA*L*S2*z2/4 - 24*CA*L*S2*z3 - 357*CA*L*S2/8 + CA*S2*xi**2*z2 - 8*CA*S2*xi**2 - 3*CA*S2*xi*z2/2 + 5*CA*S2*xi*z3 + 3*CA*S2*xi - 73*CA*S2*z2/8 - 15*CA*S2*z3 + 18*CA*S2*z4 + 2197*CA*S2/32) + (3*C2*S2 + CA*S2*xi + 37*CA*S2/8)/ep + (-3*CA*S2*xi/2 - 9*CA*S2/4)/ep**2
+TOTAL GGGNQ two Q4 = 0
+total 156s

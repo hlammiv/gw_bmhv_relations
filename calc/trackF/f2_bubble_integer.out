@@ -1,0 +1,30 @@
+n=1 K=60 spinor dim 1
+   brute T^dag T : [6.82369e-10 7.56737e+00 7.58170e+00 1.37418e+01 1.42704e+01 1.81047e+01
+ 2.07836e+01 2.44423e+01 2.83842e+01 3.26744e+01]
+   radial pred.  : [6.82226e-10 7.56737e+00 7.58170e+00 1.37418e+01 1.42704e+01 1.81047e+01
+ 2.07836e+01 2.44423e+01 2.83842e+01 3.26744e+01]
+   max|spec(T^dag T)-spec(T T^dag)| = 0.0e+00;  rel. dev. from radial = 7.7e-12 (tol 1e-06; brute force is variational, cutoff-limited for n=3,4)  OK
+   lowest masses sqrt(m^2): [0.     2.7509 2.7535]  thin-wall (l+(n-1)/2)/r0: [0.  0.5 1. ]
+n=2 K=30 spinor dim 2
+   brute T^dag T : [0.0697  0.0697  0.61816 0.61816 1.67671 1.67671 3.19281 3.19281 5.11559
+ 5.11559]
+   radial pred.  : [0.0697  0.0697  0.61816 0.61816 1.67671 1.67671 3.19281 3.19281 5.11559
+ 5.11559]
+   max|spec(T^dag T)-spec(T T^dag)| = 0.0e+00;  rel. dev. from radial = 3.0e-08 (tol 1e-06; brute force is variational, cutoff-limited for n=3,4)  OK
+   lowest masses sqrt(m^2): [0.264  0.7862 1.2949]  thin-wall (l+(n-1)/2)/r0: [0.25 0.75 1.25]
+n=3 K=24 spinor dim 2
+   brute T^dag T : [0.27715 0.27715 1.08688 1.08688 1.08688 1.08688 2.38089 2.38089 2.38089
+ 2.38089]
+   radial pred.  : [0.27715 0.27715 1.08688 1.08688 1.08688 1.08688 2.38089 2.38089 2.38089
+ 2.38089]
+   max|spec(T^dag T)-spec(T T^dag)| = 4.4e-15;  rel. dev. from radial = 4.7e-07 (tol 1e-04; brute force is variational, cutoff-limited for n=3,4)  OK
+   lowest masses sqrt(m^2): [0.5265 1.0425 1.543 ]  thin-wall (l+(n-1)/2)/r0: [0.5 1.  1.5]
+n=4 K=14 spinor dim 4
+   brute T^dag T : [0.61865 0.61865 0.61865 0.61865 1.67729 1.67729 1.67729 1.67729 1.67729
+ 1.67729]
+   radial pred.  : [0.61816 0.61816 0.61816 0.61816 1.67671 1.67671 1.67671 1.67671 1.67671
+ 1.67671]
+   max|spec(T^dag T)-spec(T T^dag)| = 5.1e-15;  rel. dev. from radial = 3.0e-04 (tol 3e-03; brute force is variational, cutoff-limited for n=3,4)  OK
+   lowest masses sqrt(m^2): [0.7865 1.2951]  thin-wall (l+(n-1)/2)/r0: [0.75 1.25 1.75]
+
+ALL OK

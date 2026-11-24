@@ -1,0 +1,30 @@
+\section{Bar moments at $d$-dimensional external momentum}\label{app:mom}
+The inner part of a rule group is a massless $L_{\rm in}$-loop propagator integral at the $d$-dimensional
+external momentum $q=\bar q+\hat q$ with a numerator polynomial in the bar products of the inner loop momenta
+$l_a$ and $\bar q$ (BMHV right-handed numerators are four-dimensional). Forcer needs $d$-dimensional dot
+products. Work Euclidean, $Q=q/|q|$, $r=\bar Q^2\in(0,1)$, and write $l_a=X_aQ+t_a$ with $X_a=l_a\cdot Q$ and
+$t_a$ in the $N=d-1$ dimensional space $Q^\perp$. The denominators depend on $X_a$ and $T_{ab}=t_a\cdot t_b$
+only, so every numerator can be replaced by its average over the rotations of $Q^\perp$ at fixed $(X,T)$.
+Let $w$ be the unit vector of $Q^\perp$ along $\bar Q-rQ$ ($|\bar Q-rQ|^2=r(1-r)$), and $t_a=y_aw+u_a$ with
+$u_a\perp Q,w$. The bar part of $w$ is $\sigma\bar Q$, $\sigma^2=(1-r)/r$, and the bar part $\bar u_a$ of $u_a$ is
+orthogonal to $\bar Q$ (because $u_a\perp{\rm span}(Q,w)={\rm span}(\bar Q,\hat Q)$), so
+\[
+\bar l_a\cdot\bar l_b=rZ_aZ_b+\bar u_a\cdot\bar u_b,\qquad \bar l_a\cdot\bar Q=rZ_a,\qquad Z_a=X_a+\sigma y_a .
+\]
+The $\bar u_a$ are the projections of $u_a$ onto a fixed three-dimensional subspace of the $(N-1)$-dimensional
+space $Q^\perp\cap w^\perp$, so their moments at fixed $U_{ab}=u_a\cdot u_b=T_{ab}-y_ay_b$ are the rank-3
+moments of calc/refM3b (\texttt{barmom.py}) with $N\to N-1=2-2\eps$ (cycle-type solution, \script{mom.py}).
+The remaining average over the direction of $w$ in $Q^\perp$ is the single-vector formula
+$\langle y_{a_1}\cdots y_{a_{2n}}\rangle=\sum_{\rm pairings}\prod T/[N(N+2)\cdots(N+2n-2)]$. Odd powers of
+$\sigma$ come with odd powers of $y$ and vanish; even powers give polynomials in $r$ (every $Z$ carries at least
+half a power of $r$). At $r=1$ ($\hat Q=0$) the chain reduces to the direct table ($N=d-1$, rank 3).
+Checks (\script{v1\_tables.out}): the direct table equals the referee's \texttt{barmom.py} for all 209
+monomials up to degree 4; the rule chain at $r=1$ equals the direct chain; at $r=9/25$ in an explicit
+seven-dimensional frame (bar 4, hat 3) the Gaussian expectation of every tested numerator equals the Gaussian
+expectation of its table value (a necessary condition that a wrong coefficient violates generically); and the
+whole two-loop rule (one inner loop through this table) reproduces the J4c/J4d group values
+(\script{v2\_twoloop.out}). Independent indirect check (referee, \texttt{calc/refJ4f/wmom3.py}): an
+$r$-dependent table derived by a different method (Gaussian moments on the joint block of three bar-$\perp$
+coordinates and the $w$ direction, without the rank-3-in-$(N-1)$ step and the single-vector average) reproduces
+every rule group value at general $\xi$. The derivation above remains the worker's \tagP; the referee did not
+check it line by line.

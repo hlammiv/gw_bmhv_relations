@@ -1,0 +1,43 @@
+[1] one-loop inputs and checks (all from the same Feynman rules):
+    Sigma pole -> delta_2 = -xi/eps (x C_F)   [-xi/eps]
+    c_f = x^(1) = (xi + 5)/6 (x C_F)
+    vertex poles (coefficient of i gb t, x eps): abelian graph xi per (C_F - C_A/2) [xi]; non-abelian graph 3*(xi + 1)/4 per C_A [3(1+xi)/4]
+    => C_A part of Z_1F - 1: -(xi + 3)/4/eps   [standard -(3+xi)/4]
+    v.Pi.v (gluon + kappa ghost) at O(eps^0) vanishes for kappa = [-1]
+    transversality with that kappa, through O(eps^2): v.Pi.v = 0
+    gauge loop pi pole = -(3*xi - 13)/6/eps; ratio of pbar pbar poles gauge-loop/chiral-fermion-loop = (3*xi - 13)/4   [-(13-3xi)/4 for Z_3 = 1 + ((13/6 - xi/2) C_A - (2/3) T_chiral)/eps]
+
+[2] groups (Gamma, j) in colour C_F C_A (coefficient):
+      soft region alpha=0: x = 0, y = 0 ; lower-power pieces []
+  T        j=(0, 1, 1)  c0 = (xi + 1)*(xi + 5)/(8*epsilon)
+                               c1 = (25*xi**2 + 76*xi - 209)/144 - (xi + 1)*(xi + 5)/(8*epsilon)
+                               pole(c0+c1) = 0 ; rule x = -(25*xi**2 + 76*xi - 209)/288 - (xi + 1)*(xi + 5)/(16*epsilon) ; soft x = 0 ; delta-res [0, 0, 0]  (36s)
+      soft region alpha=0: x = 0, y = 0 ; lower-power pieces []
+  T        j=(1, 0, 1)  c0 = (xi + 1)*(xi + 5)/(8*epsilon)
+                               c1 = (25*xi**2 + 76*xi - 209)/144 - (xi + 1)*(xi + 5)/(8*epsilon)
+                               pole(c0+c1) = 0 ; rule x = -(25*xi**2 + 76*xi - 209)/288 - (xi + 1)*(xi + 5)/(16*epsilon) ; soft x = 0 ; delta-res [0, 0, 0]  (54s)
+  G        j=(1, 0, 1)  c0 = -5*(3*xi - 13)/(36*epsilon)
+                               c1 = -(45*xi**2 + 219*xi - 74)/216 + 5*(3*xi - 13)/(36*epsilon)
+                               pole(c0+c1) = 0 ; rule x = (45*xi**2 + 219*xi - 74)/432 + 5*(3*xi - 13)/(72*epsilon) ; soft x = 0 ; delta-res [0, 0, 0]  (79s)
+      soft region alpha=0: x = 0, y = 0 ; lower-power pieces []
+  crossed  j=(1, 0, 1)  c0 = xi*(xi + 5)/(6*epsilon)
+                               c1 = -(23*xi**2 + 834*xi - 617)/1440 - xi*(xi + 5)/(6*epsilon)
+                               pole(c0+c1) = 0 ; rule x = (23*xi**2 + 834*xi - 617)/2880 - xi*(xi + 5)/(12*epsilon) ; soft x = 0 ; delta-res [0, 0, 0]  (80s)
+      soft region alpha=0: x = 0, y = 0 ; lower-power pieces []
+      soft region alpha=-1: x = 0, y = 0 ; lower-power pieces []
+  crossed  j=(1, 1, 1)  c0 = 0
+                               c1 = (69*xi**2 + 462*xi + 749)/240
+                               pole(c0+c1) = 0 ; rule x = -(69*xi**2 + 462*xi + 749)/480 ; soft x = 0 ; delta-res [0, 0, 0]  (84s)
+      soft region alpha=0: x = 0, y = 0 ; lower-power pieces []
+  crossed  j=(0, 1, 1)  c0 = xi*(xi + 5)/(6*epsilon)
+                               c1 = -(23*xi**2 + 834*xi - 617)/1440 - xi*(xi + 5)/(6*epsilon)
+                               pole(c0+c1) = 0 ; rule x = (23*xi**2 + 834*xi - 617)/2880 - xi*(xi + 5)/(12*epsilon) ; soft x = 0 ; delta-res [0, 0, 0]  (85s)
+
+[3] x[C_F C_A]: crossed (-1/2 x abelian crossed) = (23*xi**2 + 69*xi + 358)/360 + xi*(xi + 5)/(12*epsilon)
+                 triple-gluon T = -(25*xi**2 + 76*xi - 209)/144 - (xi + 1)*(xi + 5)/(8*epsilon)
+                 gauge-loop G = (45*xi**2 + 219*xi - 74)/432 + 5*(3*xi - 13)/(72*epsilon)
+    TOTAL x[C_F C_A] (rule) = -(12*xi**2 - 369*xi - 4913)/2160 - (3*xi**2 + 9*xi + 110)/(72*epsilon)
+    abelian crossed groups check: -(23*xi**2 + 69*xi + 358)/180 - xi*(xi + 5)/(6*epsilon)   [g1: -xi(5+xi)/(6eps) - (23xi^2+69xi+358)/180]
+
+[4] exported 3 groups to g3_export.m (vertex ct per C_A = -3*(xi + 1)/(4*epsilon), gauge-loop pi pole = -(3*xi - 13)/6/eps)
+done in 89s

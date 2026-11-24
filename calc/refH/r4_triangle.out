@@ -1,0 +1,7 @@
+gamma5 = i g0 g1 g2 g3: g5^2=1, tr[g5 g0 g1 g2 g3] = {True, -4*I}
+projector identity  tr[g S g S P_R] - tr[g P_L S g P_L S] (random 4-vectors; must be 0): 0
+CORRECT RULE, right-handed loop (P_R after each vertex), right-handed line: {x,y} = {-7/2 - eps^(-1) + 2*Lp, -4/3}
+   left-handed loop, right-handed line:                                    {x,y} = {7/2 + eps^(-1) - 2*Lp, 4/3}
+   gamma5-even part (R+L)/2 = {0, 0}  (Furry: 0);   gamma5-odd part (R-L)/2 = {-7/2 - eps^(-1) + 2*Lp, -4/3}
+AUTHOR'S PLACEMENT (single P_R at the end of the loop trace, after a propagator): {x,y} = {7/2 + eps^(-1) - 2*Lp, 4/3}
+paper (ChiralQEDv2.tex, i Gamma_{psi psibar A}|div): coefficient of Y^2 Tr Y^3 gammabar^mu P_R is -1/eps;  Track H: +1/eps.

@@ -1,0 +1,40 @@
+NK = -I/2
+== one loop, Kreimer reading
+   read E2   H0   ep^0: 4
+   read E2   H0   ep^1: 8
+   read E2   H1   ep^1: 4*pq
+   read E2   H2   ep^0: -4*qq/3
+   read E2   H2   ep^1: 8*pq**2/3
+   read E2   S1   ep^0: 4*qq/3
+   read E2   S1   ep^1: -4*qq*(3*Lq - 8)/9
+   read E2   tot  ep^0: 4
+   read E2   tot  ep^1: -4*(3*Lq*qq - 6*pq**2 - 9*pq - 8*qq - 18)/9
+   read Bose H0   ep^0: 4/3
+   read Bose H0   ep^1: 8/3
+   read Bose H1   ep^1: 4*pq/3
+   read Bose H2   ep^0: -4*qq/9
+   read Bose H2   ep^1: 8*pq**2/9
+   read Bose S1   ep^0: 4*qq/9
+   read Bose S1   ep^1: -4*qq*(3*Lq - 8)/27
+   read Bose tot  ep^0: 4/3
+   read Bose tot  ep^1: -4*(3*Lq*qq - 6*pq**2 - 9*pq - 8*qq - 18)/27
+== two-loop graphs, Feynman part
+   read E1   H0   ep^0: -2
+   read E1   tot  ep^0: -2
+   read E2   H0   ep^0: 4
+   read E2   H2   ep^0: 37*qq/9
+   read E2   S1   ep^0: -4*qq*(3*Lq + 1)/9
+   read E2   S2   ep^0: qq*(4*Lq - 11)/3
+   read E2   tot  ep^0: 4
+   read E3   H0   ep^0: -2
+   read E3   tot  ep^0: -2
+   read Bose H2   ep^0: 37*qq/27
+   read Bose S1   ep^0: -4*qq*(3*Lq + 1)/27
+   read Bose S2   ep^0: qq*(4*Lq - 11)/9
+== two-loop graphs, coefficient of (1-xi)
+   read E2   H2   ep^0: 11*qq/9
+   read E2   S1   ep^0: 4*qq*(3*Lq - 11)/9
+   read E2   S2   ep^0: -qq*(4*Lq - 11)/3
+   read Bose H2   ep^0: 11*qq/27
+   read Bose S1   ep^0: 4*qq*(3*Lq - 11)/27
+   read Bose S2   ep^0: -qq*(4*Lq - 11)/9

@@ -1,0 +1,42 @@
+PASS (0) EE control kh^2=0.7  |Gamma| = 1.0749e-02 (F7: 1.080e-02)
+PASS (0) EE control kh^2=0.0  |Gamma| = 2.8969e-02 (F7: 2.897e-02)
+computed K0 duffy order 4
+computed K1 duffy order 4
+computed K2 duffy order 4
+computed K3 duffy order 4
+computed K0 duffy order 5
+computed K1 duffy order 5
+computed K2 duffy order 5
+computed K3 duffy order 5
+computed K0 duffy order 6
+computed K1 duffy order 6
+computed K2 duffy order 6
+computed K3 duffy order 6
+
+rule duffy; orders stored: [4, 5, 6].  Entries are imaginary parts (real parts vanish identically).
+K0: k=[ 0.45  0.25 -0.3   0.6 ] kh^2=0.7 w=1.0
+   order 4: Gamma_LL = -1.258e-05   max|seq| = 3.797e-03   S00=+8.7035e-04 S10=-8.6840e-04 S01=-8.6808e-04 S11=+8.5356e-04   |Gamma_LL|/max|seq| = 3.3e-03
+   order 5: Gamma_LL = +1.682e-07   max|seq| = 3.797e-03   S00=+8.6587e-04 S10=-8.6458e-04 S01=-8.6486e-04 S11=+8.6374e-04   |Gamma_LL|/max|seq| = 4.4e-05
+   order 6: Gamma_LL = +1.359e-06   max|seq| = 3.797e-03   S00=+8.6508e-04 S10=-8.6441e-04 S01=-8.6461e-04 S11=+8.6530e-04   |Gamma_LL|/max|seq| = 3.6e-04
+FAIL (1) K0: Gamma_LL -> 0 with the quadrature order  |sum|/max|seq|: 3.3e-03 -> 4.4e-05 -> 3.6e-04; at order 6 |sum|/max|sub-sum| = 1.6e-03
+PASS (2) K0: sub-sums nonzero; S00 + S10 = 0 and S01 + S11 = 0 separately  |S00|/max|seq| = 0.23; |S00+S10|/max|S| = 7.8e-04, |S01+S11|/max|S| = 7.9e-04
+K1: k=[ 0.45  0.25 -0.3   0.6 ] kh^2=0.0 w=1.0
+   order 4: Gamma_LL = +7.964e-06   max|seq| = 3.371e-03   S00=+7.9645e-06 S10=+0.0000e+00 S01=+0.0000e+00 S11=+0.0000e+00   |Gamma_LL|/max|seq| = 2.4e-03
+   order 5: Gamma_LL = +1.349e-06   max|seq| = 3.372e-03   S00=+1.3486e-06 S10=+0.0000e+00 S01=+0.0000e+00 S11=+0.0000e+00   |Gamma_LL|/max|seq| = 4.0e-04
+   order 6: Gamma_LL = +2.105e-07   max|seq| = 3.372e-03   S00=+2.1047e-07 S10=+0.0000e+00 S01=+0.0000e+00 S11=+0.0000e+00   |Gamma_LL|/max|seq| = 6.2e-05
+PASS (1) K1: Gamma_LL -> 0 with the quadrature order  |sum|/max|seq|: 2.4e-03 -> 4.0e-04 -> 6.2e-05; at order 6 |sum|/max|sub-sum| = 1.0e+00
+PASS (2) K1: kh = 0: transverse parts absent identically
+K2: k=[-0.2  0.9  0.5  0.1] kh^2=2.3 w=1.0
+   order 4: Gamma_LL = -1.879e-04   max|seq| = 7.418e-03   S00=-9.8777e-04 S10=+9.5819e-04 S01=+9.5538e-04 S11=-1.1137e-03   |Gamma_LL|/max|seq| = 2.5e-02
+   order 5: Gamma_LL = -5.616e-05   max|seq| = 7.407e-03   S00=-9.7110e-04 S10=+9.6343e-04 S01=+9.6291e-04 S11=-1.0114e-03   |Gamma_LL|/max|seq| = 7.6e-03
+   order 6: Gamma_LL = -1.503e-05   max|seq| = 7.404e-03   S00=-9.6679e-04 S10=+9.6517e-04 S01=+9.6521e-04 S11=-9.7861e-04   |Gamma_LL|/max|seq| = 2.0e-03
+PASS (1) K2: Gamma_LL -> 0 with the quadrature order  |sum|/max|seq|: 2.5e-02 -> 7.6e-03 -> 2.0e-03; at order 6 |sum|/max|sub-sum| = 1.5e-02
+PASS (2) K2: sub-sums nonzero; S00 + S10 = 0 and S01 + S11 = 0 separately  |S00|/max|seq| = 0.13; |S00+S10|/max|S| = 1.7e-03, |S01+S11|/max|S| = 1.4e-02
+K3: k=[ 1.1 -0.4  0.3 -0.8] kh^2=1.5 w=0.4
+   order 4: Gamma_LL = -1.376e-04   max|seq| = 1.355e-02   S00=-8.3296e-04 S10=+7.6539e-04 S01=+7.6777e-04 S11=-8.3777e-04   |Gamma_LL|/max|seq| = 1.0e-02
+   order 5: Gamma_LL = -2.412e-05   max|seq| = 1.354e-02   S00=-7.8636e-04 S10=+7.7658e-04 S01=+7.7680e-04 S11=-7.9113e-04   |Gamma_LL|/max|seq| = 1.8e-03
+   order 6: Gamma_LL = -7.429e-08   max|seq| = 1.354e-02   S00=-7.7795e-04 S10=+7.7911e-04 S01=+7.7894e-04 S11=-7.8017e-04   |Gamma_LL|/max|seq| = 5.5e-06
+PASS (1) K3: Gamma_LL -> 0 with the quadrature order  |sum|/max|seq|: 1.0e-02 -> 1.8e-03 -> 5.5e-06; at order 6 |sum|/max|sub-sum| = 9.5e-05
+PASS (2) K3: sub-sums nonzero; S00 + S10 = 0 and S01 + S11 = 0 separately  |S00|/max|seq| = 0.06; |S00+S10|/max|S| = 1.5e-03, |S01+S11|/max|S| = 1.6e-03
+
+FAILED: ['(1) K0: Gamma_LL -> 0 with the quadrature order']

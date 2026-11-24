@@ -1,0 +1,37 @@
+(A) transverse part, khat integral
+   p2=1.0 lam=1.0:  I - 1/(2a) at a=.02,.01,.005: ['1.08236473', '1.10199447', '1.11192788']  -> a=0: 1.1219403;  (5/3 - ln p2 lam^2)/2 + gamma/2 = 1.12194117
+   p2=2.5 lam=0.3:  I - 1/(2a) at a=.02,.01,.005: ['1.85681553', '1.86226786', '1.86501215']  -> a=0: 1.86776853;  (5/3 - ln p2 lam^2)/2 + gamma/2 = 1.8677686
+   p2=1.0 lam=10.0:  I - 1/(2a) at a=.02,.01,.005: ['-1.15367043', '-1.16706138', '-1.17382855']  -> a=0: -1.18064353;  (5/3 - ln p2 lam^2)/2 + gamma/2 = -1.18064393
+   lam: 1 -> 10 at fixed p2 changes the finite part by -2.3025838  = -ln(10) = -2.3025851:  NOT independent of c/mu^2.
+   Pole: +1/(2a), integral convergent for 0 < a < 3 (d > 4).  Origin: F ~ -(1/2) ln(lam^2 t) at t -> 0 is the logarithm
+   ln M_PV^2 of the heavy ghost, M_PV^2 = 1/(lam^2 t); the khat measure converts ln M_PV^2 into 1/a.  Both 1/(2a)|_{a>0}
+   and the usual 1/(2 eps)|_{eps>0} are +infinity: same physical sign, opposite residue as a function of d.
+   positivity at fixed t=0.001, lam=1: light ghost m-^2 = 1.0e-9 << t.  For m-^2 << p^2 << t the running is
+      dF/dln p^2 at p^2=1.0e-6: 0.49685   (a Weyl fermion gives -1/2; here the sign is that of a ghost: +1/2)
+      dF/dln p^2 at p^2=1.0e-5: 0.4977   (a Weyl fermion gives -1/2; here the sign is that of a ghost: +1/2)
+(B) longitudinal (photon-mass) piece: const * (1/Gamma(a)) int dt t^(a-2)/lam^2
+   a=0.3: diverges at t->0; converges at t->inf
+   a=1.5: converges at t->0; diverges at t->inf
+   no strip of convergence: zero only by the scaleless-integral rule.  In the strip 0<a<1 where (A) is evaluated
+   it is a power divergence ~ M_PV^2 at t -> 0 (the quadratically divergent photon mass of a PV regulator that
+   satisfies sum c_i = 0 but not sum c_i M_i^2 = 0).
+(C) 4D Jacobian
+   h from Feynman parameters 0.645388530506  vs closed form used in c07 0.645388530506
+   h from Feynman parameters 0.995313135095  vs closed form used in c07 0.995313135095
+   h from Feynman parameters 0.995860889862  vs closed form used in c07 0.995860889862
+   lam=1.0, Q2=1.7: A(a) = ['0.99057429', '0.99532236', '0.99767019'] -> 1.0000005  (claimed 1)
+   lam=0.1, Q2=1.7: A(a) = ['1.0249886', '1.0124703', '1.0062291'] -> 1.0  (claimed 1)
+   non-uniformity: integrand [h(m+)-h(m-)]/s at fixed t (lam=1) as Q^2 -> 0   (crossover at Q^2 ~ m-^2 = lam^2 t^3)
+      t=0.01: Q^2 = 1, 1e-4, 1e-8, 1e-12, 1e-16, 1e-20 -> ['0.9988', '0.786', '0.0008322', '8.333e-8', '8.333e-12', '8.333e-16']
+      t=0.0001: Q^2 = 1, 1e-4, 1e-8, 1e-12, 1e-16, 1e-20 -> ['1.0', '1.0', '0.9915', '0.07374', '8.333e-6', '8.333e-10']
+   At Q^2 = 0 the integrand is identically 0 for every t > 0 (h = 1 for both ghosts): the space integral of the
+   density vanishes at every khat (f1: index(D') = 0).  The light ghost carries a compensating anomaly of range 1/m-.
+(D) 2D Jacobian from Pauli-Villars pieces
+   (D1) Tr[alpha g5 R D'] - {2 Tr[alpha g5] - (2/s) Tr alpha g5 [PV(M2) - PV(M1)]} = 1.8e-14
+   (D2) K(M)/[Q h(M)] for M = 0.05, 0.5, 3, 40: ['-0.15915468+0.00000000j', '-0.15915494+0.00000000j', '-0.15915494+0.00000000j', '-0.15915494+0.00000000j']   (|.| = 1/(2 pi) = 0.15915494)
+        => (1/2)tr g5 M^2/(Lam+M^2) |_{O(A)} = (e/2pi) F12 h(M) up to the convention sign, h = int_0^1 dx M^2/(M^2+x(1-x)q^2)
+   (D3) assembled 2D density / [(e/pi) F12]:  [h(M2) - h(M1)]/s   (q^2 = 1, rho = 1 and rho = 0.05)
+        rho=1.0: m = 1e-4, 1e-2, 1, 1e2, 1e4 -> ['1.000000', '0.999983', '0.102866', '0.000000', '-0.000000']
+        rho=0.05: m = 1e-4, 1e-2, 1, 1e2, 1e4 -> ['1.000000', '1.000000', '0.965062', '0.000000', '0.000000']
+        g(0+) = 1, g(inf) = 0 for every rho: coefficient e/pi, independent of c and mu.  CONFIRMED (q != 0).
+        At q = 0: h(M) = 1 for all M > 0, integrand 0 for every m (same non-uniformity as in 4D).

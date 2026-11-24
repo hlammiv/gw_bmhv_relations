@@ -1,0 +1,5 @@
+FG - GF (not 0: canonical labelling breaks photon-label symmetry per ordering; only FG+GF is physical): (4*ep*(740147 - 345060*z3) + 353535)/(56700*ep)
+X3 : poles [0, 0, -xi*(xi + 3)/6]  e^0: -263*xi**2/540 + xi*(24*z3/35 - 6577/945) - 449/180
+X2 : poles [0, 0, xi*(xi + 3)/3]  e^0: 607*xi**2/1080 + xi*(67127/7560 - 24*z3/35) - 265/18
+X1 : poles [0, 0, -xi*(xi + 3)/6]  e^0: -3*xi**2/40 - 691*xi/360 + 1033/60
+K3[TrY^7] by order: [0, 0, 0, 0]

@@ -1,0 +1,11 @@
+S1BS S0: pole(without ct_E) - pole(with) = C2*S2*(27*xi**2 + 16*xi + 37)/(360*ep) ; L in poles without ct_E: False
+S1BS S1: pole(without ct_E) - pole(with) = -C2*S2*(7*xi**2 + 6*xi + 7)/(180*ep) ; L in poles without ct_E: False
+V2BS A0: pole(without ct_E) - pole(with) = S2*(48*C2*xi**2 + 24*C2*xi + 8*C2 + 27*CA*xi**2 + 61*CA*xi + 112*CA)/(720*ep) ; L in poles without ct_E: False
+V2BS B0: pole(without ct_E) - pole(with) = 0 ; L in poles without ct_E: False
+V2BS A1: pole(without ct_E) - pole(with) = -S2*(116*C2*xi**2 + 88*C2*xi - 204*C2 - 305*CA*xi**3 - 194*CA*xi**2 + 983*CA*xi + 2996*CA)/(8640*ep) ; L in poles without ct_E: False
+V2BS B1: pole(without ct_E) - pole(with) = -S2*(960*C2 + 415*CA*xi**3 + 287*CA*xi**2 + 1301*CA*xi - 2723*CA)/(8640*ep) ; L in poles without ct_E: False
+V2BS C0: pole(without ct_E) - pole(with) = CA*S2*(55*xi**3 + xi**2 + 273*xi - 89)/(4320*ep) ; L in poles without ct_E: False
+R2BS S0: pole(without ct_E) - pole(with) = CA*S2*xi*(3*xi + 1)/(72*ep) ; L in poles without ct_E: False
+R2BS S1: pole(without ct_E) - pole(with) = -CA*S2*(2*xi + 1)/(216*ep) ; L in poles without ct_E: False
+G1BS S0: pole(without ct_E) - pole(with) = CA*S2*(3*xi**2 - 19)/(144*ep) ; L in poles without ct_E: False
+G1BS S1: pole(without ct_E) - pole(with) = CA*S2*(3*L*ep*xi**2 - 3*L*ep - 5*ep*xi**2 - 6*ep*xi + 47*ep - 3*xi**2 + 3)/(216*ep**2) ; L in poles without ct_E: True

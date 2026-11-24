@@ -1,0 +1,16 @@
+PASS const term integrates to 0 (leg 1, ('e1', 'e2', 'e3'))  5.6e-17
+PASS const term integrates to 0 (leg 1, ('e1', 'e3', 'e2'))  2.8e-17
+  leg 1: k.Gamma = 0.0000000000+0.0103501146j,  ratio to eps(e_j,e_l,p_j,p_l)/(12 pi^2) = 0.00000000+1.00000000j
+PASS leg 1: |k.Gamma| = (1/12pi^2)|eps|
+PASS const term integrates to 0 (leg 2, ('e1', 'e2', 'e3'))  1.1e-16
+PASS const term integrates to 0 (leg 2, ('e1', 'e3', 'e2'))  1.1e-16
+  leg 2: k.Gamma = 0.0000000000+0.0136107558j,  ratio to eps(e_j,e_l,p_j,p_l)/(12 pi^2) = 0.00000000+1.00000000j
+PASS leg 2: |k.Gamma| = (1/12pi^2)|eps|
+PASS const term integrates to 0 (leg 3, ('e1', 'e2', 'e3'))  1.1e-16
+PASS const term integrates to 0 (leg 3, ('e1', 'e3', 'e2'))  4.4e-16
+  leg 3: k.Gamma = 0.0000000000+0.0155471283j,  ratio to eps(e_j,e_l,p_j,p_l)/(12 pi^2) = 0.00000000+1.00000000j
+PASS leg 3: |k.Gamma| = (1/12pi^2)|eps|
+  (p,-p,0): Gamma = 0.0000000000+0.0275458242j = 0.00000000+0.99980748j x eps(e1,e2,e3,p)/(12 pi^2)
+PASS (p,-p,0) one-loop value nonzero (= the anomaly coefficient)
+
+all passed

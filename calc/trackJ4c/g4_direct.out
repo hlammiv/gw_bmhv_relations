@@ -1,0 +1,7 @@
+T (0, 1, 1):  direct x = -1/16*((1 + xi)*(5 + xi))/eps + (209 - 76*xi - 25*xi^2)/288   y = 0
+      rule x = -1/16*((1 + xi)*(5 + xi))/eps + (209 - 76*xi - 25*xi^2)/288    direct - rule = 0   (579 s)
+T (1, 0, 1):  direct x = -1/16*((1 + xi)*(5 + xi))/eps + (209 - 76*xi - 25*xi^2)/288   y = 0
+      rule x = -1/16*((1 + xi)*(5 + xi))/eps + (209 - 76*xi - 25*xi^2)/288    direct - rule = 0   (383 s)
+G (1, 0, 1):  direct x = (5*(-13 + 3*xi))/(72*eps) + (-74 + 219*xi + 45*xi^2)/432   y = 0
+      rule x = (5*(-13 + 3*xi))/(72*eps) + (-74 + 219*xi + 45*xi^2)/432    direct - rule = 0   (94 s)
+sum of new groups: direct (553 - 9*xi - 30*xi^2)/432 + (-110 - 39*xi - 9*xi^2)/(72*eps) ; rule (553 - 9*xi - 30*xi^2)/432 + (-110 - 39*xi - 9*xi^2)/(72*eps) ; difference 0

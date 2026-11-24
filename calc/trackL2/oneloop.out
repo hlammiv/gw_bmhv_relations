@@ -1,0 +1,46 @@
+--- se
+   ((None, 'P1', 'P1'),)                                        NDR pole xi             BMHV pole xi              B-N finite (2*xi + 1)/3
+--- va
+   ()                                                           NDR pole xi             BMHV pole xi              B-N finite (5*xi + 7)/6
+--- vn
+   ()                                                           NDR pole 3*(xi + 1)/2   BMHV pole 3*(xi + 1)/2    B-N finite (5*xi + 7)/6
+--- rc
+   ()                                                           NDR pole xi             BMHV pole xi              B-N finite xi/2
+--- gg
+   ((None, 'P1', 'P1'), (None, ('i', 1), ('i', 2)))             NDR pole -2/3           BMHV pole -2/3            B-N finite -1/3
+   ((None, 'P1', ('i', 1)), (None, 'P1', ('i', 2)))             NDR pole 2/3            BMHV pole 2/3             B-N finite 0
+--- g3
+   ((None, 'P1', ('i', 1)), (None, ('i', 2), ('i', 3)))         NDR pole 2/3            BMHV pole 2/3             B-N finite 2/3
+   ((None, 'P1', ('i', 2)), (None, ('i', 1), ('i', 3)))         NDR pole -4/3           BMHV pole -4/3            B-N finite -4/3
+   ((None, 'P1', ('i', 3)), (None, ('i', 1), ('i', 2)))         NDR pole 2/3            BMHV pole 2/3             B-N finite 2/3
+   ((None, 'P2', ('i', 1)), (None, ('i', 2), ('i', 3)))         NDR pole 4/3            BMHV pole 4/3             B-N finite 4/3
+   ((None, 'P2', ('i', 2)), (None, ('i', 1), ('i', 3)))         NDR pole -2/3           BMHV pole -2/3            B-N finite -2/3
+   ((None, 'P2', ('i', 3)), (None, ('i', 1), ('i', 2)))         NDR pole -2/3           BMHV pole -2/3            B-N finite -2/3
+=== summary: Delta = (BMHV + finite counterterm of 2004.14398) - NDR, units a x tree; prediction from
+    z_psi = (7+5xi)/6 C_2, z_G = 5/6 S_2, z_g = -z_G/2, z_c = z_G (ghosts scale like G), z_xi = z_G
+psibar psi :  NDR pole C_2*xi (BM: xi C_2) ; Delta = C_2*(5*xi + 7)/6 ; predicted z_psi
+psibar G psi: NDR pole (4*C_2*xi + C_A*xi + 3*C_A)/4 (BM: xi C_2 + (3+xi)/4 C_A) ; Delta = C_2*(5*xi + 7)/6 (no finite vertex counterterm) ; predicted z_psi + z_g + z_G/2 = z_psi
+Rbar c psi :  NDR pole C_A*xi/2 (BM: xi C_A/2) ; Delta = 0 ; predicted z_g + z_c/2 = 0
+G G        :  BMHV-NDR T = 1/3  N = -1/3 ;  with counterterm T = 5/6  N = 0  (units S_2); predicted z_G = 5/6, N = 0
+G G G      :  BMHV-NDR = 2/3 x tree (all six structures, general momenta) ; with counterterm (1/6) S_GGG: 5/6 ; predicted z_g + 3/2 z_G = 5/6
+ghost sector (cbar c, cbar G c, rho c, rho G c, zeta c c): no fermion at one loop, Delta = 0 identically; predicted (z_c - z_G)/2 = 0, z_g + z_c/2 = 0
+--- four-gluon (units -i g^2 a; trace ordering, Lorentz pairing): NDR pole | loop B-N | fct | (B-N)+fct | (5/6) tree | (2/3) tree
+   (0, 1, 2, 3) [(('i', 1), ('i', 2)), (('i', 3), ('i', 4))] 2/3 1 -1/6 5/6 5/6 2/3
+   (0, 1, 2, 3) [(('i', 1), ('i', 3)), (('i', 2), ('i', 4))] -4/3 -5/3 0 -5/3 -5/3 -4/3
+   (0, 1, 2, 3) [(('i', 1), ('i', 4)), (('i', 2), ('i', 3))] 2/3 1 -1/6 5/6 5/6 2/3
+   (0, 1, 3, 2) [(('i', 1), ('i', 2)), (('i', 3), ('i', 4))] 2/3 1 -1/6 5/6 5/6 2/3
+   (0, 1, 3, 2) [(('i', 1), ('i', 3)), (('i', 2), ('i', 4))] 2/3 1 -1/6 5/6 5/6 2/3
+   (0, 1, 3, 2) [(('i', 1), ('i', 4)), (('i', 2), ('i', 3))] -4/3 -5/3 0 -5/3 -5/3 -4/3
+   (0, 2, 1, 3) [(('i', 1), ('i', 2)), (('i', 3), ('i', 4))] -4/3 -5/3 0 -5/3 -5/3 -4/3
+   (0, 2, 1, 3) [(('i', 1), ('i', 3)), (('i', 2), ('i', 4))] 2/3 1 -1/6 5/6 5/6 2/3
+   (0, 2, 1, 3) [(('i', 1), ('i', 4)), (('i', 2), ('i', 3))] 2/3 1 -1/6 5/6 5/6 2/3
+   (0, 2, 3, 1) [(('i', 1), ('i', 2)), (('i', 3), ('i', 4))] 2/3 1 -1/6 5/6 5/6 2/3
+   (0, 2, 3, 1) [(('i', 1), ('i', 3)), (('i', 2), ('i', 4))] 2/3 1 -1/6 5/6 5/6 2/3
+   (0, 2, 3, 1) [(('i', 1), ('i', 4)), (('i', 2), ('i', 3))] -4/3 -5/3 0 -5/3 -5/3 -4/3
+   (0, 3, 1, 2) [(('i', 1), ('i', 2)), (('i', 3), ('i', 4))] -4/3 -5/3 0 -5/3 -5/3 -4/3
+   (0, 3, 1, 2) [(('i', 1), ('i', 3)), (('i', 2), ('i', 4))] 2/3 1 -1/6 5/6 5/6 2/3
+   (0, 3, 1, 2) [(('i', 1), ('i', 4)), (('i', 2), ('i', 3))] 2/3 1 -1/6 5/6 5/6 2/3
+   (0, 3, 2, 1) [(('i', 1), ('i', 2)), (('i', 3), ('i', 4))] 2/3 1 -1/6 5/6 5/6 2/3
+   (0, 3, 2, 1) [(('i', 1), ('i', 3)), (('i', 2), ('i', 4))] -4/3 -5/3 0 -5/3 -5/3 -4/3
+   (0, 3, 2, 1) [(('i', 1), ('i', 4)), (('i', 2), ('i', 3))] 2/3 1 -1/6 5/6 5/6 2/3
+four-gluon: NDR pole = (2/3) S_2 x tree: True ;   (B-N) + finite counterterm = (5/6) S_2 x tree: True

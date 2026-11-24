@@ -1,0 +1,7 @@
+GGG YM1 ndr: 5 graphs (scaleless dropped); running 0..4
+  cached  g00 w=1/2 V3,V4 | g03[1p] g14[-1p] g24[] g34[1k1] g34[-1k1+1p]
+  cached  g01 w=1/2 V3,V4 | g13[-1p] g04[1p] g24[] g34[1k1+-1p] g34[-1k1]
+  cached  g02 w=1 V3,V3,V3 | g03[1p] g14[-1p] g25[] g34[1k1] g45[1k1+-1p] g35[-1k1+1p]
+  cached  g03 w=1 C,C,C | g03[1p] g14[-1p] g25[] c34[1k1] c45[1k1+-1p] c53[1k1+-1p]
+  cached  g04 w=1 C,C,C | g03[1p] g24[] g15[-1p] c34[1k1] c45[1k1] c53[1k1+-1p]
+complete

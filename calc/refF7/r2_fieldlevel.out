@@ -1,0 +1,44 @@
+   widths (1.0, 0.5, 2.0), eps 0.05, 150 samples: <legs>/C = [0.451 0.216 2.279] +- [0.147 0.071 0.114]; pred 3 eps_i^2/sum = [0.5714 0.1429 2.2857]
+      control variate <legs/C - 3w(khat)> = [-0.00915 -0.00305 -0.0415 ] +- [0.00084 0.00043 0.00259];  max |d| = 1.47e-01; sum of legs per sample: 2.946291 (spread 3.3e-02)
+PASS (a) widths (1.0, 0.5, 2.0): averaged true amplitude has leg anomalies 3 eps_i^2/sum (within 4 se)
+PASS (a) widths (1.0, 0.5, 2.0): theorem 1 holds sample by sample at eps = 0.05 (|d| small)
+   widths (1.0, 1.0, 1.0), eps 0.05, 150 samples: <legs>/C = [1.084 0.927 0.958] +- [0.148 0.112 0.13 ]; pred 3 eps_i^2/sum = [1. 1. 1.]
+      control variate <legs/C - 3w(khat)> = [-0.01128 -0.00985 -0.0099 ] +- [0.00085 0.00077 0.00078];  max |d| = 6.11e-02; sum of legs per sample: 2.968964 (spread 1.8e-02)
+PASS (a) widths (1.0, 1.0, 1.0): averaged true amplitude has leg anomalies 3 eps_i^2/sum (within 4 se)
+PASS (a) widths (1.0, 1.0, 1.0): theorem 1 holds sample by sample at eps = 0.05 (|d| small)
+   n=2: E[w] = [0.1898 0.0469 0.7633] (sample sd of w: [1.08 0.52 1.11]; pred [0.1905 0.0476 0.7619])
+   n=3: E[w] = [0.1905 0.0475 0.762 ] (sample sd of w: [0.39 0.22 0.43]; pred [0.1905 0.0476 0.7619])
+   f check n=3: MC 0.4558 +- 0.0004, closed 0.4557
+PASS (b) closed form f(mu) vs MC, n=3
+   f check n=2: MC 0.2448 +- 0.0008, closed 0.2452
+PASS (b) closed form f(mu) vs MC, n=2
+PASS (b) E[w_int] closed 1D integral = stratified average of f (n=2.0, eps=0.1)  0.96154 vs 0.96154
+PASS (b) E[w_int] closed 1D integral = stratified average of f (n=1.0, eps=0.03)  0.99641 vs 0.99641
+PASS (b) E[w_int] closed 1D integral = stratified average of f (n=0.5, eps=0.1)  0.96154 vs 0.96154
+PASS (b) E[w_int] closed 1D integral = stratified average of f (n=3.0, eps=0.05)  0.99010 vs 0.99010
+PASS (b) E[w_int] closed form vs direct MC (n=3, eps=0.2)  MC 0.8623 +- 0.0002, closed 0.8621
+
+(b) E[w_int] for a triangle subgraph with one internal bulk leg and two delocalized external legs
+      eps/M:      1        1e-1      1e-2      1e-3      1e-6
+   n =  2.00:  0.20000   0.96154   0.99960   1.00000   0.99993
+   n =  1.00:  0.20000   0.96154   0.99960   1.00000   1.00000
+   n =  0.50:  0.20000   0.96154   0.99960   1.00000   1.00000
+   n =  0.10:  0.20000   0.96154   0.99960   1.00000   1.00000
+   n =  0.01:  0.20000   0.96154   0.99960   1.00000   1.00000
+PASS (b) eps -> 0 at fixed n: E[w_int] -> 1 (internal leg carries the anomaly)
+   note: E[w_int] = M^2/(M^2+4 eps^2) for every n (Gaussian regression), so in this model the limits commute trivially
+   n -> 0 (n = 1e-6): [0.2      0.961538 0.9996   0.999996]  vs M^2/(M^2+4eps^2): [0.2      0.961538 0.9996   0.999996]
+PASS (b) n -> 0 at fixed eps: E[w_int] = M^2/(M^2+4eps^2) -> 1 as eps -> 0: the two orders AGREE (no non-commutativity)
+PASS (c) VVA, V legs at khat = 0 exactly, A leg khat = s: V legs exactly conserved, A leg 6C  [0.       0.       5.999994]
+PASS (c) 6C = i/2pi^2 (ABJ AVV)
+   finite khat_A = 0.3: V-leg divergences / C = 1.6e-08 (exact 4D WI on khat = 0 legs at finite khat), A leg 2.88577
+   finite khat_A = 1.0: V-leg divergences / C = 1.2e-08 (exact 4D WI on khat = 0 legs at finite khat), A leg 2.15586
+PASS (c) exact 4D WI on legs with khat = 0 holds at finite khat of the other leg (bulk WI; quadrature level)
+PASS (c) Bardeen ratio from d_VVA = d_AAA = 2: cVV:cAA = 3:1
+   width ratio r = eps_V/eps_A -> (w_V in VVA, w_V in VAA): (0.000,0.000) (0.001,0.000) (0.333,0.333) (0.500,0.998) (0.500,1.000)
+   the image is the curve sigma = 2 rho/(1+... ) [one parameter]; e.g. (rho, sigma) = (0, 1) is not reachable
+PASS (d) tr(T^[a T^b T^c T^d]) = 0 for SU(3) (simple-G box argument)  8.3e-17
+PASS (d) tr(T^[a T^b T^c]) != 0 (= i f^abc/2 x 3!/...): eps f^abc A A A B is Bose-allowed in G x U(1)  max 1.500
+PASS (d) odd box: 4D log-divergent coefficient vanishes per colour ordering (symmetric integration)  max 0.0e+00
+
+FAILURES: none

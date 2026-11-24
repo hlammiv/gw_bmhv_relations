@@ -1,0 +1,133 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref,slashed}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\Y}{\mathcal{Y}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\veps}{\varepsilon}
+\newcommand{\script}[1]{\texttt{calc/trackM3/#1}}
+\newcommand{\tagD}{\textbf{[D]}}
+\newcommand{\tagS}{\textbf{[S]}}
+\newcommand{\tagA}{\textbf{[A]}}
+\newcommand{\tagO}{\textbf{[O]}}
+\sloppy
+\title{Track M3: the remaining three-loop $\gamma_5$-odd structures of the three-photon function,\\ and the finite parts of reading-point prescriptions}
+\author{}\date{}
+\begin{document}\maketitle
+
+\noindent Tags: \tagD\ derived in the text; \tagS\ computed by a script in \texttt{calc/trackM3/} (\texttt{run\_all.sh}; python/sympy/mpmath, one wolframscript file; reuses \texttt{calc/trackM2} and \texttt{calc/trackM/m\_gen.wl} unchanged); \tagA\ argued; \tagO\ open. Paper~I $=$ 2109.11042, Paper~II $=$ 2312.11291, Paper~IV $=$ 2506.12253. Conventions of \texttt{trackM\_threeloop.tex}: $a=e^2/16\pi^2$, $d=4-2\eps$, vertex $ie\Y\bar\gamma^\mu P_R$, $\overline{\rm MS}$ with $e^{\eps\gamma_E}$ per loop, and
+\[
+i\Gamma^{\mu_1\mu_2\mu_3}_{AAA}(k,-k,0)=-a^Le\,(\text{charge structure})\,\mathcal K(k)\,\bar\veps^{\mu_1\mu_2\mu_3\sigma}\bar k_\sigma ,\qquad
+i\Gamma^\mu_{\psi\bar\psi A}(p,p,0)\supset ia^3e\Y^2\Tr\Y_R^5[x\bar\gamma^\mu+y\,\bar p^\mu\bar{\slashed p}/\bar p^2]P_R .
+\]
+All $\mathcal K$ below are at $-k^2=1$ and $u\equiv\hat k^2/k^2=0$ (four-dimensional $k$), where the local breaking is read off ($\mathcal K_L=\mathcal A_L$, \texttt{trackM\_threeloop.tex}, MAJOR~3, \tagA).
+
+\paragraph{Referee changes} (\texttt{referee\_report\_structures.md}, code \texttt{calc/refM3/}). (1) The single-leg ``outside'' row now has the gauge part, $x_{\rm const}=24\zeta_3-25+2\xi$ (previously $24\zeta_3-23$, valid only at $\xi=1$). The claim ``all rows $\xi$-independent'' is restricted to the rows where it holds; \texttt{item2\_reading.py} now includes the gauge parts. (2) The Larin constants are stated together with the open-line rule they assume; only their poles are rule-independent. (3) \texttt{fermion2.out} and \texttt{master\_test.out} have been regenerated. (4) ``Two independent codes'' for the blobs is weakened; the referee's covariant code is cited. (5) \texttt{notes/results\_summary.md} has been updated. (6) The loop-counting sentence in Sec.~1 is fixed.
+
+\paragraph{Referee changes, three-loop zeros} (\texttt{referee\_report\_threeloop\_zeros.md}, code \texttt{calc/refM3b/}). Every piece and both zeros were confirmed at general $\xi$. Changes: the Monte Carlo is no longer cited as evidence and the exact Wick/Wishart check is cited instead; the $(-1)^{L-1}$ sign is stated as derived; the \texttt{ex} normalization is stated as fixed analytically; the relation to Paper~II is ``consistent with'' rather than ``confirming''; the non-trivial content of the $\Tr\Y^7$ zero is listed; the status table cites the independent recomputation.
+
+\section{Charge structures at three loops \tagD}
+A connected 1PI three-photon graph with $I$ internal photons and closed fermion loops of $n_1,n_2,\dots$ vertices has $L=I+1$ loops (independently of the number of fermion loops); at three loops $I=2$ and $\sum n_i=3+2I=7$. $\gamma_5$-odd requires an odd number of odd traces. Possibilities: one loop with seven vertices ($\Tr\Y_R^7$); two loops $(n_1,n_2)=(5,2)$, $(4,3)$, $(6,1)$; three loops $(3,2,2)$, \dots\ $(6,1)$ is a Furry tadpole; $(4,3)$ and $(3,2,2)$ contain $\Tr\Y_R^3=0$; in $(5,2)$ the two-vertex loop either carries an external photon (one-particle reducible) or both internal photons, i.e.\ it is the vacuum polarization on the internal photon of the two-loop $\Tr\Y_R^5$ graphs. The independent structures are therefore
+\[
+\Tr\Y_R^7\quad\text{and}\quad\Tr\Y_R^5\,\Tr\Y_R^2 .
+\]
+Counterterm graphs at $O(a^3)$: for $\Tr\Y_R^5\Tr\Y_R^2$, the one-loop photon counterterms (singular invariant, singular evanescent $\bar A\hat\partial^2\bar A$, finite $\bar A\bar\partial^2\bar A$) on the internal photon, and the two-loop $\Y^2\Tr\Y^2$ fermion counterterms (kinetic and vertex) in the triangle. For $\Tr\Y_R^7$: one one-loop fermion counterterm in the two-loop graphs, two one-loop fermion counterterms in the triangle, and the two-loop $\Y^4$ fermion counterterms in the triangle. No $AAA$ counterterm exists ($\veps^{\mu\nu\rho\sigma}A_\mu A_\nu\partial_\rho A_\sigma\equiv0$); $AAAA$ counterterms do not enter at this order.
+
+\paragraph{What consistency requires.} The renormalized $\mathcal K_3$ equals the local breaking $\mathcal A_3$ (a constant). Since no counterterm can remove it, anomaly freedom at $O(a^3)$ (Adler--Bardeen) requires $\mathcal K_3=0$ separately for each structure; locality alone already requires that the sum of the pieces $X_j$ with scaling $(-k^2)^{-j\eps}$ be free of $\ln(-k^2)$. Writing $X_j=\sum_n X_j^{(n)}\eps^n$, locality gives $\sum_jX_j^{(-m)}=\sum_j jX_j^{(-m)}=\dots=0$ order by order.
+
+\paragraph{Literature.} Paper~II, Eq.~(viii) of the $\Delta$-inserted functions: $i([\hat\Delta+\Delta_{\rm ct}]\cdot\tilde\Gamma)^3_{A_\nu A_\mu c}\propto\Tr(\Y_R^3)\veps^{\mu\nu\rho\sigma}=0$, i.e.\ the $\Tr\Y_R^7$ and $\Tr\Y_R^5\Tr\Y_R^2$ breakings vanish at three loops, Feynman gauge (all three-loop results of Paper~II are at $\xi=1$). Paper~IV, Eq.~(GF-cB\dots): $i\Delta\cdot\Gamma|^4_{B_\nu B_\mu c}=0$ at four loops, $\xi=1$, anomaly cancellation imposed. Paper~IV also lists four-loop fermion counterterms $\propto\Y\Tr\Y_R^7$ and $\Y\Tr\Y_R^5\Tr\Y_R^2$ (the four-loop analogue of Track~M2: an outer loop over the three-loop blobs of this note). In all of $\mathcal A^{4,\rm inv}$, $\mathcal B^{4,\rm inv}$ versus $\bar{\mathcal A}^{4,\rm break}$, $\bar{\mathcal B}^{4,\rm break}$ these entries are equal and opposite [$\pm(\frac{49367}{9600}-\frac25\zeta_3)$, $\pm\frac{37}{480}$ for $\Tr\Y^7$; $\pm(\frac{1271}{1440}-\frac{257}{75}\zeta_3)$, $\pm\frac{191}{360}$ for $\Tr\Y^5\Tr\Y^2$], i.e.\ the self-energy has no such term, exactly as for $\Y\Tr\Y^5$ at three loops: a single odd trace attached by one photon is a tadpole \tagD. That four-loop vertex is not computed here (it needs the $u$-dependence of the three-loop blobs).
+
+\section{$\Tr\Y_R^5\Tr\Y_R^2$: full computation, general $\xi$}
+\paragraph{Photon self-energy \tagD.} With $\Pi=a\Tr\Y_R^2\,\pi$, $r$ the photon momentum, $D_5=-r^2$, $I_0=G(1,1)D_5^{-\eps}$,
+\[
+\pi^{\alpha\beta}=-\frac{I_0}{d-1}\Big[(2-d)\bar r^\alpha\bar r^\beta+\bar g^{\alpha\beta}\big(\tfrac d2\bar r^2+\hat r^2\big)\Big]+\frac1{3\eps}\big[-2\bar r^\alpha\bar r^\beta+\bar g^{\alpha\beta}(2\bar r^2+\hat r^2)\big]+\frac13\bar g^{\alpha\beta}\bar r^2 ,
+\]
+bubble, Paper~II $S^1_{\rm sct}$ (both terms) and $S^1_{\rm fct}$. The non-transverse part of the bubble is $\propto\bar g(\eps\bar r^2+\hat r^2)$; the finite counterterm removes its four-dimensional finite part. The dressed photon $-iD\Pi D$ replaces the tree photon in all twelve two-loop orderings of \texttt{calc/trackM2/twoloop.py}; with $P=\bar g+(1-\xi)\bar r\bar r/D_5$ and $\pi=P_1\bar r\bar r+P_2\bar g$ the weights are $-P_2/D_5^2$ on the $\bar g$ part and $-[P_1+2c(P_1\bar r^2+P_2)+c^2(P_1\bar r^4+P_2\bar r^2)]/D_5^2$, $c=(1-\xi)/D_5$, on the $\bar r\bar r$ part (\script{dressed.py}).
+
+\paragraph{Integrals \tagS.} The bubble puts index $n+\eps$ on the rung of the kite (in the crossed configuration the photon is the rung, where the triangle rule fails). \script{kite.py}: lines with index $\le0$ by nested one-loop integrals; indices $\ge2$ on lines 1--4 lowered by the IBP identity from $\partial_{l_1}\cdot(l_1-k)$; the tower $(d-2-2\alpha)F(1,1,1,1;\alpha)=-2(d-2-\alpha)F(1,1,1,1;\alpha-1)+(\text{vanishing-line integrals})$ from the triangle rule plus lowering. One master, $M(\eps)=F(1,1,1,1;1+\eps)$, from Kotikov's one-fold series (Kotikov PLB~375 (1996) 240, as quoted in Kotikov--Teber, arXiv:1805.05109, Eq.~res:I(al):Kotikov), Taylor coefficients by a Cauchy integral at 50 digits:
+\[
+M=6\zeta_3+\eps\big(12\zeta_3+\tfrac{\pi^4}{10}\big)+\eps^2\big(24\zeta_3+\tfrac{\pi^4}5-\pi^2\zeta_3+102\zeta_5\big)+O(\eps^3)\quad(\text{PSLQ, }10^{-28}).
+\]
+Checks \tagS: the same reduction run with integer rung reproduces \texttt{engine.F2} exactly on 450 index sets (\script{kite\_test.py}); Kotikov's formula with the engine normalization equals \texttt{F2} at $\alpha=1,2,3$ and the tower from $M$ equals Kotikov at $\alpha=2+\eps,3+\eps$ to 20 digits at $\eps=0.13$ (\script{master\_test.py}); a closed-form vanishing-line integral. The wrapper with tree-photon weights reproduces Track~M2's $u=0$ blob ($\frac83+\eps(\frac{31}2-12\zeta_3)$, $\frac23+\frac{143}{36}\eps$; \script{dressed\_tree\_test.py}).
+
+\paragraph{Fermion counterterms, computed \tagS.} \script{fermion2.py} computes the self-energy and the $q=0$ vertex with the tree photon and with the $\Pi_R$-dressed photon and fixes $c^{\rm sing}=-$Pole, $c_{\rm kin}^{\rm fin}=(x-s)_{\rm fin}$ (Ward identity). One loop: $c^{\rm sing}_{\rm kin}=c^{\rm sing}_{\rm vert}=-\xi/\eps$, $c^{\rm fin}=\frac{5+\xi}6$. Two loops ($a^2\Y^2\Tr\Y^2$):
+\[
+c^{\rm sing}_{\rm vert}=-\frac{24\xi^2-3\xi-1}{180\,\eps},\qquad c^{\rm sing}_{\rm kin}=\frac{-93\xi^2+16\xi+157}{720\,\eps},\qquad c^{\rm fin}_{\rm kin}=\frac{471\xi^2-92\xi+1221}{43200},
+\]
+identical to Paper~II Eqs.~(Ssct\_2-Loop), (Sfct\_2-Loop) at general $\xi$. This tests $\Pi_R$, including its evanescent and finite counterterms and sign conventions, and the dressed-photon weights. In the triangle these give $X_1=-c_{\rm kin}(3K+J)+3c_{\rm vert}K$ with $K,J$ of \texttt{triangle.py} at $u=0$.
+
+\paragraph{Result \tagS} (\script{trY5trY2\_form.py}). The $\Pi_R$-dressed weights above are inserted into the twelve two-loop orderings of the FORM/Forcer pipeline of Sec.~3 (independent Dirac algebra, hat moments and integrals). The bubble factor $I_0D_5^{-\eps}=G(1,1)D_5^{-\eps}$ becomes Forcer's $\epsilon$-insertion: \texttt{ex}$(p)=\eps\,G(1,1)\,(p^2)^{-\eps}$, fixed on $G(1,1+\eps)$ and checked on the kite (Forcer's $F(1,1,1,1;1+\eps)$ equals $\eps G(1,1)\,M$ with $M$ from Kotikov's series, through $O(\eps)$). Pieces ($-k^2=1$):
+\begin{align*}
+X_3&=-\frac{3\xi^2+4\xi+153}{180\,\eps}-\frac{6652771}{680400}+\frac{272}{35}\zeta_3-\frac{6077}{48600}\xi+\frac{4847}{97200}\xi^2 &&\text{(bubble)},\\
+X_2&=\frac{3\xi^2+4\xi+153}{90\,\eps}+\frac{1022573}{85050}-\frac{272}{35}\zeta_3+\frac{9443}{48600}\xi-\frac{6919}{48600}\xi^2 &&\text{(photon counterterms)},\\
+X_1&=-\frac{3\xi^2+4\xi+153}{180\,\eps}-\frac{24251}{10800}-\frac{187}{2700}\xi+\frac{37}{400}\xi^2 &&\text{(two-loop }\Y^2\Tr\Y^2\text{ fermion c.t.)},
+\end{align*}
+\[
+\boxed{\mathcal K_3[\Tr\Y_R^5\Tr\Y_R^2]=X_3+X_2+X_1=0}\qquad\text{identically in }\xi,\ \text{all orders through }\eps^0 ,
+\]
+with no $L/\eps$, $L$ or $L^2$ terms. The pole of $X_1$ is $-4\,c^{\rm break}_{\rm kin}$ (from $-3(c_{\rm kin}-c_{\rm vert})K$ with $K\to\frac43$), $c^{\rm break}_{\rm kin}=\frac{3\xi^2+4\xi+153}{720\eps}$; locality requires and the computation gives $X_2^{(-1)}=-2X_1^{(-1)}$, $X_3^{(-1)}=X_1^{(-1)}$. The $\zeta_3$ cancels between the bubble and the photon-counterterm graphs; the remaining rational parts cancel against the finite $\Y^2\Tr\Y^2$ counterterm $\frac{471\xi^2-92\xi+1221}{43200}$. All three pieces were recomputed independently by the referee (\texttt{calc/refM3b}, own Euclidean dressed photon and own $\Pi$ derivation): identical. (The python route \script{run\_dressed.py}/\script{trY5trY2.py} was superseded and not completed.)
+
+\section{$\Tr\Y_R^7$: complete, general $\xi$}
+\paragraph{Method \tagS} (\script{gen3.py}, FORM~4.3.1 single-threaded, Forcer). The pipeline is independent of \texttt{calc/trackM2} except for the counterterm coefficients. Per ordering: four-dimensional trace $\Tr[(\bar\gamma\bar{\slashed q})^nP_R]$ (\texttt{trace4}), contracted with $\veps_{\mu_1\mu_2\mu_3\bar k}$; bar products written as full minus hat; exact hat averages for three loop momenta (\script{hatmom.py}: $O(N)$ Weingarten system reduced to one unknown per partition, $N=d-1$, rank $d-4$); Forcer with \texttt{msbarexpand}, \texttt{keepzeta2} (normalization equal to \texttt{engine.F2}: $G(1,1)$ and the kite reproduced). Checks: the same code gives the triangle $K=\frac43+\frac{26}9\eps$, $J=\frac43\eps$ and the two-loop blob $\frac83+\eps(\frac{31}2-12\zeta_3)$, $\frac23+\frac{143}{36}\eps$ of Track~M2 exactly (this fixes one overall constant from the FORM $\gamma_5$/$\veps$ conventions, $\mathcal K_L=(-1)^{L-1}\,\mathrm{FORM}/12$, and tests the rest); the hat moments agree with M2's Wishart moments (two vectors) and, exactly, with the referee's Gaussian/Wick-versus-Wishart check of all 462 table entries through degree 5 at five values of $N$ (4620/4620, \texttt{calc/refM3b/hat\_wick\_check.py}); the Monte Carlo of \script{hatmom\_mc.py} is only a sanity check, not evidence of exactness. Genuine graphs: 90 orderings (non-planar ones included) $\times$ Feynman/gauge parts of each photon (\script{trY7\_genuine.py}).
+
+\paragraph{Pieces.} With $X_j$ scaling as $(-k^2)^{-j\eps}$ and $-k^2=1$:
+\begin{align*}
+X_3&=-\frac{\xi(\xi+3)}{6\eps}-\frac{449}{180}+\xi\Big(\frac{24}{35}\zeta_3-\frac{6577}{945}\Big)-\frac{263}{540}\xi^2 &&\text{(genuine three-loop graphs)},\\
+X_2&=\frac{\xi(\xi+3)}{3\eps}-\frac{265}{18}+\xi\Big(\frac{67127}{7560}-\frac{24}{35}\zeta_3\Big)+\frac{607}{1080}\xi^2 &&\text{(two-loop graphs, one one-loop c.t.)},\\
+X_1&=-\frac{\xi(\xi+3)}{6\eps}+\frac{1033}{60}-\frac{691}{360}\xi-\frac3{40}\xi^2 &&\text{(triangle, two one-loop or one two-loop c.t.)},
+\end{align*}
+with $X_2=5c_vD_2-c_k(5D_2+J_2)$, $X_1=3c_v^2K-3c_vc_k(3K+J)+c_k^2(6K+4J+J_{11}+J_{2d})-c^{(4)}_k(3K+J)+3c^{(4)}_vK$; $J_2$, $J_{11}$, $J_{2d}$ are the blobs with $\hat q^2/D_q$ on one or two lines (a kinetic insertion on a chiral line is $-c(1+\hat q^2/D_q)$ times the line, $n$ insertions its $n$-th power \tagD); $c_v=-\xi/\eps$, $c_k=c_v+\frac{5+\xi}6$; $c^{(4)}_v=\frac{\xi^2}{2\eps^2}+\frac{9(1+\xi)-\xi^2}{12\eps}$, $c^{(4)}_k=c^{(4)}_v-\frac{\xi(17+3\xi)}{24\eps}-\frac{3\xi^2+519\xi+4558}{1440}$ (Paper~II). All three pieces come from the same FORM code (\script{trY7\_ct\_form.py}).
+
+\paragraph{Result \tagS.}
+\[
+\boxed{\mathcal K_3[\Tr\Y_R^7]=X_3+X_2+X_1=0}\qquad\text{at }O(\eps^{-3}),\dots,O(\eps^0),\ \text{identically in }\xi .
+\]
+Locality: no $1/\eps^2$ in any piece, $X_2^{(-1)}=-2X_1^{(-1)}$, $X_3^{(-1)}=X_1^{(-1)}$, so the coefficients of $L/\eps$ and $L$ vanish. The genuine graphs alone are not zero; they are cancelled exactly by the counterterm graphs with Paper~I/II's one- and two-loop counterterms, including the two-loop finite $\Y^4$ term $\frac{3\xi^2+519\xi+4558}{1440}$ at general $\xi$, which is thereby tested. The $\xi^0$ pole vanishes in each piece separately, so the non-trivial content is the cancellation of the $\xi$ and $\xi^2$ poles and of the four $\eps^0$ coefficients ($\xi^0$, $\xi^1$, $\xi^1\zeta_3$, $\xi^2$). This is the three-loop Adler--Bardeen zero for $\Tr\Y_R^7$ at general $\xi$, consistent with Paper~II's Eq.~(viii) at $\xi=1$ (a different object, the $\Delta$-inserted $AAc$ function, related to $\mathcal K_3$ by the region argument of weak point~1). Confirmed at general $\xi$, piece by piece, by the referee's second code (\texttt{calc/refM3b}; the two codes share only \texttt{trace4} and Forcer).
+
+\section{Reading-point prescriptions: $x_{\rm const}$}
+\paragraph{No $u$-dependence \tagD.} With $d$-dimensional algebra and one four-dimensional $\gamma_5=-\frac i{4!}\veps\gamma\gamma\gamma\gamma$, each diagram is $d$-covariant except for the constant tensor $\veps$. After integration the only available tensor with three free indices and one vector is $\veps^{\mu\nu\rho\sigma}k_\sigma$, so the blob is $f(k^2)\bar\veps\bar k$: $D'(\eps,u)=D'(\eps)$. Checked exactly in $\eps$ and $u$ at one loop with an independent python implementation (\script{ndr1\_u.py}: $K'=4+8\eps+(16-\frac{\pi^2}3)\eps^2$ for the reading point at leg~3, $0$ at leg~1, no $u$). This removes the need for the $u$-dependence assumed in \texttt{trackM\_threeloop.tex}. The open line: the blob's free indices are barred, the hat part of the open-line propagator is odd in $\hat k$ and integrates to zero, so the outer kernel is that of \texttt{outer.py} \tagA; the remaining four-dimensional identification of the two $\gamma_5$'s on the open line can change $x$ only through an $O(\eps)$ factor times the outer pole, i.e.\ it does not affect $x_{\rm const}$ when there is no pole.
+
+\paragraph{Outer kernel \tagS.} For a blob $c\,(-k^2)^{-j\eps}$: $I_0(1)=-\frac3{4\eps}-\frac78+O(\eps)$, $I_0(2)=-\frac1{2\eps}-\frac12+O(\eps)$, $y=-1$ for both. Hence for $R(k)=\sum_jc_j(\eps)(-k^2)^{-j\eps}$, $x=\sum_jc_j(\eps)I_0(j)$.
+
+\paragraph{Blobs through $O(\eps)$ \tagS} (\script{ndr\_order\_e.wl}, Track~M generator with the order raised; \script{ndr2\_check.py}, python with $\bar\gamma\otimes1$, $\hat\gamma=\gamma_5\otimes\Gamma_{\rm hat}$; identical results, but the second shares routing, frame, hat averages and integrals with \texttt{calc/trackM2}, only the Dirac algebra is independent. The fully independent confirmation is the referee's covariant computation \texttt{calc/refM3/blob.py}, which also tests the $u$-independence at two loops). M2 units, $-k^2=1$, reading point at leg $j$ measured at the zero-momentum leg~3:
+\begin{center}\small\begin{tabular}{lll}\toprule
+prescription & Feynman part & $(1-\xi)$ part\\\midrule
+one loop, leg 3 (symmetric) & $4+8\eps$ & --\\
+two loops, vertex slot leg 3 (symmetric, Larin's vertex) & $16+\eps(100-48\zeta_3)$ & $0$\\
+two loops, vertex slot leg 1 or 2 & $0$ & $0$\\
+two loops, ``outside'' leg 3 & $4+\eps(42-48\zeta_3)$ & $4\eps$\\
+two loops, ``outside'' leg 1 or 2 & $-2+\eps(-\frac{29}3+8\zeta_3)$ & $-2\eps$\\
+two loops, Bose average, vertex slot & $\frac{16}3+\frac\eps3(100-48\zeta_3)$ & $0$\\
+two loops, Bose average, ``outside'' & $\eps(\frac{68}9-\frac{32}3\zeta_3)$ & $0$\\
+internal photon vertices & $0$ & $0$\\\bottomrule
+\end{tabular}\end{center}
+The $O(\eps^0)$ column reproduces Track~M. The vertex-slot rows and the Bose-averaged ``outside'' row are $\xi$-independent through $O(\eps)$; the single-leg ``outside'' rows are not, and their $(1-\xi)$ part enters $x_{\rm const}$ through the outer pole.
+
+\paragraph{Three-loop vertex \tagS} (\script{item2\_reading.py}; Larin's factor $1-4a\Y^2$ at the reading vertex enters at this order as $-4\times$ the one-loop triangle, scaling $(-k^2)^{-\eps}$):
+\begin{center}\small\begin{tabular}{lllll}\toprule
+prescription & pole & $L$ & $x_{\rm const}$ & $y$\\\midrule
+external vertex, no Larin factor & $-8/\eps$ & $24$ & $24\zeta_3-58$ & $-16$\\
+external vertex $+$ Larin factor & $4/\eps$ & $0$ & $24\zeta_3-20^{\,*}$ & $0$\\
+Bose average, vertex slot & $-\frac8{3\eps}$ & $8$ & $8\zeta_3-\frac{58}3$ & $-\frac{16}3$\\
+Bose average, vertex slot $+$ Larin factor & $\frac4{3\eps}$ & $0$ & $8\zeta_3-\frac{20}3^{\,*}$ & $0$\\
+``outside'', reading leg $=$ external photon & $-2/\eps$ & $6$ & $24\zeta_3-25+2\xi$ & $-4$\\
+``outside'', Bose average & $0$ & $0$ & $\frac{16}3\zeta_3-\frac{34}9\approx2.633$ & $0$\\
+internal photon vertex & $0$ & $0$ & $0$ & $0$\\
+BMHV with Paper~I/II counterterms & $\frac{5(4-\xi)}{24\eps}$ & $0$ & $-\frac{4081}{1200}+\frac{929}{800}\xi+\frac{181-6\xi}{25}\zeta_3$ & $0$\\\bottomrule
+\end{tabular}\end{center}
+${}^*$For the open-line rule: hat part of the open-line propagator dropped, four-dimensional identity for $\veps\gamma\gamma\gamma$, $\gamma_5^{\rm 4D}P_R=P_R$. An $O(\eps)$ change $c\,\eps$ of that rule shifts these constants by $4c$ ($\frac43c$), because a pole is present. Poles, $L$ and $y$ do not depend on the rule; nor does any row without a pole.
+\textbf{Answer to the open question.} Neither gives $x=0$. (i) Larin's factor removes the non-local terms ($k_2'=0$) but leaves a \emph{local divergence} $4/\eps$ (this conclusion rests on the pole alone, which is rule-independent) (and $\frac4{3\eps}$ Bose-averaged): the two pieces scale as $(-k^2)^{-2\eps}$ and $(-k^2)^{-\eps}$, so their poles after the outer loop are weighted $\frac13$ and $\frac12$ and do not cancel, exactly the mechanism of the BMHV pole. The Ward identity then needs a vertex counterterm without kinetic partner, i.e.\ the scheme needs a symmetry-restoring counterterm like BMHV. The \texttt{trackM\_threeloop.tex} formula $x=k_2'(-\frac1{2\eps}+\frac32L)+$const assumed a single scaling and does not apply to this row; its ``no non-local violation'' is correct, its implicit ``no pole'' is not. (ii) The Bose-averaged ``outside'' rule has no pole, no logarithm, $y=0$, but a finite $x=\frac{16}3\zeta_3-\frac{34}9\ne0$, unambiguous by the argument above: a finite Ward-identity violation needing a finite counterterm. Only the internal-vertex slot gives $x=0$.
+
+\section{Status}
+\begin{center}\small\begin{tabular}{p{0.62\textwidth}p{0.3\textwidth}}\toprule
+statement & status\\\midrule
+independent three-loop odd structures of $AAA$: $\Tr\Y^7$, $\Tr\Y^5\Tr\Y^2$ & \tagD\\
+two-loop $\Y^2\Tr\Y^2$ fermion counterterms recomputed, $=$ Paper~II at general $\xi$ & \tagS\\
+$\mathcal K_3[\Tr\Y^5\Tr\Y^2]=0$ for all $\xi$ (FORM/Forcer) & \tagS; independent recomputation by the referee (\texttt{calc/refM3b}): all three pieces identical\\
+$\mathcal K_3[\Tr\Y^7]=0$ for all $\xi$ (genuine graphs with FORM/Forcer $+$ counterterm graphs); consistent with Paper~II Eq.~(viii) at $\xi=1$ & \tagS; second code (referee), piece by piece\\
+reading-point blobs $u$-independent & \tagD, one-loop exact check \tagS\\
+reading-point blobs through $O(\eps)$ & \tagS; independent covariant check by the referee\\
+$x$ for Larin: $4/\eps$ (rule-independent), constant $24\zeta_3-20$ for the stated open-line rule; Bose-avg outside: $\frac{16}3\zeta_3-\frac{34}9$ (rule-independent) & \tagS; referee \texttt{calc/refM3}\\\bottomrule
+\end{tabular}\end{center}
+\paragraph{Weak points.} (1) $\mathcal K_3=\mathcal A_3$ at $(k,-k,0)$ rests on the region argument of \texttt{trackM\_threeloop.tex} \tagA. (2) The bubble enters through Forcer's $\epsilon$-insertion. Its normalization $\texttt{ex}(p)=\eps G(1,1)(p^2)^{-\eps}$ is fixed analytically: Forcer reproduces $\eps G(1,1)G(1,1+\eps)$ and $\eps G(1,1)G(1,2+\eps)$ to 30 digits, and the pure-power reading is excluded (referee, \texttt{calc/refM3b/ex\_check.py}); it also agrees with the Kotikov master through $O(\eps)$. (3) The FORM pipeline has one overall constant, fixed on the one-loop triangle. The $L$-dependence $(-1)^{L-1}$ is derived from the Feynman rules (one factor $+a$ per added photon in Euclidean form), not fitted. It is confirmed by the referee's pipeline, which uses a single $L$-independent constant, predicts the two-loop blob and reproduces $X_3$. (4) The Larin row's constant depends on the four-dimensional treatment of the open line through $O(\eps)\times$pole; its pole does not. (5) The two-loop $\Y^4$ counterterms are taken from Paper~II; the exact zero of $\mathcal K_3[\Tr\Y^7]$ at general $\xi$ is a test of them, not an independent derivation. The same holds for the finite $\Y^2\Tr\Y^2$ term in $\mathcal K_3[\Tr\Y^5\Tr\Y^2]$ (its singular parts and finite part were also recomputed in \script{fermion2.py}).
+\end{document}

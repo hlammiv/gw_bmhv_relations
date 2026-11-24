@@ -1,0 +1,6 @@
+PiB0 =  - d_(mu,nu)*d1*e2*kb2;
+PiN0 =  - 2*d_(mu,nu)*d1*e2*kh2 - d_(mu,nu)*d1*e2*kb2;
+PiB2 =  - 2*p(mu)*p(nu)*d1*e2^2*kb2 + 4/3*p(mu)*p(nu)*d1*e2^3*kb2^2 + 2*d_(mu,nu)*p.p*d1*e2^2*kb2 - 4/3*d_(mu,nu)*p.p*
+      d1*e2^3*kb2^2;
+PiN2 =  - 2*p(mu)*p(nu)*d1*e2^2*kb2 + 4/3*p(mu)*p(nu)*d1*e2^3*kb2^2 + 2*d_(mu,nu)*p.p*d1*e2^2*kh2 + 2*d_(mu,nu)*p.p*d1*
+      e2^2*kb2 - 2*d_(mu,nu)*p.p*d1*e2^3*kb2*kh2 - 4/3*d_(mu,nu)*p.p*d1*e2^3*kb2^2;

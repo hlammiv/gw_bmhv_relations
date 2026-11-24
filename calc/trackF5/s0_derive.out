@@ -1,0 +1,6 @@
+PASS s0 DD pair (1, 2) vanishes at khat = 0
+PASS s0 DD pair (1, 3) vanishes at khat = 0
+PASS s0 DD pair (2, 3) vanishes at khat = 0
+PASS s0 closed forms in tf5_common = sympy derivation (20 random points)  max rel dev 2.1e-15
+
+FAILURES: none

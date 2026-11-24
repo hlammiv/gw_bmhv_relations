@@ -1,0 +1,44 @@
+    [X_l s2 full/Noneb r_45d118b5b8c7 n=3 depth=4 92.8s]
+    [X_l s2 full/Nonect r_f79148e397ea n=2 depth=3 30.2s]
+  X_l s2  x = (-(26*xi**3 + 83*xi**2 + 4607*xi + 15024)/45360)*ep^-1 + (-(228514*xi**3 + 753637*xi**2 + 2679793*xi + 5731356)/19051200)*ep^0 ; y = 0
+    [X_l s3 full/Noneb r_dcc298a9c439 n=3 depth=4 51.5s]
+    [X_l s3 full/Nonect r_4301e96662d9 n=2 depth=3 24.3s]
+    [X_l s3 red/b r_c1f6cebd7d13 n=2 depth=5 1.1s]
+    [X_l s3 red/ct r_d1e059188077 n=1 depth=4 1.1s]
+  X_l s3  x = (-xi*(3*xi**2 + 4*xi + 153)/1080)*ep^-2 + (-(3742*xi**3 - 544*xi**2 + 5997*xi + 20205)/453600)*ep^-1 + ((793672*xi**3 + 2405696*xi**2 + 34850327*xi - 4876695)/190512000)*ep^0 ; y = 0
+    [X_l s1 full/Noneb r_923837ef133a n=3 depth=4 60.1s]
+    [X_l s1 full/Nonect r_978632c14b9f n=2 depth=3 21.2s]
+  X_l s1  x = (-(1985*xi**3 + 9578*xi**2 - 7156*xi + 5043)/272160)*ep^-1 + ((124367*xi**3 + 1720424*xi**2 - 2501974*xi - 996567)/114307200)*ep^0 ; y = 0
+    [X_k s2 full/bNone r_ee1704ef3525 n=3 depth=4 76.2s]
+    [X_k s2 full/ctNone r_ebcc0500bfca n=2 depth=3 27.1s]
+  X_k s2  x = (-(26*xi**3 + 83*xi**2 + 4607*xi + 15024)/45360)*ep^-1 + (-(228514*xi**3 + 753637*xi**2 + 2679793*xi + 5731356)/19051200)*ep^0 ; y = 0
+    [X_k s1 full/bNone r_3b427bd6c0b3 n=3 depth=4 61.0s]
+    [X_k s1 full/ctNone r_3cc513533697 n=2 depth=3 30.2s]
+    [X_k s1 red/b r_54d0b0e3cf75 n=2 depth=5 1.4s]
+    [X_k s1 red/ct r_871a0d7a089a n=1 depth=4 1.3s]
+  X_k s1  x = (-xi*(3*xi**2 + 4*xi + 153)/1080)*ep^-2 + (-(3742*xi**3 - 544*xi**2 + 5997*xi + 20205)/453600)*ep^-1 + ((793672*xi**3 + 2405696*xi**2 + 34850327*xi - 4876695)/190512000)*ep^0 ; y = 0
+    [X_k s3 full/bNone r_cc944bad4ec3 n=3 depth=4 53.8s]
+    [X_k s3 full/ctNone r_f55fb90b13ea n=2 depth=3 31.0s]
+  X_k s3  x = (-(1985*xi**3 + 9578*xi**2 - 7156*xi + 5043)/272160)*ep^-1 + ((124367*xi**3 + 1720424*xi**2 - 2501974*xi - 996567)/114307200)*ep^0 ; y = 0
+    [R_i s2 full/Noneb r_4f1d0641d673 n=3 depth=4 42.1s]
+    [R_i s2 full/Nonect r_a299a2c7d1c1 n=2 depth=3 22.0s]
+  R_i s2  x = (xi*(3*xi**2 + 4*xi + 153)/1080)*ep^-2 + (-(1890*L*xi**3 + 2520*L*xi**2 + 96390*L*xi - 6987*xi**3 - 7081*xi**2 - 222337*xi - 97495)/453600)*ep^-1 + (-(-396900*L**2*xi**3 - 529200*L**2*xi**2 - 20241900*L**2*xi + 3532410*L*xi**3 + 2460780*L*xi**2 + 80839710*L*xi + 47231100*L + 396900*xi**3*z2 - 8799683*xi**3 + 529200*xi**2*z2 - 10702379*xi**2 + 20241900*xi*z2 - 172076833*xi - 62559605)/190512000)*ep^0 ; y = (-xi*(3*xi**2 + 4*xi + 153)/360)*ep^-1 + (xi*(180*L*xi**2 + 240*L*xi + 9180*L - 831*xi**2 - 388*xi - 19581)/21600)*ep^0
+    [R_o s2 full/bNone r_1b733079c2dd n=3 depth=4 56.5s]
+    [R_o s2 full/ctNone r_12efb4b04bdb n=2 depth=3 26.2s]
+  R_o s2  x = ((369*xi**3 + 1721*xi**2 + 2647*xi - 2847)/45360)*ep^-1 + ((3175200*L*xi + 15876000*L + 741*xi**3 - 821111*xi**2 - 5489697*xi - 35959783)/19051200)*ep^0 ; y = ((xi + 5)/3)*ep^0
+    [R_i s1 full/Noneb r_f279f73501f6 n=3 depth=4 43.2s]
+    [R_i s1 full/Nonect r_3b08e6a28134 n=2 depth=3 14.9s]
+  R_i s1  x = ((947*xi**3 + 3865*xi**2 - 6119*xi - 22213)/181440)*ep^-1 + ((321505*xi**3 + 967751*xi**2 + 2651879*xi + 5702065)/152409600)*ep^0 ; y = 0
+    [R_o s1 full/bNone r_74217cb705e7 n=3 depth=4 38.6s]
+    [R_o s1 full/ctNone r_5d533aaa8aae n=2 depth=3 10.5s]
+    [R_o s1 red/b r_8b8d6d9defdc n=2 depth=5 1.3s]
+    [R_o s1 red/ct r_e48ece148ddf n=1 depth=4 1.0s]
+  R_o s1  x = (xi*(xi**2 + xi + 53)/540)*ep^-2 + ((1789*xi**3 + 254*xi**2 + 13312*xi - 3280)/226800)*ep^-1 + (-(89899*xi**3 + 616664*xi**2 + 10574642*xi + 1513920)/95256000)*ep^0 ; y = 0
+    [R_i s3 full/Noneb r_2573b3e5f9de n=3 depth=4 30.6s]
+    [R_i s3 full/Nonect r_90ca3f68239f n=2 depth=3 14.5s]
+  R_i s3  x = ((947*xi**3 + 3865*xi**2 - 6119*xi - 22213)/181440)*ep^-1 + ((321505*xi**3 + 967751*xi**2 + 2651879*xi + 5702065)/152409600)*ep^0 ; y = 0
+    [R_o s3 full/bNone r_01c088042333 n=3 depth=4 31.4s]
+    [R_o s3 full/ctNone r_e6701f5c069a n=2 depth=3 16.0s]
+    [R_o s3 red/b r_b20df414bbe9 n=2 depth=5 1.9s]
+    [R_o s3 red/ct r_f00ab9d07ad8 n=1 depth=4 1.5s]
+  R_o s3  x = (xi*(xi**2 + xi + 53)/540)*ep^-2 + ((1789*xi**3 + 254*xi**2 + 13312*xi - 3280)/226800)*ep^-1 + (-(89899*xi**3 + 616664*xi**2 + 10574642*xi + 1513920)/95256000)*ep^0 ; y = 0

@@ -1,0 +1,24 @@
+== M_bh = A projection at (p,-p,0), pbar only, per C_A S2; c_T, c_e, c_3 symbolic (BM: 5/6, 1, 1/6)
+ep^-2 : -(32*ce*xi**2 - 64*ce*xi - 94*ce - 16*xi**2 + 32*xi + 383)/576
+ep^-1 : L*(ce*xi**2/18 - ce*xi/9 - 47*ce/288 - xi**2/18 + xi/9 + 47/288) + c3*(3*xi/4 + 1/2) + cT*(5/4 - 3*xi/4) + ce*(-11*xi**3/288 - 89*xi**2/864 - 79*xi/864 + 49/96) + 11*xi**3/288 + 169*xi**2/864 + 39*xi/80 - 18973/34560
+-- BM values:
+ep^-2 : -(16*xi**2 - 32*xi + 289)/576
+ep^-1 : (3200*xi**2 - 3592*xi + 37547)/34560
+CHECK double pole = worker/L9 -(16xi^2-32xi+289)/576                         pass
+CHECK single pole = worker/L9 (3200xi^2-3592xi+37547)/34560                  pass
+CHECK poles L-free at ce = 1 (any cT, c3)                                    pass
+KS units (x2) at xi=1: -91/96 2477/1152
+CHECK KS (4.11) xi=1: -91/96, 2477/1152                                      pass
+d(single)/d cT = -(3*xi - 5)/4 ;  d(double)/d cT = 0
+CHECK d/dcT = -(3xi-5)/4 (worker table)                                      pass
+d(single)/d c3 = (3*xi + 2)/4 ;  d(double)/d c3 = 0
+L/ep coefficient (general ce): (ce - 1)*(16*xi**2 - 32*xi - 47)/288
+CHECK L/ep = (ce-1)(16xi^2-32xi-47)/288 (worker)                             pass
+double pole at general ce: -(32*ce*xi**2 - 64*ce*xi - 94*ce - 16*xi**2 + 32*xi + 383)/576
+finite (BM): L**2*(xi**2/36 - xi/18 + 289/576) + L*(-11*xi**3/288 - 11*xi**2/288 + 863*xi/4320 - 28187/17280) + 5*xi**3/54 - 343*xi**2/5184 - 3799*xi/16200 + 632849/691200
+finite minus worker/L9: 0
+CHECK finite part = worker/L9 printed F_fin (BM values)                      pass
+vertex graphs + GGG CT : ep^-2 -(3*xi + 2)/12  L/ep 0
+CHECK vertex graphs + GGG CT local (L-free poles)                            pass
+Pi_R-dressed YM graphs: ep^-2 -(32*ce*xi**2 - 64*ce*xi - 94*ce - 16*xi**2 - 112*xi + 287)/576  L/ep (ce - 1)*(16*xi**2 - 32*xi - 47)/288
+8/8 checks pass

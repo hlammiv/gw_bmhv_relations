@@ -1,0 +1,25 @@
+  SE SW C2C2                   poles local & O(eta) pole-free: True ; O(eta) finite L-part: -2*xi**2/3
+  SE SW C2S2                   poles local & O(eta) pole-free: True ; O(eta) finite L-part: (7*xi**2 + 6*xi - 53)/180
+  SE BM C2S2                   poles local & O(eta) pole-free: True ; O(eta) finite L-part: (7*xi**2 + 6*xi - 53)/180
+  V kin1 SW C2C2 A             poles local & O(eta) pole-free: True ; O(eta) finite L-part: -xi*(xi - 1)/3
+  V kin1 SW C2C2 B             poles local & O(eta) pole-free: True ; O(eta) finite L-part: xi*(3*xi + 1)/3
+  V kin1 SW C2S2 A             poles local & O(eta) pole-free: True ; O(eta) finite L-part: (23*xi**2 + 14*xi - 247)/270
+  V kin1 SW C2S2 B             poles local & O(eta) pole-free: True ; O(eta) finite L-part: -(7*xi**2 + 4*xi - 23)/54
+  V kin1 BM C2S2 A             poles local & O(eta) pole-free: True ; O(eta) finite L-part: (23*xi**2 + 14*xi - 247)/270
+  V kin1 BM C2S2 B             poles local & O(eta) pole-free: True ; O(eta) finite L-part: -(7*xi**2 + 4*xi - 23)/54
+  V kin2 SW C2C2 A             poles local & O(eta) pole-free: True ; O(eta) finite L-part: -xi*(8*xi + 1)/9
+  V kin2 SW C2C2 B             poles local & O(eta) pole-free: True ; O(eta) finite L-part: -5*xi/3
+  V kin2 SW C2S2 A             poles local & O(eta) pole-free: True ; O(eta) finite L-part: (29*xi**2 + 22*xi + 789)/2160
+  V kin2 SW C2S2 B             poles local & O(eta) pole-free: True ; O(eta) finite L-part: -1/9
+  V kin2 BM C2S2 A             poles local & O(eta) pole-free: True ; O(eta) finite L-part: (29*xi**2 + 22*xi + 789)/2160
+  V kin2 BM C2S2 B             poles local & O(eta) pole-free: True ; O(eta) finite L-part: -1/9
+  ghost SW: X poles local True, Y poles local True; Y finite L-part (7*xi**2 + 8*xi - 31)/288
+  ghost BM: X poles local True, Y poles local True; Y finite L-part (7*xi**2 + 8*xi - 31)/288
+  Rbar c psi SW cp             poles local & O(eta) pole-free: True ; O(eta) finite L-part: (2*xi + 1)/216
+  Rbar c psi SW psip           poles local & O(eta) pole-free: True ; O(eta) finite L-part: xi*(2*xi + 1)/216
+  Rbar c psi BM cp             poles local & O(eta) pole-free: True ; O(eta) finite L-part: (2*xi + 1)/216
+  Rbar c psi BM psip           poles local & O(eta) pole-free: True ; O(eta) finite L-part: xi*(2*xi + 1)/216
+ALL OK: True
+worker L-parts (O(eta) finite): SE C2S2 (7xi^2+6xi-53)/180; SE C2^2 -2xi^2/3; V1 C2S2 A1 (23xi^2+14xi-247)/270, B1 -(7xi^2+4xi-23)/54;
+  V2 C2S2 A1 (29xi^2+22xi+789)/2160, B1 -1/9; V1 C2^2 A1 -xi(xi-1)/3, B1 xi(3xi+1)/3; V2 C2^2 A1 -xi(8xi+1)/9, B1 -5xi/3;
+  ghost Y -(xi^2-1)L^2/144 + (7xi^2+8xi-31)L/288; Rc c(p)psi(0) (2xi+1)/216, c(0)psi(p) xi(2xi+1)/216

@@ -1,0 +1,39 @@
+(i) K=0 factors, khat = 1.0, t1 = 0.4 T, t2 = 0.6 T  [flat prediction for f00: exp(-khat^2 t1 t2 / T)]
+  w=0.15 T=0.400: f00=0.90848912 (flat 0.90846402)  fDD=+0.000000-1.6e-15i  fD2=+0.326805+9.7e-19i  fcD=+0.000000+0.326805i
+  w=0.15 T=0.200: f00=0.95313708 (flat 0.95313379)  fDD=+0.000000-1.1e-14i  fD2=+0.343063+1.9e-18i  fcD=+0.000000+0.343063i
+  w=0.15 T=0.100: f00=0.97628613 (flat 0.97628571)  fDD=+0.000000-3.7e-14i  fD2=+0.351445+1.2e-18i  fcD=+0.000000+0.351446i
+  w=0.30 T=0.400: f00=0.90856435 (flat 0.90846402)  fDD=+0.000000-5.1e-15i  fD2=+0.326081+1.5e-17i  fcD=+0.000000+0.326081i
+  w=0.30 T=0.200: f00=0.95314696 (flat 0.95313379)  fDD=-0.000000-1.3e-14i  fD2=+0.342870+1.5e-17i  fcD=+0.000000+0.342870i
+  w=0.30 T=0.100: f00=0.97628740 (flat 0.97628571)  fDD=-0.000000-2.3e-14i  fD2=+0.351396+1.0e-17i  fcD=+0.000000+0.351396i
+  w=0.60 T=0.400: f00=0.90886371 (flat 0.90846402)  fDD=+0.000000-1.6e-15i  fD2=+0.323205-7.3e-20i  fcD=+0.000000+0.323205i
+  w=0.60 T=0.200: f00=0.95318642 (flat 0.95313379)  fDD=+0.000000-3.8e-15i  fD2=+0.342095+1.0e-18i  fcD=+0.000000+0.342095i
+  w=0.60 T=0.100: f00=0.97629246 (flat 0.97628571)  fDD=-0.000000-7.7e-15i  fD2=+0.351196+3.6e-18i  fcD=+0.000000+0.351196i
+  omega-spread over w at each T:
+    T=0.4: f00: [0.908489+0.j 0.908564+0.j 0.908864+0.j]  spread = 3.746e-04
+    T=0.4: fDD: [0.-0.j 0.-0.j 0.-0.j]  spread = 3.675e-15
+    T=0.4: fD2: [0.326805+0.j 0.326081+0.j 0.323205-0.j]  spread = 3.600e-03
+    T=0.4: fcD: [0.+0.326805j 0.+0.326081j 0.+0.323205j]  spread = 3.600e-03
+    T=0.2: f00: [0.953137+0.j 0.953147+0.j 0.953186+0.j]  spread = 4.934e-05
+    T=0.2: fDD: [ 0.-0.j -0.-0.j  0.-0.j]  spread = 1.361e-14
+    T=0.2: fD2: [0.343063+0.j 0.34287 +0.j 0.342095+0.j]  spread = 9.682e-04
+    T=0.2: fcD: [0.+0.343063j 0.+0.34287j  0.+0.342095j]  spread = 9.682e-04
+    T=0.1: f00: [0.976286+0.j 0.976287+0.j 0.976292+0.j]  spread = 6.330e-06
+    T=0.1: fDD: [ 0.-0.j -0.-0.j -0.-0.j]  spread = 2.358e-07
+    T=0.1: fD2: [0.351445+0.j 0.351396+0.j 0.351196+0.j]  spread = 2.494e-04
+    T=0.1: fcD: [0.+0.351446j 0.+0.351396j 0.+0.351196j]  spread = 2.506e-04
+
+(ii) species sum (closed form F, own simplex rule and quad)
+/home/hlamm/Desktop/Ideas/contin_gw/calc/refF6/r3_smallT_species.py:73: IntegrationWarning: The integral is probably divergent, or slowly convergent.
+  I0 = np.array([quad(lambda T: np.exp(-0.5 * lam / np.tanh(w * T) - T * D), 0, np.inf, limit=300)[0] for D in Delta])
+/home/hlamm/Desktop/Ideas/contin_gw/calc/refF6/r3_smallT_species.py:73: IntegrationWarning: The algorithm does not converge.  Roundoff error is detected
+  in the extrapolation table.  It is assumed that the requested tolerance
+  cannot be achieved, and that the returned result (if full_output = 1) is 
+  the best which can be obtained.
+  I0 = np.array([quad(lambda T: np.exp(-0.5 * lam / np.tanh(w * T) - T * D), 0, np.inf, limit=300)[0] for D in Delta])
+  sum w = 0.500000000000;  F(1e-6, 1) = 0.999999998
+  khat=0.3: sum Y^3 F_i = +0.032918 C_cov   (low-momentum +0.028881)
+  khat=0.7: sum Y^3 F_i = +0.146722 C_cov   (low-momentum +0.137533)
+
+real	0m55.833s
+user	0m48.222s
+sys	0m7.486s

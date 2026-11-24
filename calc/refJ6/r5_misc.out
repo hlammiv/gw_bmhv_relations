@@ -1,0 +1,9 @@
+B + S = 0 (total derivative): True
+xi=1: S2 udL photon-loop part -32/25  [claimed -(3xi-1)/9 e^2 = -32/25];  W-loop part minus its c_gamma=0 value None [claimed (xi-1)/18 e^2 = 0]
+       W-loop: S2 0 , S1 0 , difference 0
+       -2 Q_u Q_d e^2 = 64/25 ; 2 Q_u Q_d e^2 = -64/25
+xi=2/7: S2 udL photon-loop part 16/175  [claimed -(3xi-1)/9 e^2 = 16/175];  W-loop part minus its c_gamma=0 value None [claimed (xi-1)/18 e^2 = -8/35]
+       W-loop: S2 -8/35 , S1 0 , difference -8/35
+       -2 Q_u Q_d e^2 = 64/25 ; 2 Q_u Q_d e^2 = -64/25
+LEFT: pole (vertices + Feynman-gauge wave functions) = 2  ; Delta r = 2*a/3 - tau/6 + 11/9  ; B_HV = B(a) - Delta r/4 = tau/24 - 19/18
+      alternative (also restore the VLL normalisation of the same-line diagram, i.e. Larin-type for Q_u=Q_d): B = tau/24 - 7/6

@@ -1,0 +1,1282 @@
+====================================================================================================
+class T7
+T7 E1 E2 E3 Pa Pb Qa Qb  (2 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S1(E1-E2),S2(E2-E3)
+T7 E1 E2 E3 Pa Qa Pb Qb  (2 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S1(E1-E2),S2(E2-E3)
+T7 E1 E2 E3 Pa Qa Qb Pb  (2 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S1(E1-E2),S2(E2-E3)
+T7 E1 E2 Pa E3 Pb Qa Qb  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S1(E1-E2),S2(E2-Pa)
+    q^(3-4 eps)  L_s=2  soft: S1(E1-E2),S2(E2-Pa),S3(Pa-E3),Gp(Pa-Pb,ph)
+T7 E1 E2 Pa E3 Qa Pb Qb  (4 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S1(E1-E2),S2(E2-Pa)
+    q^(3-4 eps)  L_s=2  soft: S1(E1-E2),S2(E2-Pa),S3(Pa-E3),Gp(Pa-Pb,ph)
+    q^(5-6 eps)  L_s=3  soft: S1(E1-E2),S2(E2-Pa),S3(Pa-E3),S5(Qa-Pb),S6(Pb-Qb),Gp(Pa-Pb,ph)
+T7 E1 E2 Pa E3 Qa Qb Pb  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S1(E1-E2),S2(E2-Pa)
+    q^(3-4 eps)  L_s=2  soft: S1(E1-E2),S2(E2-Pa),S3(Pa-E3),Gp(Pa-Pb,ph)
+T7 E1 E2 Pa Pb E3 Qa Qb  (2 regions)
+    hard  q^0
+    q^(2-4 eps)  L_s=2  soft: S1(E1-E2),S2(E2-Pa),S3(Pa-Pb),S4(Pb-E3),Gp(Pa-Pb,ph)
+T7 E1 E2 Pa Pb Qa E3 Qb  (3 regions)
+    hard  q^0
+    q^(2-4 eps)  L_s=2  soft: S1(E1-E2),S2(E2-Pa),S3(Pa-Pb),S4(Pb-Qa),Gp(Pa-Pb,ph)
+    q^(3-6 eps)  L_s=3  soft: S1(E1-E2),S2(E2-Pa),S3(Pa-Pb),S4(Pb-Qa),S5(Qa-E3),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+T7 E1 E2 Pa Pb Qa Qb E3  (2 regions)
+    hard  q^0
+    q^(2-6 eps)  L_s=3  soft: S1(E1-E2),S2(E2-Pa),S3(Pa-Pb),S4(Pb-Qa),S5(Qa-Qb),S6(Qb-E3),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+T7 E1 E2 Pa Qa E3 Pb Qb  (5 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S1(E1-E2),S2(E2-Pa)
+    q^(3-4 eps)  L_s=2  soft: S1(E1-E2),S2(E2-Pa),S3(Pa-Qa),Gp(Pa-Pb,ph)
+    q^(4-6 eps)  L_s=3  soft: S1(E1-E2),S2(E2-Pa),S3(Pa-Qa),S4(Qa-E3),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+    q^(5-6 eps)  L_s=3  soft: S1(E1-E2),S2(E2-Pa),S3(Pa-Qa),S5(E3-Pb),S6(Pb-Qb),Gp(Pa-Pb,ph)
+T7 E1 E2 Pa Qa E3 Qb Pb  (4 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S1(E1-E2),S2(E2-Pa)
+    q^(3-4 eps)  L_s=2  soft: S1(E1-E2),S2(E2-Pa),S3(Pa-Qa),Gp(Pa-Pb,ph)
+    q^(4-6 eps)  L_s=3  soft: S1(E1-E2),S2(E2-Pa),S3(Pa-Qa),S4(Qa-E3),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+T7 E1 E2 Pa Qa Pb E3 Qb  (4 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S1(E1-E2),S2(E2-Pa)
+    q^(3-4 eps)  L_s=2  soft: S1(E1-E2),S2(E2-Pa),S3(Pa-Qa),Gp(Pa-Pb,ph)
+    q^(3-6 eps)  L_s=3  soft: S1(E1-E2),S2(E2-Pa),S3(Pa-Qa),S4(Qa-Pb),S5(Pb-E3),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+T7 E1 E2 Pa Qa Pb Qb E3  (2 regions)
+    hard  q^0
+    q^(2-6 eps)  L_s=3  soft: S1(E1-E2),S2(E2-Pa),S3(Pa-Qa),S4(Qa-Pb),S5(Pb-Qb),S6(Qb-E3),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+T7 E1 E2 Pa Qa Qb E3 Pb  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S1(E1-E2),S2(E2-Pa)
+    q^(3-6 eps)  L_s=3  soft: S1(E1-E2),S2(E2-Pa),S3(Pa-Qa),S4(Qa-Qb),S5(Qb-E3),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+T7 E1 E2 Pa Qa Qb Pb E3  (2 regions)
+    hard  q^0
+    q^(2-6 eps)  L_s=3  soft: S1(E1-E2),S2(E2-Pa),S3(Pa-Qa),S4(Qa-Qb),S5(Qb-Pb),S6(Pb-E3),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+T7 E1 E3 E2 Pa Pb Qa Qb  (2 regions)
+    hard  q^0
+    q^(2-6 eps)  L_s=3  soft: S2(E3-E2),S3(E2-Pa),S4(Pa-Pb),S5(Pb-Qa),S6(Qa-Qb),S7(Qb-E1),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+T7 E1 E3 E2 Pa Qa Pb Qb  (2 regions)
+    hard  q^0
+    q^(2-6 eps)  L_s=3  soft: S2(E3-E2),S3(E2-Pa),S4(Pa-Qa),S5(Qa-Pb),S6(Pb-Qb),S7(Qb-E1),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+T7 E1 E3 E2 Pa Qa Qb Pb  (2 regions)
+    hard  q^0
+    q^(2-6 eps)  L_s=3  soft: S2(E3-E2),S3(E2-Pa),S4(Pa-Qa),S5(Qa-Qb),S6(Qb-Pb),S7(Pb-E1),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+T7 E1 E3 Pa E2 Pb Qa Qb  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S3(Pa-E2),S4(E2-Pb)
+    q^(2-6 eps)  L_s=3  soft: S2(E3-Pa),S3(Pa-E2),S4(E2-Pb),S5(Pb-Qa),S6(Qa-Qb),S7(Qb-E1),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+T7 E1 E3 Pa E2 Qa Pb Qb  (4 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S3(Pa-E2),S4(E2-Qa)
+    q^(2-6 eps)  L_s=3  soft: S2(E3-Pa),S3(Pa-E2),S4(E2-Qa),S5(Qa-Pb),S6(Pb-Qb),S7(Qb-E1),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+    q^(3-4 eps)  L_s=2  soft: S3(Pa-E2),S4(E2-Qa),S5(Qa-Pb),Gq(Qa-Qb,ph)
+T7 E1 E3 Pa E2 Qa Qb Pb  (3 regions)
+    hard  q^0
+    q^(2-4 eps)  L_s=2  soft: S3(Pa-E2),S4(E2-Qa),S5(Qa-Qb),S6(Qb-Pb),Gq(Qa-Qb,ph)
+    q^(2-6 eps)  L_s=3  soft: S2(E3-Pa),S3(Pa-E2),S4(E2-Qa),S5(Qa-Qb),S6(Qb-Pb),S7(Pb-E1),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+T7 E1 E3 Pa Pb E2 Qa Qb  (2 regions)
+    hard  q^0
+    q^(2-6 eps)  L_s=3  soft: S2(E3-Pa),S3(Pa-Pb),S4(Pb-E2),S5(E2-Qa),S6(Qa-Qb),S7(Qb-E1),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+T7 E1 E3 Pa Pb Qa E2 Qb  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S5(Qa-E2),S6(E2-Qb)
+    q^(2-6 eps)  L_s=3  soft: S2(E3-Pa),S3(Pa-Pb),S4(Pb-Qa),S5(Qa-E2),S6(E2-Qb),S7(Qb-E1),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+T7 E1 E3 Pa Pb Qa Qb E2  (2 regions)
+    hard  q^0
+    q^(2-6 eps)  L_s=3  soft: S2(E3-Pa),S3(Pa-Pb),S4(Pb-Qa),S5(Qa-Qb),S6(Qb-E2),S7(E2-E1),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+T7 E1 E3 Pa Qa E2 Pb Qb  (5 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S4(Qa-E2),S5(E2-Pb)
+    q^(2-6 eps)  L_s=3  soft: S2(E3-Pa),S3(Pa-Qa),S4(Qa-E2),S5(E2-Pb),S6(Pb-Qb),S7(Qb-E1),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+    q^(3-4 eps)  L_s=2  soft: S3(Pa-Qa),S4(Qa-E2),S5(E2-Pb),Gq(Qa-Qb,ph)
+    q^(3-4 eps)  L_s=2  soft: S4(Qa-E2),S5(E2-Pb),S6(Pb-Qb),Gp(Pa-Pb,ph)
+T7 E1 E3 Pa Qa E2 Qb Pb  (4 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S4(Qa-E2),S5(E2-Qb)
+    q^(2-4 eps)  L_s=2  soft: S3(Pa-Qa),S4(Qa-E2),S5(E2-Qb),S6(Qb-Pb),Gq(Qa-Qb,ph)
+    q^(2-6 eps)  L_s=3  soft: S2(E3-Pa),S3(Pa-Qa),S4(Qa-E2),S5(E2-Qb),S6(Qb-Pb),S7(Pb-E1),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+T7 E1 E3 Pa Qa Pb E2 Qb  (4 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S5(Pb-E2),S6(E2-Qb)
+    q^(2-6 eps)  L_s=3  soft: S2(E3-Pa),S3(Pa-Qa),S4(Qa-Pb),S5(Pb-E2),S6(E2-Qb),S7(Qb-E1),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+    q^(3-4 eps)  L_s=2  soft: S4(Qa-Pb),S5(Pb-E2),S6(E2-Qb),Gp(Pa-Pb,ph)
+T7 E1 E3 Pa Qa Pb Qb E2  (2 regions)
+    hard  q^0
+    q^(2-6 eps)  L_s=3  soft: S2(E3-Pa),S3(Pa-Qa),S4(Qa-Pb),S5(Pb-Qb),S6(Qb-E2),S7(E2-E1),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+T7 E1 E3 Pa Qa Qb E2 Pb  (3 regions)
+    hard  q^0
+    q^(2-4 eps)  L_s=2  soft: S3(Pa-Qa),S4(Qa-Qb),S5(Qb-E2),S6(E2-Pb),Gq(Qa-Qb,ph)
+    q^(2-6 eps)  L_s=3  soft: S2(E3-Pa),S3(Pa-Qa),S4(Qa-Qb),S5(Qb-E2),S6(E2-Pb),S7(Pb-E1),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+T7 E1 E3 Pa Qa Qb Pb E2  (2 regions)
+    hard  q^0
+    q^(2-6 eps)  L_s=3  soft: S2(E3-Pa),S3(Pa-Qa),S4(Qa-Qb),S5(Qb-Pb),S6(Pb-E2),S7(E2-E1),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+T7 E1 Pa E2 E3 Pb Qa Qb  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S2(Pa-E2),S3(E2-E3)
+    q^(3-4 eps)  L_s=2  soft: S1(E1-Pa),S2(Pa-E2),S3(E2-E3),Gp(Pa-Pb,ph)
+T7 E1 Pa E2 E3 Qa Pb Qb  (4 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S2(Pa-E2),S3(E2-E3)
+    q^(3-4 eps)  L_s=2  soft: S1(E1-Pa),S2(Pa-E2),S3(E2-E3),Gp(Pa-Pb,ph)
+    q^(5-6 eps)  L_s=3  soft: S1(E1-Pa),S2(Pa-E2),S3(E2-E3),S5(Qa-Pb),S6(Pb-Qb),Gp(Pa-Pb,ph)
+T7 E1 Pa E2 E3 Qa Qb Pb  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S2(Pa-E2),S3(E2-E3)
+    q^(3-4 eps)  L_s=2  soft: S1(E1-Pa),S2(Pa-E2),S3(E2-E3),Gp(Pa-Pb,ph)
+T7 E1 Pa E2 Pb E3 Qa Qb  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S2(Pa-E2),S3(E2-Pb)
+    q^(2-4 eps)  L_s=2  soft: S1(E1-Pa),S2(Pa-E2),S3(E2-Pb),S4(Pb-E3),Gp(Pa-Pb,ph)
+T7 E1 Pa E2 Pb Qa E3 Qb  (4 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S2(Pa-E2),S3(E2-Pb)
+    q^(2-4 eps)  L_s=2  soft: S1(E1-Pa),S2(Pa-E2),S3(E2-Pb),S4(Pb-Qa),Gp(Pa-Pb,ph)
+    q^(3-6 eps)  L_s=3  soft: S1(E1-Pa),S2(Pa-E2),S3(E2-Pb),S4(Pb-Qa),S5(Qa-E3),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+T7 E1 Pa E2 Pb Qa Qb E3  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S2(Pa-E2),S3(E2-Pb)
+    q^(2-6 eps)  L_s=3  soft: S1(E1-Pa),S2(Pa-E2),S3(E2-Pb),S4(Pb-Qa),S5(Qa-Qb),S6(Qb-E3),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+T7 E1 Pa E2 Qa E3 Pb Qb  (7 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S2(Pa-E2),S3(E2-Qa)
+    q^(3-4 eps)  L_s=2  soft: S1(E1-Pa),S2(Pa-E2),S3(E2-Qa),Gp(Pa-Pb,ph)
+    q^(3-4 eps)  L_s=2  soft: S2(Pa-E2),S3(E2-Qa),S4(Qa-E3),Gq(Qa-Qb,ph)
+    q^(4-6 eps)  L_s=3  soft: S1(E1-Pa),S2(Pa-E2),S3(E2-Qa),S4(Qa-E3),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+    q^(5-6 eps)  L_s=3  soft: S1(E1-Pa),S2(Pa-E2),S3(E2-Qa),S5(E3-Pb),S6(Pb-Qb),Gp(Pa-Pb,ph)
+    q^(5-6 eps)  L_s=3  soft: S2(Pa-E2),S3(E2-Qa),S4(Qa-E3),S6(Pb-Qb),S7(Qb-E1),Gq(Qa-Qb,ph)
+T7 E1 Pa E2 Qa E3 Qb Pb  (5 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S2(Pa-E2),S3(E2-Qa)
+    q^(3-4 eps)  L_s=2  soft: S1(E1-Pa),S2(Pa-E2),S3(E2-Qa),Gp(Pa-Pb,ph)
+    q^(3-4 eps)  L_s=2  soft: S2(Pa-E2),S3(E2-Qa),S4(Qa-E3),Gq(Qa-Qb,ph)
+    q^(4-6 eps)  L_s=3  soft: S1(E1-Pa),S2(Pa-E2),S3(E2-Qa),S4(Qa-E3),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+T7 E1 Pa E2 Qa Pb E3 Qb  (6 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S2(Pa-E2),S3(E2-Qa)
+    q^(3-4 eps)  L_s=2  soft: S1(E1-Pa),S2(Pa-E2),S3(E2-Qa),Gp(Pa-Pb,ph)
+    q^(3-4 eps)  L_s=2  soft: S2(Pa-E2),S3(E2-Qa),S4(Qa-Pb),Gq(Qa-Qb,ph)
+    q^(3-6 eps)  L_s=3  soft: S1(E1-Pa),S2(Pa-E2),S3(E2-Qa),S4(Qa-Pb),S5(Pb-E3),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+    q^(5-6 eps)  L_s=3  soft: S2(Pa-E2),S3(E2-Qa),S4(Qa-Pb),S6(E3-Qb),S7(Qb-E1),Gq(Qa-Qb,ph)
+T7 E1 Pa E2 Qa Pb Qb E3  (4 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S2(Pa-E2),S3(E2-Qa)
+    q^(2-6 eps)  L_s=3  soft: S1(E1-Pa),S2(Pa-E2),S3(E2-Qa),S4(Qa-Pb),S5(Pb-Qb),S6(Qb-E3),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+    q^(3-4 eps)  L_s=2  soft: S2(Pa-E2),S3(E2-Qa),S4(Qa-Pb),Gq(Qa-Qb,ph)
+T7 E1 Pa E2 Qa Qb E3 Pb  (3 regions)
+    hard  q^0
+    q^(2-4 eps)  L_s=2  soft: S2(Pa-E2),S3(E2-Qa),S4(Qa-Qb),S5(Qb-E3),Gq(Qa-Qb,ph)
+    q^(3-6 eps)  L_s=3  soft: S1(E1-Pa),S2(Pa-E2),S3(E2-Qa),S4(Qa-Qb),S5(Qb-E3),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+T7 E1 Pa E2 Qa Qb Pb E3  (3 regions)
+    hard  q^0
+    q^(2-4 eps)  L_s=2  soft: S2(Pa-E2),S3(E2-Qa),S4(Qa-Qb),S5(Qb-Pb),Gq(Qa-Qb,ph)
+    q^(2-6 eps)  L_s=3  soft: S1(E1-Pa),S2(Pa-E2),S3(E2-Qa),S4(Qa-Qb),S5(Qb-Pb),S6(Pb-E3),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+T7 E1 Pa E3 E2 Pb Qa Qb  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S3(E3-E2),S4(E2-Pb)
+    q^(3-6 eps)  L_s=3  soft: S3(E3-E2),S4(E2-Pb),S5(Pb-Qa),S6(Qa-Qb),S7(Qb-E1),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+T7 E1 Pa E3 E2 Qa Pb Qb  (4 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S3(E3-E2),S4(E2-Qa)
+    q^(3-4 eps)  L_s=2  soft: S3(E3-E2),S4(E2-Qa),S5(Qa-Pb),Gq(Qa-Qb,ph)
+    q^(3-6 eps)  L_s=3  soft: S3(E3-E2),S4(E2-Qa),S5(Qa-Pb),S6(Pb-Qb),S7(Qb-E1),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+T7 E1 Pa E3 E2 Qa Qb Pb  (3 regions)
+    hard  q^0
+    q^(2-4 eps)  L_s=2  soft: S3(E3-E2),S4(E2-Qa),S5(Qa-Qb),S6(Qb-Pb),Gq(Qa-Qb,ph)
+    q^(3-6 eps)  L_s=3  soft: S3(E3-E2),S4(E2-Qa),S5(Qa-Qb),S6(Qb-Pb),S7(Pb-E1),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+T7 E1 Pa E3 Pb E2 Qa Qb  (3 regions)
+    hard  q^0
+    q^(2-4 eps)  L_s=2  soft: S4(Pb-E2),S5(E2-Qa),S6(Qa-Qb),S7(Qb-E1),Gq(Qa-Qb,ph)
+    q^(3-6 eps)  L_s=3  soft: S3(E3-Pb),S4(Pb-E2),S5(E2-Qa),S6(Qa-Qb),S7(Qb-E1),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+T7 E1 Pa E3 Pb Qa E2 Qb  (4 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S5(Qa-E2),S6(E2-Qb)
+    q^(2-4 eps)  L_s=2  soft: S4(Pb-Qa),S5(Qa-E2),S6(E2-Qb),S7(Qb-E1),Gq(Qa-Qb,ph)
+    q^(3-6 eps)  L_s=3  soft: S3(E3-Pb),S4(Pb-Qa),S5(Qa-E2),S6(E2-Qb),S7(Qb-E1),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+T7 E1 Pa E3 Pb Qa Qb E2  (3 regions)
+    hard  q^0
+    q^(2-4 eps)  L_s=2  soft: S4(Pb-Qa),S5(Qa-Qb),S6(Qb-E2),S7(E2-E1),Gq(Qa-Qb,ph)
+    q^(3-6 eps)  L_s=3  soft: S3(E3-Pb),S4(Pb-Qa),S5(Qa-Qb),S6(Qb-E2),S7(E2-E1),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+T7 E1 Pa E3 Qa E2 Pb Qb  (6 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S4(Qa-E2),S5(E2-Pb)
+    q^(3-4 eps)  L_s=2  soft: S3(E3-Qa),S4(Qa-E2),S5(E2-Pb),Gq(Qa-Qb,ph)
+    q^(3-4 eps)  L_s=2  soft: S4(Qa-E2),S5(E2-Pb),S6(Pb-Qb),Gp(Pa-Pb,ph)
+    q^(3-6 eps)  L_s=3  soft: S3(E3-Qa),S4(Qa-E2),S5(E2-Pb),S6(Pb-Qb),S7(Qb-E1),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+    q^(5-6 eps)  L_s=3  soft: S1(E1-Pa),S2(Pa-E3),S4(Qa-E2),S5(E2-Pb),S6(Pb-Qb),Gp(Pa-Pb,ph)
+T7 E1 Pa E3 Qa E2 Qb Pb  (4 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S4(Qa-E2),S5(E2-Qb)
+    q^(2-4 eps)  L_s=2  soft: S3(E3-Qa),S4(Qa-E2),S5(E2-Qb),S6(Qb-Pb),Gq(Qa-Qb,ph)
+    q^(3-6 eps)  L_s=3  soft: S3(E3-Qa),S4(Qa-E2),S5(E2-Qb),S6(Qb-Pb),S7(Pb-E1),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+T7 E1 Pa E3 Qa Pb E2 Qb  (6 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S5(Pb-E2),S6(E2-Qb)
+    q^(3-4 eps)  L_s=2  soft: S4(Qa-Pb),S5(Pb-E2),S6(E2-Qb),Gp(Pa-Pb,ph)
+    q^(3-4 eps)  L_s=2  soft: S5(Pb-E2),S6(E2-Qb),S7(Qb-E1),Gq(Qa-Qb,ph)
+    q^(3-6 eps)  L_s=3  soft: S3(E3-Qa),S4(Qa-Pb),S5(Pb-E2),S6(E2-Qb),S7(Qb-E1),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+    q^(5-6 eps)  L_s=3  soft: S1(E1-Pa),S2(Pa-E3),S4(Qa-Pb),S5(Pb-E2),S6(E2-Qb),Gp(Pa-Pb,ph)
+T7 E1 Pa E3 Qa Pb Qb E2  (4 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S6(Qb-E2),S7(E2-E1)
+    q^(3-4 eps)  L_s=2  soft: S5(Pb-Qb),S6(Qb-E2),S7(E2-E1),Gq(Qa-Qb,ph)
+    q^(3-6 eps)  L_s=3  soft: S3(E3-Qa),S4(Qa-Pb),S5(Pb-Qb),S6(Qb-E2),S7(E2-E1),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+T7 E1 Pa E3 Qa Qb E2 Pb  (3 regions)
+    hard  q^0
+    q^(2-4 eps)  L_s=2  soft: S3(E3-Qa),S4(Qa-Qb),S5(Qb-E2),S6(E2-Pb),Gq(Qa-Qb,ph)
+    q^(3-6 eps)  L_s=3  soft: S3(E3-Qa),S4(Qa-Qb),S5(Qb-E2),S6(E2-Pb),S7(Pb-E1),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+T7 E1 Pa E3 Qa Qb Pb E2  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S6(Pb-E2),S7(E2-E1)
+    q^(3-6 eps)  L_s=3  soft: S3(E3-Qa),S4(Qa-Qb),S5(Qb-Pb),S6(Pb-E2),S7(E2-E1),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+T7 E1 Pa Pb E2 E3 Qa Qb  (2 regions)
+    hard  q^0
+    q^(2-4 eps)  L_s=2  soft: S1(E1-Pa),S2(Pa-Pb),S3(Pb-E2),S4(E2-E3),Gp(Pa-Pb,ph)
+T7 E1 Pa Pb E2 Qa E3 Qb  (3 regions)
+    hard  q^0
+    q^(2-4 eps)  L_s=2  soft: S1(E1-Pa),S2(Pa-Pb),S3(Pb-E2),S4(E2-Qa),Gp(Pa-Pb,ph)
+    q^(3-6 eps)  L_s=3  soft: S1(E1-Pa),S2(Pa-Pb),S3(Pb-E2),S4(E2-Qa),S5(Qa-E3),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+T7 E1 Pa Pb E2 Qa Qb E3  (2 regions)
+    hard  q^0
+    q^(2-6 eps)  L_s=3  soft: S1(E1-Pa),S2(Pa-Pb),S3(Pb-E2),S4(E2-Qa),S5(Qa-Qb),S6(Qb-E3),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+T7 E1 Pa Pb E3 E2 Qa Qb  (2 regions)
+    hard  q^0
+    q^(2-4 eps)  L_s=2  soft: S4(E3-E2),S5(E2-Qa),S6(Qa-Qb),S7(Qb-E1),Gq(Qa-Qb,ph)
+T7 E1 Pa Pb E3 Qa E2 Qb  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S5(Qa-E2),S6(E2-Qb)
+    q^(2-4 eps)  L_s=2  soft: S4(E3-Qa),S5(Qa-E2),S6(E2-Qb),S7(Qb-E1),Gq(Qa-Qb,ph)
+T7 E1 Pa Pb E3 Qa Qb E2  (2 regions)
+    hard  q^0
+    q^(2-4 eps)  L_s=2  soft: S4(E3-Qa),S5(Qa-Qb),S6(Qb-E2),S7(E2-E1),Gq(Qa-Qb,ph)
+T7 E1 Pa Pb Qa E2 E3 Qb  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S4(Qa-E2),S5(E2-E3)
+    q^(3-6 eps)  L_s=3  soft: S1(E1-Pa),S2(Pa-Pb),S3(Pb-Qa),S4(Qa-E2),S5(E2-E3),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+T7 E1 Pa Pb Qa E2 Qb E3  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S4(Qa-E2),S5(E2-Qb)
+    q^(2-6 eps)  L_s=3  soft: S1(E1-Pa),S2(Pa-Pb),S3(Pb-Qa),S4(Qa-E2),S5(E2-Qb),S6(Qb-E3),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+T7 E1 Pa Pb Qa E3 E2 Qb  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S5(E3-E2),S6(E2-Qb)
+    q^(3-4 eps)  L_s=2  soft: S5(E3-E2),S6(E2-Qb),S7(Qb-E1),Gq(Qa-Qb,ph)
+T7 E1 Pa Pb Qa E3 Qb E2  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S6(Qb-E2),S7(E2-E1)
+    q^(3-4 eps)  L_s=2  soft: S5(E3-Qb),S6(Qb-E2),S7(E2-E1),Gq(Qa-Qb,ph)
+T7 E1 Pa Pb Qa Qb E2 E3  (2 regions)
+    hard  q^0
+    q^(2-6 eps)  L_s=3  soft: S1(E1-Pa),S2(Pa-Pb),S3(Pb-Qa),S4(Qa-Qb),S5(Qb-E2),S6(E2-E3),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+T7 E1 Pa Pb Qa Qb E3 E2  (2 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S6(E3-E2),S7(E2-E1)
+T7 E1 Pa Qa E2 E3 Pb Qb  (5 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S3(Qa-E2),S4(E2-E3)
+    q^(3-4 eps)  L_s=2  soft: S2(Pa-Qa),S3(Qa-E2),S4(E2-E3),Gq(Qa-Qb,ph)
+    q^(4-6 eps)  L_s=3  soft: S1(E1-Pa),S2(Pa-Qa),S3(Qa-E2),S4(E2-E3),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+    q^(5-6 eps)  L_s=3  soft: S2(Pa-Qa),S3(Qa-E2),S4(E2-E3),S6(Pb-Qb),S7(Qb-E1),Gq(Qa-Qb,ph)
+T7 E1 Pa Qa E2 E3 Qb Pb  (4 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S3(Qa-E2),S4(E2-E3)
+    q^(3-4 eps)  L_s=2  soft: S2(Pa-Qa),S3(Qa-E2),S4(E2-E3),Gq(Qa-Qb,ph)
+    q^(4-6 eps)  L_s=3  soft: S1(E1-Pa),S2(Pa-Qa),S3(Qa-E2),S4(E2-E3),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+T7 E1 Pa Qa E2 Pb E3 Qb  (6 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S3(Qa-E2),S4(E2-Pb)
+    q^(3-4 eps)  L_s=2  soft: S2(Pa-Qa),S3(Qa-E2),S4(E2-Pb),Gq(Qa-Qb,ph)
+    q^(3-4 eps)  L_s=2  soft: S3(Qa-E2),S4(E2-Pb),S5(Pb-E3),Gp(Pa-Pb,ph)
+    q^(3-6 eps)  L_s=3  soft: S1(E1-Pa),S2(Pa-Qa),S3(Qa-E2),S4(E2-Pb),S5(Pb-E3),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+    q^(5-6 eps)  L_s=3  soft: S2(Pa-Qa),S3(Qa-E2),S4(E2-Pb),S6(E3-Qb),S7(Qb-E1),Gq(Qa-Qb,ph)
+T7 E1 Pa Qa E2 Pb Qb E3  (5 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S3(Qa-E2),S4(E2-Pb)
+    q^(2-6 eps)  L_s=3  soft: S1(E1-Pa),S2(Pa-Qa),S3(Qa-E2),S4(E2-Pb),S5(Pb-Qb),S6(Qb-E3),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+    q^(3-4 eps)  L_s=2  soft: S2(Pa-Qa),S3(Qa-E2),S4(E2-Pb),Gq(Qa-Qb,ph)
+    q^(3-4 eps)  L_s=2  soft: S3(Qa-E2),S4(E2-Pb),S5(Pb-Qb),Gp(Pa-Pb,ph)
+T7 E1 Pa Qa E2 Qb E3 Pb  (4 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S3(Qa-E2),S4(E2-Qb)
+    q^(2-4 eps)  L_s=2  soft: S2(Pa-Qa),S3(Qa-E2),S4(E2-Qb),S5(Qb-E3),Gq(Qa-Qb,ph)
+    q^(3-6 eps)  L_s=3  soft: S1(E1-Pa),S2(Pa-Qa),S3(Qa-E2),S4(E2-Qb),S5(Qb-E3),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+T7 E1 Pa Qa E2 Qb Pb E3  (4 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S3(Qa-E2),S4(E2-Qb)
+    q^(2-4 eps)  L_s=2  soft: S2(Pa-Qa),S3(Qa-E2),S4(E2-Qb),S5(Qb-Pb),Gq(Qa-Qb,ph)
+    q^(2-6 eps)  L_s=3  soft: S1(E1-Pa),S2(Pa-Qa),S3(Qa-E2),S4(E2-Qb),S5(Qb-Pb),S6(Pb-E3),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+T7 E1 Pa Qa E3 E2 Pb Qb  (5 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S4(E3-E2),S5(E2-Pb)
+    q^(3-4 eps)  L_s=2  soft: S4(E3-E2),S5(E2-Pb),S6(Pb-Qb),Gp(Pa-Pb,ph)
+    q^(4-6 eps)  L_s=3  soft: S4(E3-E2),S5(E2-Pb),S6(Pb-Qb),S7(Qb-E1),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+    q^(5-6 eps)  L_s=3  soft: S1(E1-Pa),S2(Pa-Qa),S4(E3-E2),S5(E2-Pb),S6(Pb-Qb),Gp(Pa-Pb,ph)
+T7 E1 Pa Qa E3 E2 Qb Pb  (4 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S4(E3-E2),S5(E2-Qb)
+    q^(3-4 eps)  L_s=2  soft: S4(E3-E2),S5(E2-Qb),S6(Qb-Pb),Gq(Qa-Qb,ph)
+    q^(4-6 eps)  L_s=3  soft: S4(E3-E2),S5(E2-Qb),S6(Qb-Pb),S7(Pb-E1),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+T7 E1 Pa Qa E3 Pb E2 Qb  (7 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S5(Pb-E2),S6(E2-Qb)
+    q^(3-4 eps)  L_s=2  soft: S4(E3-Pb),S5(Pb-E2),S6(E2-Qb),Gp(Pa-Pb,ph)
+    q^(3-4 eps)  L_s=2  soft: S5(Pb-E2),S6(E2-Qb),S7(Qb-E1),Gq(Qa-Qb,ph)
+    q^(4-6 eps)  L_s=3  soft: S4(E3-Pb),S5(Pb-E2),S6(E2-Qb),S7(Qb-E1),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+    q^(5-6 eps)  L_s=3  soft: S1(E1-Pa),S2(Pa-Qa),S4(E3-Pb),S5(Pb-E2),S6(E2-Qb),Gp(Pa-Pb,ph)
+    q^(5-6 eps)  L_s=3  soft: S2(Pa-Qa),S3(Qa-E3),S5(Pb-E2),S6(E2-Qb),S7(Qb-E1),Gq(Qa-Qb,ph)
+T7 E1 Pa Qa E3 Pb Qb E2  (5 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S6(Qb-E2),S7(E2-E1)
+    q^(3-4 eps)  L_s=2  soft: S5(Pb-Qb),S6(Qb-E2),S7(E2-E1),Gq(Qa-Qb,ph)
+    q^(4-6 eps)  L_s=3  soft: S4(E3-Pb),S5(Pb-Qb),S6(Qb-E2),S7(E2-E1),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+    q^(5-6 eps)  L_s=3  soft: S2(Pa-Qa),S3(Qa-E3),S5(Pb-Qb),S6(Qb-E2),S7(E2-E1),Gq(Qa-Qb,ph)
+T7 E1 Pa Qa E3 Qb E2 Pb  (5 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S5(Qb-E2),S6(E2-Pb)
+    q^(3-4 eps)  L_s=2  soft: S4(E3-Qb),S5(Qb-E2),S6(E2-Pb),Gq(Qa-Qb,ph)
+    q^(3-4 eps)  L_s=2  soft: S5(Qb-E2),S6(E2-Pb),S7(Pb-E1),Gp(Pa-Pb,ph)
+    q^(4-6 eps)  L_s=3  soft: S4(E3-Qb),S5(Qb-E2),S6(E2-Pb),S7(Pb-E1),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+T7 E1 Pa Qa E3 Qb Pb E2  (4 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S6(Pb-E2),S7(E2-E1)
+    q^(3-4 eps)  L_s=2  soft: S5(Qb-Pb),S6(Pb-E2),S7(E2-E1),Gp(Pa-Pb,ph)
+    q^(4-6 eps)  L_s=3  soft: S4(E3-Qb),S5(Qb-Pb),S6(Pb-E2),S7(E2-E1),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+T7 E1 Pa Qa Pb E2 E3 Qb  (4 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S4(Pb-E2),S5(E2-E3)
+    q^(3-4 eps)  L_s=2  soft: S3(Qa-Pb),S4(Pb-E2),S5(E2-E3),Gp(Pa-Pb,ph)
+    q^(3-6 eps)  L_s=3  soft: S1(E1-Pa),S2(Pa-Qa),S3(Qa-Pb),S4(Pb-E2),S5(E2-E3),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+T7 E1 Pa Qa Pb E2 Qb E3  (4 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S4(Pb-E2),S5(E2-Qb)
+    q^(2-6 eps)  L_s=3  soft: S1(E1-Pa),S2(Pa-Qa),S3(Qa-Pb),S4(Pb-E2),S5(E2-Qb),S6(Qb-E3),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+    q^(3-4 eps)  L_s=2  soft: S3(Qa-Pb),S4(Pb-E2),S5(E2-Qb),Gp(Pa-Pb,ph)
+T7 E1 Pa Qa Pb E3 E2 Qb  (4 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S5(E3-E2),S6(E2-Qb)
+    q^(3-4 eps)  L_s=2  soft: S5(E3-E2),S6(E2-Qb),S7(Qb-E1),Gq(Qa-Qb,ph)
+    q^(5-6 eps)  L_s=3  soft: S2(Pa-Qa),S3(Qa-Pb),S5(E3-E2),S6(E2-Qb),S7(Qb-E1),Gq(Qa-Qb,ph)
+T7 E1 Pa Qa Pb E3 Qb E2  (4 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S6(Qb-E2),S7(E2-E1)
+    q^(3-4 eps)  L_s=2  soft: S5(E3-Qb),S6(Qb-E2),S7(E2-E1),Gq(Qa-Qb,ph)
+    q^(5-6 eps)  L_s=3  soft: S2(Pa-Qa),S3(Qa-Pb),S5(E3-Qb),S6(Qb-E2),S7(E2-E1),Gq(Qa-Qb,ph)
+T7 E1 Pa Qa Pb Qb E2 E3  (2 regions)
+    hard  q^0
+    q^(2-6 eps)  L_s=3  soft: S1(E1-Pa),S2(Pa-Qa),S3(Qa-Pb),S4(Pb-Qb),S5(Qb-E2),S6(E2-E3),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+T7 E1 Pa Qa Pb Qb E3 E2  (2 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S6(E3-E2),S7(E2-E1)
+T7 E1 Pa Qa Qb E2 E3 Pb  (3 regions)
+    hard  q^0
+    q^(2-4 eps)  L_s=2  soft: S2(Pa-Qa),S3(Qa-Qb),S4(Qb-E2),S5(E2-E3),Gq(Qa-Qb,ph)
+    q^(3-6 eps)  L_s=3  soft: S1(E1-Pa),S2(Pa-Qa),S3(Qa-Qb),S4(Qb-E2),S5(E2-E3),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+T7 E1 Pa Qa Qb E2 Pb E3  (3 regions)
+    hard  q^0
+    q^(2-4 eps)  L_s=2  soft: S2(Pa-Qa),S3(Qa-Qb),S4(Qb-E2),S5(E2-Pb),Gq(Qa-Qb,ph)
+    q^(2-6 eps)  L_s=3  soft: S1(E1-Pa),S2(Pa-Qa),S3(Qa-Qb),S4(Qb-E2),S5(E2-Pb),S6(Pb-E3),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+T7 E1 Pa Qa Qb E3 E2 Pb  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S5(E3-E2),S6(E2-Pb)
+    q^(3-4 eps)  L_s=2  soft: S5(E3-E2),S6(E2-Pb),S7(Pb-E1),Gp(Pa-Pb,ph)
+T7 E1 Pa Qa Qb E3 Pb E2  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S6(Pb-E2),S7(E2-E1)
+    q^(3-4 eps)  L_s=2  soft: S5(E3-Pb),S6(Pb-E2),S7(E2-E1),Gp(Pa-Pb,ph)
+T7 E1 Pa Qa Qb Pb E2 E3  (2 regions)
+    hard  q^0
+    q^(2-6 eps)  L_s=3  soft: S1(E1-Pa),S2(Pa-Qa),S3(Qa-Qb),S4(Qb-Pb),S5(Pb-E2),S6(E2-E3),Gp(Pa-Pb,ph),Gq(Qa-Qb,ph)
+T7 E1 Pa Qa Qb Pb E3 E2  (2 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S6(E3-E2),S7(E2-E1)
+-- class T7: 90 graphs; non-hard regions by (w, L_s): {(2, 1): 60, (2, 2): 24, (2, 3): 30, (3, 2): 48, (3, 3): 24, (4, 3): 12, (5, 3): 16}; minimal w = 2
+====================================================================================================
+class T52
+T52 E1 E2 E3 Pa Pb  (2 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S1(E1-E2),S2(E2-E3)
+T52 E1 E2 Pa E3 Pb  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S1(E1-E2),S2(E2-Pa)
+    q^(3-6 eps)  L_s=3  soft: S1(E1-E2),S2(E2-Pa),S3(Pa-E3),Ga(Pa-Ba,ph),B1(Ba-Bb),B2(Bb-Ba),Gb(Bb-Pb,ph)
+T52 E1 E2 Pa Pb E3  (2 regions)
+    hard  q^0
+    q^(2-6 eps)  L_s=3  soft: S1(E1-E2),S2(E2-Pa),S3(Pa-Pb),S4(Pb-E3),Ga(Pa-Ba,ph),B1(Ba-Bb),B2(Bb-Ba),Gb(Bb-Pb,ph)
+T52 E1 E3 E2 Pa Pb  (2 regions)
+    hard  q^0
+    q^(2-6 eps)  L_s=3  soft: S2(E3-E2),S3(E2-Pa),S4(Pa-Pb),S5(Pb-E1),Ga(Pa-Ba,ph),B1(Ba-Bb),B2(Bb-Ba),Gb(Bb-Pb,ph)
+T52 E1 E3 Pa E2 Pb  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S3(Pa-E2),S4(E2-Pb)
+    q^(2-6 eps)  L_s=3  soft: S2(E3-Pa),S3(Pa-E2),S4(E2-Pb),S5(Pb-E1),Ga(Pa-Ba,ph),B1(Ba-Bb),B2(Bb-Ba),Gb(Bb-Pb,ph)
+T52 E1 E3 Pa Pb E2  (2 regions)
+    hard  q^0
+    q^(2-6 eps)  L_s=3  soft: S2(E3-Pa),S3(Pa-Pb),S4(Pb-E2),S5(E2-E1),Ga(Pa-Ba,ph),B1(Ba-Bb),B2(Bb-Ba),Gb(Bb-Pb,ph)
+T52 E1 Pa E2 E3 Pb  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S2(Pa-E2),S3(E2-E3)
+    q^(3-6 eps)  L_s=3  soft: S1(E1-Pa),S2(Pa-E2),S3(E2-E3),Ga(Pa-Ba,ph),B1(Ba-Bb),B2(Bb-Ba),Gb(Bb-Pb,ph)
+T52 E1 Pa E2 Pb E3  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S2(Pa-E2),S3(E2-Pb)
+    q^(2-6 eps)  L_s=3  soft: S1(E1-Pa),S2(Pa-E2),S3(E2-Pb),S4(Pb-E3),Ga(Pa-Ba,ph),B1(Ba-Bb),B2(Bb-Ba),Gb(Bb-Pb,ph)
+T52 E1 Pa E3 E2 Pb  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S3(E3-E2),S4(E2-Pb)
+    q^(3-6 eps)  L_s=3  soft: S3(E3-E2),S4(E2-Pb),S5(Pb-E1),Ga(Pa-Ba,ph),B1(Ba-Bb),B2(Bb-Ba),Gb(Bb-Pb,ph)
+T52 E1 Pa E3 Pb E2  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S4(Pb-E2),S5(E2-E1)
+    q^(3-6 eps)  L_s=3  soft: S3(E3-Pb),S4(Pb-E2),S5(E2-E1),Ga(Pa-Ba,ph),B1(Ba-Bb),B2(Bb-Ba),Gb(Bb-Pb,ph)
+T52 E1 Pa Pb E2 E3  (2 regions)
+    hard  q^0
+    q^(2-6 eps)  L_s=3  soft: S1(E1-Pa),S2(Pa-Pb),S3(Pb-E2),S4(E2-E3),Ga(Pa-Ba,ph),B1(Ba-Bb),B2(Bb-Ba),Gb(Bb-Pb,ph)
+T52 E1 Pa Pb E3 E2  (2 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S4(E3-E2),S5(E2-E1)
+-- class T52: 12 graphs; non-hard regions by (w, L_s): {(2, 1): 8, (2, 3): 6, (3, 3): 4}; minimal w = 2
+====================================================================================================
+class CT2
+CT2 E1 E2 E3 Pa Pb ins@S1  (2 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S1a(E1-K1),S1b(K1-E2),S2(E2-E3)
+CT2 E1 E2 E3 Pa Pb ins@S2  (2 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S1(E1-E2),S2a(E2-K1),S2b(K1-E3)
+CT2 E1 E2 E3 Pa Pb ins@S3  (2 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S1(E1-E2),S2(E2-E3)
+CT2 E1 E2 E3 Pa Pb ins@S4  (2 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S1(E1-E2),S2(E2-E3)
+CT2 E1 E2 E3 Pa Pb ins@S5  (2 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S1(E1-E2),S2(E2-E3)
+CT2 E1 E2 E3 Pa Pb ins@Gp  (2 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S1(E1-E2),S2(E2-E3)
+CT2 E1 E2 Pa E3 Pb ins@S1  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S1a(E1-K1),S1b(K1-E2),S2(E2-Pa)
+    q^(3-4 eps)  L_s=2  soft: S1a(E1-K1),S1b(K1-E2),S2(E2-Pa),S3(Pa-E3),Gp(Pa-Pb,ph)
+CT2 E1 E2 Pa E3 Pb ins@S2  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S1(E1-E2),S2a(E2-K1),S2b(K1-Pa)
+    q^(3-4 eps)  L_s=2  soft: S1(E1-E2),S2a(E2-K1),S2b(K1-Pa),S3(Pa-E3),Gp(Pa-Pb,ph)
+CT2 E1 E2 Pa E3 Pb ins@S3  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S1(E1-E2),S2(E2-Pa)
+    q^(3-4 eps)  L_s=2  soft: S1(E1-E2),S2(E2-Pa),S3a(Pa-K1),S3b(K1-E3),Gp(Pa-Pb,ph)
+CT2 E1 E2 Pa E3 Pb ins@S4  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S1(E1-E2),S2(E2-Pa)
+    q^(3-4 eps)  L_s=2  soft: S1(E1-E2),S2(E2-Pa),S3(Pa-E3),Gp(Pa-Pb,ph)
+CT2 E1 E2 Pa E3 Pb ins@S5  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S1(E1-E2),S2(E2-Pa)
+    q^(3-4 eps)  L_s=2  soft: S1(E1-E2),S2(E2-Pa),S3(Pa-E3),Gp(Pa-Pb,ph)
+CT2 E1 E2 Pa E3 Pb ins@Gp  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S1(E1-E2),S2(E2-Pa)
+    q^(3-4 eps)  L_s=2  soft: S1(E1-E2),S2(E2-Pa),S3(Pa-E3),Gpa(Pa-K1,ph),Gpb(K1-Pb,ph)
+CT2 E1 E2 Pa Pb E3 ins@S1  (2 regions)
+    hard  q^0
+    q^(2-4 eps)  L_s=2  soft: S1a(E1-K1),S1b(K1-E2),S2(E2-Pa),S3(Pa-Pb),S4(Pb-E3),Gp(Pa-Pb,ph)
+CT2 E1 E2 Pa Pb E3 ins@S2  (2 regions)
+    hard  q^0
+    q^(2-4 eps)  L_s=2  soft: S1(E1-E2),S2a(E2-K1),S2b(K1-Pa),S3(Pa-Pb),S4(Pb-E3),Gp(Pa-Pb,ph)
+CT2 E1 E2 Pa Pb E3 ins@S3  (2 regions)
+    hard  q^0
+    q^(2-4 eps)  L_s=2  soft: S1(E1-E2),S2(E2-Pa),S3a(Pa-K1),S3b(K1-Pb),S4(Pb-E3),Gp(Pa-Pb,ph)
+CT2 E1 E2 Pa Pb E3 ins@S4  (2 regions)
+    hard  q^0
+    q^(2-4 eps)  L_s=2  soft: S1(E1-E2),S2(E2-Pa),S3(Pa-Pb),S4a(Pb-K1),S4b(K1-E3),Gp(Pa-Pb,ph)
+CT2 E1 E2 Pa Pb E3 ins@S5  (2 regions)
+    hard  q^0
+    q^(2-4 eps)  L_s=2  soft: S1(E1-E2),S2(E2-Pa),S3(Pa-Pb),S4(Pb-E3),Gp(Pa-Pb,ph)
+CT2 E1 E2 Pa Pb E3 ins@Gp  (2 regions)
+    hard  q^0
+    q^(2-4 eps)  L_s=2  soft: S1(E1-E2),S2(E2-Pa),S3(Pa-Pb),S4(Pb-E3),Gpa(Pa-K1,ph),Gpb(K1-Pb,ph)
+CT2 E1 E3 E2 Pa Pb ins@S1  (2 regions)
+    hard  q^0
+    q^(2-4 eps)  L_s=2  soft: S2(E3-E2),S3(E2-Pa),S4(Pa-Pb),S5(Pb-E1),Gp(Pa-Pb,ph)
+CT2 E1 E3 E2 Pa Pb ins@S2  (2 regions)
+    hard  q^0
+    q^(2-4 eps)  L_s=2  soft: S2a(E3-K1),S2b(K1-E2),S3(E2-Pa),S4(Pa-Pb),S5(Pb-E1),Gp(Pa-Pb,ph)
+CT2 E1 E3 E2 Pa Pb ins@S3  (2 regions)
+    hard  q^0
+    q^(2-4 eps)  L_s=2  soft: S2(E3-E2),S3a(E2-K1),S3b(K1-Pa),S4(Pa-Pb),S5(Pb-E1),Gp(Pa-Pb,ph)
+CT2 E1 E3 E2 Pa Pb ins@S4  (2 regions)
+    hard  q^0
+    q^(2-4 eps)  L_s=2  soft: S2(E3-E2),S3(E2-Pa),S4a(Pa-K1),S4b(K1-Pb),S5(Pb-E1),Gp(Pa-Pb,ph)
+CT2 E1 E3 E2 Pa Pb ins@S5  (2 regions)
+    hard  q^0
+    q^(2-4 eps)  L_s=2  soft: S2(E3-E2),S3(E2-Pa),S4(Pa-Pb),S5a(Pb-K1),S5b(K1-E1),Gp(Pa-Pb,ph)
+CT2 E1 E3 E2 Pa Pb ins@Gp  (2 regions)
+    hard  q^0
+    q^(2-4 eps)  L_s=2  soft: S2(E3-E2),S3(E2-Pa),S4(Pa-Pb),S5(Pb-E1),Gpa(Pa-K1,ph),Gpb(K1-Pb,ph)
+CT2 E1 E3 Pa E2 Pb ins@S1  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S3(Pa-E2),S4(E2-Pb)
+    q^(2-4 eps)  L_s=2  soft: S2(E3-Pa),S3(Pa-E2),S4(E2-Pb),S5(Pb-E1),Gp(Pa-Pb,ph)
+CT2 E1 E3 Pa E2 Pb ins@S2  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S3(Pa-E2),S4(E2-Pb)
+    q^(2-4 eps)  L_s=2  soft: S2a(E3-K1),S2b(K1-Pa),S3(Pa-E2),S4(E2-Pb),S5(Pb-E1),Gp(Pa-Pb,ph)
+CT2 E1 E3 Pa E2 Pb ins@S3  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S3a(Pa-K1),S3b(K1-E2),S4(E2-Pb)
+    q^(2-4 eps)  L_s=2  soft: S2(E3-Pa),S3a(Pa-K1),S3b(K1-E2),S4(E2-Pb),S5(Pb-E1),Gp(Pa-Pb,ph)
+CT2 E1 E3 Pa E2 Pb ins@S4  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S3(Pa-E2),S4a(E2-K1),S4b(K1-Pb)
+    q^(2-4 eps)  L_s=2  soft: S2(E3-Pa),S3(Pa-E2),S4a(E2-K1),S4b(K1-Pb),S5(Pb-E1),Gp(Pa-Pb,ph)
+CT2 E1 E3 Pa E2 Pb ins@S5  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S3(Pa-E2),S4(E2-Pb)
+    q^(2-4 eps)  L_s=2  soft: S2(E3-Pa),S3(Pa-E2),S4(E2-Pb),S5a(Pb-K1),S5b(K1-E1),Gp(Pa-Pb,ph)
+CT2 E1 E3 Pa E2 Pb ins@Gp  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S3(Pa-E2),S4(E2-Pb)
+    q^(2-4 eps)  L_s=2  soft: S2(E3-Pa),S3(Pa-E2),S4(E2-Pb),S5(Pb-E1),Gpa(Pa-K1,ph),Gpb(K1-Pb,ph)
+CT2 E1 E3 Pa Pb E2 ins@S1  (2 regions)
+    hard  q^0
+    q^(2-4 eps)  L_s=2  soft: S2(E3-Pa),S3(Pa-Pb),S4(Pb-E2),S5(E2-E1),Gp(Pa-Pb,ph)
+CT2 E1 E3 Pa Pb E2 ins@S2  (2 regions)
+    hard  q^0
+    q^(2-4 eps)  L_s=2  soft: S2a(E3-K1),S2b(K1-Pa),S3(Pa-Pb),S4(Pb-E2),S5(E2-E1),Gp(Pa-Pb,ph)
+CT2 E1 E3 Pa Pb E2 ins@S3  (2 regions)
+    hard  q^0
+    q^(2-4 eps)  L_s=2  soft: S2(E3-Pa),S3a(Pa-K1),S3b(K1-Pb),S4(Pb-E2),S5(E2-E1),Gp(Pa-Pb,ph)
+CT2 E1 E3 Pa Pb E2 ins@S4  (2 regions)
+    hard  q^0
+    q^(2-4 eps)  L_s=2  soft: S2(E3-Pa),S3(Pa-Pb),S4a(Pb-K1),S4b(K1-E2),S5(E2-E1),Gp(Pa-Pb,ph)
+CT2 E1 E3 Pa Pb E2 ins@S5  (2 regions)
+    hard  q^0
+    q^(2-4 eps)  L_s=2  soft: S2(E3-Pa),S3(Pa-Pb),S4(Pb-E2),S5a(E2-K1),S5b(K1-E1),Gp(Pa-Pb,ph)
+CT2 E1 E3 Pa Pb E2 ins@Gp  (2 regions)
+    hard  q^0
+    q^(2-4 eps)  L_s=2  soft: S2(E3-Pa),S3(Pa-Pb),S4(Pb-E2),S5(E2-E1),Gpa(Pa-K1,ph),Gpb(K1-Pb,ph)
+CT2 E1 Pa E2 E3 Pb ins@S1  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S2(Pa-E2),S3(E2-E3)
+    q^(3-4 eps)  L_s=2  soft: S1a(E1-K1),S1b(K1-Pa),S2(Pa-E2),S3(E2-E3),Gp(Pa-Pb,ph)
+CT2 E1 Pa E2 E3 Pb ins@S2  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S2a(Pa-K1),S2b(K1-E2),S3(E2-E3)
+    q^(3-4 eps)  L_s=2  soft: S1(E1-Pa),S2a(Pa-K1),S2b(K1-E2),S3(E2-E3),Gp(Pa-Pb,ph)
+CT2 E1 Pa E2 E3 Pb ins@S3  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S2(Pa-E2),S3a(E2-K1),S3b(K1-E3)
+    q^(3-4 eps)  L_s=2  soft: S1(E1-Pa),S2(Pa-E2),S3a(E2-K1),S3b(K1-E3),Gp(Pa-Pb,ph)
+CT2 E1 Pa E2 E3 Pb ins@S4  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S2(Pa-E2),S3(E2-E3)
+    q^(3-4 eps)  L_s=2  soft: S1(E1-Pa),S2(Pa-E2),S3(E2-E3),Gp(Pa-Pb,ph)
+CT2 E1 Pa E2 E3 Pb ins@S5  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S2(Pa-E2),S3(E2-E3)
+    q^(3-4 eps)  L_s=2  soft: S1(E1-Pa),S2(Pa-E2),S3(E2-E3),Gp(Pa-Pb,ph)
+CT2 E1 Pa E2 E3 Pb ins@Gp  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S2(Pa-E2),S3(E2-E3)
+    q^(3-4 eps)  L_s=2  soft: S1(E1-Pa),S2(Pa-E2),S3(E2-E3),Gpa(Pa-K1,ph),Gpb(K1-Pb,ph)
+CT2 E1 Pa E2 Pb E3 ins@S1  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S2(Pa-E2),S3(E2-Pb)
+    q^(2-4 eps)  L_s=2  soft: S1a(E1-K1),S1b(K1-Pa),S2(Pa-E2),S3(E2-Pb),S4(Pb-E3),Gp(Pa-Pb,ph)
+CT2 E1 Pa E2 Pb E3 ins@S2  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S2a(Pa-K1),S2b(K1-E2),S3(E2-Pb)
+    q^(2-4 eps)  L_s=2  soft: S1(E1-Pa),S2a(Pa-K1),S2b(K1-E2),S3(E2-Pb),S4(Pb-E3),Gp(Pa-Pb,ph)
+CT2 E1 Pa E2 Pb E3 ins@S3  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S2(Pa-E2),S3a(E2-K1),S3b(K1-Pb)
+    q^(2-4 eps)  L_s=2  soft: S1(E1-Pa),S2(Pa-E2),S3a(E2-K1),S3b(K1-Pb),S4(Pb-E3),Gp(Pa-Pb,ph)
+CT2 E1 Pa E2 Pb E3 ins@S4  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S2(Pa-E2),S3(E2-Pb)
+    q^(2-4 eps)  L_s=2  soft: S1(E1-Pa),S2(Pa-E2),S3(E2-Pb),S4a(Pb-K1),S4b(K1-E3),Gp(Pa-Pb,ph)
+CT2 E1 Pa E2 Pb E3 ins@S5  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S2(Pa-E2),S3(E2-Pb)
+    q^(2-4 eps)  L_s=2  soft: S1(E1-Pa),S2(Pa-E2),S3(E2-Pb),S4(Pb-E3),Gp(Pa-Pb,ph)
+CT2 E1 Pa E2 Pb E3 ins@Gp  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S2(Pa-E2),S3(E2-Pb)
+    q^(2-4 eps)  L_s=2  soft: S1(E1-Pa),S2(Pa-E2),S3(E2-Pb),S4(Pb-E3),Gpa(Pa-K1,ph),Gpb(K1-Pb,ph)
+CT2 E1 Pa E3 E2 Pb ins@S1  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S3(E3-E2),S4(E2-Pb)
+    q^(3-4 eps)  L_s=2  soft: S3(E3-E2),S4(E2-Pb),S5(Pb-E1),Gp(Pa-Pb,ph)
+CT2 E1 Pa E3 E2 Pb ins@S2  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S3(E3-E2),S4(E2-Pb)
+    q^(3-4 eps)  L_s=2  soft: S3(E3-E2),S4(E2-Pb),S5(Pb-E1),Gp(Pa-Pb,ph)
+CT2 E1 Pa E3 E2 Pb ins@S3  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S3a(E3-K1),S3b(K1-E2),S4(E2-Pb)
+    q^(3-4 eps)  L_s=2  soft: S3a(E3-K1),S3b(K1-E2),S4(E2-Pb),S5(Pb-E1),Gp(Pa-Pb,ph)
+CT2 E1 Pa E3 E2 Pb ins@S4  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S3(E3-E2),S4a(E2-K1),S4b(K1-Pb)
+    q^(3-4 eps)  L_s=2  soft: S3(E3-E2),S4a(E2-K1),S4b(K1-Pb),S5(Pb-E1),Gp(Pa-Pb,ph)
+CT2 E1 Pa E3 E2 Pb ins@S5  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S3(E3-E2),S4(E2-Pb)
+    q^(3-4 eps)  L_s=2  soft: S3(E3-E2),S4(E2-Pb),S5a(Pb-K1),S5b(K1-E1),Gp(Pa-Pb,ph)
+CT2 E1 Pa E3 E2 Pb ins@Gp  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S3(E3-E2),S4(E2-Pb)
+    q^(3-4 eps)  L_s=2  soft: S3(E3-E2),S4(E2-Pb),S5(Pb-E1),Gpa(Pa-K1,ph),Gpb(K1-Pb,ph)
+CT2 E1 Pa E3 Pb E2 ins@S1  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S4(Pb-E2),S5(E2-E1)
+    q^(3-4 eps)  L_s=2  soft: S3(E3-Pb),S4(Pb-E2),S5(E2-E1),Gp(Pa-Pb,ph)
+CT2 E1 Pa E3 Pb E2 ins@S2  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S4(Pb-E2),S5(E2-E1)
+    q^(3-4 eps)  L_s=2  soft: S3(E3-Pb),S4(Pb-E2),S5(E2-E1),Gp(Pa-Pb,ph)
+CT2 E1 Pa E3 Pb E2 ins@S3  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S4(Pb-E2),S5(E2-E1)
+    q^(3-4 eps)  L_s=2  soft: S3a(E3-K1),S3b(K1-Pb),S4(Pb-E2),S5(E2-E1),Gp(Pa-Pb,ph)
+CT2 E1 Pa E3 Pb E2 ins@S4  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S4a(Pb-K1),S4b(K1-E2),S5(E2-E1)
+    q^(3-4 eps)  L_s=2  soft: S3(E3-Pb),S4a(Pb-K1),S4b(K1-E2),S5(E2-E1),Gp(Pa-Pb,ph)
+CT2 E1 Pa E3 Pb E2 ins@S5  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S4(Pb-E2),S5a(E2-K1),S5b(K1-E1)
+    q^(3-4 eps)  L_s=2  soft: S3(E3-Pb),S4(Pb-E2),S5a(E2-K1),S5b(K1-E1),Gp(Pa-Pb,ph)
+CT2 E1 Pa E3 Pb E2 ins@Gp  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S4(Pb-E2),S5(E2-E1)
+    q^(3-4 eps)  L_s=2  soft: S3(E3-Pb),S4(Pb-E2),S5(E2-E1),Gpa(Pa-K1,ph),Gpb(K1-Pb,ph)
+CT2 E1 Pa Pb E2 E3 ins@S1  (2 regions)
+    hard  q^0
+    q^(2-4 eps)  L_s=2  soft: S1a(E1-K1),S1b(K1-Pa),S2(Pa-Pb),S3(Pb-E2),S4(E2-E3),Gp(Pa-Pb,ph)
+CT2 E1 Pa Pb E2 E3 ins@S2  (2 regions)
+    hard  q^0
+    q^(2-4 eps)  L_s=2  soft: S1(E1-Pa),S2a(Pa-K1),S2b(K1-Pb),S3(Pb-E2),S4(E2-E3),Gp(Pa-Pb,ph)
+CT2 E1 Pa Pb E2 E3 ins@S3  (2 regions)
+    hard  q^0
+    q^(2-4 eps)  L_s=2  soft: S1(E1-Pa),S2(Pa-Pb),S3a(Pb-K1),S3b(K1-E2),S4(E2-E3),Gp(Pa-Pb,ph)
+CT2 E1 Pa Pb E2 E3 ins@S4  (2 regions)
+    hard  q^0
+    q^(2-4 eps)  L_s=2  soft: S1(E1-Pa),S2(Pa-Pb),S3(Pb-E2),S4a(E2-K1),S4b(K1-E3),Gp(Pa-Pb,ph)
+CT2 E1 Pa Pb E2 E3 ins@S5  (2 regions)
+    hard  q^0
+    q^(2-4 eps)  L_s=2  soft: S1(E1-Pa),S2(Pa-Pb),S3(Pb-E2),S4(E2-E3),Gp(Pa-Pb,ph)
+CT2 E1 Pa Pb E2 E3 ins@Gp  (2 regions)
+    hard  q^0
+    q^(2-4 eps)  L_s=2  soft: S1(E1-Pa),S2(Pa-Pb),S3(Pb-E2),S4(E2-E3),Gpa(Pa-K1,ph),Gpb(K1-Pb,ph)
+CT2 E1 Pa Pb E3 E2 ins@S1  (2 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S4(E3-E2),S5(E2-E1)
+CT2 E1 Pa Pb E3 E2 ins@S2  (2 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S4(E3-E2),S5(E2-E1)
+CT2 E1 Pa Pb E3 E2 ins@S3  (2 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S4(E3-E2),S5(E2-E1)
+CT2 E1 Pa Pb E3 E2 ins@S4  (2 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S4a(E3-K1),S4b(K1-E2),S5(E2-E1)
+CT2 E1 Pa Pb E3 E2 ins@S5  (2 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S4(E3-E2),S5a(E2-K1),S5b(K1-E1)
+CT2 E1 Pa Pb E3 E2 ins@Gp  (2 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S4(E3-E2),S5(E2-E1)
+-- class CT2: 72 graphs; non-hard regions by (w, L_s): {(2, 1): 48, (2, 2): 36, (3, 2): 24}; minimal w = 2
+====================================================================================================
+class CT1
+CT1 E1 E2 E3 ins@S1  (2 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S1a(E1-K1),S1b(K1-E2),S2(E2-E3)
+CT1 E1 E2 E3 ins@S2  (2 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S1(E1-E2),S2a(E2-K1),S2b(K1-E3)
+CT1 E1 E2 E3 ins@S3  (2 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S1(E1-E2),S2(E2-E3)
+CT1 E1 E2 E3 ins@S1,S1  (2 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S1a(E1-K1),S1ba(K1-K2),S1bb(K2-E2),S2(E2-E3)
+CT1 E1 E2 E3 ins@S1,S2  (2 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S1a(E1-K1),S1b(K1-E2),S2a(E2-K2),S2b(K2-E3)
+CT1 E1 E2 E3 ins@S1,S3  (2 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S1a(E1-K1),S1b(K1-E2),S2(E2-E3)
+CT1 E1 E2 E3 ins@S2,S2  (2 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S1(E1-E2),S2a(E2-K1),S2ba(K1-K2),S2bb(K2-E3)
+CT1 E1 E2 E3 ins@S2,S3  (2 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S1(E1-E2),S2a(E2-K1),S2b(K1-E3)
+CT1 E1 E2 E3 ins@S3,S3  (2 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S1(E1-E2),S2(E2-E3)
+CT1 E1 E3 E2 ins@S1  (2 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S2(E3-E2),S3(E2-E1)
+CT1 E1 E3 E2 ins@S2  (2 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S2a(E3-K1),S2b(K1-E2),S3(E2-E1)
+CT1 E1 E3 E2 ins@S3  (2 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S2(E3-E2),S3a(E2-K1),S3b(K1-E1)
+CT1 E1 E3 E2 ins@S1,S1  (2 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S2(E3-E2),S3(E2-E1)
+CT1 E1 E3 E2 ins@S1,S2  (2 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S2a(E3-K2),S2b(K2-E2),S3(E2-E1)
+CT1 E1 E3 E2 ins@S1,S3  (2 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S2(E3-E2),S3a(E2-K2),S3b(K2-E1)
+CT1 E1 E3 E2 ins@S2,S2  (2 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S2a(E3-K1),S2ba(K1-K2),S2bb(K2-E2),S3(E2-E1)
+CT1 E1 E3 E2 ins@S2,S3  (2 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S2a(E3-K1),S2b(K1-E2),S3a(E2-K2),S3b(K2-E1)
+CT1 E1 E3 E2 ins@S3,S3  (2 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S2(E3-E2),S3a(E2-K1),S3ba(K1-K2),S3bb(K2-E1)
+-- class CT1: 18 graphs; non-hard regions by (w, L_s): {(2, 1): 18}; minimal w = 2
+====================================================================================================
+class D2
+D2 E1 E2 E3 Pa Pb  (2 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S1(E1-E2),S2(E2-E3)
+D2 E1 E2 Pa E3 Pb  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S1(E1-E2),S2(E2-Pa)
+    q^(3-4 eps)  L_s=2  soft: S1(E1-E2),S2(E2-Pa),S3(Pa-E3),Gp(Pa-Pb,ph)
+D2 E1 E2 Pa Pb E3  (2 regions)
+    hard  q^0
+    q^(2-4 eps)  L_s=2  soft: S1(E1-E2),S2(E2-Pa),S3(Pa-Pb),S4(Pb-E3),Gp(Pa-Pb,ph)
+D2 E1 E3 E2 Pa Pb  (2 regions)
+    hard  q^0
+    q^(2-4 eps)  L_s=2  soft: S2(E3-E2),S3(E2-Pa),S4(Pa-Pb),S5(Pb-E1),Gp(Pa-Pb,ph)
+D2 E1 E3 Pa E2 Pb  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S3(Pa-E2),S4(E2-Pb)
+    q^(2-4 eps)  L_s=2  soft: S2(E3-Pa),S3(Pa-E2),S4(E2-Pb),S5(Pb-E1),Gp(Pa-Pb,ph)
+D2 E1 E3 Pa Pb E2  (2 regions)
+    hard  q^0
+    q^(2-4 eps)  L_s=2  soft: S2(E3-Pa),S3(Pa-Pb),S4(Pb-E2),S5(E2-E1),Gp(Pa-Pb,ph)
+D2 E1 Pa E2 E3 Pb  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S2(Pa-E2),S3(E2-E3)
+    q^(3-4 eps)  L_s=2  soft: S1(E1-Pa),S2(Pa-E2),S3(E2-E3),Gp(Pa-Pb,ph)
+D2 E1 Pa E2 Pb E3  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S2(Pa-E2),S3(E2-Pb)
+    q^(2-4 eps)  L_s=2  soft: S1(E1-Pa),S2(Pa-E2),S3(E2-Pb),S4(Pb-E3),Gp(Pa-Pb,ph)
+D2 E1 Pa E3 E2 Pb  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S3(E3-E2),S4(E2-Pb)
+    q^(3-4 eps)  L_s=2  soft: S3(E3-E2),S4(E2-Pb),S5(Pb-E1),Gp(Pa-Pb,ph)
+D2 E1 Pa E3 Pb E2  (3 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S4(Pb-E2),S5(E2-E1)
+    q^(3-4 eps)  L_s=2  soft: S3(E3-Pb),S4(Pb-E2),S5(E2-E1),Gp(Pa-Pb,ph)
+D2 E1 Pa Pb E2 E3  (2 regions)
+    hard  q^0
+    q^(2-4 eps)  L_s=2  soft: S1(E1-Pa),S2(Pa-Pb),S3(Pb-E2),S4(E2-E3),Gp(Pa-Pb,ph)
+D2 E1 Pa Pb E3 E2  (2 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S4(E3-E2),S5(E2-E1)
+-- class D2: 12 graphs; non-hard regions by (w, L_s): {(2, 1): 8, (2, 2): 6, (3, 2): 4}; minimal w = 2
+====================================================================================================
+class T1
+T1 E1 E2 E3  (2 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S1(E1-E2),S2(E2-E3)
+T1 E1 E3 E2  (2 regions)
+    hard  q^0
+    q^(2-2 eps)  L_s=1  soft: S2(E3-E2),S3(E2-E1)
+-- class T1: 2 graphs; non-hard regions by (w, L_s): {(2, 1): 2}; minimal w = 2
+====================================================================================================
+class V8
+V8 E2 A B Pa Pb  (3 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-A),S2(A-B),S3(B-Pa),S4(Pa-Pb),S5(Pb-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-4 eps)  L_s=2  soft: S1(E2-A),S3(B-Pa),S4(Pa-Pb),S5(Pb-E2),Gp(Pa-Pb,ph)
+V8 E2 A Pa B Pb  (4 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-A),S2(A-Pa),S3(Pa-B),S4(B-Pb),S5(Pb-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-A),S5(Pb-E2)
+    q^(3-4 eps)  L_s=2  soft: S1(E2-A),S4(B-Pb),S5(Pb-E2),Gp(Pa-Pb,ph)
+V8 E2 A Pa Pb B  (3 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-A),S2(A-Pa),S3(Pa-Pb),S4(Pb-B),S5(B-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-A),S5(B-E2)
+V8 E2 B A Pa Pb  (3 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-B),S2(B-A),S3(A-Pa),S4(Pa-Pb),S5(Pb-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-4 eps)  L_s=2  soft: S1(E2-B),S3(A-Pa),S4(Pa-Pb),S5(Pb-E2),Gp(Pa-Pb,ph)
+V8 E2 B Pa A Pb  (4 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-B),S2(B-Pa),S3(Pa-A),S4(A-Pb),S5(Pb-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-B),S5(Pb-E2)
+    q^(3-4 eps)  L_s=2  soft: S1(E2-B),S4(A-Pb),S5(Pb-E2),Gp(Pa-Pb,ph)
+V8 E2 B Pa Pb A  (3 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-B),S2(B-Pa),S3(Pa-Pb),S4(Pb-A),S5(A-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-B),S5(A-E2)
+V8 E2 Pa A B Pb  (4 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-Pa),S2(Pa-A),S3(A-B),S4(B-Pb),S5(Pb-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-Pa),S5(Pb-E2)
+    q^(2-4 eps)  L_s=2  soft: S1(E2-Pa),S2(Pa-A),S4(B-Pb),S5(Pb-E2),Gp(Pa-Pb,ph)
+V8 E2 Pa A Pb B  (4 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-Pa),S2(Pa-A),S3(A-Pb),S4(Pb-B),S5(B-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-Pa),S5(B-E2)
+    q^(3-4 eps)  L_s=2  soft: S1(E2-Pa),S2(Pa-A),S5(B-E2),Gp(Pa-Pb,ph)
+V8 E2 Pa B A Pb  (4 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-Pa),S2(Pa-B),S3(B-A),S4(A-Pb),S5(Pb-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-Pa),S5(Pb-E2)
+    q^(2-4 eps)  L_s=2  soft: S1(E2-Pa),S2(Pa-B),S4(A-Pb),S5(Pb-E2),Gp(Pa-Pb,ph)
+V8 E2 Pa B Pb A  (4 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-Pa),S2(Pa-B),S3(B-Pb),S4(Pb-A),S5(A-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-Pa),S5(A-E2)
+    q^(3-4 eps)  L_s=2  soft: S1(E2-Pa),S2(Pa-B),S5(A-E2),Gp(Pa-Pb,ph)
+V8 E2 Pa Pb A B  (3 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-Pa),S2(Pa-Pb),S3(Pb-A),S4(A-B),S5(B-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-4 eps)  L_s=2  soft: S1(E2-Pa),S2(Pa-Pb),S3(Pb-A),S5(B-E2),Gp(Pa-Pb,ph)
+V8 E2 Pa Pb B A  (3 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-Pa),S2(Pa-Pb),S3(Pb-B),S4(B-A),S5(A-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-4 eps)  L_s=2  soft: S1(E2-Pa),S2(Pa-Pb),S3(Pb-B),S5(A-E2),Gp(Pa-Pb,ph)
+-- class V8: 12 graphs; non-hard regions by (w, L_s): {(1, 3): 12, (2, 1): 8, (2, 2): 6, (3, 2): 4}; minimal w = 1
+====================================================================================================
+class V8CT
+V8CT E2 A B Pa Pb ins@S1  (3 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1a(E2-K1),S1b(K1-A),S2(A-B),S3(B-Pa),S4(Pa-Pb),S5(Pb-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-4 eps)  L_s=2  soft: S1a(E2-K1),S1b(K1-A),S3(B-Pa),S4(Pa-Pb),S5(Pb-E2),Gp(Pa-Pb,ph)
+V8CT E2 A B Pa Pb ins@S2  (3 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-A),S2a(A-K1),S2b(K1-B),S3(B-Pa),S4(Pa-Pb),S5(Pb-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-4 eps)  L_s=2  soft: S1(E2-A),S3(B-Pa),S4(Pa-Pb),S5(Pb-E2),Gp(Pa-Pb,ph)
+V8CT E2 A B Pa Pb ins@S3  (3 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-A),S2(A-B),S3a(B-K1),S3b(K1-Pa),S4(Pa-Pb),S5(Pb-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-4 eps)  L_s=2  soft: S1(E2-A),S3a(B-K1),S3b(K1-Pa),S4(Pa-Pb),S5(Pb-E2),Gp(Pa-Pb,ph)
+V8CT E2 A B Pa Pb ins@S4  (3 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-A),S2(A-B),S3(B-Pa),S4a(Pa-K1),S4b(K1-Pb),S5(Pb-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-4 eps)  L_s=2  soft: S1(E2-A),S3(B-Pa),S4a(Pa-K1),S4b(K1-Pb),S5(Pb-E2),Gp(Pa-Pb,ph)
+V8CT E2 A B Pa Pb ins@S5  (3 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-A),S2(A-B),S3(B-Pa),S4(Pa-Pb),S5a(Pb-K1),S5b(K1-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-4 eps)  L_s=2  soft: S1(E2-A),S3(B-Pa),S4(Pa-Pb),S5a(Pb-K1),S5b(K1-E2),Gp(Pa-Pb,ph)
+V8CT E2 A B Pa Pb ins@Gp  (3 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-A),S2(A-B),S3(B-Pa),S4(Pa-Pb),S5(Pb-E2),Gpa(Pa-K1,ph),Gpb(K1-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-4 eps)  L_s=2  soft: S1(E2-A),S3(B-Pa),S4(Pa-Pb),S5(Pb-E2),Gpa(Pa-K1,ph),Gpb(K1-Pb,ph)
+V8CT E2 A Pa B Pb ins@S1  (4 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1a(E2-K1),S1b(K1-A),S2(A-Pa),S3(Pa-B),S4(B-Pb),S5(Pb-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1a(E2-K1),S1b(K1-A),S5(Pb-E2)
+    q^(3-4 eps)  L_s=2  soft: S1a(E2-K1),S1b(K1-A),S4(B-Pb),S5(Pb-E2),Gp(Pa-Pb,ph)
+V8CT E2 A Pa B Pb ins@S2  (4 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-A),S2a(A-K1),S2b(K1-Pa),S3(Pa-B),S4(B-Pb),S5(Pb-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-A),S5(Pb-E2)
+    q^(3-4 eps)  L_s=2  soft: S1(E2-A),S4(B-Pb),S5(Pb-E2),Gp(Pa-Pb,ph)
+V8CT E2 A Pa B Pb ins@S3  (4 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-A),S2(A-Pa),S3a(Pa-K1),S3b(K1-B),S4(B-Pb),S5(Pb-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-A),S5(Pb-E2)
+    q^(3-4 eps)  L_s=2  soft: S1(E2-A),S4(B-Pb),S5(Pb-E2),Gp(Pa-Pb,ph)
+V8CT E2 A Pa B Pb ins@S4  (4 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-A),S2(A-Pa),S3(Pa-B),S4a(B-K1),S4b(K1-Pb),S5(Pb-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-A),S5(Pb-E2)
+    q^(3-4 eps)  L_s=2  soft: S1(E2-A),S4a(B-K1),S4b(K1-Pb),S5(Pb-E2),Gp(Pa-Pb,ph)
+V8CT E2 A Pa B Pb ins@S5  (4 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-A),S2(A-Pa),S3(Pa-B),S4(B-Pb),S5a(Pb-K1),S5b(K1-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-A),S5a(Pb-K1),S5b(K1-E2)
+    q^(3-4 eps)  L_s=2  soft: S1(E2-A),S4(B-Pb),S5a(Pb-K1),S5b(K1-E2),Gp(Pa-Pb,ph)
+V8CT E2 A Pa B Pb ins@Gp  (4 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-A),S2(A-Pa),S3(Pa-B),S4(B-Pb),S5(Pb-E2),Gpa(Pa-K1,ph),Gpb(K1-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-A),S5(Pb-E2)
+    q^(3-4 eps)  L_s=2  soft: S1(E2-A),S4(B-Pb),S5(Pb-E2),Gpa(Pa-K1,ph),Gpb(K1-Pb,ph)
+V8CT E2 A Pa Pb B ins@S1  (3 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1a(E2-K1),S1b(K1-A),S2(A-Pa),S3(Pa-Pb),S4(Pb-B),S5(B-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1a(E2-K1),S1b(K1-A),S5(B-E2)
+V8CT E2 A Pa Pb B ins@S2  (3 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-A),S2a(A-K1),S2b(K1-Pa),S3(Pa-Pb),S4(Pb-B),S5(B-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-A),S5(B-E2)
+V8CT E2 A Pa Pb B ins@S3  (3 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-A),S2(A-Pa),S3a(Pa-K1),S3b(K1-Pb),S4(Pb-B),S5(B-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-A),S5(B-E2)
+V8CT E2 A Pa Pb B ins@S4  (3 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-A),S2(A-Pa),S3(Pa-Pb),S4a(Pb-K1),S4b(K1-B),S5(B-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-A),S5(B-E2)
+V8CT E2 A Pa Pb B ins@S5  (3 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-A),S2(A-Pa),S3(Pa-Pb),S4(Pb-B),S5a(B-K1),S5b(K1-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-A),S5a(B-K1),S5b(K1-E2)
+V8CT E2 A Pa Pb B ins@Gp  (3 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-A),S2(A-Pa),S3(Pa-Pb),S4(Pb-B),S5(B-E2),Gpa(Pa-K1,ph),Gpb(K1-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-A),S5(B-E2)
+V8CT E2 B A Pa Pb ins@S1  (3 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1a(E2-K1),S1b(K1-B),S2(B-A),S3(A-Pa),S4(Pa-Pb),S5(Pb-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-4 eps)  L_s=2  soft: S1a(E2-K1),S1b(K1-B),S3(A-Pa),S4(Pa-Pb),S5(Pb-E2),Gp(Pa-Pb,ph)
+V8CT E2 B A Pa Pb ins@S2  (3 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-B),S2a(B-K1),S2b(K1-A),S3(A-Pa),S4(Pa-Pb),S5(Pb-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-4 eps)  L_s=2  soft: S1(E2-B),S3(A-Pa),S4(Pa-Pb),S5(Pb-E2),Gp(Pa-Pb,ph)
+V8CT E2 B A Pa Pb ins@S3  (3 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-B),S2(B-A),S3a(A-K1),S3b(K1-Pa),S4(Pa-Pb),S5(Pb-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-4 eps)  L_s=2  soft: S1(E2-B),S3a(A-K1),S3b(K1-Pa),S4(Pa-Pb),S5(Pb-E2),Gp(Pa-Pb,ph)
+V8CT E2 B A Pa Pb ins@S4  (3 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-B),S2(B-A),S3(A-Pa),S4a(Pa-K1),S4b(K1-Pb),S5(Pb-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-4 eps)  L_s=2  soft: S1(E2-B),S3(A-Pa),S4a(Pa-K1),S4b(K1-Pb),S5(Pb-E2),Gp(Pa-Pb,ph)
+V8CT E2 B A Pa Pb ins@S5  (3 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-B),S2(B-A),S3(A-Pa),S4(Pa-Pb),S5a(Pb-K1),S5b(K1-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-4 eps)  L_s=2  soft: S1(E2-B),S3(A-Pa),S4(Pa-Pb),S5a(Pb-K1),S5b(K1-E2),Gp(Pa-Pb,ph)
+V8CT E2 B A Pa Pb ins@Gp  (3 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-B),S2(B-A),S3(A-Pa),S4(Pa-Pb),S5(Pb-E2),Gpa(Pa-K1,ph),Gpb(K1-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-4 eps)  L_s=2  soft: S1(E2-B),S3(A-Pa),S4(Pa-Pb),S5(Pb-E2),Gpa(Pa-K1,ph),Gpb(K1-Pb,ph)
+V8CT E2 B Pa A Pb ins@S1  (4 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1a(E2-K1),S1b(K1-B),S2(B-Pa),S3(Pa-A),S4(A-Pb),S5(Pb-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1a(E2-K1),S1b(K1-B),S5(Pb-E2)
+    q^(3-4 eps)  L_s=2  soft: S1a(E2-K1),S1b(K1-B),S4(A-Pb),S5(Pb-E2),Gp(Pa-Pb,ph)
+V8CT E2 B Pa A Pb ins@S2  (4 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-B),S2a(B-K1),S2b(K1-Pa),S3(Pa-A),S4(A-Pb),S5(Pb-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-B),S5(Pb-E2)
+    q^(3-4 eps)  L_s=2  soft: S1(E2-B),S4(A-Pb),S5(Pb-E2),Gp(Pa-Pb,ph)
+V8CT E2 B Pa A Pb ins@S3  (4 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-B),S2(B-Pa),S3a(Pa-K1),S3b(K1-A),S4(A-Pb),S5(Pb-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-B),S5(Pb-E2)
+    q^(3-4 eps)  L_s=2  soft: S1(E2-B),S4(A-Pb),S5(Pb-E2),Gp(Pa-Pb,ph)
+V8CT E2 B Pa A Pb ins@S4  (4 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-B),S2(B-Pa),S3(Pa-A),S4a(A-K1),S4b(K1-Pb),S5(Pb-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-B),S5(Pb-E2)
+    q^(3-4 eps)  L_s=2  soft: S1(E2-B),S4a(A-K1),S4b(K1-Pb),S5(Pb-E2),Gp(Pa-Pb,ph)
+V8CT E2 B Pa A Pb ins@S5  (4 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-B),S2(B-Pa),S3(Pa-A),S4(A-Pb),S5a(Pb-K1),S5b(K1-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-B),S5a(Pb-K1),S5b(K1-E2)
+    q^(3-4 eps)  L_s=2  soft: S1(E2-B),S4(A-Pb),S5a(Pb-K1),S5b(K1-E2),Gp(Pa-Pb,ph)
+V8CT E2 B Pa A Pb ins@Gp  (4 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-B),S2(B-Pa),S3(Pa-A),S4(A-Pb),S5(Pb-E2),Gpa(Pa-K1,ph),Gpb(K1-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-B),S5(Pb-E2)
+    q^(3-4 eps)  L_s=2  soft: S1(E2-B),S4(A-Pb),S5(Pb-E2),Gpa(Pa-K1,ph),Gpb(K1-Pb,ph)
+V8CT E2 B Pa Pb A ins@S1  (3 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1a(E2-K1),S1b(K1-B),S2(B-Pa),S3(Pa-Pb),S4(Pb-A),S5(A-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1a(E2-K1),S1b(K1-B),S5(A-E2)
+V8CT E2 B Pa Pb A ins@S2  (3 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-B),S2a(B-K1),S2b(K1-Pa),S3(Pa-Pb),S4(Pb-A),S5(A-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-B),S5(A-E2)
+V8CT E2 B Pa Pb A ins@S3  (3 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-B),S2(B-Pa),S3a(Pa-K1),S3b(K1-Pb),S4(Pb-A),S5(A-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-B),S5(A-E2)
+V8CT E2 B Pa Pb A ins@S4  (3 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-B),S2(B-Pa),S3(Pa-Pb),S4a(Pb-K1),S4b(K1-A),S5(A-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-B),S5(A-E2)
+V8CT E2 B Pa Pb A ins@S5  (3 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-B),S2(B-Pa),S3(Pa-Pb),S4(Pb-A),S5a(A-K1),S5b(K1-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-B),S5a(A-K1),S5b(K1-E2)
+V8CT E2 B Pa Pb A ins@Gp  (3 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-B),S2(B-Pa),S3(Pa-Pb),S4(Pb-A),S5(A-E2),Gpa(Pa-K1,ph),Gpb(K1-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-B),S5(A-E2)
+V8CT E2 Pa A B Pb ins@S1  (4 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1a(E2-K1),S1b(K1-Pa),S2(Pa-A),S3(A-B),S4(B-Pb),S5(Pb-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1a(E2-K1),S1b(K1-Pa),S5(Pb-E2)
+    q^(2-4 eps)  L_s=2  soft: S1a(E2-K1),S1b(K1-Pa),S2(Pa-A),S4(B-Pb),S5(Pb-E2),Gp(Pa-Pb,ph)
+V8CT E2 Pa A B Pb ins@S2  (4 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-Pa),S2a(Pa-K1),S2b(K1-A),S3(A-B),S4(B-Pb),S5(Pb-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-Pa),S5(Pb-E2)
+    q^(2-4 eps)  L_s=2  soft: S1(E2-Pa),S2a(Pa-K1),S2b(K1-A),S4(B-Pb),S5(Pb-E2),Gp(Pa-Pb,ph)
+V8CT E2 Pa A B Pb ins@S3  (4 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-Pa),S2(Pa-A),S3a(A-K1),S3b(K1-B),S4(B-Pb),S5(Pb-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-Pa),S5(Pb-E2)
+    q^(2-4 eps)  L_s=2  soft: S1(E2-Pa),S2(Pa-A),S4(B-Pb),S5(Pb-E2),Gp(Pa-Pb,ph)
+V8CT E2 Pa A B Pb ins@S4  (4 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-Pa),S2(Pa-A),S3(A-B),S4a(B-K1),S4b(K1-Pb),S5(Pb-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-Pa),S5(Pb-E2)
+    q^(2-4 eps)  L_s=2  soft: S1(E2-Pa),S2(Pa-A),S4a(B-K1),S4b(K1-Pb),S5(Pb-E2),Gp(Pa-Pb,ph)
+V8CT E2 Pa A B Pb ins@S5  (4 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-Pa),S2(Pa-A),S3(A-B),S4(B-Pb),S5a(Pb-K1),S5b(K1-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-Pa),S5a(Pb-K1),S5b(K1-E2)
+    q^(2-4 eps)  L_s=2  soft: S1(E2-Pa),S2(Pa-A),S4(B-Pb),S5a(Pb-K1),S5b(K1-E2),Gp(Pa-Pb,ph)
+V8CT E2 Pa A B Pb ins@Gp  (4 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-Pa),S2(Pa-A),S3(A-B),S4(B-Pb),S5(Pb-E2),Gpa(Pa-K1,ph),Gpb(K1-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-Pa),S5(Pb-E2)
+    q^(2-4 eps)  L_s=2  soft: S1(E2-Pa),S2(Pa-A),S4(B-Pb),S5(Pb-E2),Gpa(Pa-K1,ph),Gpb(K1-Pb,ph)
+V8CT E2 Pa A Pb B ins@S1  (4 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1a(E2-K1),S1b(K1-Pa),S2(Pa-A),S3(A-Pb),S4(Pb-B),S5(B-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1a(E2-K1),S1b(K1-Pa),S5(B-E2)
+    q^(3-4 eps)  L_s=2  soft: S1a(E2-K1),S1b(K1-Pa),S2(Pa-A),S5(B-E2),Gp(Pa-Pb,ph)
+V8CT E2 Pa A Pb B ins@S2  (4 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-Pa),S2a(Pa-K1),S2b(K1-A),S3(A-Pb),S4(Pb-B),S5(B-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-Pa),S5(B-E2)
+    q^(3-4 eps)  L_s=2  soft: S1(E2-Pa),S2a(Pa-K1),S2b(K1-A),S5(B-E2),Gp(Pa-Pb,ph)
+V8CT E2 Pa A Pb B ins@S3  (4 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-Pa),S2(Pa-A),S3a(A-K1),S3b(K1-Pb),S4(Pb-B),S5(B-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-Pa),S5(B-E2)
+    q^(3-4 eps)  L_s=2  soft: S1(E2-Pa),S2(Pa-A),S5(B-E2),Gp(Pa-Pb,ph)
+V8CT E2 Pa A Pb B ins@S4  (4 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-Pa),S2(Pa-A),S3(A-Pb),S4a(Pb-K1),S4b(K1-B),S5(B-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-Pa),S5(B-E2)
+    q^(3-4 eps)  L_s=2  soft: S1(E2-Pa),S2(Pa-A),S5(B-E2),Gp(Pa-Pb,ph)
+V8CT E2 Pa A Pb B ins@S5  (4 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-Pa),S2(Pa-A),S3(A-Pb),S4(Pb-B),S5a(B-K1),S5b(K1-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-Pa),S5a(B-K1),S5b(K1-E2)
+    q^(3-4 eps)  L_s=2  soft: S1(E2-Pa),S2(Pa-A),S5a(B-K1),S5b(K1-E2),Gp(Pa-Pb,ph)
+V8CT E2 Pa A Pb B ins@Gp  (4 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-Pa),S2(Pa-A),S3(A-Pb),S4(Pb-B),S5(B-E2),Gpa(Pa-K1,ph),Gpb(K1-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-Pa),S5(B-E2)
+    q^(3-4 eps)  L_s=2  soft: S1(E2-Pa),S2(Pa-A),S5(B-E2),Gpa(Pa-K1,ph),Gpb(K1-Pb,ph)
+V8CT E2 Pa B A Pb ins@S1  (4 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1a(E2-K1),S1b(K1-Pa),S2(Pa-B),S3(B-A),S4(A-Pb),S5(Pb-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1a(E2-K1),S1b(K1-Pa),S5(Pb-E2)
+    q^(2-4 eps)  L_s=2  soft: S1a(E2-K1),S1b(K1-Pa),S2(Pa-B),S4(A-Pb),S5(Pb-E2),Gp(Pa-Pb,ph)
+V8CT E2 Pa B A Pb ins@S2  (4 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-Pa),S2a(Pa-K1),S2b(K1-B),S3(B-A),S4(A-Pb),S5(Pb-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-Pa),S5(Pb-E2)
+    q^(2-4 eps)  L_s=2  soft: S1(E2-Pa),S2a(Pa-K1),S2b(K1-B),S4(A-Pb),S5(Pb-E2),Gp(Pa-Pb,ph)
+V8CT E2 Pa B A Pb ins@S3  (4 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-Pa),S2(Pa-B),S3a(B-K1),S3b(K1-A),S4(A-Pb),S5(Pb-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-Pa),S5(Pb-E2)
+    q^(2-4 eps)  L_s=2  soft: S1(E2-Pa),S2(Pa-B),S4(A-Pb),S5(Pb-E2),Gp(Pa-Pb,ph)
+V8CT E2 Pa B A Pb ins@S4  (4 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-Pa),S2(Pa-B),S3(B-A),S4a(A-K1),S4b(K1-Pb),S5(Pb-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-Pa),S5(Pb-E2)
+    q^(2-4 eps)  L_s=2  soft: S1(E2-Pa),S2(Pa-B),S4a(A-K1),S4b(K1-Pb),S5(Pb-E2),Gp(Pa-Pb,ph)
+V8CT E2 Pa B A Pb ins@S5  (4 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-Pa),S2(Pa-B),S3(B-A),S4(A-Pb),S5a(Pb-K1),S5b(K1-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-Pa),S5a(Pb-K1),S5b(K1-E2)
+    q^(2-4 eps)  L_s=2  soft: S1(E2-Pa),S2(Pa-B),S4(A-Pb),S5a(Pb-K1),S5b(K1-E2),Gp(Pa-Pb,ph)
+V8CT E2 Pa B A Pb ins@Gp  (4 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-Pa),S2(Pa-B),S3(B-A),S4(A-Pb),S5(Pb-E2),Gpa(Pa-K1,ph),Gpb(K1-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-Pa),S5(Pb-E2)
+    q^(2-4 eps)  L_s=2  soft: S1(E2-Pa),S2(Pa-B),S4(A-Pb),S5(Pb-E2),Gpa(Pa-K1,ph),Gpb(K1-Pb,ph)
+V8CT E2 Pa B Pb A ins@S1  (4 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1a(E2-K1),S1b(K1-Pa),S2(Pa-B),S3(B-Pb),S4(Pb-A),S5(A-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1a(E2-K1),S1b(K1-Pa),S5(A-E2)
+    q^(3-4 eps)  L_s=2  soft: S1a(E2-K1),S1b(K1-Pa),S2(Pa-B),S5(A-E2),Gp(Pa-Pb,ph)
+V8CT E2 Pa B Pb A ins@S2  (4 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-Pa),S2a(Pa-K1),S2b(K1-B),S3(B-Pb),S4(Pb-A),S5(A-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-Pa),S5(A-E2)
+    q^(3-4 eps)  L_s=2  soft: S1(E2-Pa),S2a(Pa-K1),S2b(K1-B),S5(A-E2),Gp(Pa-Pb,ph)
+V8CT E2 Pa B Pb A ins@S3  (4 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-Pa),S2(Pa-B),S3a(B-K1),S3b(K1-Pb),S4(Pb-A),S5(A-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-Pa),S5(A-E2)
+    q^(3-4 eps)  L_s=2  soft: S1(E2-Pa),S2(Pa-B),S5(A-E2),Gp(Pa-Pb,ph)
+V8CT E2 Pa B Pb A ins@S4  (4 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-Pa),S2(Pa-B),S3(B-Pb),S4a(Pb-K1),S4b(K1-A),S5(A-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-Pa),S5(A-E2)
+    q^(3-4 eps)  L_s=2  soft: S1(E2-Pa),S2(Pa-B),S5(A-E2),Gp(Pa-Pb,ph)
+V8CT E2 Pa B Pb A ins@S5  (4 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-Pa),S2(Pa-B),S3(B-Pb),S4(Pb-A),S5a(A-K1),S5b(K1-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-Pa),S5a(A-K1),S5b(K1-E2)
+    q^(3-4 eps)  L_s=2  soft: S1(E2-Pa),S2(Pa-B),S5a(A-K1),S5b(K1-E2),Gp(Pa-Pb,ph)
+V8CT E2 Pa B Pb A ins@Gp  (4 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-Pa),S2(Pa-B),S3(B-Pb),S4(Pb-A),S5(A-E2),Gpa(Pa-K1,ph),Gpb(K1-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-Pa),S5(A-E2)
+    q^(3-4 eps)  L_s=2  soft: S1(E2-Pa),S2(Pa-B),S5(A-E2),Gpa(Pa-K1,ph),Gpb(K1-Pb,ph)
+V8CT E2 Pa Pb A B ins@S1  (3 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1a(E2-K1),S1b(K1-Pa),S2(Pa-Pb),S3(Pb-A),S4(A-B),S5(B-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-4 eps)  L_s=2  soft: S1a(E2-K1),S1b(K1-Pa),S2(Pa-Pb),S3(Pb-A),S5(B-E2),Gp(Pa-Pb,ph)
+V8CT E2 Pa Pb A B ins@S2  (3 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-Pa),S2a(Pa-K1),S2b(K1-Pb),S3(Pb-A),S4(A-B),S5(B-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-4 eps)  L_s=2  soft: S1(E2-Pa),S2a(Pa-K1),S2b(K1-Pb),S3(Pb-A),S5(B-E2),Gp(Pa-Pb,ph)
+V8CT E2 Pa Pb A B ins@S3  (3 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-Pa),S2(Pa-Pb),S3a(Pb-K1),S3b(K1-A),S4(A-B),S5(B-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-4 eps)  L_s=2  soft: S1(E2-Pa),S2(Pa-Pb),S3a(Pb-K1),S3b(K1-A),S5(B-E2),Gp(Pa-Pb,ph)
+V8CT E2 Pa Pb A B ins@S4  (3 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-Pa),S2(Pa-Pb),S3(Pb-A),S4a(A-K1),S4b(K1-B),S5(B-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-4 eps)  L_s=2  soft: S1(E2-Pa),S2(Pa-Pb),S3(Pb-A),S5(B-E2),Gp(Pa-Pb,ph)
+V8CT E2 Pa Pb A B ins@S5  (3 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-Pa),S2(Pa-Pb),S3(Pb-A),S4(A-B),S5a(B-K1),S5b(K1-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-4 eps)  L_s=2  soft: S1(E2-Pa),S2(Pa-Pb),S3(Pb-A),S5a(B-K1),S5b(K1-E2),Gp(Pa-Pb,ph)
+V8CT E2 Pa Pb A B ins@Gp  (3 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-Pa),S2(Pa-Pb),S3(Pb-A),S4(A-B),S5(B-E2),Gpa(Pa-K1,ph),Gpb(K1-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-4 eps)  L_s=2  soft: S1(E2-Pa),S2(Pa-Pb),S3(Pb-A),S5(B-E2),Gpa(Pa-K1,ph),Gpb(K1-Pb,ph)
+V8CT E2 Pa Pb B A ins@S1  (3 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1a(E2-K1),S1b(K1-Pa),S2(Pa-Pb),S3(Pb-B),S4(B-A),S5(A-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-4 eps)  L_s=2  soft: S1a(E2-K1),S1b(K1-Pa),S2(Pa-Pb),S3(Pb-B),S5(A-E2),Gp(Pa-Pb,ph)
+V8CT E2 Pa Pb B A ins@S2  (3 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-Pa),S2a(Pa-K1),S2b(K1-Pb),S3(Pb-B),S4(B-A),S5(A-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-4 eps)  L_s=2  soft: S1(E2-Pa),S2a(Pa-K1),S2b(K1-Pb),S3(Pb-B),S5(A-E2),Gp(Pa-Pb,ph)
+V8CT E2 Pa Pb B A ins@S3  (3 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-Pa),S2(Pa-Pb),S3a(Pb-K1),S3b(K1-B),S4(B-A),S5(A-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-4 eps)  L_s=2  soft: S1(E2-Pa),S2(Pa-Pb),S3a(Pb-K1),S3b(K1-B),S5(A-E2),Gp(Pa-Pb,ph)
+V8CT E2 Pa Pb B A ins@S4  (3 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-Pa),S2(Pa-Pb),S3(Pb-B),S4a(B-K1),S4b(K1-A),S5(A-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-4 eps)  L_s=2  soft: S1(E2-Pa),S2(Pa-Pb),S3(Pb-B),S5(A-E2),Gp(Pa-Pb,ph)
+V8CT E2 Pa Pb B A ins@S5  (3 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-Pa),S2(Pa-Pb),S3(Pb-B),S4(B-A),S5a(A-K1),S5b(K1-E2),Gp(Pa-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-4 eps)  L_s=2  soft: S1(E2-Pa),S2(Pa-Pb),S3(Pb-B),S5a(A-K1),S5b(K1-E2),Gp(Pa-Pb,ph)
+V8CT E2 Pa Pb B A ins@Gp  (3 regions)
+    hard  q^0
+    q^(1-6 eps)  L_s=3  soft: S1(E2-Pa),S2(Pa-Pb),S3(Pb-B),S4(B-A),S5(A-E2),Gpa(Pa-K1,ph),Gpb(K1-Pb,ph),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-4 eps)  L_s=2  soft: S1(E2-Pa),S2(Pa-Pb),S3(Pb-B),S5(A-E2),Gpa(Pa-K1,ph),Gpb(K1-Pb,ph)
+V8CT E2 A B  (3 regions)
+    hard  q^0
+    q^(1-4 eps)  L_s=2  soft: S1(E2-A),S2(A-B),S3(B-E2),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-A),S3(B-E2)
+V8CT E2 A B ins@S1  (3 regions)
+    hard  q^0
+    q^(1-4 eps)  L_s=2  soft: S1a(E2-K1),S1b(K1-A),S2(A-B),S3(B-E2),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1a(E2-K1),S1b(K1-A),S3(B-E2)
+V8CT E2 A B ins@S2  (3 regions)
+    hard  q^0
+    q^(1-4 eps)  L_s=2  soft: S1(E2-A),S2a(A-K1),S2b(K1-B),S3(B-E2),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-A),S3(B-E2)
+V8CT E2 A B ins@S3  (3 regions)
+    hard  q^0
+    q^(1-4 eps)  L_s=2  soft: S1(E2-A),S2(A-B),S3a(B-K1),S3b(K1-E2),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-A),S3a(B-K1),S3b(K1-E2)
+V8CT E2 A B ins@S1,S1  (3 regions)
+    hard  q^0
+    q^(1-4 eps)  L_s=2  soft: S1a(E2-K1),S1ba(K1-K2),S1bb(K2-A),S2(A-B),S3(B-E2),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1a(E2-K1),S1ba(K1-K2),S1bb(K2-A),S3(B-E2)
+V8CT E2 A B ins@S1,S2  (3 regions)
+    hard  q^0
+    q^(1-4 eps)  L_s=2  soft: S1a(E2-K1),S1b(K1-A),S2a(A-K2),S2b(K2-B),S3(B-E2),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1a(E2-K1),S1b(K1-A),S3(B-E2)
+V8CT E2 A B ins@S1,S3  (3 regions)
+    hard  q^0
+    q^(1-4 eps)  L_s=2  soft: S1a(E2-K1),S1b(K1-A),S2(A-B),S3a(B-K2),S3b(K2-E2),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1a(E2-K1),S1b(K1-A),S3a(B-K2),S3b(K2-E2)
+V8CT E2 A B ins@S2,S2  (3 regions)
+    hard  q^0
+    q^(1-4 eps)  L_s=2  soft: S1(E2-A),S2a(A-K1),S2ba(K1-K2),S2bb(K2-B),S3(B-E2),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-A),S3(B-E2)
+V8CT E2 A B ins@S2,S3  (3 regions)
+    hard  q^0
+    q^(1-4 eps)  L_s=2  soft: S1(E2-A),S2a(A-K1),S2b(K1-B),S3a(B-K2),S3b(K2-E2),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-A),S3a(B-K2),S3b(K2-E2)
+V8CT E2 A B ins@S3,S3  (3 regions)
+    hard  q^0
+    q^(1-4 eps)  L_s=2  soft: S1(E2-A),S2(A-B),S3a(B-K1),S3ba(K1-K2),S3bb(K2-E2),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-A),S3a(B-K1),S3ba(K1-K2),S3bb(K2-E2)
+V8CT E2 B A  (3 regions)
+    hard  q^0
+    q^(1-4 eps)  L_s=2  soft: S1(E2-B),S2(B-A),S3(A-E2),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-B),S3(A-E2)
+V8CT E2 B A ins@S1  (3 regions)
+    hard  q^0
+    q^(1-4 eps)  L_s=2  soft: S1a(E2-K1),S1b(K1-B),S2(B-A),S3(A-E2),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1a(E2-K1),S1b(K1-B),S3(A-E2)
+V8CT E2 B A ins@S2  (3 regions)
+    hard  q^0
+    q^(1-4 eps)  L_s=2  soft: S1(E2-B),S2a(B-K1),S2b(K1-A),S3(A-E2),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-B),S3(A-E2)
+V8CT E2 B A ins@S3  (3 regions)
+    hard  q^0
+    q^(1-4 eps)  L_s=2  soft: S1(E2-B),S2(B-A),S3a(A-K1),S3b(K1-E2),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-B),S3a(A-K1),S3b(K1-E2)
+V8CT E2 B A ins@S1,S1  (3 regions)
+    hard  q^0
+    q^(1-4 eps)  L_s=2  soft: S1a(E2-K1),S1ba(K1-K2),S1bb(K2-B),S2(B-A),S3(A-E2),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1a(E2-K1),S1ba(K1-K2),S1bb(K2-B),S3(A-E2)
+V8CT E2 B A ins@S1,S2  (3 regions)
+    hard  q^0
+    q^(1-4 eps)  L_s=2  soft: S1a(E2-K1),S1b(K1-B),S2a(B-K2),S2b(K2-A),S3(A-E2),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1a(E2-K1),S1b(K1-B),S3(A-E2)
+V8CT E2 B A ins@S1,S3  (3 regions)
+    hard  q^0
+    q^(1-4 eps)  L_s=2  soft: S1a(E2-K1),S1b(K1-B),S2(B-A),S3a(A-K2),S3b(K2-E2),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1a(E2-K1),S1b(K1-B),S3a(A-K2),S3b(K2-E2)
+V8CT E2 B A ins@S2,S2  (3 regions)
+    hard  q^0
+    q^(1-4 eps)  L_s=2  soft: S1(E2-B),S2a(B-K1),S2ba(K1-K2),S2bb(K2-A),S3(A-E2),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-B),S3(A-E2)
+V8CT E2 B A ins@S2,S3  (3 regions)
+    hard  q^0
+    q^(1-4 eps)  L_s=2  soft: S1(E2-B),S2a(B-K1),S2b(K1-A),S3a(A-K2),S3b(K2-E2),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-B),S3a(A-K2),S3b(K2-E2)
+V8CT E2 B A ins@S3,S3  (3 regions)
+    hard  q^0
+    q^(1-4 eps)  L_s=2  soft: S1(E2-B),S2(B-A),S3a(A-K1),S3ba(K1-K2),S3bb(K2-E2),GA(A-E1,ph),GB(B-E3,ph)
+    q^(2-2 eps)  L_s=1  soft: S1(E2-B),S3a(A-K1),S3ba(K1-K2),S3bb(K2-E2)
+-- class V8CT: 92 graphs; non-hard regions by (w, L_s): {(1, 2): 20, (1, 3): 72, (2, 1): 68, (2, 2): 36, (3, 2): 24}; minimal w = 1
+====================================================================================================
+SUMMARY (identity w = 3/2 f_* + g_* - 1 asserted for every region)
+  T7 {'graphs': 90, 'regions': {'q^(2-2eps)': 60, 'q^(2-4eps)': 24, 'q^(2-6eps)': 30, 'q^(3-4eps)': 48, 'q^(3-6eps)': 24, 'q^(4-6eps)': 12, 'q^(5-6eps)': 16}, 'min_w': 2}
+  T52 {'graphs': 12, 'regions': {'q^(2-2eps)': 8, 'q^(2-6eps)': 6, 'q^(3-6eps)': 4}, 'min_w': 2}
+  CT2 {'graphs': 72, 'regions': {'q^(2-2eps)': 48, 'q^(2-4eps)': 36, 'q^(3-4eps)': 24}, 'min_w': 2}
+  CT1 {'graphs': 18, 'regions': {'q^(2-2eps)': 18}, 'min_w': 2}
+  D2 {'graphs': 12, 'regions': {'q^(2-2eps)': 8, 'q^(2-4eps)': 6, 'q^(3-4eps)': 4}, 'min_w': 2}
+  T1 {'graphs': 2, 'regions': {'q^(2-2eps)': 2}, 'min_w': 2}
+  V8 {'graphs': 12, 'regions': {'q^(1-6eps)': 12, 'q^(2-2eps)': 8, 'q^(2-4eps)': 6, 'q^(3-4eps)': 4}, 'min_w': 1}
+  V8CT {'graphs': 92, 'regions': {'q^(1-4eps)': 20, 'q^(1-6eps)': 72, 'q^(2-2eps)': 68, 'q^(2-4eps)': 36, 'q^(3-4eps)': 24}, 'min_w': 1}

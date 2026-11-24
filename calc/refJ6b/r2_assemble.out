@@ -1,0 +1,105 @@
+=== gauge basis (G, W1, W2, W3, B), common xi ===
+  solved electroweak f^{abc}: [('W1', 'W2', 'W3', g), ('W1', 'W3', 'W2', -g), ('W2', 'W3', 'W1', g)]
+  BF S0                        L: ubar W d/tree = 0 ; nubar W e/tree = 0 ; q-l = 0 ; Delta = c*T_L^a: True
+  BF S0                        R: ubar W d/tree = 0 ; nubar W e/tree = 0 ; q-l = 0 ; Delta = c*T_L^a: True
+  conv S0                      L: ubar W d/tree = g**2*(xi + 5)/6 ; nubar W e/tree = g**2*(xi + 5)/6 ; q-l = 0 ; Delta = c*T_L^a: True
+  conv S0                      R: ubar W d/tree = 0 ; nubar W e/tree = 0 ; q-l = 0 ; Delta = c*T_L^a: True
+  conv+KSW S0                  L: ubar W d/tree = 0 ; nubar W e/tree = 0 ; q-l = 0 ; Delta = c*T_L^a: True
+  conv+KSW S0                  R: ubar W d/tree = 0 ; nubar W e/tree = 0 ; q-l = 0 ; Delta = c*T_L^a: True
+  BF S1                        L: ubar W d/tree = 0 ; nubar W e/tree = 0 ; q-l = 0 ; Delta = c*T_L^a: True
+        CT:y               q: (10*g**2*s_W**2*xi + 50*g**2*s_W**2 - 9*g**2*xi - 45*g**2 - 576*g_s**2*s_W**2 + 576*g_s**2)/(216*(s_W - 1)*(s_W + 1)) l: g**2*(2*s_W**2 - 1)*(xi + 5)/(24*(s_W - 1)*(s_W + 1))
+        S:B                q: g**2*s_W**2*(2*xi + 1)/(108*(s_W - 1)*(s_W + 1))        l: g**2*s_W**2*(2*xi + 1)/(12*(s_W - 1)*(s_W + 1))
+        S:W                q: -g**2*(2*xi + 1)/6                                      l: -g**2*(2*xi + 1)/6
+        S:W3               q: -g**2*(2*xi + 1)/12                                     l: -g**2*(2*xi + 1)/12
+        T:W-W3             q: g**2*(2*xi + 1)/3                                       l: g**2*(2*xi + 1)/3
+        V:B                q: -g**2*s_W**2*(5*xi + 7)/(216*(s_W - 1)*(s_W + 1))       l: -g**2*s_W**2*(5*xi + 7)/(24*(s_W - 1)*(s_W + 1))
+        V:W3               q: -g**2*(5*xi + 7)/24                                     l: -g**2*(5*xi + 7)/24
+        V:gluon            q: 8*g_s**2/3                                              l: 0
+  BF S1                        R: ubar W d/tree = 0 ; nubar W e/tree = 0 ; q-l = 0 ; Delta = c*T_L^a: True
+        CT:y               q: (g**2*s_W**2*xi + 5*g**2*s_W**2 + 72*g_s**2*s_W**2 - 72*g_s**2)/(27*(s_W - 1)*(s_W + 1)) l: 0
+        V:B                q: -g**2*s_W**2*(xi + 5)/(27*(s_W - 1)*(s_W + 1))          l: 0
+        V:gluon            q: -8*g_s**2/3                                             l: 0
+  conv S1                      L: ubar W d/tree = g**2*(xi + 5)/6 ; nubar W e/tree = g**2*(xi + 5)/6 ; q-l = 0 ; Delta = c*T_L^a: True
+  conv S1                      R: ubar W d/tree = 0 ; nubar W e/tree = 0 ; q-l = 0 ; Delta = c*T_L^a: True
+  conv+KSW S1                  L: ubar W d/tree = 0 ; nubar W e/tree = 0 ; q-l = 0 ; Delta = c*T_L^a: True
+  conv+KSW S1                  R: ubar W d/tree = 0 ; nubar W e/tree = 0 ; q-l = 0 ; Delta = c*T_L^a: True
+  BF S2                        L: ubar W d/tree = 0 ; nubar W e/tree = 0 ; q-l = 0 ; Delta = c*T_L^a: True
+        CT:K               q: g**2*s_W**2*(2*xi + 1)/18                               l: -g**2*s_W**2*(2*xi + 1)/6
+        CT:y               q: -(68*g**2*s_W**4*xi + 28*g**2*s_W**4 - 78*g**2*s_W**2*xi - 78*g**2*s_W**2 + 9*g**2*xi + 45*g**2 + 576*g_s**2*s_W**2 - 576*g_s**2)/(216*(s_W - 1)*(s_W + 1)) l: g**2*(4*s_W**4*xi - 4*s_W**4 - 2*s_W**2*xi + 14*s_W**2 - xi - 5)/(24*(s_W - 1)*(s_W + 1))
+        S:B                q: -g**2*s_W**2*(10*s_W**4*xi + 20*s_W**4 - 21*s_W**2*xi - 39*s_W**2 + 9*xi + 18)/(108*(s_W - 1)*(s_W + 1)) l: -g**2*s_W**2*(2*s_W**4*xi + 4*s_W**4 - 5*s_W**2*xi - 7*s_W**2 + xi + 2)/(12*(s_W - 1)*(s_W + 1))
+        S:W                q: -g**2*(2*xi + 1)/6                                      l: -g**2*(2*xi + 1)/6
+        S:W3               q: g**2*(10*s_W**4*xi + 20*s_W**4 + 9*s_W**2*xi - 9*s_W**2 - 18*xi - 9)/108 l: g**2*(2*s_W**4*xi + 4*s_W**4 + s_W**2*xi - s_W**2 - 2*xi - 1)/12
+        T:W-W3             q: -g**2*(s_W**2*xi - s_W**2 - 4*xi - 2)/6                 l: -g**2*(s_W**2*xi - s_W**2 - 4*xi - 2)/6
+        V:B                q: -g**2*s_W**2*(8*s_W**4*xi - 8*s_W**4 - 12*s_W**2*xi + 12*s_W**2 + 9*xi + 3)/(216*(s_W - 1)*(s_W + 1)) l: -g**2*s_W**2*(4*s_W**2*xi - 4*s_W**2 + xi + 11)/(24*(s_W - 1)*(s_W + 1))
+        V:W3               q: g**2*(8*s_W**4*xi - 8*s_W**4 + 36*s_W**2*xi - 36*s_W**2 - 45*xi - 63)/216 l: g**2*(4*s_W**2*xi - 4*s_W**2 - 5*xi - 7)/24
+        V:gluon            q: 8*g_s**2/3                                              l: 0
+  BF S2                        R: ubar W d/tree = 0 ; nubar W e/tree = 0 ; q-l = 0 ; Delta = c*T_L^a: True
+        CT:y               q: (g**2*s_W**4*xi - 7*g**2*s_W**4 + 12*g**2*s_W**2 + 72*g_s**2*s_W**2 - 72*g_s**2)/(27*(s_W - 1)*(s_W + 1)) l: 0
+        V:B                q: -g**2*s_W**2*(s_W**4*xi + 5*s_W**4 - 12*s_W**2 + 12)/(27*(s_W - 1)*(s_W + 1)) l: 0
+        V:W3               q: g**2*s_W**4*(xi + 5)/27                                 l: 0
+        V:gluon            q: -8*g_s**2/3                                             l: 0
+  conv S2                      L: ubar W d/tree = -g**2*(s_W**2*xi + 2*s_W**2 - xi - 5)/6 ; nubar W e/tree = -g**2*(s_W**2*xi + 2*s_W**2 - xi - 5)/6 ; q-l = 0 ; Delta = c*T_L^a: True
+  conv S2                      R: ubar W d/tree = 0 ; nubar W e/tree = 0 ; q-l = 0 ; Delta = c*T_L^a: True
+  conv+KSW S2                  L: ubar W d/tree = -g**2*s_W**2*(xi + 2)/6 ; nubar W e/tree = -g**2*s_W**2*(xi + 2)/6 ; q-l = 0 ; Delta = c*T_L^a: True
+  conv+KSW S2                  R: ubar W d/tree = 0 ; nubar W e/tree = 0 ; q-l = 0 ; Delta = c*T_L^a: True
+  BF S3                        L: ubar W d/tree = 0 ; nubar W e/tree = 0 ; q-l = 0 ; Delta = c*T_L^a: True
+  BF S3                        R: ubar W d/tree = 0 ; nubar W e/tree = 0 ; q-l = 0 ; Delta = c*T_L^a: True
+  conv S3                      L: ubar W d/tree = g**2*(xi + 5)/6 ; nubar W e/tree = g**2*(xi + 5)/6 ; q-l = 0 ; Delta = c*T_L^a: True
+  conv S3                      R: ubar W d/tree = 0 ; nubar W e/tree = 0 ; q-l = 0 ; Delta = c*T_L^a: True
+  conv+KSW S3                  L: ubar W d/tree = 0 ; nubar W e/tree = 0 ; q-l = 0 ; Delta = c*T_L^a: True
+  conv+KSW S3                  R: ubar W d/tree = 0 ; nubar W e/tree = 0 ; q-l = 0 ; Delta = c*T_L^a: True
+  BF gen                       L: ubar W d/tree = 0 ; nubar W e/tree = 0 ; q-l = 0 ; Delta = c*T_L^a: True
+  BF gen                       R: ubar W d/tree = 0 ; nubar W e/tree = 0 ; q-l = 0 ; Delta = c*T_L^a: True
+  conv gen                     L: ubar W d/tree = g**2*(c_Z*s_W**2*xi + 2*c_Z*s_W**2 - c_gamma*s_W**2*xi - 2*c_gamma*s_W**2 + xi + 5)/6 ; nubar W e/tree = g**2*(c_Z*s_W**2*xi + 2*c_Z*s_W**2 - c_gamma*s_W**2*xi - 2*c_gamma*s_W**2 + xi + 5)/6 ; q-l = 0 ; Delta = c*T_L^a: True
+  conv gen                     R: ubar W d/tree = 0 ; nubar W e/tree = 0 ; q-l = 0 ; Delta = c*T_L^a: True
+  conv+KSW gen                 L: ubar W d/tree = g**2*s_W**2*(c_Z - c_gamma)*(xi + 2)/6 ; nubar W e/tree = g**2*s_W**2*(c_Z - c_gamma)*(xi + 2)/6 ; q-l = 0 ; Delta = c*T_L^a: True
+  conv+KSW gen                 R: ubar W d/tree = 0 ; nubar W e/tree = 0 ; q-l = 0 ; Delta = c*T_L^a: True
+
+=== W2 direction (BF, gen) ===
+  BF gen W2                    L: ubar W d/tree = 0 ; nubar W e/tree = 0 ; q-l = 0 ; Delta = c*T_L^a: True
+  BF gen W2                    R: ubar W d/tree = 0 ; nubar W e/tree = 0 ; q-l = 0 ; Delta = c*T_L^a: True
+
+=== mass basis, common xi (must equal gauge basis) ===
+  mass BF S1                   L: ubar W d/tree = 0 ; nubar W e/tree = 0 ; q-l = 0 ; Delta = c*T_L^a: True
+  mass BF S1                   R: ubar W d/tree = 0 ; nubar W e/tree = 0 ; q-l = 0 ; Delta = c*T_L^a: True
+  mass conv S1                 L: ubar W d/tree = g**2*(xi + 5)/6 ; nubar W e/tree = g**2*(xi + 5)/6 ; q-l = 0 ; Delta = c*T_L^a: True
+  mass conv S1                 R: ubar W d/tree = 0 ; nubar W e/tree = 0 ; q-l = 0 ; Delta = c*T_L^a: True
+  mass BF S2                   L: ubar W d/tree = 0 ; nubar W e/tree = 0 ; q-l = 0 ; Delta = c*T_L^a: True
+        CT:K               q: g**2*s_W**2*(2*xi + 1)/18                               l: -g**2*s_W**2*(2*xi + 1)/6
+        CT:y               q: -(68*g**2*s_W**4*xi + 28*g**2*s_W**4 - 78*g**2*s_W**2*xi - 78*g**2*s_W**2 + 9*g**2*xi + 45*g**2 + 576*g_s**2*s_W**2 - 576*g_s**2)/(216*(s_W - 1)*(s_W + 1)) l: g**2*(4*s_W**4*xi - 4*s_W**4 - 2*s_W**2*xi + 14*s_W**2 - xi - 5)/(24*(s_W - 1)*(s_W + 1))
+        S:W                q: -g**2*(2*xi + 1)/6                                      l: -g**2*(2*xi + 1)/6
+        S:Z                q: g**2*(2*xi + 1)*(10*s_W**4 - 18*s_W**2 + 9)/(108*(s_W - 1)*(s_W + 1)) l: g**2*(2*xi + 1)*(2*s_W**4 - 2*s_W**2 + 1)/(12*(s_W - 1)*(s_W + 1))
+        T:W-Z              q: -g**2*(s_W - 1)*(s_W + 1)*(2*xi + 1)/3                  l: -g**2*(s_W - 1)*(s_W + 1)*(2*xi + 1)/3
+        T:W-photon         q: g**2*s_W**2*(xi + 1)/2                                  l: g**2*s_W**2*(xi + 1)/2
+        V:Z                q: g**2*(2*s_W**2 - 3)*(4*s_W**2 - 3)*(5*xi + 7)/(216*(s_W - 1)*(s_W + 1)) l: -g**2*(2*s_W**2 - 1)*(5*xi + 7)/(24*(s_W - 1)*(s_W + 1))
+        V:gluon            q: 8*g_s**2/3                                              l: 0
+        V:photon           q: -4*g**2*s_W**2/9                                        l: 0
+  mass BF S2                   R: ubar W d/tree = 0 ; nubar W e/tree = 0 ; q-l = 0 ; Delta = c*T_L^a: True
+        CT:y               q: (g**2*s_W**4*xi - 7*g**2*s_W**4 + 12*g**2*s_W**2 + 72*g_s**2*s_W**2 - 72*g_s**2)/(27*(s_W - 1)*(s_W + 1)) l: 0
+        V:Z                q: -g**2*s_W**4*(xi + 5)/(27*(s_W - 1)*(s_W + 1))          l: 0
+        V:gluon            q: -8*g_s**2/3                                             l: 0
+        V:photon           q: 4*g**2*s_W**2/9                                         l: 0
+  mass conv S2                 L: ubar W d/tree = -g**2*(s_W**2*xi + 2*s_W**2 - xi - 5)/6 ; nubar W e/tree = -g**2*(s_W**2*xi + 2*s_W**2 - xi - 5)/6 ; q-l = 0 ; Delta = c*T_L^a: True
+  mass conv S2                 R: ubar W d/tree = 0 ; nubar W e/tree = 0 ; q-l = 0 ; Delta = c*T_L^a: True
+
+=== mass basis, separate xi_g, xi_W, xi_Z, xi_A, conventional vertex, E16 with xi -> xi_b ===
+  conv4 S0                     L: ubar W d/tree = g**2*(s_W**2*xi_A - s_W**2*xi_Z + xi_W + xi_Z + 10)/12 ; nubar W e/tree = g**2*(s_W**2*xi_A - s_W**2*xi_Z + xi_W + xi_Z + 10)/12 ; q-l = 0 ; Delta = c*T_L^a: True
+  conv4 S0                     R: ubar W d/tree = 0 ; nubar W e/tree = 0 ; q-l = 0 ; Delta = c*T_L^a: True
+  BF4 S0                       L: ubar W d/tree = 0 ; nubar W e/tree = 0 ; q-l = 0 ; Delta = c*T_L^a: True
+  BF4 S0                       R: ubar W d/tree = 0 ; nubar W e/tree = 0 ; q-l = 0 ; Delta = c*T_L^a: True
+  conv4 S1                     L: ubar W d/tree = g**2*(s_W**2*xi_A - s_W**2*xi_Z + xi_W + xi_Z + 10)/12 ; nubar W e/tree = g**2*(s_W**2*xi_A - s_W**2*xi_Z + xi_W + xi_Z + 10)/12 ; q-l = 0 ; Delta = c*T_L^a: True
+  conv4 S1                     R: ubar W d/tree = 0 ; nubar W e/tree = 0 ; q-l = 0 ; Delta = c*T_L^a: True
+  BF4 S1                       L: ubar W d/tree = 0 ; nubar W e/tree = 0 ; q-l = 0 ; Delta = c*T_L^a: True
+  BF4 S1                       R: ubar W d/tree = 0 ; nubar W e/tree = 0 ; q-l = 0 ; Delta = c*T_L^a: True
+  conv4 S2                     L: ubar W d/tree = -g**2*(8*s_W**2*xi_A - 5*s_W**2*xi_W + 3*s_W**2*xi_Z + 12*s_W**2 - 3*xi_W - 3*xi_Z - 30)/36 ; nubar W e/tree = -g**2*(4*s_W**2*xi_A - 3*s_W**2*xi_W + s_W**2*xi_Z + 4*s_W**2 - xi_W - xi_Z - 10)/12 ; q-l = g**2*s_W**2*(xi_A - xi_W)/9 ; Delta = c*T_L^a: False
+  conv4 S2                     R: ubar W d/tree = 0 ; nubar W e/tree = 0 ; q-l = 0 ; Delta = c*T_L^a: True
+  BF4 S2                       L: ubar W d/tree = -2*g**2*s_W**2*(xi_A - xi_W)/9 ; nubar W e/tree = -g**2*s_W**2*(xi_A - xi_W)/3 ; q-l = g**2*s_W**2*(xi_A - xi_W)/9 ; Delta = c*T_L^a: False
+  BF4 S2                       R: ubar W d/tree = 0 ; nubar W e/tree = 0 ; q-l = 0 ; Delta = c*T_L^a: True
+  conv4 S3                     L: ubar W d/tree = -g**2*(8*s_W**2*xi_A - 8*s_W**2*xi_Z - 3*xi_W - 3*xi_Z - 30)/36 ; nubar W e/tree = -g**2*(4*s_W**2*xi_A - 4*s_W**2*xi_Z - xi_W - xi_Z - 10)/12 ; q-l = g**2*s_W**2*(xi_A - xi_Z)/9 ; Delta = c*T_L^a: False
+  conv4 S3                     R: ubar W d/tree = 0 ; nubar W e/tree = 0 ; q-l = 0 ; Delta = c*T_L^a: True
+  BF4 S3                       L: ubar W d/tree = -2*g**2*s_W**2*(xi_A - xi_Z)/9 ; nubar W e/tree = -g**2*s_W**2*(xi_A - xi_Z)/3 ; q-l = g**2*s_W**2*(xi_A - xi_Z)/9 ; Delta = c*T_L^a: False
+  BF4 S3                       R: ubar W d/tree = 0 ; nubar W e/tree = 0 ; q-l = 0 ; Delta = c*T_L^a: True
+  conv4 gen                    L: ubar W d/tree = -g**2*(5*c_Z*s_W**2*xi_W - 11*c_Z*s_W**2*xi_Z - 12*c_Z*s_W**2 + 11*c_gamma*s_W**2*xi_A - 5*c_gamma*s_W**2*xi_W + 12*c_gamma*s_W**2 - 3*s_W**2*xi_A + 3*s_W**2*xi_Z - 3*xi_W - 3*xi_Z - 30)/36 ; nubar W e/tree = -g**2*(3*c_Z*s_W**2*xi_W - 5*c_Z*s_W**2*xi_Z - 4*c_Z*s_W**2 + 5*c_gamma*s_W**2*xi_A - 3*c_gamma*s_W**2*xi_W + 4*c_gamma*s_W**2 - s_W**2*xi_A + s_W**2*xi_Z - xi_W - xi_Z - 10)/12 ; q-l = g**2*s_W**2*(c_Z*xi_W - c_Z*xi_Z + c_gamma*xi_A - c_gamma*xi_W)/9 ; Delta = c*T_L^a: False
+  conv4 gen                    R: ubar W d/tree = 0 ; nubar W e/tree = 0 ; q-l = 0 ; Delta = c*T_L^a: True
+  BF4 gen                      L: ubar W d/tree = -2*g**2*s_W**2*(c_Z*xi_W - c_Z*xi_Z + c_gamma*xi_A - c_gamma*xi_W)/9 ; nubar W e/tree = -g**2*s_W**2*(c_Z*xi_W - c_Z*xi_Z + c_gamma*xi_A - c_gamma*xi_W)/3 ; q-l = g**2*s_W**2*(c_Z*xi_W - c_Z*xi_Z + c_gamma*xi_A - c_gamma*xi_W)/9 ; Delta = c*T_L^a: False
+  BF4 gen                      R: ubar W d/tree = 0 ; nubar W e/tree = 0 ; q-l = 0 ; Delta = c*T_L^a: True

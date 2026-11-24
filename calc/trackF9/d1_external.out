@@ -1,0 +1,16 @@
+PASS (N2) w_a dDtilde/dw_a / n -> e^z E_1(z)/(8 w_a) at (w_a, w_b) = (1.0, 1.0)  0.115367 vs 0.115364
+PASS (N2) w_a dDtilde/dw_a / n -> e^z E_1(z)/(8 w_a) at (w_a, w_b) = (0.3, 2.0)  0.255656 vs 0.255709
+
+(N1) control: F_1 = w_l dr_1/dw_l at w = 1, step 0.1 (S3: +0.31448)
+PASS (N1) control F_1(w=1, h=0.1) = 0.31448  +0.31448
+(N1) G_i = w_a dr_i/dw_a at w_l = w_b = w (central differences in ln w_a, steps 0.05 and 0.1, Richardson)
+  w/k^2 =  0.3:  G1 = -0.01220 (h=.05: -0.01220, h=.1: -0.01219)   G2 = +0.02423   [reference-part slope e^z E_1(z)/(8w) = 0.17281]
+PASS (N1) w=0.3: steps agree
+  w/k^2 =  1.0:  G1 = -0.01800 (h=.05: -0.01800, h=.1: -0.01800)   G2 = +0.04362   [reference-part slope e^z E_1(z)/(8w) = 0.11536]
+PASS (N1) w=1.0: steps agree
+  w/k^2 =  5.0:  G1 = -0.01691 (h=.05: -0.01691, h=.1: -0.01692)   G2 = +0.04638   [reference-part slope e^z E_1(z)/(8w) = 0.05037]
+PASS (N1) w=5.0: steps agree
+PASS (N1) a <-> b symmetric  -0.018001 vs -0.018001
+PASS (N1) G_1 nonzero and not a single power of w (non-polynomial in k^2/w)  w=0.3: -0.0122, w=1.0: -0.0180, w=5.0: -0.0169
+
+ALL OK

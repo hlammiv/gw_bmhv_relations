@@ -1,0 +1,16 @@
+== two-gluon L x A class: coefficient of (sbar g^l P_L d)(qbar g_l g5 q) [and of (..)(qbar g_l q)] ==
+   colour C_F/2 per diagram; projection Tr_s[g_k P_R .] Tr_q[g5 g^k .] / 32 (axial), Tr_q[g^k .]/32 (vector)
+   expected: pole S = y/4 with y = +6 C_F (Q1, Qt1), -6 C_F (Q5, Qt5): S/C_F = +3/2, -3/2
+  Q1 open HV, A: (per C_F) double pole 0, single pole 3/2 (eta part 0), finite (IR-rearranged, not physical) 4.14382929052122
+  Q1 open HV, V: (per C_F) double pole 0, single pole 0 (eta part 0), finite (IR-rearranged, not physical) 0
+  Q1 open NDR, A: (per C_F) double pole 0, single pole 3/2 (eta part 0), finite (IR-rearranged, not physical) 5.64382929052122
+  Q1 open NDR, V: (per C_F) double pole 0, single pole 0 (eta part 0), finite (IR-rearranged, not physical) 0
+  Qt5 open HV, A: (per C_F) double pole 0, single pole -3/2 (eta part 0), finite (IR-rearranged, not physical) -4.14382929052122
+  Qt5 open HV, V: (per C_F) double pole 0, single pole 0 (eta part 0), finite (IR-rearranged, not physical) 0
+  Qt5 open NDR, A: (per C_F) double pole 0, single pole -3/2 (eta part 0), finite (IR-rearranged, not physical) -4.14382929052122
+  Qt5 open NDR, V: (per C_F) double pole 0, single pole 0 (eta part 0), finite (IR-rearranged, not physical) 0
+  Qt1 closed HV (sA=1), A: (per C_F) double pole 0, single pole 3/2 (eta part 0), finite (IR-rearranged, not physical) 4.14382929052122
+  Qt1 closed HV (sA=1), V: (per C_F) double pole 0, single pole 0 (eta part 0), finite (IR-rearranged, not physical) 0
+  Q5 closed HV (sA=-1), A: (per C_F) double pole 0, single pole -3/2 (eta part 0), finite (IR-rearranged, not physical) -4.14382929052122
+  Q5 closed HV (sA=-1), V: (per C_F) double pole 0, single pole 0 (eta part 0), finite (IR-rearranged, not physical) 0
+  closed, axial projection, sA symbolic: single pole 3*sA/2 (must be odd in sA: Furry)

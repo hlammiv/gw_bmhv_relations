@@ -1,0 +1,11 @@
+PASS n=1 (i) [DD,E] = i kh.c E on the low block  4.1e-15
+PASS n=1 t=(0.35,0.8) (ii) T_ij(a,b), 56 entries (24 nonzero) vs table  max dev 5.3e-16
+PASS n=1 t=(1.3,0.4) (ii) T_ij(a,b), 56 entries (24 nonzero) vs table  max dev 3.3e-16
+PASS n=2 (i) [DD,E] = i kh.c E on the low block  3.4e-15
+PASS n=2 t=(0.9,1.2) (ii) T_ij(a,b), 56 entries (24 nonzero) vs table  max dev 4.0e-14
+
+all passed
+
+real	0m12.687s
+user	0m11.750s
+sys	0m0.907s

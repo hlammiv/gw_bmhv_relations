@@ -1,0 +1,7 @@
+bubble+CT [gbar]: pole 0 ; finite -I*(64*Dk + 41*KBB)/18
+bubble+CT [kbkb]: pole 0 ; finite -8*I*KBB*(Dk - KBB)/9
+triangle+CT [gbar]: pole 0   (triangle pole 4*KBP)
+triangle+CT [kbkb]: pole 0   (triangle pole 0)
+triangle+CT [pkb]: pole 0   (triangle pole (KBB*PP + 3*KBB + 2*KBP**2)/3)
+triangle+CT [kbp]: pole 0   (triangle pole (KBB*PP + 3*KBB + 2*KBP**2)/3)
+triangle+CT [pp]: pole 0   (triangle pole 0)

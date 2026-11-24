@@ -1,0 +1,46 @@
+==== channel EE: per-pair surface value P0 = -315.8273
+fixed K: |k| = 0.7, lambda = khat^2/2w = 1.0, w = 1.0;  per-pair surface value P0 = -315.8273
+(i) full tower
+  n=-0.50: S(Lambda) = -6.18766e+01, -6.29656e+00, -6.29764e-01, -6.29765e-02, -6.29765e-03
+           ratios per decade = 0.1018, 0.1000, 0.1000, 0.1000   (expected 10^(2n) = 0.1000)
+           scaling PASS
+  n=-0.25: S(Lambda) = -1.38953e+02, -4.47214e+01, -1.41446e+01, -4.47293e+00, -1.41446e+00
+           ratios per decade = 0.3218, 0.3163, 0.3162, 0.3162   (expected 10^(2n) = 0.3162)
+           scaling PASS
+  n=+0.30: S(Lambda) = -7.84145e+02, -3.18312e+03, -1.26747e+04, -5.04591e+04, -2.00881e+05
+           ratios per decade = 4.0594, 3.9819, 3.9811, 3.9811   (expected 10^(2n) = 3.9811)
+           scaling PASS
+(ii) smooth level regulator e^{-eps(N+M)}, n = -0.5: S(Lambda large) vs P0 W(e^-eps,e^-eps)
+  eps= 0.30: S = -146.882584   P0*W = -146.882285   S/P0 = +0.465072  PASS
+  eps= 0.10: S = -94.848794   P0*W = -94.848603   S/P0 = +0.300319  PASS
+  eps= 0.03: S = -53.880568   P0*W = -53.880460   S/P0 = +0.170601  PASS
+  eps= 0.01: S = -31.424755   P0*W = -31.424692   S/P0 = +0.099500  PASS
+(iii) hard truncation N, M <= L (weights by FFT of the closed form), n = -0.5
+  L=  0: sum_kept w = +0.367879;  S(Lambda=3e+03) = -116.18661  vs P0*sum w = -116.18639  PASS
+  L=  3: sum_kept w = +0.194159;  S(Lambda=9e+03) = -61.32074  vs P0*sum w = -61.32059  PASS
+  L= 10: sum_kept w = +0.133291;  S(Lambda=3e+04) = -42.09716  vs P0*sum w = -42.09707  PASS
+  L= 30: sum_kept w = +0.077044;  S(Lambda=9e+04) = -24.33276  vs P0*sum w = -24.33272  PASS
+==== channel cc: per-pair surface value P0 = +157.9137
+fixed K: |k| = 0.7, lambda = khat^2/2w = 1.0, w = 1.0;  per-pair surface value P0 = 157.9137
+(i) full tower
+  n=-0.50: S(Lambda) = +1.54587e+01, +1.57414e+00, +1.57441e-01, +1.57441e-02, +1.57441e-03
+           ratios per decade = 0.1018, 0.1000, 0.1000, 0.1000   (expected 10^(2n) = 0.1000)
+           scaling PASS
+  n=-0.25: S(Lambda) = +1.73582e+01, +5.59017e+00, +1.76808e+00, +5.59116e-01, +1.76808e-01
+           ratios per decade = 0.3220, 0.3163, 0.3162, 0.3162   (expected 10^(2n) = 0.3162)
+           scaling PASS
+  n=+0.30: S(Lambda) = -1.17553e+02, -4.77468e+02, -1.90121e+03, -7.56887e+03, -3.01322e+04
+           ratios per decade = 4.0617, 3.9819, 3.9811, 3.9811   (expected 10^(2n) = 3.9811)
+           scaling PASS
+(ii) smooth level regulator e^{-eps(N+M)}, n = -0.5: S(Lambda large) vs P0 W(e^-eps,e^-eps)
+  eps= 0.30: S = +35.127995   P0*W = +35.127923   S/P0 = +0.222451  PASS
+  eps= 0.10: S = +23.594130   P0*W = +23.594082   S/P0 = +0.149412  PASS
+  eps= 0.03: S = +13.464083   P0*W = +13.464056   S/P0 = +0.085262  PASS
+  eps= 0.01: S = +7.855796   P0*W = +7.855780   S/P0 = +0.049747  PASS
+(iii) hard truncation N, M <= L (weights by FFT of the closed form), n = -0.5
+  L=  0: sum_kept w = -0.000000;  S(Lambda=3e+03) = -0.00000  vs P0*sum w = -0.00000  PASS
+  L=  3: sum_kept w = +1.164952;  S(Lambda=9e+03) = +183.96209  vs P0*sum w = +183.96178  PASS
+  L= 10: sum_kept w = -1.865102;  S(Lambda=3e+04) = -294.52561  vs P0*sum w = -294.52505  PASS
+  L= 30: sum_kept w = -3.304788;  S(Lambda=9e+04) = -521.87224  vs P0*sum w = -521.87121  PASS
+
+ALL PASS

@@ -1,0 +1,8 @@
+GG S2 taylor: 6 graphs (scaleless dropped); running 0..5
+    11.9s g00 w=1 F,F,F,F | f23[1k1+-1p] f34[1k2+-1p] f45[1k2] f52[1k2+-1p] g04[1p] g15[-1p] g23[-1k1+1k2]
+     2.7s g01 w=1 F,F,F,F | f23[1k1] f34[1k2] f45[1k2+-1p] f52[1k2] g05[1p] g14[-1p] g23[-1k1+1k2]
+    19.5s g02 w=1 F,F,F,F | f23[1k1+-1p] f34[1k1] f45[1k2] f52[1k2+-1p] g03[1p] g15[-1p] g24[-1k1+1k2]
+    33.2s g03 w=1 V3,F,F,F | g02[1p] f34[1k1+-1k2] f45[1k1] f53[1k1+-1p] g15[-1p] g23[-1k2+1p] g24[1k2]
+    30.7s g04 w=1 V3,F,F,F | g12[-1p] f34[1k1+-1k2] f45[1k1+-1p] f53[1k1] g05[1p] g23[-1k2] g24[1k2+-1p]
+   104.9s g05 w=1 V3,V3,F,F | g02[1p] g13[-1p] f45[1k1+-1p] f54[1k1+-1k2] g23[1k2] g34[1k2+-1p] g25[-1k2+1p]
+complete

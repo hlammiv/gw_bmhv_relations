@@ -1,0 +1,145 @@
+== open (non-closed) insertion into s -> d g*, two loops ==
+-- Q1 HV
+   dBA (cross, s1s2 = -1): bare p_s=0 A = {-2: I*(12*eta - 29)/18, -1: I*(222*eta - 689)/108, 0: I*(-72*pi**2*eta + 3822*eta - 12701 + 174*pi**2)/648}
+        O(p_s) poles S1..S5: [I*(-21*eta - 386)/216, I*(-63*eta - 50)/216, I*(-27*eta - 122)/216, I*(22 - 7*eta)/16, 4*I*(3*eta - 1)/9] ; CT A_C = {-2: I*(4 - eta)/3, -1: I*(-10*eta + 3*tau + 34)/18, 0: I*(-112*eta + 3*pi**2*eta + 30*tau - 12*pi**2 + 352)/108}
+        Pen[full] pole / (c Pen[Q] pole) = 1 ; Pen[full] = {-1: 32*I/3, 0: 136*I/9} ; phi_E = 4*I*tau/3 - 8*I/3
+   dAB (same, s1s2 = 1): bare p_s=0 A = {-2: I*(11 - 12*eta)/18, -1: I*(383 - 222*eta)/108, 0: I*(-3822*eta + 72*pi**2*eta - 66*pi**2 + 8543)/648}
+        O(p_s) poles S1..S5: [7*I*(3*eta + 86)/216, I*(63*eta + 50)/216, I*(27*eta - 94)/216, 7*I*(eta - 2)/16, 4*I*(1 - 3*eta)/9] ; CT A_C = {-2: I*(eta - 1)/3, -1: 5*I*(eta - 1)/9, 0: I*(-3*pi**2*eta + 112*eta - 112 + 3*pi**2)/108}
+        Pen[full] pole / (c Pen[Q] pole) = 1 ; Pen[full] = {-1: 8*I/3, 0: 40*I/9} ; phi_E = None
+   sBA (same, s1s2 = 1): bare p_s=0 A = {-2: I*(1 - eta)/3, -1: I*(11 - 8*eta)/6, 0: I*(-168*eta + 2*pi**2*eta - 2*pi**2 + 279)/36}
+        O(p_s) poles S1..S5: [I*(-15*eta - 2)/24, I*(19*eta - 10)/24, I*(15*eta + 22)/24, 5*I*(2 - eta)/16, -4*I/3] ; CT A_C = {-2: I*(eta - 1)/3, -1: 5*I*(eta - 1)/9, 0: I*(-3*pi**2*eta + 112*eta - 112 + 3*pi**2)/108}
+        Pen[full] pole / (c Pen[Q] pole) = 1 ; Pen[full] = {-1: 8*I/3, 0: 40*I/9} ; phi_E = None
+   sAB (cross, s1s2 = -1): bare p_s=0 A = {-2: I*(eta - 4)/3, -1: I*(4*eta - 17)/3, 0: I*(-pi**2*eta + 84*eta - 357 + 4*pi**2)/18}
+        O(p_s) poles S1..S5: [I*(15*eta - 22)/24, I*(10 - 19*eta)/24, I*(2 - 15*eta)/24, I*(5*eta - 2)/16, 4*I/3] ; CT A_C = {-2: I*(4 - eta)/3, -1: I*(-10*eta + 3*tau + 34)/18, 0: I*(-112*eta + 3*pi**2*eta + 30*tau - 12*pi**2 + 352)/108}
+        Pen[full] pole / (c Pen[Q] pole) = 1 ; Pen[full] = {-1: 32*I/3, 0: 136*I/9} ; phi_E = 4*I*tau/3 - 8*I/3
+   checks: gauge (eta) dependence of renormalized class: {-2: 0, -1: 0, 0: 0}
+           summed bare transversality A+B (p_s = 0): {-2: 0, -1: 0, 0: 0}
+           summed O(p_s) poles S1..S5: [0, 0, 0, I/2, 0]  double: [0, 0, 0, 0, 0]
+           double pole / p1 = 3/2 (RG: 3/2) ; bare/CT double pole = -1/2 (R-operation: -1/2)
+   renormalized class (Feynman gauge, minimal CT as stated): {-2: I, -1: I*(2*tau - 1)/6, 0: I*(20*tau - 108*zeta(3) - 47)/36}
+   gamma^(1)(-> P)/P-unit: x = tau/3 + 1/3   [p_s = 0 coefficient alone: x0 = tau/3 - 2/3]
+           tau = 2: x = 1 ; tau = 0, 1: 1/3, 2/3
+   finite part r2 (p_s = 0 Taylor coefficients, BJLW on-shell rules, q^2 = mu^2): -5*tau/18 + 47/72 + 3*zeta(3)/2 = 1.90030757696161
+           [p_s = 0 coefficient alone: r20 = 173/72 - 5*tau/18]
+   one-loop r^(1)(open Q2-type -> P) in this scheme: -5/9
+-- Q1 HV (same-line CT = full string)
+   dBA (cross, s1s2 = -1): bare p_s=0 A = {-2: I*(12*eta - 29)/18, -1: I*(222*eta - 689)/108, 0: I*(-72*pi**2*eta + 3822*eta - 12701 + 174*pi**2)/648}
+        O(p_s) poles S1..S5: [I*(-21*eta - 386)/216, I*(-63*eta - 50)/216, I*(-27*eta - 122)/216, I*(22 - 7*eta)/16, 4*I*(3*eta - 1)/9] ; CT A_C = {-2: I*(4 - eta)/3, -1: I*(-10*eta + 3*tau + 34)/18, 0: I*(-112*eta + 3*pi**2*eta + 30*tau - 12*pi**2 + 352)/108}
+        Pen[full] pole / (c Pen[Q] pole) = 1 ; Pen[full] = {-1: 32*I/3, 0: 136*I/9} ; phi_E = 4*I*tau/3 - 8*I/3
+   dAB (same, s1s2 = 1): bare p_s=0 A = {-2: I*(11 - 12*eta)/18, -1: I*(383 - 222*eta)/108, 0: I*(-3822*eta + 72*pi**2*eta - 66*pi**2 + 8543)/648}
+        O(p_s) poles S1..S5: [7*I*(3*eta + 86)/216, I*(63*eta + 50)/216, I*(27*eta - 94)/216, 7*I*(eta - 2)/16, 4*I*(1 - 3*eta)/9] ; CT A_C = {-2: I*(eta - 1)/3, -1: 5*I*(eta - 1)/9, 0: I*(-3*pi**2*eta + 112*eta - 148 + 3*pi**2)/108}
+        Pen[full] pole / (c Pen[Q] pole) = 1 ; Pen[full] = {-1: 8*I/3, 0: 40*I/9} ; phi_E = 0
+   sBA (same, s1s2 = 1): bare p_s=0 A = {-2: I*(1 - eta)/3, -1: I*(11 - 8*eta)/6, 0: I*(-168*eta + 2*pi**2*eta - 2*pi**2 + 279)/36}
+        O(p_s) poles S1..S5: [I*(-15*eta - 2)/24, I*(19*eta - 10)/24, I*(15*eta + 22)/24, 5*I*(2 - eta)/16, -4*I/3] ; CT A_C = {-2: I*(eta - 1)/3, -1: 5*I*(eta - 1)/9, 0: I*(-3*pi**2*eta + 112*eta - 148 + 3*pi**2)/108}
+        Pen[full] pole / (c Pen[Q] pole) = 1 ; Pen[full] = {-1: 8*I/3, 0: 40*I/9} ; phi_E = 0
+   sAB (cross, s1s2 = -1): bare p_s=0 A = {-2: I*(eta - 4)/3, -1: I*(4*eta - 17)/3, 0: I*(-pi**2*eta + 84*eta - 357 + 4*pi**2)/18}
+        O(p_s) poles S1..S5: [I*(15*eta - 22)/24, I*(10 - 19*eta)/24, I*(2 - 15*eta)/24, I*(5*eta - 2)/16, 4*I/3] ; CT A_C = {-2: I*(4 - eta)/3, -1: I*(-10*eta + 3*tau + 34)/18, 0: I*(-112*eta + 3*pi**2*eta + 30*tau - 12*pi**2 + 352)/108}
+        Pen[full] pole / (c Pen[Q] pole) = 1 ; Pen[full] = {-1: 32*I/3, 0: 136*I/9} ; phi_E = 4*I*tau/3 - 8*I/3
+   checks: gauge (eta) dependence of renormalized class: {-2: 0, -1: 0, 0: 0}
+           summed bare transversality A+B (p_s = 0): {-2: 0, -1: 0, 0: 0}
+           summed O(p_s) poles S1..S5: [0, 0, 0, I/2, 0]  double: [0, 0, 0, 0, 0]
+           double pole / p1 = 3/2 (RG: 3/2) ; bare/CT double pole = -1/2 (R-operation: -1/2)
+   renormalized class (Feynman gauge, minimal CT as stated): {-2: I, -1: I*(2*tau - 1)/6, 0: I*(20*tau - 108*zeta(3) - 71)/36}
+   gamma^(1)(-> P)/P-unit: x = tau/3 + 1/3   [p_s = 0 coefficient alone: x0 = tau/3 - 2/3]
+           tau = 2: x = 1 ; tau = 0, 1: 1/3, 2/3
+   finite part r2 (p_s = 0 Taylor coefficients, BJLW on-shell rules, q^2 = mu^2): -5*tau/18 + 71/72 + 3*zeta(3)/2 = 2.23364091029495
+           [p_s = 0 coefficient alone: r20 = 197/72 - 5*tau/18]
+   one-loop r^(1)(open Q2-type -> P) in this scheme: -5/9
+-- Q1 NDR
+   dBA (cross, s1s2 = -1): bare p_s=0 A = {-2: I*(12*eta - 29)/18, -1: I*(150*eta - 497)/108, 0: I*(-72*pi**2*eta + 2490*eta - 7757 + 174*pi**2)/648}
+        O(p_s) poles S1..S5: [I*(-111*eta - 158)/216, I*(-21*eta - 62)/216, I*(-21*eta - 62)/216, I*(18 - 5*eta)/16, 4*I*(3*eta - 1)/9] ; CT A_C = {-2: I*(4 - eta)/3, -1: 2*I*(4 - eta)/9, 0: I*(-52*eta + 3*pi**2*eta - 12*pi**2 + 172)/108}
+        Pen[full] pole / (c Pen[Q] pole) = 1 ; Pen[full] = {-1: 32*I/3, 0: 40*I/9} ; phi_E = 0
+   dAB (same, s1s2 = 1): bare p_s=0 A = {-2: I*(11 - 12*eta)/18, -1: I*(227 - 150*eta)/108, 0: I*(-2490*eta + 72*pi**2*eta - 66*pi**2 + 4679)/648}
+        O(p_s) poles S1..S5: [I*(111*eta + 374)/216, I*(21*eta + 62)/216, 7*I*(3*eta - 22)/216, 5*I*(eta - 2)/16, 4*I*(1 - 3*eta)/9] ; CT A_C = {-2: I*(eta - 1)/3, -1: 2*I*(eta - 1)/9, 0: I*(-3*pi**2*eta + 52*eta - 52 + 3*pi**2)/108}
+        Pen[full] pole / (c Pen[Q] pole) = 1 ; Pen[full] = {-1: 8*I/3, 0: -32*I/9} ; phi_E = None
+   sBA (same, s1s2 = 1): bare p_s=0 A = {-2: I*(1 - eta)/3, -1: I*(5/6 - eta), 0: I*(-120*eta + 2*pi**2*eta - 2*pi**2 + 129)/36}
+        O(p_s) poles S1..S5: [I*(2 - 9*eta)/24, I*(9*eta + 2)/24, I*(9*eta + 26)/24, 3*I*(2 - eta)/16, -4*I/3] ; CT A_C = {-2: I*(eta - 1)/3, -1: 2*I*(eta - 1)/9, 0: I*(-3*pi**2*eta + 52*eta - 52 + 3*pi**2)/108}
+        Pen[full] pole / (c Pen[Q] pole) = 1 ; Pen[full] = {-1: 8*I/3, 0: -32*I/9} ; phi_E = None
+   sAB (cross, s1s2 = -1): bare p_s=0 A = {-2: I*(eta - 4)/3, -1: I*(eta - 13/3), 0: I*(-pi**2*eta + 60*eta - 249 + 4*pi**2)/18}
+        O(p_s) poles S1..S5: [I*(9*eta - 26)/24, I*(-9*eta - 2)/24, I*(-9*eta - 2)/24, I*(3*eta + 2)/16, 4*I/3] ; CT A_C = {-2: I*(4 - eta)/3, -1: 2*I*(4 - eta)/9, 0: I*(-52*eta + 3*pi**2*eta - 12*pi**2 + 172)/108}
+        Pen[full] pole / (c Pen[Q] pole) = 1 ; Pen[full] = {-1: 32*I/3, 0: 40*I/9} ; phi_E = 0
+   checks: gauge (eta) dependence of renormalized class: {-2: 0, -1: 0, 0: 0}
+           summed bare transversality A+B (p_s = 0): {-2: 0, -1: 0, 0: 0}
+           summed O(p_s) poles S1..S5: [0, 0, 0, I/2, 0]  double: [0, 0, 0, 0, 0]
+           double pole / p1 = 3/2 (RG: 3/2) ; bare/CT double pole = -1/2 (R-operation: -1/2)
+   renormalized class (Feynman gauge, minimal CT as stated): {-2: I, -1: -7*I/6, 0: I*(-54*zeta(3) - 23)/18}
+   gamma^(1)(-> P)/P-unit: x = -7/3   [p_s = 0 coefficient alone: x0 = -10/3]
+   finite part r2 (p_s = 0 Taylor coefficients, BJLW on-shell rules, q^2 = mu^2): 23/36 + 3*zeta(3)/2 = 2.44197424362828
+           [p_s = 0 coefficient alone: r20 = 95/36]
+   one-loop r^(1)(open Q2-type -> P) in this scheme: -2/9
+-- Qt5 HV
+   dBA (cross, s1s2 = -1): bare p_s=0 A = {-2: I*(12*eta - 11)/18, -1: I*(222*eta - 347)/108, 0: I*(-72*pi**2*eta + 3822*eta - 7247 + 66*pi**2)/648}
+        O(p_s) poles S1..S5: [7*I*(-3*eta - 86)/216, I*(-63*eta - 50)/216, I*(94 - 27*eta)/216, 7*I*(2 - eta)/16, 4*I*(3*eta - 1)/9] ; CT A_C = {-2: I*(1 - eta)/3, -1: I*(-10*eta + 3*tau + 4)/18, 0: I*(-112*eta + 3*pi**2*eta + 30*tau - 3*pi**2 + 16)/108}
+        Pen[full] pole / (c Pen[Q] pole) = 1 ; Pen[full] = {-1: 8*I/3, 0: 16*I/9} ; phi_E = 4*I*tau/3 - 8*I/3
+   dAB (same, s1s2 = 1): bare p_s=0 A = {-2: I*(29 - 12*eta)/18, -1: I*(725 - 222*eta)/108, 0: I*(-3822*eta + 72*pi**2*eta - 174*pi**2 + 13997)/648}
+        O(p_s) poles S1..S5: [I*(21*eta + 386)/216, I*(63*eta + 50)/216, I*(27*eta + 122)/216, I*(7*eta - 22)/16, 4*I*(1 - 3*eta)/9] ; CT A_C = {-2: I*(eta - 4)/3, -1: 5*I*(eta - 4)/9, 0: I*(-3*pi**2*eta + 112*eta - 448 + 12*pi**2)/108}
+        Pen[full] pole / (c Pen[Q] pole) = 1 ; Pen[full] = {-1: 32*I/3, 0: 160*I/9} ; phi_E = None
+   sBA (same, s1s2 = 1): bare p_s=0 A = {-2: I*(4 - eta)/3, -1: I*(6 - 4*eta/3), 0: I*(-84*eta + pi**2*eta - 4*pi**2 + 396)/18}
+        O(p_s) poles S1..S5: [I*(22 - 15*eta)/24, I*(19*eta - 10)/24, I*(15*eta - 2)/24, I*(2 - 5*eta)/16, -4*I/3] ; CT A_C = {-2: I*(eta - 4)/3, -1: 5*I*(eta - 4)/9, 0: I*(-3*pi**2*eta + 112*eta - 448 + 12*pi**2)/108}
+        Pen[full] pole / (c Pen[Q] pole) = 1 ; Pen[full] = {-1: 32*I/3, 0: 160*I/9} ; phi_E = None
+   sAB (cross, s1s2 = -1): bare p_s=0 A = {-2: I*(eta - 1)/3, -1: I*(8*eta - 9)/6, 0: I*(-2*pi**2*eta + 168*eta - 201 + 2*pi**2)/36}
+        O(p_s) poles S1..S5: [I*(15*eta + 2)/24, I*(10 - 19*eta)/24, I*(-15*eta - 22)/24, 5*I*(eta - 2)/16, 4*I/3] ; CT A_C = {-2: I*(1 - eta)/3, -1: I*(-10*eta + 3*tau + 4)/18, 0: I*(-112*eta + 3*pi**2*eta + 30*tau - 3*pi**2 + 16)/108}
+        Pen[full] pole / (c Pen[Q] pole) = 1 ; Pen[full] = {-1: 8*I/3, 0: 16*I/9} ; phi_E = 4*I*tau/3 - 8*I/3
+   checks: gauge (eta) dependence of renormalized class: {-2: 0, -1: 0, 0: 0}
+           summed bare transversality A+B (p_s = 0): {-2: 0, -1: 0, 0: 0}
+           summed O(p_s) poles S1..S5: [0, 0, 0, -I/2, 0]  double: [0, 0, 0, 0, 0]
+           double pole / p1 = -3/2 (RG: 3/2) ; bare/CT double pole = -1/2 (R-operation: -1/2)
+   renormalized class (Feynman gauge, minimal CT as stated): {-2: -I, -1: I*(2*tau - 3)/6, 0: I*(20*tau + 69 + 108*zeta(3))/36}
+   gamma^(1)(-> P)/P-unit: x = tau/3 - 1/3   [p_s = 0 coefficient alone: x0 = tau/3 + 2/3]
+           tau = 2: x = 1/3 ; tau = 0, 1: -1/3, 0
+   finite part r2 (p_s = 0 Taylor coefficients, BJLW on-shell rules, q^2 = mu^2): -5*tau/18 - 3*zeta(3)/2 - 23/24 = -3.31697424362828
+           [p_s = 0 coefficient alone: r20 = -5*tau/18 - 65/24]
+   one-loop r^(1)(open Qt6-type -> P) in this scheme: -5/9
+-- Qt5 HV (same-line CT = full string)
+   dBA (cross, s1s2 = -1): bare p_s=0 A = {-2: I*(12*eta - 11)/18, -1: I*(222*eta - 347)/108, 0: I*(-72*pi**2*eta + 3822*eta - 7247 + 66*pi**2)/648}
+        O(p_s) poles S1..S5: [7*I*(-3*eta - 86)/216, I*(-63*eta - 50)/216, I*(94 - 27*eta)/216, 7*I*(2 - eta)/16, 4*I*(3*eta - 1)/9] ; CT A_C = {-2: I*(1 - eta)/3, -1: I*(-10*eta + 3*tau + 4)/18, 0: I*(-112*eta + 3*pi**2*eta + 30*tau - 3*pi**2 + 16)/108}
+        Pen[full] pole / (c Pen[Q] pole) = 1 ; Pen[full] = {-1: 8*I/3, 0: 16*I/9} ; phi_E = 4*I*tau/3 - 8*I/3
+   dAB (same, s1s2 = 1): bare p_s=0 A = {-2: I*(29 - 12*eta)/18, -1: I*(725 - 222*eta)/108, 0: I*(-3822*eta + 72*pi**2*eta - 174*pi**2 + 13997)/648}
+        O(p_s) poles S1..S5: [I*(21*eta + 386)/216, I*(63*eta + 50)/216, I*(27*eta + 122)/216, I*(7*eta - 22)/16, 4*I*(1 - 3*eta)/9] ; CT A_C = {-2: I*(eta - 4)/3, -1: 5*I*(eta - 4)/9, 0: I*(-3*pi**2*eta + 112*eta - 484 + 12*pi**2)/108}
+        Pen[full] pole / (c Pen[Q] pole) = 1 ; Pen[full] = {-1: 32*I/3, 0: 160*I/9} ; phi_E = 0
+   sBA (same, s1s2 = 1): bare p_s=0 A = {-2: I*(4 - eta)/3, -1: I*(6 - 4*eta/3), 0: I*(-84*eta + pi**2*eta - 4*pi**2 + 396)/18}
+        O(p_s) poles S1..S5: [I*(22 - 15*eta)/24, I*(19*eta - 10)/24, I*(15*eta - 2)/24, I*(2 - 5*eta)/16, -4*I/3] ; CT A_C = {-2: I*(eta - 4)/3, -1: 5*I*(eta - 4)/9, 0: I*(-3*pi**2*eta + 112*eta - 484 + 12*pi**2)/108}
+        Pen[full] pole / (c Pen[Q] pole) = 1 ; Pen[full] = {-1: 32*I/3, 0: 160*I/9} ; phi_E = 0
+   sAB (cross, s1s2 = -1): bare p_s=0 A = {-2: I*(eta - 1)/3, -1: I*(8*eta - 9)/6, 0: I*(-2*pi**2*eta + 168*eta - 201 + 2*pi**2)/36}
+        O(p_s) poles S1..S5: [I*(15*eta + 2)/24, I*(10 - 19*eta)/24, I*(-15*eta - 22)/24, 5*I*(eta - 2)/16, 4*I/3] ; CT A_C = {-2: I*(1 - eta)/3, -1: I*(-10*eta + 3*tau + 4)/18, 0: I*(-112*eta + 3*pi**2*eta + 30*tau - 3*pi**2 + 16)/108}
+        Pen[full] pole / (c Pen[Q] pole) = 1 ; Pen[full] = {-1: 8*I/3, 0: 16*I/9} ; phi_E = 4*I*tau/3 - 8*I/3
+   checks: gauge (eta) dependence of renormalized class: {-2: 0, -1: 0, 0: 0}
+           summed bare transversality A+B (p_s = 0): {-2: 0, -1: 0, 0: 0}
+           summed O(p_s) poles S1..S5: [0, 0, 0, -I/2, 0]  double: [0, 0, 0, 0, 0]
+           double pole / p1 = -3/2 (RG: 3/2) ; bare/CT double pole = -1/2 (R-operation: -1/2)
+   renormalized class (Feynman gauge, minimal CT as stated): {-2: -I, -1: I*(2*tau - 3)/6, 0: I*(20*tau + 45 + 108*zeta(3))/36}
+   gamma^(1)(-> P)/P-unit: x = tau/3 - 1/3   [p_s = 0 coefficient alone: x0 = tau/3 + 2/3]
+           tau = 2: x = 1/3 ; tau = 0, 1: -1/3, 0
+   finite part r2 (p_s = 0 Taylor coefficients, BJLW on-shell rules, q^2 = mu^2): -5*tau/18 - 3*zeta(3)/2 - 5/8 = -2.98364091029495
+           [p_s = 0 coefficient alone: r20 = -5*tau/18 - 19/8]
+   one-loop r^(1)(open Qt6-type -> P) in this scheme: -5/9
+-- Qt5 NDR
+   dBA (cross, s1s2 = -1): bare p_s=0 A = {-2: I*(12*eta - 11)/18, -1: I*(222*eta - 401)/108, 0: I*(-72*pi**2*eta + 3822*eta - 8057 + 66*pi**2)/648}
+        O(p_s) poles S1..S5: [I*(-21*eta - 530)/216, I*(-39*eta - 74)/216, I*(142 - 39*eta)/216, 7*I*(2 - eta)/16, 4*I*(3*eta - 1)/9] ; CT A_C = {-2: I*(1 - eta)/3, -1: 5*I*(1 - eta)/9, 0: I*(-112*eta + 3*pi**2*eta - 3*pi**2 + 76)/108}
+        Pen[full] pole / (c Pen[Q] pole) = 1 ; Pen[full] = {-1: 8*I/3, 0: 64*I/9} ; phi_E = 0
+   dAB (same, s1s2 = 1): bare p_s=0 A = {-2: I*(29 - 12*eta)/18, -1: I*(563 - 222*eta)/108, 0: I*(-3822*eta + 72*pi**2*eta - 174*pi**2 + 10163)/648}
+        O(p_s) poles S1..S5: [I*(21*eta + 314)/216, I*(39*eta + 74)/216, I*(39*eta + 74)/216, I*(7*eta - 22)/16, 4*I*(1 - 3*eta)/9] ; CT A_C = {-2: I*(eta - 4)/3, -1: 5*I*(eta - 4)/9, 0: I*(-3*pi**2*eta + 112*eta - 448 + 12*pi**2)/108}
+        Pen[full] pole / (c Pen[Q] pole) = 1 ; Pen[full] = {-1: 32*I/3, 0: 64*I/9} ; phi_E = None
+   sBA (same, s1s2 = 1): bare p_s=0 A = {-2: I*(4 - eta)/3, -1: 2*I*(7 - 2*eta)/3, 0: I*(-84*eta + pi**2*eta - 4*pi**2 + 288)/18}
+        O(p_s) poles S1..S5: [I*(22 - 15*eta)/24, I*(15*eta - 2)/24, I*(15*eta - 2)/24, I*(2 - 5*eta)/16, -4*I/3] ; CT A_C = {-2: I*(eta - 4)/3, -1: 5*I*(eta - 4)/9, 0: I*(-3*pi**2*eta + 112*eta - 448 + 12*pi**2)/108}
+        Pen[full] pole / (c Pen[Q] pole) = 1 ; Pen[full] = {-1: 32*I/3, 0: 64*I/9} ; phi_E = None
+   sAB (cross, s1s2 = -1): bare p_s=0 A = {-2: I*(eta - 1)/3, -1: I*(8*eta - 13)/6, 0: I*(-2*pi**2*eta + 168*eta - 297 + 2*pi**2)/36}
+        O(p_s) poles S1..S5: [I*(15*eta + 2)/24, I*(2 - 15*eta)/24, I*(-15*eta - 22)/24, 5*I*(eta - 2)/16, 4*I/3] ; CT A_C = {-2: I*(1 - eta)/3, -1: 5*I*(1 - eta)/9, 0: I*(-112*eta + 3*pi**2*eta - 3*pi**2 + 76)/108}
+        Pen[full] pole / (c Pen[Q] pole) = 1 ; Pen[full] = {-1: 8*I/3, 0: 64*I/9} ; phi_E = 0
+   checks: gauge (eta) dependence of renormalized class: {-2: 0, -1: 0, 0: 0}
+           summed bare transversality A+B (p_s = 0): {-2: 0, -1: 0, 0: 0}
+           summed O(p_s) poles S1..S5: [0, 0, 0, -I/2, 0]  double: [0, 0, 0, 0, 0]
+           double pole / p1 = -3/2 (RG: 3/2) ; bare/CT double pole = -1/2 (R-operation: -1/2)
+   renormalized class (Feynman gauge, minimal CT as stated): {-2: -I, -1: -11*I/6, 0: I*(-44 + 27*zeta(3))/9}
+   gamma^(1)(-> P)/P-unit: x = -11/3   [p_s = 0 coefficient alone: x0 = -8/3]
+   finite part r2 (p_s = 0 Taylor coefficients, BJLW on-shell rules, q^2 = mu^2): 22/9 - 3*zeta(3)/2 = 0.641359089705053
+           [p_s = 0 coefficient alone: r20 = 25/36]
+   one-loop r^(1)(open Qt6-type -> P) in this scheme: -5/9
+== relations ==
+  Q1: x_HV(tau) - x_NDR = tau/3 + 8/3 ; BJLW [Delta r, gamma0]: Delta r_12(tau) gamma0_2P - gamma0_12 Delta r_2P = (tau+2)/2*2/3 + 6/3 = tau/3 + 8/3
+  Q1: BJLW Table 5: x_HV(tau=2) = 1, x_NDR = -7/3 ; RG tau slope 1/3 (delta r_{Q1Q2} = 1/2 per tau, gamma0_2P = 2/3)
+  Qt5: x_HV(tau) = tau/3 - 1/3, x_NDR = -11/3 ; BJLW Table 5 (f part of the Q5 row, eq. 5.11 Q5 = Qt5): HV 1/3 (tau = 2), NDR -11/3
+  Q1: Delta r^(2)(->P)|class = r2_HV(tau) - r2_NDR - Delta r^(1)_{12}(tau) r^(1)_NDR(2->P),  Delta r_12 = tau/2 + 1, r^(1)_NDR = -2/9:
+       on-shell rules: 17/72 - tau/6  (tau=2: -7/72 = -0.0972222222222222) ; p_s = 0 alone: -tau/6 - 1/72 (tau=2: -25/72)
+  Qt5: Delta r^(2)(->P)|class = r2_HV(tau) - r2_NDR - Delta r^(1)_{12}(tau) r^(1)_NDR(2->P),  Delta r_12 = tau/2 + 5, r^(1)_NDR = -5/9:
+       on-shell rules: -5/8  (tau=2: -5/8 = -0.625000000000000) ; p_s = 0 alone: -5/8 (tau=2: -5/8)

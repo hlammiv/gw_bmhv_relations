@@ -1,0 +1,3 @@
+   FORM GN_L1_d0t0P1 0.5s
+[1] {Cx2} w=1  c:C#0>co[p] c:ci>C#1[p] c:C#1>C#0[k1] g:C#0>C#1[k1+-p] dress={} ct3s=[]
+configs 1, total 1s

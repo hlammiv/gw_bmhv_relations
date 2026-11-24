@@ -1,0 +1,6 @@
+[PASS] (1) full-space reduction formula = direct D-reduction, ranks <= 6, 6 power sets
+[PASS] (2) hat-space contraction H(r,s,j) = explicit tensor enumeration at integer m (m=1..4)
+   m=2  <x> 0.34198/0.34194  <y^2> 0.01560/0.01562  <x^2> 0.17152/0.17150  <x y^2> 0.00794/0.00795 (MC/exact)
+   m=3  <x> 0.42908/0.42904  <y^2> 0.05112/0.05114  <x^2> 0.24112/0.24097  <x y^2> 0.02995/0.02995 (MC/exact)
+[PASS] (3) Monte-Carlo check of second and fourth hat moments at fixed q.p (sphere in R^{4+m})
+ALL True

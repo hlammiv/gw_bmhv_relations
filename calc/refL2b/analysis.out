@@ -1,0 +1,45 @@
+one loop (renormalised): s1 N = -L*xi + xi ; s1 B = -L*xi + 11*xi/6 + 7/6
+  T_YM = L*(13/6 - xi/2) - xi**2/4 - xi/2 - 97/36 ; T_F N = 10/9 - 2*L/3 ; T_F B = 35/18 - 2*L/3
+one-loop z_psi = s1_B - s1_N                                   CONFIRMED   [computed (5*xi + 7)/6 ; claimed (5*xi + 7)/6]
+one-loop z_G   = T_F,B - T_F,N                                 CONFIRMED   [computed 5/6 ; claimed 5/6]
+
+== (b) locality after the one-loop conversion
+gluon T  C_A S_2: L coefficient of B-N                         CONFIRMED   [computed -5*xi/12 ; claimed -5*xi/12]
+gluon T  C_A S_2: remainder L-free (L, L^2 coeff at eps^0,-1)  CONFIRMED   [computed 0 ; claimed 0]
+gluon T  C_A S_2: remainder pole                               CONFIRMED   [computed xi*(3*xi - 1)/72 ; claimed xi*(3*xi - 1)/72]
+gluon T  C_A S_2: remainder constant                           CONFIRMED   [computed -(30*xi**2 - 337*xi - 747)/864 ; claimed -(30*xi**2 - 337*xi - 747)/864]
+gluon T  C_A S_2: double pole of B-N                           CONFIRMED   [computed 0 ; claimed 0]
+gluon N  C_A S_2: NDR N identically 0                          CONFIRMED   [computed 0 ; claimed 0]
+gluon N  C_A S_2: BMHV pole                                    CONFIRMED   [computed (4*xi + 13)/36 ; claimed (4*xi + 13)/36]
+gluon N  C_A S_2: BMHV N_fin                                   CONFIRMED   [computed -(67*xi + 73)/1080 ; claimed -(67*xi + 73)/1080]
+gluon N  C_A S_2: no L                                         CONFIRMED   [computed 0 ; claimed 0]
+fermion C2^2: L coefficient of B-N                             CONFIRMED   [computed -xi*(5*xi + 7)/6 ; claimed -xi*(5*xi + 7)/6]
+fermion C2^2: remainder L-free                                 CONFIRMED   [computed 0 ; claimed 0]
+fermion C2^2: remainder pole                                   CONFIRMED   [computed xi*(5*xi - 1)/24 ; claimed xi*(5*xi - 1)/24]
+fermion C2^2: remainder constant                               CONFIRMED   [computed (879*xi**2 + 3212*xi - 3691)/2880 ; claimed (879*xi**2 + 3212*xi - 3691)/2880]
+fermion C2^2: zeta3, zeta2 cancel in B-N                       CONFIRMED   [computed 0 ; claimed 0]
+fermion C2CA: L coefficient of B-N                             CONFIRMED   [computed 0 ; claimed 0]
+fermion C2CA: remainder L-free                                 CONFIRMED   [computed 0 ; claimed 0]
+fermion C2CA: remainder pole                                   CONFIRMED   [computed -(3*xi**2 + 9*xi + 11)/18 ; claimed -(3*xi**2 + 9*xi + 11)/18]
+fermion C2CA: remainder constant                               CONFIRMED   [computed -(591*xi**2 - 12762*xi - 66229)/17280 ; claimed -(591*xi**2 - 12762*xi - 66229)/17280]
+fermion C2CA: zeta3, zeta2 cancel in B-N                       CONFIRMED   [computed 0 ; claimed 0]
+
+== (a) poles and two-loop anomalous dimensions (RG equation on renormalised functions)
+  NDR gamma_G C_A S_2 = 5/2
+  NDR gamma_G C_A S_2 is L independent                         CONFIRMED   [computed 0 ; claimed 0]
+  NDR gamma_G C_A S_2                                          CONFIRMED   [computed 5/2 ; claimed 5/2]
+  NDR gamma_psi C2^2 (L-indep: True)                           CONFIRMED   [computed -3/2 ; claimed -3/2]
+  NDR gamma_psi C2 CA (L-indep: True)                          CONFIRMED   [computed (xi**2 + 8*xi + 25)/4 ; claimed (xi**2 + 8*xi + 25)/4]
+  BMHV gamma_G C_A S_2 = 5/4
+  BMHV gamma_G C_A S_2 is L independent                        CONFIRMED   [computed 0 ; claimed 0]
+  BMHV gamma_G C_A S_2                                         CONFIRMED   [computed 5/4 ; claimed 5/4]
+  BMHV gamma_psi C2^2 (L-indep: True)                          CONFIRMED   [computed -3/2 ; claimed -3/2]
+  BMHV gamma_psi C2 CA (L-indep: True)                         CONFIRMED   [computed -(6*xi**2 - 27*xi - 71)/36 ; claimed -(6*xi**2 - 27*xi - 71)/36]
+NDR gluon T C_A S_2 single pole = gamma_G/2 (LV: 5/2 C_A n_f, n_f->S_2) CONFIRMED   [computed 5/4 ; claimed 5/4]
+NDR gluon T C_A S_2 double pole (RG)                           CONFIRMED   [computed -(2*xi + 3)/6 ; claimed -(2*xi + 3)/6]
+NDR fermion C2CA single pole (LV/CR gamma_2 = 25/4+2xi+xi^2/4)/2 CONFIRMED   [computed (xi**2 + 8*xi + 25)/8 ; claimed (xi**2 + 8*xi + 25)/8]
+NDR fermion C2^2 single pole (-3/2)/2                          CONFIRMED   [computed -3/4 ; claimed -3/4]
+NDR renormalised C2^2 = Chetyrkin-Retey Sigma_V^(2) C_F^2      CONFIRMED   [computed (4*L**2*xi**2 - 8*L*xi**2 + 12*L - 5)/8 ; claimed (4*L**2*xi**2 - 8*L*xi**2 + 12*L - 5)/8]
+NDR renormalised C2CA = Chetyrkin-Retey Sigma_V^(2) C_F C_A    CONFIRMED   [computed -(-2*L**2*xi**2 - 6*L**2*xi + 6*L*xi**2 + 28*L*xi + 50*L - 9*xi**2 + 24*xi*z3 - 52*xi + 24*z3 - 82)/8 ; claimed -(-2*L**2*xi**2 - 6*L**2*xi + 6*L*xi**2 + 28*L*xi + 50*L - 9*xi**2 + 24*xi*z3 - 52*xi + 24*z3 - 82)/8]
+xi=1: BMHV T C_A S_2 (trackL two engines)                      CONFIRMED   [computed (360*L**2 - 1932*L + 1728*z3 + 2873)/432 ; claimed (360*L**2 - 1932*L + 1728*z3 + 2873)/432]
+xi=1: BMHV T pole (KS 23/18)                                   CONFIRMED   [computed 23/18 ; claimed 23/18]

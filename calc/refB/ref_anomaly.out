@@ -1,0 +1,18 @@
+n=2: tr[g^0 g^1 g^2 g^3 g5] = 0.000-4.000j   (so tr[g^m g^n g^r g^s g5] = -4i eps^(mnrs) with eps^(0123)=+1)
+      vertex identity  i qbar-slash g5 = i p'slash g5 + g5 i pslash - 2i g5 phat-slash : 4.4e-16
+      pointwise reduction T D1D2D3/phat^2 independent of p: max rel spread 6.4e-15
+      <d.j5> / [(e^2/2pi^2) E.B]                 = [1.-0.j 1.+0.j 1.-0.j 1.+0.j 1.+0.j 1.-0.j]
+      <d.j5> / [(e^2/16pi^2) eps^{mnrs}F_mn F_rs] = [-1.+0.j -1.-0.j -1.+0.j -1.-0.j -1.-0.j -1.+0.j]  (eps^{0123}=+1)
+      eps^{mnrs}F_mn F_rs / E.B                   = [-8.+0.j -8.-0.j -8.-0.j -8.-0.j -8.-0.j -8.-0.j]  (eps^{0123}=+1: -8)
+n=4: tr[g^0 g^1 g^2 g^3 g5] = 0.000-4.000j   (so tr[g^m g^n g^r g^s g5] = -4i eps^(mnrs) with eps^(0123)=+1)
+      vertex identity  i qbar-slash g5 = i p'slash g5 + g5 i pslash - 2i g5 phat-slash : 4.4e-16
+      pointwise reduction T D1D2D3/phat^2 independent of p: max rel spread 9.3e-15
+      <d.j5> / [(e^2/2pi^2) E.B]                 = [1.-0.j 1.-0.j 1.+0.j 1.-0.j 1.-0.j 1.+0.j]
+      <d.j5> / [(e^2/16pi^2) eps^{mnrs}F_mn F_rs] = [-1.+0.j -1.+0.j -1.-0.j -1.+0.j -1.+0.j -1.-0.j]  (eps^{0123}=+1)
+      eps^{mnrs}F_mn F_rs / E.B                   = [-8.+0.j -8.+0.j -8.-0.j -8.+0.j -8.-0.j -8.+0.j]  (eps^{0123}=+1: -8)
+J_E = lim (n/d) int d^dl/(2pi)^d l^2/(l^2+Delta)^3 = -1/(32*pi**2)
+   eps= 0.30: 32 pi^2 J_E (hat-first, then honest 4D integral) = -1.635493
+   eps= 0.10: 32 pi^2 J_E (hat-first, then honest 4D integral) = -1.162028
+   eps= 0.03: 32 pi^2 J_E (hat-first, then honest 4D integral) = -1.044382
+   eps= 0.01: 32 pi^2 J_E (hat-first, then honest 4D integral) = -1.014417
+=> J_E -> -1/(32 pi^2), hence  <d_mu j5^mu> = +(e^2/2pi^2) E.B  [kappa printed above]

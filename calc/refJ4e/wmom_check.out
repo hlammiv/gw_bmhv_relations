@@ -1,0 +1,26 @@
+E[Pu.Pu] = {(1, 0, 0): 3/N}  expected 3/N
+E[(Pu.Pu)^2] = {(2, 0, 0): 15/(N*(N + 2))}  expected 15/(N(N+2))
+   (1, 1, 0) {(1, 1, 0): 3*(3*N + 1)/(N*(N - 1)*(N + 2)), (0, 0, 2): 6*(N - 3)/(N*(N - 1)*(N + 2))}
+   (0, 0, 2) {(1, 1, 0): 3*(N - 3)/(N*(N - 1)*(N + 2)), (0, 0, 2): 6*(2*N - 1)/(N*(N - 1)*(N + 2))}
+  r=N=3 identity for (2, 2) True
+  r=N=3 identity for (4, 2) True
+  r=N=3 identity for (3, 3) True
+  r=N=3 identity for (4, 4) True
+  r=N=3 identity for (6, 2) True
+  r=N=3 identity for (5, 3) True
+  r=N=3 identity for (6, 6) True
+  r=N=3 identity for (8, 4) True
+  r=N=5 identity for (2, 2) True
+  r=N=5 identity for (4, 2) True
+  r=N=5 identity for (3, 3) True
+  r=N=5 identity for (4, 4) True
+  r=N=5 identity for (6, 2) True
+  r=N=5 identity for (5, 3) True
+  r=N=5 identity for (6, 6) True
+  r=N=5 identity for (8, 4) True
+  r=0 zero: True
+  MC (4, 2) (2, 1, 0) 36.763 exact 37.156
+  MC (4, 2) (1, 0, 2) 16.837 exact 17.156
+  MC (4, 4) (2, 2, 0) 59.018 exact 59.239
+  MC (4, 4) (1, 1, 2) 27.554 exact 27.678
+  MC (4, 4) (0, 0, 4) 16.546 exact 16.591

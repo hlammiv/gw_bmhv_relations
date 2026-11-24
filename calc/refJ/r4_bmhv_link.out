@@ -1,0 +1,6 @@
+  khat=[-1.222  0.245]: Tr[alpha g5 D_BMHV^-1 i khat-slash] = -2.6265683088-0.4339654341j ;  2 x mu Tr_4[alpha g5 (D_A+mu)^-1] = -2.6265683088-0.4339654341j   (8x8 rep: tr 1 = 2 x 4)
+  khat=[-1.171 -0.948]: Tr[alpha g5 D_BMHV^-1 i khat-slash] = -1.9980360747-2.5087808603j ;  2 x mu Tr_4[alpha g5 (D_A+mu)^-1] = -1.9980360747-2.5087808603j   (8x8 rep: tr 1 = 2 x 4)
+  khat=[-0.048  1.409]: Tr[alpha g5 D_BMHV^-1 i khat-slash] = -2.6968775956-1.8192243758j ;  2 x mu Tr_4[alpha g5 (D_A+mu)^-1] = -2.6968775956-1.8192243758j   (8x8 rep: tr 1 = 2 x 4)
+  integrand-level identity  delta W_BMHV = -Int d^{-2eps}khat J_|khat| : PASS
+  direct d-dim: 16pi^2 Int khat^2/(k^2+Delta)^2 -> Delta;   lemma: g(0+) - [g]_s^0 = 0 - (-Delta) = Delta
+  => for n=1:  -Int d^{-2eps}khat J = -(-2i p_mu) Int_x [x(1-x)p^2] = (i/3) p^2 p_mu = [J_m]_{m^0}; the m^2(ln Lam^2 - ln m^2 - 1) piece is annihilated.

@@ -1,0 +1,50 @@
+(a) k-hat averaged integrand at fixed proper times vs explicit Fock matrices
+  n=1, s=1.3, t=0.45:  imag part 0.0e+00
+   <psi_1|Sigma~|a_1^dag> / closed form: +1.0000000000 vs +1.0000000000  diff -4.4e-16  OK
+   <F_1|Sigma~|0> (F2/b3 control) / closed form: +1.0000000000 vs +1.0000000000  diff -1.2e-15  OK
+   <psi_1|c.dhat|a_1^dag>/sqrt(w/2): +1.0000000000 vs +1.0000000000  diff +0.0e+00  OK
+   <psi_1|X|a_1^dag>/sqrt(w/2): +1.0000000000 vs +1.0000000000  diff -1.1e-16  OK
+  n=1, s=0.8, t=1.1:  imag part 0.0e+00
+   <psi_1|Sigma~|a_1^dag> / closed form: +1.0000000000 vs +1.0000000000  diff -5.2e-14  OK
+   <F_1|Sigma~|0> (F2/b3 control) / closed form: +1.0000000000 vs +1.0000000000  diff +1.0e-13  OK
+   <psi_1|c.dhat|a_1^dag>/sqrt(w/2): +1.0000000000 vs +1.0000000000  diff +0.0e+00  OK
+   <psi_1|X|a_1^dag>/sqrt(w/2): +1.0000000000 vs +1.0000000000  diff -1.1e-16  OK
+  n=2, s=1.6, t=0.5:  imag part 0.0e+00
+   <psi_1|Sigma~|a_1^dag> / closed form: +1.0000000000 vs +1.0000000000  diff -8.9e-16  OK
+   <F_1|Sigma~|0> (F2/b3 control) / closed form: +1.0000000000 vs +1.0000000000  diff -1.3e-15  OK
+   <psi_1|c.dhat|a_1^dag>/sqrt(w/2): +1.0000000000 vs +1.0000000000  diff +0.0e+00  OK
+   <psi_1|X|a_1^dag>/sqrt(w/2): +1.0000000000 vs +1.0000000000  diff -1.1e-16  OK
+
+(b) pole of K_FB (alpha_M + alpha_c) and control K_F (alpha_M - alpha_c), p^2 = 1
+  w/p^2 = 0.3
+     K_FB: (K - K_ref)(n) = -2.17452, -2.12830, -2.10918, -2.10060, -2.08538, -2.07873, -2.06738, -2.05251
+   K_FB remainder continuous through n=0 (n<0 vs n>0 cubic extrapolation): -2.0926623840 vs -2.0926623486  diff -3.5e-08  OK
+   K_FB residue  n*K_ref(n->0): -5.0000000167 vs -5.0000000000  diff -1.7e-08  OK
+     K_F : (K - K_ref)(n) = +0.36116, +0.17391, +0.08551, +0.04242, -0.04180, -0.08303, -0.16398, -0.32119
+   K_F  remainder continuous through n=0 (n<0 vs n>0 cubic extrapolation): -0.0000042132 vs -0.0000017785  diff -2.4e-06  OK
+   K_F  remainder is O(n): value at n=0: -0.0000029959 vs +0.0000000000  diff -3.0e-06  OK
+   K_F  residue  K_ref(n->0): -3.0000000129 vs -3.0000000000  diff -1.3e-08  OK
+   raw K_FB(n=-0.6) vs K_ref + diff (raw truncated at T=e^14: tail ~ T^-0.7): +9.1659953399 vs +9.1663258450  diff -3.3e-04  OK
+  w/p^2 = 1.0
+     K_FB: (K - K_ref)(n) = -4.03430, -4.02835, -4.03340, -4.03795, -4.05118, -4.05990, -4.08163, -4.14304
+   K_FB remainder continuous through n=0 (n<0 vs n>0 cubic extrapolation): -4.0438665906 vs -4.0438655658  diff -1.0e-06  OK
+   K_FB residue  n*K_ref(n->0): -5.0000000167 vs -5.0000000000  diff -1.7e-08  OK
+     K_F : (K - K_ref)(n) = +0.61265, +0.30230, +0.15050, +0.07513, -0.07499, -0.14991, -0.29995, -0.60326
+   K_F  remainder continuous through n=0 (n<0 vs n>0 cubic extrapolation): -0.0000019440 vs +0.0000024699  diff -4.4e-06  OK
+   K_F  remainder is O(n): value at n=0: +0.0000002629 vs +0.0000000000  diff +2.6e-07  OK
+   K_F  residue  K_ref(n->0): -3.0000000129 vs -3.0000000000  diff -1.3e-08  OK
+   raw K_FB(n=-0.6) vs K_ref + diff (raw truncated at T=e^14: tail ~ T^-0.7): +7.3672105709 vs +7.3675410760  diff -3.3e-04  OK
+  w/p^2 = 5.0
+     K_FB: (K - K_ref)(n) = -7.06839, -7.27705, -7.40338, -7.47238, -7.62263, -7.70413, -7.88061, -8.29210
+   K_FB remainder continuous through n=0 (n<0 vs n>0 cubic extrapolation): -7.5454000504 vs -7.5453925205  diff -7.5e-06  OK
+   K_FB residue  n*K_ref(n->0): -5.0000000167 vs -5.0000000000  diff -1.7e-08  OK
+     K_F : (K - K_ref)(n) = +0.98692, +0.50400, +0.25545, +0.12869, -0.13085, -0.26407, -0.53863, -1.12742
+   K_F  remainder continuous through n=0 (n<0 vs n>0 cubic extrapolation): +0.0000140871 vs +0.0000274326  diff -1.3e-05  OK
+   K_F  remainder is O(n): value at n=0: +0.0000207598 vs +0.0000000000  diff +2.1e-05  OK
+   K_F  residue  K_ref(n->0): -3.0000000129 vs -3.0000000000  diff -1.3e-08  OK
+   raw K_FB(n=-0.6) vs K_ref + diff (raw truncated at T=e^14: tail ~ T^-0.7): +4.8920826944 vs +4.8924131995  diff -3.3e-04  OK
+
+Result: residues -5 (alpha_M+alpha_c) and -3 (alpha_M-alpha_c) => alpha_c = 1 = alpha_K, alpha_M = 4 (Feynman):
+        the pole of Sigma on the level space is -e^2(4pi)^-2(-2/n)[ i pslash + c.dhat + 4X ] = d-dim QED with X as mass.
+
+ALL OK

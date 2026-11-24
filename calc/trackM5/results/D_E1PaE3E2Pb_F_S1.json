@@ -1,0 +1,1 @@
+{"seq": ["E1", "Pa", "E3", "E2", "Pb"], "part": "F", "reg": "S1", "P": "(+JH(1,1)*JS(1,1)*qq^2*(rat(4*ep,4*ep^2-12*ep+9))+JH(1,1)*JS(1,1)*pq^2*qq*(rat(4*ep,4*ep^2-12*ep+9))+JH(1,2)*JS(1,1)*qq^2*(rat(-4*ep^2+8*ep,4*ep^2-12*ep+9))+JH(1,2)*JS(1,1)*pq^2*qq*(rat(-4*ep^2+8*ep,4*ep^2-12*ep+9)))"}

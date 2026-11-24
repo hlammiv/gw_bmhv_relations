@@ -1,0 +1,24 @@
+== kernels (units 1/4pi)
+   K^R_mu(p) = (0.0000-1.0000j) p_mu + (-1.0000-0.0000j) eps_(mu nu) p_nu
+   K^L_mu(p) = (0.0000+1.0000j) p_mu + (-1.0000+0.0000j) eps_(mu nu) p_nu
+   K^RL_(mu nu) = [[1j, (1+0j)], [(-1+0j), 1j]]
+   K^LR_(mu nu) = [[-1j, (1+0j)], [(-1+0j), -1j]]
+== sterile partner (R-only), non-abelian N=3
+[PASS] Delta_even + delta[(1/8pi) Int tr A_mu A_mu] = 0  (Jackiw-Rajaraman a: 0 -> 1): |lhs|=2.501e-12  (scale 7.492e+01)
+   Delta_odd / Int eps_(mu nu) tr[alpha d_mu A_nu] = (-2.0045858934336277e-16-1j)   (units 1/4pi; consistent anomaly, covariant one is twice this)
+[PASS] Delta_odd = -i (1/4pi) eps tr[alpha d_mu A_nu]: |lhs|=2.005e-16  (scale 1.000e+00)
+[PASS] WZ: delta_a Delta[b] - delta_b Delta[a] = Delta[-i[a,b]]: |lhs|=4.687e-13  (scale 7.880e+02)
+== partner in a representation L (general R,L)
+[PASS] Delta_even + delta[(1/8pi) tr (R-L)^2] = 0  (trackA: sum (c_+ - c_-)^2): |lhs|=4.519e-12  (scale 7.602e+01)
+[PASS] WZ, general: |lhs|=1.137e-12  (scale 2.421e+03)
+[PASS] vector-like R=L: Delta_even = 0: |lhs|=1.676e-14  (scale 7.602e+01)
+   vector-like R=L=V: Delta_odd / Int eps tr[alpha_A (d_mu V_nu + (i/2)[V_mu,V_nu])] = (-5.406414093156216e-16-2.000000000000001j)
+[PASS] vector-like: covariant 2D axial anomaly, coefficient -2i (alpha_A=2 alpha: -2i alpha (1/2pi) F_12 per Dirac fermion): |lhs|=1.040e-15  (scale 1.000e+00)
+== lattice-regulated Jacobian, O(alpha A), momentum sum on an L x L lattice (naive fermion)
+   prediction: 4 species x even part of the continuum kernel = -4i p_mu ; odd part cancels.  (need p << m << 1)
+   L=512 m=0.4 p=[0.01227 0.02454]: K_lat/p = [0.-3.67553j 0.-3.67527j]   (p/m = 0.069)
+   L=1024 m=0.2 p=[0.00614 0.01227]: K_lat/p = [-0.-3.91566j -0.-3.9156j ]   (p/m = 0.069)
+   L=2048 m=0.1 p=[0.00307 0.00614]: K_lat/p = [-0.-3.97674j  0.-3.97672j]   (p/m = 0.069)
+   L=4096 m=0.05 p=[0.00153 0.00307]: K_lat/p = [ 0.-3.99186j -0.-3.99185j]   (p/m = 0.069)
+[PASS] lattice: K_lat_mu -> -4i p_mu at the smallest m (deviation ~ m^2): |lhs|=8.146e-03  (scale 1.000e+00)
+ALL PASS

@@ -1,0 +1,14 @@
+one loop triangle T   predicted O(eps) pq coefficient 4/3, M5 assemble.out 4/3, agree True
+one loop kinetic KIN  predicted O(eps) pq coefficient -4, M5 assemble.out -4, agree True
+
+TrY7: K3 = sum X_j = 0 (F9)
+   row X_3: c (coefficient of p.q in F at eps^0) = -xi*(xi + 3)/2
+   row X_2: c (coefficient of p.q in F at eps^0) = 2*xi*(xi + 3)/3
+   row X_1: c (coefficient of p.q in F at eps^0) = -xi*(xi + 3)/6
+   total c at eps^0 = 0
+
+TrY5TrY2: K3 = sum X_j = 0 (F9)
+   row X_3: c (coefficient of p.q in F at eps^0) = -(3*xi**2 + 4*xi + 153)/60
+   row X_2: c (coefficient of p.q in F at eps^0) = (3*xi**2 + 4*xi + 153)/45
+   row X_1: c (coefficient of p.q in F at eps^0) = -(3*xi**2 + 4*xi + 153)/180
+   total c at eps^0 = 0

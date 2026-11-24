@@ -1,0 +1,303 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,slashed,geometry,hyperref,booktabs,array,enumitem}
+\geometry{margin=1in}
+\newcommand{\gf}{\gamma_5}
+\newcommand{\pb}{\bar p}
+\newcommand{\ph}{\hat p}
+\newcommand{\sla}[1]{\slashed{#1}}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\st}[1]{\textsf{[#1]}}
+\newcommand{\eps}{\varepsilon}
+\newtheorem{prop}{Proposition}
+\newtheorem{lem}{Lemma}
+\theoremstyle{remark}
+\newtheorem{rem}{Remark}
+\title{Track G: the reverse export.\\ Is there a lattice fermion that borrows the BMHV idea?}
+\date{\today}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Status labels.} \st{P} proven here (short proof in the text). \st{V:\,g$n$} verified by script \texttt{calc/trackG/g$n$\_*.py}
+(every script asserts and exits non-zero on failure; \texttt{run\_all.sh} runs all of them). \st{L} read in a paper in \texttt{papers/} (arXiv number given).
+\st{M} quoted from memory, not in \texttt{papers/}, not checked against a source.
+\st{W} reference located by the referee through a web search (abstract or search excerpt only); neither the referee nor I have read the paper.
+\st{R} computed by the referee, \texttt{calc/refG/}. \st{A} analogy. \st{O} open.
+
+\noindent\emph{Revised after the referee report} (\texttt{referee\_report.md}); changes are listed at the end.
+
+\section*{Summary}
+The question was whether a lattice fermion can remove doublers or break chirality by a term that \emph{vanishes exactly on the physical states}, as the BMHV
+term $i\sla{\ph}$ does, and so keep Wilson-like simplicity without the $1/a$ additive mass renormalization.
+\begin{enumerate}[nosep]
+\item \textbf{Negative for a new Wilson-cost fermion.} The BMHV term does two things that are separate on the lattice. It does \emph{not} remove doublers (the continuum has none), and a term that vanishes exactly on a momentum-independent, $\gf$-invariant, conserved sector cannot remove them on a lattice either
+(Prop.~\ref{prop:nogoA}; nearly a tautology). And it is not evanescence that protects the fermion mass in BMHV. For massless fermions with gauge vertices the Clifford grading $\gamma\to-\gamma$ does, in vector \emph{and} chiral theories, with or without a scale in the regulator (Prop.~\ref{prop:grading});
+an evanescent term that is even under the grading generates a power-divergent mass (\st{V:\,g5(C)}).
+The free sterile partner of the chiral theory is not needed for the mass; it protects the evanescent kinetic block, and only for the vertex $\bar\gamma^\mu P_R$ (Prop.~\ref{prop:schur}).
+Scalelessness is an independent sufficient reason for the fermion mass in dimensional regularization, not the necessary one; it is the only reason for the absence of a gauge-boson mass counterterm.
+\item \textbf{The lattice already has all three ingredients}, each with its known price. The grading is site parity: operators that connect only even to odd sites (naive, staggered, Wilson fermions on the ``central branch'' $M=0$; \st{W} Misumi--Yumoto, arXiv:2005.08857). I verify at one loop in 4D that the central-branch self-energy vanishes at the species point after integration; the price is $\binom{d}{d/2}$ species and an $O(a)$ rotation-breaking term inside each species.
+The free partner is the Golterman--Petcher shift symmetry of a neutral spectator (Borrelli et al.\ 1990 keep the link in the Wilson term and do not have it; it appears only in their note added in proof) in the Wilson--Yukawa and gauge-fixing (``Rome'') approach, with a gauge-non-invariant Wilson term and a $1/a^2$ gauge-boson mass counterterm.
+The third, a symmetry-breaking effect that vanishes in a limit controlled by a parameter other than the cutoff, is the domain-wall fermion at finite extent $L_s$ ($m_{\rm res}\sim e^{-\alpha L_s}$, no tuning, no exact symmetry). If the question is ``is there a lattice fermion that borrows the BMHV idea'', the honest answer is: yes, and it is the domain wall (Sec.~\ref{sec:dw}); it is not Wilson-like in cost.
+\item \textbf{Everything else I tried is dead:} Wilson terms that vanish faster at $p=0$ or identically in a neighbourhood, a Wilson term living only in extra dimensions, an anisotropic one-link operator with two species in 4D, and bosonic ``massless minus heavy'' towers.
+\item \textbf{No-go.} Only a conditional classification (Sec.~\ref{sec:nogo}), not a theorem.
+\item \textbf{Weaker export} (organizing lattice perturbation theory like evanescent-operator calculus): the lattice already has the structure; I found nothing to export.
+\end{enumerate}
+I make no novelty claim. The central-branch and minimally doubled results are in the literature (\st{W}: arXiv:2005.08857, 1910.09604, 1006.2009); they have since been added to \texttt{papers/} and read (J14: \texttt{notes/reading\_J14.md}, refereed in \texttt{notes/referee\_reading\_J14.md}).
+
+\section{Conventions}
+Euclidean, hermitian $\gamma_\mu$, lattice spacing $a=1$ unless shown. A free lattice operator is $D(p)=i\gamma_\mu v_\mu(p)+W(p)$, $S=D^{-1}$, $R=\gf\{\gf,S\}=2W/(v^2+W^2)$ when $[W,\gf]=0$.
+The Wilson family is
+\begin{equation}
+D_M(p)=\sum_\mu\big[i\gamma_\mu\sin p_\mu-r\cos p_\mu\big]+M ,\label{eq:DM}
+\end{equation}
+massless at $p=0$ for $M=dr$ (Wilson). $\Pi=(\pi,\dots,\pi)$, $\eps(x)=(-1)^{\sum_\mu x_\mu}$. Species are the zeros $z$ of $v$ with $W(z)=0$; $\chi_z=\mathrm{sign}\det\partial v(z)$.
+
+\paragraph{Perturbation theory.} Operators of the form $D(p)=C_0+\sum_\mu\sum_{n\neq0}C_{\mu n}e^{inp_\mu}$ ($C$ matrices) are gauged with straight $n$-link paths, $U_\mu(x)=e^{igA_\mu(x+\hat\mu/2)}$. Expanding the path product gives the one-photon vertex
+(fermion $p\to p'$, photon $k=p'-p$) and the contracted two-photon vertex
+\begin{equation}
+V_\mu(p',p)=\sum_n iC_{\mu n}\,e^{in(p+p')_\mu/2}\,\frac{\sin(nk_\mu/2)}{\sin(k_\mu/2)},\qquad
+T_\mu(p;k)=-\frac12\sum_nC_{\mu n}e^{inp_\mu}\frac{\sin^2(nk_\mu/2)}{\sin^2(k_\mu/2)},
+\end{equation}
+and, in Feynman gauge with $G(k)=1/\hat k^2$, $\hat k_\mu=2\sin(k_\mu/2)$,
+\begin{equation}
+\Sigma(p)=g^2\sum_\mu\int_{\rm BZ}\!\frac{d^4k}{(2\pi)^4}\,G(k)\Big[T_\mu(p;k)-V_\mu(p,p+k)\,S(p+k)\,V_\mu(p+k,p)\Big],\qquad D_{\rm eff}=D+\Sigma .\label{eq:sigma}
+\end{equation}
+\st{V:\,g3(0)} The vertex formulas are checked against the numerical expansion of an explicit gauged hopping matrix for $n=1,2,-2,3$, and the Ward identity $\sum_\mu\hat k_\mu V_\mu(p+k,p)=D(p+k)-D(p)$ for every operator used.
+A scalar part of $\Sigma$ at a species point is the additive mass in units of $g^2/a$ (for SU($N$) multiply by $C_F$).
+
+\section{What protects the fermion mass in BMHV}\label{sec:bmhv}
+BMHV: $D=i\sla{\pb}+i\sla{\ph}$, $\{\gf,\bar\gamma\}=0$, $[\gf,\hat\gamma]=0$. The term $i\sla{\ph}$ breaks the naive chiral symmetry and vanishes on states with four-dimensional momentum. Three statements, which should be kept apart: the grading protects the \emph{mass} in every case; the free partner protects, in addition, the \emph{evanescent kinetic operator} (the object whose lattice transcription is the Wilson term), for one choice of vertex; scalelessness is an independent sufficient reason and the only one for lower-dimensional gauge-field operators.
+
+\begin{prop}[grading]\label{prop:grading}
+\st{P} In BMHV with massless fermions and gauge vertices $\gamma^\mu$, $\bar\gamma^\mu P_{L,R}$ or $\gamma^\mu P_{L,R}$ (vector or chiral theory), the fermion self-energy contains no term proportional to $1$ or $\gf$ at any order, for any regularization of the momentum integrals that respects the automorphism $\gamma^\mu\to-\gamma^\mu$ of the algebra.
+\end{prop}
+\begin{proof} $\gamma^\mu\to-\gamma^\mu$ preserves the defining relations; $\gf$ and $P_{L,R}$ are even. Propagators $1/(i\sla p)$ and vertices are odd, a self-energy graph has one more vertex than propagators on the open line, and closed loops give c-numbers. So $\Sigma$ is odd. \end{proof}
+\noindent In the integer-dimension model of Track~E ($\bar\gamma=\gamma\otimes1$, $\hat\gamma=\gf\otimes\Gamma^a$) the automorphism is inner, generated by $G=\gf\otimes\Gamma_\chi$: it is the exact, taste-non-singlet chirality that Track~E identified with the NDR $\gf$. \st{V:\,g1(5)} checks $\{G,i\hat\gamma\sin\ph\}=0$.
+The evanescent term is \emph{odd} under it. A Wilson term in the extra dimensions, $r\sum_a(1-\cos\ph_a)$, would also vanish at $\ph=0$ and commute with $\gf$, but it is even and is not protected (Sec.~\ref{sec:dead}).
+
+\noindent\st{V:\,g5}\st{R: r3} Check and counterexample, in the integer-dimension model with a \emph{sharp momentum cutoff} (a regulator with a scale; my script uses $2+4$ dimensions, the referee's $4+4$).
+The one-loop integrand $\gamma^M(\sla p+\sla k)\gamma_M/((p+k)^2k^2)$ is a product of three $\gamma$ matrices: its $1$ and $\gf$ parts vanish pointwise, for the vector vertex and for both chiral vertices, while the kinetic parts do not. The referee also checked two-loop rainbow and crossed integrands.
+Counterexample (the referee's): replace $i\sla{\ph}$ by $\ph^2/\Lambda$, which also vanishes on every four-dimensional momentum and commutes with $\gf$ but is \emph{even} under the grading. The scalar part of $\Sigma(0)$ is then non-zero, of fixed sign pointwise, and grows as $\Lambda^{3}$ in six dimensions (ratios $7.9$, $8.0$ for $\Lambda=1,2,4$). Evanescence protects nothing; the grading does.
+
+\noindent\emph{Scope.} Massless fermions and gauge (odd) vertices. With a fermion mass $m$ the grading acts with $m\to-m$ as a spurion and gives $\delta m\propto m$. With Yukawa vertices ($1$ or $\gf$, even) the parity of the number of even vertices on the line has to be tracked; the statement is not claimed there.
+
+\begin{prop}[free partner]\label{prop:schur}
+\st{P}\st{V:\,g4(A)} Let the fermion matrix in a chirality basis be $\mathcal M[U]=\begin{pmatrix}E&C[U]\\ C'&E\end{pmatrix}$ with $E$ and $C'$ independent of the fluctuating fields. Then for any ensemble of $U$ the two-point vertex function
+$\Gamma=\langle\mathcal M^{-1}\rangle^{-1}$ has exactly the blocks $E$, $C'$, $E$ of the tree-level operator; only $C$ is renormalized.
+\end{prop}
+\begin{proof} Assume $C'$ invertible (otherwise argue by continuity). With $X=(C-EC'^{-1}E)^{-1}$ the block inverse of $\mathcal M$ (blocks ordered as rows $(1,2)$, columns $(2,1)$) is affine in $X$; replacing $X\to\langle X\rangle$ and inverting gives the same block form with $C\to\langle X\rangle^{-1}+EC'^{-1}E$. \end{proof}
+\noindent \emph{What this is for.} Not the mass: Prop.~\ref{prop:grading} already removes $1$ and $\gf$ in the chiral theory. Prop.~\ref{prop:schur} is the non-renormalization of the chirality-flipping evanescent block $\bar\psi\,i\hat{\sla\partial}\,\psi=\bar\psi_Li\hat{\sla\partial}\psi_R+\bar\psi_Ri\hat{\sla\partial}\psi_L$ ($E=i\sla{\ph}$) and of the sterile kinetic block.
+\st{L} In words this is in the BMHV papers: 2004.14398 (TeX l.~1318, ``the fictitious left-chiral fermion field does not renormalize''; l.~1985, ``any fermion propagator connecting such vertices get their extra left-handed component projected out'') and 2303.09120 (sterile field ``appears only within the kinetic term''); the one-loop fermion counterterm of 2109.11042 acts on the interacting chirality only.
+I did not find it stated as a shift symmetry there.
+
+\noindent \emph{It holds only for the vertex $\bar\gamma^\mu P_R$ $(=P_L\gamma^\mu P_R)$.} \st{L} 2004.14398 (TeX l.~2100--2130) states that with the alternative vertex $\gamma^\mu P_R$ the fermion self-energy acquires the divergent term $-\frac{i\hbar g^2}{16\pi^2\epsilon}C_2(R)\,\sla{\ph}P_R$ and an evanescent counterterm $\bar\psi\,i\hat{\sla\partial}P_R\psi$ is needed.
+The reason is that $\bar\psi\hat\gamma^aP_R\psi=\bar\psi_L\hat\gamma^a\psi_R$ couples the ``sterile'' chirality to the evanescent components of the gauge field, so $E$ is no longer independent of the fluctuating fields and the premise of Prop.~\ref{prop:schur} fails.
+\st{V:\,g5(B,B$'$)}\st{R: r3} In the cutoff model the $\hat\gamma$ part of the integrand is zero pointwise for $P_L\bar\gamma^\mu P_R$ and non-zero for $\gamma^MP_R$ (integrated coefficient $0.030(2)$ in the units of the script), while the $1$ and $\gf$ parts are zero for both. (With two extra dimensions the effect is hidden by $\hat\gamma^a\sla{\ph}\hat\gamma_a=(2-\hat d)\sla{\ph}$, as the referee notes.)
+On the lattice the same dichotomy is whether the Wilson term's partner is exactly free: only then is there a shift symmetry (Sec.~\ref{sec:sterile}).
+
+\paragraph{Scalelessness.} \st{L} Dimensional regularization never mixes an operator with one of lower dimension (Kaplan, 0912.2560, in the lattice context). This is what removes the gauge-boson mass counterterm when the regulator breaks gauge invariance, and it is the one BMHV property with no lattice counterpart: $a$ is a scale.
+For the fermion mass it is an independent sufficient reason, not the necessary one, and the weaker one: it forbids a local mass counterterm when no other scale is present, whereas the grading works with a hard cutoff (Prop.~\ref{prop:grading}, \st{V:\,g5}) and still gives $\delta m\propto m$ when a mass is present.
+
+\section{An exactly evanescent term on a product sector cannot remove doublers}
+\begin{prop}[No-go A]\label{prop:nogoA}
+\st{P} Let $D=D_\chi+E$ act on $\ell^2(\mathbb Z^d)\otimes\mathbb C^n\otimes\mathcal H_{\rm aux}$ ($\mathcal H_{\rm aux}$: extra dimensions, tastes, regulator modes), translation invariant in $\mathbb Z^d$, with $\{\gf,D_\chi\}=0$.
+Suppose $E$ vanishes on a subspace $\mathcal H_{\rm phys}=\ell^2(\mathbb Z^d)\otimes\mathbb C^n\otimes\mathcal H_0$ that is invariant under $D_\chi$ and $\gf$, and $D(p)$ is continuous on the Brillouin zone. Then $D|_{\rm phys}=i\gamma_\mu v_\mu(p)$ with $v$ a continuous vector field on $T^d$,
+so its non-degenerate zeros satisfy $\sum_z\chi_z=0$: the physical sector is doubled.
+\end{prop}
+\begin{proof} $D|_{\rm phys}=D_\chi|_{\rm phys}$ anticommutes with $\gf$, is translation invariant and continuous on a compact torus; this is the Nielsen--Ninomiya setting (\st{L} Kaplan 0912.2560 for the statement). The form $i\gamma_\mu v_\mu$ is written for definiteness; for a general $\gf$-off-diagonal block the conclusion is that of the general theorem. \end{proof}
+\noindent\textbf{This is nearly a tautology}, and its content is in the hypotheses, which are three:
+\begin{enumerate}[nosep]
+\item[(H1)] the sector is a \emph{product}: $\mathcal H_0$ does not depend on the momentum or on the gauge field (an on-site projector in the auxiliary space), and is exactly conserved by $D_\chi$;
+\item[(H2)] it is $\gf$-invariant, i.e.\ it contains both chiralities;
+\item[(H3)] $E$ vanishes on it exactly, not up to small terms.
+\end{enumerate}
+Dropping any one of them gives a known working construction (the referee's observation, M2 of the report):
+\emph{not (H1)}: for the domain wall with a Wilson term the kernel of the extra-dimensional operator is normalizable only where $m-W(p)$ has the right sign; the sector on which the chirality-breaking term vanishes exists near $p=0$ and not at the doublers, a bundle over part of the Brillouin zone and not a product. This, and not ``giving up finite field content'' as the first version said, is why the domain wall escapes.
+\emph{not (H1), (H2)}: the overlap sector defined by $\hat\gamma_5=\gf(1-aD)$ (\st{L} L\"uscher, hep-lat/9802011) depends on momentum and gauge field and contains one chirality.
+\emph{not (H3)}: domain-wall fermions at finite extent (Sec.~\ref{sec:dw}).
+\noindent \st{V:\,g1(5)} Example: the $2+2$ lattice version of the Track~E model with either $E=i\hat\gamma_a\sin\ph_a$ or $E=r\sum_a(1-\cos\ph_a)$; the $\ph=0$ sector is the naive 2D operator, four species, $\sum\chi=0$.
+
+\paragraph{Reading.} ``Vanishes exactly on the physical states'' in the BMHV sense means: on a sector labelled by a quantum number ($\ph=0$) and for \emph{every} physical momentum. In the continuum that sector is $i\sla{\pb}$, a single species, because momentum space is not compact; the evanescent term regulates loops and never had to lift a doubler.
+On the lattice the doublers are in the physical sector. There is then a dichotomy \st{P}: if the label is conserved by the interactions (gauge field independent of the auxiliary coordinate) the term is inert on open physical fermion lines to all orders (closed loops still run over all values of the label); if it is exchanged, the physical fermion feels the term through loops and one is back to asking what symmetry protects the mass.
+The ways out of Prop.~\ref{prop:nogoA} are therefore: (E2) vanish only near $p=0$ on a fixed sector; (E3) vanish only at the species points but keep a symmetry; (E4) couple the physical field to a free one; (E5) let the sector depend on momentum and vanish only approximately (domain wall; overlap in the limit).
+
+\section{Candidates}
+\subsection{Dead: flatter Wilson terms, extra-dimensional Wilson term}\label{sec:dead}
+\begin{lem}[positivity]\label{lem:pos}\st{P}\st{V:\,g1(6)} For a Yukawa coupling $g\phi\bar\psi\psi$ to a scalar with propagator $G>0$, the one-loop scalar part of the self-energy at $p=0$ is $-g^2\!\int_k G(k)\,W(k)/(v^2+W^2)(k)$. If $W\ge0$ and $W\not\equiv0$ it is non-zero, of order $g^2/a$, however fast $W$ vanishes at $k=0$.\end{lem}
+\noindent 2D values of the integral (scalar mass$^2=0.25$): Wilson $0.1635$; $W=r\sum(1-\cos p_\mu)^2$: $0.0850$; a $C^\infty$ bump that is identically zero for $|p_\mu|<\pi/2$: $0.0622$. Making the breaking term vanish identically on low-momentum states changes the number, not the power of $a$.
+So a sign-definite $W$ is not helped by flatness; a sign-indefinite $W$ is option (E3) below.
+For gauge theories the lemma does not apply. A partial substitute (the referee's, m3): for $D[U]=A[U]+W[U]$ with $A$ anti-hermitian and $W[U]$ hermitian and non-negative (true for the three operators below with straight-path gauging), every eigenvalue has $\mathrm{Re}\,\lambda=\langle W[U]\rangle\ge0$; this gives the sign and genericity of the shift, not the power of $1/a$.
+\st{O} The operator that is identically zero near $p=0$ was \emph{not} computed with gauge fields; its fate there rests on this argument and on the Yukawa lemma only.
+
+For the gauge theory the integrand is not sign definite, so I computed \eqref{eq:sigma} \st{V:\,g3}\st{R: r1, independent code and asymmetric grids, agreement $10^{-5}$ or better}; all numbers are $\Sigma/g^2$ at the species point, $r=1$, grid $N=48$ (the $N=32$ values differ by at most $2\times10^{-5}$; output in \texttt{g3\_selfenergy\_4d.out}):
+\begin{center}\small
+\begin{tabular}{@{}p{6.4cm}p{3.6cm}p{5.2cm}@{}}
+\toprule
+operator & result & comment\\
+\midrule
+Wilson, $p=0$ & scalar $0.325715$ & \st{W} hep-lat/0211036: $51.434712/16\pi^2=0.3257141$; \st{R: r1} $0.3257142$. Tadpole $2rZ_0$, $Z_0=0.154933$.\\
+$W=r\sum_\mu(1-\cos p_\mu)^2$, $p=0$ & scalar $0.217813$ & $O(p^4)$ breaking; still $1/a$.\\
+Wilson term in two ``extra'' directions only, $p=0$ & scalar $0.18481$ & vanishes on the whole $p_3=p_4=0$ sector; gauge field carries $k_{3,4}$.\\
+anisotropic one-link, $W=-r(c_1+c_2+c_3+3c_4)$, $p^*=(0,0,0,\pi)$ & scalar $0.10998$ & two species in 4D with site parity; unprotected.\\
+Karsten--Wilczek, $p=0$ & $i\gamma_4\,c_3$, $c_3=0.187015$ $=29.532/16\pi^2$ & scalar and $\gf$ parts $=0$. \st{W} arXiv:1006.2009: $d_3=-29.53230\,g_0^2C_F/16\pi^2$ (their name and sign convention).\\
+central branch $M=0$, $p^*=(\pi,\pi,0,0)$ & $|\Sigma|<10^{-15}$ (all $16$ entries) & integrand not zero pointwise.\\
+same at $M=0.5$ & scalar $0.03363$ & protection is tied to $M=0$.\\
+naive & $0$ pointwise & \\
+\bottomrule
+\end{tabular}
+\end{center}
+The third row is the literal ``Wilson term in the BMHV directions''. By Prop.~\ref{prop:nogoA} it leaves the four-dimensional doublers, and it still generates a $1/a$ mass. The fourth row shows that site parity alone is not enough: with two species $p^*,p^*+\Pi$ the symmetry acts as a non-singlet axial rotation and allows a mass term of opposite sign on the two species; here that term is a $1/a$ shift of the anisotropy coefficient which must be tuned.
+The Karsten--Wilczek row reproduces the known fate of minimally doubled fermions \st{W} (arXiv:1006.2009): exact $\{\gf,D\}=0$, two species (\st{L} 0912.2560 mentions ``Creutz fermions'' with two copies), no scalar mass, but a relevant dimension-3 counterterm because hypercubic symmetry is broken.
+
+\subsection{Viable and already known: site parity and the central branch}
+\begin{prop}\label{prop:cb}\st{P} Let the gauged lattice action be invariant under the hypercubic group and under site parity, $\psi\to e^{i\theta\eps(x)}\psi$, $\bar\psi\to\bar\psi e^{i\theta\eps(x)}$ (equivalently, $D[U]$ connects only sites of opposite parity). Then, at any order of perturbation theory,
+(i) no on-site bilinear $\bar\psi\Gamma\psi$ is generated (this part holds non-perturbatively as long as the symmetry is unbroken); (ii) $\Sigma(p+\Pi)=-\Sigma(p)$; (iii) at a Brillouin-zone corner $p^*$ with exactly $d/2$ components equal to $\pi$, $\Sigma(p^*)=0$; (iv) the kinetic coefficients at $p^*$ keep the tree-level sign pattern.
+\end{prop}
+\begin{proof} (i),(ii): the transformation multiplies $\bar\psi(x)\Gamma\psi(y)$ by $e^{i\theta(\eps(x)+\eps(y))}$. (iii): there is a coordinate permutation $g$ with $gp^*=p^*+\Pi$; the scalar part $w$ of $\Sigma$ is permutation invariant, so $w(p^*)=w(gp^*)=w(p^*+\Pi)=-w(p^*)$. The $\gamma_\mu$, $\sigma_{\mu\nu}$, $\gamma_\mu\gf$, $\gf$ parts vanish at any corner by the reflections $p_\mu\to-p_\mu$, which fix corners.
+(iv): writing the linear term as $i\sum_\mu a_\mu\gamma_\mu q_\mu$, the same $g$ combined with (ii) gives $a_\nu=-a_{g^{-1}\nu}$, and the stabilizer of $p^*$ permutes the directions within each class. \end{proof}
+\noindent \st{V:\,g1(2)} Among corners, those with $gp^*=p^*+\Pi$ for some permutation are exactly the $\binom{d}{d/2}$ corners with $d/2$ entries $\pi$ ($2,6,20$ for $d=2,4,6$), and these are the zeros of $W=-r\sum_\mu\cos p_\mu$.
+So \eqref{eq:DM} at $M=0$ (I use the name ``central branch'' \st{M}) is an ultralocal nearest-neighbour operator with $\gf$-hermiticity, $2$ (2D) or $6$ (4D) massless species, and no additive mass renormalization. This is not in \texttt{papers/}. It is known: \st{W} T.~Misumi and J.~Yumoto, arXiv:2005.08857, ``Varieties and properties of central-branch Wilson fermions'', whose abstract (per the referee) states that both hypercubic symmetry and the extra U(1) are needed; that is Prop.~\ref{prop:cb} together with the anisotropic counterexample of Sec.~\ref{sec:dead}. The 2D gauge theory with this fermion has been studied: \st{W} T.~Misumi and Y.~Tanizaki, arXiv:1910.09604. (Earlier flavored-mass work: \st{M}, attribution unverified.) In 4D all six species have $\chi=+1$.
+
+\paragraph{Checks.} \st{V:\,g1(1)} 2D species: $(\pi,0)$ and $(0,\pi)$, both $\chi=-1$; $(0,0)$ and $(\pi,\pi)$ have $W=\mp2r$. $D(p+\Pi)=-D(p)$.
+\st{V:\,g2(1)} With a rough random U(1) field, $\eps D\eps=-D$ exactly, $\gf D\gf=D^\dagger$, the spectrum of $\gf D$ is symmetric and $\det D>0$ (for an even number of sites).
+\st{V:\,g3(b)} 4D one loop: $\Sigma(p^*)=0$ to $10^{-15}$ in all sixteen spinor entries, while the integrand is not zero pointwise; at $M=0.5$ the scalar part is $0.0336$. My grid has the permutation and shift symmetries, so this tests the algebra of the integrand.
+\st{R: r1} On grids with none of these symmetries the scalar part converges to zero at the rate of the other integrals ($-2\times10^{-6}$, $10^{-7}$, $<5\times10^{-8}$), while at the non-species corner $(\pi,0,0,0)$ it is $0.0562$.
+\st{R: r2} Beyond one loop: on $4^4$ lattices in 800 non-compact quenched U(1) configurations the mass difference between $p^*$ and $p^*+\Pi$ at $M=0.4$ is compatible with zero at $3.5\times10^{-4}$ ($g^2=0.4$), against $0.0953(6)$ for the anisotropic operator.
+\st{V:\,g3(h)} Away from the point, $\Sigma(p^*+q\hat1)$ and $\Sigma(p^*+q\hat3)$ have kinetic coefficients $a_1=-a_3$ and scalar parts of opposite sign and non-zero ($q=0.3$, $N=16$ and $24$: scalar parts $\pm0.0020$; $a_{1}=-a_3\approx-0.002$ to $-0.003$, not converged at these grids because the fermion poles are then off the points where the grid is dense; the sign relations are exact on the grid).
+
+\paragraph{Nielsen--Ninomiya and the anomaly.} Condition (4) (anticommutation with $\gf$) is violated; the exact symmetry is not diagonal in momentum (it maps $p\to p+\Pi$ and exchanges species in pairs), so it is a non-singlet axial symmetry, like the staggered U(1)$_\eps$.
+Both 2D species have the same $\chi$: the naive $\gf$ rotation is a flavour-singlet axial rotation, broken by $W$ and anomalous.
+\st{V:\,g1(3)} With Track~E's definition, the anomaly coefficient carried by the breaking term is $c=-2.00$ (Wilson: $+1.00$), equal to the sum of the chiralities of the two massless species.
+\st{V:\,g2(2)} In a U(1) background of charge $Q$ on $8^2$ and $10^2$ lattices, $\eta(M)=\frac12(N_+-N_-)$ of $\gf D_M$ is $(0,Q,-Q,0)$ on the four intervals separated by $M=2r,0,-2r$: $2|Q|$ levels cross near $M=0$, all in the same direction, at positions symmetric about $M=0$ and at distance $O(10^{-2})$ from it.
+Site parity gives $\eta(0)=0$ and does not force exact zero modes at $M=0$; the index lives in the singlet $\gf$.
+
+\paragraph{How ``BMHV-like'' is it?} \st{A} In two respects more than the Wilson fermion is. (a) The breaking term is odd under the protecting symmetry and sign-indefinite, like $i\sla{\ph}$ under $G$ and unlike the Wilson term. (b) The exact chiral symmetry is taste non-singlet and the anomalous $\gf$ is the singlet one, as in Prop.~1 of Track~E.
+But it is \emph{not} evanescent: $W\simeq\frac r2a\,(q_1^2-q_2^2)$ on physical states of momentum $q$, an $O(a)$ term that breaks rotation invariance within a species (the hypercubic group mixes species), and by Prop.~\ref{prop:nogoA} it could not be.
+\paragraph{Cost and what was not examined.} In 4D six species with four spinor components per site, against the staggered four tastes with one; in 2D two species, the same count as staggered. Whether there is any gain over staggered fermions was \emph{not examined} (the first version's ``no advantage'' was an opinion).
+\st{W} The abstract of arXiv:2005.08857 advertises a two-flavour central-branch variant and a central-branch staggered-Wilson fermion; I have not read these and cannot say how they relate to the unprotected anisotropic operator of Sec.~\ref{sec:dead}.
+Also not examined \st{O}: whether the $O(a)$ term, which has opposite sign on $p^*$ and $p^*+\Pi$, cancels in species-symmetric observables; reflection positivity at $M=0$; spontaneous breaking of the hypercubic group or parity at $M=0$ (an Aoki-type phase would remove the protection); and $\det D>0$ fixes the sign for the six-species theory only.
+(The first version compared the shape of $R=\gf\{\gf,D^{-1}\}$ with the BMHV one; that is removed. Every invertible $D$ has such an $R$; the central-branch one, $r(q_2^2-q_1^2)/q^2$ at the species point with a $|x|^{-2}$ tail \st{V:\,g1(4)}, is non-zero on every physical momentum, and the absence of a contact term is a defect, not a resemblance.)
+
+\subsection{Viable in principle and already known: Wilson term to a free partner}\label{sec:sterile}
+The faithful lattice copy of the BMHV chiral structure is $\mathcal M=\begin{pmatrix}W&C[U]\\C'&W\end{pmatrix}$: the gauged Weyl kinetic term $C[U]$, a free partner with kinetic term $C'$, and the ordinary Wilson term $W(p)=r\sum(1-\cos p_\mu)$, ungauged, connecting them. $W$ and $C'$ annihilate constants, so the action is invariant under a constant shift of the partner field.
+\st{L} This is the Wilson--Yukawa / gauge-fixing setting of Golterman's review (hep-lat/0011027): there, shift symmetry (Golterman--Petcher) ``implies'' a neutral propagator ``with $M(q)$ exactly the Wilson mass term'', and in the gauge-fixing approach the counterterms are a gauge-field mass term, ``all others \dots of dimension 4 (because of shift symmetries)''.
+\begin{itemize}[nosep]
+\item \st{P}\st{V:\,g4(A)} Prop.~\ref{prop:schur}: on a $6^2$ lattice with 40 rough U(1) fields, $\langle\mathcal M^{-1}\rangle^{-1}$ reproduces the tree-level $W$ and $C'$ blocks to $10^{-15}$ while $C$ changes by $0.19$; the same ensemble shifts the zero-momentum mass of the ordinary gauged Wilson operator from $0.300$ to $0.735$.
+One species ($W(0)=0$, doublers heavy), ultralocal, no fermion mass counterterm, and here the breaking term does vanish exactly on the zero-momentum state.
+\item \st{V:\,g4(B)} The price: gauge invariance is broken. $K=\partial_A^2\int_p\ln|\det\mathcal M(p;A)|$ for a constant background is zero for the gauged Wilson operator ($<2\times10^{-4}$ at the grids used) and $-0.054$ (4D, one gauged Weyl) or $-0.108$ (4D, both chiralities gauged, two partners) for the free-partner operators, i.e.\ a photon mass counterterm $\propto e^2/a^2$; in 2D $-0.113$ and $-0.226$ (dimensionless). \emph{All these are values at infrared regulator mass $m=0.1$} (the mass sits in the ungauged $W$ and itself breaks gauge invariance; $\ln|\det|$ is used).
+\st{R: r4} The referee's sequence $m=0.2,\dots,0.0125$ gives, for the chiral case, $K\to-0.120$ in 2D ($6\%$ from the $m=0.1$ value) and $K\to-0.0547$ in 4D. The conclusion, non-zero and $\propto1/a^2$, does not depend on this.
+\item For a vector theory this trades one $1/a$ tuning of a gauge-invariant parameter for a $1/a^2$ tuning plus gauge fixing and dimension-4 counterterms: worse than Wilson. If the partner is made to interact (gauged), the shift symmetry is lost and one has two Wilson fermions with a flavour-off-diagonal Wilson term, a twisted-mass-type construction whose critical mass still has to be tuned \st{M} (standard, unverified here).
+\item For a chiral theory it \emph{is} the gauge-fixing approach, whose status is described in Golterman's review. BMHV is the same procedure with the power divergence removed by the regulator: the counterterms that remain there are, at one loop, the finite dimension-4 ones (beyond one loop there are also poles and evanescent counterterms). Rossi, Sarno and Sisto (Nucl.\ Phys.\ B398 (1993) 101) carried out exactly this programme in the 't~Hooft--Veltman scheme and state the analogy with Wilson fermions (their p.~105); the identification is theirs.
+\end{itemize}
+
+\subsection{The domain wall: the lattice fermion that does borrow the idea}\label{sec:dw}
+\paragraph{Finite extent.} \st{L} Kaplan's lectures (0912.2560, TeX l.~1144--1155 and 1287): on a finite extra dimension the chiral symmetry breaking is a residual mass, $m_{\rm res}\sim2me^{-2ms_0}$ for free fields, ``any matrix element of a chiral symmetry violating operator will be proportional to the overlap of the LH and RH zeromode wave functions'', and chiral symmetry ``can be as good a symmetry as one desires'' close to the continuum limit at large extent.
+So domain-wall fermions at finite $L_s$ are ultralocal in $d+1$ dimensions, have finite field content, a single light species, no exact chiral symmetry, and an additive mass that is small without tuning.
+This is the closest lattice object to an evanescent term: a symmetry-breaking effect controlled by a parameter other than the cutoff, which vanishes in a limit ($L_s\to\infty$ there, $d\to4$ in BMHV) and which, like an evanescent operator, leaves behind the anomaly and nothing else. The first version of this note omitted it from the survey; that was an error of scope.
+It is not Wilson-like in cost (a factor $L_s$), so it does not answer the practical hope of the question, and it is thirty years old.
+
+\paragraph{BMHV is a domain wall without the wall.} \st{A} BMHV is a fermion in $4+(\text{extra})$ dimensions with gauge fields independent of the extra coordinates and no defect: every extra-momentum mode is a four-dimensional fermion with $\gf$-commuting mass $|\ph|$ (\texttt{results\_summary.md}, item 2), both chiralities sit at $\ph=0$, and chirality is imposed by hand on the vertex, which is what breaks gauge invariance.
+Kaplan's wall obtains the chirality by localization and keeps gauge invariance of the higher-dimensional theory; the price is the mirror mode on the other wall. The dictionary is then: BMHV sterile partner $\leftrightarrow$ mirror mode; BMHV symmetry-restoring counterterms $\leftrightarrow$ whatever decouples the mirror.
+\st{L} A gauge-invariant proposal for the latter exists, Grabowska--Kaplan (1511.03649): domain-wall fermions with gauge fields extended into the bulk by gradient flow, giving ``gauged fermions plus mirror fermions, where the mirror fermions couple to the gauge fields via a form factor that becomes exponentially soft with the separation between domain walls''.
+The parallel Track~F (\texttt{derivation/trackF/trackF.tex}) worked out the continuum side: a hedgehog defect in $n$ transverse dimensions carries one chiral zero mode of weight exactly $1$ for all real $n$, and every heavy level has weight $O(n)$, an evanescent tower; for $n=1$ it is Kaplan's wall. Its verdict is that this gives Kaplan's infinite single wall (a Weyl fermion with $R\equiv0$), not an overlap operator, and that the tower regulates only the $\gf$-even part of loops.
+Putting the two tracks together: what the lattice took from this circle of ideas it took long ago (the wall); what BMHV lacks relative to it is the wall. The reverse direction, a continuum ``BMHV with a wall'' whose counterterms are Chern--Simons inflow terms, is where the referee suggests looking for the Bardeen--Zumino-type measure term that \texttt{results\_summary.md} lists as conjectural. \st{O} I did not attempt it; given Track~F's result that the anomalous amplitudes are not regulated by the tower, I would not expect it to be simpler than BMHV itself.
+
+\paragraph{Towers and rooting.} \st{L} A tower of heavy regulator fields with alternating statistics is how Narayanan and Neuberger describe the overlap (hep-lat/9307006, quoted in Track~E). A cheap version, naive fermions with the doublers cancelled by bosonic fields massless only at the doubler corners, needs those bosons massless without tuning, which sends one back to site parity or to tuned boson masses: dead, no script.
+\st{A} Continuing the dimension $2^k\to1$ of the evanescent spinor space has as lattice counterpart taking a root of the staggered determinant \st{M}; I only record the correspondence.
+
+\section{The conditional no-go}\label{sec:nogo}
+I could not prove a theorem of the form ``no ultralocal single-species lattice operator is free of additive mass renormalization''. What can be stated:
+
+\noindent\textbf{Assumption N (naturalness).} Every local operator of dimension $\le4$ allowed by the exact symmetries of the lattice action is generated with its natural power of $1/a$. This is the standard working hypothesis (\st{L} Kaplan 0912.2560, Sec.\ on fine tuning), not a theorem; one-loop coefficients can vanish accidentally. ``Natural'' must be read with all parameters of the regulator in view: finite-$L_s$ domain-wall fermions have no exact symmetry forbidding $\bar\psi\psi$, and the mass is generated, but with coefficient $e^{-\alpha L_s}/a$. N is therefore a statement about regulators whose only parameter is $a$; with a second parameter an approximate symmetry suffices (row (f) below).
+
+\noindent Under N, a massless species without tuning needs an exact symmetry of the gauged action that forbids $\bar\psi\psi$ on that species. The linear possibilities are $\delta\psi=\hat\Gamma\psi$, $\delta\bar\psi=\bar\psi\Gamma$ with $\Gamma D+D\hat\Gamma=0$, plus inhomogeneous shifts:
+\begin{center}\small
+\begin{tabular}{@{}p{4.3cm}p{5.3cm}p{5.6cm}@{}}
+\toprule
+symmetry & forced consequence & examples and where they sit\\
+\midrule
+(a) $\Gamma,\hat\Gamma$ independent of $D$, diagonal in momentum, $D$ continuous & Nielsen--Ninomiya: doubled; symmetry non-singlet \st{L} & naive; minimally doubled (then hypercubic symmetry is lost: dimension-3 counterterm, \st{V:\,g3(f)}\st{W} 1006.2009)\\
+(b) independent of $D$, on-site but momentum-shifting ($\eps(x)$) & species in pairs $p^*,p^*+\Pi$; with hypercubic symmetry $\binom d{d/2}$ at corners (Prop.~\ref{prop:cb}) \st{P} & staggered; central branch \st{W} (2005.08857). Hamiltonian relative: Chatterjee--Pace--Shao, where the integer axial charge is a non-on-site lattice translation of Majorana fields and does not commute with $Q_V$ \st{L}\\
+(c) $\hat\Gamma$ depends on $D$ (L\"uscher) & GW relation with local $R$; such $D$ is not ultralocal \st{M} (cited as known in 0807.1110, TeX l.~169) & overlap, domain wall at infinite extent, fixed-point actions\\
+(d) shift of a free partner & Wilson term not gauge invariant (Prop.~\ref{prop:schur}) \st{P} & Wilson--Yukawa, gauge-fixing approach\\
+(f) approximate symmetry, breaking suppressed by a second parameter & no tuning, cost grows with that parameter; mass $\propto e^{-\alpha L_s}/a$ \st{L} & domain wall at finite $L_s$ (0912.2560); the limit $L_s\to\infty$ is (c)\\
+(e) none & tuning & Wilson; twisted mass (the twisted mass is protected, the critical untwisted mass is not \st{M}); $(1-\cos)^2$; bump; anisotropic one-link\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent\textbf{Where BMHV sits.} For the fermion mass (massless fermions, gauge vertices): in (a)/(b), through the grading $G$, in vector and chiral theories alike, with the $2^k$ tastes continued to one, which no lattice operation except rooting imitates. Row (d) is where its evanescent kinetic operator sits, for the vertex $\bar\gamma^\mu P_R$ only. As a regulator whose breaking disappears in a limit other than the cutoff, it is the continuum relative of (f).
+The sentence ``BMHV escapes only because dimensional regularization has no power-law scale'' is not accurate for the fermion mass (\st{V:\,g5}: the protection survives a sharp cutoff, and fails for a grading-even evanescent term); scalelessness is an independent sufficient reason there, and the only reason for the gauge-boson mass in (d).
+
+\noindent\textbf{What is missing for a theorem.} Completeness of the list (non-linear or non-invertible symmetries, symmetries that exist only after integrating out auxiliary fields), a quantitative version of row (f), and Assumption N itself. Rows (a) and (c) rest on cited theorems that I did not re-derive.
+
+\section{The weaker export: organizing lattice perturbation theory}\label{sec:export}
+The BMHV workflow is: (1) the regularized action breaks the symmetry by an evanescent operator $\hat\Delta$; (2) the quantum action principle turns the broken identity into an insertion $\hat\Delta\cdot\Gamma$; (3) Bonneau identities rewrite the insertion as finite coefficients times local four-dimensional operators (``evanescent $\times$ pole''); (4) those are cancelled by finite counterterms. \st{L} (2303.09120.)
+The lattice has each step. (1$'$) The Wilson term breaks the symmetry by a dimension-5 operator times $a$. (2$'$) The Ward identity with the variation of the Wilson term inserted is exact, since the regulated integral is finite dimensional. (3$'$) The insertion, $O(a)\times$ divergence, equals finite or power-divergent coefficients times lower-dimensional local operators plus a remainder that vanishes as $a\to0$;
+this is the Karsten--Smit mechanism for the anomaly (\st{L} cited in hep-lat/0011027; Track~E verified it in 2D) and the Rome-group treatment of the axial current \st{M} (Bochicchio et al., unverified) and of chiral gauge theories (\st{L} Borrelli et al.\ is ref.~[bmrst] of hep-lat/0011027, cited there for the counterterms of the gauge-fixing approach). (4$'$) Counterterms: ``all possible terms up to mass dimension 4 consistent with the exact symmetries of the regulated theory'' \st{L} (hep-lat/0011027).
+Differences, all to the lattice's disadvantage and none exportable:
+\begin{itemize}[nosep]
+\item In BMHV the coefficients in (3) are residues of poles, hence algebraic and universal; on the lattice they are Brillouin-zone integrals such as $0.3257$ that depend on the whole operator. The one universal case is the anomaly, where the Wilson-term insertion equals minus the heavy-doubler remainder; this is the lattice form of the project's ``counterterm $=-$(mass-independent term of the large-mass expansion)'' and is old.
+\item In BMHV there is no mixing with lower dimension; on the lattice (3$'$) contains $1/a$ and $1/a^2$ terms.
+\item The quantum action principle is a theorem one needs in dimensional regularization because the regulated object is formal; on the lattice it is a change of variables.
+\end{itemize}
+\paragraph{Does the all-orders BMHV machinery add anything to the gauge-fixing approach?} BMHV now has the quantum action principle, an algebraic proof that the Slavnov--Taylor identity can be restored by local counterterms when the anomaly cancels, and explicit counterterms to four loops (\st{L} 2303.09120, 2506.12253). The gauge-fixing approach is the same procedure with the lattice as regulator (\st{L} hep-lat/0011027: ``we are just describing what happens if one uses a gauge non-invariant perturbative regulator''). I argue that no machinery transfers, for four reasons (one published result does; see the end of this section).
+\begin{enumerate}[nosep]
+\item \emph{The theorem is regulator independent and the lattice approach already rests on it.} That the breaking of the Slavnov--Taylor identity is, order by order, a local insertion of dimension $\le4$ which is a trivial cocycle iff the anomaly coefficient vanishes, is a statement of algebraic renormalization; BMHV supplies a convenient proof of its hypothesis (the action principle), which on the lattice is a change of variables. The reference Golterman cites (Borrelli et al.\ 1990) argues for the existence of the lattice counterterms and checks the one-loop structure, which the authors call not conclusive.
+\item \emph{The coefficients do not transfer.} A counterterm coefficient is (regulator-specific breaking) $\times$ (regulator-specific divergence). In BMHV it is a residue, computable algebraically, which is why four loops are feasible; on the lattice it is a Brillouin-zone integral, and the set of counterterms is larger: the power-divergent $\kappa A_\mu^2$ and dimension-4 terms that are hypercubic but not Lorentz invariant, neither of which has a BMHV counterpart.
+A BMHV coefficient could be reused only through a finite matching between the two regularized theories, which costs the same lattice integrals. In a simulation the coefficients would in any case be tuned non-perturbatively, so the perturbative order reached in BMHV is not the bottleneck.
+\item \emph{The open problems are elsewhere.} \st{L} In Golterman's account they are non-perturbative: a gauge-fixing action whose phase diagram has the right critical point, the longitudinal modes, Gribov copies in the non-abelian case. A perturbative scheme is silent on all of them. (The BMHV papers in \texttt{papers/} do not mention the lattice, per the referee's search.)
+\item \emph{What does carry over is one structural rule, in both directions.} The choice of $d$-dimensional vertex in BMHV ($\bar\gamma^\mu P_R$ against $\gamma^\mu P_R$, Sec.~\ref{sec:bmhv}) is the continuum twin of the choice whether the Wilson term's partner is exactly free: only the exactly sterile choice has the shift symmetry and the short counterterm list. BMHV practice arrived at this as the choice that ``does not generate an extra evanescent counterterm to the fermion two-point function'' (2004.14398); the lattice has had it as the Golterman--Petcher symmetry. Neither side learns a new fact from the other.
+\end{enumerate}
+So: no new machinery to export on this side. One published transfer exists and should be cited: Rossi, Sarno and Sisto used a two-loop 't~Hooft--Veltman computation of a ghost counterterm to argue that gauge fixing cannot be dispensed with on the lattice. The argument is Maiani--Rossi--Testa's (PLB261 (1991) 479, p.~483): the only renormalizable ghost counterterm is $\bar c\,\partial_\mu(A_\mu c)$ (their eq.~(19)), expected at two loops or higher, and if it is needed the ghost-free formulation fails; RSS answered their open question. Modern two-loop BMHV confirms the premise: 2504.06080 finds a new counterterm to the ghost or BRST-source sector ``unavoidable for any solution'', and 2610.38618 gives its finite part $(35/432)\,C_A\sum C(R)$. RSS used the non-sterile vertex $\gamma^\mu P_L$; the sterile vertex does not remove this counterterm (\texttt{notes/rss\_vs\_modern\_bmhv.md}). Prop.~\ref{prop:schur} is the continuum form of the shift symmetry; its content is in the BMHV papers in words (see Sec.~\ref{sec:bmhv}).
+
+\section{Verdict}
+\begin{center}\small
+\begin{tabular}{@{}p{6.1cm}p{2.5cm}p{6.6cm}@{}}
+\toprule
+idea & fate & reason / deciding fact\\
+\midrule
+term vanishing exactly on a momentum-independent, $\gf$-invariant, exactly conserved sector (taste projector; extra-dimensional momentum label) & dead \st{P} & Prop.~\ref{prop:nogoA} (near-tautological): sector is doubled; term inert on open lines\\
+breaking that vanishes on a momentum-dependent sector, approximately (domain wall at finite $L_s$) & viable, already known \st{L} & $m_{\rm res}\sim e^{-\alpha L_s}$, no tuning; cost $\times L_s$; the lattice fermion closest to the BMHV idea\\
+Wilson term only in extra dimensions, gauge field carrying extra momentum & dead \st{V:\,g3} & $1/a$ mass $0.185\,g^2/a$, and 4D doublers remain\\
+Wilson terms flatter at $p=0$, or zero in a neighbourhood & dead \st{P}\st{V:\,g1,g3} & Yukawa positivity lemma; $(1-\cos)^2$ with gauge field: $0.218\,g^2/a$; zero-in-a-neighbourhood with gauge fields not computed \st{O}\\
+site-parity one-link operators with hypercubic symmetry (central branch) & viable, already known \st{W} & 2005.08857, 1910.09604. No mass renormalization (Prop.~\ref{prop:cb}); 2 species in 2D, 6 in 4D; $O(a)$ rotation breaking; comparison with staggered not examined\\
+two-species one-link operator in 4D & dead \st{V:\,g3} & unprotected $1/a$ anisotropy, $0.110\,g^2/a$\\
+minimally doubled (Karsten--Wilczek) & already known \st{W} & 1006.2009; dimension-3 counterterm reproduced\\
+Wilson term to a free partner (shift symmetry) & already known \st{L} & fermion mass exactly protected; gauge-boson mass $\propto1/a^2$; this is the gauge-fixing approach\\
+lattice Pauli--Villars tower & already known / dead & domain wall and overlap, or tuned bosons\\
+rooting as the analogue of $2^k\to1$ & analogy only & no calculation\\
+evanescent-operator organization of lattice perturbation theory; BMHV all-orders machinery for the gauge-fixing approach & already known \st{L}\st{M}; no machinery transfers, one published result does & Karsten--Smit, Rome approach; four reasons in Sec.~\ref{sec:export}; the one transfer: RSS's two-loop 't~Hooft--Veltman ghost counterterm, used for the argument of Maiani--Rossi--Testa (PLB261 (1991) 479, p.~483, eq.~(19)) that gauge fixing cannot be removed on the lattice; confirmed by 2504.06080, 2610.38618\\
+no-go theorem & open \st{O} & needs completeness of the symmetry list and Assumption N (restricted to one-parameter regulators)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Is anything worth pursuing?} Not as a new lattice fermion. \textbf{What can the lattice learn from BMHV?} No new fermion or machinery; the one published transfer is a result, not a method: the two-loop BMHV ghost counterterm (RSS calculation, MRT argument) showing that gauge fixing and ghosts must stay in the Rome approach (Sec.~\ref{sec:export}).
+The BMHV evanescent term is not what protects the fermion mass; the protection is the Clifford grading, whose lattice form is the staggered-type site parity (and, with it, the central-branch Wilson fermion, already in the literature), and it comes with the species multiplicity that the continuum removes by continuing $2^k\to1$.
+The non-renormalization of the evanescent kinetic operator is the Golterman--Petcher shift symmetry of the gauge-fixing approach, and exists in BMHV only for the vertex choice with an exactly sterile partner.
+The one genuinely BMHV-like idea, a symmetry breaking that disappears in a limit other than the cutoff and leaves only the anomaly, is the domain-wall fermion, which keeps gauge invariance where BMHV does not. The single property with no lattice counterpart is the absence of power divergences, and that cannot be exported because the lattice spacing is a scale.
+For the main note I would keep that paragraph, Props.~\ref{prop:grading}--\ref{prop:schur} with the counterexample, and the dictionary ``BMHV $=$ domain wall without the wall'' (shared with Track~F). The 2D central-branch follow-up proposed in the first version is withdrawn: it exists (\st{W} 1910.09604).
+
+\section{Weak points}
+\begin{enumerate}[nosep]
+\item Literature. arXiv:2005.08857, 1910.09604, 1006.2009 and hep-lat/0211036 were located by the referee from web excerpts; when this note was written nobody in this project had read them, and what I attribute to them is what the referee reported of their abstracts. The first three have since been read (J14: \texttt{notes/reading\_J14.md}, refereed in \texttt{notes/referee\_reading\_J14.md}). Twisted mass, rooting, non-ultralocality of GW operators (beyond the citation in 0807.1110), Bochicchio et al., and the earlier flavored-mass attribution remain from memory.
+\item Prop.~\ref{prop:cb} assumes the symmetries are realized in perturbation theory around $U=1$; nothing is said about spontaneous breaking, reflection positivity at $M=0$, or the continuum limit of the six-species theory. One loop is verified only at the species point and at one off-point momentum.
+\item Prop.~\ref{prop:grading} is a statement about Feynman rules for massless fermions and gauge vertices; with Yukawa vertices the parity of the number of even vertices has to be tracked. The cutoff checks (\texttt{g5}) are one loop, Monte Carlo sampled, in $2+4$ dimensions. The identification of the grading with site parity is an analogy: for naive fermions both $\gf$ and $\eps$ exist, for the central branch only $\eps$.
+\item Sec.~\ref{sec:nogo} is a classification under an assumption, not a theorem.
+\item The self-energy integrals use the periodic change of variables $k=x-\frac12\sin2x$ and grids up to $N=48$; generic values at the species points are stable to about $10^{-5}$ between $N=32$ and $48$, symmetry zeros are exact on the grid (the grid has the symmetry, so the zero tests the algebra of the integrand, not the quadrature). The photon-mass numbers use $\ln|\det|$ and are quoted at regulator mass $0.1$; the $m\to0$ values are the referee's. The off-point check \texttt{g3(h)} is not converged in magnitude and its sign relations are grid algebra.
+\item The Yukawa positivity lemma does not cover gauge theories, where I rely on three numerical cases and a sign argument; the operator that vanishes identically near $p=0$ was not computed with gauge fields.
+\item The domain-wall paragraphs (Sec.~\ref{sec:dw}) contain no calculation of mine: they rest on Kaplan's lectures, the abstract and introduction of 1511.03649, and Track~F's summary. ``BMHV $=$ domain wall without the wall'' is an analogy.
+\item The four reasons in Sec.~\ref{sec:export} are an argument, not a proof that no use exists; reason 2 assumes that reuse would go through a finite matching.
+\end{enumerate}
+
+\section*{Changes in this revision}
+\begin{itemize}[nosep]
+\item Claim 1 restated: grading protects the mass in vector and chiral BMHV; free partner protects the evanescent kinetic block, for $\bar\gamma^\mu P_R$ only (2004.14398 cited for both); scalelessness independent and sufficient; counterexample added with script \texttt{g5}.
+\item No-go A: hypotheses (H1)--(H3) explicit, declared near-tautological; domain wall and overlap identified as the escapes; finite-$L_s$ domain wall added to the survey, to the table of Sec.~\ref{sec:nogo} (row f) and to the verdict; Assumption N restricted.
+\item Literature tags replaced by the referee's references (marked \st{W}); 2D follow-up withdrawn; ``no gain over staggered'' downgraded; the $R$ comparison deleted.
+\item New paragraphs: domain-wall reading of BMHV (with Track~F and 1511.03649); why the BMHV machinery adds nothing to the gauge-fixing approach.
+\item Photon-mass numbers labelled with their regulator mass, referee's extrapolations quoted; flat-$W$ gauge case flagged as not computed; referee's independent results (\st{R}) quoted where they close a weak point.
+\end{itemize}
+
+\begin{thebibliography}{9}\small
+\bibitem{} Read in \texttt{papers/} (TeX source, in part): 0912.2560 (Kaplan); hep-lat/0011027 (Golterman); 2303.09120, 2109.11042, 2004.14398 (BMHV; the cited lines); 1511.03649 (abstract, introduction); 2309.08542; 2409.12220; 2504.10263; 0807.1110. Read in \texttt{papers\_nonarxiv/}: Maiani--Rossi--Testa, PLB261 (1991) 479 (\texttt{notes/nonarxiv\_check\_mrt.md}). Cited on the referee's reading, not opened by me: hep-lat/9802011, 2506.12253. Located by the referee's web search and since read (J14, notes/reading\_J14.md): arXiv:2005.08857, 1910.09604, 1006.2009; not read: hep-lat/0211036. Also \texttt{derivation/trackF/trackF.tex} (summary) and \texttt{calc/refG/*.out}. Project files: \texttt{notes/results\_summary.md}, \texttt{derivation/trackE/trackE.tex} and its referee report.
+\end{thebibliography}
+\end{document}

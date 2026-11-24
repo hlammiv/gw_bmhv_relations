@@ -1,0 +1,11 @@
+== BMHV
+  genuine: [0, -2*(xi - 7)/9, -(535*xi + 3456*z3 - 5485)/432]
+  ct ins : [0, 2*(2*xi - 5)/9, (23*xi - 80)/27]
+  poles  : [0, 2*(xi + 2)/9]
+  renormalized T2/T4: -2*L - (61*xi + 1728*z3 - 2179)/216
+== NDR
+  genuine: [0, 1, -(48*z3 - 55)/6]
+  ct ins : [0, 0, 0]
+  poles  : [0, 1]
+  renormalized T2/T4: -2*L - (48*z3 - 55)/6
+T_B - T_N (two loops, /T4): -(61*xi - 199)/216

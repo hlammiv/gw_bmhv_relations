@@ -1,0 +1,154 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,slashed,geometry,hyperref,booktabs}
+\geometry{margin=1in}
+\newcommand{\gf}{\gamma_5}
+\newcommand{\gb}{\bar\gamma}
+\newcommand{\gh}{\hat\gamma}
+\newcommand{\Th}{\hat T}
+\newcommand{\sla}[1]{\slashed{#1}}
+\newcommand{\script}[1]{\texttt{calc/trackJ6c/#1}}
+\newtheorem{prop}{Proposition}
+\title{Track J6c: the fermion-sector Slavnov--Taylor identity at one loop in conventional $R_\xi$ gauge.\\
+E16 versus KSW, the antifield counterterm, and unequal gauge parameters}
+\date{\today}
+\sloppy
+\begin{document}
+\maketitle
+
+Claim tags: [P] proved, [S] computed, [C] conjectured or argued.
+
+\section{Question and answer}
+Entry E16 gives the one-loop finite counterterm of the fermion sector from the background-field Ward identity. KSW (2611.00141) give it from the Slavnov--Taylor (ST) identity in conventional $R_\xi$ gauge. In the $SU(2)$ part of the left-handed $W$ vertex the two differ by $\frac{5+\xi}{6}g^2\frac{C_A}{2}T_L^a$. J6b traced this number to the BMHV$-$NDR part of the conventional-minus-background-field three-gauge triangle, but could not say whether it is a genuine ST breaking or a symmetric renormalization $\delta g$ (E16, E19). J6b also found that ``E16 with $\xi\to\xi_b$'' leaves a non-universal quark$-$lepton remainder $\frac{e^2}{9}[c_\gamma(\xi_A-\xi_W)+c_Z(\xi_W-\xi_Z)]$ in conventional gauge for the schemes S2, S3 (E19).
+
+Answer:
+\begin{enumerate}
+\item In conventional gauge the ST identity needs, besides the Lagrangian counterterms, a finite counterterm to the BRST transformation of the fermions (the antifield or source term $\bar R\,c\,\psi$). Our computation of the BMHV$-$NDR antifield vertex reproduces KSW's $\delta\mathcal F^{(1)}_{R_f}=-\frac{\xi}{4}C_2(G)$, including its $(1-c_{\rm QCD})$ dependence [S]. The identification uses KSW's sign convention $s\psi=-ic^aT^a\psi$ (ours is $s\psi=+ic^aT^a\psi$). At $\Th=0$ it is also the source counterterm $-g^2\frac{\xi C_2(G)}{4}S_{\bar Rc\psi}$ of Belusca-Maito et al.\ (BM, 2004.14398, eq.~FiniteCT1Loop).
+\item The BRST breaking with a $D$-dimensional ghost has ghost-internal one-loop diagrams that the background-field identity does not have. With them the regularized ST identity is verified as an $8\times8$ matrix identity, in both momentum structures, for all directions and schemes S0--S3 and generic $(c_s,c_\gamma,c_Z)$, with independent $\xi_g,\xi_W,\xi_Z,\xi_A$ [S, three independent FORM inputs].
+\item KSW's counterterm (vertex E16 $-\frac{5+\xi}{6}g^2\frac{C_A}2T_L^a$ plus their source counterterm) restores the ST identity in conventional gauge; E16's does not. The difference is not a $\delta g$: at $O(g^2C_A)$ every bosonic Green function ($\Pi_{WW}$, $WW\gamma$, $WWZ$, $\rho c$) has vanishing BMHV$-$NDR difference, so no symmetric counterterm can carry it [P, given the standard classification of symmetric counterterms]. Both coefficients are correct, each for its own gauge fixing: E16 for background-field gauge (J6b), KSW for conventional gauge (here). At $\Th=0$ and common $\xi$ the conventional-gauge result is already published: BM's eq.~FiniteCT1Loop has the kinetic counterterm $\frac{5+\xi}{6}g^2C_2(R)$, no gauge-vertex counterterm and the source term above, which differs from KSW's $C_2(F)$ vertex form by a symmetric term ($\propto$ the covariant kinetic term). What is new here is general $\Th$ (S2 in particular), separate $\xi$'s, the ghost-internal blocks, and the link to J6b's triangle and E19.
+\item For unequal $\xi$'s the restoring counterterm in conventional gauge is given in closed form (Sec.~\ref{sec:unequal}). With it the on-shell $q=0$ charged-current vertex has BMHV$-$NDR $=0$ for every fermion, in every scheme, for any $\xi_g,\xi_W,\xi_Z,\xi_A$; this is true by construction [P, trivial]. The computed content [S] is that this counterterm satisfies (I), (II) and the nilpotency condition with the computed $\Delta$ insertions. The E19 non-universality is therefore an artefact of the ``E16, $\xi\to\xi_b$'' prescription, which lacks the ghost-internal and antifield terms [S].
+\end{enumerate}
+
+\section{Setup}
+Conventions of \texttt{trackJ6\_electroweak.tex}: $\mathcal L=\bar\psi i\sla\partial\psi+\bar\psi\gb^\mu T^a_\chi\psi A^a_\mu+\bar\psi\gh^\mu\Th^a\psi\hat A^a_\mu$, $T_\chi=T_LP_L+T_RP_R$, couplings in the generators, $[T^a,T^b]=if^{abc}T^c$ on $T_L$ and on $T_R$. BRST: $s\psi=ic^aT^a_\chi\psi$, $sA^c_\mu=\partial_\mu c^c+f^{cba}A^b_\mu c^a$, $sc^c=-\frac12f^{abc}c^ac^b$; linear gauge fixing with a gauge parameter $\xi_b$ for each boson $b$ of the mass basis; $\mathcal L_{\rm gh}=-\bar c^c\partial^\mu(sA^c_\mu)$; sources $\rho^\mu_a\,sA^a_\mu+\bar R\,s\psi+(s\bar\psi)R$. Units $1/16\pi^2$ throughout.
+
+\paragraph{BRST breaking.} With $c$ depending on all $D$ coordinates, $sS_0$ contains, besides $c^a\Delta_a$ of E16, a term with $\hat\partial c$ [P, three lines]:
+\begin{equation}
+\Delta=\int c^a\Big[-\bar\psi\gh^\mu(T_R-T_L)^a\gf\hat\partial_\mu\psi+i\hat A^f_\mu\bar\psi\gh^\mu(W_L^{af}P_L+W_R^{af}P_R)\psi\Big]
++\int(\hat\partial_\mu c^a)\,\bar\psi\gh^\mu(\Th^a-T^a_\chi)\psi ,
+\label{eq:Delta}
+\end{equation}
+with $W^{af}$ as in E16. The last term vanishes for an external ghost (four-dimensional momentum) and contributes only when the ghost is internal. KSW's eq.~(SM-General-BRST-Breaking) has the same structure after integration by parts.
+
+\paragraph{The identity in the fermion sector.} Write the local one-loop BMHV$-$NDR differences of the fermion two-point function, the gauge vertex and the antifield vertex as
+\[
+\Gamma\supset\bar\psi\,\gb^\mu\big(\sigma_X\,i\partial_\mu+G^a_XA^a_\mu\big)P_X\psi+\bar R\,ic^a\omega^a_XP_X\psi+\text{h.c.},
+\]
+and let $z$ be the correction to $\rho^\mu\partial_\mu c$ (bosonic; its BMHV$-$NDR difference vanishes). The linearized ST operator acting on this functional gives, in the $c\bar\psi\psi$ component ($\psi$ momentum $p$, ghost momentum $q$) [P]:
+\begin{equation}
+b\,\Gamma\big|_{c\bar\psi\psi}=i\,\bar\psi\Big\{\sla{\bar q}\big[\sigma T^a-G^a+\omega^a\big]+\sla{\bar p}\big[\sigma T^a-T^a\sigma+\omega^a-\omega^{a\dagger}\big]\Big\}P\psi\,c^a ,
+\label{eq:bGamma}
+\end{equation}
+per chirality ($T=T_X$). For a single scheme the $\sla{\bar q}$ part reads $\sigma T-G+\omega-zT$; $z$ is bosonic and the same in BMHV and NDR, so it drops out of the difference \eqref{eq:bGamma}. (The NDR pole identity $G-\sigma T=\omega-z$ is checked in Sec.~\ref{sec:blocks}.) The $cc\bar R\psi$ component (nilpotency of the corrected BRST transformation) requires, since $sc$ is not changed at this order,
+\begin{equation}
+[\omega^a,T^b]+[T^a,\omega^b]-if^{abc}\omega^c=0 ,
+\label{eq:cocycle}
+\end{equation}
+i.e.\ $\omega^a=[T^a,Y]$ for some $Y$ on the semisimple part. A universal $\omega^a=w\,T^a$ violates \eqref{eq:cocycle} unless $w=0$. Writing $[\Delta\cdot\Gamma]_{c\bar\psi\psi}=i\bar\psi(\sla{\bar q}Y^a+\sla{\bar p}X^a)P\psi\,c^a$, the regularized identity $b(\Gamma_{\rm BMHV}-\Gamma_{\rm NDR})=[\Delta\cdot\Gamma]$ at one loop reads
+\begin{align}
+\text{(I)}\quad &Y_\alpha+Y_{\rm gh}=\sigma_{\rm reg}T-G_{\rm reg}+\delta\Omega ,\label{eq:I}\\
+\text{(II)}\quad &X_\alpha+X_{\rm gh}=[\sigma_{\rm reg},T]+\delta\Omega-\delta\Omega^\dagger ,\label{eq:II}
+\end{align}
+with $\sigma_{\rm reg}=-dS$, $G_{\rm reg}=dV+if^{abc}dT^{\rm conv}[b,c]$ (the J6b blocks; conventional three-gauge vertex), $\delta\Omega$ the antifield-vertex difference, $Y_\alpha,X_\alpha$ the diagrams with the external ghost on the $\Delta$ vertex (these are E16's $y$, $x$) and $Y_{\rm gh},X_{\rm gh}$ the diagrams with an internal ghost. NDR satisfies the naive identity for these open-line functions. A finite counterterm $(K,G,\Omega)$ adds $KT-G+\Omega$ to the left of $Y$ and $[K,T]+\Omega-\Omega^\dagger$ to $X$; the ST identity is restored when both totals vanish and \eqref{eq:cocycle} holds for $\omega_{\rm tot}=\delta\Omega+\Omega$.
+
+\section{New building blocks [S]}\label{sec:blocks}
+\script{j1\_blocks.frm}, own Minkowski Feynman rules with explicit factors of $i$, same realization $\gh^\mu=\gf\otimes\hat\Gamma^\mu$ and integral table as \texttt{calc/trackJ6b/c1\_vertex.frm}, common infrared mass.
+\begin{itemize}
+\item \emph{Conventions.} Own self-energy: BMHV$-$NDR $=-dS$ of c1, word by word; NDR pole $\sigma=\xi/\epsilon$.
+\item \emph{Antifield vertex} $\bar R\,c^a\psi$ (internal ghost $d$ at the source, boson $b$ on the fermion line, $D^{\nu\mu}k_\mu=\xi_bk^\nu$ exactly at zero momenta):
+\begin{equation}
+\delta\Omega^a_X=\frac i2\sum_{b,d}\xi_b\,f^{dba}\,T^d_X\big(\Th^b-T^b_X\big),\qquad
+\omega^a_{\rm pole}=\frac{\xi}{2}C_A\,T^a/\epsilon .
+\label{eq:dOmega}
+\end{equation}
+For $\Th=0$: $\delta\Omega^a=\frac\xi4C_AT^a$. The $\rho c$ pole is $z=-\frac{3-\xi}4C_A/\epsilon$, and $[V+ST]_{\rm pole}=\omega_{\rm pole}-z_{\rm pole}=\frac{3+\xi}4C_A$ is the conventional-gauge pole of c1 (textbook $\tilde Z_1-1=-\frac\xi2C_A$, $\tilde Z_3-1=\frac{3-\xi}4C_A$). This fixes the ghost signs.
+\item \emph{$\Delta$-inserted diagrams with an external ghost} (A1: bilinear term inside a boson loop; A2, A3: the $\hat A$ term): $Y_\alpha=y_{\rm E16}$ for every direction and scheme, also with $\xi\to\xi_b$; $X_\alpha=[\kappa,T]$ for a common $\xi$ (\script{j2\_assemble.out} block (1)). This is a third computation of E16's $x,y$, now from BRST rules. With separate $\xi$'s and $\Th\neq0$ (S2, S3, generic $c$) the commutator form of $x$ fails on the $W$ direction by terms $\propto(\xi_A-\xi_W)$ (e.g.\ S2: $\frac{g^3s_W^2}{36}(\xi_A-\xi_W)$ on $\bar u d$): the $f^{abc}\Th^c$ pieces of $W^{ab}$ involve two bosons and cancel only for equal $\xi$'s. So the E16 kinetic formula $K=-\kappa$ with $\xi\to\xi_b$ is itself not exact for unequal $\xi$'s; (I), (II) use the directly computed $X_\alpha$. Status of these $\Th\neq0$ statements: the A2, A3 diagrams are computed in one code only. The referee (\texttt{calc/refJ6c/}) did not recompute them; with independent blocks the referee finds that (I) closes with $Y_\alpha=y_{\rm E16}(\xi_b)$, and that the $X_\alpha$ implied by (II) reproduces the deviation from $[\kappa,T]$ above (S2: $\frac{g^3s_W^2}{36}(\xi_A-\xi_W)$ on $\bar ud$, $-\frac{g^3s_W^2}{12}(\xi_A-\xi_W)$ on $\bar\nu e$; S3 the same with $\xi_W\to\xi_Z$). This is a consistency check, not a second computation.
+\item \emph{Ghost-internal diagrams} (G1, G2: the internal ghost from the $\Delta$ vertex meets the external ghost at the $\bar cAc$ vertex; the $\hat A$ term gives a ghost--boson bubble $\propto\hat q=0$):
+\begin{align}
+Y_{\rm gh}^a&=-\frac i{12}\sum_{b,d}f^{dba}\Big\{(\Th^d-T^d)\big[(1+\xi_b)\Th^b+(5-\xi_b)T^b\big]+\big[(3\xi_b-1)\Th^b+(3\xi_b-5)T^b\big](\Th^d-T^d)\Big\},\nonumber\\
+X_{\rm gh}^a&=-\frac i{6}\sum_{b,d}\xi_b f^{dba}\Big\{(\Th^d-T^d)(2\Th^b+T^b)+(2\Th^b+T^b)(\Th^d-T^d)\Big\},
+\label{eq:Ygh}
+\end{align}
+with $T=T_X$, words read along the line. For $\Th=0$: $Y_{\rm gh}=-\frac{5-2\xi}{12}C_AT^a$, $X_{\rm gh}=0$.
+\end{itemize}
+All differences are finite and independent of the infrared scale.
+
+\section{The regularized identity [S]}
+With these blocks and the J6b blocks, (I) and (II) hold as $8\times8$ matrices for $a\in\{W^1,W^2,Z,A,G^1,G^8\}$, both chiralities, in S0, S1, S2, S3 and for generic $(c_s,c_\gamma,c_Z)$, with separate $\xi_g,\xi_W,\xi_Z,\xi_A$ (\script{j2\_assemble.out} block (2)). The inputs are three separate FORM computations: the J6b vertex blocks (conventional triangle), the antifield vertex, and the $\Delta$ insertions. At $\Th=0$ and common $\xi$, (I) on the $W$ direction reads
+\[
+Y_{\rm gh}=-if(dT^{\rm conv}-dT^{\rm BF})+\delta\Omega:\qquad -\frac{5-2\xi}{12}C_A=-\frac{5+\xi}{12}C_A+\frac\xi4C_A ,
+\]
+using J6b's background-field statement $Y_\alpha=\sigma_{\rm reg}T-G^{\rm BF}_{\rm reg}$. So the conventional-minus-background triangle of J6b is exactly the sum of the ghost-internal breaking and the antifield vertex.
+
+\section{E16 versus KSW in conventional gauge}
+\paragraph{Computation [S] (\script{j2\_assemble.out} blocks (4), (5)).}
+\begin{itemize}
+\item KSW's finite source counterterm, relative to the tree source term, is $\delta\mathcal F_{R_f}(T^a_\chi-\Th^a)$ with $\delta\mathcal F_{R_f}=-\frac\xi4C_2(G)$ (their eq.~(SM-S\_fct\_ext) and App.). KSW's convention is $s\psi=-ic^aT^a\psi$, so their term $-i\,\delta\mathcal F_{R_f}\bar Rc^a(T^a-\Th^a)\psi$ is $\delta\mathcal F_{R_f}(T^a-\Th^a)$ times their tree source term; with our opposite sign of $s\psi$ it is identified with $-\delta\Omega$. It equals $-\delta\Omega$ of \eqref{eq:dOmega} for $W^{1,2}$ and gluon directions, both chiralities, in S0, S1, S3 at common $\xi$, including the factor $(1-c_{\rm QCD})$ on the gluon term and the absence of $c_{\rm QED}$. For the $Z$ and the photon $\delta\Omega\neq0$: the $W$ loop gives $\frac{\xi_W}{4}g^2C_A$ times the $SU(2)$ part of the generator, $\delta\Omega^Z=\frac{\xi_W}{2}g^2\,gc_WT_3P_L$ and $\delta\Omega^A=\frac{\xi_W}{2}g^2\,eT_3P_L$, in every scheme and for separate $\xi$'s [S, block (5)]. This is KSW's source term in the symmetric basis ($C_2(SU(2))=2g^2$ along $W^3$, none along $B$), rotated to $Z$, $A$. So in conventional gauge the photon direction needs a source counterterm, \emph{and} its vertex counterterm changes too: since $f^{AW^1W^2}=e\neq0$, the shift $-if(dT^{\rm conv}-dT^{\rm BF})$ acts on $A$, and at fixed $K$
+\[
+G^A_{\rm conv}=K\,eQ-\tfrac{5+\xi}{6}g^2\,eT_3P_L,\qquad G^Z_{\rm conv}=G^Z_{\rm E16}-\tfrac{5+\xi}{6}g^2\,gc_WT_3P_L
+\]
+in S0--S3 and generic $c$ [S, block (5)]. $G^A=KeQ$ (E17) holds in background-field gauge only. (An earlier draft said that $G^A=KeQ$ is unchanged in conventional gauge; that was wrong, as the referee pointed out.) KSW's own $Z$ and $A$ vertex coefficients were not compared. In S2 ($\hat t_3=s_W^2Q\neq0$) $\delta\Omega$ on $W$ is $\frac{\xi}{6}(3-s_W^2)g^2$ (quark) and $\frac\xi2c_W^2g^2$ (lepton) times the tree coupling, not of KSW's form.
+\item E16's counterterm ($G=KT+y$, no source term) leaves $Y_{\rm tot}=Y_{\rm gh}\neq0$; on the left-handed $W$ vertex at $\Th^W=0$ this is $-\frac{5-2\xi}{12}g^2C_A$ times the tree coupling, the same for quarks and leptons, and the uncancelled $\omega_{\rm tot}=\delta\Omega=\frac\xi4g^2C_AT^W$ violates the nilpotency condition \eqref{eq:cocycle}.
+\item KSW's counterterm, i.e.\ $G=G_{\rm E16}-if(dT^{\rm conv}-dT^{\rm BF})$ (which on $W$ is $G_{\rm E16}-\frac{5+\xi}6g^2\frac{C_A}2T_L^a$, the difference quoted in E16) together with $\Omega=-\delta\Omega$, gives $Y_{\rm tot}=X_{\rm tot}=0$ and $\omega_{\rm tot}=0$, for $W^{1,2},Z,A$, both chiralities, in S0, S1, S3, and in S2 with the source term $-\delta\Omega$ of \eqref{eq:dOmega} (which in S2 is not of KSW's form).
+\end{itemize}
+The same shift acts on the $Z$ and photon vertices (the $W^+W^-$ triangle), see the first bullet.
+
+\paragraph{Why this is not a $\delta g$ [P].}
+Let two counterterms both restore the ST identity. Their difference is a symmetric (b-closed) local functional. At ghost number zero and dimension four these are, by the standard cohomology result for gauge theories without anomalies, the derivatives of $S_0$ with respect to the couplings and the field normalizations, gauge-parameter renormalizations, and $b$-exact terms (field redefinitions, including $\psi\to(1+X)\psi$ with $X$ a flavour matrix and the matching change of $\bar R$). At $O(g^2C_A)$:
+\begin{itemize}
+\item every bosonic one-loop Green function ($\Pi_{WW}$, $WW\gamma$, $WWZ$, $\rho c$, ghost functions) is a pure gauge/ghost loop with no $\gf$, so its BMHV$-$NDR difference vanishes identically; fermion loops in these functions are $O(g^2T_F)$. So $\delta Z_W$, $\delta g$ and the ghost normalization are zero at this order in any difference of two restoring counterterms;
+\item a $b$-exact fermion redefinition changes the vertex and kinetic term by $\{h,T^a\}+[T^a,a]$ and $2h$ ($X=h+a$, $h$ hermitian, $a$ antihermitian). Its contribution to the on-shell zero-momentum vertex $G-\frac12\{K,T^a\}$ is $[T^a,a]$, which has no component along $T^a$ on an irreducible multiplet, since $\mathrm{tr}\,T^a[T^a,a]=0$.
+\end{itemize}
+The E16$-$KSW difference is $\frac{5+\xi}6g^2\frac{C_A}{2}T_L^a$ on the vertex alone, with no accompanying change of any bosonic function; its on-shell component along $T_L^a$ is nonzero. It is therefore not symmetric: at most one of the two can restore the ST identity in conventional gauge, and the computation shows it is KSW's. J6b's universal residue $\frac{5+\xi}6g^2$ of E16 in conventional gauge is a genuine ST breaking, not a $\delta g$. A $\delta g$ would have to appear also in $WW\gamma$ and $WWZ$ (as $\delta g+\frac32\delta Z_W$) and in $\Pi_{WW}$, where the $C_A$ part of BMHV$-$NDR is zero; this is the separating Green function asked for in E16/E19, and the separation needs no further loop computation. In background-field gauge the external $W$ is a background field and $\alpha$ has no propagator, so the ghost-internal diagrams are absent and E16 is the correct counterterm there (J6b: $\Delta=0$).
+
+\section{Unequal gauge parameters: the restoring counterterm [S]}\label{sec:unequal}
+For a general linear gauge fixing with $\xi_g,\xi_W,\xi_Z,\xi_A$ and any $(c_s,c_\gamma,c_Z)$, one solution of $Y_{\rm tot}=X_{\rm tot}=0$ with \eqref{eq:cocycle} is
+\begin{equation}
+K=K_{\rm E16}(\xi\to\xi_b),\quad \sigma_{\rm tot}=K+\sigma_{\rm reg},\quad
+\Omega^a=-\delta\Omega^a+\tfrac12[T^a,\sigma_{\rm tot}],\quad
+G^a=\tfrac12\{\sigma_{\rm tot},T^a\}-G_{\rm reg}^{a}\ \text{(conventional)} ,
+\label{eq:ctconv}
+\end{equation}
+which by (I), (II) can be written $G^a=K T^a+y^a_{\rm E16}(\xi_b)+\Omega^a+Y^a_{\rm gh}$. Then $\omega_{\rm tot}=\frac12[T^a,\sigma_{\rm tot}]$ is a coboundary, and the on-shell $q=0$ vertex of J6b, $G_{\rm tot}-\frac12\{\sigma_{\rm tot},T^a\}$, vanishes identically. The last statement is true by construction, since $G$ is defined as $\frac12\{\sigma_{\rm tot},T\}-G_{\rm reg}$ [P, trivial]; any $K$ works with compensating $G$ and $\Omega$, and $K=K_{\rm E16}(\xi_b)$ is a convention. That a restoring counterterm must give a vanishing on-shell vertex follows from uniqueness: BMHV plus counterterm minus NDR must be a fermion field renormalization, because NDR satisfies the ST identity for these open-line functions and the $O(g^2C_A)$ bosonic functions have no BMHV$-$NDR difference. The computed content [S] is that \eqref{eq:ctconv} satisfies (I), (II) and \eqref{eq:cocycle} with the computed $\Delta$ insertions, a consistency check of the blocks. With a common $\xi$, $\sigma_{\rm tot}$ is the Casimir term and commutes with $T^a$, so $\Omega=-\delta\Omega$ and $G=G_{\rm E16}+Y_{\rm gh}-\delta\Omega$. With $\xi_Z\neq\xi_A$, $\sigma_{\rm tot}$ does not commute with the $W$ generators (block (6) prints it on the lepton doublet), and the commutator term in $\Omega$ is needed. The kinetic counterterm may instead be changed so that $\sigma_{\rm tot}$ commutes; the two choices differ by symmetric terms.
+
+Checked in \script{j2\_assemble.out} block (6) (the referee recomputed the residues below from independent blocks): ST restored for $W^{1,2},Z,A,G^1$, both chiralities, in S0--S3 and generic $c$'s, with four independent $\xi$'s; the on-shell vertex is zero for quarks and leptons separately; the nilpotency condition holds. The shift $G_{\rm conv}-G_{\rm E16}(\xi_b)$ on the left-handed $W^+$ vertex, ratio to the tree coupling (right-handed entries: zero):
+\begin{align*}
+\text{S0, S1:}\quad & -\tfrac{g^2}{12}\big(10+\xi_W+\xi_Z+s_W^2(\xi_A-\xi_Z)\big)\quad\text{(quarks and leptons)},\\
+\text{S2:}\quad & \bar ud:\ \tfrac{g^2}{36}\big(8s_W^2\xi_A-5s_W^2\xi_W+3s_W^2\xi_Z+12s_W^2-3\xi_W-3\xi_Z-30\big),\\
+& \bar\nu e:\ \tfrac{g^2}{12}\big(4s_W^2\xi_A-3s_W^2\xi_W+s_W^2\xi_Z+4s_W^2-\xi_W-\xi_Z-10\big),\\
+\text{S3:}\quad & \bar ud:\ \tfrac{g^2}{36}\big(8s_W^2(\xi_A-\xi_Z)-3\xi_W-3\xi_Z-30\big),\\
+& \bar\nu e:\ \tfrac{g^2}{12}\big(4s_W^2(\xi_A-\xi_Z)-\xi_W-\xi_Z-10\big),
+\end{align*}
+i.e.\ exactly minus the E19 residues: S0/S1 universal $\frac{g^2}{12}(10+\xi_W+\xi_Z+s_W^2(\xi_A-\xi_Z))$; quark$-$lepton $-\frac{e^2}{9}(\xi_A-\xi_W)$ (S2) and $-\frac{e^2}9(\xi_A-\xi_Z)$ (S3). At a common $\xi$ in S2 the shift is $-\frac{g^2}{6}[(5+\xi)-(2+\xi)s_W^2]$, which differs from KSW's form by the $(2+\xi)e^2/6$ found in J6b. The antifield counterterm $\Omega$ on $W$ is also printed in block (6) (S0: $-\frac{g^2}{36}(9\xi_W+9\xi_Z+10s_W^2(\xi_A-\xi_Z))$ for $\bar ud$, $-\frac{g^2}{12}(3\xi_W+3\xi_Z+2s_W^2(\xi_A-\xi_Z))$ for $\bar\nu e$; common $\xi$: $-\frac\xi2g^2$, KSW's value). With $\xi_Z\neq\xi_A$, $\sigma_{\rm tot}$ on the lepton doublet has $\sigma_\nu-\sigma_e=-\frac23e^2(\xi_A-\xi_Z)$, the source of the commutator term. The quark$-$lepton difference therefore cancels exactly the E19 remainder $\frac{e^2}9[c_\gamma(\xi_A-\xi_W)+c_Z(\xi_W-\xi_Z)]$ (and the universal parts), so with \eqref{eq:ctconv} the BMHV $\beta$/$\mu$ ratio equals the NDR one for any gauge parameters, given the argued box and $W$-propagator statements of J6b.
+
+\section{Status}
+\begin{center}
+\begin{tabular}{p{0.60\textwidth}p{0.33\textwidth}}
+\toprule
+Statement & Status\\
+\midrule
+BRST breaking \eqref{eq:Delta} with $D$-dimensional ghost; fermion-sector ST components \eqref{eq:bGamma}, \eqref{eq:cocycle} & [P]\\
+$\delta\Omega$ \eqref{eq:dOmega}, ghost-internal $Y_{\rm gh},X_{\rm gh}$ \eqref{eq:Ygh}; NDR pole Ward identity $\frac{3+\xi}4C_A=\frac\xi2C_A+\frac{3-\xi}4C_A$ & [S] \script{j1}\\
+$\Delta$ insertions with external ghost reproduce E16 $x$, $y$ ($\xi\to\xi_b$); $x\neq[\kappa,T]$ for separate $\xi$, $\Th\neq0$ & [S]; at $\Th\neq0$ A2/A3 one code, referee consistency check\\
+Regularized ST identity (I), (II), all directions, S0--S3, generic $c$, four $\xi$'s & [S] three FORM inputs\\
+$-\delta\Omega$ = KSW's finite source counterterm (S0, S1, S3; $W$ and gluon; KSW sign $s\psi=-icT\psi$), $=$ BM's at $\Th=0$; $Z$, $A$: $\frac{\xi_W}2g^2(gc_W,e)T_3P_L$, KSW's symmetric-basis form & [S] against KSW's and BM's formulas\\
+Conventional gauge: photon and $Z$ vertices shift by $-\frac{5+\xi}6g^2(e,gc_W)T_3P_L$ at fixed $K$; $G^A=KeQ$ only in BF gauge & [S] block (5)\\
+Conventional gauge: KSW restores ST, E16 does not; difference not symmetric (no $\delta g$) & [S] + [P] (cohomology classification standard, not reproved)\\
+Restoring counterterm for unequal $\xi$'s \eqref{eq:ctconv} satisfies (I), (II), \eqref{eq:cocycle} & [S]\\
+On-shell $\Delta=0$ for every fermion with \eqref{eq:ctconv}; $K=K_{\rm E16}(\xi_b)$ a convention & [P] trivial (by construction)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Weak points. (i) Only the fermion sector at one loop; the gauge-sector finite counterterms (fermion loops, $O(T_F)$) are taken from the literature, and their existence for unequal $\xi$'s is assumed (they are $\xi$-independent at one loop since the fermion loop has no internal boson). (ii') E16's commutator form $x=[\kappa,T]$, and hence its kinetic counterterm, is exact only for a common $\xi$ when $\Th\neq0$ (Sec.~\ref{sec:blocks}); our unequal-$\xi$ solution does not rely on it. (ii) The $cc\bar R\psi$ component was used in the form \eqref{eq:cocycle}; we did not compute $[\Delta\cdot\Gamma]_{cc\bar R\psi}$. This is not a gap: by the quantum action principle the regularized identity gives $[\Delta\cdot\Gamma]_{cc\bar R\psi}$ as the cocycle combination of $\delta\Omega$, so requiring $\omega_{\rm tot}$ to be a coboundary is the correct condition. BM (2004.14398, eq.~BIMSp1\_BonDeFRbCC) compute this component explicitly at $\Th=0$ and cancel it with the same $-\xi C_2(G)/4$ source counterterm. (iii) Same $\gh$ realization and integral table as the J6/J6b codes. (iv) KSW's full counterterm was not re-implemented: the comparison uses their source-term formula (including the $Z$, $A$ source terms in the symmetric basis) and E16's reading of their $W$ vertex coefficient; their $Z$ and $A$ vertex coefficients were not compared. (v) The non-$\delta g$ argument uses the standard classification of symmetric counterterms (Piguet--Sorella), not reproved. (vi) Interpretation of the $\beta$-decay consequence rests on the argued boxes and $W$ propagator of J6b.
+
+Code: \script{run\_all.sh}; \script{j1\_blocks.frm} (FORM, $<1$\,s), \script{j2\_assemble.py} (sympy), with \texttt{.out} files. Inputs from \texttt{calc/trackJ6b/c1\_vertex.out}.
+\end{document}

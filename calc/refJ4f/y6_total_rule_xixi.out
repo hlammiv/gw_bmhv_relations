@@ -1,0 +1,55 @@
+g021435 s0 | rule-worker rule: 0 0 | H2 True soft 0
+g021435 s1 | rule-worker rule: 0 0 | H2 True soft 0
+g021435 s2 | rule-worker rule: 0 0 | H2 True soft 0
+g021435 s3 | rule-worker rule: 0 0 | H2 True soft 0
+g021435 s4 | rule-worker rule: 0 0 | H2 True soft 0
+g021534 s0 | rule-worker rule: 0 0 | H2 True soft 0
+g021534 s1 | rule-worker rule: 0 0 | H2 True soft 0
+g021534 s2 | rule-worker rule: 0 0 | H2 True soft 0
+g021534 s3 | rule-worker rule: 0 0 | H2 True soft 2
+g021534 s4 | rule-worker rule: 0 0 | H2 True soft 0
+g031425 s0 | rule-worker rule: 0 0 | H2 True soft 0
+g031425 s1 | rule-worker rule: 0 0 | H2 True soft 0
+g031425 s2 | rule-worker rule: 0 0 | H2 True soft 0
+g031425 s3 | rule-worker rule: 0 0 | H2 True soft 0
+g031425 s4 | rule-worker rule: 0 0 | H2 True soft 0
+g031524 s0 | rule-worker rule: 0 0 | H2 True soft 0
+g031524 s1 | rule-worker rule: 0 0 | H2 True soft 0
+g031524 s2 | rule-worker rule: 0 0 | H2 True soft 0
+g031524 s3 | rule-worker rule: 0 0 | H2 True soft 0
+g031524 s4 | rule-worker rule: 0 0 | H2 True soft 0
+g041235 s0 | rule-worker rule: 0 0 | H2 True soft 0
+g041235 s1 | rule-worker rule: 0 0 | H2 True soft 2
+g041235 s2 | rule-worker rule: 0 0 | H2 True soft 0
+g041235 s3 | rule-worker rule: 0 0 | H2 True soft 0
+g041235 s4 | rule-worker rule: 0 0 | H2 True soft 0
+g041325 s0 | rule-worker rule: 0 0 | H2 True soft 0
+g041325 s1 | rule-worker rule: 0 0 | H2 True soft 0
+g041325 s2 | rule-worker rule: 0 0 | H2 True soft 0
+g041325 s3 | rule-worker rule: 0 0 | H2 True soft 0
+g041325 s4 | rule-worker rule: 0 0 | H2 True soft 0
+g041523 s0 | rule-worker rule: 0 0 | H2 True soft 0
+g041523 s1 | rule-worker rule: 0 0 | H2 True soft 0
+g041523 s2 | rule-worker rule: 0 0 | H2 True soft 1
+g041523 s3 | rule-worker rule: 0 0 | H2 True soft 0
+g041523 s4 | rule-worker rule: 0 0 | H2 True soft 0
+g051234 s0 | rule-worker rule: 0 0 | H2 True soft 0
+g051234 s1 | rule-worker rule: 0 0 | H2 True soft 2
+g051234 s2 | rule-worker rule: 0 0 | H2 True soft 0
+g051234 s3 | rule-worker rule: 0 0 | H2 True soft 2
+g051234 s4 | rule-worker rule: 0 0 | H2 True soft 0
+g051324 s0 | rule-worker rule: 0 0 | H2 True soft 0
+g051324 s1 | rule-worker rule: 0 0 | H2 True soft 2
+g051324 s2 | rule-worker rule: 0 0 | H2 True soft 1
+g051324 s3 | rule-worker rule: 0 0 | H2 True soft 2
+g051324 s4 | rule-worker rule: 0 0 | H2 True soft 0
+g051423 s0 | rule-worker rule: 0 0 | H2 True soft 0
+g051423 s1 | rule-worker rule: 0 0 | H2 True soft 2
+g051423 s2 | rule-worker rule: 0 0 | H2 True soft 2
+g051423 s3 | rule-worker rule: 0 0 | H2 True soft 2
+g051423 s4 | rule-worker rule: 0 0 | H2 True soft 0
+rule groups 50 (H2 pole-free incl. soft: 50; soft regions 20 in 11 groups); = worker rule: 50; direct groups 0, rule = direct: 0
+TOTAL (rule) x[Y^6] = (xi**2*(2*xi + 13)/45)*ep^-2 + (-(397*xi**3 - 11477*xi**2 - 114920*xi - 16200)/32400)*ep^-1 + (-(1095120*xi**3*z3 - 1413711*xi**3 - 89862480*xi**2*z3 + 82046861*xi**2 - 778660560*xi*z3 + 319658765*xi - 1588060080*z3 - 5868691915)/381024000)*ep^0 ; y = 0
+   minus worker general-xi formula: 0
+   at xi=1 minus Paper II: 0
+direct: only 0 groups

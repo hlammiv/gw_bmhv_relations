@@ -1,0 +1,90 @@
+NDR Greek projection (d = 4 - 2 eps):
+  g g g (x) g g g (same order)   -> 16 - 4*epsilon   [Aebischer-Pesut 2208.10513 Greek identities, a_i=1: 4(4 - eps)]
+  g g g (x) g g g (reversed)     -> 4 - 8*epsilon   [Herrlich-Nierste hep-ph/9412375: 4 - 8 eps]
+
+HV: tree = {'VLL': 1}
+   class a : VLL: n**2 + 4, VRL: 4*n    (y = 0)
+   class b : VLL: n*tau + 16    (y = 1)
+   class b': VLL: n*tau + 16    (y = 1)
+   class c : VLL: -n*tau + 2*n + 4    (y = -1)
+
+GWbar: tree = {'VLL': 1}
+   class a : VLL: (n + 2)**2    (y = 0)
+   class b : VLL: n*tau + 16    (y = 1)
+   class b': VLL: n*tau + 16    (y = 1)
+   class c : VLL: -n*tau + 2*n + 4    (y = -1)
+
+GWhat: tree = {}
+   class a :     (y = 0)
+   class b : VLL: 2*n*tau    (y = 2)
+   class b': VLL: 2*n*tau    (y = 2)
+   class c : VLL: -2*n*tau + 4*n    (y = -2)
+
+EXTbar: tree = {'VLL': 1}
+   class a : VLL: (n + 2)**2    (y = 0)
+   class b : VLL: n*tau + 16    (y = 1)
+   class b': VLL: n*tau + 16    (y = 1)
+   class c : VLL: -n*tau + 2*n + 4    (y = -1)
+
+EXThat: tree = {}
+   class a :     (y = 0)
+   class b : VLL: 2*n*tau    (y = 2)
+   class b': VLL: 2*n*tau    (y = 2)
+   class c : VLL: -2*n*tau + 4*n    (y = -2)
+
+LUSbar: tree = {'VLL': 1}
+   class a : VLL: n**2 + 4    (y = 0)
+   class b : VLL: n*tau + 16    (y = 1)
+   class b': VLL: n*tau + 16    (y = 1)
+   class c : VLL: -n*tau + 2*n + 4    (y = -1)
+
+LUShat: tree = {}
+   class a :     (y = 0)
+   class b :     (y = 0)
+   class b': VLL: 2*n*tau    (y = 2)
+   class c :     (y = 0)
+
+[ok] EXT (projectors on both external legs) == GW (P_- on incoming legs only)
+
+O(eps) coefficients c1 of the LL structure (c = c0 + c1 eps, c0 = 4,16,16,4):
+  NDR(BW) : c1_a = -8,  c1_b = -4,  c1_b' = -4,  c1_c = -8
+  HV      : c1_a = 0,  c1_b = -2*tau,  c1_b' = -2*tau,  c1_c = 2*(tau - 2)
+  GW      : c1_a = -8,  c1_b = -2*tau*(2*lambda + 1),  c1_b' = -2*tau*(2*lambda + 1),  c1_c = 2*(2*lambda + 1)*(tau - 2)
+  LUS     : c1_a = 0,  c1_b = -2*tau,  c1_b' = -2*tau*(2*lambda + 1),  c1_c = 2*(tau - 2)
+  HV class a also generates  gbar P_+ (x) gbar P_- : 4*n  (n = -2 eps)
+
+LO anomalous-dimension matrix from the pole parts: Matrix([[-6/N, 6], [6, -6/N]])
+
+Finite one-loop differences  <Q_i>^scheme - <Q_i>^NDR(BW)  in units of a_s (LL sector):
+  HV:  Delta<Q1> = Q1*(N*tau/2 + N - tau/N - 2/N) + Q2*(tau/2 + 1)
+        Delta<Q2> = (N*(2*N*Q2 + Q1*tau) + Q2*(-tau - 2))/N
+        Fierz test  c1_c - c1_a = 2*(tau - 2)   (must vanish for Q+/- not to mix at O(a_s eps^0))
+  GW:  Delta<Q1> = Q1*(N*lambda*tau - 2*N*lambda + N*tau/2 + N - 2*lambda*tau/N + 2*lambda/N - tau/N) + Q2*(lambda*tau + tau/2 - 1)
+        Delta<Q2> = (N*Q1*(2*lambda*tau - 2*lambda + tau) + Q2*(-2*lambda*tau + 2*lambda - tau))/N
+        Fierz test  c1_c - c1_a = 2*(2*lambda*tau - 4*lambda + tau + 2)   (must vanish for Q+/- not to mix at O(a_s eps^0))
+  LUS:  Delta<Q1> = (N*(Q1*(N*tau + 2*N) + Q2*(lambda*tau + tau + 2)) + Q1*(-lambda*tau - 2*tau - 4))/(2*N)
+        Delta<Q2> = (N*(4*N*Q2 + Q1*(lambda*tau + 2*tau)) + Q2*(-lambda*tau - 2*tau - 4))/(2*N)
+        Fierz test  c1_c - c1_a = 2*(tau - 2)   (must vanish for Q+/- not to mix at O(a_s eps^0))
+
+GW family: (lambda, tau) reproducing BOTH Greek-projection coefficients: [{lambda: 1, tau: 2/3}]
+GW family: Fierz condition: 2*(2*lambda*tau - 4*lambda + tau + 2) = 0
+GW family: c1_b + c1_c = -4*(2*lambda + 1)  (NDR: -12)
+
+Q+- basis (Q+- = (Q2 +- Q1)/2), finite differences in units of a_s:
+  GW(lambda=1, tau=1) - NDR(Greek):  D<Q+> = (N*(Qm*(-N - 1) + Qp*(N + 3))/4 - Qp)/N;   D<Q-> = (N*(Qm*(N - 3) + Qp*(1 - N))/4 - Qm)/N
+  GW(lambda=1, tau=0) - NDR(Greek):  D<Q+> = (N*(Qm*(N + 1) + Qp*(-N - 3)) + 4*Qp)/(2*N);   D<Q-> = (N*(Qm*(3 - N) + Qp*(N - 1)) + 4*Qm)/(2*N)
+  GW(lambda=0, tau=1) - NDR(Greek):  D<Q+> = (N*(Qm*(-3*N - 3) + Qp*(3*N + 1))/4 - Qp)/N;   D<Q-> = (N*(Qm*(3*N - 1) + Qp*(3 - 3*N))/4 - Qm)/N
+  GW(lambda=0, tau=0) - NDR(Greek):  D<Q+> = Qm*(-N - 1)/2 + Qp*(N - 1)/2;   D<Q-> = Qm*(N + 1)/2 + Qp*(1 - N)/2
+  GW(lambda=1, tau=2/3) - NDR(Greek):  D<Q+> = 0;   D<Q-> = 0
+  HV(tau=1) - NDR(Greek):  D<Q+> = (N*(Qm*(N + 1) + Qp*(7*N + 5)) - 12*Qp)/(4*N);   D<Q-> = (N*(Qm*(7*N - 5) + Qp*(N - 1)) - 12*Qm)/(4*N)
+  HV(tau=0) - NDR(Greek):  D<Q+> = (N*(Qm*(N + 1) + Qp*(3*N + 1)) - 4*Qp)/(2*N);   D<Q-> = (N*(Qm*(3*N - 1) + Qp*(N - 1)) - 4*Qm)/(2*N)
+  HV(tau=2) - NDR(Greek):  D<Q+> = 2*Qp*(N*(N + 1) - 2)/N;   D<Q-> = 2*Qm*(N*(N - 1) - 2)/N
+  (tau=2 is the Fierz-symmetric member for HV; no literature constant is compared here)
+
+P-based (HV) versus Phat-based (GW) definition at equal (4-dim) index contraction, lambda = 0, any tau:
+  c1 differences: {'a': -8, 'b': 0, "b'": 0, 'c': 0}
+  <Q1>^GW - <Q1>^HV = -2*Q2 + 2*Q1/N   (LL part)
+  <Q2>^GW - <Q2>^HV = 2*Q2*(1 - N**2)/N   (LL part)
+  and HV additionally contains  (4n/(4 eps)) = -2 a_s x colour x [gbar P_+ (x) gbar P_- + gbar P_- (x) gbar P_+], absent in GW
+
+done

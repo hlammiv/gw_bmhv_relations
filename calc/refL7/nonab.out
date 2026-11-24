@@ -1,0 +1,12 @@
+kin1 P3 eta^0 (must vanish): 0
+kin1 nonab A pole (graph units): 3*(xi + 1)/2  -> normalization s = 1/2
+  CA part A: eta^0 ep*(3*xi + 13)/8 + (xi + 3)/4 + (xi + 3)/(4*ep) | eta^1 ep*(85*xi + 59)/72 + (11*xi + 13)/24
+  CA part B: eta^0 7*ep*(xi - 1)/6 + (xi - 1)/2 | eta^1 -2*ep*(xi - 1)/9 - (xi - 1)/12
+  CA part C: eta^0 -ep*(25*xi + 47)/36 - (5*xi + 7)/12 | eta^1 0
+kin2 P3 eta^0 (must vanish): 0
+kin2 nonab A pole (graph units): 3*(xi + 1)/2  -> normalization s = 1/2
+  CA part A: eta^0 -ep*(9*xi**2 + 9*xi - 98)/16 - (xi**2 + 2*xi - 13)/4 + (xi + 3)/(4*ep) | eta^1 ep*(27*xi**2 - 139*xi - 32)/144 + (3*xi**2 - 11*xi - 16)/48
+  CA part B: eta^0 ep*(27*xi**2 + 80*xi - 203)/48 + (xi**2 + 4*xi - 9)/4 | eta^1 ep*(xi - 1)*(27*xi + 43)/144 + (xi - 1)*(3*xi + 5)/48
+  CA part C: eta^0 ep*(xi - 1)*(27*xi + 329)/144 + (xi - 1)*(3*xi + 29)/24 | eta^1 0
+worker one loop CA (L=0): kin1 A1 (11xi+13)/24 + ep(85xi+59)/72, B1 -(xi-1)/12 - ep 8(xi-1)/36, C0 -(5xi+7)/12 - ep(25xi+47)/36
+                          kin2 A1 (3xi^2-11xi-16)/48 + ep(27xi^2-139xi-32)/144, B1 (xi-1)(3xi+5)/48 + ep(xi-1)(27xi+43)/144, C0 (xi-1)(3xi+29)/24 + ep(xi-1)(27xi+329)/144

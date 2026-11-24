@@ -1,0 +1,12 @@
+al perp q: open NDR -(n + 2)**2/(2*(n + 3)) | open HV -(n + 2)/(n + 3) | open LR (HV) 0 | closed Tr, g5-even (n + 2)/(n + 3) , g5-odd 0
+   open NDR / open HV = n/2 + 1 = 1 - eps ;   open HV / ( - closed Tr[g P_L X] ) = 1
+al par q: open NDR 0 | open HV 0 | open LR (HV) 0 | closed Tr, g5-even 0 , g5-odd 0
+Result (referee): the author's penguin statement is reproduced.
+  * gamma5-odd closed trace: 0;  closed insertion: no gamma5 or index-range dependence -> same in HV and NDR.
+  * open (V-A)x(V-A): NDR = (1 - eps) x HV, both transverse; HV open = Fierz image of the closed one (incl. loop sign).
+  * open (V-A)x(V+A): 0 in both.
+  Consequence: <O>^NDR - <O>^HV = - (pole coefficient of the open penguin) per open contraction.
+  Cross-check not used by the author: Di Noi et al shifts.dat has  alphaOqu8 <- WCOqq1[fl1, mif2, mif1, fl1] KroneckerDelta[mif3, mif4]
+  with +g3^2/(24 Pi^2) = +(2/3) a_s and NO closed-contraction term WCOqq1[.., fl1, fl1]; with the LO anomalous dimension
+  gamma(Q2 -> octet (V-A)xV) = 4/3 [i.e. the familiar (-2/9, 2/3, -2/9, 2/3); from memory] the pole is -(2/3)/eps and
+  NDR - HV = +2/3: sign and size agree.

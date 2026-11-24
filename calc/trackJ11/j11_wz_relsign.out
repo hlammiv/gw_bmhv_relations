@@ -1,0 +1,26 @@
+[PASS] A0 [T^a,T^b] = i f^{abc} T^c: |err| = 1.11e-16 (scale 1.00e+00)
+[PASS] A1 BM: (-i)3! Tr[T^a T^[b T^c T^d]] = 1/2 (d^abe f^ecd + d^ace f^edb + d^ade f^ebc): |err| = 1.11e-16 (scale 4.33e-01)
+[PASS] A1' imaginary part of D vanishes (D real): |err| = 5.55e-17 (scale 1.00e+00)
+   => BS review eq.(DabcdRelation) without the 1/2 is D' = 2 D_BM; so D'/12 = D_BM/6.
+[PASS] A2 D^{abcd} c_a eps G^b G^c G^d w = -6i eps tr(c G G G) w: |err| = 5.75e-15 (scale 5.40e+00)
+[PASS] A3 d^{abc} c_a X_b Y_c = tr(c {X,Y}): |err| = 3.33e-16 (scale 1.00e+00)
+
+== B. WZ consistency of a F_d + b F_D: solve for b/a (g = 0.7)
+   BM 2004.14398 (D = d - igG): b/a from 4 configs = [0.11666667-0.j 0.11666667-0.j 0.11666667-0.j 0.11666667+0.j] ;  kappa g/6 = 0.1166666667
+[PASS] B BM 2004.14398 (D = d - igG): WZ fixes b/a = kappa g/6: |err| = 1.10e-16 (scale 1.00e+00)
+[PASS] B BM 2004.14398 (D = d - igG): the opposite relative sign violates WZ: |err| = 0.00e+00 (scale 1.00e+00)
+   BS 2303.09120 (D = d + igG): b/a from 4 configs = [-0.11666667-0.j -0.11666667+0.j -0.11666667-0.j -0.11666667-0.j] ;  kappa g/6 = -0.1166666667
+[PASS] B BS 2303.09120 (D = d + igG): WZ fixes b/a = kappa g/6: |err| = 8.16e-16 (scale 1.00e+00)
+[PASS] B BS 2303.09120 (D = d + igG): the opposite relative sign violates WZ: |err| = 0.00e+00 (scale 1.00e+00)
+
+== C. the printed expressions (common prefactor -hbar g^2/16pi^2 dropped)
+   BM components / Anomalies (S2->1): b/a = +0.116667; WZ requires +0.116667 in its own convention -> consistent
+   BS review printed (S2->1): b/a = -0.116667; WZ requires -0.116667 in its own convention -> consistent
+   BM printed in BS convention (wrong): b/a = +0.116667; WZ requires -0.116667 in its own convention -> INCONSISTENT
+[PASS] C BM relative sign WZ-consistent with BM convention: |err| = 0.00e+00 (scale 1.00e+00)
+[PASS] C BS relative sign WZ-consistent with BS convention: |err| = 0.00e+00 (scale 1.00e+00)
+[PASS] C BS eq.(ABJexplicit) (with D' = 2 D_BM) has b/a = -g/6, consistent with its D = d + igG: |err| = 0.00e+00 (scale 1.00e+00)
+[PASS] C' eps^{mu nu rho sigma} with (rho,mu,sigma,nu) -> (a,b,c,d) has sign -1  (Q_BM = -X): |err| = 0.00e+00 (scale 1.00e+00)
+[PASS] C' eps^{mu nu rho sigma} d_sigma(...) -> eps^{sigma mu nu rho}: sign -1  (C_BM = -Y): |err| = 0.00e+00 (scale 1.00e+00)
+
+ALL PASS

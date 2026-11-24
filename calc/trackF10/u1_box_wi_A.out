@@ -1,0 +1,16 @@
+
+B1 one bulk leg (leg 1):  khat = [[0.9], [0.0], [0.0], [0.0]],  Khat = [0.9]
+PASS B1 one bulk leg (leg 1) control: log-T step 0.05 vs 0.1 at order 6  max rel change 1.6e-14
+PASS B1 one bulk leg (leg 1) WI leg 1, pol [None, None, None, None] (CONTROL + bulk leg, transverse vertex)  rel dev at orders 6: 6.4e-07, 8: 1.0e-08;  |k.A| = 6.080e-03, |khat.U| = 7.712e-03, |contact| = 6.348e-03, |k||A| = 7.056e-03  [39s]
+PASS B1 one bulk leg (leg 1) WI leg 2, pol [0, None, None, None] (4D leg, leg 1 transversely polarized)  rel dev at orders 6: 1.9e-11, 8: 2.6e-15;  |k.A| = 4.684e-03, |khat.U| = 0.000e+00, |contact| = 4.684e-03, |k||A| = 6.469e-03  [11s]
+PASS B1 one bulk leg (leg 1) WI leg 3, pol [0, None, None, None] (4D leg, leg 1 transversely polarized)  rel dev at orders 6: 1.8e-11, 8: 3.1e-15;  |k.A| = 3.553e-03, |khat.U| = 0.000e+00, |contact| = 3.553e-03, |k||A| = 5.402e-03  [11s]
+PASS B1 one bulk leg (leg 1) WI leg 4, pol [0, None, None, None] (4D leg, leg 1 transversely polarized)  rel dev at orders 6: 1.8e-11, 8: 2.8e-15;  |k.A| = 4.591e-03, |khat.U| = 0.000e+00, |contact| = 4.591e-03, |k||A| = 6.104e-03  [10s]
+
+B2 two adjacent bulk legs (1, 2):  khat = [[0.8, 0.3], [-0.2, 0.7], [0.0, 0.0], [0.0, 0.0]],  Khat = [0.6000000000000001, 1.0]
+PASS B2 two adjacent bulk legs (1, 2) WI leg 1, pol [None, None, None, None] (bulk leg; leg 2 4D-polarized)  rel dev at orders 6: 1.1e-06, 8: 3.5e-08;  |k.A| = 2.846e-03, |khat.U| = 3.784e-03, |contact| = 3.854e-03, |k||A| = 2.866e-03  [101s]
+PASS B2 two adjacent bulk legs (1, 2) WI leg 2, pol [None, None, None, None] (bulk leg; leg 1 4D-polarized)  rel dev at orders 6: 9.2e-07, 8: 3.1e-08;  |k.A| = 2.374e-03, |khat.U| = 2.795e-03, |contact| = 4.503e-03, |k||A| = 2.320e-03  [102s]
+PASS B2 two adjacent bulk legs (1, 2) WI leg 1, pol [None, 0, None, None] (bulk leg; leg 2 transverse, direction 0)  rel dev at orders 6: 3.8e-06, 8: 2.1e-07;  |k.A| = 1.199e-03, |khat.U| = 1.868e-04, |contact| = 1.273e-03, |k||A| = 3.119e-03  [68s]
+PASS B2 two adjacent bulk legs (1, 2) WI leg 1, pol [None, 1, None, None] (bulk leg; leg 2 transverse, direction 1)  rel dev at orders 6: 8.7e-07, 8: 4.9e-08;  |k.A| = 2.055e-03, |khat.U| = 6.644e-05, |contact| = 2.077e-03, |k||A| = 4.588e-03  [81s]
+PASS B2 two adjacent bulk legs (1, 2) WI leg 3, pol [0, 1, None, None] (4D leg; legs 1, 2 transverse (0, 1))  rel dev at orders 6: 2.1e-16, 8: 1.7e-16;  |k.A| = 5.455e-21, |khat.U| = 0.000e+00, |contact| = 0.000e+00, |k||A| = 3.165e-05  [18s]
+
+FAILURES: none

@@ -1,0 +1,4 @@
+w1_z4 Z4: khat_i = q * [[0.5, 0.2, -0.3], [-0.2, 0.6, 0.1], [0.3, -0.1, 0.4], [-0.6, -0.7, -0.2]]
+RESULT Z4 spec s1 (leg 1 (bulk) contracted, leg 2 transverse dir 2) w=1 q=1 order=6: |Delta|/|Delta4D| = 1.73e-05 (|k.A| 0.099, |khat.U| 0.036, |contact| 0.071)  [222s]
+RESULT Z4 spec s1 (leg 1 (bulk) contracted, leg 2 transverse dir 2) w=1 q=1 order=8: |Delta|/|Delta4D| = 1.92e-06 (|k.A| 0.099, |khat.U| 0.036, |contact| 0.071)  [506s]
+RESULT Z4 spec s1 (leg 1 (bulk) contracted, leg 2 transverse dir 2) w=1 q=1 order=10: |Delta|/|Delta4D| = 2.40e-07 (|k.A| 0.099, |khat.U| 0.036, |contact| 0.071)  [932s]

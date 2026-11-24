@@ -1,0 +1,465 @@
+
+   a1L =
+
+       + kh2*dinv^3 * (
+          - 2*f.q*i_*l1*l3*ra
+          + 2*f.q*i_*l1*l3*la
+          )
+
+       + kh2^2*dinv^4 * (
+          - f.q*i_*h1*h3*ra
+          + f.q*i_*h1*h3*ra*xb
+          + f.q*i_*h1*h3*la
+          - f.q*i_*h1*h3*la*xb
+          )
+
+       + kb2*kh2*dinv^4 * (
+          + 1/2*f.p*i_*h1*l3*ra
+          - 1/2*f.p*i_*h1*l3*ra*xb
+          - 1/2*f.p*i_*h1*l3*la
+          + 1/2*f.p*i_*h1*l3*la*xb
+          - 1/2*f.p*i_*l1*h3*ra
+          + 1/2*f.p*i_*l1*h3*ra*xb
+          + 1/2*f.p*i_*l1*h3*la
+          - 1/2*f.p*i_*l1*h3*la*xb
+          - 1/2*f.q*i_*h1*l3*ra
+          + 1/2*f.q*i_*h1*l3*ra*xb
+          + 1/2*f.q*i_*h1*l3*la
+          - 1/2*f.q*i_*h1*l3*la*xb
+          - f.q*i_*l1*h3*ra
+          + f.q*i_*l1*h3*ra*xb
+          + f.q*i_*l1*h3*la
+          - f.q*i_*l1*h3*la*xb
+          + 1/2*f.q*i_*l1*l3*ra
+          - 1/2*f.q*i_*l1*l3*ra*xb
+          - 1/2*f.q*i_*l1*l3*la
+          + 1/2*f.q*i_*l1*l3*la*xb
+          )
+
+       + kb2*kh2^2*dinv^5 * (
+          - f.p*i_*h1*l3*ra
+          + f.p*i_*h1*l3*ra*xb
+          + f.p*i_*h1*l3*la
+          - f.p*i_*h1*l3*la*xb
+          + f.p*i_*l1*h3*ra
+          - f.p*i_*l1*h3*ra*xb
+          - f.p*i_*l1*h3*la
+          + f.p*i_*l1*h3*la*xb
+          - 1/2*f.q*i_*h1*l3*ra
+          + 1/2*f.q*i_*h1*l3*ra*xb
+          + 1/2*f.q*i_*h1*l3*la
+          - 1/2*f.q*i_*h1*l3*la*xb
+          + 1/2*f.q*i_*l1*h3*ra
+          - 1/2*f.q*i_*l1*h3*ra*xb
+          - 1/2*f.q*i_*l1*h3*la
+          + 1/2*f.q*i_*l1*h3*la*xb
+          )
+
+       + kb2^2*kh2*dinv^5 * (
+          - f.p*i_*h1*l3*ra
+          + f.p*i_*h1*l3*ra*xb
+          + f.p*i_*h1*l3*la
+          - f.p*i_*h1*l3*la*xb
+          + f.p*i_*l1*h3*ra
+          - f.p*i_*l1*h3*ra*xb
+          - f.p*i_*l1*h3*la
+          + f.p*i_*l1*h3*la*xb
+          - 1/2*f.q*i_*h1*l3*ra
+          + 1/2*f.q*i_*h1*l3*ra*xb
+          + 1/2*f.q*i_*h1*l3*la
+          - 1/2*f.q*i_*h1*l3*la*xb
+          + 1/2*f.q*i_*l1*h3*ra
+          - 1/2*f.q*i_*l1*h3*ra*xb
+          - 1/2*f.q*i_*l1*h3*la
+          + 1/2*f.q*i_*l1*h3*la*xb
+          )
+
+       + nh*kh2*dinv^3 * (
+          + f.q*i_*h1*h3*ra
+          - f.q*i_*h1*h3*la
+          );
+
+   a1R =
+
+       + kh2*dinv^3 * (
+          + 2*f.q*i_*r1*r3*ra
+          - 2*f.q*i_*r1*r3*la
+          )
+
+       + kh2^2*dinv^4 * (
+          + f.q*i_*h1*h3*ra
+          - f.q*i_*h1*h3*ra*xb
+          - f.q*i_*h1*h3*la
+          + f.q*i_*h1*h3*la*xb
+          )
+
+       + kb2*kh2*dinv^4 * (
+          - 1/2*f.p*i_*h1*r3*ra
+          + 1/2*f.p*i_*h1*r3*ra*xb
+          + 1/2*f.p*i_*h1*r3*la
+          - 1/2*f.p*i_*h1*r3*la*xb
+          + 1/2*f.p*i_*r1*h3*ra
+          - 1/2*f.p*i_*r1*h3*ra*xb
+          - 1/2*f.p*i_*r1*h3*la
+          + 1/2*f.p*i_*r1*h3*la*xb
+          + 1/2*f.q*i_*h1*r3*ra
+          - 1/2*f.q*i_*h1*r3*ra*xb
+          - 1/2*f.q*i_*h1*r3*la
+          + 1/2*f.q*i_*h1*r3*la*xb
+          + f.q*i_*r1*h3*ra
+          - f.q*i_*r1*h3*ra*xb
+          - f.q*i_*r1*h3*la
+          + f.q*i_*r1*h3*la*xb
+          - 1/2*f.q*i_*r1*r3*ra
+          + 1/2*f.q*i_*r1*r3*ra*xb
+          + 1/2*f.q*i_*r1*r3*la
+          - 1/2*f.q*i_*r1*r3*la*xb
+          )
+
+       + kb2*kh2^2*dinv^5 * (
+          + f.p*i_*h1*r3*ra
+          - f.p*i_*h1*r3*ra*xb
+          - f.p*i_*h1*r3*la
+          + f.p*i_*h1*r3*la*xb
+          - f.p*i_*r1*h3*ra
+          + f.p*i_*r1*h3*ra*xb
+          + f.p*i_*r1*h3*la
+          - f.p*i_*r1*h3*la*xb
+          + 1/2*f.q*i_*h1*r3*ra
+          - 1/2*f.q*i_*h1*r3*ra*xb
+          - 1/2*f.q*i_*h1*r3*la
+          + 1/2*f.q*i_*h1*r3*la*xb
+          - 1/2*f.q*i_*r1*h3*ra
+          + 1/2*f.q*i_*r1*h3*ra*xb
+          + 1/2*f.q*i_*r1*h3*la
+          - 1/2*f.q*i_*r1*h3*la*xb
+          )
+
+       + kb2^2*kh2*dinv^5 * (
+          + f.p*i_*h1*r3*ra
+          - f.p*i_*h1*r3*ra*xb
+          - f.p*i_*h1*r3*la
+          + f.p*i_*h1*r3*la*xb
+          - f.p*i_*r1*h3*ra
+          + f.p*i_*r1*h3*ra*xb
+          + f.p*i_*r1*h3*la
+          - f.p*i_*r1*h3*la*xb
+          + 1/2*f.q*i_*h1*r3*ra
+          - 1/2*f.q*i_*h1*r3*ra*xb
+          - 1/2*f.q*i_*h1*r3*la
+          + 1/2*f.q*i_*h1*r3*la*xb
+          - 1/2*f.q*i_*r1*h3*ra
+          + 1/2*f.q*i_*r1*h3*ra*xb
+          + 1/2*f.q*i_*r1*h3*la
+          - 1/2*f.q*i_*r1*h3*la*xb
+          )
+
+       + nh*kh2*dinv^3 * (
+          - f.q*i_*h1*h3*ra
+          + f.q*i_*h1*h3*la
+          );
+
+   g1L =
+
+       + kh2*dinv^3 * (
+          - f.p*h1*h2
+          + f.p*h1*l2
+          - f.q*h1*h2
+          + f.q*h1*l2
+          )
+
+       + kh2^2*dinv^4 * (
+          + f.p*h1*h2
+          - f.p*h1*h2*xb
+          - f.p*h1*l2
+          + f.p*h1*l2*xb
+          + f.q*h1*h2
+          - f.q*h1*h2*xb
+          - f.q*h1*l2
+          + f.q*h1*l2*xb
+          - f.q*l1*h2
+          + f.q*l1*h2*xb
+          + f.q*l1*l2
+          - f.q*l1*l2*xb
+          )
+
+       + kb2*kh2*dinv^4 * (
+          + 3/2*f.p*h1*h2
+          - f.p*h1*h2*xb
+          - 3/2*f.p*h1*l2
+          + f.p*h1*l2*xb
+          - 1/2*f.p*l1*h2
+          + 1/2*f.p*l1*l2
+          + 9/4*f.q*h1*h2
+          - 5/4*f.q*h1*h2*xb
+          - 9/4*f.q*h1*l2
+          + 5/4*f.q*h1*l2*xb
+          - 9/4*f.q*l1*h2
+          + 5/4*f.q*l1*h2*xb
+          + 9/4*f.q*l1*l2
+          - 5/4*f.q*l1*l2*xb
+          )
+
+       + kb2*kh2^2*dinv^5 * (
+          - 1/2*f.p*h1*h2
+          + 1/2*f.p*h1*h2*xb
+          + 1/2*f.p*h1*l2
+          - 1/2*f.p*h1*l2*xb
+          + 1/2*f.p*l1*h2
+          - 1/2*f.p*l1*h2*xb
+          - 1/2*f.p*l1*l2
+          + 1/2*f.p*l1*l2*xb
+          - 3/2*f.q*h1*h2
+          + 3/2*f.q*h1*h2*xb
+          + 3/2*f.q*h1*l2
+          - 3/2*f.q*h1*l2*xb
+          + 3/2*f.q*l1*h2
+          - 3/2*f.q*l1*h2*xb
+          - 3/2*f.q*l1*l2
+          + 3/2*f.q*l1*l2*xb
+          )
+
+       + kb2^2*kh2*dinv^5 * (
+          - 1/2*f.p*h1*h2
+          + 1/2*f.p*h1*h2*xb
+          + 1/2*f.p*h1*l2
+          - 1/2*f.p*h1*l2*xb
+          + 1/2*f.p*l1*h2
+          - 1/2*f.p*l1*h2*xb
+          - 1/2*f.p*l1*l2
+          + 1/2*f.p*l1*l2*xb
+          - 3/2*f.q*h1*h2
+          + 3/2*f.q*h1*h2*xb
+          + 3/2*f.q*h1*l2
+          - 3/2*f.q*h1*l2*xb
+          + 3/2*f.q*l1*h2
+          - 3/2*f.q*l1*h2*xb
+          - 3/2*f.q*l1*l2
+          + 3/2*f.q*l1*l2*xb
+          );
+
+   g1R =
+
+       + kh2*dinv^3 * (
+          - f.p*h1*h2
+          + f.p*h1*r2
+          - f.q*h1*h2
+          + f.q*h1*r2
+          )
+
+       + kh2^2*dinv^4 * (
+          + f.p*h1*h2
+          - f.p*h1*h2*xb
+          - f.p*h1*r2
+          + f.p*h1*r2*xb
+          + f.q*h1*h2
+          - f.q*h1*h2*xb
+          - f.q*h1*r2
+          + f.q*h1*r2*xb
+          - f.q*r1*h2
+          + f.q*r1*h2*xb
+          + f.q*r1*r2
+          - f.q*r1*r2*xb
+          )
+
+       + kb2*kh2*dinv^4 * (
+          + 3/2*f.p*h1*h2
+          - f.p*h1*h2*xb
+          - 3/2*f.p*h1*r2
+          + f.p*h1*r2*xb
+          - 1/2*f.p*r1*h2
+          + 1/2*f.p*r1*r2
+          + 9/4*f.q*h1*h2
+          - 5/4*f.q*h1*h2*xb
+          - 9/4*f.q*h1*r2
+          + 5/4*f.q*h1*r2*xb
+          - 9/4*f.q*r1*h2
+          + 5/4*f.q*r1*h2*xb
+          + 9/4*f.q*r1*r2
+          - 5/4*f.q*r1*r2*xb
+          )
+
+       + kb2*kh2^2*dinv^5 * (
+          - 1/2*f.p*h1*h2
+          + 1/2*f.p*h1*h2*xb
+          + 1/2*f.p*h1*r2
+          - 1/2*f.p*h1*r2*xb
+          + 1/2*f.p*r1*h2
+          - 1/2*f.p*r1*h2*xb
+          - 1/2*f.p*r1*r2
+          + 1/2*f.p*r1*r2*xb
+          - 3/2*f.q*h1*h2
+          + 3/2*f.q*h1*h2*xb
+          + 3/2*f.q*h1*r2
+          - 3/2*f.q*h1*r2*xb
+          + 3/2*f.q*r1*h2
+          - 3/2*f.q*r1*h2*xb
+          - 3/2*f.q*r1*r2
+          + 3/2*f.q*r1*r2*xb
+          )
+
+       + kb2^2*kh2*dinv^5 * (
+          - 1/2*f.p*h1*h2
+          + 1/2*f.p*h1*h2*xb
+          + 1/2*f.p*h1*r2
+          - 1/2*f.p*h1*r2*xb
+          + 1/2*f.p*r1*h2
+          - 1/2*f.p*r1*h2*xb
+          - 1/2*f.p*r1*r2
+          + 1/2*f.p*r1*r2*xb
+          - 3/2*f.q*h1*h2
+          + 3/2*f.q*h1*h2*xb
+          + 3/2*f.q*h1*r2
+          - 3/2*f.q*h1*r2*xb
+          + 3/2*f.q*r1*h2
+          - 3/2*f.q*r1*h2*xb
+          - 3/2*f.q*r1*r2
+          + 3/2*f.q*r1*r2*xb
+          );
+
+   g2L =
+
+       + kh2*dinv^3 * (
+          - f.p*h1*h2
+          + f.p*l1*h2
+          )
+
+       + kh2^2*dinv^4 * (
+          + f.p*h1*h2
+          - f.p*h1*h2*xb
+          - f.p*l1*h2
+          + f.p*l1*h2*xb
+          + f.q*h1*l2
+          - f.q*h1*l2*xb
+          - f.q*l1*l2
+          + f.q*l1*l2*xb
+          )
+
+       + kb2*kh2*dinv^4 * (
+          + 3/2*f.p*h1*h2
+          - f.p*h1*h2*xb
+          - 1/2*f.p*h1*l2
+          - 3/2*f.p*l1*h2
+          + f.p*l1*h2*xb
+          + 1/2*f.p*l1*l2
+          - 3/4*f.q*h1*h2
+          + 1/4*f.q*h1*h2*xb
+          + 7/4*f.q*h1*l2
+          - 5/4*f.q*h1*l2*xb
+          + 3/4*f.q*l1*h2
+          - 1/4*f.q*l1*h2*xb
+          - 7/4*f.q*l1*l2
+          + 5/4*f.q*l1*l2*xb
+          )
+
+       + kb2*kh2^2*dinv^5 * (
+          - 1/2*f.p*h1*h2
+          + 1/2*f.p*h1*h2*xb
+          + 1/2*f.p*h1*l2
+          - 1/2*f.p*h1*l2*xb
+          + 1/2*f.p*l1*h2
+          - 1/2*f.p*l1*h2*xb
+          - 1/2*f.p*l1*l2
+          + 1/2*f.p*l1*l2*xb
+          + f.q*h1*h2
+          - f.q*h1*h2*xb
+          - f.q*h1*l2
+          + f.q*h1*l2*xb
+          - f.q*l1*h2
+          + f.q*l1*h2*xb
+          + f.q*l1*l2
+          - f.q*l1*l2*xb
+          )
+
+       + kb2^2*kh2*dinv^5 * (
+          - 1/2*f.p*h1*h2
+          + 1/2*f.p*h1*h2*xb
+          + 1/2*f.p*h1*l2
+          - 1/2*f.p*h1*l2*xb
+          + 1/2*f.p*l1*h2
+          - 1/2*f.p*l1*h2*xb
+          - 1/2*f.p*l1*l2
+          + 1/2*f.p*l1*l2*xb
+          + f.q*h1*h2
+          - f.q*h1*h2*xb
+          - f.q*h1*l2
+          + f.q*h1*l2*xb
+          - f.q*l1*h2
+          + f.q*l1*h2*xb
+          + f.q*l1*l2
+          - f.q*l1*l2*xb
+          );
+
+   g2R =
+
+       + kh2*dinv^3 * (
+          - f.p*h1*h2
+          + f.p*r1*h2
+          )
+
+       + kh2^2*dinv^4 * (
+          + f.p*h1*h2
+          - f.p*h1*h2*xb
+          - f.p*r1*h2
+          + f.p*r1*h2*xb
+          + f.q*h1*r2
+          - f.q*h1*r2*xb
+          - f.q*r1*r2
+          + f.q*r1*r2*xb
+          )
+
+       + kb2*kh2*dinv^4 * (
+          + 3/2*f.p*h1*h2
+          - f.p*h1*h2*xb
+          - 1/2*f.p*h1*r2
+          - 3/2*f.p*r1*h2
+          + f.p*r1*h2*xb
+          + 1/2*f.p*r1*r2
+          - 3/4*f.q*h1*h2
+          + 1/4*f.q*h1*h2*xb
+          + 7/4*f.q*h1*r2
+          - 5/4*f.q*h1*r2*xb
+          + 3/4*f.q*r1*h2
+          - 1/4*f.q*r1*h2*xb
+          - 7/4*f.q*r1*r2
+          + 5/4*f.q*r1*r2*xb
+          )
+
+       + kb2*kh2^2*dinv^5 * (
+          - 1/2*f.p*h1*h2
+          + 1/2*f.p*h1*h2*xb
+          + 1/2*f.p*h1*r2
+          - 1/2*f.p*h1*r2*xb
+          + 1/2*f.p*r1*h2
+          - 1/2*f.p*r1*h2*xb
+          - 1/2*f.p*r1*r2
+          + 1/2*f.p*r1*r2*xb
+          + f.q*h1*h2
+          - f.q*h1*h2*xb
+          - f.q*h1*r2
+          + f.q*h1*r2*xb
+          - f.q*r1*h2
+          + f.q*r1*h2*xb
+          + f.q*r1*r2
+          - f.q*r1*r2*xb
+          )
+
+       + kb2^2*kh2*dinv^5 * (
+          - 1/2*f.p*h1*h2
+          + 1/2*f.p*h1*h2*xb
+          + 1/2*f.p*h1*r2
+          - 1/2*f.p*h1*r2*xb
+          + 1/2*f.p*r1*h2
+          - 1/2*f.p*r1*h2*xb
+          - 1/2*f.p*r1*r2
+          + 1/2*f.p*r1*r2*xb
+          + f.q*h1*h2
+          - f.q*h1*h2*xb
+          - f.q*h1*r2
+          + f.q*h1*r2*xb
+          - f.q*r1*h2
+          + f.q*r1*h2*xb
+          + f.q*r1*r2
+          - f.q*r1*r2*xb
+          );
+

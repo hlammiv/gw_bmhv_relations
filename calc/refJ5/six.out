@@ -1,0 +1,40 @@
+== NDR transverse
+  X3 poles: [0, 0, -1/3]
+  X2 poles: [0, 0, 0]
+  X1 poles: [0, 0, 0]
+  1/ep^3: L-dependent part 0 ; local 0 ; xi=1: 0
+  1/ep^2: L-dependent part 0 ; local 0 ; xi=1: 0
+  1/ep^1: L-dependent part 0 ; local -1/3 ; xi=1: -1/3
+  logs L^1, L^2, L^3: [1, 0, 0]
+  constant: -148*z3/3 + 80*z5 - 143/9 ; xi=1: -148*z3/3 + 80*z5 - 143/9
+== NDR longitudinal Q.Pi.Q
+  X3 poles: [0, 0, 0]
+  X2 poles: [0, 0, 0]
+  X1 poles: [0, 0, 0]
+  1/ep^3: L-dependent part 0 ; local 0 ; xi=1: 0
+  1/ep^2: L-dependent part 0 ; local 0 ; xi=1: 0
+  1/ep^1: L-dependent part 0 ; local 0 ; xi=1: 0
+  logs L^1, L^2, L^3: [0, 0, 0]
+  constant: 0 ; xi=1: 0
+== BMHV transverse
+  X3 poles: [0, -xi*(xi + 3)/54, -(31*xi**2 + 4711*xi - 4902)/3240]
+  X2 poles: [0, xi*(xi + 3)/18, -(13*xi**2 - 1453*xi + 2875)/540]
+  X1 poles: [0, -xi*(xi + 3)/18, (83*xi**2 - 1101*xi + 5518)/1080]
+  1/ep^3: L-dependent part 0 ; local 0 ; xi=1: 0
+  1/ep^2: L-dependent part 0 ; local -xi*(xi + 3)/54 ; xi=1: -2/27
+  1/ep^1: L-dependent part 0 ; local (70*xi**2 + 352*xi + 2103)/1620 ; xi=1: 505/324
+  logs L^1, L^2, L^3: [1, 0, 0]
+  constant: xi**2*(87517/680400 - 11*z3/210) + xi*(263*z3/1575 - 338021/1360800) - 52387*z3/1050 + 80*z5 - 26921623/1360800 ; xi=1: -448*z3/9 + 80*z5 - 386923/19440
+== BMHV longitudinal Q.Pi.Q
+  X3 poles: [0, 0, -xi*(2*xi + 5)/90]
+  X2 poles: [0, 0, xi*(17*xi + 45)/360]
+  X1 poles: [0, 0, -xi*(xi + 3)/36]
+  1/ep^3: L-dependent part 0 ; local 0 ; xi=1: 0
+  1/ep^2: L-dependent part 0 ; local 0 ; xi=1: 0
+  1/ep^1: L-dependent part 0 ; local -xi*(xi + 5)/360 ; xi=1: -1/60
+  logs L^1, L^2, L^3: [0, 0, 0]
+  constant: xi**2*(86*z3/1575 - 1921/151200) + xi*(128*z3/315 - 3037/18144) - 22*z3/315 + 82177/45360 ; xi=1: 88*z3/225 + 17621/10800
+2312.11291 (xi=1, TrY^6): T_ct = B/ep^2 + (A + Abar)/ep = 2/27 , -505/324 ; Abar = 1/60 ; F = -(35242 + 8448 z3)/21600
+== referee: z_A^(3)[T6](xi) = T_B - T_N (constant) = xi**2*(192323/1360800 - 337*z3/3150) + xi*(-377*z3/1575 - 55123/680400) - 1541*z3/3150 - 7765333/1360800
+   xi=1: -188*z3/225 - 137201/24300  ; F^{3,break}[T6](xi) = -(longitudinal constant); A^{3,inv}[T6](xi) = -(149*xi**2 + 749*xi + 4206)/3240
+   four-loop xi-term b0*d1 in T2T6:  754*z3/4725 + 55123/1020600 xi

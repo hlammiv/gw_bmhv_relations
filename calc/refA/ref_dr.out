@@ -1,0 +1,55 @@
+== master-formula numeric validation at integer nhat (d=3): int d^3l l1^2 lh^2/(l^2+1)^5
+   formula 0.000207232998817572  brute force 0.000207232998806535
+== (i) vector bubble  Pi^{mn}(q) = -e^2 int tr[g^m S0(k+q) g^n S0(k)]
+Pi_V[11] pole=0; finite - (e^2/pi)(d-qq/q^2):           0
+Pi_V[12] pole=0; finite - (e^2/pi)(d-qq/q^2):           0
+Pi_V[21] pole=0; finite - (e^2/pi)(d-qq/q^2):           0
+Pi_V[22] pole=0; finite - (e^2/pi)(d-qq/q^2):           0
+== anomaly: int khat^2/(k^2 (k+q)^2)
+   pole 0  finite -1/(4*pi)
+== <Delta5>(q) coefficient of A_n(q):  -tr[2 g5 khat S(k+q) (ie g^n) S(k)] sign chain done explicitly
+Delta5[1] pole=0; finite - [-(e/pi) eps^(mn) i q_m]:    0
+   i q_m <j5^m> via Pi_V minus same:                    0
+Delta5[2] pole=0; finite - [-(e/pi) eps^(mn) i q_m]:    0
+   i q_m <j5^m> via Pi_V minus same:                    0
+== (ii) chiral bubble, vertex g^m (c+ P+ + c- P-)
+   fit JR(a,s=1): []
+   fit JR(a,s=-1): [{a: 0}]
+   trace Pi_std^{mm} = 0   (JR trace = e^2/(4pi) * 2a)
+Pi_gen[11] - [c+^2 JR(0,-)+c-^2 JR(0,+)+c+c- e^2/2pi d]: 0
+Pi_gen[12] - [c+^2 JR(0,-)+c-^2 JR(0,+)+c+c- e^2/2pi d]: 0
+Pi_gen[21] - [c+^2 JR(0,-)+c-^2 JR(0,+)+c+c- e^2/2pi d]: 0
+Pi_gen[22] - [c+^2 JR(0,-)+c-^2 JR(0,+)+c+c- e^2/2pi d]: 0
+== claim 6: K^{mr} = -e^2 int tr[g^m S0(k+q) g^r S0(k) P_-]
+K[11] - JR(1,-1) + i e^2/4pi eps:                       0
+K[12] - JR(1,-1) + i e^2/4pi eps:                       0
+K[21] - JR(1,-1) + i e^2/4pi eps:                       0
+K[22] - JR(1,-1) + i e^2/4pi eps:                       0
+q_m K^(m1) =                                            I*e**2*q2/(2*pi)
+K^(1 s) q_s =                                           0
+q_m JR(1,-1)^(m1) =                                     I*e**2*q2/(4*pi)
+q_m K^(m2) =                                            -I*e**2*q1/(2*pi)
+K^(2 s) q_s =                                           0
+q_m JR(1,-1)^(m2) =                                     -I*e**2*q1/(4*pi)
+== (iii) literal Conjecture B:  Pi' = -e^2 (2T - U), symmetrised
+vector [11] pole'=0 pole=0  Pi'-Pi =                    -e**2/(6*pi)
+vector [12] pole'=0 pole=0  Pi'-Pi =                    0
+vector [21] pole'=0 pole=0  Pi'-Pi =                    0
+vector [22] pole'=0 pole=0  Pi'-Pi =                    -e**2/(6*pi)
+   sanity unprojected vector [11]-PiV:                  0
+chiral [11] pole'=0 pole=0  Pi'-Pi =                    0
+chiral [12] pole'=0 pole=0  Pi'-Pi =                    0
+chiral [21] pole'=0 pole=0  Pi'-Pi =                    0
+chiral [22] pole'=0 pole=0  Pi'-Pi =                    0
+axial [11] pole'=0 pole=0  Pi'-Pi =                     e**2/(6*pi)
+axial [12] pole'=0 pole=0  Pi'-Pi =                     0
+axial [21] pole'=0 pole=0  Pi'-Pi =                     0
+axial [22] pole'=0 pole=0  Pi'-Pi =                     e**2/(6*pi)
+general [11] pole'=0 pole=0  Pi'-Pi =                   -cm*cp*e**2/(6*pi)
+general [12] pole'=0 pole=0  Pi'-Pi =                   0
+general [21] pole'=0 pole=0  Pi'-Pi =                   0
+general [22] pole'=0 pole=0  Pi'-Pi =                   -cm*cp*e**2/(6*pi)
+
+real	6m46.410s
+user	5m30.421s
+sys	0m0.278s

@@ -1,0 +1,15 @@
+Furry check, integrand level (D-dim traces, general eta, Larin vertex), 12 pairs = 24 graphs:
+  pair      terms(graph 1)  terms(graph 2)  terms(sum)
+  A10            3801           3801            0
+  A11            2927           2927            0
+  A12            3116           3116            0
+  A13            2927           2927            0
+  A14            3116           3116            0
+  A15            3801           3801            0
+  A20            3801           3801            0
+  A21            2927           2927            0
+  A22            3116           3116            0
+  A23            2927           2927            0
+  A24            3116           3116            0
+  A25            3801           3801            0
+  all 12 pair sums vanish identically: True

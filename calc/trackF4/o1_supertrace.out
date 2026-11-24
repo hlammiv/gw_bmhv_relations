@@ -1,0 +1,57 @@
+PASS (a) n=1 T=0.4 S  0.441387067531 vs 0.441387067531
+PASS (b) n=1 T=0.4 Str[E DD e]=0  0.0e+00
+PASS (b) n=1 T=0.4 Str[E DD^2 e]=-S'  -0.843666936722 vs -0.843666936722
+PASS (c) n=1 T=0.4 R_0  0.0000000000-1.8748154149j vs 0.0000000000-1.8748154149j
+PASS (a) n=1 T=1.0 S  0.683047251032 vs 0.683047251032
+PASS (b) n=1 T=1.0 Str[E DD e]=0  0.0e+00
+PASS (b) n=1 T=1.0 Str[E DD^2 e]=-S'  -0.175366318367 vs -0.175366318367
+PASS (c) n=1 T=1.0 R_0  0.0000000000-0.3897029297j vs 0.0000000000-0.3897029297j
+PASS (a) n=1 T=2.5 S  0.769072305388 vs 0.769072305388
+PASS (b) n=1 T=2.5 Str[E DD e]=0  0.0e+00
+PASS (b) n=1 T=2.5 Str[E DD^2 e]=-S'  -0.011839422497 vs -0.011839422497
+PASS (c) n=1 T=2.5 R_0  0.0000000000-0.0263098278j vs 0.0000000000-0.0263098278j
+PASS (d) n=1 T=0.6 Str[e]=1
+PASS (d) n=1 T=0.6 Str[DD^2 e]=0
+PASS (d) n=1 T=1.1 Str[e]=1
+PASS (d) n=1 T=1.1 Str[DD^2 e]=0
+PASS (e) n=1 level weights c_N  +0.776371 -0.393038 -0.293550 -0.210851 -0.142816
+PASS (a) n=2 T=1.0 S  0.705923229598 vs 0.705923229598
+PASS (b) n=2 T=1.0 Str[E DD e]=0  0.0e+00
+PASS (b) n=2 T=1.0 Str[E DD^2 e]=-S'  -0.165576847986 vs -0.165576847987
+PASS (c) n=2 T=1.0 R_0  0.0000000000-0.3132534962j vs 0.0000000000-0.3132534962j
+PASS (c) n=2 T=1.0 R_1  0.0000000000+0.2237524973j vs 0.0000000000+0.2237524973j
+PASS (a) n=2 T=2.5 S  0.786723025849 vs 0.786723025849
+PASS (b) n=2 T=2.5 Str[E DD e]=0  0.0e+00
+PASS (b) n=2 T=2.5 Str[E DD^2 e]=-S'  -0.011064502940 vs -0.011064502940
+PASS (c) n=2 T=2.5 R_0  0.0000000000-0.0209328434j vs 0.0000000000-0.0209328434j
+PASS (c) n=2 T=2.5 R_1  0.0000000000+0.0149520310j vs 0.0000000000+0.0149520310j
+PASS (d) n=2 T=1.1 Str[e]=1
+PASS (d) n=2 T=1.1 Str[DD^2 e]=0
+PASS (d) n=2 T=1.1 Str[c_a DD e]=0 at khat=0
+PASS (d) n=2 T=1.1 Str[c_a DD e]=0 at khat=0
+PASS (d) n=2 T=1.6 Str[e]=1
+PASS (d) n=2 T=1.6 Str[DD^2 e]=0
+PASS (d) n=2 T=1.6 Str[c_a DD e]=0 at khat=0
+PASS (d) n=2 T=1.6 Str[c_a DD e]=0 at khat=0
+PASS (e) n=2 level weights c_N  +0.793541 -0.367013 -0.282141 -0.210354 -0.150138
+     Abel: lam=0.5 q=0.99: sum c_N q^N = 1.060e-16, sum N c_N q^N = 8.715e-15  (exact S: 2.477e-22)
+     Abel: lam=0.5 q=0.997: sum c_N q^N = 3.898e-17, sum N c_N q^N = -1.747e-13  (exact S: 5.323e-73)
+PASS (e') Abel sums of c_N and N c_N -> 0 (PV conditions)
+     lam=1e-3, N=300: c_N = -8.573153e-04, Mehler-Heine -8.568867e-04
+     lam=1e-3, N=1000: c_N = -5.767248e-04, Mehler-Heine -5.764365e-04
+     lam=1e-3, N=3000: c_N = -8.800308e-05, Mehler-Heine -8.795907e-05
+     lam=1e-3, N=6000: c_N = +1.284129e-04, Mehler-Heine +1.283487e-04
+PASS (e'') heavy weights at N ~ 1/lam follow Mehler-Heine
+PASS (f) two E: k=(0.8,-0.8) t=(0.3,0.5)  0.8902010730 vs 0.8902010730
+PASS (f) two E: k=(0.8,-0.8) t=(1.0,0.2)  0.9026291541 vs 0.9026291541
+PASS (f) two E: k=(0.8,-0.3) t=(0.3,0.5)  0.8336727061 vs 0.8336727061
+PASS (f) two E: k=(0.8,-0.3) t=(1.0,0.2)  0.8664213270 vs 0.8664213270
+PASS (f) two E: k=(0.6,0.4) t=(0.3,0.5)  0.6007477049 vs 0.6007477049
+PASS (f) two E: k=(0.6,0.4) t=(1.0,0.2)  0.6828675758 vs 0.6828675758
+     small-T behaviour of the closed form (t1 = t2 = T/2):
+       k=(0.8,-0.8), K=ka+kb=+0.00:  0.984136  0.998401  0.999840
+       k=(0.8,-0.3), K=ka+kb=+0.50:  0.373573  0.000057  0.000000
+PASS (f) K=0: Str -> 1 as T -> 0
+PASS (f) K!=0: Str -> 0 as T -> 0
+
+FAILURES: none

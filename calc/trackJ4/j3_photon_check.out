@@ -1,0 +1,10 @@
+=== (a) defect identity, massless engine, p != 0 ===
+Q_defect/p^4 = (17 + 5*xi)/48    target N = (17 + 5*xi)/48   difference 0
+   of which two-loop defect diagrams: (-29 + 47*xi)/144   one-loop ct defects: (5 - 2*xi)/9
+=== (b) nested mode rule, photon ===
+V hard:  c0/p^4 = 0   c1/p^4 = xi/(3*eps) + (-23 + 43*xi)/360
+Sa+Sb hard:  c0/p^4 = 0   c1/p^4 = (-16 - 39*xi)/180 - xi/(3*eps)
+V soft (l~p):  c0/p^4 = (5 + xi)/18   c1/p^4 = 0
+one-loop ct defects:  c0/p^4 = (-5 - xi)/9   c1/p^4 = 0
+rule:    N = (17 + 5*xi)/48    target (17 + 5*xi)/48   difference 0
+literal: N = (31 + 11*xi)/72   difference (11 + 7*xi)/144

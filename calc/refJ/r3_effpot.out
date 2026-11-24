@@ -1,0 +1,22 @@
+det_spin(D_A+m)(k) = m^4 + 2 m^2 k.(k+A) + k^2 (k+A)^2 : verified with explicit matrices
+
+== fit of 16pi^2 W_PV/Vol = c2 A^2 + c4 A^4 + c6 A^6 + c8 A^8  (m=1)
+ Lam=    50:  W_PV:  c2 = -7.324646  [c2 + ln(Lam^2/m^2) = +0.49940]   c4 = +0.083333  [1/12 = 0.083333]   c6 = -0.00000
+              massive loop alone (sharp cutoff): c2 = +1242.6752 [Lam^2/2 - ... = 1250.0+...]  c4 = -0.000000
+              massless loop alone (sharp cutoff): c2 = +1250.0000  c4 = -0.083333   [exact: Lam^2/2 and -1/12]
+ Lam=   200:  W_PV:  c2 = -10.096672  [c2 + ln(Lam^2/m^2) = +0.49996]   c4 = +0.083333  [1/12 = 0.083333]   c6 = -0.00000
+              massive loop alone (sharp cutoff): c2 = +19989.9007 [Lam^2/2 - ... = 20000.0+...]  c4 = +0.000070
+              massless loop alone (sharp cutoff): c2 = +20000.0000  c4 = -0.083333   [exact: Lam^2/2 and -1/12]
+ Lam=   800:  W_PV:  c2 = -12.869225  [c2 + ln(Lam^2/m^2) = +0.50000]   c4 = +0.083333  [1/12 = 0.083333]   c6 = -0.00000
+              massive loop alone (sharp cutoff): c2 = +319987.0898 [Lam^2/2 - ... = 320000.0+...]  c4 = -0.013713
+              massless loop alone (sharp cutoff): c2 = +320000.0000  c4 = -0.083333   [exact: Lam^2/2 and -1/12]
+ Lam=  3200:  W_PV:  c2 = -15.641811  [c2 + ln(Lam^2/m^2) = +0.50000]   c4 = +0.083334  [1/12 = 0.083333]   c6 = -0.00000
+              massive loop alone (sharp cutoff): c2 = +5119983.9557 [Lam^2/2 - ... = 5120000.0+...]  c4 = -4.276912
+              massless loop alone (sharp cutoff): c2 = +5120000.0000  c4 = -0.083333   [exact: Lam^2/2 and -1/12]
+
+Reading: (1) the m^0 quartic term of W_PV is +(1/12)(A^2)^2/16pi^2 = -C_E|quartic, i.e. C_E = -(1/12)(A^2)^2 and S_fct(Mink.) = +(1/12)(A^2)^2:
+             agrees with the note and with 2109.11042, by a route with no Feynman diagrams and no Taylor expansion in momenta.
+         (2) the quadratic term is -m^2 (ln(Lam^2/m^2) + c) A^2: log-divergent m^2 x photon mass term, as claimed (claim 2).
+         (3) with a sharp momentum cutoff the 1/12 sits ENTIRELY in the massless loop (a surface term), and the massive
+             loop has no quartic term: where the constant sits is regulator dependent; only g(0)-g(m) is meaningful.
+             The note's J_m = i m Tr[alpha_A g5 (D+m)^-1] is the variation of g(0)-g(m), not of -g(m) alone, in such a regulator.

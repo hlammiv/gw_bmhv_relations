@@ -1,0 +1,115 @@
+colour: f^{aex}f^{xec} = -1 C_A delta;  A: -1/2 C_A f;  B: 1/2 C_A f;  zeta: 1/2 C_A f
+zeta-c-c: raw one-loop pole xi/2 -> sign 1
+==== scheme N (1 s)
+  ghostSE  one loop F1 = -L*(xi - 3)/4 - 1 + (xi - 3)/(4*eps)
+      loop         L**2/2 - 7*L/4 - (-159 + 2*pi**2)/48 - (4*L - 7)/(8*eps) + 1/(4*eps**2)
+      Ks           -L**2/4 + 2*L/3 + (-32 + pi**2)/24 + (3*L - 4)/(6*eps) - 1/(2*eps**2)
+  ghostSE  two loops C_A S_2 F2 = L**2/4 - 13*L/12 + 95/48 + 5/(24*eps) - 1/(4*eps**2)
+  cGc      one loop F1 = -L*xi/2 + xi/2 + xi/(2*eps)
+      A.loop       0
+      A.Ks         0
+      Ba.loop      -L**2*xi/4 + 7*L*xi/8 + xi*(-135 + 2*pi**2)/96 + xi*(4*L - 7)/(16*eps) - xi/(8*eps**2)
+      Ba.Ks        L**2*xi/8 - L*xi/3 - xi*(-32 + pi**2)/48 - xi*(3*L - 4)/(12*eps) + xi/(4*eps**2)
+      Bb.loop      0
+      Bb.Ks        0
+      B.GGGs       -L**2*xi/8 + L*xi/3 + xi*(-32 + pi**2)/48 + xi*(3*L - 4)/(12*eps) - xi/(4*eps**2)
+      C1           L**2*xi/8 - 7*L*xi/16 - xi*(-135 + 2*pi**2)/192 - xi*(4*L - 7)/(32*eps) + xi/(16*eps**2)
+      C2           L**2*xi/8 - 7*L*xi/16 - xi*(-135 + 2*pi**2)/192 - xi*(4*L - 7)/(32*eps) + xi/(16*eps**2)
+  cGc      two loops C_A S_2 F2 = 0
+  zcc      one loop F1 = -L*xi/2 + xi/2 + xi/(2*eps)
+      T.loop       0
+      T.Ks         0
+  zcc      two loops C_A S_2 F2 = 0
+  cGc_q0   one loop F1 = -L*xi/2 + (xi + 3)/4 + xi/(2*eps)
+      A.loop       L/2 - 7/8 - 1/(4*eps)
+      A.Ks         -L/4 + 1/3 + 1/(4*eps)
+      Ba.loop      -L**2*xi/4 + L*(5*xi + 4)/8 + (-123*xi + 2*pi**2*xi - 72)/96 + (4*L*xi - 5*xi - 4)/(16*eps) - xi/(8*eps**2)
+      Ba.Ks        L**2*xi/8 - L*(5*xi + 6)/24 - (-24*xi + pi**2*xi - 16)/48 - (6*L*xi - 5*xi - 6)/(24*eps) + xi/(4*eps**2)
+      Bb.loop      -L*(xi - 2)/4 + 3*(xi - 2)/8 + (xi - 2)/(8*eps)
+      Bb.Ks        L*(xi - 2)/8 - (xi - 2)/6 - (xi - 2)/(8*eps)
+      B.GGGs       -L**2*xi/8 + L*(xi + 3)/12 + (-16*xi + pi**2*xi - 16)/48 + (3*L*xi - xi - 3)/(12*eps) - xi/(4*eps**2)
+      C1           L**2*xi/8 - L*(3*xi + 4)/16 - (-87*xi + 2*pi**2*xi - 48)/192 - (4*L*xi - 3*xi - 4)/(32*eps) + xi/(16*eps**2)
+      C2           L**2*xi/8 - L*(3*xi + 4)/16 - (-87*xi + 2*pi**2*xi - 48)/192 - (4*L*xi - 3*xi - 4)/(32*eps) + xi/(16*eps**2)
+  cGc_q0   two loops C_A S_2 F2 = L/2 - 29/24
+  zcc_q0   one loop F1 = -L*xi/2 + (xi + 3)/4 + xi/(2*eps)
+      T.loop       L - 3/2 - 1/(2*eps)
+      T.Ks         -L/2 + 2/3 + 1/(2*eps)
+  zcc_q0   two loops C_A S_2 F2 = L/2 - 5/6
+==== scheme B (15 s)
+  ghostSE  one loop F1 = -L*(xi - 3)/4 - 1 + (xi - 3)/(4*eps)
+      loop         L**2/2 + L*(9*xi**2 - 317)/144 - (199*xi**2 + 64*xi - 14991 + 144*pi**2)/3456 - (144*L + 9*xi**2 - 317)/(288*eps) + 1/(4*eps**2)
+      Ks           -L**2/4 + L + (-48 + pi**2)/24 + (L - 2)/(2*eps) - 1/(2*eps**2)
+      Ke           L*(3*xi**2 - 19)/144 - (xi**2 - 2*xi - 25)/108 - (3*xi**2 - 19)/(144*eps)
+      Kf           -L*(2*xi**2 + 9)/24 + (7*xi**2 + 109)/144 + (2*xi**2 + 9)/(24*eps)
+  ghostSE  two loops C_A S_2 F2 = L**2/4 - 41*L/24 - (63*xi**2 - 11495)/3456 + (9*xi**2 + 175)/(288*eps) - 1/(4*eps**2)
+  cGc      one loop F1 = -L*xi/2 + xi/2 + xi/(2*eps)
+      A.loop       L*xi*(9*xi - 1)/288 - xi*(199*xi - 39)/6912 - xi*(9*xi - 1)/(576*eps)
+      A.Ks         0
+      A.Ke         L*xi*(3*xi + 1)/288 - xi*(2*xi - 1)/432 - xi*(3*xi + 1)/(288*eps)
+      A.Kf         -L*xi**2/24 + xi*(7*xi - 3)/288 + xi**2/(24*eps)
+      Ba.loop      -L**2*xi/4 - L*xi*(xi - 317)/288 + xi*(119*xi - 13519 + 144*pi**2)/6912 + xi*(144*L + xi - 317)/(576*eps) - xi/(8*eps**2)
+      Ba.Ks        L**2*xi/8 - L*xi/2 - xi*(-48 + pi**2)/48 - xi*(L - 2)/(4*eps) + xi/(4*eps**2)
+      Ba.Ke        L*xi*(xi + 19)/288 - xi*(2*xi + 17)/216 - xi*(xi + 19)/(288*eps)
+      Ba.Kf        3*L*xi/16 - xi*(3*xi + 109)/288 - 3*xi/(16*eps)
+      Bb.loop      L*xi*(11*xi + 1)/144 - xi*(251*xi + 21)/1152 - xi*(11*xi + 1)/(288*eps)
+      Bb.Ks        0
+      Bb.Ke        L*xi*(7*xi - 1)/144 - xi*(40*xi - 1)/432 - xi*(7*xi - 1)/(144*eps)
+      Bb.Kf        -L*xi**2/8 + xi*(13*xi + 1)/48 + xi**2/(8*eps)
+      B.GGGs       -L**2*xi/8 + L*xi/2 + xi*(-48 + pi**2)/48 + xi*(L - 2)/(4*eps) - xi/(4*eps**2)
+      B.GGGf       -L*xi/16 + xi/8 + xi/(16*eps)
+      C1           L**2*xi/8 - 31*L*xi/48 - xi*(-9*xi - 1357 + 12*pi**2)/1152 - xi*(12*L - 31)/(96*eps) + xi/(16*eps**2)
+      C2           L**2*xi/8 - 31*L*xi/48 - xi*(-9*xi - 1357 + 12*pi**2)/1152 - xi*(12*L - 31)/(96*eps) + xi/(16*eps**2)
+  cGc      two loops C_A S_2 F2 = -xi*(41*xi - 81)/1152 + xi*(5*xi - 9)/(96*eps)
+  zcc      one loop F1 = -L*xi/2 + xi/2 + xi/(2*eps)
+      T.loop       L*xi**2/9 - xi*(27*xi + 1)/108 - xi**2/(18*eps)
+      T.Ks         0
+      T.Ke         L*xi**2/18 - xi*(11*xi - 1)/108 - xi**2/(18*eps)
+      T.Kf         -L*xi**2/6 + 11*xi**2/36 + xi**2/(6*eps)
+  zcc      two loops C_A S_2 F2 = -5*xi**2/108 + xi**2/(18*eps)
+  cGc_q0   one loop F1 = -L*xi/2 + (xi + 3)/4 + xi/(2*eps)
+      A.loop       L*(9*xi**2 - xi + 144)/288 - (447*xi**2 - 71*xi + 7608)/6912 - (9*xi**2 - xi + 144)/(576*eps)
+      A.Ks         -L/4 + 1/2 + 1/(4*eps)
+      A.Ke         L*xi*(3*xi + 1)/288 - (9*xi**2 + 2*xi + 57)/864 - xi*(3*xi + 1)/(288*eps)
+      A.Kf         -L*xi**2/24 + (19*xi**2 - 3*xi - 54)/288 + xi**2/(24*eps)
+      Ba.loop      -L**2*xi/4 - L*(xi**2 - 245*xi - 144)/288 + (395*xi**2 - 11527*xi + 144*pi**2*xi - 6924)/6912 + (144*L*xi + xi**2 - 245*xi - 144)/(576*eps) - xi/(8*eps**2)
+      Ba.Ks        L**2*xi/8 - L*(3*xi + 2)/8 - (-36*xi + pi**2*xi - 24)/48 - (2*L*xi - 3*xi - 2)/(8*eps) + xi/(4*eps**2)
+      Ba.Ke        L*xi*(xi + 19)/288 + (23*xi**2 - 166*xi - 69)/1728 - xi*(xi + 19)/(288*eps)
+      Ba.Kf        3*L*xi/16 - (21*xi**2 + 82*xi + 54)/288 - 3*xi/(16*eps)
+      Bb.loop      L*(11*xi**2 - 35*xi + 72)/144 - (189*xi**2 - 543*xi + 1154)/1152 - (11*xi**2 - 35*xi + 72)/(288*eps)
+      Bb.Ks        L*(xi - 2)/8 - (xi - 2)/4 - (xi - 2)/(8*eps)
+      Bb.Ke        L*xi*(7*xi - 1)/144 - (145*xi**2 - 58*xi + 69)/1728 - xi*(7*xi - 1)/(144*eps)
+      Bb.Kf        -L*xi**2/8 + (20*xi**2 + 11*xi - 18)/96 + xi**2/(8*eps)
+      B.GGGs       -L**2*xi/8 + L*(xi + 1)/4 + (-24*xi + pi**2*xi - 24)/48 + (L*xi - xi - 1)/(4*eps) - xi/(4*eps**2)
+      B.GGGf       -L*xi/16 + (xi + 1)/16 + xi/(16*eps)
+      C1           L**2*xi/8 - L*(19*xi + 12)/48 - (-9*xi**2 - 829*xi + 12*pi**2*xi - 528)/1152 - (12*L*xi - 19*xi - 12)/(96*eps) + xi/(16*eps**2)
+      C2           L**2*xi/8 - L*(19*xi + 12)/48 - (-9*xi**2 - 829*xi + 12*pi**2*xi - 528)/1152 - (12*L*xi - 19*xi - 12)/(96*eps) + xi/(16*eps**2)
+  cGc_q0   two loops C_A S_2 F2 = L/2 - (41*xi**2 - 81*xi + 2112)/1152 + xi*(5*xi - 9)/(96*eps)
+  zcc_q0   one loop F1 = -L*xi/2 + (xi + 3)/4 + xi/(2*eps)
+      T.loop       L*(xi**2 + 9)/9 - (89*xi**2 + 4*xi + 859)/432 - (xi**2 + 9)/(18*eps)
+      T.Ks         -L/2 + 1 + 1/(2*eps)
+      T.Ke         L*xi**2/18 - (27*xi**2 - 4*xi + 41)/432 - xi**2/(18*eps)
+      T.Kf         -L*xi**2/6 + (16*xi**2 - 27)/72 + xi**2/(6*eps)
+  zcc_q0   two loops C_A S_2 F2 = L/2 - 5*(2*xi**2 + 63)/216 + xi**2/(18*eps)
+==== analysis
+ghostSE   NDR F2 poles: 5/(24*eps) - 1/(4*eps**2) ;  NDR F2 finite: L**2/4 - 13*L/12 + 95/48
+ghostSE   BMHV F2 poles: (9*xi**2 + 175)/(288*eps) - 1/(4*eps**2) ;  BMHV F2 finite: L**2/4 - 41*L/24 - (63*xi**2 - 11495)/3456
+ghostSE   B-N = -5*L/8 - 7*(9*xi**2 - 665)/3456 + (9*xi**2 + 115)/(288*eps) ; composition = 5/6 - 5*L/8 ; remainder = -(63*xi**2 - 1775)/3456 + (9*xi**2 + 115)/(288*eps) ; L-coefficient of remainder 0
+cGc       NDR F2 poles: 0 ;  NDR F2 finite: 0
+cGc       BMHV F2 poles: xi*(5*xi - 9)/(96*eps) ;  BMHV F2 finite: -xi*(41*xi - 81)/1152
+cGc       B-N = -xi*(41*xi - 81)/1152 + xi*(5*xi - 9)/(96*eps) ; composition = 0 ; remainder = -xi*(41*xi - 81)/1152 + xi*(5*xi - 9)/(96*eps) ; L-coefficient of remainder 0
+zcc       NDR F2 poles: 0 ;  NDR F2 finite: 0
+zcc       BMHV F2 poles: xi**2/(18*eps) ;  BMHV F2 finite: -5*xi**2/108
+zcc       B-N = -5*xi**2/108 + xi**2/(18*eps) ; composition = 0 ; remainder = -5*xi**2/108 + xi**2/(18*eps) ; L-coefficient of remainder 0
+cGc_q0    NDR F2 poles: 0 ;  NDR F2 finite: L/2 - 29/24
+cGc_q0    BMHV F2 poles: xi*(5*xi - 9)/(96*eps) ;  BMHV F2 finite: L/2 - (41*xi**2 - 81*xi + 2112)/1152
+cGc_q0    B-N = -(41*xi**2 - 81*xi + 720)/1152 + xi*(5*xi - 9)/(96*eps) ; composition = -5/8 ; remainder = -xi*(41*xi - 81)/1152 + xi*(5*xi - 9)/(96*eps) ; L-coefficient of remainder 0
+zcc_q0    NDR F2 poles: 0 ;  NDR F2 finite: L/2 - 5/6
+zcc_q0    BMHV F2 poles: xi**2/(18*eps) ;  BMHV F2 finite: L/2 - 5*(2*xi**2 + 63)/216
+zcc_q0    B-N = -5*(2*xi**2 + 27)/216 + xi**2/(18*eps) ; composition = -5/8 ; remainder = -5*xi**2/108 + xi**2/(18*eps) ; L-coefficient of remainder 0
+==== results (units a^2 C_A S_2, finite parts after MS-bar subtraction in both schemes)
+Delta_cbarc  = -(63*xi**2 - 1775)/3456
+Delta_cbarGc = -xi*(41*xi - 81)/1152
+Delta_zetacc = -5*xi**2/108
+second kinematics: Delta_cbarGc(q_G=0) - Delta_cbarGc(k_c=0) = 0 ;  Delta_zetacc(q_zeta=0) - Delta_zetacc(k_c=0) = 0
+Delta_cbarGc - Delta_cbarc = -(60*xi**2 - 243*xi + 1775)/3456
+ST mismatch delta = Delta_zetacc - Delta_cbarGc = -xi*(37*xi + 243)/3456   at xi=1: -35/432   (2610.38618/2504.06080 finite zeta counterterm +35/432 -> expect -35/432)

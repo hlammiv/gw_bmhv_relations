@@ -1,0 +1,9 @@
+   FORM GN_A_d0t0P1 0.5s
+   FORM GN_A_d1t0P1 0.5s
+   FORM GN_A_d2t0P1 0.5s
+   FORM GN_A_d3t0P1 0.5s
+[3] {Cx2} w=1  c:C#0>co[p] c:ci>C#1[p] c:C#1>C#0[k1] g:C#0>C#1[k1+-p] dress={3: ('b', 'b')} ct3s=[]
+[3] {Cx2} w=1  c:C#0>co[p] c:ci>C#1[p] c:C#1>C#0[k1] g:C#0>C#1[k1+-p] dress={3: ('b', 's')} ct3s=[]
+[3] {Cx2} w=1  c:C#0>co[p] c:ci>C#1[p] c:C#1>C#0[k1] g:C#0>C#1[k1+-p] dress={3: ('s', 'b')} ct3s=[]
+[3] {Cx2} w=1  c:C#0>co[p] c:ci>C#1[p] c:C#1>C#0[k1] g:C#0>C#1[k1+-p] dress={3: ('s', 's')} ct3s=[]
+configs 4, total 2s

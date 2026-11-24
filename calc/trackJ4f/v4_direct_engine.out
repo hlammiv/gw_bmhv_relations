@@ -1,0 +1,11 @@
+g051234 s0   engine direct - rule (xi=2): x 0 ; y 0 ; soft regions in the rule: 0
+g051234 s1   engine direct - rule (xi=2): x 0 ; y 0 ; soft regions in the rule: 2
+g051234 s2   engine direct - rule (xi=2): x 0 ; y 0 ; soft regions in the rule: 0
+g051234 s3   engine direct - rule (xi=2): x 0 ; y 0 ; soft regions in the rule: 2
+g051234 s4   engine direct - rule (xi=2): x 0 ; y 0 ; soft regions in the rule: 0
+g051423 s0   engine direct - rule (xi=2): x 0 ; y 0 ; soft regions in the rule: 0
+g051423 s1   engine direct - rule (xi=2): x 0 ; y 0 ; soft regions in the rule: 2
+g051423 s2   engine direct - rule (xi=2): x 0 ; y 0 ; soft regions in the rule: 2
+g051423 s3   engine direct - rule (xi=2): x 0 ; y 0 ; soft regions in the rule: 2
+g051423 s4   engine direct - rule (xi=2): x 0 ; y 0 ; soft regions in the rule: 0
+groups of insertion type: 10 agree, 0 differ; 40 groups not of insertion type at p != 0  [830s]

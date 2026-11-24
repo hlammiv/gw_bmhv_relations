@@ -1,0 +1,6 @@
+PASS n=1 (A1) X|0> = sqrt(w/2) F1, H F1 = 4w F1, <F1|X|0> = n sqrt(w/2)
+PASS n=1 (A2) -(1/w) DD H^-1 X|0> = d|0_w>/dw (finite difference of the numerical zero mode)  max dev 1.9e-07; |pert| = 0.4419; |DD_w v| 1.5e-19
+PASS n=2 (A1) X|0> = sqrt(w/2) F1, H F1 = 4w F1, <F1|X|0> = n sqrt(w/2)
+PASS n=2 (A2) -(1/w) DD H^-1 X|0> = d|0_w>/dw (finite difference of the numerical zero mode)  max dev 1.9e-07; |pert| = 0.6250; |DD_w v| 3.2e-19
+
+ALL OK

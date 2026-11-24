@@ -1,0 +1,23 @@
+PASS (0) EE control kh^2=0.7  |Gamma| = 1.0587e-02 (F7: 1.080e-02)
+PASS (0) EE control kh^2=0.0  |Gamma| = 2.8805e-02 (F7: 2.897e-02)
+K0: k=[ 0.45  0.25 -0.3   0.6 ] kh^2=0.7 w=1.0 order=2: sum=+0.000e+00-4.849e-04j max|seq|=3.808e-03  sub-sums: (0, 0)=+0.000e+00+7.945e-04j (1, 0)=+0.000e+00-9.578e-04j (0, 1)=+0.000e+00-9.357e-04j (1, 1)=+0.000e+00+6.141e-04j  flipped=+0.000e+00+2.025e-04j
+K0: k=[ 0.45  0.25 -0.3   0.6 ] kh^2=0.7 w=1.0 order=3: sum=+0.000e+00-8.273e-05j max|seq|=3.800e-03  sub-sums: (0, 0)=+0.000e+00+8.883e-04j (1, 0)=+0.000e+00-8.900e-04j (0, 1)=+0.000e+00-8.851e-04j (1, 1)=+0.000e+00+8.041e-04j  flipped=+0.000e+00+8.914e-05j
+K1: k=[ 0.45  0.25 -0.3   0.6 ] kh^2=0.0 w=1.0 order=2: sum=+0.000e+00-8.980e-05j max|seq|=3.339e-03  sub-sums: (0, 0)=+0.000e+00-8.980e-05j (1, 0)=+0.000e+00+0.000e+00j (0, 1)=+0.000e+00+0.000e+00j (1, 1)=+0.000e+00+0.000e+00j  flipped=+0.000e+00-8.980e-05j
+K1: k=[ 0.45  0.25 -0.3   0.6 ] kh^2=0.0 w=1.0 order=3: sum=+0.000e+00+3.496e-05j max|seq|=3.363e-03  sub-sums: (0, 0)=+0.000e+00+3.496e-05j (1, 0)=+0.000e+00+0.000e+00j (0, 1)=+0.000e+00+0.000e+00j (1, 1)=+0.000e+00+0.000e+00j  flipped=+0.000e+00+3.496e-05j
+K2: k=[-0.2  0.9  0.5  0.1] kh^2=2.3 w=1.0 order=2: sum=+0.000e+00-1.520e-03j max|seq|=7.436e-03  sub-sums: (0, 0)=+0.000e+00-1.287e-03j (1, 0)=+0.000e+00+9.399e-04j (0, 1)=+0.000e+00+9.130e-04j (1, 1)=+0.000e+00-2.085e-03j  flipped=+0.000e+00+7.710e-04j
+K2: k=[-0.2  0.9  0.5  0.1] kh^2=2.3 w=1.0 order=3: sum=+0.000e+00-5.751e-04j max|seq|=7.445e-03  sub-sums: (0, 0)=+0.000e+00-1.050e-03j (1, 0)=+0.000e+00+9.467e-04j (0, 1)=+0.000e+00+9.365e-04j (1, 1)=+0.000e+00-1.409e-03j  flipped=+0.000e+00+3.488e-04j
+K3: k=[ 1.1 -0.4  0.3 -0.8] kh^2=1.5 w=0.4 order=2: sum=+0.000e+00-1.718e-03j max|seq|=1.358e-02  sub-sums: (0, 0)=+0.000e+00-1.640e-03j (1, 0)=+0.000e+00+6.809e-04j (0, 1)=+0.000e+00+7.148e-04j (1, 1)=+0.000e+00-1.474e-03j  flipped=+0.000e+00-1.317e-04j
+K3: k=[ 1.1 -0.4  0.3 -0.8] kh^2=1.5 w=0.4 order=3: sum=+0.000e+00-5.620e-04j max|seq|=1.359e-02  sub-sums: (0, 0)=+0.000e+00-1.029e-03j (1, 0)=+0.000e+00+7.315e-04j (0, 1)=+0.000e+00+7.419e-04j (1, 1)=+0.000e+00-1.006e-03j  flipped=+0.000e+00-1.249e-05j
+FAIL (1) K0: Gamma_LL = 0 pointwise  |sum|/max|seq| = 1.3e-01 (order 2) -> 2.2e-02 (order 3); |sum|/max|sub-sum| = 9.3e-02
+PASS (2) K0: negative control (k, -kh) nonzero  |flipped|/max|sub-sum| = 0.10
+FAIL (1) K1: Gamma_LL = 0 pointwise  |sum|/max|seq| = 2.7e-02 (order 2) -> 1.0e-02 (order 3); |sum|/max|sub-sum| = 1.0e+00
+FAIL (1) K2: Gamma_LL = 0 pointwise  |sum|/max|seq| = 2.0e-01 (order 2) -> 7.7e-02 (order 3); |sum|/max|sub-sum| = 4.1e-01
+PASS (2) K2: negative control (k, -kh) nonzero  |flipped|/max|sub-sum| = 0.25
+FAIL (1) K3: Gamma_LL = 0 pointwise  |sum|/max|seq| = 1.3e-01 (order 2) -> 4.1e-02 (order 3); |sum|/max|sub-sum| = 5.5e-01
+FAIL (2) K3: negative control (k, -kh) nonzero  |flipped|/max|sub-sum| = 0.01
+
+FAILED: ['(1) K0: Gamma_LL = 0 pointwise', '(1) K1: Gamma_LL = 0 pointwise', '(1) K2: Gamma_LL = 0 pointwise', '(1) K3: Gamma_LL = 0 pointwise', '(2) K3: negative control (k, -kh) nonzero']
+
+real	4m8.155s
+user	2m45.632s
+sys	0m23.018s

@@ -1,0 +1,4 @@
+PASS cyclicity of the colour-ordered box (rotated frame = transposed tensor)  1.0e-15
+order 10: 4D defect Delta_j = c1 eps k_j + c2 eps k_(j+1) + c3 eps k_(j+2), (48 pi^2)(c1, c2, c3) on legs 1..4:  (+1.000000, -7.0e-10, -2.7e-10) res 1e-09; (+1.000000, +7.0e-10, +2.6e-10) res 1e-09; (+1.000000, +4.2e-10, +6.0e-10) res 1e-09; (+1.000000, -2.7e-10, +2.7e-10) res 1e-09   [56s]
+order 12: 4D defect Delta_j = c1 eps k_j + c2 eps k_(j+1) + c3 eps k_(j+2), (48 pi^2)(c1, c2, c3) on legs 1..4:  (+1.000000, -1.2e-11, -4.3e-12) res 2e-11; (+1.000000, +1.2e-11, +4.9e-12) res 2e-11; (+1.000000, +7.1e-12, +1.0e-11) res 2e-11; (+1.000000, -4.5e-12, +5.3e-12) res 2e-11   [32s]
+PASS 4D proper-time defect = +-(1/48 pi^2) eps k_j on every leg (F6 Locality)  signs [1, 1, 1, 1]

@@ -1,0 +1,531 @@
+FORM 4.3.1 (Apr 11 2023, v4.3.1) 64-bits         Run: Sat Nov 21 12:33:49 2026
+    #-
+
+Time =       0.00 sec    Generated terms =         16
+             sbL         Terms in output =         16
+                         Bytes used      =       1140
+
+Time =       0.00 sec    Generated terms =         16
+             sbR         Terms in output =         16
+                         Bytes used      =       1140
+
+Time =       0.00 sec    Generated terms =         12
+              sn         Terms in output =         12
+                         Bytes used      =        660
+
+Time =       0.00 sec    Generated terms =         20
+             vbL         Terms in output =         20
+                         Bytes used      =       1584
+
+Time =       0.00 sec    Generated terms =         20
+             vbR         Terms in output =         20
+                         Bytes used      =       1576
+
+Time =       0.00 sec    Generated terms =         10
+              vn         Terms in output =         10
+                         Bytes used      =        572
+
+Time =       0.00 sec    Generated terms =         28
+             tcL         Terms in output =         28
+                         Bytes used      =       2116
+
+Time =       0.00 sec    Generated terms =         28
+             tcR         Terms in output =         28
+                         Bytes used      =       2116
+
+Time =       0.00 sec    Generated terms =        112
+             tfL         Terms in output =        112
+                         Bytes used      =       9756
+
+Time =       0.00 sec    Generated terms =        112
+             tfR         Terms in output =        112
+                         Bytes used      =       9756
+
+Time =       0.00 sec    Generated terms =         15
+             tcN         Terms in output =         15
+                         Bytes used      =        928
+
+Time =       0.00 sec    Generated terms =         54
+             tfN         Terms in output =         54
+                         Bytes used      =       3824
+
+   sbL =
+       + h1*h2*kh2*dF*dB1*dL1
+       - 1/2*h1*h2*kh2*kb2*dF^2*dB1*dL1
+       + 1/2*h1*l2*kh2*kb2*dF^2*dB1*dL1
+       + 1/2*l1*h2*kh2*kb2*dF^2*dB1*dL1
+       - 2*l1*l2*dF*dB1
+       + 1/2*l1*l2*kb2*dF*dB1*dL1
+       + l1*l2*kb2*dF^2*dB1
+       + 1/2*l1*l2*kb2^2*dF^2*dB1*dL1
+       - nh*h1*h2*dF*dB1
+       + 1/2*nh*h1*h2*kb2*dF^2*dB1
+       - xb*h1*h2*kh2*dF*dB1*dL1
+       + 1/2*xb*h1*h2*kh2*kb2*dF^2*dB1*dL1
+       - 1/2*xb*h1*l2*kh2*kb2*dF^2*dB1*dL1
+       - 1/2*xb*l1*h2*kh2*kb2*dF^2*dB1*dL1
+       - 1/2*xb*l1*l2*kb2*dF*dB1*dL1
+       - 1/2*xb*l1*l2*kb2^2*dF^2*dB1*dL1
+      ;
+
+   sbR =
+       + h1*h2*kh2*dF*dB1*dL1
+       - 1/2*h1*h2*kh2*kb2*dF^2*dB1*dL1
+       + 1/2*h1*r2*kh2*kb2*dF^2*dB1*dL1
+       + 1/2*r1*h2*kh2*kb2*dF^2*dB1*dL1
+       - 2*r1*r2*dF*dB1
+       + 1/2*r1*r2*kb2*dF*dB1*dL1
+       + r1*r2*kb2*dF^2*dB1
+       + 1/2*r1*r2*kb2^2*dF^2*dB1*dL1
+       - nh*h1*h2*dF*dB1
+       + 1/2*nh*h1*h2*kb2*dF^2*dB1
+       - xb*h1*h2*kh2*dF*dB1*dL1
+       + 1/2*xb*h1*h2*kh2*kb2*dF^2*dB1*dL1
+       - 1/2*xb*h1*r2*kh2*kb2*dF^2*dB1*dL1
+       - 1/2*xb*r1*h2*kh2*kb2*dF^2*dB1*dL1
+       - 1/2*xb*r1*r2*kb2*dF*dB1*dL1
+       - 1/2*xb*r1*r2*kb2^2*dF^2*dB1*dL1
+      ;
+
+   sn =
+       - 2*dF*dB1
+       + 1/2*kb2*dF*dB1*dL1
+       + kb2*dF^2*dB1
+       + 1/2*kb2^2*dF^2*dB1*dL1
+       + kh2*dF*dB1*dL1
+       + 1/2*kh2*kb2*dF^2*dB1*dL1
+       - nh*dF*dB1
+       + 1/2*nh*kb2*dF^2*dB1
+       - 1/2*xb*kb2*dF*dB1*dL1
+       - 1/2*xb*kb2^2*dF^2*dB1*dL1
+       - xb*kh2*dF*dB1*dL1
+       - 1/2*xb*kh2*kb2*dF^2*dB1*dL1
+      ;
+
+   vbL =
+       - 1/2*h1*h2*aR*kh2*kb2*dF^2*dB1*dL1
+       - h1*h2*aL*kh2^2*dF^2*dB1*dL1
+       + 1/2*h1*l2*aR*kh2*kb2*dF^2*dB1*dL1
+       - h1*l2*aL*kh2*kb2*dF^2*dB1*dL1
+       + 1/2*l1*h2*aR*kh2*kb2*dF^2*dB1*dL1
+       - l1*h2*aL*kh2*kb2*dF^2*dB1*dL1
+       + 2*l1*l2*aR*kh2*dF^2*dB1
+       - 1/2*l1*l2*aR*kh2*kb2*dF^2*dB1*dL1
+       + l1*l2*aL*kb2*dF^2*dB1
+       - l1*l2*aL*kb2^2*dF^2*dB1*dL1
+       + 1/2*nh*h1*h2*aR*kb2*dF^2*dB1
+       + nh*h1*h2*aL*kh2*dF^2*dB1
+       + 1/2*xb*h1*h2*aR*kh2*kb2*dF^2*dB1*dL1
+       + xb*h1*h2*aL*kh2^2*dF^2*dB1*dL1
+       - 1/2*xb*h1*l2*aR*kh2*kb2*dF^2*dB1*dL1
+       + xb*h1*l2*aL*kh2*kb2*dF^2*dB1*dL1
+       - 1/2*xb*l1*h2*aR*kh2*kb2*dF^2*dB1*dL1
+       + xb*l1*h2*aL*kh2*kb2*dF^2*dB1*dL1
+       + 1/2*xb*l1*l2*aR*kh2*kb2*dF^2*dB1*dL1
+       + xb*l1*l2*aL*kb2^2*dF^2*dB1*dL1
+      ;
+
+   vbR =
+       - h1*h2*aR*kh2^2*dF^2*dB1*dL1
+       - 1/2*h1*h2*aL*kh2*kb2*dF^2*dB1*dL1
+       - h1*r2*aR*kh2*kb2*dF^2*dB1*dL1
+       + 1/2*h1*r2*aL*kh2*kb2*dF^2*dB1*dL1
+       - r1*h2*aR*kh2*kb2*dF^2*dB1*dL1
+       + 1/2*r1*h2*aL*kh2*kb2*dF^2*dB1*dL1
+       + r1*r2*aR*kb2*dF^2*dB1
+       - r1*r2*aR*kb2^2*dF^2*dB1*dL1
+       + 2*r1*r2*aL*kh2*dF^2*dB1
+       - 1/2*r1*r2*aL*kh2*kb2*dF^2*dB1*dL1
+       + nh*h1*h2*aR*kh2*dF^2*dB1
+       + 1/2*nh*h1*h2*aL*kb2*dF^2*dB1
+       + xb*h1*h2*aR*kh2^2*dF^2*dB1*dL1
+       + 1/2*xb*h1*h2*aL*kh2*kb2*dF^2*dB1*dL1
+       + xb*h1*r2*aR*kh2*kb2*dF^2*dB1*dL1
+       - 1/2*xb*h1*r2*aL*kh2*kb2*dF^2*dB1*dL1
+       + xb*r1*h2*aR*kh2*kb2*dF^2*dB1*dL1
+       - 1/2*xb*r1*h2*aL*kh2*kb2*dF^2*dB1*dL1
+       + xb*r1*r2*aR*kb2^2*dF^2*dB1*dL1
+       + 1/2*xb*r1*r2*aL*kh2*kb2*dF^2*dB1*dL1
+      ;
+
+   vn =
+       + kb2*dF^2*dB1
+       - kb2^2*dF^2*dB1*dL1
+       + 2*kh2*dF^2*dB1
+       - 2*kh2*kb2*dF^2*dB1*dL1
+       - kh2^2*dF^2*dB1*dL1
+       + 1/2*nh*kb2*dF^2*dB1
+       + nh*kh2*dF^2*dB1
+       + xb*kb2^2*dF^2*dB1*dL1
+       + 2*xb*kh2*kb2*dF^2*dB1*dL1
+       + xb*kh2^2*dF^2*dB1*dL1
+      ;
+
+   tcL =
+       - 1/4*h1*h2*kh2*kb2*dF*dB1*dB2*dL2
+       - 1/4*h1*h2*kh2*kb2*dF*dB1*dL1*dB2
+       + h1*l2*kh2*dF*dB1*dB2
+       + 1/4*h1*l2*kh2*kb2*dF*dB1*dB2*dL2
+       - 3/4*h1*l2*kh2*kb2*dF*dB1*dL1*dB2
+       - h1*l2*kh2^2*dF*dB1*dL1*dB2
+       + l1*h2*kh2*dF*dB1*dB2
+       - 3/4*l1*h2*kh2*kb2*dF*dB1*dB2*dL2
+       + 1/4*l1*h2*kh2*kb2*dF*dB1*dL1*dB2
+       - l1*h2*kh2^2*dF*dB1*dB2*dL2
+       + 3*l1*l2*kb2*dF*dB1*dB2
+       - 3/4*l1*l2*kb2^2*dF*dB1*dB2*dL2
+       - 3/4*l1*l2*kb2^2*dF*dB1*dL1*dB2
+       - l1*l2*kh2*kb2*dF*dB1*dB2*dL2
+       - l1*l2*kh2*kb2*dF*dB1*dL1*dB2
+       + 1/2*nh*h1*h2*kb2*dF*dB1*dB2
+       + 1/4*xc*h1*h2*kh2*kb2*dF*dB1*dB2*dL2
+       - 1/4*xc*h1*l2*kh2*kb2*dF*dB1*dB2*dL2
+       + 3/4*xc*l1*h2*kh2*kb2*dF*dB1*dB2*dL2
+       + xc*l1*h2*kh2^2*dF*dB1*dB2*dL2
+       + 3/4*xc*l1*l2*kb2^2*dF*dB1*dB2*dL2
+       + xc*l1*l2*kh2*kb2*dF*dB1*dB2*dL2
+       + 1/4*xb*h1*h2*kh2*kb2*dF*dB1*dL1*dB2
+       + 3/4*xb*h1*l2*kh2*kb2*dF*dB1*dL1*dB2
+       + xb*h1*l2*kh2^2*dF*dB1*dL1*dB2
+       - 1/4*xb*l1*h2*kh2*kb2*dF*dB1*dL1*dB2
+       + 3/4*xb*l1*l2*kb2^2*dF*dB1*dL1*dB2
+       + xb*l1*l2*kh2*kb2*dF*dB1*dL1*dB2
+      ;
+
+   tcR =
+       - 1/4*h1*h2*kh2*kb2*dF*dB1*dB2*dL2
+       - 1/4*h1*h2*kh2*kb2*dF*dB1*dL1*dB2
+       + h1*r2*kh2*dF*dB1*dB2
+       + 1/4*h1*r2*kh2*kb2*dF*dB1*dB2*dL2
+       - 3/4*h1*r2*kh2*kb2*dF*dB1*dL1*dB2
+       - h1*r2*kh2^2*dF*dB1*dL1*dB2
+       + r1*h2*kh2*dF*dB1*dB2
+       - 3/4*r1*h2*kh2*kb2*dF*dB1*dB2*dL2
+       + 1/4*r1*h2*kh2*kb2*dF*dB1*dL1*dB2
+       - r1*h2*kh2^2*dF*dB1*dB2*dL2
+       + 3*r1*r2*kb2*dF*dB1*dB2
+       - 3/4*r1*r2*kb2^2*dF*dB1*dB2*dL2
+       - 3/4*r1*r2*kb2^2*dF*dB1*dL1*dB2
+       - r1*r2*kh2*kb2*dF*dB1*dB2*dL2
+       - r1*r2*kh2*kb2*dF*dB1*dL1*dB2
+       + 1/2*nh*h1*h2*kb2*dF*dB1*dB2
+       + 1/4*xc*h1*h2*kh2*kb2*dF*dB1*dB2*dL2
+       - 1/4*xc*h1*r2*kh2*kb2*dF*dB1*dB2*dL2
+       + 3/4*xc*r1*h2*kh2*kb2*dF*dB1*dB2*dL2
+       + xc*r1*h2*kh2^2*dF*dB1*dB2*dL2
+       + 3/4*xc*r1*r2*kb2^2*dF*dB1*dB2*dL2
+       + xc*r1*r2*kh2*kb2*dF*dB1*dB2*dL2
+       + 1/4*xb*h1*h2*kh2*kb2*dF*dB1*dL1*dB2
+       + 3/4*xb*h1*r2*kh2*kb2*dF*dB1*dL1*dB2
+       + xb*h1*r2*kh2^2*dF*dB1*dL1*dB2
+       - 1/4*xb*r1*h2*kh2*kb2*dF*dB1*dL1*dB2
+       + 3/4*xb*r1*r2*kb2^2*dF*dB1*dL1*dB2
+       + xb*r1*r2*kh2*kb2*dF*dB1*dL1*dB2
+      ;
+
+   tfL =
+       - 1/4*xb^-1*h1*h2*kh2*kb2*dF*dB1*dB2*dL2
+       + 1/4*xb^-1*h1*h2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       + 1/4*xb^-1*h1*h2*kh2^2*kb2*dF*dB1*dL1*dB2*dL2
+       - xb^-1*h1*l2*kh2*dF*dB1*dB2
+       + 1/4*xb^-1*h1*l2*kh2*kb2*dF*dB1*dB2*dL2
+       + xb^-1*h1*l2*kh2*kb2*dF*dB1*dL1*dB2
+       - 1/4*xb^-1*h1*l2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       + xb^-1*h1*l2*kh2^2*dF*dB1*dL1*dB2
+       - 1/4*xb^-1*h1*l2*kh2^2*kb2*dF*dB1*dL1*dB2*dL2
+       + 1/4*xb^-1*l1*h2*kh2*kb2*dF*dB1*dB2*dL2
+       - 1/4*xb^-1*l1*h2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       - 1/4*xb^-1*l1*h2*kh2^2*kb2*dF*dB1*dL1*dB2*dL2
+       - xb^-1*l1*l2*kb2*dF*dB1*dB2
+       + 1/4*xb^-1*l1*l2*kb2^2*dF*dB1*dB2*dL2
+       + xb^-1*l1*l2*kb2^2*dF*dB1*dL1*dB2
+       - 1/4*xb^-1*l1*l2*kb2^3*dF*dB1*dL1*dB2*dL2
+       + xb^-1*l1*l2*kh2*kb2*dF*dB1*dL1*dB2
+       - 1/4*xb^-1*l1*l2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       + 1/4*xb^-1*xc*h1*h2*kh2*kb2*dF*dB1*dB2*dL2
+       - 1/4*xb^-1*xc*h1*h2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       - 1/4*xb^-1*xc*h1*h2*kh2^2*kb2*dF*dB1*dL1*dB2*dL2
+       - 1/4*xb^-1*xc*h1*l2*kh2*kb2*dF*dB1*dB2*dL2
+       + 1/4*xb^-1*xc*h1*l2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       + 1/4*xb^-1*xc*h1*l2*kh2^2*kb2*dF*dB1*dL1*dB2*dL2
+       - 1/4*xb^-1*xc*l1*h2*kh2*kb2*dF*dB1*dB2*dL2
+       + 1/4*xb^-1*xc*l1*h2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       + 1/4*xb^-1*xc*l1*h2*kh2^2*kb2*dF*dB1*dL1*dB2*dL2
+       - 1/4*xb^-1*xc*l1*l2*kb2^2*dF*dB1*dB2*dL2
+       + 1/4*xb^-1*xc*l1*l2*kb2^3*dF*dB1*dL1*dB2*dL2
+       + 1/4*xb^-1*xc*l1*l2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       - 1/4*xc^-1*h1*h2*kh2*kb2*dF*dB1*dL1*dB2
+       + 1/4*xc^-1*h1*h2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       + 1/4*xc^-1*h1*h2*kh2^2*kb2*dF*dB1*dL1*dB2*dL2
+       + 1/4*xc^-1*h1*l2*kh2*kb2*dF*dB1*dL1*dB2
+       - 1/4*xc^-1*h1*l2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       - 1/4*xc^-1*h1*l2*kh2^2*kb2*dF*dB1*dL1*dB2*dL2
+       - xc^-1*l1*h2*kh2*dF*dB1*dB2
+       + xc^-1*l1*h2*kh2*kb2*dF*dB1*dB2*dL2
+       + 1/4*xc^-1*l1*h2*kh2*kb2*dF*dB1*dL1*dB2
+       - 1/4*xc^-1*l1*h2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       + xc^-1*l1*h2*kh2^2*dF*dB1*dB2*dL2
+       - 1/4*xc^-1*l1*h2*kh2^2*kb2*dF*dB1*dL1*dB2*dL2
+       - xc^-1*l1*l2*kb2*dF*dB1*dB2
+       + xc^-1*l1*l2*kb2^2*dF*dB1*dB2*dL2
+       + 1/4*xc^-1*l1*l2*kb2^2*dF*dB1*dL1*dB2
+       - 1/4*xc^-1*l1*l2*kb2^3*dF*dB1*dL1*dB2*dL2
+       + xc^-1*l1*l2*kh2*kb2*dF*dB1*dB2*dL2
+       - 1/4*xc^-1*l1*l2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       - 1/4*h1*h2*kh2*kb2*dF*dB1*dB2*dL2
+       - 1/4*h1*h2*kh2*kb2*dF*dB1*dL1*dB2
+       - 1/2*h1*h2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       - 1/2*h1*h2*kh2^2*kb2*dF*dB1*dL1*dB2*dL2
+       + h1*l2*kh2*dF*dB1*dB2
+       + 1/4*h1*l2*kh2*kb2*dF*dB1*dB2*dL2
+       - 7/4*h1*l2*kh2*kb2*dF*dB1*dL1*dB2
+       + 1/2*h1*l2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       - 2*h1*l2*kh2^2*dF*dB1*dL1*dB2
+       + 1/2*h1*l2*kh2^2*kb2*dF*dB1*dL1*dB2*dL2
+       + l1*h2*kh2*dF*dB1*dB2
+       - 7/4*l1*h2*kh2*kb2*dF*dB1*dB2*dL2
+       + 1/4*l1*h2*kh2*kb2*dF*dB1*dL1*dB2
+       + 1/2*l1*h2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       - 2*l1*h2*kh2^2*dF*dB1*dB2*dL2
+       + 1/2*l1*h2*kh2^2*kb2*dF*dB1*dL1*dB2*dL2
+       + 3*l1*l2*kb2*dF*dB1*dB2
+       - 7/4*l1*l2*kb2^2*dF*dB1*dB2*dL2
+       - 7/4*l1*l2*kb2^2*dF*dB1*dL1*dB2
+       + 1/2*l1*l2*kb2^3*dF*dB1*dL1*dB2*dL2
+       - 2*l1*l2*kh2*kb2*dF*dB1*dB2*dL2
+       - 2*l1*l2*kh2*kb2*dF*dB1*dL1*dB2
+       + 1/2*l1*l2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       + 1/2*nh*h1*h2*kb2*dF*dB1*dB2
+       + 1/4*xc*h1*h2*kh2*kb2*dF*dB1*dB2*dL2
+       + 1/4*xc*h1*h2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       + 1/4*xc*h1*h2*kh2^2*kb2*dF*dB1*dL1*dB2*dL2
+       - 1/4*xc*h1*l2*kh2*kb2*dF*dB1*dB2*dL2
+       - 1/4*xc*h1*l2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       - 1/4*xc*h1*l2*kh2^2*kb2*dF*dB1*dL1*dB2*dL2
+       + 3/4*xc*l1*h2*kh2*kb2*dF*dB1*dB2*dL2
+       - 1/4*xc*l1*h2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       + xc*l1*h2*kh2^2*dF*dB1*dB2*dL2
+       - 1/4*xc*l1*h2*kh2^2*kb2*dF*dB1*dL1*dB2*dL2
+       + 3/4*xc*l1*l2*kb2^2*dF*dB1*dB2*dL2
+       - 1/4*xc*l1*l2*kb2^3*dF*dB1*dL1*dB2*dL2
+       + xc*l1*l2*kh2*kb2*dF*dB1*dB2*dL2
+       - 1/4*xc*l1*l2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       + 1/4*xb*xc^-1*h1*h2*kh2*kb2*dF*dB1*dL1*dB2
+       - 1/4*xb*xc^-1*h1*h2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       - 1/4*xb*xc^-1*h1*h2*kh2^2*kb2*dF*dB1*dL1*dB2*dL2
+       - 1/4*xb*xc^-1*h1*l2*kh2*kb2*dF*dB1*dL1*dB2
+       + 1/4*xb*xc^-1*h1*l2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       + 1/4*xb*xc^-1*h1*l2*kh2^2*kb2*dF*dB1*dL1*dB2*dL2
+       - 1/4*xb*xc^-1*l1*h2*kh2*kb2*dF*dB1*dL1*dB2
+       + 1/4*xb*xc^-1*l1*h2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       + 1/4*xb*xc^-1*l1*h2*kh2^2*kb2*dF*dB1*dL1*dB2*dL2
+       - 1/4*xb*xc^-1*l1*l2*kb2^2*dF*dB1*dL1*dB2
+       + 1/4*xb*xc^-1*l1*l2*kb2^3*dF*dB1*dL1*dB2*dL2
+       + 1/4*xb*xc^-1*l1*l2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       + 1/4*xb*h1*h2*kh2*kb2*dF*dB1*dL1*dB2
+       + 1/4*xb*h1*h2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       + 1/4*xb*h1*h2*kh2^2*kb2*dF*dB1*dL1*dB2*dL2
+       + 3/4*xb*h1*l2*kh2*kb2*dF*dB1*dL1*dB2
+       - 1/4*xb*h1*l2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       + xb*h1*l2*kh2^2*dF*dB1*dL1*dB2
+       - 1/4*xb*h1*l2*kh2^2*kb2*dF*dB1*dL1*dB2*dL2
+       - 1/4*xb*l1*h2*kh2*kb2*dF*dB1*dL1*dB2
+       - 1/4*xb*l1*h2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       - 1/4*xb*l1*h2*kh2^2*kb2*dF*dB1*dL1*dB2*dL2
+       + 3/4*xb*l1*l2*kb2^2*dF*dB1*dL1*dB2
+       - 1/4*xb*l1*l2*kb2^3*dF*dB1*dL1*dB2*dL2
+       + xb*l1*l2*kh2*kb2*dF*dB1*dL1*dB2
+       - 1/4*xb*l1*l2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+      ;
+
+   tfR =
+       - 1/4*xb^-1*h1*h2*kh2*kb2*dF*dB1*dB2*dL2
+       + 1/4*xb^-1*h1*h2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       + 1/4*xb^-1*h1*h2*kh2^2*kb2*dF*dB1*dL1*dB2*dL2
+       - xb^-1*h1*r2*kh2*dF*dB1*dB2
+       + 1/4*xb^-1*h1*r2*kh2*kb2*dF*dB1*dB2*dL2
+       + xb^-1*h1*r2*kh2*kb2*dF*dB1*dL1*dB2
+       - 1/4*xb^-1*h1*r2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       + xb^-1*h1*r2*kh2^2*dF*dB1*dL1*dB2
+       - 1/4*xb^-1*h1*r2*kh2^2*kb2*dF*dB1*dL1*dB2*dL2
+       + 1/4*xb^-1*r1*h2*kh2*kb2*dF*dB1*dB2*dL2
+       - 1/4*xb^-1*r1*h2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       - 1/4*xb^-1*r1*h2*kh2^2*kb2*dF*dB1*dL1*dB2*dL2
+       - xb^-1*r1*r2*kb2*dF*dB1*dB2
+       + 1/4*xb^-1*r1*r2*kb2^2*dF*dB1*dB2*dL2
+       + xb^-1*r1*r2*kb2^2*dF*dB1*dL1*dB2
+       - 1/4*xb^-1*r1*r2*kb2^3*dF*dB1*dL1*dB2*dL2
+       + xb^-1*r1*r2*kh2*kb2*dF*dB1*dL1*dB2
+       - 1/4*xb^-1*r1*r2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       + 1/4*xb^-1*xc*h1*h2*kh2*kb2*dF*dB1*dB2*dL2
+       - 1/4*xb^-1*xc*h1*h2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       - 1/4*xb^-1*xc*h1*h2*kh2^2*kb2*dF*dB1*dL1*dB2*dL2
+       - 1/4*xb^-1*xc*h1*r2*kh2*kb2*dF*dB1*dB2*dL2
+       + 1/4*xb^-1*xc*h1*r2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       + 1/4*xb^-1*xc*h1*r2*kh2^2*kb2*dF*dB1*dL1*dB2*dL2
+       - 1/4*xb^-1*xc*r1*h2*kh2*kb2*dF*dB1*dB2*dL2
+       + 1/4*xb^-1*xc*r1*h2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       + 1/4*xb^-1*xc*r1*h2*kh2^2*kb2*dF*dB1*dL1*dB2*dL2
+       - 1/4*xb^-1*xc*r1*r2*kb2^2*dF*dB1*dB2*dL2
+       + 1/4*xb^-1*xc*r1*r2*kb2^3*dF*dB1*dL1*dB2*dL2
+       + 1/4*xb^-1*xc*r1*r2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       - 1/4*xc^-1*h1*h2*kh2*kb2*dF*dB1*dL1*dB2
+       + 1/4*xc^-1*h1*h2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       + 1/4*xc^-1*h1*h2*kh2^2*kb2*dF*dB1*dL1*dB2*dL2
+       + 1/4*xc^-1*h1*r2*kh2*kb2*dF*dB1*dL1*dB2
+       - 1/4*xc^-1*h1*r2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       - 1/4*xc^-1*h1*r2*kh2^2*kb2*dF*dB1*dL1*dB2*dL2
+       - xc^-1*r1*h2*kh2*dF*dB1*dB2
+       + xc^-1*r1*h2*kh2*kb2*dF*dB1*dB2*dL2
+       + 1/4*xc^-1*r1*h2*kh2*kb2*dF*dB1*dL1*dB2
+       - 1/4*xc^-1*r1*h2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       + xc^-1*r1*h2*kh2^2*dF*dB1*dB2*dL2
+       - 1/4*xc^-1*r1*h2*kh2^2*kb2*dF*dB1*dL1*dB2*dL2
+       - xc^-1*r1*r2*kb2*dF*dB1*dB2
+       + xc^-1*r1*r2*kb2^2*dF*dB1*dB2*dL2
+       + 1/4*xc^-1*r1*r2*kb2^2*dF*dB1*dL1*dB2
+       - 1/4*xc^-1*r1*r2*kb2^3*dF*dB1*dL1*dB2*dL2
+       + xc^-1*r1*r2*kh2*kb2*dF*dB1*dB2*dL2
+       - 1/4*xc^-1*r1*r2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       - 1/4*h1*h2*kh2*kb2*dF*dB1*dB2*dL2
+       - 1/4*h1*h2*kh2*kb2*dF*dB1*dL1*dB2
+       - 1/2*h1*h2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       - 1/2*h1*h2*kh2^2*kb2*dF*dB1*dL1*dB2*dL2
+       + h1*r2*kh2*dF*dB1*dB2
+       + 1/4*h1*r2*kh2*kb2*dF*dB1*dB2*dL2
+       - 7/4*h1*r2*kh2*kb2*dF*dB1*dL1*dB2
+       + 1/2*h1*r2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       - 2*h1*r2*kh2^2*dF*dB1*dL1*dB2
+       + 1/2*h1*r2*kh2^2*kb2*dF*dB1*dL1*dB2*dL2
+       + r1*h2*kh2*dF*dB1*dB2
+       - 7/4*r1*h2*kh2*kb2*dF*dB1*dB2*dL2
+       + 1/4*r1*h2*kh2*kb2*dF*dB1*dL1*dB2
+       + 1/2*r1*h2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       - 2*r1*h2*kh2^2*dF*dB1*dB2*dL2
+       + 1/2*r1*h2*kh2^2*kb2*dF*dB1*dL1*dB2*dL2
+       + 3*r1*r2*kb2*dF*dB1*dB2
+       - 7/4*r1*r2*kb2^2*dF*dB1*dB2*dL2
+       - 7/4*r1*r2*kb2^2*dF*dB1*dL1*dB2
+       + 1/2*r1*r2*kb2^3*dF*dB1*dL1*dB2*dL2
+       - 2*r1*r2*kh2*kb2*dF*dB1*dB2*dL2
+       - 2*r1*r2*kh2*kb2*dF*dB1*dL1*dB2
+       + 1/2*r1*r2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       + 1/2*nh*h1*h2*kb2*dF*dB1*dB2
+       + 1/4*xc*h1*h2*kh2*kb2*dF*dB1*dB2*dL2
+       + 1/4*xc*h1*h2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       + 1/4*xc*h1*h2*kh2^2*kb2*dF*dB1*dL1*dB2*dL2
+       - 1/4*xc*h1*r2*kh2*kb2*dF*dB1*dB2*dL2
+       - 1/4*xc*h1*r2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       - 1/4*xc*h1*r2*kh2^2*kb2*dF*dB1*dL1*dB2*dL2
+       + 3/4*xc*r1*h2*kh2*kb2*dF*dB1*dB2*dL2
+       - 1/4*xc*r1*h2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       + xc*r1*h2*kh2^2*dF*dB1*dB2*dL2
+       - 1/4*xc*r1*h2*kh2^2*kb2*dF*dB1*dL1*dB2*dL2
+       + 3/4*xc*r1*r2*kb2^2*dF*dB1*dB2*dL2
+       - 1/4*xc*r1*r2*kb2^3*dF*dB1*dL1*dB2*dL2
+       + xc*r1*r2*kh2*kb2*dF*dB1*dB2*dL2
+       - 1/4*xc*r1*r2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       + 1/4*xb*xc^-1*h1*h2*kh2*kb2*dF*dB1*dL1*dB2
+       - 1/4*xb*xc^-1*h1*h2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       - 1/4*xb*xc^-1*h1*h2*kh2^2*kb2*dF*dB1*dL1*dB2*dL2
+       - 1/4*xb*xc^-1*h1*r2*kh2*kb2*dF*dB1*dL1*dB2
+       + 1/4*xb*xc^-1*h1*r2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       + 1/4*xb*xc^-1*h1*r2*kh2^2*kb2*dF*dB1*dL1*dB2*dL2
+       - 1/4*xb*xc^-1*r1*h2*kh2*kb2*dF*dB1*dL1*dB2
+       + 1/4*xb*xc^-1*r1*h2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       + 1/4*xb*xc^-1*r1*h2*kh2^2*kb2*dF*dB1*dL1*dB2*dL2
+       - 1/4*xb*xc^-1*r1*r2*kb2^2*dF*dB1*dL1*dB2
+       + 1/4*xb*xc^-1*r1*r2*kb2^3*dF*dB1*dL1*dB2*dL2
+       + 1/4*xb*xc^-1*r1*r2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       + 1/4*xb*h1*h2*kh2*kb2*dF*dB1*dL1*dB2
+       + 1/4*xb*h1*h2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       + 1/4*xb*h1*h2*kh2^2*kb2*dF*dB1*dL1*dB2*dL2
+       + 3/4*xb*h1*r2*kh2*kb2*dF*dB1*dL1*dB2
+       - 1/4*xb*h1*r2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       + xb*h1*r2*kh2^2*dF*dB1*dL1*dB2
+       - 1/4*xb*h1*r2*kh2^2*kb2*dF*dB1*dL1*dB2*dL2
+       - 1/4*xb*r1*h2*kh2*kb2*dF*dB1*dL1*dB2
+       - 1/4*xb*r1*h2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       - 1/4*xb*r1*h2*kh2^2*kb2*dF*dB1*dL1*dB2*dL2
+       + 3/4*xb*r1*r2*kb2^2*dF*dB1*dL1*dB2
+       - 1/4*xb*r1*r2*kb2^3*dF*dB1*dL1*dB2*dL2
+       + xb*r1*r2*kh2*kb2*dF*dB1*dL1*dB2
+       - 1/4*xb*r1*r2*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+      ;
+
+   tcN =
+       + 3*kb2*dF*dB1*dB2
+       - 3/4*kb2^2*dF*dB1*dB2*dL2
+       - 3/4*kb2^2*dF*dB1*dL1*dB2
+       + 2*kh2*dF*dB1*dB2
+       - 7/4*kh2*kb2*dF*dB1*dB2*dL2
+       - 7/4*kh2*kb2*dF*dB1*dL1*dB2
+       - kh2^2*dF*dB1*dB2*dL2
+       - kh2^2*dF*dB1*dL1*dB2
+       + 1/2*nh*kb2*dF*dB1*dB2
+       + 3/4*xc*kb2^2*dF*dB1*dB2*dL2
+       + 7/4*xc*kh2*kb2*dF*dB1*dB2*dL2
+       + xc*kh2^2*dF*dB1*dB2*dL2
+       + 3/4*xb*kb2^2*dF*dB1*dL1*dB2
+       + 7/4*xb*kh2*kb2*dF*dB1*dL1*dB2
+       + xb*kh2^2*dF*dB1*dL1*dB2
+      ;
+
+   tfN =
+       - xb^-1*kb2*dF*dB1*dB2
+       + 1/4*xb^-1*kb2^2*dF*dB1*dB2*dL2
+       + xb^-1*kb2^2*dF*dB1*dL1*dB2
+       - 1/4*xb^-1*kb2^3*dF*dB1*dL1*dB2*dL2
+       - xb^-1*kh2*dF*dB1*dB2
+       + 1/4*xb^-1*kh2*kb2*dF*dB1*dB2*dL2
+       + 2*xb^-1*kh2*kb2*dF*dB1*dL1*dB2
+       - 1/2*xb^-1*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       + xb^-1*kh2^2*dF*dB1*dL1*dB2
+       - 1/4*xb^-1*kh2^2*kb2*dF*dB1*dL1*dB2*dL2
+       - 1/4*xb^-1*xc*kb2^2*dF*dB1*dB2*dL2
+       + 1/4*xb^-1*xc*kb2^3*dF*dB1*dL1*dB2*dL2
+       - 1/4*xb^-1*xc*kh2*kb2*dF*dB1*dB2*dL2
+       + 1/2*xb^-1*xc*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       + 1/4*xb^-1*xc*kh2^2*kb2*dF*dB1*dL1*dB2*dL2
+       - xc^-1*kb2*dF*dB1*dB2
+       + xc^-1*kb2^2*dF*dB1*dB2*dL2
+       + 1/4*xc^-1*kb2^2*dF*dB1*dL1*dB2
+       - 1/4*xc^-1*kb2^3*dF*dB1*dL1*dB2*dL2
+       - xc^-1*kh2*dF*dB1*dB2
+       + 2*xc^-1*kh2*kb2*dF*dB1*dB2*dL2
+       + 1/4*xc^-1*kh2*kb2*dF*dB1*dL1*dB2
+       - 1/2*xc^-1*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       + xc^-1*kh2^2*dF*dB1*dB2*dL2
+       - 1/4*xc^-1*kh2^2*kb2*dF*dB1*dL1*dB2*dL2
+       + 3*kb2*dF*dB1*dB2
+       - 7/4*kb2^2*dF*dB1*dB2*dL2
+       - 7/4*kb2^2*dF*dB1*dL1*dB2
+       + 1/2*kb2^3*dF*dB1*dL1*dB2*dL2
+       + 2*kh2*dF*dB1*dB2
+       - 15/4*kh2*kb2*dF*dB1*dB2*dL2
+       - 15/4*kh2*kb2*dF*dB1*dL1*dB2
+       + kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       - 2*kh2^2*dF*dB1*dB2*dL2
+       - 2*kh2^2*dF*dB1*dL1*dB2
+       + 1/2*kh2^2*kb2*dF*dB1*dL1*dB2*dL2
+       + 1/2*nh*kb2*dF*dB1*dB2
+       + 3/4*xc*kb2^2*dF*dB1*dB2*dL2
+       - 1/4*xc*kb2^3*dF*dB1*dL1*dB2*dL2
+       + 7/4*xc*kh2*kb2*dF*dB1*dB2*dL2
+       - 1/2*xc*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       + xc*kh2^2*dF*dB1*dB2*dL2
+       - 1/4*xc*kh2^2*kb2*dF*dB1*dL1*dB2*dL2
+       - 1/4*xb*xc^-1*kb2^2*dF*dB1*dL1*dB2
+       + 1/4*xb*xc^-1*kb2^3*dF*dB1*dL1*dB2*dL2
+       - 1/4*xb*xc^-1*kh2*kb2*dF*dB1*dL1*dB2
+       + 1/2*xb*xc^-1*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       + 1/4*xb*xc^-1*kh2^2*kb2*dF*dB1*dL1*dB2*dL2
+       + 3/4*xb*kb2^2*dF*dB1*dL1*dB2
+       - 1/4*xb*kb2^3*dF*dB1*dL1*dB2*dL2
+       + 7/4*xb*kh2*kb2*dF*dB1*dL1*dB2
+       - 1/2*xb*kh2*kb2^2*dF*dB1*dL1*dB2*dL2
+       + xb*kh2^2*dF*dB1*dL1*dB2
+       - 1/4*xb*kh2^2*kb2*dF*dB1*dL1*dB2*dL2
+      ;
+
+  0.00 sec out of 0.00 sec

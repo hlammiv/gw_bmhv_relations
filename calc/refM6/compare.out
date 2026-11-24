@@ -1,0 +1,13 @@
+T7 E1 E2 E3 Pa Qa Pb Qb        mine 2  worker(T7 E1 E2 E3 Pa Qa Pb Qb) 2  identical True
+T7 E1 E3 Pa Qa E2 Pb Qb        mine 5  worker(T7 E1 E3 Pa Qa E2 Pb Qb) 5  identical True
+T7 E1 Pa E2 Qa E3 Pb Qb        mine 7  worker(T7 E1 Pa E2 Qa E3 Pb Qb) 7  identical True
+T7 E1 Pa Qa E3 Pb E2 Qb        mine 7  worker(T7 E1 Pa Qa E3 Pb E2 Qb) 7  identical True
+T7 E1 E2 Pa Pb Qa Qb E3        mine 2  worker(T7 E1 E2 Pa Pb Qa Qb E3) 2  identical True
+T7 E1 E3 Pa Qa E2 Qb Pb        mine 4  worker(T7 E1 E3 Pa Qa E2 Qb Pb) 4  identical True
+T7 E1 Pa E3 Qa Pb E2 Qb        mine 6  worker(T7 E1 Pa E3 Qa Pb E2 Qb) 6  identical True
+V8 E2 A B Pa Pb                mine 3  worker(V8 E2 A B Pa Pb) 3  identical True
+V8CT E2 A B ins@L0,L1          mine 3  worker(V8CT E2 A B ins@S1,S2) 3  identical True
+V8CT E2 A B                    mine 3  worker(V8CT E2 A B) 3  identical True
+V8CT E2 A B ins@L0             mine 3  worker(V8CT E2 A B ins@S1) 3  identical True
+V8CT E2 B A ins@L2             mine 3  worker(V8CT E2 B A ins@S3) 3  identical True
+V8 E2 A Pa B Pb                mine 4  worker(V8 E2 A Pa B Pb) 4  identical True

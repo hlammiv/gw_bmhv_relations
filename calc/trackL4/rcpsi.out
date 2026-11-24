@@ -1,0 +1,53 @@
+==== scheme N (1387 s)
+  one loop CA    -L*xi/2 + xi/2 + xi/(2*eps)
+  two loops C2CA  -xi**2/2
+  two loops CA^2  L**2*xi*(2*xi + 3)/8 - L*xi*(5*xi + 11)/8 - xi*(-13*xi + 24*z3 - 45)/16 + xi*(xi + 5)/(16*eps) - xi*(2*xi + 3)/(8*eps**2)
+  two loops CAS2  0
+  per diagram:
+     RC-a2                  C2CA  -L**2*xi**2/2 + L*xi**2 + xi**2*(-6 + pi)*(pi + 6)/24 + xi**2*(L - 1)/(2*eps) - xi**2/(4*eps**2)
+     RC-a3                  C2CA  L**2*xi**2/2 - L*xi**2 - xi**2*(-24 + pi**2)/24 - xi**2*(L - 1)/(2*eps) + xi**2/(4*eps**2)
+     RC-a3                  CA^2  -L**2*xi**2/4 + L*xi**2/2 + xi**2*(-24 + pi**2)/48 + xi**2*(L - 1)/(4*eps) - xi**2/(8*eps**2)
+     RC-b                   CA^2  3*L**2*xi*(xi + 1)/8 - 7*L*xi*(xi + 1)/8 - xi*(-30*xi + pi**2*xi + 24*z3 - 62 + pi**2)/32 - xi*(6*L - 7)*(xi + 1)/(16*eps) + 3*xi*(xi + 1)/(16*eps**2)
+     RC-cg                  CA^2  -L**2*xi**2/8 + 3*L*xi**2/8 + xi**2*(-66 + pi**2)/96 + xi**2*(2*L - 3)/(16*eps) - xi**2/(16*eps**2)
+     RC-cgh                 CA^2  L**2*xi**2/8 - 3*L*xi**2/8 - xi**2*(-66 + pi**2)/96 - xi**2*(2*L - 3)/(16*eps) + xi**2/(16*eps**2)
+     RC-dl                  CA^2  L**2*xi**2/4 - 3*L*xi*(xi + 1)/8 - xi*(-33*xi + pi**2*xi + 36*z3 - 33)/48 - xi*(4*L*xi - 3*xi - 3)/(16*eps) + xi**2/(8*eps**2)
+     RC-e                   CA^2  3*L**2*xi**2/16 - 7*L*xi**2/16 - xi**2*(-54 + pi**2)/64 - xi**2*(6*L - 7)/(32*eps) + 3*xi**2/(32*eps**2)
+     RC-g1                  CA^2  -L**2*xi*(xi - 3)/8 + L*xi*(xi - 7)/8 + xi*(-30*xi + pi**2*xi - 3*pi**2 + 162)/96 + xi*(2*L*xi - 6*L - xi + 7)/(16*eps) - xi*(xi - 3)/(16*eps**2)
+     RC-g2                  CA^2  L**2*xi**2/16 - L*xi**2/16 - xi**2*(-30 + pi**2)/192 - xi**2*(2*L - 1)/(32*eps) + xi**2/(32*eps**2)
+     RC1|Rct                CA^2  -L**2*xi**2/8 + L*xi**2/4 + xi**2*(-24 + pi**2)/48 + xi**2*(L - 1)/(4*eps) - xi**2/(4*eps**2)
+     RC1|cct0               CA^2  L**2*xi*(xi - 3)/16 - L*xi*(xi - 3)/8 - xi*(-24 + pi**2)*(xi - 3)/96 - xi*(L - 1)*(xi - 3)/(8*eps) + xi*(xi - 3)/(8*eps**2)
+     RC1|cgct0              CA^2  -L**2*xi**2/8 + L*xi**2/4 + xi**2*(-24 + pi**2)/48 + xi**2*(L - 1)/(4*eps) - xi**2/(4*eps**2)
+     RC1|gct0               CA^2  0
+     RC1|kin1               C2CA  L**2*xi**2/4 - L*xi**2/2 - xi**2*(-24 + pi**2)/24 - xi**2*(L - 1)/(2*eps) + xi**2/(2*eps**2)
+     RC1|vct2               C2CA  -L**2*xi**2/4 + L*xi**2/2 + xi**2*(-24 + pi**2)/24 + xi**2*(L - 1)/(2*eps) - xi**2/(2*eps**2)
+     RC1|vct2               CA^2  -L**2*xi*(xi + 3)/16 + L*xi*(xi + 3)/8 + xi*(-24 + pi**2)*(xi + 3)/96 + xi*(L - 1)*(xi + 3)/(8*eps) - xi*(xi + 3)/(8*eps**2)
+     S2 dressing loop     0
+     S2 dressing Ks       0
+==== scheme B (1401 s)
+  one loop CA    -L*xi/2 + 3*xi/4 + xi/(2*eps)
+  two loops C2CA  -xi*(305*xi - 33)/576 + xi*(xi - 5)/(24*eps)
+  two loops CA^2  L**2*xi*(2*xi + 3)/8 - L*xi*(5*xi + 11)/8 - xi*(-301*xi + 576*z3 - 1107)/384 - xi*(xi - 1)/(8*eps) - xi*(2*xi + 3)/(8*eps**2)
+  two loops CAS2  -xi*(63*xi + 17)/1728 + xi*(9*xi - 1)/(144*eps)
+  per diagram:
+     RC-a2                  C2CA  -L**2*xi**2/2 + L*xi*(21*xi + 2)/12 + xi*(-257*xi + 4*pi**2*xi - 33)/96 + xi*(12*L*xi - 21*xi - 2)/(24*eps) - xi**2/(4*eps**2)
+     RC-a3                  C2CA  L**2*xi**2/2 - L*xi*(20*xi + 7)/12 - xi*(-1213*xi + 24*pi**2*xi - 671)/576 - xi*(12*L*xi - 20*xi - 7)/(24*eps) + xi**2/(4*eps**2)
+     RC-a3                  CA^2  -L**2*xi**2/4 + L*xi*(20*xi + 7)/24 + xi*(-1213*xi + 24*pi**2*xi - 671)/1152 + xi*(12*L*xi - 20*xi - 7)/(48*eps) - xi**2/(8*eps**2)
+     RC-b                   CA^2  3*L**2*xi*(xi + 1)/8 - L*xi*(61*xi + 65)/48 - xi*(-959*xi + 18*pi**2*xi + 432*z3 - 1615 + 18*pi**2)/576 - xi*(36*L*xi + 36*L - 61*xi - 65)/(96*eps) + 3*xi*(xi + 1)/(16*eps**2)
+     RC-cg                  CA^2  -L**2*xi**2/8 + 7*L*xi**2/16 + xi**2*(-159 + 2*pi**2)/192 + xi**2*(4*L - 7)/(32*eps) - xi**2/(16*eps**2)
+     RC-cgh                 CA^2  L**2*xi**2/8 - 7*L*xi**2/16 - xi**2*(-159 + 2*pi**2)/192 - xi**2*(4*L - 7)/(32*eps) + xi**2/(16*eps**2)
+     RC-dl                  CA^2  L**2*xi**2/4 - L*xi*(5*xi + 3)/8 - xi*(-99*xi + 2*pi**2*xi + 72*z3 - 83)/96 - xi*(4*L*xi - 5*xi - 3)/(16*eps) + xi**2/(8*eps**2)
+     RC-e                   CA^2  3*L**2*xi**2/16 - 17*L*xi**2/32 - xi**2*(-131 + 2*pi**2)/128 - xi**2*(12*L - 17)/(64*eps) + 3*xi**2/(32*eps**2)
+     RC-g1                  CA^2  -L**2*xi*(xi - 3)/8 + L*xi*(3*xi - 17)/16 + xi*(-75*xi + 2*pi**2*xi - 6*pi**2 + 393)/192 + xi*(4*L*xi - 12*L - 3*xi + 17)/(32*eps) - xi*(xi - 3)/(16*eps**2)
+     RC-g2                  CA^2  L**2*xi**2/16 - 3*L*xi**2/32 - xi**2*(-75 + 2*pi**2)/384 - xi**2*(4*L - 3)/(64*eps) + xi**2/(32*eps**2)
+     RC1|Rct                CA^2  -L**2*xi**2/8 + L*xi**2/2 + xi**2*(-45 + pi**2)/48 + xi**2*(L - 2)/(4*eps) - xi**2/(4*eps**2)
+     RC1|cct0               CA^2  L**2*xi*(xi - 3)/16 - 3*L*xi*(xi - 3)/16 - xi*(-6 + pi)*(pi + 6)*(xi - 3)/96 - xi*(2*L - 3)*(xi - 3)/(16*eps) + xi*(xi - 3)/(8*eps**2)
+     RC1|cgct0              CA^2  -L**2*xi**2/8 + 3*L*xi**2/8 + xi**2*(-6 + pi)*(pi + 6)/48 + xi**2*(2*L - 3)/(8*eps) - xi**2/(4*eps**2)
+     RC1|gct0               CA^2  0
+     RC1|kin1               C2CA  L**2*xi**2/4 - 5*L*xi*(2*xi - 1)/12 - xi*(-111*xi + 3*pi**2*xi + 55)/72 - xi*(6*L*xi - 10*xi + 5)/(12*eps) + xi**2/(2*eps**2)
+     RC1|vct2               C2CA  -L**2*xi**2/4 + 3*L*xi**2/4 + xi**2*(-6 + pi)*(pi + 6)/24 + xi**2*(2*L - 3)/(4*eps) - xi**2/(2*eps**2)
+     RC1|vct2               CA^2  -L**2*xi*(xi + 3)/16 + 3*L*xi*(xi + 3)/16 + xi*(-6 + pi)*(pi + 6)*(xi + 3)/96 + xi*(2*L - 3)*(xi + 3)/(16*eps) - xi*(xi + 3)/(8*eps**2)
+     S2 dressing loop     L*xi*(9*xi - 1)/72 - xi*(523*xi - 75)/1728 - xi*(9*xi - 1)/(144*eps)
+     S2 dressing Ks       0
+     S2 dressing Ke       L*xi*(3*xi + 1)/72 - 5*xi*(7*xi + 1)/432 - xi*(3*xi + 1)/(72*eps)
+     S2 dressing Kf       -L*xi**2/6 + xi*(25*xi - 3)/72 + xi**2/(6*eps)
+total 1401 s

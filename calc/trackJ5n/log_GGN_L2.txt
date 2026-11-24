@@ -1,0 +1,33 @@
+   FORM GGN_L2_d7t1PT 0.9s
+   FORM GGN_L2_d7t2PT 0.9s
+   FORM GGN_L2_d8t0PT 0.7s
+   FORM GGN_L2_d9t0PT 0.9s
+   FORM GGN_L2_d10t0PT 1.2s
+   FORM GGN_L2_d11t0PT 0.5s
+   FORM GGN_L2_d12t0PT 0.5s
+   FORM GGN_L2_d13t0PT 0.7s
+   FORM GGN_L2_d14t0PT 0.7s
+   FORM GGN_L2_d0t1PT 0.8s
+   FORM GGN_L2_d0t2PT 0.8s
+   FORM GGN_L2_d1t0PT 1.0s
+   FORM GGN_L2_d2t0PT 0.7s
+   FORM GGN_L2_d3t0PT 0.6s
+   FORM GGN_L2_d4t0PT 0.7s
+   FORM GGN_L2_d5t0PT 0.7s
+   FORM GGN_L2_d6t0PT 0.8s
+[2] {4,Fx2} w=1/2  g:eg>4#0[p] g:eg2>4#0[-p] g:4#0>F#0[k1] g:4#0>F#1[-k1] f:F#0>F#1[k2] f:F#1>F#0[-k1+k2] dress={} ct3s=[]
+[2] {3x2,Fx2} w=1  g:eg>3#0[p] g:eg2>3#1[-p] g:3#0>3#1[k1] g:3#0>F#0[-k1+p] g:3#1>F#1[k1+-p] f:F#0>F#1[-k2+p] f:F#1>F#0[k1+-k2] dress={} ct3s=[]
+[2] {3,Fx3} w=1  g:eg>3#0[p] g:eg2>F#0[-p] g:3#0>F#1[k1] g:3#0>F#2[-k1+p] f:F#0>F#1[-k2] f:F#2>F#0[-k2+p] f:F#1>F#2[k1+-k2] dress={} ct3s=[]
+[2] {3,Fx3} w=1  g:eg>F#0[p] g:eg2>3#0[-p] g:3#0>F#1[-k1] g:3#0>F#2[k1+-p] f:F#0>F#1[k2] f:F#2>F#0[k2+-p] f:F#1>F#2[-k1+k2] dress={} ct3s=[]
+[2] {Fx4} w=1  g:eg>F#0[p] g:eg2>F#1[-p] f:F#0>F#1[k1] f:F#2>F#0[k1+-p] f:F#1>F#3[k1+-p] f:F#3>F#2[k1+-k2] g:F#2>F#3[-k2+p] dress={} ct3s=[]
+[2] {Fx4} w=1  g:eg>F#0[p] g:eg2>F#1[-p] f:F#0>F#2[k1] f:F#1>F#0[k1+-p] f:F#3>F#1[k1] f:F#2>F#3[k2] g:F#2>F#3[k1+-k2] dress={} ct3s=[]
+[2] {Fx4} w=1  g:eg>F#0[p] g:eg2>F#1[-p] f:F#0>F#2[k1] f:F#3>F#0[k1+-p] f:F#1>F#3[k2+-p] f:F#2>F#1[k2] g:F#2>F#3[k1+-k2] dress={} ct3s=[]
+[2] {4,Gs} w=1/2  g:eg>4#0[p] g:eg2>4#0[-p] g:4#0>Gs#0[k1] g:4#0>Gs#0[-k1] dress={} ct3s=[]
+[2] {3,3s} w=1/2  g:eg>3#0[p] g:eg2>3s#0[-p] g:3#0>3s#0[k1] g:3#0>3s#0[-k1+p] dress={} ct3s=[]
+[2] {3,3s} w=1/2  g:eg>3s#0[p] g:eg2>3#0[-p] g:3#0>3s#0[-k1] g:3#0>3s#0[k1+-p] dress={} ct3s=[]
+[2] {3x2,Gs} w=1  g:eg>3#0[p] g:eg2>3#1[-p] g:3#0>3#1[k1] g:3#0>Gs#0[-k1+p] g:3#1>Gs#0[k1+-p] dress={} ct3s=[]
+[2] {F,Fv} w=1  g:eg>F#0[p] g:eg2>Fv#0[-p] f:F#0>Fv#0[k1] f:Fv#0>F#0[k1+-p] dress={} ct3s=[]
+[2] {F,Fv} w=1  g:eg>Fv#0[p] g:eg2>F#0[-p] f:F#0>Fv#0[-k1] f:Fv#0>F#0[-k1+p] dress={} ct3s=[]
+[2] {Fx2,Fk} w=1  g:eg>F#0[p] g:eg2>F#1[-p] f:F#0>F#1[k1] f:Fk#0>F#0[k1+-p] f:F#1>Fk#0[k1+-p] dress={} ct3s=[]
+[2] {Fx2,Fk} w=1  g:eg>F#0[p] g:eg2>F#1[-p] f:F#0>Fk#0[k1] f:F#1>F#0[k1+-p] f:Fk#0>F#1[k1] dress={} ct3s=[]
+configs 15, total 14s

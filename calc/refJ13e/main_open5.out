@@ -1,0 +1,30 @@
+== open Qt5: one-loop tree-structure penguin A = -I*pi**2*ep/18 + 56*I*ep/27 + 10*I/9 + 2*I/(3*ep) ; transverse: 0
+   open Q2 one loop A1 = -I*pi**2*ep/18 + 56*I*ep/27 + 10*I/9 + 2*I/(3*ep)  F_P(HV) = 1 + 5/3 ep ; p1 = 2*I/3 unit = -2*I
+   Gram (FORM): [[8, 2, 2, 0, 2], [2, 8, 2, 0, 2], [2, 2, 8, 0, 2], [0, 0, 0, -48, 0], [2, 2, 2, 0, 2]]
+   ('d', 'A') same bare A p=0: {-2: I*(29 - 12*eta)/18, -1: I*(725 - 222*eta)/108, 0: I*(-3822*eta + 72*pi**2*eta - 174*pi**2 + 13997)/648}
+      bare O(p) c_j poles: [I*(21*eta + 386)/216, I*(63*eta + 50)/216, I*(27*eta + 122)/216, I*(7*eta - 22)/16, 4*I*(1 - 3*eta)/9]
+      d-dim CT A: {-2: 2*I*(eta - 4)/3, -1: 10*I*(eta - 4)/9, 0: I*(-3*pi**2*eta + 112*eta - 484 + 12*pi**2)/54}
+   ('d', 'B') cross_same_order bare A p=0: {-2: I*(12*eta - 11)/18, -1: I*(222*eta - 347)/108, 0: I*(-72*pi**2*eta + 3822*eta - 7247 + 66*pi**2)/648}
+      bare O(p) c_j poles: [7*I*(-3*eta - 86)/216, I*(-63*eta - 50)/216, I*(94 - 27*eta)/216, 7*I*(2 - eta)/16, 4*I*(3*eta - 1)/9]
+      d-dim CT A: {-2: 2*I*(1 - eta)/3, -1: 2*I*(2 - 5*eta)/9, 0: I*(-112*eta + 3*pi**2*eta - 3*pi**2 + 16)/54}
+   ('s', 'A') cross_same_order bare A p=0: {-2: I*(eta - 1)/3, -1: I*(8*eta - 9)/6, 0: I*(-2*pi**2*eta + 168*eta - 201 + 2*pi**2)/36}
+      bare O(p) c_j poles: [I*(15*eta + 2)/24, I*(10 - 19*eta)/24, I*(-15*eta - 22)/24, 5*I*(eta - 2)/16, 4*I/3]
+      d-dim CT A: {-2: 2*I*(1 - eta)/3, -1: 2*I*(2 - 5*eta)/9, 0: I*(-112*eta + 3*pi**2*eta - 3*pi**2 + 16)/54}
+   ('s', 'B') same bare A p=0: {-2: I*(4 - eta)/3, -1: I*(6 - 4*eta/3), 0: I*(-84*eta + pi**2*eta - 4*pi**2 + 396)/18}
+      bare O(p) c_j poles: [I*(22 - 15*eta)/24, I*(19*eta - 10)/24, I*(15*eta - 2)/24, I*(2 - 5*eta)/16, -4*I/3]
+      d-dim CT A: {-2: 2*I*(eta - 4)/3, -1: 10*I*(eta - 4)/9, 0: I*(-3*pi**2*eta + 112*eta - 484 + 12*pi**2)/54}
+   eta dependence (renormalized, d-dim CT): {-2: 0, -1: 0, 0: 0}
+   renormalized class (d-dim CT): {-2: -I, -1: -I/2, 0: I*(5 + 12*zeta(3))/4}
+   double pole / p1 = -3/2  bare/CT double: -1/2
+   summed transversality (bare p=0): {-2: 0, -1: 0, 0: 0}
+   summed O(p) c_j poles: [0, 0, 0, -I/2, 0]  double: [0, 0, 0, 0, 0]
+    ('d', 'A') same pole(Pen full)/(c pole(Pen Q)) = 1
+       same-line: finite(Pen full) - 4 finite(Pen Q) = 0  (=phi_E; minimal CT subtracts 4Q/ep only)
+    ('d', 'B') cross_same_order pole(Pen full)/(c pole(Pen Q)) = 1
+    ('s', 'A') cross_same_order pole(Pen full)/(c pole(Pen Q)) = 1
+    ('s', 'B') same pole(Pen full)/(c pole(Pen Q)) = 1
+       same-line: finite(Pen full) - 4 finite(Pen Q) = 0  (=phi_E; minimal CT subtracts 4Q/ep only)
+   gamma1(->P)/P-unit [minimal same-line CT]: x = tau/3 - 1/3  tau=2: 1/3
+   r2 (on-shell rules, q^2=mu^2), minimal same-line CT: -5*tau/18 - 3*zeta(3)/2 - 23/24  tau=2: -3*zeta(3)/2 - 109/72 = -3.31697424362828
+   r2, same-line CT = full d-dim string: -5*tau/18 - 3*zeta(3)/2 - 5/8  difference: 1/3
+   variant p_s=0 A only: x0 = tau/3 + 2/3  r2_0 = -5*tau/18 - 65/24

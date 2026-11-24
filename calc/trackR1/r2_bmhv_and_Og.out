@@ -1,0 +1,48 @@
+A. d-dimensional BMHV R
+     radial Laplacian of G_d = 0;  flux through S^(d-1) = 1;  R(x) = [gamma(d/2)/pi**(d/2)] * xhat-slash / r^d
+   ok  G_d is the Green function for symbolic d; |R(x)| = Gamma(d/2)|xhat|/(pi^{d/2} r^d)
+     sign: FT[p_mu/p^2] = -i d_mu G = i Gamma(d/2) x_mu/(2 pi^{d/2} r^d), so R(x) = Gamma(d/2) xhat-slash/(pi^{d/2} r^d)
+     |R| ~ r^{-(d-1)}: int d^dx |R| diverges linearly at large r <=> R(p) = -2i phat-slash/p^2 homogeneous of degree -1
+B. per mode, 4D xbar: R(xbar;khat) = -2i khat-slash * F_mu(r), F_mu(r) = mu K1(mu r)/(4 pi^2 r)
+     mu = 0.5, r = 1.0: Hankel 2.09790719e-02  closed form 2.09790719e-02
+     mu = 0.5, r = 5.0: Hankel 1.87167624e-04  closed form 1.87167624e-04
+     mu = 0.5, r = 20.0: Hankel 1.18094737e-08  closed form 1.18094737e-08
+     mu = 0.1, r = 1.0: Hankel 2.49600804e-02  closed form 2.49600804e-02
+     mu = 0.1, r = 5.0: Hankel 8.39162875e-04  closed form 8.39162875e-04
+     mu = 0.1, r = 20.0: Hankel 1.77142209e-05  closed form 1.77142209e-05
+   ok  per-mode closed form (rel. dev 2.1e-16)
+     mu = 1.0: asymptotic decay rate 1.0275 (-> mu, with r^-3/2 prefactor), ||R||_L1(xbar) = 2.0000 (2/mu = 2.0000)
+   ok  mu = 1.0: rate ~ mu, L1 norm 2/mu
+     mu = 0.3: asymptotic decay rate 0.3082 (-> mu, with r^-3/2 prefactor), ||R||_L1(xbar) = 6.6667 (2/mu = 6.6667)
+   ok  mu = 0.3: rate ~ mu, L1 norm 2/mu
+     mu = 0.1: asymptotic decay rate 0.1027 (-> mu, with r^-3/2 prefactor), ||R||_L1(xbar) = 20.0000 (2/mu = 20.0000)
+   ok  mu = 0.1: rate ~ mu, L1 norm 2/mu
+     mu = 0.03: asymptotic decay rate 0.0308 (-> mu, with r^-3/2 prefactor), ||R||_L1(xbar) = 66.6667 (2/mu = 66.6667)
+   ok  mu = 0.03: rate ~ mu, L1 norm 2/mu
+C. mode sum, d = 5 (one hat direction): int dk/2pi e^{ik xhat} (-2i k) |k| K1(|k| rb)/(4 pi^2 rb) = 3 xhat/(4 pi^2 r^5)
+     rbar = 1.0, xhat = 0.5: mode sum 2.1749861202e-02  d=5 formula 2.1749861202e-02
+   ok  mode sum = d-dimensional kernel
+     rbar = 2.0, xhat = 1.0: mode sum 1.3593663251e-03  d=5 formula 1.3593663251e-03
+   ok  mode sum = d-dimensional kernel
+     rbar = 0.7, xhat = 2.0: mode sum 3.5577519156e-03  d=5 formula 3.5577519156e-03
+   ok  mode sum = d-dimensional kernel
+D. gauged R at O(g): R1(p',p) = -2 [S(p') V S(p)]_even
+   Wilson 2D: t |R1(t e, p)| for t = 1e-1..1e-4: 0.76133 0.73707 0.73461 0.73436
+   ok  Wilson 2D: R1 ~ c/|p'| (c = 0.7344): singular, position tail |x'|^-(d-1)
+     physical units: R1_phys |p'_phys| = 8.4713e-02, 4.2401e-02, 2.1206e-02, 8.9569e-02, 4.4786e-02, 2.2393e-02  (P1: a = 0.1, 0.05, 0.025; P2: same)
+   ok  Wilson 2D: singular O(g) term R1 ~ c a/|p'| with c = O(1) and (nearly) independent of P: one power of a
+   Wilson 4D: t |R1(t e, p)| for t = 1e-1..1e-4: 0.26765 0.26181 0.26119 0.26113
+   ok  Wilson 4D: R1 ~ c/|p'| (c = 0.2611): singular, position tail |x'|^-(d-1)
+     physical units: R1_phys |p'_phys| = 8.3144e-02, 4.1646e-02, 2.0832e-02, 8.8921e-02, 4.4464e-02, 2.2232e-02  (P1: a = 0.1, 0.05, 0.025; P2: same)
+   ok  Wilson 4D: singular O(g) term R1 ~ c a/|p'| with c = O(1) and (nearly) independent of P: one power of a
+   BMHV mode mu = 1.0: |R1(t e,p)| at t = 1e-1,1e-3,1e-5: 1.0788e+00 9.7836e-01 9.7725e-01;  max over |p|,|p'| < 3mu of |R1| = 1.067e+00 (mu^2 * max = 1.067); exact formula dev 4.0e-16
+   ok  BMHV mode mu = 1.0: R1 bounded as pbar' -> 0; equals O(g) of -2i khat-slash(-Dbar_A^2+khat^2)^-1
+   BMHV mode mu = 0.3: |R1(t e,p)| at t = 1e-1,1e-3,1e-5: 7.2883e+00 7.2715e+00 7.2634e+00;  max over |p|,|p'| < 3mu of |R1| = 1.380e+01 (mu^2 * max = 1.242); exact formula dev 2.2e-15
+   ok  BMHV mode mu = 0.3: R1 bounded as pbar' -> 0; equals O(g) of -2i khat-slash(-Dbar_A^2+khat^2)^-1
+   BMHV mode mu = 0.1: |R1(t e,p)| at t = 1e-1,1e-3,1e-5: 1.3620e+01 2.4456e+01 2.4431e+01;  max over |p|,|p'| < 3mu of |R1| = 1.133e+02 (mu^2 * max = 1.133); exact formula dev 7.9e-15
+   ok  BMHV mode mu = 0.1: R1 bounded as pbar' -> 0; equals O(g) of -2i khat-slash(-Dbar_A^2+khat^2)^-1
+   BMHV mode mu = 0.03: |R1(t e,p)| at t = 1e-1,1e-3,1e-5: 7.6018e+00 8.2578e+01 8.2576e+01;  max over |p|,|p'| < 3mu of |R1| = 1.354e+03 (mu^2 * max = 1.219); exact formula dev 1.6e-14
+   ok  BMHV mode mu = 0.03: R1 bounded as pbar' -> 0; equals O(g) of -2i khat-slash(-Dbar_A^2+khat^2)^-1
+   BMHV mode khat = 0 (4D external data): |R1| = 0.0e+00, 0.0e+00
+   ok  BMHV: R1 = 0 identically at khat = 0 (evanescent at O(g))
+ALL CHECKS PASSED

@@ -1,0 +1,94 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref,slashed}
+\newcommand{\eps}{\epsilon}
+\newcommand{\script}[1]{\texttt{calc/trackSC4/#1}}
+\newcommand{\pb}{\bar p}
+\newcommand{\ph}{\hat p}
+\title{Track SC4: second computations, batch 3\\(E20: two-loop $\bar\psi G\psi$ and $\bar Rc\psi$ at $\hat p\neq0$ to $O(\hat p^2)$ in the non-abelian colours; $C_AS_2$ Slavnov--Taylor violation $K+B$)}
+\date{\today}
+\sloppy
+\begin{document}\maketitle
+
+\noindent Tags: \textbf{[P]} derived by hand here; \textbf{[S]} computed by a script in \texttt{calc/trackSC4/} (outputs \texttt{*.out}, \texttt{res\_*.pkl}; driver \texttt{run\_all.sh}); \textbf{[C]} argued, not checked.
+No module of \texttt{calc/trackL*} or \texttt{calc/refL*} is imported. The worker's \texttt{calc/trackL7/res\_*.pkl} are read as data only, by the comparison script. Shared with every other code of the repository: FORM~4.3.1, Forcer, the FORM buffer header \texttt{calc/trackM4/form\_hdr.txt}, and the model and counterterm conventions of BM 2004.14398 as used in \texttt{derivation/trackL/trackL\_phat.tex}. All runs used one thread, \texttt{nice}, under 2\,GB, under the shared lock. The whole chain takes about 20\,min of CPU.
+
+\section*{Summary}
+The E20 entries that were single-code are listed below. Every one of them is reproduced exactly by an independent code, as rational functions of $\xi$ including $L=\ln(p^2/\mu^2)$ and $\zeta_3$ (\script{compare.out}: 130 comparisons, 0 differ).
+\begin{center}\small
+\begin{tabular}{p{4.6cm}p{3.6cm}p{5.6cm}}\toprule
+E20 row (single-code before) & colours & outcome \\\midrule
+$\bar\psi G\psi$, $O(\eta)$: $A_1$, $B_1$, $C_0$, kin 1 and kin 2 & $C_2C_A$, $C_A^2$ & pole-free; finite parts identical to trackL7 (12 rows) \\
+$\bar\psi G\psi$, $O(\eta)$: $A_1$, $B_1$, $C_0$, kin 1 and kin 2 & $C_AS_2$ & pole-free; identical (6 rows; finite parts in BM's convention) \\
+$\bar Rc\psi$, $O(\eta)$, $c(0)\psi(p)$ and $c(p)\psi(0)$ & $C_2C_A$, $C_A^2$ & pole-free; identical (4 rows) \\
+ST violation at $\bar\psi(p)G(p)\psi(0)$, $\eta^0$ & $C_AS_2$ & $K+B=\frac{444\xi^2-6213\xi-16231}{86400}$, reproduced (BM's convention) \\\bottomrule
+\end{tabular}\end{center}
+So two codes now cover all $O(\eta)$ entries of E20 and the $C_AS_2$ ST combination.
+The same runs also reproduce: all trackL7 $\eta^0$ parts and poles in these functions; the rows that were already two-code ($\bar\psi\psi$; abelian vertex; $\bar Rc\psi$ $C_AS_2$; ghost $X$, $Y$); and the one-loop $O(\eta)$ parts including $O(\eps)$.
+A side check also gives the pure-gauge E14 values $K+B$ in $C_2^2$, $C_2C_A$, $C_A^2$ from this code.
+The referee (\texttt{derivation/trackSC2/referee\_report\_secondcodes\_batch3.md}, code \texttt{calc/refSC4/}) recomputed the full $\bar Rc(p)\psi(0)$ row by hand-written graphs and found it identical to this code and to trackL7, and confirmed the hat table and the colour decomposition.
+
+\section{What is independent}
+\paragraph{Graphs [S]} (\script{feyn.py}, \script{count.out}). The graphs are generated topology first. First come multigraphs with the required degree sequence, with no self-loops; they are canonicalised under permutations of the internal vertices, and connectedness and 1PI are tested. Then fields are assigned edge by edge by backtracking: gluon, or fermion or ghost in either orientation, with the vertex leg content checked. Then the vertices are labelled tree or counterterm, and the colour class is chosen: pure gauge, or $S_2$ (one closed fermion loop, or one $S_2$ counterterm).
+The symmetry factor is $1/|{\rm Aut}|$. It comes from an explicit count of the relabellings that fix the edge multiset, times the factorials of identical parallel edges. The sign is $(-1)^{\#\text{fermion loops}+\#\text{ghost loops}}$.
+The trackL7 worker instead enumerates Wick pairings and weights by counting them; the refL7 referee writes graphs by hand.
+Counts (total and non-scaleless; one loop / two loops / one loop $\times$ counterterm): $\bar\psi G\psi$ 2/28/12 (kin 1: 27 non-scaleless two-loop graphs); $\bar Rc\psi$ 1/10/6; $\bar\psi\psi$ 1/5/4; ghost (pure gauge) 1/5/4. In the $S_2$ class: vertex 0/5/4, the others 0/1/1. These are the same numbers as trackL7. An earlier version of the canonical form, which permuted only inside fixed node sets, double-counted one graph; this was found and fixed before any comparison was made.
+\paragraph{Routing and integrals [S].} Two chord edges carry $k_1$ and $k_2$, and the other momenta follow by peeling the tree. Edges through two-valent momentum nodes (counterterm insertions, zero-momentum legs) are merged into lines. Each graph goes to Forcer with its own \texttt{vx()} topology; there is no fixed kite family. Scaleless graphs are recognised by a cut-vertex test on the graph closed by the external line.
+\paragraph{Colour [S].} The colour factors are computed with explicit SU($N$) generators: generalised Gell-Mann matrices, $f^{abc}=-2i\,{\rm tr}([T^a,T^b]T^c)$, numerical tensor contraction. This is done for $N=2,3,4,5$. The results are rationalised and fitted, overdetermined, to $C_2^iC_A^j$ (times $S_2=\frac12$ for one fundamental flavour). The worker uses an exact Fierz recursion instead.
+\paragraph{Feynman rules.} The rules are Euclidean, derived from $S_E$ with weight $e^{-S}$; a vertex rule is $-\delta^nS$. The 3- and 4-gluon vertices are generated from the action by summing over leg permutations. The worker uses Minkowski (Peskin) rules.
+BMHV is implemented as follows. Gauge-sector tensors stay $d$-dimensional, with explicit hat vectors $\hat k_i$, $\hat p$ and a hat metric. Each $\bar\gamma$ on a Dirac line carries a fresh four-dimensional index, tied to the gauge index by a barred-projection function. The traces are then genuinely four-dimensional, with ${\rm tr}\,1=4$. A closed loop gives $(-1)\cdot\frac12{\rm tr}$, with the $\gamma_5$-odd half dropped (as in trackL7: anomaly-free representation, [C]).
+\paragraph{Hat moments at $\hat p\neq0$ [P, S]} (\script{hatavg.py}, \script{hatavg\_mc.out}). Write $k_i=\alpha_ip+x_i$, with $x_i\perp p$ in $n=d-1$ dimensions and Gram matrix $G$. Then
+$\hat k_i\cdot\hat k_j=\eta\alpha_i\alpha_j+\alpha_iV_j+\alpha_jV_i+X_{ij}$, $\hat k_i\cdot\hat p=\eta\alpha_i+V_i$,
+with $X_{ij}=x_iAx_j$, $V_i=v\cdot x_i$, $A=Q'+(1-\eta)ww^T$ ($Q'$ a rank-$(m-1)$ projector orthogonal to the unit vector $w$), $v=\sqrt{\eta(1-\eta)}\,w$.
+The average $E[X_{11}^aX_{12}^bX_{22}^cV_1^eV_2^f\,|\,G]$ is computed with nested spheres. Set $x_1=r_1u$ and $x_2=r_2(cu+sy)$. Then:
+\begin{itemize}
+\item $y$ is uniform on the sphere of $u^\perp$. It is written as $\Pi_ug/|\Pi_ug|$ with a Gaussian $g$, which reduces the average to one-dimensional Gaussian moments and a $\chi^2_{m-2}$.
+\item $u$ is uniform on $S^{n-1}$. Its block weights $(u_w^2,|u_{H'}|^2,|u_R|^2)$ are Dirichlet$(\frac12,\frac{m-1}2,\frac{n-m}2)$.
+\end{itemize}
+The method has no linear solve, no Weingarten function and no conditional table. trackL7 matches Wishart moments; refL7 uses the O($d-1$) Weingarten calculus. (A sequential-sphere idea was used in SC3 for bar moments at $\hat p=0$; this is a separate implementation, for $\hat p\neq0$.)
+The result is exact in $\eta$ and is truncated at $O(\eta)$. The BMHV runs need 71 entries, all of $X$-degree $\le4$ (\script{scan.out}).
+Checks:
+\begin{itemize}
+\item exact identities: $E[X_{11}]=G_{11}(m-\eta)/n$, $E[V_1^2]=G_{11}\eta(1-\eta)/n$, and $E[X_{11}^2]_{\eta=0}=G_{11}^2\frac{m(m+2)}{n(n+2)}$;
+\item Monte Carlo at $d=8$, $\eta=0.3$: 18 monomials up to degree 5, two seeds with $10^6$ Haar samples each, $\max|{\rm pull}|=1.65$ and $1.62$;
+\item the one-loop $O(\eta)$ parts (below).
+\end{itemize}
+\paragraph{Counterterms [S]} (\script{ctcheck.out}, 36 checks, 0 failed). BM's one-loop counterterms are taken as input, but every singular one is re-derived as minus a one-loop pole computed by this code. This covers $\bar\psi\psi$, $\bar\psi G\psi$ (both kinematics), $\bar Rc\psi$ (both kinematics), $\bar cc$, $\bar cGc$, the pure-YM $GG$ (transverse, $-(\frac{13}6-\frac\xi2)C_A/\eps$) and the pure-YM $GGG$, and the $S_2$ bubble and triangle.
+For the BMHV fermion bubble, the poles $a_0=-\frac2{3\eps}$, $b_0=\frac2{3\eps}$, $a_1=\frac1{3\eps}$ (structure $a\bar g+b\bar p\bar p$) fix the normalisation of the $S_2$ $GG$ counterterm, including the evanescent $\frac1{3\eps}\bar g\hat q^2$. The non-transverse finite part is $-\frac13S_2$, which BM's $\frac13\bar g\bar q^2$ cancels.
+The finite counterterms $\frac{5+\xi}6C_2$ ($\bar\psi\psi$) and $-\frac\xi4C_A$ ($\bar Rc\psi$) are BM's. This code checks that they satisfy the one-loop identities: the Ward identity gives $A_0^{\rm kin1}-f_0=\frac{5+\xi}6C_2$, and the one-loop ST identity is then satisfied with $-\frac\xi4C_A$. The ST identity constrains only the combination $\frac{5+\xi}6C_2-\frac\xi4C_A$ of the two (with BM's vertex finite terms); how it is split between $\bar\psi\psi$ and $\bar Rc\psi$ is BM's choice. So $-\frac\xi4C_A$ is convention input, like BM's transverse $-\frac56S_2\bar S_{GG}$ and the $\frac16$ of the $S_2$ $GGG$ counterterm, as in trackL7. It enters the $C_A^2$ $O(\eta)$ finite parts of $\bar Rc\psi$ directly (through the one-loop$\times$counterterm graph).
+
+\section{Results [S]}
+\paragraph{One loop.} The $O(\eta)$ parts of $\bar\psi\psi$, of the vertex ($A_1$, $B_1$, $C_0$, both kinematics) and of $\bar Rc\psi$ (both kinematics) equal the values of \texttt{trackL7/analysis.out} including $O(\eps)$. Examples: $\frac{\xi-1}6C_2$; kin 2 $C_0=\frac{(\xi-1)(3\xi+29)}{24}C_A$; $\bar Rc(p)\psi(0)$: $\frac14C_A$.
+\paragraph{Two loops: the formerly single-code rows.} All are pole-free at $O(\eta)$ (symbolic $\xi$, including $L/\eps$). The finite parts are identical to trackL7, for example
+\begin{align*}
+\bar Rc(0)\psi(p),\ C_A^2:&\ -\tfrac{\xi(2\xi+3)}8L+\tfrac{\xi(3312\xi\zeta_3+10261\xi+22392\zeta_3+281)}{20160},\\
+\bar Rc(p)\psi(0),\ C_2C_A:&\ -\tfrac{\xi}{24}L-\tfrac{15\xi^2-19\xi+1}{216},\\
+\bar\psi(p)G(p)\psi(0)\ C_0,\ C_AS_2:&\ -\tfrac{55\xi^3+\xi^2-4047\xi+3511}{4320}L+\tfrac{2825\xi^3-1399\xi^2-362277\xi+377051}{129600}.
+\end{align*}
+The full list (22 rows) is in \script{compare.out}, section ``finite $O(\eta)$ parts''.
+The cancellation is not graph by graph. The number of two-loop-order graphs with an $O(\eta)$ pole is: vertex kin 1 36/38, kin 2 37/39, $S_2$ vertex 9/9 in each kinematics, $\bar Rc(0)\psi(p)$ 14/15, $\bar Rc(p)\psi(0)$ 15/15 (\script{nontriv.out}).
+For $\bar Rc(p)\psi(0)$ the generator gives 10 two-loop graphs and 6 one-loop$\times$counterterm graphs (\script{count.out}). One two-loop graph, the crossed ladder (ghost and fermion lines joined by two crossed gluons), has colour factor zero in $C_2^2$, $C_2C_A$ and $C_A^2$ and is skipped (colour of each graph in \script{nontriv.out}). The 15 are the other 9 two-loop graphs and the 6 counterterm graphs, and each has an $O(\eta)$ pole. The ``15 of 16'' in \texttt{trackL\_phat.tex} counts the crossed ladder as well. The referee finds the same zero colour (\texttt{calc/refSC4/}).
+The $C_AS_2$ vertex $O(\eta)$ finite parts depend on BM's $-\frac56S_2\bar S_{GG}$ and $\frac16$ $GGG$ finite counterterms, so they are in BM's convention, like the $C_AS_2$ ST value below.
+\paragraph{Sensitivity.} With BM's evanescent $\frac{S_2}{3\eps}\bar G\hat\partial^2\bar G$ switched off, the code reproduces trackL7's non-local poles: $-\frac{7\xi^2+6\xi+7}{180\eps}C_2S_2$ in $\bar\psi\psi$ and $-\frac{2\xi+1}{216\eps}C_AS_2$ in $\bar Rc(p)\psi(0)$. The $C_AS_2$ vertex $O(\eta)$ parts then acquire poles too, for example $C_0$: $\frac{55\xi^3+\xi^2+273\xi-89}{4320\eps}$ (\script{V2BSx.out}). So the $C_AS_2$ vertex test is sensitive to the evanescent gluon counterterm.
+\paragraph{Slavnov--Taylor identity, $S_2$ colours, $\eta^0$.} Here $v=\Sigma+R-\Pi_c-(A+B)$ at $\bar\psi(p)G(p)\psi(0)$ and $c(p)\psi(0)$, using only this code's functions.
+In NDR, $v=0$ exactly (poles and finite parts) in $C_2S_2$ and $C_AS_2$.
+In BMHV, the finite part is
+\[
+v[C_2S_2]=\frac{16779+92\xi-471\xi^2}{43200},\qquad v[C_AS_2]=\frac{444\xi^2-6213\xi-16231}{86400}=K[C_AS_2]+B[C_AS_2].
+\]
+The pieces of the $C_AS_2$ value are: $\Sigma=0$; $R=-\frac{\xi(63\xi+17)}{1728}$; $\Pi_c$ and $A+B$ contain $L$ and $L^2$ terms, which cancel in $v$.
+As by-products, the BMHV breaking poles of $v$ are $-\frac{3\xi^2+4\xi+153}{720\eps}C_2S_2$ and $\frac{12\xi^2+231\xi+197}{1440\eps}C_AS_2$. The $C_2S_2$ one equals refL7's $+\frac{3\xi^2+4\xi+153}{720\eps}$ up to the sign of $v$; the $C_AS_2$ pole is not compared anywhere else.
+\paragraph{Side check: pure-gauge colours, E14.} The identity is evaluated at two loops, with products of the one-loop functions renormalised with BM's counterterms (\script{compare.out}). The finite part of $v$ in BMHV is $\frac{3\xi^2+519\xi+4558}{1440}C_2^2$, $-\frac{891\xi^2+8973\xi+84136}{17280}C_2C_A$ and $\frac{-147\xi^2+1534\xi+8853}{7680}C_A^2$, which is $K+B$ of E14 in all three colours.
+In NDR the finite part and the $1/\eps$ pole vanish. A local $1/\eps^2$ remainder is left in $C_2C_A$ and $C_A^2$ ($\frac{\xi(\xi+3)}4$, $-\frac{(\xi-3)(\xi+3)}{16}$). It is exactly $P_\Sigma P_R-P_{\Pi}P_{A+B}$, the product of this code's one-loop pole coefficients ($P_\Sigma=\frac{\xi}{\eps}C_2$, $P_R=\frac{\xi}{2\eps}C_A$, $P_\Pi=\frac{\xi-3}{4\eps}C_A$, $P_{A+B}=\frac{4\xi C_2+(\xi+3)C_A}{4\eps}$), in all three colours, in NDR and in BMHV (\script{compare.out}). This is the pole$\times$pole term that the product form drops when it multiplies pole-subtracted one-loop functions \textbf{[S]}. (An earlier version attributed it to the ghost--gluon/source factor; that was wrong.) The check is that the remainder equals this product. Why the full two-loop identity has this form is not derived here \textbf{[C]}. The remainder affects neither the finite parts nor any E20 claim.
+
+\section{Weak points}
+\begin{enumerate}
+\item Shared inputs: the model, BM's finite counterterm conventions ($-\frac56S_2\bar S_{GG}$, the $\frac16$ in $GGG$, and the split $\frac{5+\xi}6C_2$ / $-\frac\xi4C_A$ between $\bar\psi\psi$ and $\bar Rc\psi$, which the identities only check), the trace prescription for closed loops ($\gamma_5$-odd part dropped, $d^{abc}=0$ assumed), and FORM and Forcer (including its MS-bar master expansion). An error common to these inputs would not be detected by this comparison.
+\item The comparison is with trackL7. refL7 is not involved in the formerly single-code rows; agreement here makes them two-code.
+\item Only $O(\eta)$, a single representation, and $\eta^0$ for the ST identity, as in E20.
+\item The $C_AS_2$ ST combination and the $C_AS_2$ vertex $O(\eta)$ finite parts are reproduced in BM's convention only; the SW-convention shift was not rerun for $C_AS_2$. The pure-gauge rows do not depend on BM vs SW.
+\item The $C_AS_2$ breaking pole $\frac{12\xi^2+231\xi+197}{1440\eps}$ has a single code.
+\end{enumerate}
+
+\paragraph{Files.} \script{feyn.py} (generator, rules, colour, FORM emitter), \script{run.py} (driver), \script{hatavg.py} (moments; \texttt{hattab.h} generated), \script{scan.sh}, \script{ctcheck.py}, \script{compare.py}, \script{count.py}, \script{nontriv.py}, \script{run\_all.sh} (steps \texttt{hat}, \texttt{scan}, \texttt{table}, \texttt{check}, \texttt{runs}, \texttt{ndr}, \texttt{compare}, \texttt{sens}); outputs \texttt{*.out}, \texttt{res\_*.pkl}; FORM scratch in \texttt{fw/} (git-ignored).
+\end{document}

@@ -1,0 +1,3 @@
+z22 (RG)      = cA*(2*xi - 5)*(3*cA*xi + 10*cA - 4*nf)/24
+z22 (computed)= cA*(2*xi - 5)*(3*cA*xi + 10*cA - 4*nf)/24
+difference    = 0

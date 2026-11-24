@@ -1,0 +1,12 @@
+b F  BMHV(D=4)= -4  NDR(D=4)= -4  diff(D=4)= 0   hard = (4*a - c_gamma**2*tau + 6)/2
+b X  BMHV(D=4)= 1 - xi_A  NDR(D=4)= 1 - xi_A  diff(D=4)= 0   hard = -(c_gamma - 1)*(c_gamma + 5)*(xi_A - 1)/6
+   b total hard = (12*a - 3*c_gamma**2*tau - c_gamma**2*xi_A + c_gamma**2 - 4*c_gamma*xi_A + 4*c_gamma + 5*xi_A + 13)/6  ; at c=1: 2*a - tau/2 + 3
+c2 F  BMHV(D=4)= 1  NDR(D=4)= 1  diff(D=4)= 0   hard = (4*a - c_gamma**2*tau + 2*c_gamma**2)/2
+c2 X  BMHV(D=4)= xi_A - 1  NDR(D=4)= xi_A - 1  diff(D=4)= 0   hard = (c_gamma - 1)*(c_gamma + 5)*(xi_A - 1)/6
+   c2 total hard = (12*a - 3*c_gamma**2*tau + c_gamma**2*xi_A + 5*c_gamma**2 + 4*c_gamma*xi_A - 4*c_gamma - 5*xi_A + 5)/6  ; at c=1: 2*a - tau/2 + 1
+c1 F  BMHV(D=4)= 1  NDR(D=4)= 1  diff(D=4)= 0   hard = (4*a - c_gamma**2*tau + 2*c_gamma**2)/2
+c1 X  BMHV(D=4)= xi_A - 1  NDR(D=4)= xi_A - 1  diff(D=4)= 0   hard = (c_gamma - 1)*(c_gamma + 5)*(xi_A - 1)/6
+   c1 total hard = (12*a - 3*c_gamma**2*tau + c_gamma**2*xi_A + 5*c_gamma**2 + 4*c_gamma*xi_A - 4*c_gamma - 5*xi_A + 5)/6  ; at c=1: 2*a - tau/2 + 1
+bp F  BMHV(D=4)= -4  NDR(D=4)= -4  diff(D=4)= 0   hard = (4*a - c_gamma**2*tau + 6)/2
+bp X  BMHV(D=4)= 1 - xi_A  NDR(D=4)= 1 - xi_A  diff(D=4)= 0   hard = -(c_gamma - 1)*(c_gamma + 5)*(xi_A - 1)/6
+   bp total hard = (12*a - 3*c_gamma**2*tau - c_gamma**2*xi_A + c_gamma**2 - 4*c_gamma*xi_A + 4*c_gamma + 5*xi_A + 13)/6  ; at c=1: 2*a - tau/2 + 3

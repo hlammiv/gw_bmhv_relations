@@ -1,0 +1,3 @@
+    [X_l s2 full/b pc_04bf887ce4ea: n=3 depth=4, 55.6s]
+    [X_l s2 full/ct pc_665d1eaf2941: n=2 depth=3, 42.2s]
+  X_l s2  direct x = (-(26*xi**3 + 83*xi**2 + 4607*xi + 15024)/45360)*ep^-1 + (-(228514*xi**3 + 753637*xi**2 + 2679793*xi + 5731356)/19051200)*ep^0 ; y = 0

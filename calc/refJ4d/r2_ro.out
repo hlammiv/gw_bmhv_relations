@@ -1,0 +1,22 @@
+sigma pole check (should be xi/ep): xi
+===== R s1 group, outer photon dressing order 0 (loops 2)
+  c_0 = -1/24*(xi*(13 + 3*xi))/ep
+  c_1 = (xi*(13 + 3*xi))/(24*ep) + (226 + 3*xi - 69*xi^2)/1440
+  direct x = (xi*(13 + 3*xi))/(48*ep) + (-226 - 3*xi + 69*xi^2)/2880
+  direct y = 0
+  rule   x = (xi*(13 + 3*xi))/(48*ep) + (-226 - 3*xi + 69*xi^2)/2880
+  direct - rule (x) = 0
+  xi = 1: direct x = -1/18 + 1/(3*ep) ; rule x = -1/18 + 1/(3*ep)
+===== R s1 group, outer photon dressing order 1 (loops 3)
+  c_0 = -1/180*(xi*(53 + xi + xi^2))/ep^2 - (xi*(23 + 2*xi + 5*xi^2))/(180*ep)
+  c_1 = (xi*(53 + xi + xi^2))/(90*ep^2) + (3280 + 6008*xi + 1426*xi^2 + 2411*xi^3)/(37800*ep) + (884280 + 25599678*xi - 779100*Pi^2*xi + 958616*xi^2 - 14700*Pi^2*xi^2 + 236301*xi^3 - 14700*Pi^2*xi^3)/15876000
+  c_2 = -1/180*(xi*(53 + xi + xi^2))/ep^2 + (-3280 - 1178*xi - 1006*xi^2 - 1361*xi^3)/(37800*ep) + (-284730 - 16556098*xi + 389550*Pi^2*xi - 564796*xi^2 + 7350*Pi^2*xi^2 - 154751*xi^3 + 7350*Pi^2*xi^3)/7938000
+  direct x = (xi*(53 + xi + xi^2))/(540*ep^2) + (-1513920 - 10574642*xi - 616664*xi^2 - 89899*xi^3)/95256000 + (-3280 + 13312*xi + 254*xi^2 + 1789*xi^3)/(226800*ep)
+  direct y = 0
+  rule   x = (xi*(53 + xi + xi^2))/(540*ep^2) + (-1513920 - 10574642*xi - 616664*xi^2 - 89899*xi^3)/95256000 + (-3280 + 13312*xi + 254*xi^2 + 1789*xi^3)/(226800*ep)
+  direct - rule (x) = 0
+  xi = 1: direct x = -2089/15552 + 11/(108*ep^2) + 23/(432*ep) ; rule x = -2089/15552 + 11/(108*ep^2) + 23/(432*ep)
+  worker R_o s1 at xi = 1: 11/(108 ep^2) + 23/(432 ep) - 2089/15552; difference = 0
+  worker two-loop Rb s1 (general xi) - mine (rule) = 0
+  worker R_o s1 (general xi) - mine (rule) = 0
+  leading poles c_j eps^-2: {-1/180*(xi*(53 + xi + xi^2)), (9349200*xi + 176400*xi^2 + 176400*xi^3)/15876000, (-2337300*xi - 44100*xi^2 - 44100*xi^3)/7938000}

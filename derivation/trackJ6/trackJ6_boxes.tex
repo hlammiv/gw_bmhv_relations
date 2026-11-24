@@ -1,0 +1,130 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,slashed,geometry,hyperref,booktabs}
+\geometry{margin=1in}
+\newcommand{\gf}{\gamma_5}
+\newcommand{\gb}{\bar\gamma}
+\newcommand{\gh}{\hat\gamma}
+\newcommand{\Th}{\hat T}
+\newcommand{\sla}[1]{\slashed{#1}}
+\newcommand{\script}[1]{\texttt{calc/trackJ6d/#1}}
+\title{Track J6d: boxes, $W$ self-energy and coupling renormalization in the $\beta/\mu$ ratio, BMHV minus NDR}
+\date{\today}
+\sloppy
+\begin{document}
+\maketitle
+
+Claim tags: [P] proved, [S] computed, [C] conjectured or argued.
+
+\section{Question and answer}
+E19 (J6b) and its J6c update show that, with a restoring counterterm, the on-shell $q=0$ charged-current vertices of quarks and leptons have the same BMHV$-$NDR shift (zero in background-field gauge with E16; zero in conventional gauge with KSW's counterterm or the J6c counterterm for unequal $\xi$'s). The statement ``the SM side of the $\beta$-decay matching is scheme independent in the ratio to muon decay'' also needs the $\gamma W$ and $ZW$ boxes and the $W$ propagator and coupling renormalization. J6b argued for these two pieces (UV finiteness, universality) and did not compute them. Here they are computed, for $\beta$ and for muon decay, with massless external fermions at zero external momenta and a common massive infrared regulator (photon mass $\lambda$, as in the J6b vertex blocks). The zero of the ratio stated below holds in this IR scheme; Sec.~\ref{sec:drir} says what changes with dimensional IR regularization.
+
+Answer:
+\begin{enumerate}
+\item \emph{Boxes} [S]. For general $(T_L,T_R,\Th)$ on all four external fermions (so S0--S3 and generic $(c_\gamma,c_Z)$) and general $\xi_W$, $\xi_A$, $\xi_Z$, every box integral is UV and IR finite (photon mass $\lambda$), and the BMHV$-$NDR coefficient of each finite integral is $O(D-4)$. At $D=4$, BMHV$-$NDR of the $\gamma W$ and $ZW$ boxes is zero on all four chirality structures, for $\beta$ and for muon decay. There is no four-fermion counterterm and no counterterm insertion at this order. With the photon mass this holds for every choice of evanescent four-fermion convention $(\tau,a)$.
+\item \emph{$W$ propagator} [S]. Fermion loop, one left-handed doublet: $\Pi^{\mu\nu}_{\rm BMHV}-\Pi^{\mu\nu}_{\rm NDR}=-\frac{g^2}{6}\frac{1}{16\pi^2}\bar p^2\bar g^{\mu\nu}$, exact in $p$, with no transverse part. KSW's gauge-sector counterterm $\delta F^{(1)}_W$ cancels it exactly. At $p=0$ the massless loops vanish in both schemes. The $t$--$b$ loop gives a non-symmetric shift $\Delta\Pi_{WW}(0)=N_c\frac{g^2m_t^2}{2}\frac{1}{16\pi^2}$ (removed by the Yukawa/Higgs-sector counterterm; that comparison is not made here). Bosonic loops have no $\gf$, so their BMHV$-$NDR difference is zero (J6c). The $W$ propagator at $q^2\simeq0$ is the same function for $\beta$ and $\mu$ decay, so all of this cancels identically in the ratio [P].
+\item \emph{Ratio} [S, assembled]. With the vertices of J6b/J6c read from their output files, BMHV$-$NDR of $A_\beta/A_\mu$ at one loop, with the photon-mass IR regulator, is zero in every case where a restoring counterterm is used (Table~\ref{tab:ratio}). With ``E16, $\xi\to\xi_b$'' and unequal $\xi$'s (conventional or background-field gauge), the E19 remainder $\frac{e^2}{9}[c_\gamma(\xi_A-\xi_W)+c_Z(\xi_W-\xi_Z)]$ is untouched by the boxes. So E16 is not restoring there, and the E19 statement no longer depends on argued boxes. With dimensional IR regularization instead [C, inferred, not computed]: the photon vertex and wave-function loops become scaleless, the boxes stay universal only for $X=\frac\tau2-2a=2$, and the SM-side BMHV$-$NDR of the ratio becomes the LEFT's $-(\Delta r_\beta-\Delta r_\mu)$, i.e.\ $+\frac49\frac\alpha{4\pi}$ at $(\tau,a)=(1,-\frac34)$, from class a1 (Sec.~\ref{sec:drir}).
+\item \emph{Cross-check of E18 from the SM side} [S]. With dimensional IR regularization (massless photon) the box has $1/\epsilon_{\rm IR}$ poles. The hard-region BMHV$-$NDR is then finite, and for the D-dimensional photon coupling ($c_\gamma=1$, as in E18's LEFT) it reproduces E18's photon-box classes, $-\Delta r_b$ and $-\Delta r_{c2}$, at the conventions $\tau=1$, $a=-\frac34$ that the projection implements. For $c_\gamma=0$ (S0, S1) the individual classes differ by $\pm\frac12Q_fQ_e$. Summed over diagrams the hard-box difference is $-\frac12[(h_1-h_2)(h_3-h_4)-3(l_1-l_2)(l_3-l_4)]$ (couplings in units of $e$), i.e.\ $\frac{c_\gamma^2-3}{2}\frac\alpha{4\pi}$ for \emph{both} $\beta$ and $\mu$ decay, since $(Q_1-Q_2)(Q_3-Q_4)=-1$ in both. The $c_\gamma$ mismatch with a D-dimensional LEFT photon is universal and cancels in the ratio. It matters for the class-by-class comparison and for $C_\beta$, $C_\mu$ separately; there one uses the same $c_\gamma$ on both sides or includes the conversion.
+\end{enumerate}
+
+\section{Decomposition of the ratio}\label{sec:dec}
+At $q=0$, with $A_0=g^2/(8M_W^2)$,
+\begin{align}
+&A_\beta=A_0V_{ud}\big[1+\Delta_q+\Delta_\ell+B_\beta+P\big],\qquad
+A_\mu=A_0\big[1+2\Delta_\ell+B_\mu+P\big],\nonumber\\
+&\frac{A_\beta}{A_\mu}=V_{ud}\big[1+(\Delta_q-\Delta_\ell)+(B_\beta-B_\mu)\big].
+\label{eq:ratio}
+\end{align}
+$\Delta_{q,\ell}$ are the on-shell vertex corrections with LSZ factors and fermion-sector counterterms (J6b, J6c). The J6b $8\times8$ results are proportional to the tree generator for $W^1$ and $W^2$, so the $\bar\nu_\mu W\mu$ and $\bar eW\nu_e$ vertices of muon decay both carry $\Delta_\ell$. $B$ is the sum of the $\gamma W$ and $ZW$ boxes. $P=\Pi_T(0)/M_W^2+2\delta g/g+$ counterterms is the $W$ propagator and coupling renormalization. $P$ is the same function for both processes. The $q^2$ dependence of $\Pi$ is $O(q^2/M_W^2)$, and its BMHV$-$NDR part is computed in Sec.~\ref{sec:W}. So $P$ drops out of the ratio identically [P]. The finite renormalization of $g$ in either scheme (MS-bar poles are the same; finite symmetric parts of the restoring counterterm are conventions) multiplies both amplitudes by the same factor [P].
+
+Dropped, by power counting [P, as in J6b]: Goldstone and Higgs lines touching light external fermions ($O(m_f^2/M_W^2)$), external momenta ($O(p^2/M_W^2)$). Boxes with two $W$'s do not exist for these charge flows.
+
+\section{Boxes [S]}\label{sec:box}
+\paragraph{Setup} (\script{b1\_box.frm}). Line 1 is $\bar f_1\cdots f_2$ ($\bar u\cdots d$; muon decay $\bar\nu_\mu\cdots\mu$), line 2 is $\bar f_3\cdots f_4$ ($\bar e\cdots v_{\nu_e}$). The $W$ carries $k$ from line 1 to line 2, the neutral boson $N\in\{\gamma,Z\}$ carries $-k$. There are four diagrams ($N$ on $f_1$ or $f_2$, on $f_3$ or $f_4$) with fermion propagators $\pm i\sla k/k^2$. BMHV vertices: $W$: $\gb^\mu P_L$ ($\Th^W=0$); $N$ on $f$: $\gb^\alpha(T^N_{L,f}P_L+T^N_{R,f}P_R)+\gh^\alpha\Th^N_f$. NDR: $\gamma^\mu P_L$ and $\gamma^\alpha(T_LP_L+T_RP_R)$ with chirality moved to the end of the line (only $T_{L,f}$ survives). Propagators: full $R_\xi$ for $W$ and $N$, $[g-(1-\xi)kk/(k^2-\xi M^2)]/(k^2-M^2)$, with $M_\gamma=\lambda$. Realization $\gh=\gf\otimes\hat\Gamma$ as in \texttt{calc/trackJ6b/c1\_vertex.frm}, one copy per line. The projection onto $\gb^\lambda P_X\otimes\gb_\lambda P_Y$ is $\mathrm{tr}_1[A\gb_\lambda P_{\bar X}]\,\mathrm{tr}_2[B\gb^\lambda P_{\bar Y}]/16$, with the hat spaces traced line by line (external states four-dimensional). Radial integration is exact in $D=4+\hat n$: $\int(\bar k^2)^{n_1}(\hat k^2)^{n_2}F(k^2)=\frac{(n_1+1)!\,(\hat n/2)_{n_2}}{(2+\hat n/2)_{n_1+n_2}}\int(k^2)^{n_1+n_2}F(k^2)$, which introduces no $1/\hat n$ (\script{b2\_box.py}).
+
+\paragraph{Result.} Each diagram reduces to four scalar integrals in Feynman gauge (more with the longitudinal parts). All are UV and IR finite by power counting, and for each the BMHV$-$NDR coefficient vanishes at $\hat n=0$. This holds per diagram and per projection, for arbitrary $T_{L,f},T_{R,f},\Th_f$ and $\xi_W,\xi_N$ (\script{b2\_box.out}, block (1)). The LR, RL and RR projections vanish identically in both schemes. At $\hat n=0$ the BMHV coefficients contain no $T_R$ and no $\Th$. With the SM couplings of the mass basis (photon $T_L=T_R=eQ$, $\Th=c_\gamma eQ$; $Z$: $T_L=\frac g{c_W}(T_3-s_W^2Q)$, $T_R=-\frac g{c_W}s_W^2Q$, $\Th=-c_Ze\,t_WQ$), $B^{\rm BMHV}-B^{\rm NDR}=0$ for $\gamma W$ and $ZW$, $\beta$ and $\mu$, generic $c$'s and $\xi$'s (block (3)). In Feynman gauge the $O(\hat n)$ remainder is $\mp\frac{\hat n}4(\Th_i\Th_j-3T_{L,i}T_{L,j})$ times one finite integral per diagram (block (4)). Four-fermion structures with one hat on each line are projected to zero: they are evanescent operators with finite coefficients. With the photon mass they matter only at two loops; with dimensional IR they already enter at one loop through the convention $(\tau,a)$ (Sec.~\ref{sec:drir}).
+
+\paragraph{The NDR (= BMHV) boxes, as a check of the setup} (block (2)). Ratio to tree, Feynman gauge, $\lambda\to0$, $L=\ln(M_W^2/\lambda^2)$:
+\[
+B^{\gamma W}_\beta=\frac{\alpha}{4\pi}\,3L,\qquad B^{\gamma W}_\mu=\frac{\alpha}{4\pi}\,L,\qquad
+B^{ZW}_\beta-B^{ZW}_\mu=\frac{\alpha}{4\pi}\,2\ln\frac{M_Z^2}{M_W^2},
+\]
+with $B^{ZW}_\beta=-\frac{g^2}{16\pi^2}\frac{\ln c_W^2}{2s_W^2}(6s_W^4-10s_W^2+5)$ and $B^{ZW}_\mu$ the same with $6s_W^4\to2s_W^4$ ($M_W=c_WM_Z$). The two boxes together give $B_\beta-B_\mu=\frac\alpha\pi\ln\frac{M_Z}{\lambda}$, the quark-level $\ln M_Z$ of Sirlin's short-distance enhancement (literature value recalled, not re-derived here). For general $\xi_W,\xi_N$ (two numerical points per boson) the $\xi_N$-dependent and the $\xi_W$-dependent parts of the box are equal for $\beta$ and $\mu$ decay. This is the Ward identity: the longitudinal $\sla k$ cancels the adjacent propagator, leaving tree-like terms proportional to differences of the neutral couplings across the $W$ vertex, $(Q_u-Q_d)=(Q_{\nu}-Q_\mu)$, which are equal for the two processes. So the box part of the NDR ratio is gauge independent by itself.
+
+\paragraph{Dimensional IR regularization: link to E18} (block (5); \script{b3\_proj.frm}). With a massless photon the box is IR divergent, and the $O(\hat n)$ coefficients above meet $1/\epsilon_{\rm IR}$. In pure DR the LEFT matrix element at zero momenta is scaleless, so $C^{\rm HV}-C^{\rm NDR}$ equals hard BMHV$-$hard NDR, projected with the LEFT conventions. E18 gives $C^{\rm HV}-C^{\rm NDR}=-\Delta r\,\frac\alpha{4\pi}$, class by class. The projection of \script{b1\_box.frm} implements Track K's $\tau=1$ on the HV side ($\sum\gh^a\gh^bG\otimes\gh_a\gh_bG'=\hat n\,G\otimes G'$) and the member $a=-\frac34$ of the Cirigliano et al.\ family on the NDR side (crossed structure $4+3\hat n$, uncrossed $16+3\hat n$, both of the $a$ form; \script{b3\_proj.out}). Result, Feynman gauge, ratio to tree in units $\frac\alpha{4\pi}Q_fQ_e$ (E18 column from \texttt{calc/trackJ6/a4\_left.out}):
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+class & $c_\gamma=1$ (S2, S3) & E18: $-\Delta r_{\rm class}(\tau=1,a=-\frac34)$ & $c_\gamma=0$ (S0, S1)\\
+\midrule
+$u$--$e$ (b) & $+1$ & $+1$ & $+\frac32$\\
+$d$--$e$ (c2) & $-1$ & $-1$ & $-\frac32$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The IR poles are the same in both schemes. So the SM side reproduces E18's photon-box classes when the photon coupling is D-dimensional, as in E18's LEFT [S]. This is an independent check of those two classes at one point of $(\tau,a)$.
+
+\emph{Sum over diagrams} [S] (block (5b)). Adding all four diagrams, the hard BMHV$-$NDR is $\frac{c_\gamma^2-3}{2}\frac\alpha{4\pi}$ for $\beta$ decay and for $\mu$ decay ($-1$ at $c_\gamma=1$, $-\frac32$ at $c_\gamma=0$), because it is proportional to $(Q_1-Q_2)(Q_3-Q_4)=-1$ for both charge flows. So the $c_\gamma$ dependence of the hard box cancels in the ratio. A mismatch between an SM photon with $c_\gamma=0$ and a D-dimensional LEFT photon affects only the class-by-class identification and $C_\beta$, $C_\mu$ separately. (A LEFT with a $\gb$-only photon would itself need restoring counterterms.) With the photon mass of the first paragraphs the SM box does not depend on $c_\gamma$.
+
+\subsection{Dependence on the IR regulator [C]}\label{sec:drir}
+The zero of the ratio in Table~\ref{tab:ratio} uses a photon mass in the boxes and in the J6b vertex blocks. With dimensional IR regularization the split changes; the following is inferred (method of regions plus E18's class formulas), not computed.
+\begin{itemize}
+\item The photon-exchange vertex and wave-function loops at $q=0$ are scaleless, so their BMHV$-$NDR is zero, and $\Delta_q-\Delta_\ell$ is the photon part of the restoring counterterm alone, which is non-zero.
+\item Box universality needs the evanescent convention. With hard(class)$\,=-\Delta r_{\rm class}(\tau,a)$ per diagram (checked here only at $(1,-\frac34)$), E18's $\Delta r_b=-2a+\frac\tau2-3$, $\Delta r_{c2}=-2a+\frac\tau2-1$, and $\mu$--$e$ in class c2, one finds $B_\beta-B_\mu=\frac43(X-2)\frac\alpha{4\pi}$ with $X=\frac\tau2-2a$. This vanishes only at $X=2$, which is the convention of our projection.
+\item In pure DR the SM-side BMHV$-$NDR of the ratio then equals minus the LEFT's $\Delta r_\beta-\Delta r_\mu$, which is $+\frac49\frac\alpha{4\pi}$ at $(\tau,a)=(1,-\frac34)$, coming from class a1 (the $Q_uQ_d$ term). The IR-regulator dependence is matched by the LEFT, but a statement of ``SM-side scheme independence'' has to name the regulator.
+\end{itemize}
+
+\section{$W$ propagator and coupling [S, P]}\label{sec:W}
+\script{w1\_self.frm}, \script{w2\_self.py}: fermion loop with two $W$ vertices ($\gb^\mu P_L$ in BMHV, $\gamma^\mu P_L$ in NDR), external indices four-dimensional, expanded to $O(p^2)$, exact $D$-dimensional tadpole integrals. The difference is in fact exact in $p$: the evanescent numerator $2\hat k^2\bar g^{\mu\nu}$ gives $\frac{\hat n}{D}\int l^2/(l^2-\Delta)^2\propto\Delta$, linear in $\bar p^2$ and $m^2$ (referee's analytic evaluation, calc/refJ6d/w\_ref.py; our code checks the $O(p^0)$ and $O(p^2)$ terms). The numerator mass terms drop out of the LL loop in both schemes ($P_Lm\gb P_L=0$). So a common mass in both denominators is both an IR regulator and an exactly degenerate doublet.
+\begin{itemize}
+\item Massless doublet, $O(p^2)$ (independent of the IR mass, no logarithm): $\Pi_{\rm BMHV}-\Pi_{\rm NDR}=-\frac{g_W^2}{3}\bar p^2\bar g^{\mu\nu}=-\frac{g^2}{6}\bar p^2\bar g^{\mu\nu}$ per doublet and colour (units $1/16\pi^2$, $i\Pi=$ sum of diagrams), purely non-transverse. NDR pole: $-\frac23g_W^2(p^2g-pp)/\epsilon$, the standard chiral value. KSW 2611.00141 (eq.~SM-S1\_fct\_gauge\_expanded, coefficient $\delta F^{(1)}_W=-\frac{N_f}3(1+N_c)g^2S_2(F_L)$) gives $\Pi_{\rm ct}=-\delta F_W\bar p^2\bar g=+\frac{g^2}6\bar p^2\bar g$ per doublet. The sum vanishes, with no transverse remainder, so no finite $\delta Z_W$ is left [S]. BM's $\frac{g^2S_2}6(5S_{GG}-\int G\partial^2G)$ has the same non-transverse part.
+\item $p=0$: massless loops are scaleless in both schemes, so the difference is zero. A degenerate doublet of mass $m$ gives $2m^2\bar g$; the $t$--$b$ loop ($m_b=0$) gives $\Delta\Pi_{WW}(0)=m_t^2\bar g^{\mu\nu}$ per colour (units $g_W^2/16\pi^2$), i.e.\ $N_c\,g^2m_t^2/(32\pi^2)$. This is a non-symmetric $W$ mass shift, to be removed by the Higgs/Yukawa-sector restoring counterterms (KSW's $\phi^\dagger\phi WW$ terms). That comparison is not made [C].
+\item Bosonic contributions to $\Pi_{WW}$, $WW\gamma$, $WWZ$ have no $\gf$ and no BMHV$-$NDR difference (J6c) [P].
+\end{itemize}
+Consequence [P]: $P$ in \eqref{eq:ratio} is the same function for $\beta$ and $\mu$. Its BMHV$-$NDR part (zero at $O(T_F)$ for massless fermions after KSW's counterterm; the $m_t^2$ piece before the Higgs-sector counterterm) cancels identically in the ratio. It shifts only the relation of $G_F$ to $g$ and $M_W$. For the same reason any finite $\delta g$, symmetric or not, cancels.
+
+\section{Assembly [S]}
+\script{a1\_ratio.py} reads the vertex results of \texttt{calc/trackJ6b/c2\_assemble.out} (40 rows) and \texttt{calc/trackJ6c/j2\_assemble.out} (block (6)), and the boxes and $\Pi$ of this track, and evaluates \eqref{eq:ratio}. The vertex blocks are not recomputed.
+\begin{table}[h]
+\centering
+\begin{tabular}{p{0.42\textwidth}p{0.25\textwidth}p{0.25\textwidth}}
+\toprule
+gauge, counterterm & BMHV$-$NDR of $A_\beta/A_\mu$ & of $A_\mu$ ($2\Delta_\ell$; into $G_F$)\\
+\midrule
+BF, common $\xi$, E16 (S0--S3, gen.) & 0 & 0\\
+conventional, common $\xi$, E16 & 0 & $\frac{g^2}{3}[(5+\xi)+(c_Z-c_\gamma)(2+\xi)s_W^2]$\\
+conventional, common $\xi$, KSW (S0, S1, S3) & 0 & 0\\
+conventional, separate $\xi$, E16($\xi_b$), S0/S1 & 0 & $\frac{g^2}6(10+\xi_W+\xi_Z+s_W^2(\xi_A-\xi_Z))$\\
+conventional, separate $\xi$, E16($\xi_b$), S2/S3/gen. & $\frac{e^2}9[c_\gamma(\xi_A-\xi_W)+c_Z(\xi_W-\xi_Z)]$ & non-universal\\
+BF, separate $\xi$, E16($\xi_b$), S0/S1 & 0 & 0\\
+BF, separate $\xi$, E16($\xi_b$), S2/S3/gen. & $\frac{e^2}9[c_\gamma(\xi_A-\xi_W)+c_Z(\xi_W-\xi_Z)]$ & $-6\times$ ratio entry\\
+conventional, separate $\xi$, J6c counterterm (all) & 0 & 0\\
+\bottomrule
+\end{tabular}
+\caption{One-loop BMHV$-$NDR of the $\beta/\mu$ ratio with a common photon-mass IR regulator (units $1/16\pi^2$, ratio to tree, left-handed; all right-handed entries zero), boxes and $W$ propagator included (\script{a1\_ratio.out}). With dimensional IR the entries change (Sec.~\ref{sec:drir}).}
+\label{tab:ratio}
+\end{table}
+
+\section{What is computed and what is argued}
+\begin{center}
+\begin{tabular}{p{0.60\textwidth}p{0.33\textwidth}}
+\toprule
+Statement & Status\\
+\midrule
+$\gamma W$, $ZW$ boxes ($\beta$, $\mu$): all integrals finite with a photon mass; BMHV$-$NDR $=O(\hat n)\times$finite $=0$, general $T_L,T_R,\Th$, $\xi_W,\xi_N$, any $(\tau,a)$ & [S] \script{b1}, \script{b2}; referee code\\
+NDR boxes: $3L$, $L$ ($\gamma W$), $ZW$ difference $2\ln(M_Z^2/M_W^2)$; gauge-parameter parts equal for $\beta$ and $\mu$ & [S]; Sirlin comparison from memory\\
+Projection conventions $\tau=1$, $a=-\frac34$ & [S] \script{b3}\\
+DR-IR hard box reproduces E18 classes b, c2 for $c_\gamma=1$; $c_\gamma=0$ differs by $\pm\frac12$ per class & [S] one point $(\tau,a)$, photon, Feynman gauge\\
+DR-IR summed hard box $\frac{c_\gamma^2-3}2$ for both $\beta$ and $\mu$ (cancels in ratio) & [S] block (5b), one point $(\tau,a)$\\
+DR-IR: $B_\beta-B_\mu=\frac43(X-2)$; vertex loops scaleless; ratio $=-(\Delta r_\beta-\Delta r_\mu)=+\frac49$ at $(1,-\frac34)$ & [C] inferred, not computed\\
+$\Pi_{WW}$ fermion loop BMHV$-$NDR $=-\frac{g^2}6\bar p^2\bar g$ per doublet (exact in $p$); cancelled exactly by KSW's $\delta F_W$ & [S] \script{w1}, \script{w2}\\
+$t$--$b$ loop $\Delta\Pi_{WW}(0)=N_cg^2m_t^2/32\pi^2$; its removal by KSW's Higgs-sector counterterm & [S]; removal [C] (not compared)\\
+$W$ propagator and $\delta g$ cancel in the ratio & [P] (same function)\\
+BMHV$-$NDR of the ratio $=0$ with any restoring counterterm (table), photon-mass IR regulator & [S] assembly; vertices from J6b/J6c\\
+Goldstone/Higgs lines, external momenta & [P] power counting ($m_f^2/M_W^2$, $p^2/M_W^2$)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Weak points. (i) The boxes, the projection constants and $\Pi_{WW}$ were reproduced by the referee (calc/refJ6d) with an independent algebra method (explicit irreducible Dirac matrices in $D=4+\hat n$, exact symmetric integration, interpolation in $\hat n$). The referee's per-line hat trace fixes the same evanescent convention ($\tau=1$, $a=-\frac34$), so the $(\tau,a)$ dependence was not varied numerically by either code. (ii) The box result is what UV finiteness predicts; the computation confirms that there is no loophole, i.e.\ no $1/\hat n$, all integrals finite including the $R_\xi$ longitudinal parts and the evanescent couplings. Its non-trivial content is the DR-IR cross-check with E18 and the universality of the summed hard box in $c_\gamma$. (iii) The E18 check is at one point $(\tau=1,a=-\frac34)$, photon classes only, Feynman gauge; the LEFT vertex class (a1) is not checked from the SM side, and the DR-IR version of the ratio assembly is not computed (Sec.~\ref{sec:drir} is [C]). (iv) $\Pi_{WW}$: fermion loops only (bosonic loops are $\gf$-free); $m_t^2$ shift not compared with KSW's Higgs-sector counterterm. (v) The vertex corrections are taken from the J6b/J6c output files, so the ratio inherits their status (two codes for the blocks; the J6c counterterm restores the vertex by construction). (vi) One loop; $O(\alpha\alpha_s)$ and two loops not addressed. Evanescent four-fermion operators generated by the box (finite coefficients) are dropped at $D=4$; with the photon mass they would matter only at two loops.
+
+Code: \script{run\_all.sh} (under a minute, one thread), \script{b1\_box.frm}, \script{b3\_proj.frm}, \script{w1\_self.frm} (FORM, $<1$\,s each), \script{b2\_box.py}, \script{w2\_self.py}, \script{a1\_ratio.py} (sympy), with \texttt{.out} files; intermediate \texttt{b1\_box.txt}, \texttt{w1\_self.txt}.
+\end{document}

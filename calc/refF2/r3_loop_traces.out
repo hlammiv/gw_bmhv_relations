@@ -1,0 +1,29 @@
+(1) two-insertion trace, one oscillator (this is n=1; n dims factorise over Cartesian directions)
+   k=0.8, k'=0.8, t=(0.5,0.9): brute 0.960730650927  closed 0.960730650927;  n=1 trace/coth = str = exp(-Q) = 0.825404  OK
+   k=1.1, k'=-0.4, t=(0.7,0.3): brute 0.384012234771  closed 0.384012234771;  n=1 trace/coth = str = exp(-Q) = 0.289316  OK
+   k=0.6, k'=1.3, t=(1.2,0.4): brute 0.724938231711  closed 0.724938231711;  n=1 trace/coth = str = exp(-Q) = 0.647762  OK
+   three insertions: Str_3 = (1-q) Tr_B[E(k1) q1^N E(k2) q2^N E(k3) q3^N] per direction; n-independence = multiplicativity over directions.
+   n=2 Str_3 = 0.7715943503+1.3e-231i; after rotating all khat_i: 0.7715943503  (O(n) invariant, no explicit n; khat need not be conserved)  OK
+
+(2) UV exponents of the gamma5-even two-point weight (n=-0.5, x=t1/T=0.3, s1=0.8, s2=1.7)
+   T=1e-03: d ln(weight)/d ln T:  khat=0 (4D photon): +0.5000 (= -n = 0.5);   folded with bulk photon legs: +0.2501 (= -n/2 = 0.25)
+   T=1e-05: d ln(weight)/d ln T:  khat=0 (4D photon): +0.5000 (= -n = 0.5);   folded with bulk photon legs: +0.2500 (= -n/2 = 0.25)
+   with the external zero-mode form factors e^{-k^2/4w} e^{-k'^2/4w} included (s_i -> s_i + 1/4w): small-T weight / [T^(-n/2) (S+1/2w)^(-n/2)], S=s1+s2:
+      s1=0.8, s2=1.7, x=0.3: 0.70710681
+      s1=2.4, s2=0.1, x=0.3: 0.70710680
+      s1=0.05, s2=0.02, x=0.7: 0.70710679
+      s1=30.0, s2=5.0, x=0.5: 0.70710694
+      constant: the leading (logarithmic) UV pole of the loop has exactly the S-dependence (1+2wS)^(-n/2) of a bulk-local F^2 counterterm
+      inserted in the tree exchange.  Not covered: the O(T) corrections, which meet the quadratic divergence of the g^{mu nu} terms.
+
+(3) tree-level exchange between zero modes
+   z=k^2/2w= 0.05 n=-0.02: (k^2 D_eff - 1)/n = -1.31686   -(1/2) e^z E1(z) = -1.29722
+   z=k^2/2w= 0.05 n=+0.02: (k^2 D_eff - 1)/n = -1.27799   -(1/2) e^z E1(z) = -1.29722
+   z=k^2/2w= 1.00 n=-0.02: (k^2 D_eff - 1)/n = -0.29951   -(1/2) e^z E1(z) = -0.29817
+   z=k^2/2w= 1.00 n=+0.02: (k^2 D_eff - 1)/n = -0.29685   -(1/2) e^z E1(z) = -0.29817
+   z=k^2/2w=20.00 n=-0.02: (k^2 D_eff - 1)/n = -0.02387   -(1/2) e^z E1(z) = -0.02386
+   z=k^2/2w=20.00 n=+0.02: (k^2 D_eff - 1)/n = -0.02385   -(1/2) e^z E1(z) = -0.02386
+   small z: -(1/2)e^z E1 ~ (1/2)(ln z + gamma): a logarithm, as (k^2/mu^2)^(n/2) gives in DR;  large z: -w/k^2 (power correction).
+   integer n=1: k^2 D_eff = sqrt(pi z) e^z erfc(sqrt z) ->  [0.1589, 0.7579, 0.9951]  for z=0.01,1,100: NOT 4D (~|k|/sqrt(w)) below the scale w.
+
+ALL OK

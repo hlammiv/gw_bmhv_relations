@@ -1,0 +1,13 @@
+one loop (tree photon), units a Y^2
+  s = -e*(-118*xi + 3*pi**2*xi - 26)/36 + (5*xi + 1)/3 + xi/e
+  x = -e*(-140*xi + 3*pi**2*xi - 76)/36 + (11*xi + 7)/6 + xi/e
+  y = -2*xi (e^0)
+  x - s = e*(11*xi + 25)/18 + (xi + 5)/6
+  counterterms: c_kin^sing = -xi/e   c_vert^sing = -xi/e   c_kin^fin = (xi + 5)/6
+two loops, photon dressed with Pi_R, units a^2 Y^2 TrY^2
+  s = e*(-3535327*xi**2 + 657904*xi - 30178577 + 216000*pi**2)/2592000 - (2679*xi**2 + 1792*xi + 94729)/43200 + (93*xi**2 - 16*xi - 157)/(720*e)
+  x = e*(-921596*xi**2 + 125317*xi - 8459721 + 54000*pi**2)/648000 - (552*xi**2 + 471*xi + 23377)/10800 + (24*xi**2 - 3*xi - 1)/(180*e)
+  y = 2 (e^0)
+  x - s = -e*(151057*xi**2 + 156636*xi + 3660307)/2592000 + (471*xi**2 - 92*xi + 1221)/43200 + (3*xi**2 + 4*xi + 153)/(720*e)
+  counterterms: c_kin^sing = -(93*xi**2 - 16*xi - 157)/(720*e)   c_vert^sing = -(24*xi**2 - 3*xi - 1)/(180*e)   c_kin^fin = (471*xi**2 - 92*xi + 1221)/43200
+Paper II (TrY^2 Y^2): c_vert = c_inv = -(24xi^2-3xi-1)/(180e), c_kin = c_inv + (153+4xi+3xi^2)/(720e), c_fin = (471xi^2-92xi+1221)/43200
