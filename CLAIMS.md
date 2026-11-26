@@ -1,6 +1,6 @@
 # Claims, status and code
 
-This maps each result of the paper *Ginsparg–Wilson and BMHV: what transfers in each direction* to its section, its credit (ours / partly ours / known), its status, the code that computes it and the independent check. IDs are the internal labels used in `derivation/` and `calc/`; the paper itself does not print them. Section numbers refer to the current draft.
+This maps each result of the paper *Ginsparg–Wilson and BMHV: what transfers in each direction* to its section, its credit (ours / partly ours / known), its status, the code that computes it and the independent check. IDs are the internal labels used in `derivation/` and `calc/`; the paper itself does not print them. Section numbers refer to the draft of 2026-11-26.
 
 Status: **ESTABLISHED** (computed and recomputed by an independent second code), **SINGLE-CODE**, **PROOF** (complete proof under stated hypotheses, re-derived independently), **ARGUED**, **CONJECTURE**, **KNOWN** (prior art, reproduced).
 
@@ -11,28 +11,28 @@ Status: **ESTABLISHED** (computed and recomputed by an independent second code),
 |---|---|---|---|---|---|
 | A1 | Sec. III A | free BMHV obeys a GW relation, $R=-2i\hat{\slashed p}/p^2$ | partly (form only) | ESTABLISHED | `calc/check_step1.py`, `calc/trackA/check_gw_2d.py` / `calc/refA` |
 | A2 | Sec. III A | every invertible $D$ obeys GW with $R=\gamma_5\{\gamma_5,D^{-1}\}$ | known | KNOWN | --- |
-| A3 | Sec. III B | gauged relation is an equation-of-motion symmetry | known | ESTABLISHED | `calc/trackA`, `calc/trackB` / `calc/refA`, `calc/refB` |
-| A4 | Sec. III B | anomaly benchmarks (2D, 4D), signs | known | KNOWN +ESTABLISHED | `calc/trackA/oneloop.py`, `calc/trackB`, `calc/trackJ11` / `calc/refJ11` |
-| A5 | Sec. III E | 2D chiral Schwinger model, $a=0$ and $a=1$ | known (our check) | KNOWN +ESTABLISHED | `calc/trackA/bmhv2d.py`, `calc/trackJ3/j3_a5_check.py` / `calc/refA`, `calc/refJ3` |
-| A6 | Sec. III C | $D'=\hat D_AS_A\bar D_A$, $R'=2\hat D_A^{-1}$ | ours (minor) | ESTABLISHED | `calc/trackB/check_dprime.py` / independent derivation, `derivation/trackB/referee_report.md` |
-| A7 | Sec. III C | field-independent $R$: no member with $D'$ and $R$ local | ours (negative) | ESTABLISHED | `calc/trackA/gw_variants.py`, `calc/trackC/c06_newD_algebra.py`, `calc/trackC/c07_newD_oneloop.py` / `calc/refF` (f1--f3) |
-| A8 | Sec. III D | Larin's $Z_5$, $Z_5^p$; covariant hat | partly (reading) | ESTABLISHED | `calc/trackD` / `calc/refD` |
-| B1 | Sec. IV A | mode lemma at one loop | known | KNOWN +ESTABLISHED | `calc/trackA/hat_measure.py` / `calc/refA`, `calc/refB`, `calc/refE` |
-| B2 | Sec. IV B | $R$ dictionary for the packagings P1, P2 | partly (dictionary) | ESTABLISHED +ARGUED | `calc/trackE` (e2) / `calc/refE` |
-| B3 | Sec. IV B | BMHV is the Wilson analogue | known | KNOWN | --- |
-| B4 | Sec. IV D | one-loop counterterms as rational terms | known | KNOWN +ESTABLISHED | `calc/trackB/check_tower_counterterms.py`, `calc/trackJ/j7_openline.py` / `calc/refF/f4_tower.py` |
-| B5 | Sec. IV E | literal rule fails at two loops | known structure | ESTABLISHED | `calc/trackH`, `calc/trackJ4` / `calc/refH`, `calc/refJ4` |
-| B6 | Sec. IV F | CKS relation for the gauge group | partly | ESTABLISHED | `calc/trackJ/j4_lattice.py` / `calc/refJ/r1_lattice.py` |
-| B7 | Sec. IV F | eq. (★), $\Delta_{\rm BMHV}=[J_m]_{m^0}$ | partly (CKS identification, non-abelian) | ESTABLISHED | `calc/trackJ` (j1--j6), `calc/predraft/a2_abelian.py`, `calc/trackSC2` / `calc/refJ/r4_bmhv_link.py` |
-| B9 | Sec. IV E | subtracted lemma, the subtracted lemma, under (L1), (L2) | partly (weights, route) | PROOF | `derivation/trackB/trackB_twoloop_rule.tex` / `derivation/trackB/referee_report_twoloop_rule.md` |
-| B9 | Sec. IV E | two loops, fermion | partly (weights, route) | ESTABLISHED | `calc/trackJ4` / `calc/refJ4` |
-| B9 | Sec. IV E | two loops, photon $N$ | partly (weights, route) | ESTABLISHED | `calc/trackJ4`, `calc/trackJ4b` / `calc/refJ4b` (and Forcer direct) |
-| B9 | Sec. IV E | grouping $R_j$, $C_FC_A$ | partly (weights, route) | ESTABLISHED | `calc/trackJ4c` / `calc/refJ4c` |
-| B9 | Sec. IV E | three loops, $Y^2(\Tr Y^2)^2$ | partly (weights, route) | ESTABLISHED | `calc/trackJ4d` / `calc/refJ4d` |
-| B9 | Sec. IV E | three loops, $Y^4\Tr Y^2$ | partly (weights, route) | ESTABLISHED | `calc/trackJ4d`, `calc/trackJ4e` / `calc/refJ4e` |
-| B9 | Sec. IV E | three loops, $Y^6$ ($\xi=1$: Paper II; general $\xi$: two rule codes) | partly (weights, route) | ESTABLISHED | `calc/trackJ4f` / `calc/refJ4f` |
-| B9 | Sec. IV E | three-loop weights $1,\frac12,\frac13$; region completeness | partly (weights, route) | PROOF (hard region); ARGUED (soft regions) | `derivation/trackB/trackB_threeloop_weights.tex` / `derivation/trackB/referee_report_threeloop_weights.md` |
-| B10, D9 | Sec. IV C | locality classes of $R$; bounded $R$ protects the mass |  | ESTABLISHED | `calc/trackR1` / `calc/refR1` |
+| A3 | Sec. III A | gauged relation is an equation-of-motion symmetry | known | ESTABLISHED | `calc/trackA`, `calc/trackB` / `calc/refA`, `calc/refB` |
+| A4 | Sec. II | anomaly benchmarks (2D, 4D), signs | known | KNOWN +ESTABLISHED | `calc/trackA/oneloop.py`, `calc/trackB`, `calc/trackJ11` / `calc/refJ11` |
+| A5 | not in the paper (earlier draft; see `derivation/`) | 2D chiral Schwinger model, $a=0$ and $a=1$ | known (our check) | KNOWN +ESTABLISHED | `calc/trackA/bmhv2d.py`, `calc/trackJ3/j3_a5_check.py` / `calc/refA`, `calc/refJ3` |
+| A6 | Sec. III F | $D'=\hat D_AS_A\bar D_A$, $R'=2\hat D_A^{-1}$ | ours (minor) | ESTABLISHED | `calc/trackB/check_dprime.py` / independent derivation, `derivation/trackB/referee_report.md` |
+| A7 | Sec. III F | field-independent $R$: no member with $D'$ and $R$ local | ours (negative) | ESTABLISHED | `calc/trackA/gw_variants.py`, `calc/trackC/c06_newD_algebra.py`, `calc/trackC/c07_newD_oneloop.py` / `calc/refF` (f1--f3) |
+| A8 | not in the paper (earlier draft; see `derivation/`) | Larin's $Z_5$, $Z_5^p$; covariant hat | partly (reading) | ESTABLISHED | `calc/trackD` / `calc/refD` |
+| B1 | Sec. III A | mode lemma at one loop | known | KNOWN +ESTABLISHED | `calc/trackA/hat_measure.py` / `calc/refA`, `calc/refB`, `calc/refE` |
+| B2 | Sec. III B | $R$ dictionary for the packagings P1, P2 | partly (dictionary) | ESTABLISHED +ARGUED | `calc/trackE` (e2) / `calc/refE` |
+| B3 | Sec. III B | BMHV is the Wilson analogue | known | KNOWN | --- |
+| B4 | Sec. III C | one-loop counterterms as rational terms | known | KNOWN +ESTABLISHED | `calc/trackB/check_tower_counterterms.py`, `calc/trackJ/j7_openline.py` / `calc/refF/f4_tower.py` |
+| B5 | Sec. III D | literal rule fails at two loops | known structure | ESTABLISHED | `calc/trackH`, `calc/trackJ4` / `calc/refH`, `calc/refJ4` |
+| B6 | Sec. III C | CKS relation for the gauge group | partly | ESTABLISHED | `calc/trackJ/j4_lattice.py` / `calc/refJ/r1_lattice.py` |
+| B7 | Sec. III C | eq. (★), $\Delta_{\rm BMHV}=[J_m]_{m^0}$ | partly (CKS identification, non-abelian) | ESTABLISHED | `calc/trackJ` (j1--j6), `calc/predraft/a2_abelian.py`, `calc/trackSC2` / `calc/refJ/r4_bmhv_link.py` |
+| B9 | Sec. III D | subtracted lemma, the subtracted lemma, under (L1), (L2) | partly (weights, route) | PROOF | `derivation/trackB/trackB_twoloop_rule.tex` / `derivation/trackB/referee_report_twoloop_rule.md` |
+| B9 | Sec. III D | two loops, fermion | partly (weights, route) | ESTABLISHED | `calc/trackJ4` / `calc/refJ4` |
+| B9 | Sec. III D | two loops, photon $N$ | partly (weights, route) | ESTABLISHED | `calc/trackJ4`, `calc/trackJ4b` / `calc/refJ4b` (and Forcer direct) |
+| B9 | Sec. III D | grouping $R_j$, $C_FC_A$ | partly (weights, route) | ESTABLISHED | `calc/trackJ4c` / `calc/refJ4c` |
+| B9 | Sec. III D | three loops, $Y^2(\Tr Y^2)^2$ | partly (weights, route) | ESTABLISHED | `calc/trackJ4d` / `calc/refJ4d` |
+| B9 | Sec. III D | three loops, $Y^4\Tr Y^2$ | partly (weights, route) | ESTABLISHED | `calc/trackJ4d`, `calc/trackJ4e` / `calc/refJ4e` |
+| B9 | Sec. III D | three loops, $Y^6$ ($\xi=1$: Paper II; general $\xi$: two rule codes) | partly (weights, route) | ESTABLISHED | `calc/trackJ4f` / `calc/refJ4f` |
+| B9 | Sec. III D | three-loop weights $1,\frac12,\frac13$; region completeness | partly (weights, route) | PROOF (hard region); ARGUED (soft regions) | `derivation/trackB/trackB_threeloop_weights.tex` / `derivation/trackB/referee_report_threeloop_weights.md` |
+| B10, D9 | Sec. III E | locality classes of $R$; bounded $R$ protects the mass |  | ESTABLISHED | `calc/trackR1` / `calc/refR1` |
 | H1 | Sec. III F | false as stated: ``evanescent $R$ is as good as local $R$'' | ingredients known | ESTABLISHED | `calc/trackB`, `calc/trackD` / `calc/refB`, `calc/refD`, `calc/refE` |
 | H2 | Sec. III F | false: counterterms from a GW form with field-independent $R$ | ours | ESTABLISHED | `calc/trackA`, `calc/trackC` / `calc/refA`, `calc/refF` |
 | H4 | Sec. III F | false: ``overlap-like BMHV'' with $R=c\hat{\slashed\partial}/\mu^2$ | ours | ESTABLISHED | as A7 |
@@ -42,28 +42,28 @@ Status: **ESTABLISHED** (computed and recomputed by an independent second code),
 
 | ID | Section | Statement | Credit | Status | Code / independent check |
 |---|---|---|---|---|---|
-| C1 | Sec. V A | continued defect, weight-1 zero mode, $\coth^n$ | ours (observation) | ESTABLISHED | `calc/trackF` (f1--f7) / `calc/refFF` |
-| C2 | Sec. V A | theory A, $\Pi$ with a single $1/n$ pole | partly | ESTABLISHED | `calc/trackF/g3_modulus_regulator.py` / `calc/refFF` |
-| C2 | Sec. V A | four-photon local term, constant field | partly | ESTABLISHED | `calc/trackSC2` / `calc/refFF`, `calc/refSC2` |
-| C2 | Sec. V A | tower local term at $p\neq0$; zero-mode remainder | partly | PROOF (leading term in $p/\Lambda$), bounded variation ARGUED ; remainder SINGLE-CODE | `calc/trackSC3` / `calc/refSC3` |
-| C3 | Sec. V B | $\Sigma_{00}$, $Z_1=Z_2$ | ours | ESTABLISHED | `calc/trackF` (g1, g2), `calc/trackF2` (b2) / `calc/refF2`, `calc/refF4` |
-| C4 | Sec. V B | $\alpha_M-\alpha_c=3$; split at $\xi=1$; general $\xi$ | partly | ESTABLISHED ; ESTABLISHED ; ARGUED | `calc/trackF2` (b3), `calc/trackF8` (s1) / `calc/refF4`, `calc/refF10` (r3) |
-| C5 | Sec. V B | bulk-photon vacuum polarization | partly | ESTABLISHED | `calc/trackF` (h1, h2) / `calc/refF3` |
-| C6 | Sec. V B | vertex at $\hat k_e\neq0$ | ours | ESTABLISHED | `calc/trackF3`, `calc/trackSC2` / `calc/refSC2` (r3), `calc/refF5` |
-| C7 | Sec. V B | $\gamma_5$-even sector needs no BMHV finite counterterm | partly | ESTABLISHED within scope | as C3, C6 |
-| C8 | Sec. V B | brane photons (a0), (a1), (a2) | ours | ESTABLISHED | `calc/trackF2` (b4), `calc/trackSC2` / `calc/refF4` |
-| C9 | Sec. V B | orders of limits | partly | ESTABLISHED | `calc/trackF`, `calc/trackF2` / `calc/refF2`, `calc/refF3` |
-| C10 | Sec. V D | mismatch remainder reproduced by theory B | known (our reproduction) | KNOWN +ESTABLISHED | `calc/trackF2`, `calc/trackF3` / `calc/refF3/r3_bmhv_YL.py`, `calc/refF5` |
-| C11 | Sec. V E | (i), (ii): $\hat K\neq0$ tower, $\hat K=0$ triangle | partly | ESTABLISHED | `calc/trackF4` / `calc/refF6` |
-| C11 | Sec. V E | (iii): $\hat K=0$ triangle with bulk legs; mechanism | partly | ESTABLISHED ; ARGUED | `calc/trackF10` / `calc/refF12` |
-| C11 | Sec. V E | (iii): $\hat K=0$ box with bulk legs, rays | partly | ESTABLISHED | `calc/trackF11`, `calc/trackF12` / `calc/refF13`, `calc/refF14` |
-| C11 | Sec. V E | (iv): two-loop odd function, $k_2^B=0$ | partly | ESTABLISHED (Feynman part, counterterms); $\xi$ part PROOF +ESTABLISHED ; 4D finiteness SINGLE-CODE ; $K$-integrated value open | `calc/trackF7`, `calc/trackF9` / `calc/refF9`, `calc/refF11` |
-| C11b | Sec. V F, V G | $\hat K=0$ prescription; $n=1$ averages | partly | as in Sec. V | `calc/trackF5`, `calc/trackF10` / `calc/refF7`, `calc/refF12` |
-| C11c | Sec. V F, V G | non-abelian theory B, boxes | partly | ESTABLISHED ; gauge/ghost sector and UV weight beyond four insertions ARGUED | `calc/trackF6na` / `calc/refF8` |
-| C12 | Sec. V H | practicality | ours (negative) | ARGUED | cost data from `calc/trackJ8b` |
-| C13 | Sec. V C | Theorem 1 (two loops, even sector) | ours | PROOF | `derivation/trackF/trackF_twoloop_even.tex`, `calc/trackF8` / `calc/refF10` |
-| C13 | Sec. V C | two-loop $\pi_R^{(2)}$, $\omega$ independent up to local terms | ours | ESTABLISHED ; Ward identity at $n=-1.2$ SINGLE-CODE ; face classification ARGUED | `calc/trackJ8b` / `calc/refJ8b` |
-| H6, H7 | Sec. V H | false: theory B as a counterterm-free chiral regulator; photon-line regulators evade $(5+\xi)/6$ |  | ESTABLISHED | as C9, C10, C11 |
+| C1 | Sec. IV A | continued defect, weight-1 zero mode, $\coth^n$ | ours (observation) | ESTABLISHED | `calc/trackF` (f1--f7) / `calc/refFF` |
+| C2 | Sec. IV A | theory A, $\Pi$ with a single $1/n$ pole | partly | ESTABLISHED | `calc/trackF/g3_modulus_regulator.py` / `calc/refFF` |
+| C2 | Sec. IV A | four-photon local term, constant field | partly | ESTABLISHED | `calc/trackSC2` / `calc/refFF`, `calc/refSC2` |
+| C2 | Sec. IV A | tower local term at $p\neq0$; zero-mode remainder | partly | PROOF (leading term in $p/\Lambda$), bounded variation ARGUED ; remainder SINGLE-CODE | `calc/trackSC3` / `calc/refSC3` |
+| C3 | Sec. IV B | $\Sigma_{00}$, $Z_1=Z_2$ | ours | ESTABLISHED | `calc/trackF` (g1, g2), `calc/trackF2` (b2) / `calc/refF2`, `calc/refF4` |
+| C4 | Sec. IV B | $\alpha_M-\alpha_c=3$; split at $\xi=1$; general $\xi$ | partly | ESTABLISHED ; ESTABLISHED ; ARGUED | `calc/trackF2` (b3), `calc/trackF8` (s1) / `calc/refF4`, `calc/refF10` (r3) |
+| C5 | Sec. IV B | bulk-photon vacuum polarization | partly | ESTABLISHED | `calc/trackF` (h1, h2) / `calc/refF3` |
+| C6 | Sec. IV B | vertex at $\hat k_e\neq0$ | ours | ESTABLISHED | `calc/trackF3`, `calc/trackSC2` / `calc/refSC2` (r3), `calc/refF5` |
+| C7 | Sec. IV B | $\gamma_5$-even sector needs no BMHV finite counterterm | partly | ESTABLISHED within scope | as C3, C6 |
+| C8 | Sec. IV B | brane photons (a0), (a1), (a2) | ours | ESTABLISHED | `calc/trackF2` (b4), `calc/trackSC2` / `calc/refF4` |
+| C9 | Sec. IV B | orders of limits | partly | ESTABLISHED | `calc/trackF`, `calc/trackF2` / `calc/refF2`, `calc/refF3` |
+| C10 | Sec. IV B | mismatch remainder reproduced by theory B | known (our reproduction) | KNOWN +ESTABLISHED | `calc/trackF2`, `calc/trackF3` / `calc/refF3/r3_bmhv_YL.py`, `calc/refF5` |
+| C11 | Sec. IV D | (i), (ii): $\hat K\neq0$ tower, $\hat K=0$ triangle | partly | ESTABLISHED | `calc/trackF4` / `calc/refF6` |
+| C11 | Sec. IV D | (iii): $\hat K=0$ triangle with bulk legs; mechanism | partly | ESTABLISHED ; ARGUED | `calc/trackF10` / `calc/refF12` |
+| C11 | Sec. IV D | (iii): $\hat K=0$ box with bulk legs, rays | partly | ESTABLISHED | `calc/trackF11`, `calc/trackF12` / `calc/refF13`, `calc/refF14` |
+| C11 | Sec. IV D | (iv): two-loop odd function, $k_2^B=0$ | partly | ESTABLISHED (Feynman part, counterterms); $\xi$ part PROOF +ESTABLISHED ; 4D finiteness SINGLE-CODE ; $K$-integrated value open | `calc/trackF7`, `calc/trackF9` / `calc/refF9`, `calc/refF11` |
+| C11b | Sec. IV E, IV F | $\hat K=0$ prescription; $n=1$ averages | partly | as in Sec. V | `calc/trackF5`, `calc/trackF10` / `calc/refF7`, `calc/refF12` |
+| C11c | Sec. IV E, IV F | non-abelian theory B, boxes | partly | ESTABLISHED ; gauge/ghost sector and UV weight beyond four insertions ARGUED | `calc/trackF6na` / `calc/refF8` |
+| C12 | Sec. IV G | practicality | ours (negative) | ARGUED | cost data from `calc/trackJ8b` |
+| C13 | Sec. IV C | Theorem 1 (two loops, even sector) | ours | PROOF | `derivation/trackF/trackF_twoloop_even.tex`, `calc/trackF8` / `calc/refF10` |
+| C13 | Sec. IV C | two-loop $\pi_R^{(2)}$, $\omega$ independent up to local terms | ours | ESTABLISHED ; Ward identity at $n=-1.2$ SINGLE-CODE ; face classification ARGUED | `calc/trackJ8b` / `calc/refJ8b` |
+| H6, H7 | Sec. IV G | false: theory B as a counterterm-free chiral regulator; photon-line regulators evade $(5+\xi)/6$ |  | ESTABLISHED | as C9, C10, C11 |
 
 ## Lattice appendices and benchmarks
 
