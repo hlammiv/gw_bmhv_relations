@@ -8,6 +8,8 @@ Code and derivation notes for a study of the relation between Ginsparg–Wilson 
 
 Papers: in preparation (links will be added here).
 
+See [CLAIMS.md](CLAIMS.md) for the map from each result of the paper to its section, credit, status, code and independent check.
+
 ## Layout
 
 - `derivation/track*/` — derivation notes (LaTeX) for each work track, each with its independent referee report (`referee_report*.md`).
